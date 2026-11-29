@@ -1,8 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1268
-ruleVersion: 4
+ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 間に合うように急いだ。
 - sentence: 忘れないようにメモした。
 - sentence: 風邪が治るように薬を飲んだ。
 - sentence: 合格できるように勉強する。
+- sentence: 後ろの人にも聞こえるように、大きな声で言った。
+- sentence: 後ろの席にも聞こえるように言った。
