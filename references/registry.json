@@ -10688,7 +10688,7 @@
     },
     {
       "ruleID": "grammar.ja.source.takoboto.1268",
-      "ruleVersion": 3,
+      "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
         "takoboto:1268"
