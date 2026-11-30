@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1305
-ruleVersion: 8
+ruleVersion: 9
 examples: []
 exampleSentences:
 - sentence: 日本語について話す。
@@ -34,5 +34,6 @@ exampleSentences:
 - sentence: 先生について話した。
 - sentence: 猫については詳しい。
 - sentence: 駅についてはすぐ説明した。
+- sentence: 制度の対象について、担当者は説明した。
 - sentence: 歴史について歩きながら話した。
 - sentence: 猫についての本を読んだ。
