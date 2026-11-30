@@ -1,7 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1565
-ruleVersion: 3
+ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 本を読もうとした。
 - sentence: 彼は食べようとする。
 - sentence: 家を出ようとした。
+- sentence: 書こうとして、彼はペンを取った。
+- sentence: 食べようとして、箸を持った。
+- sentence: 何とか解決してゆこうとする婦人運動。
+- sentence: ジョバンニも手をあげようとして、急いでそのままやめました。
