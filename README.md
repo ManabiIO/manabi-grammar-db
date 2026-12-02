@@ -16,6 +16,17 @@ Required YAML fields are `ruleID`, `ruleVersion`, and `examples` (which may be e
 
 Markdown starts with exactly one `# <headword>` title. H2 sections are `Meaning`, `Guides`, `Q&A`, and `Related`; duplicates fail. `Meaning` retains original Markdown including H3–H6, fenced code and blank lines. Resource sections use one-line `- [Name](https://...) - description` links, with optional `⭐ ` after the dash; Related requires `### <headword>` groups. Duplicate groups fail, and empty groups are preserved. Resource/example source URLs must use HTTP(S). Hosts rendering Meaning must sanitize generated HTML with an allowlist; validation does not make Markdown executable HTML safe. `alternativeForms` and translated `exampleSentences` remain optional content metadata; `levelLabel` is explicit supported metadata. Do not infer JLPT levels or fabricate source URLs. The build serializes validated YAML plus reader Markdown into the SQLite `grammar` table's JSON payload.
 
+### English Meaning evidence
+
+When a Meaning sentence makes a source-checkable grammar claim, link the source
+beside the claim and state the passage or form that supports it. A registry
+binding is an identity link, not proof that the source supports every nuance on
+the page. Keep claim scopes and remaining evidence gaps in
+[`docs/meaning-evidence.json`](docs/meaning-evidence.json); every Meaning hash is
+checked during lint so edits require a review and inventory update. Record
+example provenance separately. Until recorded, do not describe Japanese
+examples or translations as original, quoted, or copied from a source.
+
 Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields and malformed example entries. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
 
 `grammar-yaml.schema.json` owns shared definitions. `scripts/schema_contract.py --write` derives a **self-contained** row schema from it; lint/tests reject a stale generated schema. No external schema resolution is needed by release consumers.

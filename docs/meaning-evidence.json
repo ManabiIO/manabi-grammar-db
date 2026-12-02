@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "description": "Evidence inventory for every current English Meaning section. Partial status is intentional: source links establish only their listed scope; authored examples and uncovered nuances are not claimed as externally verified. Changes to a Meaning section require updating this inventory after source review.",
+  "entries": [
+    {
+      "path": "grammar-ja/〜しかない.en.md",
+      "ruleID": "grammar.ja.source.takoboto.259",
+      "meaningSHA256": "45a2ff9d87061044be6d3520e44cd1ce0dea6a3d3153f04eac85f3b355f1aed0",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:259",
+          "label": "〜しかない (entry 259)",
+          "url": "https://takoboto.jp/bunpo/259/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/〜と.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1368",
+      "meaningSHA256": "b8b3cf44810357b0e52a10b635e3c1f1f193882c192fb30f4587d192d9347afa",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1368",
+          "label": "〜と (entry 1368)",
+          "url": "https://takoboto.jp/bunpo/1368/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/〜に.en.md",
+      "ruleID": "grammar.ja.source.takoboto.626",
+      "meaningSHA256": "64dd964216afa02a49abf82f78555342d89e9f53108279ce379b62e39df00947",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:626",
+          "label": "〜に (entry 626)",
+          "url": "https://takoboto.jp/bunpo/626/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:053",
+          "label": "TUFS, particle に, section III §§5, 9–11, examples (35), (50), (55), (58)",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
+          "scope": "Destination, existence, time, and purpose uses."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/〜に.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.659",
+      "meaningSHA256": "9e3867b24d219d3a80ed23d2935e893bbd123e92f333f8657b7024ade9347010",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:659",
+          "label": "〜に (entry 659)",
+          "url": "https://takoboto.jp/bunpo/659/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:053",
+          "label": "TUFS, particle に, section III §§2, 7, examples (29)–(31), (42)",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
+          "scope": "Recipient and passive-agent uses."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/〜の.v3.en.md",
+      "ruleID": "grammar.ja.source.takoboto.737",
+      "meaningSHA256": "b395e50f955e1b8f008696ea7dbc39e821cb2c4ddf5b493ee414909e560b9b1d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:737",
+          "label": "〜の (entry 737)",
+          "url": "https://takoboto.jp/bunpo/737/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "takoboto:397",
+          "label": "Takoboto #397",
+          "url": "https://takoboto.jp/bunpo/397/",
+          "scope": "Explanatory のです entry and usage examples."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/おかげで.en.md",
+      "ruleID": "grammar.ja.source.takoboto.55",
+      "meaningSHA256": "db5d63a3e4fd8ef68d77d80c72bb18afbdb6ec980966aca215097892f236f1b5",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:55",
+          "label": "おかげで (entry 55)",
+          "url": "https://takoboto.jp/bunpo/55/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/か〜ないかのうちに.en.md",
+      "ruleID": "grammar.ja.source.takoboto.985",
+      "meaningSHA256": "0a8142ea212c702617142512598aa94a6eecaba286764e8b9082c620d3d1bc09",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:985",
+          "label": "か〜ないかのうちに (entry 985)",
+          "url": "https://takoboto.jp/bunpo/985/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/かのようだ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1316",
+      "meaningSHA256": "8e442eb940d3c5d42949b66519c1213bb7123a89dda107b166002e9d93f9524c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1316",
+          "label": "かのようだ (entry 1316)",
+          "url": "https://takoboto.jp/bunpo/1316/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/が.en.md",
+      "ruleID": "grammar.ja.ga.subject",
+      "meaningSHA256": "d17300e1437f79ec97f564d5b63b145872a3e4d2ab916bc56b20197378cf0e21",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:754",
+          "label": "〜が (entry 754)",
+          "url": "https://takoboto.jp/bunpo/754/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "wiktionary:ja-ga-subject",
+          "label": "Wiktionary が (revision 92914082, selected definition)",
+          "url": "https://en.wiktionary.org/w/index.php?title=が&oldid=92914082",
+          "scope": "The exact reviewed definition selected by this page’s registry binding."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ことがある.en.md",
+      "ruleID": "grammar.ja.kotogaaru.occurrence-experience",
+      "meaningSHA256": "7ec184488ffe1593a77a291353b096c67fd0ab2a6533b6938dfcfa6b064c6e27",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1625",
+          "label": "ことがある (entry 1625)",
+          "url": "https://takoboto.jp/bunpo/1625/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:045",
+          "label": "TUFS, lesson 12 §3 points 2–4",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/courses/c01/lesson12/step3/explanation/045.html",
+          "scope": "Past experience and contrast with other ことがある readings."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ことにする.en.md",
+      "ruleID": "grammar.ja.kotonisuru.decision",
+      "meaningSHA256": "b8337a561f9bcc503da5a1d155ef033a8bfb1b4e3ba78cd4bfe1c4a16b0796fd",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1629",
+          "label": "ことにする (entry 1629)",
+          "url": "https://takoboto.jp/bunpo/1629/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ことになる.en.md",
+      "ruleID": "grammar.ja.kotoninaru.arrangement-outcome",
+      "meaningSHA256": "fb5babdfd06de817023d688b615db2730dc24fddacd348b67da52d5338124274",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:913",
+          "label": "ことになる (entry 913)",
+          "url": "https://takoboto.jp/bunpo/913/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "takoboto:793",
+          "label": "Takoboto #793",
+          "url": "https://takoboto.jp/bunpo/793/",
+          "scope": "Standing-arrangement entry sense and example for ことになっている."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ことはない.en.md",
+      "ruleID": "grammar.ja.kotowanai.no-need",
+      "meaningSHA256": "63bd66e02a4ef76fe754682034f56e7f4e7b4239e09c8e239db35ef47c4cdbfd",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:366",
+          "label": "ことはない (entry 366)",
+          "url": "https://takoboto.jp/bunpo/366/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:papers14-p34",
+          "label": "TUFS research paper 14, Unit 9 examples 1–2",
+          "url": "https://www.coelang.tufs.ac.jp/common/pdf/research_paper14/195.pdf#page=34",
+          "scope": "Experience use and negative answer for ことがある／ことはない."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/せいで.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1583",
+      "meaningSHA256": "4dc108695e8e43b1e44e6ab0df4b64fd4fb8e22a53eda7d32cf9131d2e7295ed",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1583",
+          "label": "せいで (entry 1583)",
+          "url": "https://takoboto.jp/bunpo/1583/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/そうだ.en.md",
+      "ruleID": "grammar.ja.souda.hearsay",
+      "meaningSHA256": "08abe081b0c1ff9da8363dbed5cb13f6bc8d9175c8450b207319d480a0323922",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:663",
+          "label": "そう (entry 663)",
+          "url": "https://takoboto.jp/bunpo/663/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:076-hearsay",
+          "label": "TUFS, §VI, そうです②",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
+          "scope": "Contrasts hearsay そうです with appearance そう."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/そうだ.v2.en.md",
+      "ruleID": "grammar.ja.souda.appearance",
+      "meaningSHA256": "04dbc6ef61e3d255ea4e45280f6ae77b79b7def5f8933dfdfbf4e072b072d5ed",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:684",
+          "label": "そう (entry 684)",
+          "url": "https://takoboto.jp/bunpo/684/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "tufs:076-appearance",
+          "label": "TUFS, §IV points 1–4, examples 15–21",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
+          "scope": "Appearance/imminent change, stem attachment, よさそう, そうな, and そうに."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ために.en.md",
+      "ruleID": "grammar.ja.tameni.purpose-reason",
+      "meaningSHA256": "d313ef50f945f19f0ad6b17e6bd83520a521026ad5328fbf44f465ff1cedc36d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1130",
+          "label": "為 (entry 1130)",
+          "url": "https://takoboto.jp/bunpo/1130/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/たら.en.md",
+      "ruleID": "grammar.ja.source.takoboto.729",
+      "meaningSHA256": "e5146ab629f2b1031d499e6f5683a67abd4563c2fc832c20ce6c0388cd3ba4ae",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:729",
+          "label": "たら (entry 729)",
+          "url": "https://takoboto.jp/bunpo/729/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/たり する　form.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1100",
+      "meaningSHA256": "60bd87cfc75debeaad6f995138319f1ecd1038b72f49958e6b6c3f145bc91a09",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1100",
+          "label": "たり する　form (entry 1100)",
+          "url": "https://takoboto.jp/bunpo/1100/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/だけでなく～も.en.md",
+      "ruleID": "grammar.ja.dakedenaku.nominal-addition",
+      "meaningSHA256": "fbf39e50d4442cac4d05379d972a6c131d42798496516a38fae160a4c3e1ae44",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "jpf:BMA00003",
+          "label": "Japan Foundation, 例文 6–9 and 先生へ",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BMA00003/ja/render.do",
+          "scope": "Additive だけでなく…も with nouns, actions, and descriptions."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/つい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.947",
+      "meaningSHA256": "9d05469b270249cb4cf04fad749699de85c0fba8139cf971886d7c4a474ec463",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:947",
+          "label": "つい (entry 947)",
+          "url": "https://takoboto.jp/bunpo/947/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ている.en.md",
+      "ruleID": "grammar.ja.teiru.aspect",
+      "meaningSHA256": "88504a9c6e856ff95e4f6b924595aef35cf8030a4a9cb3f19c21375d3c481163",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:783",
+          "label": "て形+いる (て居る) (entry 783)",
+          "url": "https://takoboto.jp/bunpo/783/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/てから.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1269",
+      "meaningSHA256": "b2e9250bd03cb18672f47070c596155c009f296d0677dfab9225d0b95c65406c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1269",
+          "label": "てから (entry 1269)",
+          "url": "https://takoboto.jp/bunpo/1269/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/てはいけない.en.md",
+      "ruleID": "grammar.ja.tewaikenai.prohibition",
+      "meaningSHA256": "6f257e181403da6c2c1ca3932199d8c3341b0f06cf96e33dc1aab05bd93a7a7c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1661",
+          "label": "て形+はいけない (ては行け無い) (entry 1661)",
+          "url": "https://takoboto.jp/bunpo/1661/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/てもいいですか.en.md",
+      "ruleID": "grammar.ja.temoiidesuka.permission",
+      "meaningSHA256": "5340a253405bf2c46029222779be28ca9fe1d358e4300abe6482af08f9bad5ae",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1723",
+          "label": "~てもいいですか (entry 1723)",
+          "url": "https://takoboto.jp/bunpo/1723/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/とみられる.en.md",
+      "ruleID": "grammar.ja.tomirareru.assessment",
+      "meaningSHA256": "d04481a9dc581443b5ea27d06113ad8cbe41e648e8552ea09adf2f62b0ecdb33",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "kotobank:640426",
+          "label": "Digital Daijisen, 見る, sense 10; sense 1 and 12(a) for contrasts",
+          "url": "https://kotobank.jp/word/%E8%A6%8B%E3%82%8B-640426",
+          "scope": "Reporting assessment pattern; sight and try readings are distinct contrasts."
+        },
+        {
+          "id": "ocha:proceedings",
+          "label": "Chon, §4.1, pp.242–243, example (7)",
+          "url": "https://teapot.lib.ocha.ac.jp/record/40839/files/p.241-245.pdf#page=2",
+          "scope": "Asahi newspaper police-assessment use of とみられる."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ないように.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1725",
+      "meaningSHA256": "7b9c39460a6626039c20a7b4fa37351bc0162bcf83d10e6c208bd01a2ab94255",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1725",
+          "label": "ないように (entry 1725)",
+          "url": "https://takoboto.jp/bunpo/1725/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ながら.en.md",
+      "ruleID": "grammar.ja.nagara.link",
+      "meaningSHA256": "1b4b862550bfe8960c07c4d95b04e942b0e04545be9ee7bbb18e34e87ba10ec4",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:707",
+          "label": "ながら (entry 707)",
+          "url": "https://takoboto.jp/bunpo/707/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/なきゃ.en.md",
+      "ruleID": "grammar.ja.nakya.negative-conditional",
+      "meaningSHA256": "b4b298c72923fb781273cd69b69c52744a70ff46d9fdba2927d60668cc37ca4a",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "ninjal:papers1801#p6",
+          "label": "NINJAL, Irie & Jin (2020), §3.2, examples (1)–(2)",
+          "url": "https://repository.ninjal.ac.jp/record/2555/files/papers1801.pdf#page=6",
+          "scope": "Attested なきゃ and なけりゃ conditional forms."
+        },
+        {
+          "id": "kci:ART002858513",
+          "label": "2022 study abstract",
+          "url": "https://www.kci.go.kr/kciportal/mobile/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002858513",
+          "scope": "Distinguishes sentence-medial negative condition from sentence-final obligation with omitted predicate."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/なくちゃ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1589",
+      "meaningSHA256": "dfdb81fb7008cb29841d3671abd53e67547575d388192d582cbb4d33e21e65aa",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1589",
+          "label": "なくちゃ (entry 1589)",
+          "url": "https://takoboto.jp/bunpo/1589/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/なければならない.en.md",
+      "ruleID": "grammar.ja.nakerebanaranai.obligation",
+      "meaningSHA256": "1a88551b364fd4591017f62184dbe55d7bc8a518693b626f173b02b7297394e1",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1709",
+          "label": "なければならない (entry 1709)",
+          "url": "https://takoboto.jp/bunpo/1709/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/なければなりません.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1772",
+      "meaningSHA256": "ba88b6ffec63a4884932350f763c7f9567467726082268a8b0c93dcb2d09e805",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1772",
+          "label": "なければなりません (entry 1772)",
+          "url": "https://takoboto.jp/bunpo/1772/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/について.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1305",
+      "meaningSHA256": "31386d3338a699d3e30c334be9a544e3e1ec78c66597d3871f4a6e3bc65e1855",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1305",
+          "label": "について (entry 1305)",
+          "url": "https://takoboto.jp/bunpo/1305/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/については.en.md",
+      "ruleID": "grammar.ja.source.takoboto.562",
+      "meaningSHA256": "ae8ef221a28b9746bde194447f2ea8c9ad7639277cded6807837b53a9d25218a",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:562",
+          "label": "については (entry 562)",
+          "url": "https://takoboto.jp/bunpo/562/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/によって.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1249",
+      "meaningSHA256": "19e278a3772cca4590e06a54e96d41bf6d742c6e133b10bc1fd416f92bbbd29b",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1249",
+          "label": "によって (entry 1249)",
+          "url": "https://takoboto.jp/bunpo/1249/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/によると.en.md",
+      "ruleID": "grammar.ja.source.takoboto.974",
+      "meaningSHA256": "60df99bd852ea732b70bbf40b4cffe47e7f9b39ad31118e02ee23e6a0fff0d98",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:974",
+          "label": "によると (entry 974)",
+          "url": "https://takoboto.jp/bunpo/974/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/に対して.en.md",
+      "ruleID": "grammar.ja.source.takoboto.522",
+      "meaningSHA256": "56879074b2b025139292947a32a3928e0adc4da263b31dd53a6b9cfb04c210a8",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:522",
+          "label": "に対して (entry 522)",
+          "url": "https://takoboto.jp/bunpo/522/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/に関して.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1584",
+      "meaningSHA256": "1df3c0932836d3c536595eea599307d9dcb9e5b61988b56dbb3225d01b2d8732",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1584",
+          "label": "に関して (entry 1584)",
+          "url": "https://takoboto.jp/bunpo/1584/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/は.en.md",
+      "ruleID": "grammar.ja.ha.topic",
+      "meaningSHA256": "780ce35467917165e8a87edd7fb58687639758edacfdd3e121e654b3d6d05170",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:753",
+          "label": "〜は (entry 753)",
+          "url": "https://takoboto.jp/bunpo/753/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        },
+        {
+          "id": "wiktionary:ja-ha-topic",
+          "label": "Wiktionary は (revision 92724747, selected definition)",
+          "url": "https://en.wiktionary.org/w/index.php?title=は&oldid=92724747",
+          "scope": "The exact reviewed definition selected by this page’s registry binding."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ば～ほど.en.md",
+      "ruleID": "grammar.ja.bahodo.repeated-verb",
+      "meaningSHA256": "04d59672818496193f02cef97738b7aca9151e88212130a7ba1790d9ac7ec445",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:977",
+          "label": "ば〜ほど (entry 977)",
+          "url": "https://takoboto.jp/bunpo/977/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/までに.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1737",
+      "meaningSHA256": "7dde3616284fe15dbe2f75582ced6df50756ddde1aa6d03d610b45ad72a06207",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1737",
+          "label": "までに (entry 1737)",
+          "url": "https://takoboto.jp/bunpo/1737/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/まま.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1621",
+      "meaningSHA256": "f985e3bbd191f186734ec5016181d5d16c4ca144f7e23772701ea0fcfb3d0ba2",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1621",
+          "label": "まま (entry 1621)",
+          "url": "https://takoboto.jp/bunpo/1621/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ような気がする.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1540",
+      "meaningSHA256": "e7624453e5db64c1a979469ffdcd7f28d4c56e45ffe466bf0abb44906e8f846d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1540",
+          "label": "ような気がする (entry 1540)",
+          "url": "https://takoboto.jp/bunpo/1540/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ように.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1268",
+      "meaningSHA256": "b7961dd0a22568436c2f853933ab73983bcd95e503bf64c534754b92ff8ffa34",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1268",
+          "label": "ように (entry 1268)",
+          "url": "https://takoboto.jp/bunpo/1268/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ようにする.en.md",
+      "ruleID": "grammar.ja.source.takoboto.761",
+      "meaningSHA256": "b0e5c800764cc7014f55235c00f50503ed588d1cb49741a994ac9f9b430c94d9",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:761",
+          "label": "ようにする (entry 761)",
+          "url": "https://takoboto.jp/bunpo/761/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ようになる.en.md",
+      "ruleID": "grammar.ja.youninaru.change",
+      "meaningSHA256": "135fa12e7568ebf06e03d2b0050564a0f03a283b62f4fd1e45e7652ae0d71b83",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1504",
+          "label": "ようになる (entry 1504)",
+          "url": "https://takoboto.jp/bunpo/1504/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/ように言う.en.md",
+      "ruleID": "grammar.ja.source.takoboto.759",
+      "meaningSHA256": "44d52a192978f2ed6fd3460175cfffb63c154614e1ef318dd536bb4ed32bae27",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:759",
+          "label": "ように言う (entry 759)",
+          "url": "https://takoboto.jp/bunpo/759/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/れる・られる.en.md",
+      "ruleID": "grammar.ja.rerurareru.suffix",
+      "meaningSHA256": "0925f4822f8380cddce77d018d529c2984d7ef759bfc3c455a6c722f379338d5",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "kotobank:656590",
+          "label": "Digital Daijisen, られる, 助動詞 senses 1–4",
+          "url": "https://kotobank.jp/word/られる-656590",
+          "scope": "Passive, potential, spontaneous, and honorific readings."
+        },
+        {
+          "id": "kotobank:661976",
+          "label": "Digital Daijisen, れる, 助動詞 senses 1–4",
+          "url": "https://kotobank.jp/word/れる-661976",
+          "scope": "Passive, potential, spontaneous, and honorific readings."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/条件形.en.md",
+      "ruleID": "grammar.ja.source.takoboto.732",
+      "meaningSHA256": "9dd8aebdd3756f35d7ac6eb7cf6740d7609400927b6a8c6d0237342915ca6c6d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:732",
+          "label": "条件形 (entry 732)",
+          "url": "https://takoboto.jp/bunpo/732/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    },
+    {
+      "path": "grammar-ja/次第.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1309",
+      "meaningSHA256": "1ab518cc2b5274bdb3e2c23fb4c2d3e990743ab35cdb77a03127eb767c9ec7a2",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1309",
+          "label": "次第 (entry 1309)",
+          "url": "https://takoboto.jp/bunpo/1309/",
+          "scope": "Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support."
+        }
+      ],
+      "uncovered": "Claim-level corroboration is incomplete for detailed English nuance, register statements, and example wording/readings. Example origins and translations are unrecorded; citation scopes do not amount to exhaustive verification."
+    }
+  ]
+}
