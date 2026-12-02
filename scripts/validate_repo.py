@@ -12,6 +12,13 @@ def main() -> int:
     except ValueError as error:
         print(f"::error::{error}")
         return 1
+    from validate_meaning_evidence import validate as validate_meaning_evidence
+
+    errors = validate_meaning_evidence()
+    if errors:
+        for error in errors:
+            print(f"::error::{error}")
+        return 1
     return 0
 
 
