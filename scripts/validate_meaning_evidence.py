@@ -1,26 +1,146 @@
 #!/usr/bin/env python3
-"""Check source links and review-state coverage for English Meaning sections."""
+"""Validate scoped citations and review state for authored Meaning sections."""
 from __future__ import annotations
 
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 
-from content import ROOT
+from markdown_it import MarkdownIt
+
+from content import ROOT, entry_identity, load_yaml, parse_markdown_sections, web_url
 
 MANIFEST = ROOT / "docs/meaning-evidence.json"
-DISCLAIMER = (
-    "The source/origin of individual Japanese examples and English translations "
-    "is not recorded here. Do not label them original, quoted, or source-translated "
-    "without separate verification."
-)
 
 
-def meaning_section(text: str) -> str | None:
-    match = re.search(r"(?ms)^## Meaning\s*\n(.*?)(?=^## |\Z)", text)
-    return match.group(1).strip() if match else None
+def canonical_url(value: str) -> str:
+    parsed = urlsplit(value)
+    path = quote(unquote(parsed.path), safe="/%:@-._~!$&'()*+,;=")
+    query = urlencode(sorted(parse_qsl(parsed.query, keep_blank_values=True)), doseq=True, quote_via=quote)
+    return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), path, query, parsed.fragment))
+
+
+def markdown_links(markdown: str) -> set[str]:
+    """Return actual CommonMark links, excluding code spans and fenced blocks."""
+    links = set()
+    for token in MarkdownIt("commonmark").parse(markdown):
+        if token.type != "inline":
+            continue
+        for child in token.children or []:
+            if child.type == "link_open":
+                url = child.attrGet("href")
+                if url:
+                    links.add(canonical_url(url))
+    return links
+
+
+def markdown_text(markdown: str) -> str:
+    """Collect readable Markdown text while omitting code and link destinations."""
+    pieces = []
+    for token in MarkdownIt("commonmark").parse(markdown):
+        if token.type != "inline":
+            continue
+        for child in token.children or []:
+            if child.type in {"text", "softbreak", "hardbreak"}:
+                pieces.append(child.content)
+    return " ".join(pieces)
+
+
+def registered_url(reference: dict) -> str | None:
+    if reference.get("sourceID") == "wiktionary":
+        return (
+            "https://en.wiktionary.org/w/index.php?title="
+            + reference["pageTitle"].replace(" ", "_")
+            + "&oldid="
+            + str(reference["revision"])
+        )
+    return reference.get("sourceURL")
+
+
+def validate_record(
+    relative: str,
+    meaning: str,
+    record: dict,
+    yaml_rule_id: str,
+    bound_ids: set[str],
+    reference_ids: dict[str, dict],
+) -> list[str]:
+    errors = []
+    if record.get("ruleID") != yaml_rule_id:
+        errors.append(f"{relative}: inventory ruleID does not match its filename-bound YAML entry")
+    digest = hashlib.sha256(meaning.encode("utf-8")).hexdigest()
+    if record.get("meaningSHA256") != digest:
+        errors.append(f"{relative}: Meaning changed; review evidence and update its inventory hash")
+    if record.get("status") not in {"partial", "verified"}:
+        errors.append(f"{relative}: evidence status must be partial or verified")
+    if record.get("status") == "partial" and not record.get("uncovered"):
+        errors.append(f"{relative}: partial evidence must describe its uncovered claims")
+    if not record.get("exampleProvenance"):
+        errors.append(f"{relative}: example provenance state must be recorded")
+
+    sources = record.get("sources")
+    if not isinstance(sources, list) or not sources:
+        return errors + [f"{relative}: at least one scoped source is required"]
+
+    source_urls = set()
+    source_ids = set()
+    links = markdown_links(meaning)
+    prose = markdown_text(meaning)
+    for source in sources:
+        source_id = source.get("id")
+        url = source.get("url")
+        scope = source.get("scope")
+        label = source.get("label")
+        kind = source.get("kind")
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (source_id, url, scope, label, kind)
+        ):
+            errors.append(f"{relative}: source records need id, kind, label, URL, and scope")
+            continue
+        if not web_url(url):
+            errors.append(f"{relative}: source URL must be a safe HTTP(S) URL: {source_id}")
+        if source_id in source_ids:
+            errors.append(f"{relative}: duplicate source record {source_id}")
+        source_ids.add(source_id)
+        canonical = canonical_url(url)
+        source_urls.add(canonical)
+        if canonical not in links:
+            errors.append(f"{relative}: source URL is not a Markdown link in Meaning: {source_id}")
+        if scope not in prose:
+            errors.append(f"{relative}: source scope is not readable beside its citation: {source_id}")
+
+        reference = reference_ids.get(source_id)
+        if kind == "bound":
+            if source_id not in bound_ids or reference is None:
+                errors.append(f"{relative}: source is marked bound but not bound to this ruleID: {source_id}")
+            else:
+                expected = registered_url(reference)
+                if not expected:
+                    errors.append(f"{relative}: bound source has no resolvable registered URL: {source_id}")
+                elif canonical_url(expected) != canonical:
+                    errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
+        elif kind == "registry-reference":
+            if reference is None:
+                errors.append(f"{relative}: registry reference does not resolve: {source_id}")
+            elif registered_url(reference) and canonical_url(registered_url(reference)) != canonical:
+                errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
+            if source_id in bound_ids:
+                errors.append(f"{relative}: bound source is mislabeled as an additional registry reference: {source_id}")
+        elif kind == "independent":
+            if reference is not None:
+                errors.append(f"{relative}: registry-backed source is mislabeled independent: {source_id}")
+        else:
+            errors.append(f"{relative}: unknown source kind {kind!r}")
+
+    missing_bound = bound_ids - source_ids
+    for source_id in sorted(missing_bound):
+        errors.append(f"{relative}: bound reference is missing from the evidence notes: {source_id}")
+    for url in sorted(links - source_urls):
+        errors.append(f"{relative}: linked source URL is absent from evidence inventory: {url}")
+    return errors
 
 
 def validate(
@@ -33,6 +153,11 @@ def validate(
     )
     registry = json.loads((root / "references/registry.json").read_text(encoding="utf-8"))
     reference_ids = {item["id"]: item for item in registry["references"]}
+    bindings = {
+        item["ruleID"]: set(item["references"])
+        for item in registry["bindings"]
+        if item["readerLanguage"] == "en"
+    }
     errors: list[str] = []
     if manifest.get("schemaVersion") != 1:
         errors.append("meaning evidence inventory must use schemaVersion 1")
@@ -51,58 +176,41 @@ def validate(
     current: set[str] = set()
     for path in sorted((root / "grammar-ja").glob("*.en.md")):
         text = path.read_text(encoding="utf-8")
-        section = meaning_section(text)
-        if section is None:
-            continue
         relative = path.relative_to(root).as_posix()
+        try:
+            headword, _variant = entry_identity(path.name[:-6])
+            sections = parse_markdown_sections(text, headword, relative)
+        except ValueError as error:
+            errors.append(str(error))
+            continue
+        meaning = sections.get("Meaning")
+        if meaning is None:
+            continue
         current.add(relative)
         record = indexed.get(relative)
         if record is None:
             errors.append(f"{relative}: missing evidence inventory record")
             continue
-        digest = hashlib.sha256(section.encode("utf-8")).hexdigest()
-        if record.get("meaningSHA256") != digest:
-            errors.append(f"{relative}: Meaning changed; review evidence and update its inventory hash")
-        if record.get("status") not in {"partial", "verified"}:
-            errors.append(f"{relative}: evidence status must be partial or verified")
-        if record.get("status") == "partial" and not record.get("uncovered"):
-            errors.append(f"{relative}: partial evidence must describe its uncovered claims")
-        sources = record.get("sources")
-        if not isinstance(sources, list) or not sources:
-            errors.append(f"{relative}: at least one scoped source is required")
+        yaml_path = path.with_name(path.name[:-6] + ".yaml")
+        try:
+            yaml_data = load_yaml(yaml_path.read_text(encoding="utf-8"), yaml_path)
+        except (OSError, ValueError) as error:
+            errors.append(f"{relative}: could not load bound YAML entry: {error}")
             continue
-        if DISCLAIMER not in section:
-            errors.append(f"{relative}: missing example-origin disclosure")
-        links = set(re.findall(r"\]\((https?://[^)]+)\)", section))
-        for source in sources:
-            source_id = source.get("id")
-            url = source.get("url")
-            scope = source.get("scope")
-            label = source.get("label")
-            if not all(isinstance(value, str) and value.strip() for value in (source_id, url, scope, label)):
-                errors.append(f"{relative}: source records need id, label, URL, and scope")
-                continue
-            if url not in links:
-                errors.append(f"{relative}: source URL is not linked in Meaning: {source_id}")
-            if scope not in section:
-                errors.append(f"{relative}: source scope is not shown beside its citation: {source_id}")
-            reference = reference_ids.get(source_id)
-            if reference:
-                registered_url = reference.get("sourceURL")
-                if reference.get("sourceID") == "wiktionary":
-                    registered_url = (
-                        "https://en.wiktionary.org/w/index.php?title="
-                        + reference["pageTitle"].replace(" ", "_")
-                        + "&oldid="
-                        + str(reference["revision"])
-                    )
-                if registered_url and url != registered_url:
-                    errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
+        rule_id = yaml_data.get("ruleID")
+        errors.extend(
+            validate_record(
+                relative,
+                meaning,
+                record,
+                rule_id,
+                bindings.get(rule_id, set()),
+                reference_ids,
+            )
+        )
 
     for path in sorted(set(indexed) - current):
         errors.append(f"{path}: stale evidence inventory record; no English Meaning section")
-    if len(current) != 50:
-        errors.append(f"expected 50 English Meaning sections, found {len(current)}")
     return errors
 
 
@@ -116,7 +224,7 @@ def main() -> int:
         for error in errors:
             print(f"::error::{error}")
         return 1
-    print("Validated scoped source links and evidence review state for 50 English Meaning sections.")
+    print("Validated scoped citations and review state for all English Meaning sections.")
     return 0
 
 
