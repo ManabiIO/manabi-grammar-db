@@ -22,35 +22,35 @@
     {
       "path": "grammar-ja/〜と.en.md",
       "ruleID": "grammar.ja.source.takoboto.1368",
-      "meaningSHA256": "742db647ecfe5a862c7c239f45da700ea6469c9be710e90b9987ad8aa885e80c",
+      "meaningSHA256": "497abee655ec066712290b85ac04c7847426d9627f2be4d0dc7de619c5526f8b",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1368",
           "label": "〜と (entry 1368)",
           "url": "https://takoboto.jp/bunpo/1368/",
-          "scope": "The entry's bound gloss supports the conditional meaning and noun + だと formation.",
+          "scope": "the Japanese rain sentence above with its English translation.",
           "kind": "bound"
         },
         {
           "id": "tufs:083",
-          "label": "TUFS, 条件 §2–3, examples (1), (5)–(9), and §9, examples (16)–(17)",
+          "label": "TUFS, 条件 §2 (7)–(9), §3, and §9 (16)–(17)",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html",
-          "scope": "Regular/resultative and sequential conditionals, attachment and nonpast restrictions, and the description of polite form as very formal.",
+          "scope": "§2 (7)–(9) demonstrates adjective/noun + だ + と conditions; §3 specifies plain-form nonpast predicates and excludes た形; §9 (16)–(17) illustrates sequential conditions and results. TUFS describes the polite form as very formal in §3.",
           "kind": "independent"
         },
         {
           "id": "tufs:053",
           "label": "TUFS, 格助詞 §X.1 (8) and §X.4 (112)–(113)",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
-          "scope": "Quoted content followed by と, and と joining listed nouns.",
+          "scope": "§X.1 (8) lists nouns; §X.4 (112)–(113) marks quoted speech and thought.",
           "kind": "independent"
         },
         {
           "id": "nakajima:2019-19",
           "label": "Nakajima, §2.4, table 2-4, examples 38–39, pp. 27–28",
           "url": "https://gendainihongo.sakura.ne.jp/gendainihongo/wp-content/uploads/2019/04/19%E5%8F%B7%EF%BC%8F%E8%87%AA%E7%84%B6%E8%AB%87%E8%A9%B1%E3%81%AB%E7%8F%BE%E3%82%8F%E3%82%8C%E3%82%8B%E3%80%8C%E3%81%A8%E3%80%8D%E3%80%8C%E3%81%AF%E3%82%99%E3%80%8D%E3%81%9F%E3%82%89%E3%80%8D%E3%80%8C%E3%81%AA%E3%82%89%E3%80%8D%E2%80%95%E6%9D%A1%E4%BB%B6%E6%8E%A5%E7%B6%9A%E7%94%A8%E6%B3%95%E3%81%AE%E3%81%82%E3%82%89%E3%81%9F%E3%81%BE%E3%82%8A%E5%BA%A6%E2%80%95.pdf#page=14",
-          "scope": "these examples attest forms in that context, not their frequency.",
+          "scope": "these show forms in that setting, not their frequency.",
           "kind": "independent"
         },
         {
@@ -59,10 +59,17 @@
           "url": "https://kokkai.ndl.go.jp/api/speech?speechID=119313950X01720170511_045&recordPacking=json",
           "scope": "One attestation of ませんと before 支障が出る.",
           "kind": "independent"
+        },
+        {
+          "id": "creativecommons:by-sa-2.0",
+          "label": "Creative Commons Attribution-ShareAlike 2.0",
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "scope": "The Takoboto/JGram phrase is licensed under the",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The sources attest the listed conditional, quotation, noun-listing, and polite forms within their cited scopes. They do not establish frequency for polite forms, generalize the single ませんと attestation, or establish the provenance or translations of the other page examples.",
-      "exampleProvenance": "The Takoboto phrase #181 example is attributed to Amatuka and the entry content is CC BY-SA 2.0; sentence-level origins of the other examples on this page remain unknown."
+      "uncovered": "The sources support the cited conditional, quotation, noun-listing, and polite forms only within their stated scopes. They do not establish frequency for the polite forms, generalize the single ませんと attestation, or establish the origins of the other page examples.",
+      "exampleProvenance": "Takoboto phrase #181, by Amatuka, supplies the quoted rain sentence and English translation under CC BY-SA 2.0. The origins of the other examples on this page remain unknown."
     },
     {
       "path": "grammar-ja/〜に.en.md",
