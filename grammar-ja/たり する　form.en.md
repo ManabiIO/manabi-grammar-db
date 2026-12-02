@@ -8,6 +8,4 @@ Examples can be verbs, adjectives, negative expressions, or nominal states. The 
 
 ### Source notes
 
-- [たり する　form (entry 1100)](https://takoboto.jp/bunpo/1100/) — Mapped Takoboto grammar entry; the registry retains no narrower passage selector, so check the entry itself against each nearby claim. This is a source lead, not exhaustive support.
-
-The source/origin of individual Japanese examples and English translations is not recorded here. Do not label them original, quoted, or source-translated without separate verification.
+- [たり する　form (entry 1100)](https://takoboto.jp/bunpo/1100/) — Entry 1100, Meaning gloss/example: たり lists representative actions rather than an exhaustive sequence.
