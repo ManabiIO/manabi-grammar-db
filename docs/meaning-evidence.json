@@ -22,19 +22,47 @@
     {
       "path": "grammar-ja/〜と.en.md",
       "ruleID": "grammar.ja.source.takoboto.1368",
-      "meaningSHA256": "2427b2aacf76ab9c9c97ed31017be8b853c6be72f891acaba26f7d1a35757343",
+      "meaningSHA256": "742db647ecfe5a862c7c239f45da700ea6469c9be710e90b9987ad8aa885e80c",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1368",
           "label": "〜と (entry 1368)",
           "url": "https://takoboto.jp/bunpo/1368/",
-          "scope": "Entry 1368, Meaning gloss and verb/noun formations: と introduces a condition and the event/result that follows.",
+          "scope": "The entry's bound gloss supports the conditional meaning and noun + だと formation.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:083",
+          "label": "TUFS, 条件 §2–3, examples (1), (5)–(9), and §9, examples (16)–(17)",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html",
+          "scope": "Regular/resultative and sequential conditionals, attachment and nonpast restrictions, and the description of polite form as very formal.",
+          "kind": "independent"
+        },
+        {
+          "id": "tufs:053",
+          "label": "TUFS, 格助詞 §X.1 (8) and §X.4 (112)–(113)",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
+          "scope": "Quoted content followed by と, and と joining listed nouns.",
+          "kind": "independent"
+        },
+        {
+          "id": "nakajima:2019-19",
+          "label": "Nakajima, §2.4, table 2-4, examples 38–39, pp. 27–28",
+          "url": "https://gendainihongo.sakura.ne.jp/gendainihongo/wp-content/uploads/2019/04/19%E5%8F%B7%EF%BC%8F%E8%87%AA%E7%84%B6%E8%AB%87%E8%A9%B1%E3%81%AB%E7%8F%BE%E3%82%8F%E3%82%8C%E3%82%8B%E3%80%8C%E3%81%A8%E3%80%8D%E3%80%8C%E3%81%AF%E3%82%99%E3%80%8D%E3%81%9F%E3%82%89%E3%80%8D%E3%80%8C%E3%81%AA%E3%82%89%E3%80%8D%E2%80%95%E6%9D%A1%E4%BB%B6%E6%8E%A5%E7%B6%9A%E7%94%A8%E6%B3%95%E3%81%AE%E3%81%82%E3%82%89%E3%81%9F%E3%81%BE%E3%82%8A%E5%BA%A6%E2%80%95.pdf#page=14",
+          "scope": "these examples attest forms in that context, not their frequency.",
+          "kind": "independent"
+        },
+        {
+          "id": "kokkai:119313950X01720170511_045",
+          "label": "Official Diet record, Fujita, 2017-05-11, Foreign Affairs and Defense Committee, speech 45",
+          "url": "https://kokkai.ndl.go.jp/api/speech?speechID=119313950X01720170511_045&recordPacking=json",
+          "scope": "One attestation of ませんと before 支障が出る.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "Only the conditional use is covered by the bound reference. The quotation と, noun-joining と, polite ですと, adjective attachment, and authored translations need separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The sources attest the listed conditional, quotation, noun-listing, and polite forms within their cited scopes. They do not establish frequency for polite forms, generalize the single ませんと attestation, or establish the provenance or translations of the other page examples.",
+      "exampleProvenance": "The Takoboto phrase #181 example is attributed to Amatuka and the entry content is CC BY-SA 2.0; sentence-level origins of the other examples on this page remain unknown."
     },
     {
       "path": "grammar-ja/〜に.en.md",
