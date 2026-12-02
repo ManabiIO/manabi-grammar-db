@@ -9016,7 +9016,7 @@
     },
     {
       "ruleID": "grammar.ja.source.takoboto.574",
-      "ruleVersion": 15,
+      "ruleVersion": 17,
       "readerLanguage": "en",
       "references": [
         "takoboto:574"
@@ -9448,7 +9448,7 @@
     },
     {
       "ruleID": "grammar.ja.source.takoboto.725",
-      "ruleVersion": 5,
+      "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
         "takoboto:725"
