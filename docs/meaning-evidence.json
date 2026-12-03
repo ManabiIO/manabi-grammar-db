@@ -204,7 +204,7 @@
     {
       "path": "grammar-ja/が.en.md",
       "ruleID": "grammar.ja.ga.subject",
-      "meaningSHA256": "c0349fff69329778f895643b14fa796597a2724407b884fff286bff84691e593",
+      "meaningSHA256": "e4b838a6dce0aae77f2515579436ed36afc6d5fa8818b50be39ad4e1ef77c975",
       "status": "partial",
       "sources": [
         {
@@ -237,20 +237,20 @@
         }
       ],
       "uncovered": "The cited sources establish subject marking and the identifying use described here. They do not cover the full range of が constructions or the separate clause-linking use.",
-      "exampleProvenance": "Canonical YAML example 雨が降っている。 / It is raining. is the direct-link Tatoeba pair: Japanese native sentence 5212, normalized occurrence sent_24c2410e9f3c23b749e12fb5bcc2cc7b, credited exactly “Tatoeba contributors, sentence 5212 (current owner: bunbuku)” at https://tatoeba.org/en/sentences/show/5212; English native sentence 1862, normalized translation tr_6e59df47eccd14775a059c62341e1b54, credited exactly “Tatoeba contributors, sentence 1862 (current owner: CK)” at https://tatoeba.org/en/sentences/show/1862. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000000.jsonl line 486, SHA-256 5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing YAML examples 太郎が学校に行く。 / Taro goes to school. and 「始める」が条件だ。 are unknown or unassigned; their English translations are editorial glosses.",
+      "exampleProvenance": "Canonical example 雨が降っている。 / It is raining. is the direct-link Tatoeba pair: Japanese native sentence 5212, normalized occurrence sent_24c2410e9f3c23b749e12fb5bcc2cc7b, credited exactly “Tatoeba contributors, sentence 5212 (current owner: bunbuku)” at https://tatoeba.org/en/sentences/show/5212; English native sentence 1862, normalized translation tr_6e59df47eccd14775a059c62341e1b54, credited exactly “Tatoeba contributors, sentence 1862 (current owner: CK)” at https://tatoeba.org/en/sentences/show/1862. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000000.jsonl line 486, SHA-256 5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 太郎が学校に行く。 and 「始める」が条件だ。 are unknown or unassigned.",
       "exampleAttributions": [
         {
           "id": "tatoeba:ja-sentence-5212",
           "label": "Tatoeba Japanese sentence 5212",
           "url": "https://tatoeba.org/en/sentences/show/5212",
-          "scope": "Japanese sentence 5212 is credited to bunbuku",
+          "scope": "Japanese sentence 5212 (current owner: bunbuku",
           "kind": "attribution"
         },
         {
           "id": "tatoeba:en-sentence-1862",
           "label": "Tatoeba English sentence 1862",
           "url": "https://tatoeba.org/en/sentences/show/1862",
-          "scope": "English sentence 1862 is credited to CK",
+          "scope": "English sentence 1862 (current owner: CK",
           "kind": "attribution"
         },
         {
@@ -842,7 +842,7 @@
     {
       "path": "grammar-ja/は.en.md",
       "ruleID": "grammar.ja.ha.topic",
-      "meaningSHA256": "d758d34b02f7f3cf402054fc6d3ea9b404e12741fbb445db606fc1c75431633d",
+      "meaningSHA256": "cf48bd1cfd4e91247ad08ca3c47a5a69607c6b531d0a81c9e818ed742d99e0ad",
       "status": "partial",
       "sources": [
         {
@@ -875,20 +875,20 @@
         }
       ],
       "uncovered": "The cited sources establish topic marking, contrastive and noncontrastive uses, and the cited object topicalization. They do not cover every nuance of は or all combinations with other particles.",
-      "exampleProvenance": "Canonical YAML example これはペンです。 / This is a pen. is the direct-link Tatoeba pair: Japanese native sentence 11600418, normalized occurrence sent_0332e9fa1b0c3a5262a410c5b94986d8, credited exactly “Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)” at https://tatoeba.org/en/sentences/show/11600418; English native sentence 55842, normalized translation tr_cdf7d114f95ce04d3715e5edc8f01acd, credited exactly “Tatoeba contributors, sentence 55842 (current owner: CK)” at https://tatoeba.org/en/sentences/show/55842. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000465.jsonl line 488, SHA-256 9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing YAML examples 寿司は美味しい。, 港には船が到着した。, and 「始める」は答えではない。 are unknown or unassigned; 港には船が到着した。 has no English translation.",
+      "exampleProvenance": "Canonical example これはペンです。 / This is a pen. is the direct-link Tatoeba pair: Japanese native sentence 11600418, normalized occurrence sent_0332e9fa1b0c3a5262a410c5b94986d8, credited exactly “Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)” at https://tatoeba.org/en/sentences/show/11600418; English native sentence 55842, normalized translation tr_cdf7d114f95ce04d3715e5edc8f01acd, credited exactly “Tatoeba contributors, sentence 55842 (current owner: CK)” at https://tatoeba.org/en/sentences/show/55842. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000465.jsonl line 488, SHA-256 9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 寿司は美味しい。, 港には船が到着した。, and 「始める」は答えではない。 are unknown or unassigned.",
       "exampleAttributions": [
         {
           "id": "tatoeba:ja-sentence-11600418",
           "label": "Tatoeba Japanese sentence 11600418",
           "url": "https://tatoeba.org/en/sentences/show/11600418",
-          "scope": "Japanese sentence 11600418 is credited to KK_kaku_",
+          "scope": "Japanese sentence 11600418 (current owner: KK_kaku_",
           "kind": "attribution"
         },
         {
           "id": "tatoeba:en-sentence-55842",
           "label": "Tatoeba English sentence 55842",
           "url": "https://tatoeba.org/en/sentences/show/55842",
-          "scope": "English sentence 55842 is credited to CK",
+          "scope": "English sentence 55842 (current owner: CK",
           "kind": "attribution"
         },
         {
