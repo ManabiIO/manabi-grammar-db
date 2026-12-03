@@ -157,6 +157,11 @@ class MeaningEvidenceTests(unittest.TestCase):
             provenance = records[path]["exampleProvenance"]
             self.assertIn(sentence, provenance, path)
             self.assertIn(translation, provenance, path)
+            self.assertIn("unknown or unassigned", provenance, path)
+            self.assertFalse(
+                any(source["id"].startswith("tatoeba:") for source in records[path]["sources"]),
+                path,
+            )
             for marker in evidence_markers:
                 self.assertIn(marker, provenance, path)
 

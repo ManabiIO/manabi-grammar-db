@@ -83,6 +83,10 @@ def validate_record(
     sources = record.get("sources")
     if not isinstance(sources, list) or not sources:
         return errors + [f"{relative}: at least one scoped source is required"]
+    attributions = record.get("exampleAttributions", [])
+    if not isinstance(attributions, list):
+        errors.append(f"{relative}: exampleAttributions must be a list")
+        attributions = []
 
     source_urls = set()
     source_ids = set()
@@ -134,6 +138,31 @@ def validate_record(
                 errors.append(f"{relative}: registry-backed source is mislabeled independent: {source_id}")
         else:
             errors.append(f"{relative}: unknown source kind {kind!r}")
+
+    for attribution in attributions:
+        attribution_id = attribution.get("id")
+        url = attribution.get("url")
+        scope = attribution.get("scope")
+        label = attribution.get("label")
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (attribution_id, url, scope, label)
+        ):
+            errors.append(f"{relative}: example attribution records need id, label, URL, and scope")
+            continue
+        if attribution.get("kind") != "attribution":
+            errors.append(f"{relative}: example attribution must use kind 'attribution': {attribution_id}")
+        if attribution_id in source_ids:
+            errors.append(f"{relative}: duplicate source or attribution record {attribution_id}")
+        source_ids.add(attribution_id)
+        if not web_url(url):
+            errors.append(f"{relative}: attribution URL must be a safe HTTP(S) URL: {attribution_id}")
+        canonical = canonical_url(url)
+        source_urls.add(canonical)
+        if canonical not in links:
+            errors.append(f"{relative}: attribution URL is not a Markdown link in Meaning: {attribution_id}")
+        if scope not in prose:
+            errors.append(f"{relative}: attribution scope is not readable beside its citation: {attribution_id}")
 
     missing_bound = bound_ids - source_ids
     for source_id in sorted(missing_bound):
