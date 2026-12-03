@@ -22,7 +22,7 @@
     {
       "path": "grammar-ja/〜と.en.md",
       "ruleID": "grammar.ja.source.takoboto.1368",
-      "meaningSHA256": "497abee655ec066712290b85ac04c7847426d9627f2be4d0dc7de619c5526f8b",
+      "meaningSHA256": "b2f318bffcfbbba6e76a29f51e64800ce58083b0fa5acf28d1bf84f36b4f1241",
       "status": "partial",
       "sources": [
         {
@@ -36,7 +36,7 @@
           "id": "tufs:083",
           "label": "TUFS, 条件 §2 (7)–(9), §3, and §9 (16)–(17)",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html",
-          "scope": "§2 (7)–(9) demonstrates adjective/noun + だ + と conditions; §3 specifies plain-form nonpast predicates and excludes た形; §9 (16)–(17) illustrates sequential conditions and results. TUFS describes the polite form as very formal in §3.",
+          "scope": "§2 (7)–(9) demonstrates adjective/noun + だ + と conditions; §3 specifies plain-form nonpast predicates, excludes た形, and says polite forms are very polite and need not be memorized; §9 (16)–(17) illustrates sequential conditions and results.",
           "kind": "independent"
         },
         {
@@ -327,7 +327,7 @@
     {
       "path": "grammar-ja/そうだ.en.md",
       "ruleID": "grammar.ja.souda.hearsay",
-      "meaningSHA256": "aad70883535983c97f26a6dcfc76fa2898b1c1d7bd8a1cfe0e4fd02e2164f721",
+      "meaningSHA256": "6feed80c3db43d4be3233b18c627cf0b32f147d0315272bb2c9f5ea8b0f9d90e",
       "status": "partial",
       "sources": [
         {
@@ -341,17 +341,17 @@
           "id": "tufs:076-hearsay",
           "label": "TUFS, §VI, そうです②",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
-          "scope": "Contrasts hearsay そうです with appearance そう.",
+          "scope": "§VI.1 defines hearsay as information learned by hearing or reading and gives examples 29–30; §VI.2 specifies plain-form verbs and い-adjectives, with だ after nouns and な-adjectives. §§IV.1–3 distinguish appearance そう from this hearsay construction.",
           "kind": "independent"
         }
       ],
-      "uncovered": "The linked entry supports hearsay. The noun/な-adjective だ form, standalone agreement reading, and contrast with appearance そう need source-level confirmation.",
+      "uncovered": "The separate standalone reply reading (“That’s right”) is not this reported-information construction and remains outside the scope of these cited sources.",
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
       "path": "grammar-ja/そうだ.v2.en.md",
       "ruleID": "grammar.ja.souda.appearance",
-      "meaningSHA256": "7288c371dbbe9203894c6969a3955f215dedbbfad4b131114e28949860242116",
+      "meaningSHA256": "569c22e08aaea92c97ac4a4d0bd3894520d5d94a9c6ee8bb517c626ac60f96f4",
       "status": "partial",
       "sources": [
         {
@@ -365,11 +365,11 @@
           "id": "tufs:076-appearance",
           "label": "TUFS, §IV points 1–4, examples 15–21",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
-          "scope": "Appearance/imminent change, stem attachment, よさそう, そうな, and そうに.",
+          "scope": "§IV.1 (examples 15–17) explains appearance inferred from an external impression; §IV.2 (examples 18–19) uses verbs of movement or change for signs that the movement or change is likely; §IV.3 gives stem attachment and the よさそう exception; §IV.4 (examples 20–21) gives そうな and そうに.",
           "kind": "independent"
         }
       ],
-      "uncovered": "The bound entry and TUFS appearance section support stem attachment, appearance, よさそう, そうな and そうに. The likelihood nuance and full contrast with hearsay remain unverified.",
+      "uncovered": "The cited TUFS section supports the appearance, likely-change, and attachment claims above. Origins for any separately authored page examples remain unknown or unassigned.",
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
@@ -460,7 +460,7 @@
     {
       "path": "grammar-ja/ている.en.md",
       "ruleID": "grammar.ja.teiru.aspect",
-      "meaningSHA256": "6704d343dd723e6ceeae565a16f9c69b5e045a1dc9711086a142946cae75af0b",
+      "meaningSHA256": "d85a637e7f3d4b7eccc165f48901ffe9394306e903ca7ee0683689ce13deb810",
       "status": "partial",
       "sources": [
         {
@@ -469,10 +469,31 @@
           "url": "https://takoboto.jp/bunpo/783/",
           "scope": "Entry 783, Meaning gloss/example: ている covers continuing states, experience, repeated events, and an ongoing action.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:044",
+          "label": "TUFS, Vています（進行）／Vていません, points 1–2, examples 1–3",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/044.html",
+          "scope": "Point 1 covers an ongoing action and polite, past, and negative forms; point 2 limits this progressive reading to verbs that can be observed mid-action.",
+          "kind": "independent"
+        },
+        {
+          "id": "tufs:045",
+          "label": "TUFS, Vています（状態）, points 2–5, examples 1–6",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/045.html",
+          "scope": "Examples 1–2 show result states, example 4 a repeated action, and examples 5–6 past experience and a record whose effect remains relevant.",
+          "kind": "independent"
+        },
+        {
+          "id": "tae-kim:teform",
+          "label": "Tae Kim’s Guide to Learning Japanese, “Other uses of the te-form,” examples 4–6",
+          "url": "https://guidetojapanese.org/learn/grammar/teform",
+          "scope": "Notes conversational omission of い in ている and illustrates abbreviated forms in examples 4–6; it does not attest contracted past forms.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "Takoboto’s selected meaning covers ongoing/state, experience, and repeated uses. The finer result-state distinction, polite/past/negative forms, and colloquial contractions need separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "These sources do not establish contracted past forms. Existing page example origins remain unknown or unassigned.",
+      "exampleProvenance": "The examples paraphrased in Meaning refer to TUFS 044 examples 1–3 and TUFS 045 examples 2, 4–6. Existing authored page example origins remain unknown or unassigned."
     },
     {
       "path": "grammar-ja/てから.en.md",
