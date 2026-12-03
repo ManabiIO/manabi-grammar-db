@@ -5,19 +5,26 @@
     {
       "path": "grammar-ja/〜しかない.en.md",
       "ruleID": "grammar.ja.source.takoboto.259",
-      "meaningSHA256": "8b4c4f6bac19302d130896e37302ba3d8b0811dbbda0d1fb83313fd31f4a7c31",
+      "meaningSHA256": "636b68600b88d7db31b3e1f0224966994cfd6b9390e25111eb6a70a52b349f67",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:259",
           "label": "〜しかない (entry 259)",
           "url": "https://takoboto.jp/bunpo/259/",
-          "scope": "Entry 259, Meaning gloss and verb-dictionary/noun formations: the only remaining option is expressed with しかない.",
+          "scope": "Entry 259, Meaning gloss and formation: it means there is no alternative and attaches to dictionary-form verbs and nouns.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:095",
+          "label": "TUFS, 副助詞 §V, example 34",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html",
+          "scope": "§V says しか excludes alternatives and requires a negative predicate; example 34 gives ジュースしかありません, where only juice is available.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The noun restriction 水しかない is not covered by the bound verb/noun formation excerpt; its translation and the interpretation that it is not an obligation need separate review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The source origins of the existing 水しかない and 待つしかない example sentences are unassigned; their English translations are editorial glosses.",
+      "exampleProvenance": "TUFS §V example 34 supplies the Japanese sentence ジュースしかありません; its English translation is editorial. The source origin of the existing 水しかない and 待つしかない examples remains unknown or unassigned; their English translations are editorial glosses."
     },
     {
       "path": "grammar-ja/〜と.en.md",
@@ -392,7 +399,7 @@
     {
       "path": "grammar-ja/たら.en.md",
       "ruleID": "grammar.ja.source.takoboto.729",
-      "meaningSHA256": "74239b9a8139df09a558ff3946e6e38de328ae8483cae7ab14d5935921a1bcd7",
+      "meaningSHA256": "dd4f7e2f35af08875f23291df5bd348e9d4e3ebb9ea165066c0e95d94c316d8c",
       "status": "partial",
       "sources": [
         {
@@ -401,10 +408,24 @@
           "url": "https://takoboto.jp/bunpo/729/",
           "scope": "Entry 729, Meaning gloss and past-form formation: たら introduces an if/when condition.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:083-conditions",
+          "label": "TUFS, 条件 §§7–9, 15, examples 3, 13–17, 25",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/083.html",
+          "scope": "§7 describes たら as a one-time hypothetical cause/result (example 3) and gives adjective and noun examples 13–15; §8 forms たら from the た-form of verbs and adjectives; §9 (examples 16–17) explains sequential events; §15 (example 25) describes discovery and notes that this discovery use of たら sounds casual.",
+          "kind": "independent"
+        },
+        {
+          "id": "kokkai:120115104X00220200310_136",
+          "label": "Official Diet record, Takase Hiromi, 2020-03-10, House of Councillors Committee on Education, Culture and Science, speech 136",
+          "url": "https://kokkai.ndl.go.jp/txt/120115104X00220200310/136",
+          "scope": "One attestation of ありませんでしたら in an official committee speech; it does not establish frequency or broad register and is not the source of the reception sentence above.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The source supports verb past-form if/when. Adjective and noun attachment, long/polite/negative forms including ませんでしたら, and the page’s translated examples need corroboration.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "TUFS supports plain た-form conditions, adjective/noun examples, sequence, and discovery, but does not document the page’s polite forms. The Diet record is one formal-speech attestation of ありませんでしたら; it does not establish frequency or general register. Other page example origins are unassigned; their English translations are editorial.",
+      "exampleProvenance": "TUFS §7 examples 3, 13–14, §9 example 17, and §15 example 25 supply Japanese examples; their English translations are editorial. The sources of other existing page examples, including the reception sentence with ませんでしたら, are unknown or unassigned. The page’s English translations of these examples are editorial. The Diet record attests ありませんでしたら but is not the source or translation provenance for that reception sentence."
     },
     {
       "path": "grammar-ja/たり する　form.en.md",
