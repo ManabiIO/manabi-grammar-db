@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from content import entry_identity, parse_markdown_sections
+from content import ROOT, entry_identity, load_yaml, parse_markdown_sections
 from validate_meaning_evidence import validate
 
 
@@ -114,6 +114,51 @@ class MeaningEvidenceTests(unittest.TestCase):
         self.record["ruleID"] = "grammar.ja.other"
         errors = validate(self.root, manifest_data=self.manifest())
         self.assertTrue(any("does not match its filename-bound YAML" in error for error in errors), errors)
+
+    def test_particle_example_provenance_matches_canonical_bilingual_examples(self):
+        manifest = json.loads((ROOT / "docs/meaning-evidence.json").read_text(encoding="utf-8"))
+        records = {item["path"]: item for item in manifest["entries"]}
+        expected = {
+            "grammar-ja/が.en.md": (
+                "雨が降っている。", "It is raining.",
+                ("sentence 5212", "sentence 1862", "sent_24c2410e9f3c23b749e12fb5bcc2cc7b",
+                 "tr_6e59df47eccd14775a059c62341e1b54", "direct-link",
+                 "Tatoeba contributors, sentence 5212 (current owner: bunbuku)",
+                 "Tatoeba contributors, sentence 1862 (current owner: CK)",
+                 "https://tatoeba.org/en/sentences/show/5212",
+                 "https://tatoeba.org/en/sentences/show/1862",
+                 "CC-BY-2.0-FR", "https://creativecommons.org/licenses/by/2.0/fr/",
+                 "33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3",
+                 "000000.jsonl line 486",
+                 "5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b"),
+            ),
+            "grammar-ja/は.en.md": (
+                "これはペンです。", "This is a pen.",
+                ("sentence 11600418", "sentence 55842", "sent_0332e9fa1b0c3a5262a410c5b94986d8",
+                 "tr_cdf7d114f95ce04d3715e5edc8f01acd", "direct-link",
+                 "Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)",
+                 "Tatoeba contributors, sentence 55842 (current owner: CK)",
+                 "https://tatoeba.org/en/sentences/show/11600418",
+                 "https://tatoeba.org/en/sentences/show/55842",
+                 "CC-BY-2.0-FR", "https://creativecommons.org/licenses/by/2.0/fr/",
+                 "33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3",
+                 "000465.jsonl line 488",
+                 "9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca"),
+            ),
+        }
+        for path, (sentence, translation, evidence_markers) in expected.items():
+            yaml_path = ROOT / path.replace(".en.md", ".yaml")
+            entry = load_yaml(yaml_path.read_text(encoding="utf-8"), str(yaml_path))
+            canonical = {
+                item["sentence"]: item.get("translations", {}).get("en")
+                for item in entry.get("exampleSentences", [])
+            }
+            self.assertEqual(canonical.get(sentence), translation, path)
+            provenance = records[path]["exampleProvenance"]
+            self.assertIn(sentence, provenance, path)
+            self.assertIn(translation, provenance, path)
+            for marker in evidence_markers:
+                self.assertIn(marker, provenance, path)
 
 
 if __name__ == "__main__":

@@ -204,7 +204,7 @@
     {
       "path": "grammar-ja/が.en.md",
       "ruleID": "grammar.ja.ga.subject",
-      "meaningSHA256": "69e069e08dd7280062c6a72f3fd5600a16abf45212ab050b7b57989b01dcb956",
+      "meaningSHA256": "a54d08283a195f78e1a5a5768cc485230009b426db9daa3e71e9214c858cc4dc",
       "status": "partial",
       "sources": [
         {
@@ -220,10 +220,45 @@
           "url": "https://en.wiktionary.org/w/index.php?title=が&oldid=92914082",
           "scope": "The exact reviewed definition selected by this page’s registry binding.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:053",
+          "label": "TUFS, 格助詞 §I.1, example 10",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
+          "scope": "TUFS uses 空が青いです (“The sky is blue”) as example 10",
+          "kind": "independent"
+        },
+        {
+          "id": "taekim:particlesintro",
+          "label": "Tae Kim, Introduction to Particles, “The が identifier particle”",
+          "url": "https://guidetojapanese.org/learn/grammar/particlesintro",
+          "scope": "どの方がトーフグの社長さんですか (“Which person is the president?”), 私が社長です identifies the answer",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:ja-sentence-5212",
+          "label": "Tatoeba Japanese sentence 5212",
+          "url": "https://tatoeba.org/en/sentences/show/5212",
+          "scope": "The YAML example 雨が降っている。 / “It is raining.” matches the direct-linked Tatoeba pair of Japanese sentence 5212 and English sentence 1862.",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:en-sentence-1862",
+          "label": "Tatoeba English sentence 1862",
+          "url": "https://tatoeba.org/en/sentences/show/1862",
+          "scope": "The YAML example 雨が降っている。 / “It is raining.” matches the direct-linked Tatoeba pair of Japanese sentence 5212 and English sentence 1862.",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:cc-by-2.0-fr",
+          "label": "Tatoeba CC BY 2.0 FR license",
+          "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "scope": "Both records carry  CC BY 2.0 FR .",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The bound references support subject marking. New/contrastive information, quoted/clausal subjects, emphasis, and the conjunction が contrast are not established by those selected definitions.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The cited sources establish subject marking and the identifying use described here. They do not cover the full range of が constructions or the separate clause-linking use.",
+      "exampleProvenance": "Canonical YAML example 雨が降っている。 / It is raining. is the direct-link Tatoeba pair: Japanese native sentence 5212, normalized occurrence sent_24c2410e9f3c23b749e12fb5bcc2cc7b, credited exactly “Tatoeba contributors, sentence 5212 (current owner: bunbuku)” at https://tatoeba.org/en/sentences/show/5212; English native sentence 1862, normalized translation tr_6e59df47eccd14775a059c62341e1b54, credited exactly “Tatoeba contributors, sentence 1862 (current owner: CK)” at https://tatoeba.org/en/sentences/show/1862. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000000.jsonl line 486, SHA-256 5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b. The snapshot credits are preserved as attribution and do not establish original authorship."
     },
     {
       "path": "grammar-ja/ことがある.en.md",
@@ -805,7 +840,7 @@
     {
       "path": "grammar-ja/は.en.md",
       "ruleID": "grammar.ja.ha.topic",
-      "meaningSHA256": "993867d7318de031781d9f030cc80b6f0a7240b3d07f75d4e22aed2bc1f425b4",
+      "meaningSHA256": "d1c792457f163c7e7d181a7f1dfc04ba3b5e194d4710abe1eb59626e65d68f7e",
       "status": "partial",
       "sources": [
         {
@@ -821,10 +856,45 @@
           "url": "https://en.wiktionary.org/w/index.php?title=は&oldid=92724747",
           "scope": "The exact reviewed definition selected by this page’s registry binding.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:095",
+          "label": "TUFS, 副助詞 §I.1–2, examples 12 and 17–21",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html",
+          "scope": "TUFS distinguishes contrastive uses (§I.1, examples 12–16) from topic uses (§I.2, examples 17–21)",
+          "kind": "independent"
+        },
+        {
+          "id": "taekim:particlesintro",
+          "label": "Tae Kim, Introduction to Particles, “The は topic particle”",
+          "url": "https://guidetojapanese.org/learn/grammar/particlesintro",
+          "scope": "Tae Kim likewise describes は as marking what a sentence is about",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:ja-sentence-11600418",
+          "label": "Tatoeba Japanese sentence 11600418",
+          "url": "https://tatoeba.org/en/sentences/show/11600418",
+          "scope": "The YAML example これはペンです。 / “This is a pen.” matches the direct-linked Tatoeba pair of Japanese sentence 11600418 and English sentence 55842.",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:en-sentence-55842",
+          "label": "Tatoeba English sentence 55842",
+          "url": "https://tatoeba.org/en/sentences/show/55842",
+          "scope": "The YAML example これはペンです。 / “This is a pen.” matches the direct-linked Tatoeba pair of Japanese sentence 11600418 and English sentence 55842.",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:cc-by-2.0-fr",
+          "label": "Tatoeba CC BY 2.0 FR license",
+          "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "scope": "Both records carry  CC BY 2.0 FR .",
+          "kind": "independent"
         }
       ],
-      "uncovered": "Takoboto and the pinned Wiktionary definition support topic marking. Known/background framing, contrast with が, other-particle attachment and emphasis claims are not established by those definitions alone.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The cited sources establish topic marking, contrastive and noncontrastive uses, and the cited object topicalization. They do not cover every nuance of は or all combinations with other particles.",
+      "exampleProvenance": "Canonical YAML example これはペンです。 / This is a pen. is the direct-link Tatoeba pair: Japanese native sentence 11600418, normalized occurrence sent_0332e9fa1b0c3a5262a410c5b94986d8, credited exactly “Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)” at https://tatoeba.org/en/sentences/show/11600418; English native sentence 55842, normalized translation tr_cdf7d114f95ce04d3715e5edc8f01acd, credited exactly “Tatoeba contributors, sentence 55842 (current owner: CK)” at https://tatoeba.org/en/sentences/show/55842. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000465.jsonl line 488, SHA-256 9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca. The snapshot credits are preserved as attribution and do not establish original authorship."
     },
     {
       "path": "grammar-ja/ば～ほど.en.md",
