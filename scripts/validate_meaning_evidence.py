@@ -90,6 +90,7 @@ def validate_record(
 
     source_urls = set()
     source_ids = set()
+    attribution_ids = set()
     links = markdown_links(meaning)
     prose = markdown_text(meaning)
     for source in sources:
@@ -140,6 +141,9 @@ def validate_record(
             errors.append(f"{relative}: unknown source kind {kind!r}")
 
     for attribution in attributions:
+        if not isinstance(attribution, dict):
+            errors.append(f"{relative}: example attribution records must be objects")
+            continue
         attribution_id = attribution.get("id")
         url = attribution.get("url")
         scope = attribution.get("scope")
@@ -152,9 +156,9 @@ def validate_record(
             continue
         if attribution.get("kind") != "attribution":
             errors.append(f"{relative}: example attribution must use kind 'attribution': {attribution_id}")
-        if attribution_id in source_ids:
+        if attribution_id in source_ids or attribution_id in attribution_ids:
             errors.append(f"{relative}: duplicate source or attribution record {attribution_id}")
-        source_ids.add(attribution_id)
+        attribution_ids.add(attribution_id)
         if not web_url(url):
             errors.append(f"{relative}: attribution URL must be a safe HTTP(S) URL: {attribution_id}")
         canonical = canonical_url(url)

@@ -115,6 +115,30 @@ class MeaningEvidenceTests(unittest.TestCase):
         errors = validate(self.root, manifest_data=self.manifest())
         self.assertTrue(any("does not match its filename-bound YAML" in error for error in errors), errors)
 
+    def test_example_attribution_cannot_satisfy_a_bound_grammar_source(self):
+        registry = {
+            "schemaVersion": 1,
+            "references": [
+                {"id": "takoboto:42", "sourceID": "takoboto", "sourceURL": self.source_url}
+            ],
+            "bindings": [{"readerLanguage": "en", "ruleID": "grammar.ja.cat", "references": ["takoboto:42"]}],
+        }
+        (self.root / "references/registry.json").write_text(json.dumps(registry), encoding="utf-8")
+        self.record["exampleAttributions"] = [{
+            "id": "takoboto:42",
+            "kind": "attribution",
+            "label": "Example attribution only",
+            "url": self.source_url,
+            "scope": "Supports the noun classification.",
+        }]
+        errors = validate(self.root, manifest_data=self.manifest())
+        self.assertTrue(any("bound reference is missing" in error for error in errors), errors)
+
+    def test_malformed_example_attribution_rows_are_reported(self):
+        self.record["exampleAttributions"] = ["not an attribution object"]
+        errors = validate(self.root, manifest_data=self.manifest())
+        self.assertTrue(any("example attribution records must be objects" in error for error in errors), errors)
+
     def test_particle_example_provenance_matches_canonical_bilingual_examples(self):
         manifest = json.loads((ROOT / "docs/meaning-evidence.json").read_text(encoding="utf-8"))
         records = {item["path"]: item for item in manifest["entries"]}
@@ -149,6 +173,7 @@ class MeaningEvidenceTests(unittest.TestCase):
         for path, (sentence, translation, evidence_markers) in expected.items():
             yaml_path = ROOT / path.replace(".en.md", ".yaml")
             entry = load_yaml(yaml_path.read_text(encoding="utf-8"), str(yaml_path))
+            meaning_page = (ROOT / path).read_text(encoding="utf-8")
             canonical = {
                 item["sentence"]: item.get("translations", {}).get("en")
                 for item in entry.get("exampleSentences", [])
@@ -158,6 +183,11 @@ class MeaningEvidenceTests(unittest.TestCase):
             self.assertIn(sentence, provenance, path)
             self.assertIn(translation, provenance, path)
             self.assertIn("unknown or unassigned", provenance, path)
+            self.assertIn("current owner:", meaning_page, path)
+            self.assertIn("direct-linked Tatoeba pair", meaning_page, path)
+            self.assertIn("independently corroborates the translation", meaning_page, path)
+            self.assertIn("CC BY 2.0 FR", meaning_page, path)
+            self.assertNotIn("YAML", meaning_page, path)
             self.assertFalse(
                 any(source["id"].startswith("tatoeba:") for source in records[path]["sources"]),
                 path,
