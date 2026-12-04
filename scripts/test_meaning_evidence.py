@@ -303,6 +303,28 @@ class MeaningEvidenceTests(unittest.TestCase):
             for marker in evidence_markers:
                 self.assertIn(marker, provenance, path)
 
+    def test_teiru_reading_reviews_cover_the_exact_unattributed_translation_pairs(self):
+        manifest = json.loads((ROOT / "docs/meaning-evidence.json").read_text(encoding="utf-8"))
+        record = next(item for item in manifest["entries"] if item["path"] == "grammar-ja/ている.en.md")
+        yaml_path = ROOT / "grammar-ja/ている.yaml"
+        entry = load_yaml(yaml_path.read_text(encoding="utf-8"), str(yaml_path))
+        examples = [
+            (item["sentence"], item["translations"]["en"])
+            for item in entry["exampleSentences"]
+            if "en" in item.get("translations", {}) and "provenance" not in item
+        ]
+        grammar_source_ids = {
+            source["id"] for source in record["sources"] if not source["id"].startswith("tatoeba:")
+        }
+        reviewed = []
+        for group in record["exampleReadingReviews"]:
+            self.assertTrue(group["reading"])
+            self.assertTrue(group["sourceIDs"])
+            self.assertLessEqual(set(group["sourceIDs"]), grammar_source_ids)
+            reviewed.extend(group["examples"].items())
+        self.assertEqual(len(examples), 18)
+        self.assertCountEqual(reviewed, examples)
+
     def test_tatoeba_evidence_rows_must_match_portable_yaml_provenance(self):
         manifest = json.loads((ROOT / "docs/meaning-evidence.json").read_text(encoding="utf-8"))
         record = next(item for item in manifest["entries"] if item["path"] == "grammar-ja/そうだ.v2.en.md")

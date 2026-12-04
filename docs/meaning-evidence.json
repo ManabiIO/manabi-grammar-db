@@ -662,7 +662,7 @@
     {
       "path": "grammar-ja/ている.en.md",
       "ruleID": "grammar.ja.teiru.aspect",
-      "meaningSHA256": "5f7a3afdc8d8a7a1961809fca1bc0e364f3c00aeac52d2c58b79cb9a2ed409ca",
+      "meaningSHA256": "238bd29b84f0485913a1c0a6cffcc65d45e974062a29c5d89e6e19e82e1d3038",
       "status": "partial",
       "sources": [
         {
@@ -715,6 +715,48 @@
           "kind": "independent"
         },
         {
+          "id": "jpf:201403-teita",
+          "label": "Japan Foundation, ～ている・～ていた（２）, §§1–2 and 4",
+          "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201403.html",
+          "scope": "Explains how ていた describes an activity or a resulting state at a past reference point.",
+          "kind": "independent"
+        },
+        {
+          "id": "tufs:067",
+          "label": "TUFS, Vたいです／Vたくありません, points 1–2",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/067.html",
+          "scope": "Gives the desire reading of たい and its attachment to the verb stem.",
+          "kind": "independent"
+        },
+        {
+          "id": "jpf:bts00061-passive",
+          "label": "Japan Foundation, BTS00061, structure chart and teacher notes",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BTS00061/ja/render.do",
+          "scope": "Gives passive formation for する and む verbs and shows how to form the passive て-form.",
+          "kind": "independent"
+        },
+        {
+          "id": "mlit:hozen-1-3",
+          "label": "Ministry of Land, Infrastructure, Transport and Tourism, §1.3",
+          "url": "https://www.mlit.go.jp/jutakukentiku/build/content/001473118.pdf#page=28",
+          "scope": "Uses 説明されている for instructions already presented through photos and diagrams.",
+          "kind": "independent"
+        },
+        {
+          "id": "jpf:bma00031-causative",
+          "label": "Japan Foundation, BMA00031, structure chart and explanations A–B",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BMA00031/ja/render.do",
+          "scope": "Shows that に marks the person carrying out a transitive action in a causative sentence, with command and permission readings.",
+          "kind": "independent"
+        },
+        {
+          "id": "jpf:bma00037-causative-passive",
+          "label": "Japan Foundation, BMA00037, explanation A and example 2",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BMA00037/ja/render.do",
+          "scope": "Shows a repeated obligation with 毎日 and the causative passive followed by いる.",
+          "kind": "independent"
+        },
+        {
           "id": "tatoeba:ja-sentence-824439",
           "label": "Tatoeba Japanese sentence 824439",
           "url": "https://tatoeba.org/en/sentences/show/824439",
@@ -722,8 +764,76 @@
           "kind": "independent"
         }
       ],
-      "uncovered": "The spoken negative-past contraction is attested. Its frequency and the kanji spelling 無かった in the legacy example are unreviewed. The original sources and translations of the 18 earlier examples remain unassigned.",
-      "exampleProvenance": "The pinned Japanese-only attestation for 本を読んでいる。 is Tatoeba 824439 (owner jellorage), data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000303.jsonl line 170, record SHA-256 excluding the newline 941f228bc4676a8a794bd5d002a7705ef44dc1ede44bd2869464a8291d99aafc, with an empty translation list. It gives no origin for the English “I am reading a book.” The original 18 pairs are traceable to four public versions of grammar-ja/ている.yaml: 925a110cdceda2002851f8a664f71577f7663b7f (rows 1–7), 9d1f7788307c1f7b8babfc10d2e162a8e140ce03 (8–10), 2322eedc037d0f4459ebf45fcdc818d472c91818 (11–14), and 91583e5002d4cfa0c24150d7b3903bffead113ee (15–18). The additional sentence 名札を付けてなかったよ。 and its English translation come from the direct-link Tatoeba pair 8652643/6264455. Both carry CC BY 2.0 FR. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3 at data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000375.jsonl line 408, record SHA-256 excluding the newline 088363f08d5f31a85635150e976b74eaefe1fdae6eebcc6ee0abc3064c66c6f7.",
+      "uncovered": "The editorial review supports the readings shown by the 18 earlier English translations. The original sources of those Japanese and English wordings remain unassigned. The citations do not establish the frequency of the contractions or the distribution of the kanji spellings 居る and 無かった in these forms.",
+      "exampleProvenance": "The pinned Japanese-only attestation for 本を読んでいる。 is Tatoeba 824439 (owner jellorage), data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000303.jsonl line 170, record SHA-256 excluding the newline 941f228bc4676a8a794bd5d002a7705ef44dc1ede44bd2869464a8291d99aafc, with an empty translation list. It gives no origin for the English “I am reading a book.” The original 18 pairs first appear in grammar-ja/ている.yaml at 925a110cdceda2002851f8a664f71577f7663b7f lines 5–25, 9d1f7788307c1f7b8babfc10d2e162a8e140ce03 lines 26–34, 2322eedc037d0f4459ebf45fcdc818d472c91818 lines 35–46, and 91583e5002d4cfa0c24150d7b3903bffead113ee lines 47–58. Later version changes did not edit the pairs. The additional sentence 名札を付けてなかったよ。 and its English translation come from the direct-link Tatoeba pair 8652643/6264455. Both carry CC BY 2.0 FR. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3 at data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000375.jsonl line 408, record SHA-256 excluding the newline 088363f08d5f31a85635150e976b74eaefe1fdae6eebcc6ee0abc3064c66c6f7.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["tufs:044"],
+          "reading": "Present activity, with the ordinary and polite negative forms in the two negative examples. The source illustrates reading and lists running among verbs with a progressive reading. The kanji 居る in the last example represents the same auxiliary.",
+          "examples": {
+            "本を読んでいる。": "I am reading a book.",
+            "鳥が飛んでいます。": "A bird is flying.",
+            "今日は働いていない。": "I am not working today.",
+            "今は走っていません。": "I am not running now.",
+            "本を読んで居る。": "I am reading a book."
+          }
+        },
+        {
+          "sourceIDs": ["tufs:045", "jpf:201403-teita"],
+          "reading": "Opening leaves the window in an open state. TUFS uses the same verb and subject in the present. The Japan Foundation explains the corresponding past result state.",
+          "examples": {"窓が開いていた。": "The window was open."}
+        },
+        {
+          "sourceIDs": ["tae-kim:teform", "tufs:044"],
+          "reading": "食べてる is the casual progressive 食べている without い. TUFS illustrates eating in progress in example 2.",
+          "examples": {"弟は食べてる。": "My younger brother is eating."}
+        },
+        {
+          "sourceIDs": ["shogakukan:teta", "mit:21g-s56-lesson7-14", "tufs:044"],
+          "reading": "歌ってた and 読んでた give the casual affirmative past forms of 歌っていた and 読んでいた. The MIT example illustrates 読んでた in a different sentence.",
+          "examples": {
+            "妹は歌ってた。": "My younger sister was singing.",
+            "本を読んでた。": "I was reading a book."
+          }
+        },
+        {
+          "sourceIDs": ["tufs:044", "jpf:201403-teita"],
+          "reading": "The plain and polite past negatives can describe the absence of an activity at a past point. For 想像していなかった the English past perfect reads the sentence from an understood later point in the past.",
+          "examples": {
+            "本を読んでいなかった。": "I was not reading a book.",
+            "昨日は働いていませんでした。": "I was not working yesterday.",
+            "想像していなかった。": "I had not imagined it."
+          }
+        },
+        {
+          "sourceIDs": ["nakagawa:2023-fukuchiyama-35", "tufs:044"],
+          "reading": "For the reading shown, 読んで無かった represents the contraction 読んでなかった. Nakagawa illustrates the contraction with 書く in Fukuchiyama speech. The cited example uses kana.",
+          "examples": {"本を読んで無かった。": "I was not reading a book."}
+        },
+        {
+          "sourceIDs": ["tufs:044", "tufs:067"],
+          "reading": "The reading combines continuing activity with desire. The stem of いる takes たい, so 読んでいたい expresses wanting to keep reading.",
+          "examples": {"本を読んでいたい。": "I want to keep reading a book."}
+        },
+        {
+          "sourceIDs": ["jpf:bts00061-passive", "tufs:044", "tufs:045", "mlit:hozen-1-3"],
+          "reading": "The passive can take ている. 説明されている has a progressive reading when an explanation is in progress and a documentary reading when an explanation is already available. The book sentence describes a general readership.",
+          "examples": {
+            "説明されている。": "It is being explained.",
+            "その本は広く読まれている。": "That book is widely read."
+          }
+        },
+        {
+          "sourceIDs": ["jpf:bma00031-causative", "tufs:044"],
+          "reading": "子供に identifies the reader in the transitive causative. The English wording describes an ongoing arrangement and supplies a first-person causer from context.",
+          "examples": {"子供に本を読ませている。": "I am having the child read a book."}
+        },
+        {
+          "sourceIDs": ["jpf:bma00037-causative-passive", "tufs:045"],
+          "reading": "毎日 places the imposed activity in a repeated pattern. The Japan Foundation uses the same construction for students made to write essays every day.",
+          "examples": {"毎日勉強させられている。": "I am being made to study every day."}
+        }
+      ],
       "exampleAttributions": [
         {
           "id": "tatoeba:ja-sentence-8652643",
