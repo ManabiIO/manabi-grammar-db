@@ -10,4 +10,24 @@ exampleSentences:
 - sentence: 雨が降っている。
   translations:
     en: It is raining.
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '5212'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/5212
+      publishedText: 雨が降っている。
+      publishedTextSHA256: c35d2f1d1945096c4f53bb444fa7f17006b94ec527c9dadfd48ec3d98e2441f2
+    translation:
+      language: en
+      sentenceID: '1862'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/1862
+      publishedText: It is raining.
+      publishedTextSHA256: 686e9dc0157a364f2fffba7c9e7001b8520f49eccdbb6313344de33918fbba3d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
 - sentence: 「始める」が条件だ。

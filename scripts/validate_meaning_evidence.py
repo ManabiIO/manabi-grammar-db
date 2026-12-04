@@ -10,7 +10,14 @@ from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsp
 
 from markdown_it import MarkdownIt
 
-from content import ROOT, entry_identity, load_yaml, parse_markdown_sections, web_url
+from content import (
+    ROOT,
+    entry_identity,
+    load_yaml,
+    parse_markdown_sections,
+    validate_example_provenance,
+    web_url,
+)
 
 MANIFEST = ROOT / "docs/meaning-evidence.json"
 
@@ -63,6 +70,7 @@ def validate_record(
     relative: str,
     meaning: str,
     record: dict,
+    yaml_data: dict,
     yaml_rule_id: str,
     bound_ids: set[str],
     reference_ids: dict[str, dict],
@@ -93,6 +101,23 @@ def validate_record(
     attribution_ids = set()
     links = markdown_links(meaning)
     prose = markdown_text(meaning)
+    yaml_examples = yaml_data.get("exampleSentences", [])
+    provenance_records = {}
+    license_urls = set()
+    for example in yaml_examples:
+        provenance = example.get("provenance")
+        if not provenance or provenance.get("provider") != "Tatoeba":
+            continue
+        for role in ("original", "translation"):
+            source_record = provenance[role]
+            provenance_records[(source_record["language"], source_record["sentenceID"])] = (
+                example,
+                provenance,
+                role,
+                source_record,
+            )
+        license_urls.add(canonical_url(provenance["license"]["url"]))
+    matched_provenance_records = set()
     for source in sources:
         source_id = source.get("id")
         url = source.get("url")
@@ -163,10 +188,42 @@ def validate_record(
             errors.append(f"{relative}: attribution URL must be a safe HTTP(S) URL: {attribution_id}")
         canonical = canonical_url(url)
         source_urls.add(canonical)
-        if canonical not in links:
+        if attribution_id.startswith("tatoeba:") and "-sentence-" in attribution_id:
+            language = attribution.get("language")
+            sentence_id = attribution.get("sentenceID")
+            key = (language, str(sentence_id))
+            linked_record = provenance_records.get(key)
+            if linked_record is None:
+                errors.append(f"{relative}: Tatoeba attribution has no matching YAML provenance record: {attribution_id}")
+            else:
+                example, provenance, role, source_record = linked_record
+                expected_id = f"tatoeba:{language}-sentence-{sentence_id}"
+                if attribution_id != expected_id:
+                    errors.append(f"{relative}: Tatoeba attribution ID disagrees with its language and native ID: {attribution_id}")
+                for field in ("url", "currentOwner", "publishedText", "publishedTextSHA256"):
+                    if attribution.get(field) != source_record.get(field):
+                        errors.append(f"{relative}: Tatoeba attribution {field} disagrees with YAML provenance: {attribution_id}")
+                if attribution.get("exampleSentence") != example.get("sentence"):
+                    errors.append(f"{relative}: Tatoeba attribution is bound to the wrong example sentence: {attribution_id}")
+                if role == "translation":
+                    relation = provenance["translationRelation"]
+                    if attribution.get("translationRelation") != relation:
+                        errors.append(f"{relative}: Tatoeba translation relation disagrees with YAML provenance: {attribution_id}")
+                    if relation == "alternative":
+                        current_text = example.get("translations", {}).get(language)
+                        if attribution.get("editorialText") != current_text:
+                            errors.append(f"{relative}: alternate Tatoeba translation must retain the Manabi editorial text: {attribution_id}")
+                matched_provenance_records.add(key)
+        elif attribution_id == "tatoeba:cc-by-2.0-fr":
+            if canonical not in license_urls:
+                errors.append(f"{relative}: Tatoeba license attribution disagrees with YAML provenance")
+        elif canonical not in links:
             errors.append(f"{relative}: attribution URL is not a Markdown link in Meaning: {attribution_id}")
-        if scope not in prose:
+        if scope not in prose and not attribution_id.startswith("tatoeba:"):
             errors.append(f"{relative}: attribution scope is not readable beside its citation: {attribution_id}")
+
+    for language, sentence_id in sorted(set(provenance_records) - matched_provenance_records):
+        errors.append(f"{relative}: YAML Tatoeba record is missing from example attributions: {language}:{sentence_id}")
 
     missing_bound = bound_ids - source_ids
     for source_id in sorted(missing_bound):
@@ -230,12 +287,18 @@ def validate(
         except (OSError, ValueError) as error:
             errors.append(f"{relative}: could not load bound YAML entry: {error}")
             continue
+        try:
+            validate_example_provenance(yaml_data, "ja", relative)
+        except ValueError as error:
+            errors.append(str(error))
+            continue
         rule_id = yaml_data.get("ruleID")
         errors.extend(
             validate_record(
                 relative,
                 meaning,
                 record,
+                yaml_data,
                 rule_id,
                 bindings.get(rule_id, set()),
                 reference_ids,

@@ -5,6 +5,26 @@ exampleSentences:
 - sentence: 雨が降りそうだ。
   translations:
     en: It looks like it will rain.
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '875439'
+      currentOwner: thyc244
+      url: https://tatoeba.org/en/sentences/show/875439
+      publishedText: 雨が降りそうだ。
+      publishedTextSHA256: 84310f670ad08e5425fe9220eee9f5edae1931429ceba3d343bc96afaeb34aa9
+    translation:
+      language: en
+      sentenceID: '519332'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/519332
+      publishedText: It looks like it's going to rain.
+      publishedTextSHA256: c57c42bb172b30755d7f18c3e9a2b80b11becbf667ca094f7e1486e30507942e
+    translationRelation: alternative
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
 - sentence: この料理はおいしそうです。
   translations:
     en: This dish looks delicious.

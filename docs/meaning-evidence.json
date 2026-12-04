@@ -66,17 +66,19 @@
           "url": "https://kokkai.ndl.go.jp/api/speech?speechID=119313950X01720170511_045&recordPacking=json",
           "scope": "One attestation of ませんと before 支障が出る.",
           "kind": "independent"
-        },
+        }
+      ],
+      "uncovered": "The sources support the cited conditional, quotation, noun-listing, and polite forms only within their stated scopes. They do not establish frequency for the polite forms, generalize the single ませんと attestation, or establish the origins of the other page examples.",
+      "exampleProvenance": "Takoboto phrase #181, by Amatuka, supplies the quoted rain sentence and English translation under CC BY-SA 2.0. The origins of the other examples on this page remain unknown.",
+      "exampleAttributions": [
         {
           "id": "creativecommons:by-sa-2.0",
           "label": "Creative Commons Attribution-ShareAlike 2.0",
           "url": "https://creativecommons.org/licenses/by-sa/2.0/",
           "scope": "The Takoboto/JGram phrase is licensed under the",
-          "kind": "independent"
+          "kind": "attribution"
         }
-      ],
-      "uncovered": "The sources support the cited conditional, quotation, noun-listing, and polite forms only within their stated scopes. They do not establish frequency for the polite forms, generalize the single ませんと attestation, or establish the origins of the other page examples.",
-      "exampleProvenance": "Takoboto phrase #181, by Amatuka, supplies the quoted rain sentence and English translation under CC BY-SA 2.0. The origins of the other examples on this page remain unknown."
+      ]
     },
     {
       "path": "grammar-ja/〜に.en.md",
@@ -204,7 +206,7 @@
     {
       "path": "grammar-ja/が.en.md",
       "ruleID": "grammar.ja.ga.subject",
-      "meaningSHA256": "e4b838a6dce0aae77f2515579436ed36afc6d5fa8818b50be39ad4e1ef77c975",
+      "meaningSHA256": "6dcdb63665ec8ec13c7e7f702cb333d86729452a9bba353852c03681f848a3d7",
       "status": "partial",
       "sources": [
         {
@@ -243,15 +245,28 @@
           "id": "tatoeba:ja-sentence-5212",
           "label": "Tatoeba Japanese sentence 5212",
           "url": "https://tatoeba.org/en/sentences/show/5212",
-          "scope": "Japanese sentence 5212 (current owner: bunbuku",
-          "kind": "attribution"
+          "scope": "Tatoeba ja sentence 5212 (current owner: bunbuku) records this wording for the example.",
+          "kind": "attribution",
+          "language": "ja",
+          "sentenceID": "5212",
+          "currentOwner": "bunbuku",
+          "exampleSentence": "雨が降っている。",
+          "publishedText": "雨が降っている。",
+          "publishedTextSHA256": "c35d2f1d1945096c4f53bb444fa7f17006b94ec527c9dadfd48ec3d98e2441f2"
         },
         {
           "id": "tatoeba:en-sentence-1862",
           "label": "Tatoeba English sentence 1862",
           "url": "https://tatoeba.org/en/sentences/show/1862",
-          "scope": "English sentence 1862 (current owner: CK",
-          "kind": "attribution"
+          "scope": "Tatoeba en sentence 1862 (current owner: CK) records this wording for the example.",
+          "kind": "attribution",
+          "language": "en",
+          "sentenceID": "1862",
+          "currentOwner": "CK",
+          "exampleSentence": "雨が降っている。",
+          "publishedText": "It is raining.",
+          "publishedTextSHA256": "686e9dc0157a364f2fffba7c9e7001b8520f49eccdbb6313344de33918fbba3d",
+          "translationRelation": "direct"
         },
         {
           "id": "tatoeba:cc-by-2.0-fr",
@@ -289,7 +304,7 @@
     {
       "path": "grammar-ja/ことにする.en.md",
       "ruleID": "grammar.ja.kotonisuru.decision",
-      "meaningSHA256": "2b63a6ce27f7310c40087ab759b73fbe55ab91e75764577c3f04a68231dfd745",
+      "meaningSHA256": "0dae9ca02749835f26658ec0f9f6235c36385b5841dda6268c1b8bbf6514ee28",
       "status": "partial",
       "sources": [
         {
@@ -298,10 +313,24 @@
           "url": "https://takoboto.jp/bunpo/1629/",
           "scope": "Entry 1629, Meaning gloss/example: ことにする expresses a decision to do something.",
           "kind": "bound"
+        },
+        {
+          "id": "jpf:setsumei18-4",
+          "label": "Japan Foundation, 文-74, example 3 and explanation A, pp. 228–229",
+          "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/textbook/setsumei_pdf/setsumei18_4.pdf#page=1",
+          "scope": "Example 3 uses negative nonpast + ことにします; explanation A says the form states the speaker's decision.",
+          "kind": "independent"
+        },
+        {
+          "id": "utexas:joshu-kotonisuru",
+          "label": "University of Texas JOSHU, Deciding to do something",
+          "url": "https://laits.utexas.edu/japanese/joshu/grammar/glist/y2/ch1/gl_y2_ch1_deciding.php",
+          "scope": "Distinguishes “have just decided not to” with the negative form from an earlier decision and from an established routine.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The source supports deciding to do something. Negative decisions, inflection, the contrast with ことになる, and personal practice with ことにしている need separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The sources support the decision reading and the negative nonpast pattern. They do not establish the origin of 砂糖を入れないことにします。; that English translation is an editorial gloss. Inflection, the contrast with ことになる, and other example origins remain unassigned.",
+      "exampleProvenance": "The source of the existing 砂糖を入れないことにします。 sentence is unknown or unassigned. Its English translation “I've decided not to add sugar.” is an editorial gloss, not a source quotation."
     },
     {
       "path": "grammar-ja/ことになる.en.md",
@@ -395,7 +424,7 @@
     {
       "path": "grammar-ja/そうだ.v2.en.md",
       "ruleID": "grammar.ja.souda.appearance",
-      "meaningSHA256": "569c22e08aaea92c97ac4a4d0bd3894520d5d94a9c6ee8bb517c626ac60f96f4",
+      "meaningSHA256": "806094a9079ce5ff5b72be74731b5628bcaac13150bf01a25f01c2adad24bef2",
       "status": "partial",
       "sources": [
         {
@@ -413,8 +442,45 @@
           "kind": "independent"
         }
       ],
-      "uncovered": "The cited TUFS section supports the appearance, likely-change, and attachment claims above. Origins for any separately authored page examples remain unknown or unassigned.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "TUFS §IV.1 supports inference from outward signs; §IV.3 gives the noun restriction and なさそう / よさそう exceptions. The Tatoeba English sentence below is an alternative rendering, not the existing Manabi translation. Origins of the other page examples remain unknown or unassigned.",
+      "exampleProvenance": "For the canonical example 雨が降りそうだ。 / “It looks like it will rain.”, Tatoeba Japanese sentence 875439 (normalized occurrence sent_722c9e517c071402572064f10a7691c9, current owner thyc244, https://tatoeba.org/en/sentences/show/875439) directly links to English sentence 519332 (normalized translation tr_1e6bcc0f6a4cb547647ee7187f93b035, current owner CM, https://tatoeba.org/en/sentences/show/519332), licensed CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/). The English record says “It looks like it's going to rain.”, an alternative that corroborates the appearance reading; it is not a replacement for Manabi's “It looks like it will rain.” Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000304.jsonl line 127, SHA-256 d8f8b84ec5281dfa43b336f882436f4f4fcce01829ae9d0b4399392186558bdd. The other examples have unknown or unassigned origins.",
+      "exampleAttributions": [
+        {
+          "id": "tatoeba:ja-sentence-875439",
+          "label": "Tatoeba Japanese sentence 875439",
+          "url": "https://tatoeba.org/en/sentences/show/875439",
+          "scope": "Tatoeba ja sentence 875439 (current owner: thyc244) records this wording for the example.",
+          "kind": "attribution",
+          "language": "ja",
+          "sentenceID": "875439",
+          "currentOwner": "thyc244",
+          "exampleSentence": "雨が降りそうだ。",
+          "publishedText": "雨が降りそうだ。",
+          "publishedTextSHA256": "84310f670ad08e5425fe9220eee9f5edae1931429ceba3d343bc96afaeb34aa9"
+        },
+        {
+          "id": "tatoeba:en-sentence-519332",
+          "label": "Tatoeba English sentence 519332",
+          "url": "https://tatoeba.org/en/sentences/show/519332",
+          "scope": "Tatoeba published English sentence 519332 is an alternative; the Manabi editorial translation remains “It looks like it will rain.”",
+          "kind": "attribution",
+          "language": "en",
+          "sentenceID": "519332",
+          "currentOwner": "CM",
+          "exampleSentence": "雨が降りそうだ。",
+          "publishedText": "It looks like it's going to rain.",
+          "publishedTextSHA256": "c57c42bb172b30755d7f18c3e9a2b80b11becbf667ca094f7e1486e30507942e",
+          "translationRelation": "alternative",
+          "editorialText": "It looks like it will rain."
+        },
+        {
+          "id": "tatoeba:cc-by-2.0-fr",
+          "label": "Tatoeba CC BY 2.0 FR license",
+          "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "scope": "The Japanese and alternative English records are licensed CC BY 2.0 FR.",
+          "kind": "attribution"
+        }
+      ]
     },
     {
       "path": "grammar-ja/ために.en.md",
@@ -551,7 +617,7 @@
         }
       ],
       "uncovered": "These sources do not establish contracted past forms. Existing page example origins remain unknown or unassigned.",
-      "exampleProvenance": "The examples paraphrased in Meaning refer to TUFS 044 examples 1–3 and TUFS 045 examples 2, 4–6. Existing authored page example origins remain unknown or unassigned."
+      "exampleProvenance": "The Japanese example 本を読んでいる。 exactly matches Tatoeba Japanese sentence 824439, but the pinned snapshot has no direct English translation for that record. This does not establish the origin of Manabi's existing “I am reading a book.” translation, which remains unknown or unassigned."
     },
     {
       "path": "grammar-ja/てから.en.md",
@@ -631,7 +697,7 @@
     {
       "path": "grammar-ja/ないように.en.md",
       "ruleID": "grammar.ja.source.takoboto.1725",
-      "meaningSHA256": "cccdb5b35459b50eb4adb75795505f3deae5824b939a952a6bed7f82a57c30e3",
+      "meaningSHA256": "2fa90bdc1c6e1dcf529d1a3dc31685584ab666aac2396e0885926451063b5c3e",
       "status": "partial",
       "sources": [
         {
@@ -640,15 +706,29 @@
           "url": "https://takoboto.jp/bunpo/1725/",
           "scope": "Entry 1725, Meaning gloss/example: ないように expresses avoidance or prevention.",
           "kind": "bound"
+        },
+        {
+          "id": "tufs:044-progressive-negative",
+          "label": "TUFS, Vています（進行）／Vていません §1",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/044.html",
+          "scope": "Gives Vていない as the plain negative progressive and describes an action in progress.",
+          "kind": "independent"
+        },
+        {
+          "id": "tufs:076-youdesu-judgment",
+          "label": "TUFS, ～かもしれません・～にちがいありません §V.1, example 22",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
+          "scope": "Uses ようです to infer an ongoing situation from visible circumstances.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "Takoboto supports avoidance. The negative-form syntax, する prevention reading, and contrast with appearance ように見える require separate source evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "Takoboto supports avoidance/prevention. TUFS 044 and 076 support the progressive-negative and situational-inference analogues, not the exact editorial pair 彼は今、働いていないように見える。 / “It looks as though he isn’t working right now.” Its origin is unknown or unassigned.",
+      "exampleProvenance": "The contrast pair 彼は今、働いていないように見える。 / “It looks as though he isn’t working right now.” is editorial and is not quoted from TUFS. Its source origin is unknown or unassigned."
     },
     {
       "path": "grammar-ja/ながら.en.md",
       "ruleID": "grammar.ja.nagara.link",
-      "meaningSHA256": "0d8acab7e4a03e51c5f2296cc4babfcfa8445992fe00d0368d9917a0b9bbd8c1",
+      "meaningSHA256": "1d82d88462b1fbb85073234f62f5f6c7c86f027d072533f116634d4062a31356",
       "status": "partial",
       "sources": [
         {
@@ -657,9 +737,16 @@
           "url": "https://takoboto.jp/bunpo/707/",
           "scope": "Entry 707, Meaning gloss and verb/noun/adjective formations: ながら has simultaneous and concessive uses.",
           "kind": "bound"
+        },
+        {
+          "id": "jpf:bma00069",
+          "label": "Japan Foundation, BMA00069, teacher note and example 8",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BMA00069/ja/render.do",
+          "scope": "The teacher note states the same-subject restriction for simultaneous V1ながらV2 and contrasts the concessive use; example 8 shows different subjects.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The source gloss/examples support simultaneous and concessive uses generally. The predicate-type/register generalizations and exact distinction shown in authored prose need additional evidence.",
+      "uncovered": "BMA00069 supports the subject distinction and general simultaneous and concessive uses. The origins of the existing example sentences remain unknown or unassigned; the source does not establish every predicate or register restriction.",
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
@@ -842,7 +929,7 @@
     {
       "path": "grammar-ja/は.en.md",
       "ruleID": "grammar.ja.ha.topic",
-      "meaningSHA256": "cf48bd1cfd4e91247ad08ca3c47a5a69607c6b531d0a81c9e818ed742d99e0ad",
+      "meaningSHA256": "27b1657e6d43f6af3493e1f67e2a4aa9c4a3f571868caa54d96e731577279cd5",
       "status": "partial",
       "sources": [
         {
@@ -881,15 +968,28 @@
           "id": "tatoeba:ja-sentence-11600418",
           "label": "Tatoeba Japanese sentence 11600418",
           "url": "https://tatoeba.org/en/sentences/show/11600418",
-          "scope": "Japanese sentence 11600418 (current owner: KK_kaku_",
-          "kind": "attribution"
+          "scope": "Tatoeba ja sentence 11600418 (current owner: KK_kaku_) records this wording for the example.",
+          "kind": "attribution",
+          "language": "ja",
+          "sentenceID": "11600418",
+          "currentOwner": "KK_kaku_",
+          "exampleSentence": "これはペンです。",
+          "publishedText": "これはペンです。",
+          "publishedTextSHA256": "63faef803534abe628eb5ff55849d1d3a180fb6550c963c1829796df2f0b35ca"
         },
         {
           "id": "tatoeba:en-sentence-55842",
           "label": "Tatoeba English sentence 55842",
           "url": "https://tatoeba.org/en/sentences/show/55842",
-          "scope": "English sentence 55842 (current owner: CK",
-          "kind": "attribution"
+          "scope": "Tatoeba en sentence 55842 (current owner: CK) records this wording for the example.",
+          "kind": "attribution",
+          "language": "en",
+          "sentenceID": "55842",
+          "currentOwner": "CK",
+          "exampleSentence": "これはペンです。",
+          "publishedText": "This is a pen.",
+          "publishedTextSHA256": "5a3737e180810ef8afea4b1125190febcb86980a2b3e8a99140e42b1ccf18efd",
+          "translationRelation": "direct"
         },
         {
           "id": "tatoeba:cc-by-2.0-fr",
