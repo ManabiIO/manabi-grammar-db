@@ -287,7 +287,7 @@
     {
       "path": "grammar-ja/ことがある.en.md",
       "ruleID": "grammar.ja.kotogaaru.occurrence-experience",
-      "meaningSHA256": "683bc4df06076129798cd561ea9e89073373f60e19347807b495f67632bfbae7",
+      "meaningSHA256": "7be7ec1c55695585d0265ed1786302b9ca28a020414a934b9420544362d74897",
       "status": "partial",
       "sources": [
         {
@@ -298,14 +298,21 @@
           "kind": "bound"
         },
         {
-          "id": "tufs:045",
-          "label": "TUFS, lesson 12 §3 points 2–4",
-          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/courses/c01/lesson12/step3/explanation/045.html",
-          "scope": "Past experience and contrast with other ことがある readings.",
+          "id": "jpf:koto-201112-b3",
+          "label": "Japan Foundation, 「こと」（１）, §B.3",
+          "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201112.html",
+          "scope": "Section B.3 contrasts past experience after a た-form with occasional events after dictionary and ない forms. Example 18 illustrates experience and example 19 uses the dictionary form.",
+          "kind": "independent"
+        },
+        {
+          "id": "jmdict:1313580",
+          "label": "JMdict, 事（こと）, sense 1, via Jisho",
+          "url": "https://jisho.org/word/%E4%BA%8B",
+          "scope": "Sense 1 gives the noun meanings “thing” and “matter” and notes that this word is usually written in kana.",
           "kind": "independent"
         }
       ],
-      "uncovered": "The bound entry supports occasional events. Past experience, negative-event readings, and the 大切なことがある lexical contrast are not covered by its selected passage.",
+      "uncovered": "The dictionary supports the noun sense of こと. The exact wording 大切なことがある and its English rendering have no independent sentence-level attribution in this review.",
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
