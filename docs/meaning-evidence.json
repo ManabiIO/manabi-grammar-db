@@ -107,26 +107,33 @@
     {
       "path": "grammar-ja/〜に.v2.en.md",
       "ruleID": "grammar.ja.source.takoboto.659",
-      "meaningSHA256": "cedd54c71505e0725988aced36ab0551941c4d4e6cb2c8daece45190cfe83ad0",
+      "meaningSHA256": "ed07f68bc1cc6f150a0b50e322c93bc94b1b29c98bc875687d4ec5f6858c917b",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:659",
           "label": "〜に (entry 659)",
           "url": "https://takoboto.jp/bunpo/659/",
-          "scope": "Entry 659, Meaning gloss/example: に can mark an indirect recipient or source.",
+          "scope": "Phrase #697 identifies the giver with もらう, #4899 identifies the person to tell, and #4902 identifies the teacher who does the scolding.",
           "kind": "bound"
         },
         {
           "id": "tufs:053",
           "label": "TUFS, particle に, section III §§2, 7, examples (29)–(31), (42)",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html",
-          "scope": "Recipient and passive-agent uses.",
+          "scope": "Examples (29)–(31) show recipients of gifts or information. In example (42), に marks the teacher who does the praising.",
+          "kind": "independent"
+        },
+        {
+          "id": "tufs:028",
+          "label": "TUFS, NにNをＶます, point 3, example (7)",
+          "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/028.html",
+          "scope": "With もらいます, に can mark the person who gives the gift. The note after example (7) also allows から here.",
           "kind": "independent"
         }
       ],
-      "uncovered": "The bound entry supports indirect-object use; TUFS covers recipient and passive-agent contexts. The distinct source-of-receipt role and the authored 先生に叱られた translation need separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The origins of the six example sentences in the entry are unassigned.",
+      "exampleProvenance": "The flower and book illustrations in the explanation use the first two sentences from this entry. The English descriptions explain the participant roles. Takoboto phrases #697 and #4902 and the cited TUFS examples support the grammar, but are different sentences."
     },
     {
       "path": "grammar-ja/〜の.v3.en.md",
