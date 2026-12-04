@@ -10,5 +10,25 @@ exampleSentences:
 - sentence: これはペンです。
   translations:
     en: This is a pen.
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '11600418'
+      currentOwner: KK_kaku_
+      url: https://tatoeba.org/en/sentences/show/11600418
+      publishedText: これはペンです。
+      publishedTextSHA256: 63faef803534abe628eb5ff55849d1d3a180fb6550c963c1829796df2f0b35ca
+    translation:
+      language: en
+      sentenceID: '55842'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/55842
+      publishedText: This is a pen.
+      publishedTextSHA256: 5a3737e180810ef8afea4b1125190febcb86980a2b3e8a99140e42b1ccf18efd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
 - sentence: 港には船が到着した。
 - sentence: 「始める」は答えではない。

@@ -1,6 +1,7 @@
 """One lossless authoring/identity/validation path for lint and SQLite builds."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -114,6 +115,60 @@ def validate(data, schema, source):
     if errors:
         details = "; ".join(f"{'.'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}" for error in errors)
         raise ValueError(f"{source}: {details}")
+
+
+def validate_tatoeba_record(record, expected_language, prefix):
+    """Validate the identity and immutable wording for one native record."""
+    errors = []
+    if not isinstance(record, dict):
+        return [f"{prefix}: Tatoeba record must be an object"]
+    language = record.get("language")
+    sentence_id = record.get("sentenceID")
+    if not isinstance(language, str) or language != expected_language:
+        errors.append(f"{prefix}: expected a {expected_language} Tatoeba record")
+    if not isinstance(sentence_id, str) or not sentence_id.isdecimal() or int(sentence_id) <= 0:
+        errors.append(f"{prefix}: Tatoeba sentenceID must be a positive decimal string")
+    else:
+        expected_url = f"https://tatoeba.org/en/sentences/show/{sentence_id}"
+        if record.get("url") != expected_url:
+            errors.append(f"{prefix}: Tatoeba URL must match its native sentenceID")
+    text = record.get("publishedText")
+    digest = record.get("publishedTextSHA256")
+    if not isinstance(text, str) or not text.strip():
+        errors.append(f"{prefix}: published Tatoeba wording is required")
+    elif hashlib.sha256(text.encode("utf-8")).hexdigest() != digest:
+        errors.append(f"{prefix}: published Tatoeba wording digest does not match")
+    return errors
+
+
+def validate_example_provenance(data, target_language, source):
+    for index, example in enumerate(data.get("exampleSentences", [])):
+        provenance = example.get("provenance")
+        if provenance is None:
+            continue
+        prefix = f"{source}: exampleSentences[{index}].provenance"
+        original = provenance["original"]
+        translation = provenance["translation"]
+        errors = validate_tatoeba_record(original, target_language, f"{prefix}.original")
+        translation_language = translation["language"]
+        errors.extend(validate_tatoeba_record(
+            translation, translation_language, f"{prefix}.translation"
+        ))
+        if original.get("publishedText") != example["sentence"]:
+            errors.append(f"{prefix}: original published wording must match example.sentence")
+        translations = example.get("translations", {})
+        if translation_language not in translations:
+            errors.append(f"{prefix}: translation record language has no matching example translation")
+        else:
+            current_translation = translations[translation_language]
+            published_translation = translation.get("publishedText")
+            relation = provenance["translationRelation"]
+            if relation == "direct" and published_translation != current_translation:
+                errors.append(f"{prefix}: direct translation wording must match the current example translation")
+            if relation == "alternative" and published_translation == current_translation:
+                errors.append(f"{prefix}: alternative translation wording must differ from the current example translation")
+        if errors:
+            raise ValueError("; ".join(errors))
 
 
 def web_url(value):
@@ -284,6 +339,7 @@ def collect_rows(root=ROOT, registry=None):
             headword, variant = entry_identity(path.stem)
             data = load_yaml(path.read_text(encoding="utf-8"), path)
             validate(data, YAML_SCHEMA, path)  # No lossy aliases, filtering or numeric coercion.
+            validate_example_provenance(data, target, path)
             data.setdefault("targetLanguage", target)
             data.setdefault("headword", headword)
             data.setdefault("variant", variant)

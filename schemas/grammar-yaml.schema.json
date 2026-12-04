@@ -67,6 +67,9 @@
             "type": "string",
             "format": "uri",
             "pattern": "^https?://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
+          },
+          "provenance": {
+            "$ref": "#/$defs/exampleProvenance"
           }
         },
         "additionalProperties": false
@@ -130,6 +133,51 @@
         },
         "recommended": {
           "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "exampleProvenance": {
+      "type": "object",
+      "required": ["provider", "original", "translation", "translationRelation", "license"],
+      "properties": {
+        "provider": {"const": "Tatoeba"},
+        "original": {"$ref": "#/$defs/attributedSentence"},
+        "translation": {"$ref": "#/$defs/attributedSentence"},
+        "translationRelation": {"enum": ["direct", "alternative"]},
+        "license": {"$ref": "#/$defs/exampleLicense"}
+      },
+      "additionalProperties": false
+    },
+    "attributedSentence": {
+      "type": "object",
+      "required": ["language", "sentenceID", "currentOwner", "url", "publishedText", "publishedTextSHA256"],
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?$"
+        },
+        "sentenceID": {"type": "string", "pattern": "^[0-9]+$"},
+        "currentOwner": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "publishedText": {"type": "string", "minLength": 1},
+        "publishedTextSHA256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "exampleLicense": {
+      "type": "object",
+      "required": ["id", "url"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
         }
       },
       "additionalProperties": false

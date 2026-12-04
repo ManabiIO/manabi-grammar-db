@@ -145,6 +145,7 @@ class MeaningEvidenceTests(unittest.TestCase):
         expected = {
             "grammar-ja/が.en.md": (
                 "雨が降っている。", "It is raining.",
+                "5212", "1862", "direct",
                 ("sentence 5212", "sentence 1862", "sent_24c2410e9f3c23b749e12fb5bcc2cc7b",
                  "tr_6e59df47eccd14775a059c62341e1b54", "direct-link",
                  "Tatoeba contributors, sentence 5212 (current owner: bunbuku)",
@@ -158,6 +159,7 @@ class MeaningEvidenceTests(unittest.TestCase):
             ),
             "grammar-ja/は.en.md": (
                 "これはペンです。", "This is a pen.",
+                "11600418", "55842", "direct",
                 ("sentence 11600418", "sentence 55842", "sent_0332e9fa1b0c3a5262a410c5b94986d8",
                  "tr_cdf7d114f95ce04d3715e5edc8f01acd", "direct-link",
                  "Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)",
@@ -169,31 +171,95 @@ class MeaningEvidenceTests(unittest.TestCase):
                  "000465.jsonl line 488",
                  "9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca"),
             ),
+            "grammar-ja/そうだ.v2.en.md": (
+                "雨が降りそうだ。", "It looks like it will rain.",
+                "875439", "519332", "alternative",
+                ("sentence 875439", "sentence 519332",
+                 "sent_722c9e517c071402572064f10a7691c9",
+                 "tr_1e6bcc0f6a4cb547647ee7187f93b035", "alternative",
+                 "Tatoeba Japanese sentence 875439 (normalized occurrence sent_722c9e517c071402572064f10a7691c9",
+                 "English sentence 519332 (normalized translation tr_1e6bcc0f6a4cb547647ee7187f93b035",
+                 "https://tatoeba.org/en/sentences/show/875439",
+                 "https://tatoeba.org/en/sentences/show/519332",
+                 "CC BY 2.0 FR", "https://creativecommons.org/licenses/by/2.0/fr/",
+                 "33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3",
+                 "000304.jsonl line 127",
+                 "d8f8b84ec5281dfa43b336f882436f4f4fcce01829ae9d0b4399392186558bdd"),
+            ),
         }
-        for path, (sentence, translation, evidence_markers) in expected.items():
+        for path, (
+            sentence,
+            translation,
+            japanese_id,
+            english_id,
+            relation,
+            evidence_markers,
+        ) in expected.items():
             yaml_path = ROOT / path.replace(".en.md", ".yaml")
             entry = load_yaml(yaml_path.read_text(encoding="utf-8"), str(yaml_path))
-            meaning_page = (ROOT / path).read_text(encoding="utf-8")
-            canonical = {
-                item["sentence"]: item.get("translations", {}).get("en")
-                for item in entry.get("exampleSentences", [])
+            example = next(item for item in entry["exampleSentences"] if item["sentence"] == sentence)
+            self.assertEqual(example.get("translations", {}).get("en"), translation, path)
+            portable = example["provenance"]
+            self.assertEqual(portable["original"]["sentenceID"], japanese_id, path)
+            self.assertEqual(portable["original"]["publishedText"], sentence, path)
+            self.assertEqual(portable["translation"]["sentenceID"], english_id, path)
+            self.assertEqual(portable["translationRelation"], relation, path)
+            self.assertEqual(portable["translation"]["publishedText"], {
+                "direct": translation,
+                "alternative": "It looks like it's going to rain.",
+            }[relation], path)
+            attribution_by_id = {
+                item["id"]: item for item in records[path]["exampleAttributions"]
             }
-            self.assertEqual(canonical.get(sentence), translation, path)
+            for language, sentence_id, source_record in (
+                ("ja", japanese_id, portable["original"]),
+                ("en", english_id, portable["translation"]),
+            ):
+                attribution = attribution_by_id[f"tatoeba:{language}-sentence-{sentence_id}"]
+                for field in ("url", "currentOwner", "publishedText", "publishedTextSHA256"):
+                    self.assertEqual(attribution[field], source_record[field], (path, field))
+                self.assertEqual(attribution["exampleSentence"], sentence, path)
             provenance = records[path]["exampleProvenance"]
             self.assertIn(sentence, provenance, path)
             self.assertIn(translation, provenance, path)
             self.assertIn("unknown or unassigned", provenance, path)
-            self.assertIn("current owner:", meaning_page, path)
-            self.assertIn("direct-linked Tatoeba pair", meaning_page, path)
-            self.assertIn("independently corroborates the translation", meaning_page, path)
-            self.assertIn("CC BY 2.0 FR", meaning_page, path)
-            self.assertNotIn("YAML", meaning_page, path)
+            if relation == "alternative":
+                self.assertIn("alternative", provenance, path)
+                self.assertIn("not a replacement", provenance, path)
+                self.assertEqual(
+                    attribution_by_id[f"tatoeba:en-sentence-{english_id}"]["editorialText"],
+                    translation,
+                )
+            else:
+                self.assertIn("direct-link", provenance, path)
             self.assertFalse(
                 any(source["id"].startswith("tatoeba:") for source in records[path]["sources"]),
                 path,
             )
             for marker in evidence_markers:
                 self.assertIn(marker, provenance, path)
+
+    def test_tatoeba_evidence_rows_must_match_portable_yaml_provenance(self):
+        manifest = json.loads((ROOT / "docs/meaning-evidence.json").read_text(encoding="utf-8"))
+        record = next(item for item in manifest["entries"] if item["path"] == "grammar-ja/そうだ.v2.en.md")
+        translation = next(
+            item for item in record["exampleAttributions"]
+            if item["id"] == "tatoeba:en-sentence-519332"
+        )
+
+        stale_wording = copy.deepcopy(manifest)
+        changed = next(
+            item for item in next(
+                item for item in stale_wording["entries"]
+                if item["path"] == "grammar-ja/そうだ.v2.en.md"
+            )["exampleAttributions"]
+            if item["id"] == "tatoeba:en-sentence-519332"
+        )
+        changed["publishedText"] = "It looks like it is going to rain."
+        changed["publishedTextSHA256"] = hashlib.sha256(changed["publishedText"].encode()).hexdigest()
+        errors = validate(ROOT, manifest_data=stale_wording)
+        self.assertTrue(any("publishedText disagrees with YAML provenance" in error for error in errors), errors)
+        self.assertEqual(translation["translationRelation"], "alternative")
 
 
 if __name__ == "__main__":
