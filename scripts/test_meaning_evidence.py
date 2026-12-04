@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from content import ROOT, entry_identity, load_yaml, parse_markdown_sections
+from content import ROOT, load_yaml, parse_markdown_sections
 from validate_meaning_evidence import validate
 
 
@@ -109,6 +109,70 @@ class MeaningEvidenceTests(unittest.TestCase):
         self.record["meaningSHA256"] = self.meaning_hash()
         errors = validate(self.root, manifest_data=self.manifest())
         self.assertTrue(any("not a Markdown link in Meaning" in error for error in errors), errors)
+
+    def test_source_scope_tracks_its_citation_across_formatted_notes(self):
+        other_url = "https://example.org/usage"
+        self.record["sources"].append({
+            "id": "example:usage",
+            "kind": "independent",
+            "label": "Usage source",
+            "url": other_url,
+            "scope": "Shows an informal use.",
+        })
+        for first_url, second_url, expected_ids in (
+            (self.source_url, other_url, []),
+            (other_url, self.source_url, ["example:grammar", "example:usage"]),
+        ):
+            with self.subTest(first_url=first_url):
+                self.write_meaning(
+                    "# 猫\n\n## Meaning\n\n"
+                    "- [**Source**][classification] — Supports the *noun*\n"
+                    "  classification.\n"
+                    f"- [Usage](<{second_url}>) — Shows an informal use.\n\n"
+                    f"[classification]: <{first_url}>\n"
+                )
+                self.record["meaningSHA256"] = self.meaning_hash()
+                self.assertEqual(validate(self.root, manifest_data=self.manifest()), [
+                    f"grammar-ja/猫.en.md: source scope is not readable beside its citation: {identifier}"
+                    for identifier in expected_ids
+                ])
+
+    def test_scope_cannot_be_borrowed_from_an_unlinked_paragraph(self):
+        self.write_meaning(
+            "# 猫\n\n## Meaning\n\nSupports the noun classification.\n\n"
+            f"[Source](<{self.source_url}>) — An example sentence.\n"
+        )
+        self.record["meaningSHA256"] = self.meaning_hash()
+        self.assertEqual(validate(self.root, manifest_data=self.manifest()), [
+            "grammar-ja/猫.en.md: source scope is not readable beside its citation: example:grammar",
+        ])
+
+    def test_source_and_attribution_have_separate_scopes_in_the_same_note(self):
+        example_url = "https://example.org/sentence"
+        self.record["exampleAttributions"] = [{
+            "id": "example:sentence",
+            "kind": "attribution",
+            "label": "Example attribution",
+            "url": example_url,
+            "scope": "Credits the example sentence.",
+        }]
+        for first_url, second_url, expected_errors in (
+            (self.source_url, example_url, []),
+            (example_url, self.source_url, [
+                "source scope is not readable beside its citation: example:grammar",
+                "attribution scope is not readable beside its citation: example:sentence",
+            ]),
+        ):
+            with self.subTest(first_url=first_url):
+                self.write_meaning(
+                    "# 猫\n\n## Meaning\n\n"
+                    f"- [Source](<{first_url}>) — Supports the noun classification. "
+                    f"[Example](<{second_url}>) — Credits the example sentence.\n"
+                )
+                self.record["meaningSHA256"] = self.meaning_hash()
+                self.assertEqual(validate(self.root, manifest_data=self.manifest()), [
+                    f"grammar-ja/猫.en.md: {error}" for error in expected_errors
+                ])
 
     def test_inventory_rule_id_must_match_filename_bound_yaml(self):
         self.record["ruleID"] = "grammar.ja.other"

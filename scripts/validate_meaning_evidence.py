@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 
 from content import (
     ROOT,
@@ -29,30 +30,52 @@ def canonical_url(value: str) -> str:
     return urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), path, query, parsed.fragment))
 
 
-def markdown_links(markdown: str) -> set[str]:
-    """Return actual CommonMark links, excluding code spans and fenced blocks."""
-    links = set()
-    for token in MarkdownIt("commonmark").parse(markdown):
-        if token.type != "inline":
-            continue
-        for child in token.children or []:
-            if child.type == "link_open":
-                url = child.attrGet("href")
-                if url:
-                    links.add(canonical_url(url))
-    return links
-
-
-def markdown_text(markdown: str) -> str:
-    """Collect readable Markdown text while omitting code and link destinations."""
+def inline_text(tokens: list[Token]) -> str:
+    """Read rendered prose without code or link destinations."""
     pieces = []
+    for token in tokens:
+        if token.type == "text":
+            pieces.append(token.content)
+        elif token.type in {"softbreak", "hardbreak", "code_inline"}:
+            pieces.append(" ")
+    return " ".join("".join(pieces).split())
+
+
+def citation_notes(markdown: str) -> dict[str, list[str]]:
+    """Index each CommonMark link by the prose that can describe its scope."""
+    notes: dict[str, list[str]] = {}
     for token in MarkdownIt("commonmark").parse(markdown):
         if token.type != "inline":
             continue
-        for child in token.children or []:
-            if child.type in {"text", "softbreak", "hardbreak"}:
-                pieces.append(child.content)
-    return " ".join(pieces)
+        children = token.children or []
+        links = [
+            (index, child.attrGet("href"))
+            for index, child in enumerate(children)
+            if child.type == "link_open"
+        ]
+        for position, (start, url) in enumerate(links):
+            if not url:
+                continue
+            if len(links) == 1:
+                # A lone inline citation can follow or precede the supporting prose.
+                note = children
+            else:
+                # With several citations, each link introduces its own scope.
+                end = links[position + 1][0] if position + 1 < len(links) else len(children)
+                note = children[start:end]
+            notes.setdefault(canonical_url(url), []).append(inline_text(note))
+    return notes
+
+
+def citation_error(
+    notes: dict[str, list[str]], url: str, scope: str, kind: str, identifier: str
+) -> str | None:
+    if url not in notes:
+        return f"{kind} URL is not a Markdown link in Meaning: {identifier}"
+    normalized_scope = " ".join(scope.split())
+    if not any(normalized_scope in note for note in notes[url]):
+        return f"{kind} scope is not readable beside its citation: {identifier}"
+    return None
 
 
 def registered_url(reference: dict) -> str | None:
@@ -99,8 +122,7 @@ def validate_record(
     source_urls = set()
     source_ids = set()
     attribution_ids = set()
-    links = markdown_links(meaning)
-    prose = markdown_text(meaning)
+    notes = citation_notes(meaning)
     yaml_examples = yaml_data.get("exampleSentences", [])
     provenance_records = {}
     license_urls = set()
@@ -137,10 +159,9 @@ def validate_record(
         source_ids.add(source_id)
         canonical = canonical_url(url)
         source_urls.add(canonical)
-        if canonical not in links:
-            errors.append(f"{relative}: source URL is not a Markdown link in Meaning: {source_id}")
-        if scope not in prose:
-            errors.append(f"{relative}: source scope is not readable beside its citation: {source_id}")
+        problem = citation_error(notes, canonical, scope, "source", source_id)
+        if problem:
+            errors.append(f"{relative}: {problem}")
 
         reference = reference_ids.get(source_id)
         if kind == "bound":
@@ -217,10 +238,10 @@ def validate_record(
         elif attribution_id == "tatoeba:cc-by-2.0-fr":
             if canonical not in license_urls:
                 errors.append(f"{relative}: Tatoeba license attribution disagrees with YAML provenance")
-        elif canonical not in links:
-            errors.append(f"{relative}: attribution URL is not a Markdown link in Meaning: {attribution_id}")
-        if scope not in prose and not attribution_id.startswith("tatoeba:"):
-            errors.append(f"{relative}: attribution scope is not readable beside its citation: {attribution_id}")
+        else:
+            problem = citation_error(notes, canonical, scope, "attribution", attribution_id)
+            if problem:
+                errors.append(f"{relative}: {problem}")
 
     for language, sentence_id in sorted(set(provenance_records) - matched_provenance_records):
         errors.append(f"{relative}: YAML Tatoeba record is missing from example attributions: {language}:{sentence_id}")
@@ -228,7 +249,7 @@ def validate_record(
     missing_bound = bound_ids - source_ids
     for source_id in sorted(missing_bound):
         errors.append(f"{relative}: bound reference is missing from the evidence notes: {source_id}")
-    for url in sorted(links - source_urls):
+    for url in sorted(notes.keys() - source_urls):
         errors.append(f"{relative}: linked source URL is absent from evidence inventory: {url}")
     return errors
 
