@@ -2,6 +2,7 @@
 """Validate scoped citations and review state for authored Meaning sections."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -332,8 +333,13 @@ def validate(
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-bound-sources", action="store_true",
+                        help="Emit validated English Meaning hashes and bound source identities as JSON")
+    args = parser.parse_args()
     try:
-        errors = validate()
+        inventory = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        errors = validate(manifest_data=inventory)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"::error::{error}")
         return 1
@@ -341,7 +347,15 @@ def main() -> int:
         for error in errors:
             print(f"::error::{error}")
         return 1
-    print("Validated scoped citations and review state for all English Meaning sections.")
+    if args.export_bound_sources:
+        print(json.dumps([{
+            "ruleID": record["ruleID"],
+            "meaningSHA256": record["meaningSHA256"],
+            "boundSources": [{"id": source["id"], "url": source["url"]}
+                             for source in record["sources"] if source["kind"] == "bound"],
+        } for record in inventory["entries"]], ensure_ascii=False))
+    else:
+        print("Validated scoped citations and review state for all English Meaning sections.")
     return 0
 
 

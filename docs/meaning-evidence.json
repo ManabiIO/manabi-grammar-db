@@ -162,19 +162,26 @@
     {
       "path": "grammar-ja/おかげで.en.md",
       "ruleID": "grammar.ja.source.takoboto.55",
-      "meaningSHA256": "2c7577ffc0edcdf9cb4398a806fc007226ceb7c2bd6407a6e16989fce4bd6d24",
+      "meaningSHA256": "cc4352a53a26bab8a53644ce0f97d16b11f228e20e36740cd16a4d13420b1ee0",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:55",
           "label": "おかげで (entry 55)",
           "url": "https://takoboto.jp/bunpo/55/",
-          "scope": "Entry 55, Meaning gloss and casual-clause/noun/adjective formations: a cause is presented as beneficial.",
+          "scope": "Entry 55, Meaning and Formation, and phrases #300 and #3052 show a favorable-cause gloss, the listed attachments, and the spellings お蔭で and お陰で.",
           "kind": "bound"
+        },
+        {
+          "id": "jpf:201612-reason-evaluation",
+          "label": "Japan Foundation, 表現意図―理由―, §1, dialogue (1)a–c and examples ①–⑦",
+          "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201612.html",
+          "scope": "Section 1 contrasts a benefit and possible gratitude with ironic blame using おかげで, and an unwanted outcome with possible blame or self-criticism using せいで.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The linked entry supports a beneficial cause and listed attachments. Ironic negative outcomes, spelling variants, and the example translations need separate corroboration.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The linked sources support the listed forms, spellings, gratitude, and irony. They do not establish how frequent the spellings or ironic use are.",
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
     },
     {
       "path": "grammar-ja/か〜ないかのうちに.en.md",
@@ -397,19 +404,40 @@
     {
       "path": "grammar-ja/せいで.en.md",
       "ruleID": "grammar.ja.source.takoboto.1583",
-      "meaningSHA256": "162ce0142c11f113dace510900240147f40b0930e93e0a0a2af351484bea7e2f",
+      "meaningSHA256": "4079f19c98290a23dd68c2b5837285eb721d344d3b6ddf83e3e4c9f1e2ab66a5",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1583",
           "label": "せいで (entry 1583)",
           "url": "https://takoboto.jp/bunpo/1583/",
-          "scope": "Entry 1583, Meaning gloss and verb/noun/adjective formations: せいで assigns a negative reason or cause.",
+          "scope": "Entry 1583, Meaning and Formation, and phrases #5966 and #6430 document an unwanted result, the listed attachments, and non-personal causes such as lack of sleep and a delayed train.",
           "kind": "bound"
+        },
+        {
+          "id": "jpf:201612-reason-evaluation",
+          "label": "Japan Foundation, 表現意図―理由―, §1, dialogue (1)a–c and examples ①–⑦",
+          "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201612.html",
+          "scope": "Section 1 contrasts a benefit and possible gratitude with ironic blame using おかげで, and an unwanted outcome with possible blame or self-criticism using せいで.",
+          "kind": "independent"
+        },
+        {
+          "id": "daijisen:kotobank-530273-sei",
+          "label": "Digital Daijisen, 所為, reading せい",
+          "url": "https://kotobank.jp/word/%E6%89%80%E7%82%BA-530273",
+          "scope": "The せい subentry gives the spelling 所為 and illustrates 所為で with a weather-related cause.",
+          "kind": "independent"
+        },
+        {
+          "id": "jpf:bma00019-seide",
+          "label": "Japan Foundation, BMA00019, structure chart (1) and examples 1–3",
+          "url": "https://www.kyozai.jpf.go.jp/kyozai/material/BMA00019/ja/render.do",
+          "scope": "The chart gives the attachment patterns. Example 2 uses 私のせいで and example 3 uses 不便なせいで. Examples 1 and 3 attribute an unwanted result to a circumstance.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The source supports negative causation. Blame, joking/practical-cause contexts, noun/verb/adjective attachment and the contrast with おかげで need corroboration beyond the linked gloss.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The linked sources cover the ordinary contrast, blame, self-criticism, and non-personal causes. They do not establish the relative frequency of the kanji spelling.",
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
     },
     {
       "path": "grammar-ja/そうだ.en.md",
@@ -1027,6 +1055,44 @@
           "kind": "attribution"
         }
       ]
+    },
+    {
+      "path": "grammar-ja/ばかりに.en.md",
+      "ruleID": "grammar.ja.source.takoboto.835",
+      "meaningSHA256": "0157c6e19208a52d3fd34d0e4f04b2b3a9f51159b75c9fa0054ed5ab17f114c8",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:835",
+          "label": "ばかりに (entry 835)",
+          "url": "https://takoboto.jp/bunpo/835/",
+          "scope": "Entry 835, Meaning, and phrases #1018 and #3085 illustrate emphasis on a cause with an unwanted outcome after affirmative and negative verb forms.",
+          "kind": "bound"
+        },
+        {
+          "id": "jpling:2019-spring-a1-bakarini",
+          "label": "趙妍姍, Society for Japanese Linguistics, 2019 Spring Meeting, A-1, points ①–③",
+          "url": "https://www.jpling.gr.jp/taikai/happyo/yosi/2019/a/yosi_2019a_a1.pdf#page=1",
+          "scope": "Points ①–③ and the following paragraph analyze ばかりに as singling out a decisive trigger for an unwanted outcome and distinguish that from a claim of objectively sole causation.",
+          "kind": "independent"
+        },
+        {
+          "id": "jpf:201612-reason-evaluation",
+          "label": "Japan Foundation, 表現意図―理由―, §1, dialogue (1)a–c and examples ①–⑦",
+          "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201612.html",
+          "scope": "Section 1 contrasts a benefit and possible gratitude with ironic blame using おかげで, and an unwanted outcome with possible blame or self-criticism using せいで.",
+          "kind": "independent"
+        },
+        {
+          "id": "nihongo-teaching:chukyu-18-bakarini",
+          "label": "日本語教員プラネット, 中級から学ぶ日本語 第18課, 〜ばかりに",
+          "url": "https://nihongokyoin-planet.com/oshikata/chukyu-kara-manabu/18",
+          "scope": "The 〜ばかりに lesson notes list plain verb and い-adjective attachment and contrast the emphasis with せいで.",
+          "kind": "independent"
+        }
+      ],
+      "uncovered": "The sources support the causal emphasis and the listed verb and adjective patterns. They do not establish an exhaustive attachment inventory or the frequency of the different patterns.",
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
     },
     {
       "path": "grammar-ja/ば～ほど.en.md",
