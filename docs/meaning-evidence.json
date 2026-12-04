@@ -584,7 +584,7 @@
     {
       "path": "grammar-ja/ている.en.md",
       "ruleID": "grammar.ja.teiru.aspect",
-      "meaningSHA256": "d85a637e7f3d4b7eccc165f48901ffe9394306e903ca7ee0683689ce13deb810",
+      "meaningSHA256": "42613fe18949940cf76ec017e863b8763f5c4360e441a76d8bc1044428a02c59",
       "status": "partial",
       "sources": [
         {
@@ -612,11 +612,25 @@
           "id": "tae-kim:teform",
           "label": "Tae Kim’s Guide to Learning Japanese, “Other uses of the te-form,” examples 4–6",
           "url": "https://guidetojapanese.org/learn/grammar/teform",
-          "scope": "Notes conversational omission of い in ている and illustrates abbreviated forms in examples 4–6; it does not attest contracted past forms.",
+          "scope": "Explains the omission of い in conversational ている and illustrates shortened forms in examples 4–6.",
+          "kind": "independent"
+        },
+        {
+          "id": "shogakukan:teta",
+          "label": "Shogakukan, デジタル大辞泉 and 精選版 日本国語大辞典, entry てた",
+          "url": "https://kotobank.jp/word/%E3%81%A6%E3%81%9F-575982",
+          "scope": "The entry traces てた to ていた and gives the でた variant. The 精選版 日本国語大辞典 definition identifies the contracted form as casual speech.",
+          "kind": "independent"
+        },
+        {
+          "id": "mit:21g-s56-lesson7-14",
+          "label": "MIT OpenCourseWare, Japanese VI, Tobira lesson 7 §14, p. 29",
+          "url": "https://live.ocw.mit.edu/courses/21g-s56-japanese-vi-spring-2023/mit21g_s56_grammar_lesson07.pdf#page=29",
+          "scope": "The spoken-contractions table pairs てた with ていた and illustrates the contraction with 読んでた.",
           "kind": "independent"
         }
       ],
-      "uncovered": "These sources do not establish contracted past forms. Existing page example origins remain unknown or unassigned.",
+      "uncovered": "The affirmative past contraction is attested. The negative contraction in 本を読んで無かった。 still needs separate evidence. Existing example origins remain unknown or unassigned.",
       "exampleProvenance": "The Japanese example 本を読んでいる。 exactly matches Tatoeba Japanese sentence 824439, but the pinned snapshot has no direct English translation for that record. This does not establish the origin of Manabi's existing “I am reading a book.” translation, which remains unknown or unassigned."
     },
     {
