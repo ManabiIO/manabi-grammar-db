@@ -220,7 +220,7 @@
     {
       "path": "grammar-ja/が.en.md",
       "ruleID": "grammar.ja.ga.subject",
-      "meaningSHA256": "6dcdb63665ec8ec13c7e7f702cb333d86729452a9bba353852c03681f848a3d7",
+      "meaningSHA256": "4a0f5e8566d14d71542e1dd804c37406931df1111ebd1c433edc90c114417a69",
       "status": "partial",
       "sources": [
         {
