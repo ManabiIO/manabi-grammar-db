@@ -325,7 +325,7 @@
     {
       "path": "grammar-ja/ことにする.en.md",
       "ruleID": "grammar.ja.kotonisuru.decision",
-      "meaningSHA256": "0dae9ca02749835f26658ec0f9f6235c36385b5841dda6268c1b8bbf6514ee28",
+      "meaningSHA256": "8659ef3a3be3ed01886f0561e5fefd4b2c51d8f307adfef00c4d6773a938a552",
       "status": "partial",
       "sources": [
         {
@@ -461,7 +461,43 @@
         }
       ],
       "uncovered": "The separate standalone reply reading (“That’s right”) is not this reported-information construction and remains outside the scope of these cited sources.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The four earlier Japanese sentences and their English translations have unassigned origins. The additional sentence 雨が降るそうだ。 and its English translation come from the direct-link Tatoeba pair 189727/1103042. Both carry CC BY 2.0 FR. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3 at data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000202.jsonl line 483, record SHA-256 excluding the newline f2378cfcbcee27bc0032dfa0521adff1510ecbdac99198a3ce6a91eedeae83c0.",
+      "exampleAttributions": [
+        {
+          "id": "tatoeba:ja-sentence-189727",
+          "label": "Tatoeba Japanese sentence 189727",
+          "url": "https://tatoeba.org/en/sentences/show/189727",
+          "scope": "The Japanese wording comes from record 189727, credited to mookeee.",
+          "kind": "attribution",
+          "language": "ja",
+          "sentenceID": "189727",
+          "currentOwner": "mookeee",
+          "exampleSentence": "雨が降るそうだ。",
+          "publishedText": "雨が降るそうだ。",
+          "publishedTextSHA256": "497bfde46d3dc1b3d36741228486e61662675f2d71ec41da5038e69a2d1dfe63"
+        },
+        {
+          "id": "tatoeba:en-sentence-1103042",
+          "label": "Tatoeba English sentence 1103042",
+          "url": "https://tatoeba.org/en/sentences/show/1103042",
+          "scope": "The English wording comes from record 1103042, credited to mookeee.",
+          "kind": "attribution",
+          "language": "en",
+          "sentenceID": "1103042",
+          "currentOwner": "mookeee",
+          "exampleSentence": "雨が降るそうだ。",
+          "publishedText": "They say it will rain.",
+          "publishedTextSHA256": "778ebfcab6efad5b1921f20b9f537567b9542f8d65407d079f9576dfe7cca48b",
+          "translationRelation": "direct"
+        },
+        {
+          "id": "tatoeba:cc-by-2.0-fr",
+          "label": "Tatoeba CC BY 2.0 FR license",
+          "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "scope": "Both sentence records carry this license.",
+          "kind": "attribution"
+        }
+      ]
     },
     {
       "path": "grammar-ja/そうだ.v2.en.md",
@@ -626,7 +662,7 @@
     {
       "path": "grammar-ja/ている.en.md",
       "ruleID": "grammar.ja.teiru.aspect",
-      "meaningSHA256": "42613fe18949940cf76ec017e863b8763f5c4360e441a76d8bc1044428a02c59",
+      "meaningSHA256": "5f7a3afdc8d8a7a1961809fca1bc0e364f3c00aeac52d2c58b79cb9a2ed409ca",
       "status": "partial",
       "sources": [
         {
@@ -670,10 +706,60 @@
           "url": "https://live.ocw.mit.edu/courses/21g-s56-japanese-vi-spring-2023/mit21g_s56_grammar_lesson07.pdf#page=29",
           "scope": "The spoken-contractions table pairs てた with ていた and illustrates the contraction with 読んでた.",
           "kind": "independent"
+        },
+        {
+          "id": "nakagawa:2023-fukuchiyama-35",
+          "label": "Makiko Nakagawa, §7.2, example 35, p. 23",
+          "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/92430/sln19_001.pdf#page=24",
+          "scope": "In a study of Fukuchiyama speech, example 35 illustrates the aspectual negative 書いてなかった and gives its full form 書いていなかった.",
+          "kind": "independent"
+        },
+        {
+          "id": "tatoeba:ja-sentence-824439",
+          "label": "Tatoeba Japanese sentence 824439",
+          "url": "https://tatoeba.org/en/sentences/show/824439",
+          "scope": "The record attests the Japanese wording 本を読んでいる.",
+          "kind": "independent"
         }
       ],
-      "uncovered": "The affirmative past contraction is attested. The negative contraction in 本を読んで無かった。 still needs separate evidence. Existing example origins remain unknown or unassigned.",
-      "exampleProvenance": "The Japanese example 本を読んでいる。 exactly matches Tatoeba Japanese sentence 824439, but the pinned snapshot has no direct English translation for that record. This does not establish the origin of Manabi's existing “I am reading a book.” translation, which remains unknown or unassigned."
+      "uncovered": "The spoken negative-past contraction is attested. Its frequency and the kanji spelling 無かった in the legacy example are unreviewed. The original sources and translations of the 18 earlier examples remain unassigned.",
+      "exampleProvenance": "The pinned Japanese-only attestation for 本を読んでいる。 is Tatoeba 824439 (owner jellorage), data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000303.jsonl line 170, record SHA-256 excluding the newline 941f228bc4676a8a794bd5d002a7705ef44dc1ede44bd2869464a8291d99aafc, with an empty translation list. It gives no origin for the English “I am reading a book.” The original 18 pairs are traceable to four public versions of grammar-ja/ている.yaml: 925a110cdceda2002851f8a664f71577f7663b7f (rows 1–7), 9d1f7788307c1f7b8babfc10d2e162a8e140ce03 (8–10), 2322eedc037d0f4459ebf45fcdc818d472c91818 (11–14), and 91583e5002d4cfa0c24150d7b3903bffead113ee (15–18). The additional sentence 名札を付けてなかったよ。 and its English translation come from the direct-link Tatoeba pair 8652643/6264455. Both carry CC BY 2.0 FR. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3 at data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000375.jsonl line 408, record SHA-256 excluding the newline 088363f08d5f31a85635150e976b74eaefe1fdae6eebcc6ee0abc3064c66c6f7.",
+      "exampleAttributions": [
+        {
+          "id": "tatoeba:ja-sentence-8652643",
+          "label": "Tatoeba Japanese sentence 8652643",
+          "url": "https://tatoeba.org/en/sentences/show/8652643",
+          "scope": "The Japanese wording comes from record 8652643, credited to small_snow.",
+          "kind": "attribution",
+          "language": "ja",
+          "sentenceID": "8652643",
+          "currentOwner": "small_snow",
+          "exampleSentence": "名札を付けてなかったよ。",
+          "publishedText": "名札を付けてなかったよ。",
+          "publishedTextSHA256": "56e8f30e337affb08268a78e09eedbacf8495d09d385584f930ceb20fe093b9a"
+        },
+        {
+          "id": "tatoeba:en-sentence-6264455",
+          "label": "Tatoeba English sentence 6264455",
+          "url": "https://tatoeba.org/en/sentences/show/6264455",
+          "scope": "The English wording comes from record 6264455, credited to CK.",
+          "kind": "attribution",
+          "language": "en",
+          "sentenceID": "6264455",
+          "currentOwner": "CK",
+          "exampleSentence": "名札を付けてなかったよ。",
+          "publishedText": "I wasn't wearing a name tag.",
+          "publishedTextSHA256": "80efb341d5d281ad9744c59c0239daf8b184d93807b79410158e4626ffabb101",
+          "translationRelation": "direct"
+        },
+        {
+          "id": "tatoeba:cc-by-2.0-fr",
+          "label": "Tatoeba CC BY 2.0 FR license",
+          "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+          "scope": "Both sentence records carry this license.",
+          "kind": "attribution"
+        }
+      ]
     },
     {
       "path": "grammar-ja/てから.en.md",

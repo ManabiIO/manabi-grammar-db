@@ -14,3 +14,26 @@ exampleSentences:
 - sentence: このスープは熱いそうだ。
   translations:
     en: I hear that this soup is hot.
+- sentence: 雨が降るそうだ。
+  translations:
+    en: They say it will rain.
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '189727'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/189727
+      publishedText: 雨が降るそうだ。
+      publishedTextSHA256: 497bfde46d3dc1b3d36741228486e61662675f2d71ec41da5038e69a2d1dfe63
+    translation:
+      language: en
+      sentenceID: '1103042'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/1103042
+      publishedText: They say it will rain.
+      publishedTextSHA256: 778ebfcab6efad5b1921f20b9f537567b9542f8d65407d079f9576dfe7cca48b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/

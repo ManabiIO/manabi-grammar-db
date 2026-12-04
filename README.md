@@ -27,6 +27,17 @@ checked during lint so edits require a review and inventory update. Record
 example provenance separately. Until recorded, do not describe Japanese
 examples or translations as original, quoted, or copied from a source.
 
+To audit every structured English example, run
+`mise exec python -- python scripts/audit_example_translations.py [REVISION]`.
+The report reads committed YAML (default `HEAD`), including reference-only
+pages, and ignores local edits. Each row identifies the target language and
+English locale. `projectPublication` points to the sentence and translation
+lines at the resolved commit. `exampleSourceUrl` preserves any example-level
+source link. `externalProvenance` reports a stored direct or alternative pair
+only for its credited locale, after checking the recorded wording and digest
+against the committed YAML. The report runs offline. Use the external records
+to verify attribution and the publication links to trace the project's wording.
+
 Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields and malformed example entries. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
 
 `grammar-yaml.schema.json` owns shared definitions. `scripts/schema_contract.py --write` derives a **self-contained** row schema from it; lint/tests reject a stale generated schema. No external schema resolution is needed by release consumers.
