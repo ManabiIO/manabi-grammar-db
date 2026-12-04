@@ -438,25 +438,25 @@
     {
       "path": "grammar-ja/そうだ.v2.en.md",
       "ruleID": "grammar.ja.souda.appearance",
-      "meaningSHA256": "806094a9079ce5ff5b72be74731b5628bcaac13150bf01a25f01c2adad24bef2",
+      "meaningSHA256": "2208f1e64ce4ceaa5aedcf955399c64d0a396c0cdecdb1cd8cbb9a99ba600379",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:684",
           "label": "そう (entry 684)",
           "url": "https://takoboto.jp/bunpo/684/",
-          "scope": "Entry 684, Meaning gloss and stem formations: そう presents an appearance or likelihood.",
+          "scope": "Entry 684 gives the stem patterns for appearance and likelihood. A contributor’s note on いい gives よさそう for “looks good.”",
           "kind": "bound"
         },
         {
           "id": "tufs:076-appearance",
-          "label": "TUFS, §IV points 1–4, examples 15–21",
+          "label": "TUFS, §IV.1–4 and §VI.1–2, examples 15–21 and 29–30",
           "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html",
-          "scope": "§IV.1 (examples 15–17) explains appearance inferred from an external impression; §IV.2 (examples 18–19) uses verbs of movement or change for signs that the movement or change is likely; §IV.3 gives stem attachment and the よさそう exception; §IV.4 (examples 20–21) gives そうな and そうに.",
+          "scope": "Section IV explains impressions from outward signs, signs of an impending event, stem formation, the noun restriction, なさそう and よさそう, and the uses of そうな and そうに. Section VI explains hearsay after a plain clause. Examples 18 and 30 illustrate both readings with 降る.",
           "kind": "independent"
         }
       ],
-      "uncovered": "TUFS §IV.1 supports inference from outward signs; §IV.3 gives the noun restriction and なさそう / よさそう exceptions. The Tatoeba English sentence below is an alternative rendering, not the existing Manabi translation. Origins of the other page examples remain unknown or unassigned.",
+      "uncovered": "The TUFS examples in Meaning and their locations are identified. Their English translations are editorial. Of the separate example sentences, only the rain example has a sentence-level attribution record, and its English source uses different wording.",
       "exampleProvenance": "For the canonical example 雨が降りそうだ。 / “It looks like it will rain.”, Tatoeba Japanese sentence 875439 (normalized occurrence sent_722c9e517c071402572064f10a7691c9, current owner thyc244, https://tatoeba.org/en/sentences/show/875439) directly links to English sentence 519332 (normalized translation tr_1e6bcc0f6a4cb547647ee7187f93b035, current owner CM, https://tatoeba.org/en/sentences/show/519332), licensed CC BY 2.0 FR (https://creativecommons.org/licenses/by/2.0/fr/). The English record says “It looks like it's going to rain.”, an alternative that corroborates the appearance reading; it is not a replacement for Manabi's “It looks like it will rain.” Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000304.jsonl line 127, SHA-256 d8f8b84ec5281dfa43b336f882436f4f4fcce01829ae9d0b4399392186558bdd. The other examples have unknown or unassigned origins.",
       "exampleAttributions": [
         {
@@ -516,7 +516,7 @@
     {
       "path": "grammar-ja/たら.en.md",
       "ruleID": "grammar.ja.source.takoboto.729",
-      "meaningSHA256": "dd4f7e2f35af08875f23291df5bd348e9d4e3ebb9ea165066c0e95d94c316d8c",
+      "meaningSHA256": "0e41ba075aacb77158627a318fa5b419a4d5e7b064b719a22113ab4e474eeb87",
       "status": "partial",
       "sources": [
         {
