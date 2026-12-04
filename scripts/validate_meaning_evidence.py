@@ -90,6 +90,68 @@ def registered_url(reference: dict) -> str | None:
     return reference.get("sourceURL")
 
 
+def registry_indexes(registry: dict) -> tuple[dict, dict]:
+    return (
+        {item["id"]: item for item in registry["references"]},
+        {
+            item["ruleID"]: set(item["references"])
+            for item in registry["bindings"]
+            if item["readerLanguage"] == "en"
+        },
+    )
+
+
+def bind_example_reading_reviews(relative: str, record: dict, yaml_data: dict) -> dict:
+    """Bind each review to one exact general-English example in this entry."""
+    groups = record.get("exampleReadingReviews", [])
+    if not isinstance(groups, list):
+        raise ValueError(f"{relative}: exampleReadingReviews must be a list")
+    if not groups:
+        return {}
+    sources = {
+        source["id"]: source for source in record["sources"]
+        if isinstance(source, dict) and isinstance(source.get("id"), str)
+        and source.get("kind") in {"bound", "registry-reference", "independent"}
+        and not source["id"].startswith("tatoeba:")
+    }
+    english_examples = [
+        (item["sentence"], item["translations"]["en"])
+        for item in yaml_data.get("exampleSentences", [])
+        if "en" in item.get("translations", {})
+    ]
+    reviews = {}
+    for number, group in enumerate(groups, 1):
+        prefix = f"{relative}: example reading review {number}"
+        if not isinstance(group, dict):
+            raise ValueError(f"{prefix} must be an object")
+        reading = group.get("reading")
+        source_ids = group.get("sourceIDs")
+        examples = group.get("examples")
+        if not isinstance(reading, str) or not reading.strip():
+            raise ValueError(f"{prefix} needs a reading")
+        if (not isinstance(source_ids, list) or not source_ids
+                or not all(isinstance(source_id, str) and source_id for source_id in source_ids)
+                or len(source_ids) != len(set(source_ids))):
+            raise ValueError(f"{prefix} needs unique source IDs")
+        for source_id in source_ids:
+            if source_id not in sources:
+                raise ValueError(f"{prefix} refers to an unbound grammar source: {source_id}")
+        if not isinstance(examples, dict) or not examples:
+            raise ValueError(f"{prefix} needs reviewed examples")
+        for sentence, english in examples.items():
+            pair = sentence, english
+            if not isinstance(english, str) or english_examples.count(pair) != 1:
+                raise ValueError(f"{prefix} must match one exact YAML en example: {sentence!r}")
+            if pair in reviews:
+                raise ValueError(f"{prefix} duplicates a reviewed YAML example: {sentence!r}")
+            reviews[pair] = {
+                "reading": reading,
+                "sources": [{key: sources[source_id][key] for key in ("id", "label", "url")}
+                            for source_id in source_ids],
+            }
+    return reviews
+
+
 def validate_record(
     relative: str,
     meaning: str,
@@ -100,7 +162,7 @@ def validate_record(
     reference_ids: dict[str, dict],
 ) -> list[str]:
     errors = []
-    if record.get("ruleID") != yaml_rule_id:
+    if not isinstance(yaml_rule_id, str) or not yaml_rule_id or record.get("ruleID") != yaml_rule_id:
         errors.append(f"{relative}: inventory ruleID does not match its filename-bound YAML entry")
     digest = hashlib.sha256(meaning.encode("utf-8")).hexdigest()
     if record.get("meaningSHA256") != digest:
@@ -142,6 +204,9 @@ def validate_record(
         license_urls.add(canonical_url(provenance["license"]["url"]))
     matched_provenance_records = set()
     for source in sources:
+        if not isinstance(source, dict):
+            errors.append(f"{relative}: source records must be objects")
+            continue
         source_id = source.get("id")
         url = source.get("url")
         scope = source.get("scope")
@@ -252,6 +317,11 @@ def validate_record(
         errors.append(f"{relative}: bound reference is missing from the evidence notes: {source_id}")
     for url in sorted(notes.keys() - source_urls):
         errors.append(f"{relative}: linked source URL is absent from evidence inventory: {url}")
+    if not errors:
+        try:
+            bind_example_reading_reviews(relative, record, yaml_data)
+        except ValueError as error:
+            errors.append(str(error))
     return errors
 
 
@@ -264,12 +334,7 @@ def validate(
         manifest_path.read_text(encoding="utf-8")
     )
     registry = json.loads((root / "references/registry.json").read_text(encoding="utf-8"))
-    reference_ids = {item["id"]: item for item in registry["references"]}
-    bindings = {
-        item["ruleID"]: set(item["references"])
-        for item in registry["bindings"]
-        if item["readerLanguage"] == "en"
-    }
+    reference_ids, bindings = registry_indexes(registry)
     errors: list[str] = []
     if manifest.get("schemaVersion") != 1:
         errors.append("meaning evidence inventory must use schemaVersion 1")

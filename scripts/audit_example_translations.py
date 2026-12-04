@@ -1,4 +1,4 @@
-"""Report English examples and their publication and attribution records at a Git revision."""
+"""Report English examples, reading reviews, and wording records at a Git revision."""
 
 from __future__ import annotations
 
@@ -13,11 +13,16 @@ from urllib.parse import quote
 import yaml
 
 from content import (
-    LANG_DIR_RE, ROOT, YAML_SCHEMA, StrictLoader, load_yaml, validate, validate_example_provenance,
+    LANG_DIR_RE, ROOT, YAML_SCHEMA, StrictLoader, entry_identity, load_yaml,
+    parse_markdown_sections, validate, validate_example_provenance,
 )
+from validate_meaning_evidence import bind_example_reading_reviews, registry_indexes, validate_record
 
 PUBLIC_REPOSITORY = "https://github.com/ManabiIO/manabi-grammar-db"
 PROVENANCE_SCHEMA = {"$defs": YAML_SCHEMA["$defs"], "$ref": "#/$defs/exampleProvenance"}
+MEANING_LEDGER = PurePosixPath("docs/meaning-evidence.json")
+REFERENCE_REGISTRY = PurePosixPath("references/registry.json")
+REGULAR_BLOB_MODES = {b"100644", b"100755"}
 
 
 def git(repo, *args, input_bytes=None):
@@ -31,17 +36,30 @@ def git(repo, *args, input_bytes=None):
     ).stdout
 
 
-def grammar_yaml_at(repo, commit):
-    files = []
+def committed_files(repo, commit):
+    files = {}
     for entry in git(repo, "ls-tree", "-rz", "--full-tree", commit).split(b"\0"):
         if not entry:
             continue
         metadata, filename = entry.split(b"\t", 1)
         mode, kind, object_id = metadata.split(b" ")
-        path = PurePosixPath(filename.decode("utf-8"))
-        if (kind == b"blob" and mode in {b"100644", b"100755"} and len(path.parts) == 2
-                and LANG_DIR_RE.fullmatch(path.parts[0]) and path.suffix == ".yaml"):
-            files.append((path.as_posix(), object_id))
+        files[PurePosixPath(filename.decode("utf-8"))] = (mode, kind, object_id)
+    return files
+
+
+def committed_text(repo, commit, tree, path):
+    entry = tree.get(path)
+    if entry is None or entry[0] not in REGULAR_BLOB_MODES or entry[1] != b"blob":
+        raise ValueError(f"{commit}:{path}: expected a regular committed file")
+    return git(repo, "cat-file", "blob", entry[2].decode("ascii")).decode("utf-8-sig")
+
+
+def grammar_yaml_at(repo, commit, tree):
+    files = [
+        (path, object_id) for path, (mode, kind, object_id) in tree.items()
+        if kind == b"blob" and mode in REGULAR_BLOB_MODES and len(path.parts) == 2
+        and LANG_DIR_RE.fullmatch(path.parts[0]) and path.suffix == ".yaml"
+    ]
     batch = b"".join(object_id + b"\n" for _, object_id in files)
     output = BytesIO(git(repo, "cat-file", "--batch", input_bytes=batch))
     for path, expected_id in files:
@@ -52,6 +70,46 @@ def grammar_yaml_at(repo, commit):
         if output.read(1) != b"\n":
             raise ValueError(f"{commit}:{path}: truncated Git blob")
         yield path, text.decode("utf-8-sig")
+
+
+def reading_review_records(repo, commit, tree):
+    if MEANING_LEDGER not in tree:
+        return {}
+    ledger = json.loads(committed_text(repo, commit, tree, MEANING_LEDGER))
+    if (not isinstance(ledger, dict) or ledger.get("schemaVersion") != 1
+            or not isinstance(ledger.get("entries"), list)):
+        raise ValueError(f"{commit}:{MEANING_LEDGER}: invalid Meaning ledger")
+    records = {}
+    seen_paths = set()
+    for record in ledger["entries"]:
+        if not isinstance(record, dict):
+            raise ValueError(f"{commit}:{MEANING_LEDGER}: evidence record must be an object")
+        relative = record.get("path")
+        if not isinstance(relative, str) or relative in seen_paths:
+            raise ValueError(f"{commit}:{MEANING_LEDGER}: invalid or duplicate evidence path: {relative!r}")
+        seen_paths.add(relative)
+        if "exampleReadingReviews" not in record:
+            continue
+        path = PurePosixPath(relative)
+        if (len(path.parts) != 2 or not LANG_DIR_RE.fullmatch(path.parts[0])
+                or not path.name.endswith(".en.md") or path.as_posix() != relative):
+            raise ValueError(f"{commit}:{MEANING_LEDGER}: invalid English reading review path: {relative!r}")
+        yaml_path = path.with_name(path.name[:-6] + ".yaml")
+        records[yaml_path] = (path, record)
+    return records
+
+
+def validated_reading_reviews(repo, commit, tree, path, record, data, reference_ids, bindings):
+    relative = f"{commit}:{path}"
+    headword, _variant = entry_identity(path.name[:-6])
+    meaning = parse_markdown_sections(committed_text(repo, commit, tree, path), headword, relative).get("Meaning")
+    if meaning is None:
+        raise ValueError(f"{relative}: example reading reviews need an English Meaning section")
+    rule_id = data.get("ruleID")
+    errors = validate_record(relative, meaning, record, data, rule_id, bindings.get(rule_id, set()), reference_ids)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return bind_example_reading_reviews(relative, record, data)
 
 
 def mapping_fields(node):
@@ -78,13 +136,20 @@ def english_translations(example):
 def audit_example_translations(repo=ROOT, revision="HEAD"):
     commit = git(repo, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}")
     commit = commit.decode("ascii").strip()
+    tree = committed_files(repo, commit)
+    review_records = reading_review_records(repo, commit, tree)
+    reference_ids, bindings = {}, {}
+    if review_records:
+        registry = json.loads(committed_text(repo, commit, tree, REFERENCE_REGISTRY))
+        reference_ids, bindings = registry_indexes(registry)
     rows = []
-    for path, text in grammar_yaml_at(repo, commit):
+    for path, text in grammar_yaml_at(repo, commit, tree):
         source = f"{commit}:{path}"
         data = load_yaml(text, source)
-        target = path.split("/", 1)[0].removeprefix("grammar-")
+        target = path.parts[0].removeprefix("grammar-")
         examples = data.get("exampleSentences", [])
-        if not any(english_translations(example) for example in examples):
+        review_record = review_records.pop(path, None)
+        if review_record is None and not any(english_translations(example) for example in examples):
             continue
         if data.get("targetLanguage", target) != target:
             raise ValueError(f"{source}: targetLanguage must match the grammar directory")
@@ -93,6 +158,13 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                 validate(example["provenance"], PROVENANCE_SCHEMA,
                          f"{source}: exampleSentences[{index}].provenance")
         validate_example_provenance(data, target, source)
+        reviews = {}
+        if review_record is not None:
+            meaning_path, record = review_record
+            reviews = validated_reading_reviews(repo, commit, tree, meaning_path, record, data,
+                                                reference_ids, bindings)
+        if not examples:
+            continue
         root_node = yaml.compose(text, Loader=StrictLoader)
         sequence = mapping_fields(root_node)["exampleSentences"][1]
         for example, node in zip(examples, sequence.value, strict=True):
@@ -113,19 +185,22 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                 )
                 anchor = f"L{first}" if first == last else f"L{first}-L{last}"
                 rows.append({
-                    "ruleID": data["ruleID"],
+                    "ruleID": data.get("ruleID"),
                     "targetLanguage": target,
                     "sentence": example["sentence"],
                     "english": english,
                     "translationLanguage": locale,
                     "projectPublication": {
-                        "url": f"{PUBLIC_REPOSITORY}/blob/{commit}/{quote(path)}#{anchor}",
+                        "url": f"{PUBLIC_REPOSITORY}/blob/{commit}/{quote(path.as_posix())}#{anchor}",
                         "sentenceLines": sentence_lines,
                         "translationLines": translation_lines,
                     },
                     "exampleSourceUrl": example.get("sourceUrl"),
                     "externalProvenance": pair,
+                    "readingReview": reviews.get((example["sentence"], english)) if locale == "en" else None,
                 })
+    if review_records:
+        raise ValueError(f"{commit}:{MEANING_LEDGER}: reading review has no committed YAML: {next(iter(review_records))}")
     return {"revision": commit, "examples": rows}
 
 
