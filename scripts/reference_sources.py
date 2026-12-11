@@ -17,6 +17,11 @@ import urllib.request
 
 
 SOURCE_IDS = {"openjlpt", "ninjal"}
+SELECTED_ENTRY_FIELDS = {
+    "id", "sourceID", "title", "targetLanguage", "contentLanguage", "aliases",
+    "excerpt", "sourceURL", "revision", "observedAt", "credits", "examples",
+    "sourceSHA256", "nativeEntryID", "locator",
+}
 NOTICE_FILES = {
     "openjlpt": ("LICENSE", "NOTICE.md", "grammar-README.md"),
     "ninjal": ("readme.txt",),
@@ -82,6 +87,59 @@ def validate_source_notices(sources, notices):
     for name, digest in expected.items():
         if hashlib.sha256(notices[name]).hexdigest() != digest:
             raise ValueError(f"Selected-source notice checksum mismatch: {name}")
+
+
+def validate_source_entries(registry, entries):
+    """Reject incomplete or mixed source selections before snapshot publication.
+
+    Adapters own extraction of the selected text. This boundary ensures their
+    records still describe the exact registry supplied to the publisher; a
+    stale resolved object must not silently drop bindings or acquire new pins.
+    """
+    expected = {reference["id"]: reference for reference in registry["references"]
+                if reference["sourceID"] in SOURCE_IDS}
+    sources = {source["id"]: source for source in registry["sources"]}
+    if not isinstance(entries, list):
+        raise ValueError("Selected-source entries must be an array")
+    by_id = {}
+    for entry in entries:
+        identifier = entry.get("id") if isinstance(entry, dict) else None
+        if (not isinstance(identifier, str) or identifier not in expected
+                or identifier in by_id):
+            raise ValueError(f"Unexpected or duplicate selected-source entry: {identifier}")
+        if set(entry) != SELECTED_ENTRY_FIELDS:
+            raise ValueError(f"Unexpected selected-source fields: {identifier}")
+        by_id[identifier] = entry
+    if set(by_id) != set(expected):
+        raise ValueError("Missing selected-source entries")
+    for identifier, reference in expected.items():
+        entry = by_id[identifier]
+        source_id = reference["sourceID"]
+        source = sources.get(source_id)
+        if source is None:
+            raise ValueError(f"Missing selected-source metadata: {source_id}")
+        asset = reference["asset"] if source_id == "openjlpt" else "archive.zip"
+        native_key = "entryID" if source_id == "openjlpt" else "entry"
+        locator = {"asset": asset, native_key: reference["entryID"], **reference["selector"]}
+        resolved_locator = entry.get("locator")
+        if source_id == "ninjal" and (
+                not isinstance(resolved_locator, dict)
+                or type(resolved_locator.get("sense")) is not int
+                or not isinstance(resolved_locator.get("connections"), list)
+                or any(type(index) is not int for index in resolved_locator["connections"])):
+            raise ValueError(f"Mismatched canonical source selection: {identifier}")
+        pin = source["snapshot"]
+        if (any(entry.get(key) != reference[key] for key in (
+                "sourceID", "targetLanguage", "contentLanguage", "title", "aliases", "sourceURL"))
+                or entry.get("sourceSHA256") != pin["assets"][asset]["sha256"]
+                or entry.get("revision") != pin["revision"]
+                or entry.get("observedAt") != reference["reviewedAt"]
+                or entry.get("nativeEntryID") != reference["entryID"]
+                or resolved_locator != locator
+                or entry.get("credits") != [source["attribution"]]
+                or entry.get("examples") != []
+                or not isinstance(entry.get("excerpt"), str) or not entry["excerpt"].strip()):
+            raise ValueError(f"Mismatched canonical source selection: {identifier}")
 
 
 def checked_path(path):
@@ -161,6 +219,7 @@ def build_snapshot(registry, resolved, output):
     """Publish a complete standalone catalog; the manifest is replaced last."""
     output = checked_path(output)
     entries = resolved["entries"]
+    validate_source_entries(registry, entries)
     ids = {entry["id"] for entry in entries}
     links = []
     for binding in registry["bindings"]:

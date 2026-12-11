@@ -7,6 +7,7 @@ import warnings
 import zipfile
 
 from reference_ninjal import resolve_ninjal
+from reference_sources import validate_source_entries
 
 
 XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -34,12 +35,14 @@ def fixture(xml=XML, extra=()):
         for name, value in extra:
             archive.writestr(name, value)
     data = buffer.getvalue()
+    notice = b"Synthetic license notice"
     source = {
         "id": "ninjal", "licenseID": "CC-BY-4.0",
         "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
         "attribution": "Synthetic author",
         "snapshot": {"revision": "test.1", "assets": {
-            "archive.zip": {"sha256": hashlib.sha256(data).hexdigest()}
+            "archive.zip": {"sha256": hashlib.sha256(data).hexdigest()},
+            "readme.txt": {"sha256": hashlib.sha256(notice).hexdigest()},
         }},
     }
     reference = {
@@ -49,10 +52,25 @@ def fixture(xml=XML, extra=()):
         "sourceURL": "https://example.com/fixture",
         "selector": {"sense": 1, "fields": ["Usage", "UsageNotes"], "connections": [1]},
     }
-    return source, reference, {"archive.zip": data, "readme.txt": b"Synthetic license notice"}
+    return source, reference, {"archive.zip": data, "readme.txt": notice}
 
 
 class NinjalReferenceTests(unittest.TestCase):
+    def test_direct_adapter_rechecks_archive_and_original_notice_hashes(self):
+        source, reference, blobs = fixture()
+        _, _, changed = fixture(XML.replace("次の行です。", "差し替えた説明です。"))
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch.*archive.zip"):
+            resolve_ninjal(source, [reference], changed)
+        changed = {**blobs, "readme.txt": b"Different publisher notice"}
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch.*readme.txt"):
+            resolve_ninjal(source, [reference], changed)
+        for name in ("archive.zip", "readme.txt"):
+            with self.subTest(missing_pin=name):
+                unpinned = copy.deepcopy(source)
+                del unpinned["snapshot"]["assets"][name]
+                with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                    resolve_ninjal(unpinned, [reference], blobs)
+
     def test_unflagged_cp932_member_name_resolves_without_unicode_extra_fields(self):
         source, reference, blobs = fixture()
         buffer = io.BytesIO()
@@ -96,6 +114,22 @@ class NinjalReferenceTests(unittest.TestCase):
         record, = resolve_ninjal(source, [reference], blobs)
         self.assertIn("接続：\nNの試験", record["excerpt"])
         self.assertNotIn("ます", record["excerpt"])
+
+    def test_snapshot_boundary_requires_exact_reviewed_sense_and_connections(self):
+        source, reference, blobs = fixture()
+        entries = resolve_ninjal(source, [reference], blobs)
+        registry = {"sources": [source], "references": [reference]}
+        validate_source_entries(registry, entries)
+        for key, value in [
+            ("sense", 2), ("sense", True), ("sense", 1.0),
+            ("connections", []), ("connections", [True]), ("connections", [1.0]),
+            ("fields", ["Usage"]), ("entry", "different.xml"),
+        ]:
+            with self.subTest(key=key, value=value):
+                changed = copy.deepcopy(entries)
+                changed[0]["locator"][key] = value
+                with self.assertRaisesRegex(ValueError, "canonical source selection"):
+                    validate_source_entries(registry, changed)
 
     def test_invalid_selections_fail_instead_of_silently_widening(self):
         for key, value in [
@@ -145,6 +179,19 @@ class NinjalReferenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     resolve_ninjal(source, [reference], blobs)
 
+    def test_text_outside_xml_fields_cannot_be_silently_discarded(self):
+        for xml in [
+            XML.replace("<Entry>", "<Entry>Unrecognized general restriction"),
+            XML.replace("<Sense>", "<Sense>Unrecognized sense restriction", 1),
+            XML.replace("</Usage>", "</Usage>Unrecognized usage restriction", 1),
+            XML.replace("<Connection>", "<Connection>Unrecognized formation", 1),
+            XML.replace("</ConnectionType>", "</ConnectionType>Unrecognized formation", 1),
+        ]:
+            with self.subTest(xml=xml):
+                source, reference, blobs = fixture(xml)
+                with self.assertRaisesRegex(ValueError, "text outside XML fields"):
+                    resolve_ninjal(source, [reference], blobs)
+
     def test_unsafe_and_duplicate_zip_members_fail_without_extracting(self):
         for name in ["../unsafe.xml", "/unsafe.xml", "sub/unsafe.xml", "sub\\unsafe.xml",
                      "C:unsafe.xml", "unsafe\n.xml"]:
@@ -159,6 +206,7 @@ class NinjalReferenceTests(unittest.TestCase):
             resolve_ninjal(source, [reference], blobs)
         source, reference, blobs = fixture()
         blobs["archive.zip"] = b"invalid ZIP"
+        source["snapshot"]["assets"]["archive.zip"]["sha256"] = hashlib.sha256(blobs["archive.zip"]).hexdigest()
         with self.assertRaisesRegex(ValueError, "valid archive"):
             resolve_ninjal(source, [reference], blobs)
 

@@ -252,6 +252,9 @@ and unknown formatting instead of widening a selection or silently changing it.
 
 Every generated summary retains the native ID, selected fields, source file,
 hash, revision, review date, and source credit. Structured examples are empty.
+Publication requires the exact selected-summary fields and all registered
+selections, and rejects extra prose, mismatched pins, or mixed generations before
+replacing the manifest.
 Refreshing a source requires a new pinned snapshot and explicit review of the
 affected selectors and rule versions; it cannot expand the pilot by matching
 titles automatically.

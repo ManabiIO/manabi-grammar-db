@@ -198,6 +198,60 @@ class SourceSnapshotTests(unittest.TestCase):
             self.assertEqual(catalog["sources"][0]["noticeSHA256"]["NOTICE.md"], new_digest)
             self.assertEqual(current["notices"][f"notices/{new_digest}-openjlpt-NOTICE.md"], new_digest)
 
+    def test_invalid_resolved_selections_cannot_replace_a_complete_snapshot(self):
+        registry, blobs = fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            self.cache_fixture(root / "cache", registry, blobs)
+            resolved = resolve_sources(registry, root / "cache", offline=True)
+            output = root / "output"
+            build_snapshot(registry, resolved, output)
+            original = {path.relative_to(output): path.read_bytes()
+                        for path in output.rglob("*") if path.is_file()}
+            changes = [
+                lambda value: value["entries"].clear(),
+                lambda value: value["entries"].append(copy.deepcopy(value["entries"][0])),
+                lambda value: value["entries"][0].update(id="openjlpt:unregistered"),
+                lambda value: value["entries"][0].update(sourceSHA256="b" * 64),
+                lambda value: value["entries"][0].update(revision="b" * 40),
+                lambda value: value["entries"][0].update(observedAt="2026-12-09"),
+                lambda value: value["entries"][0].update(nativeEntryID="different-entry"),
+                lambda value: value["entries"][0]["locator"].update(fields=["meaning", "notes"]),
+                lambda value: value["entries"][0].update(contentLanguage="ja"),
+                lambda value: value["entries"][0].update(aliases=["Unreviewed alias"]),
+                lambda value: value["entries"][0].update(sourceURL="https://example.org/other"),
+                lambda value: value["entries"][0].update(credits=[]),
+                lambda value: value["entries"][0].update(examples=[{"sentence": "Unreviewed example"}]),
+                lambda value: value["entries"][0].update(externalEntryID=123),
+                lambda value: value["entries"][0].update(externalEntryID=None),
+                lambda value: value["entries"][0].update(externalPageID=123),
+                lambda value: value["entries"][0].update(sourceWikitextSHA256="b" * 64),
+                lambda value: value["entries"][0].update(historyURL="https://example.org/unreviewed-history"),
+                lambda value: value["entries"][0].update(body="Unreviewed source prose"),
+                lambda value: value["entries"][0].pop("excerpt"),
+                lambda value: value["entries"][0].update(excerpt=" \n "),
+            ]
+            for index, mutate in enumerate(changes):
+                with self.subTest(index=index):
+                    changed = copy.deepcopy(resolved)
+                    mutate(changed)
+                    with self.assertRaisesRegex(ValueError, "selected-source|canonical source selection"):
+                        build_snapshot(registry, changed, output)
+                    self.assertEqual(original, {path.relative_to(output): path.read_bytes()
+                                                for path in output.rglob("*") if path.is_file()})
+
+    def test_stale_selection_cannot_acquire_a_new_registry_pin(self):
+        registry, blobs = fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            self.cache_fixture(root / "cache", registry, blobs)
+            resolved = resolve_sources(registry, root / "cache", offline=True)
+            updated_registry = copy.deepcopy(registry)
+            updated_registry["sources"][0]["snapshot"]["assets"]["n5.json"]["sha256"] = "b" * 64
+            with self.assertRaisesRegex(ValueError, "canonical source selection"):
+                build_snapshot(updated_registry, resolved, root / "output")
+            self.assertFalse((root / "output").exists())
+
     def test_interrupted_publication_preserves_previous_manifest_and_notices(self):
         registry, blobs = fixture()
         with tempfile.TemporaryDirectory() as directory:

@@ -1,6 +1,7 @@
 """Resolve reviewed NINJAL senses from a verified, external archive snapshot."""
 from __future__ import annotations
 
+import hashlib
 import io
 import re
 import stat
@@ -50,6 +51,8 @@ def _check_children(element, allowed, repeated, context):
     seen = set()
     if element.attrib:
         raise ValueError(f"{context}: XML attributes are unsupported")
+    if element.text and element.text.strip():
+        raise ValueError(f"{context}: text outside XML fields is unsupported")
     for child in element:
         if child.tag not in allowed or child.attrib:
             raise ValueError(f"{context}: unsupported XML field {child.tag}")
@@ -58,6 +61,8 @@ def _check_children(element, allowed, repeated, context):
         seen.add(child.tag)
         if child.tag not in repeated and len(child):
             raise ValueError(f"{context}: nested XML field {child.tag}")
+        if child.tail and child.tail.strip():
+            raise ValueError(f"{context}: text outside XML fields is unsupported")
 
 
 def _xml_entry(raw, name):
@@ -154,12 +159,18 @@ def _resolve_entry(source, reference, root):
 
 
 def resolve_ninjal(source, references, blobs):
-    """Resolve only selected senses; callers verify and cache all asset hashes."""
+    """Resolve selected senses and recheck data/notice hashes for direct callers."""
     if (source.get("id") != "ninjal" or source.get("licenseID") != "CC-BY-4.0"
             or source.get("licenseURL") != "https://creativecommons.org/licenses/by/4.0/"):
         raise ValueError("NINJAL requires its verified CC BY 4.0 source metadata")
     if "readme.txt" not in blobs:
         raise ValueError("NINJAL requires the verified publisher license notice")
+    assets = source.get("snapshot", {}).get("assets", {})
+    for name in ("archive.zip", "readme.txt"):
+        blob = blobs.get(name)
+        if (not isinstance(blob, bytes)
+                or hashlib.sha256(blob).hexdigest() != assets.get(name, {}).get("sha256")):
+            raise ValueError(f"NINJAL: SHA-256 mismatch or missing verified bytes for {name}")
     try:
         # The publisher mixes UTF-8 names with unflagged Windows Japanese names.
         # Explicit CP932 also works on Python 3.11, without Unicode ZIP extras.
