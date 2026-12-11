@@ -29,6 +29,72 @@
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "English Wiktionary contributors. Contributor histories are linked for each excerpt.",
       "modifications": "Selected Japanese particle definitions fetched from pinned external revisions. Wiki markup removed; capitalization and terminal punctuation normalized. Other senses, quotations, media and examples are excluded."
+    },
+    {
+      "id": "openjlpt",
+      "name": "OpenJLPT",
+      "licenseID": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "OpenJLPT contributors. Original grammar explanations from OpenJLPT (https://github.com/evanclan/OpenJLPT).",
+      "modifications": "Selected reviewed meaning, formation and optional notes fields. Added plain-text labels and trimmed surrounding whitespace. Structured example arrays, tags, levels and readings are excluded; selected source wording is otherwise unchanged.",
+      "snapshot": {
+        "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+        "assets": {
+          "n1.json": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+            "sha256": "b6df1691cf9441f044b18490e25eef02a5c93ad9c0d0d69d62eb889256e6708b"
+          },
+          "n2.json": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+            "sha256": "fc7a26fd991b80505480ca64f3fce03014a3f91f921045b9fb14bc63a31f3f95"
+          },
+          "n3.json": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+            "sha256": "a94fed69f213a0896a06e62d47c81b870c570ebc0ae5f01b971780f844a7b295"
+          },
+          "n4.json": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+            "sha256": "7b388b8636ab7d9eaed02484d7d6be1c2468885f2354e28c02a29c2dfeb8d70d"
+          },
+          "n5.json": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n5.json",
+            "sha256": "fb8151594263f5e98372adc51d4498578bc198e22259b161fba524eea2faa0bd"
+          },
+          "LICENSE": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/LICENSE",
+            "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+          },
+          "NOTICE.md": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/NOTICE.md",
+            "sha256": "a2e6f45517bb1a1c047628991832244916888a4ced3aa26adeafb89705588557"
+          },
+          "grammar-README.md": {
+            "url": "https://raw.githubusercontent.com/evanclan/OpenJLPT/0d1d3410bec90bd4098a7c72de820543cb4f707c/sources/grammar/README.md",
+            "sha256": "d391f936cc831adaf0ddca380a0b7dca05a1a92578bd2c31d5df86b4e0085731"
+          }
+        }
+      }
+    },
+    {
+      "id": "ninjal",
+      "name": "NINJAL Nihongo Bunkei Database",
+      "licenseID": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Prashant Pardeshi and Yuriko Sunakawa (editors), Nihongo Bunkei Database, NINJAL Research Department, 2026.01.26. DOI: 10.15084/0002000610. Full production credits are retained in the publisher readme.txt.",
+      "modifications": "Selected Japanese usage explanations, notes and connection patterns from explicitly reviewed senses. Reading annotations removed; struck suffixes expressed as deletion instructions; paragraph labels added. Wave-dash titles normalized. Structured example records, translations and unselected senses are excluded.",
+      "snapshot": {
+        "revision": "2026.01.26",
+        "assets": {
+          "archive.zip": {
+            "url": "https://repository.ninjal.ac.jp/record/2000610/files/nihongo_bunkei_database20260126.zip",
+            "sha256": "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
+          },
+          "readme.txt": {
+            "url": "https://repository.ninjal.ac.jp/record/2000610/files/readme.txt",
+            "sha256": "cea8fa4dcdd92240c4a74fc3eb8be4630b36c638828ac6862be3cb7d1699049f"
+          }
+        }
+      }
     }
   ],
   "references": [
@@ -8009,6 +8075,991 @@
       ],
       "entryID": 1797,
       "sourceURL": "https://takoboto.jp/bunpo/1797/"
+    },
+    {
+      "id": "openjlpt:te-iru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ている",
+      "aliases": [],
+      "entryID": "te-iru",
+      "asset": "n5.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n5.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:te-aru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜てある",
+      "aliases": [],
+      "entryID": "te-aru",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:nagara",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ながら（while）",
+      "aliases": [],
+      "entryID": "nagara",
+      "asset": "n5.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n5.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:nagara-mo",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ながら（も）",
+      "aliases": [],
+      "entryID": "nagara-mo",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:tsutsu-tsutsu-mo",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜つつ / 〜つつも",
+      "aliases": [],
+      "entryID": "tsutsu-tsutsu-mo",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:tsutsu-aru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜つつある",
+      "aliases": [],
+      "entryID": "tsutsu-aru",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:sae",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜さえ",
+      "aliases": [],
+      "entryID": "sae",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:sae-ba",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜さえ〜ば",
+      "aliases": [],
+      "entryID": "sae-ba",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:dake-de-naku",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜だけでなく",
+      "aliases": [],
+      "entryID": "dake-de-naku",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:tari-tari-suru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜たり〜たりする",
+      "aliases": [],
+      "entryID": "tari-tari-suru",
+      "asset": "n5.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n5.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:koto-ni-suru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ことにする",
+      "aliases": [],
+      "entryID": "koto-ni-suru",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:koto-ni-naru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ことになる",
+      "aliases": [],
+      "entryID": "koto-ni-naru",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:sou-da-appearance",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜そうだ（appearance）",
+      "aliases": [],
+      "entryID": "sou-da-appearance",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:sou-da-hearsay",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜そうだ（hearsay）",
+      "aliases": [],
+      "entryID": "sou-da-hearsay",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:you-ni-suru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ようにする",
+      "aliases": [],
+      "entryID": "you-ni-suru",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:te-miru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜てみる",
+      "aliases": [],
+      "entryID": "te-miru",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:te-oku",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ておく",
+      "aliases": [],
+      "entryID": "te-oku",
+      "asset": "n4.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n4.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:kanenai",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜かねない",
+      "aliases": [],
+      "entryID": "kanenai",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:kaneru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜かねる",
+      "aliases": [],
+      "entryID": "kaneru",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:zaru-o-enai",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜ざるを得ない",
+      "aliases": [],
+      "entryID": "zaru-o-enai",
+      "asset": "n2.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n2.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:wake-de-wa-nai",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜わけではない",
+      "aliases": [],
+      "entryID": "wake-de-wa-nai",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:sura",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜すら",
+      "aliases": [],
+      "entryID": "sura",
+      "asset": "n1.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:gatera",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜がてら",
+      "aliases": [],
+      "entryID": "gatera",
+      "asset": "n1.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:katagata",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜かたがた",
+      "aliases": [],
+      "entryID": "katagata",
+      "asset": "n1.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:katawara",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜かたわら",
+      "aliases": [],
+      "entryID": "katawara",
+      "asset": "n1.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:tari-tomo",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜たりとも",
+      "aliases": [],
+      "entryID": "tari-tomo",
+      "asset": "n1.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n1.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:ni-chigai-nai",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜に違いない",
+      "aliases": [],
+      "entryID": "ni-chigai-nai",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "openjlpt:ni-kimatte-iru",
+      "sourceID": "openjlpt",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "〜に決まっている",
+      "aliases": [],
+      "entryID": "ni-kimatte-iru",
+      "asset": "n3.json",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://github.com/evanclan/OpenJLPT/blob/0d1d3410bec90bd4098a7c72de820543cb4f707c/data/json/grammar/n3.json",
+      "selector": {
+        "fields": [
+          "meaning",
+          "formation",
+          "notes"
+        ]
+      }
+    },
+    {
+      "id": "ninjal:tari-tari-suru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜たり〜たり",
+      "aliases": [],
+      "entryID": "〜たり〜たり.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-iru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ている",
+      "aliases": [],
+      "entryID": "〜ている.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-iru-s5",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ている",
+      "aliases": [],
+      "entryID": "〜ている.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 5,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-aru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てある",
+      "aliases": [],
+      "entryID": "〜てある.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:nagara-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ながら",
+      "aliases": [],
+      "entryID": "〜ながら.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:tsutsu-tsutsu-mo-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜つつ",
+      "aliases": [],
+      "entryID": "〜つつ.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes",
+          "Style"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:tsutsu-tsutsu-mo-s2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜つつ",
+      "aliases": [],
+      "entryID": "〜つつ.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 2,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:tsutsu-aru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜つつある",
+      "aliases": [],
+      "entryID": "〜つつある.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes",
+          "Style"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:sae-ba-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜さえ〜ば",
+      "aliases": [],
+      "entryID": "〜さえ〜ば.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "ninjal:dake-de-naku-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜だけでなく",
+      "aliases": [],
+      "entryID": "〜だけでなく.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage"
+        ],
+        "connections": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "ninjal:koto-ni-suru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ことにする",
+      "aliases": [],
+      "entryID": "〜ことにする.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:you-ni-suru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ようにする",
+      "aliases": [],
+      "entryID": "〜ようにする.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-miru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てみる",
+      "aliases": [],
+      "entryID": "〜てみる.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-oku-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ておく",
+      "aliases": [],
+      "entryID": "〜ておく.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:te-oku-s2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ておく",
+      "aliases": [],
+      "entryID": "〜ておく.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 2,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:kaneru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜かねる",
+      "aliases": [],
+      "entryID": "〜かねる.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:gatera-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜がてら",
+      "aliases": [],
+      "entryID": "〜がてら.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "ninjal:katagata-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜かたがた",
+      "aliases": [],
+      "entryID": "〜かたがた.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ninjal:katawara-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜かたわら",
+      "aliases": [],
+      "entryID": "〜かたわら.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes"
+        ],
+        "connections": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "ninjal:ni-chigai-nai-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜に違いない",
+      "aliases": [],
+      "entryID": "〜に違いない.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "UsageNotes",
+          "Style"
+        ],
+        "connections": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "ninjal:ni-kimatte-iru-s1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜にきまっている",
+      "aliases": [],
+      "entryID": "〜にきまっている.xml",
+      "reviewedAt": "2026-12-10",
+      "sourceURL": "https://doi.org/10.15084/0002000610",
+      "selector": {
+        "sense": 1,
+        "fields": [
+          "Usage",
+          "Style"
+        ],
+        "connections": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
     }
   ],
   "bindings": [
@@ -8035,7 +9086,8 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:783"
+        "takoboto:783",
+        "openjlpt:te-iru"
       ]
     },
     {
@@ -8067,7 +9119,8 @@
       "ruleVersion": 10,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1629"
+        "takoboto:1629",
+        "openjlpt:koto-ni-suru"
       ]
     },
     {
@@ -8075,7 +9128,8 @@
       "ruleVersion": 11,
       "readerLanguage": "en",
       "references": [
-        "takoboto:913"
+        "takoboto:913",
+        "openjlpt:koto-ni-naru"
       ]
     },
     {
@@ -8115,7 +9169,8 @@
       "ruleVersion": 17,
       "readerLanguage": "en",
       "references": [
-        "takoboto:707"
+        "takoboto:707",
+        "openjlpt:nagara"
       ]
     },
     {
@@ -8123,7 +9178,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:663"
+        "takoboto:663",
+        "openjlpt:sou-da-hearsay"
       ]
     },
     {
@@ -8131,7 +9187,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:684"
+        "takoboto:684",
+        "openjlpt:sou-da-appearance"
       ]
     },
     {
@@ -8387,7 +9444,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:275"
+        "takoboto:275",
+        "openjlpt:ni-kimatte-iru"
       ]
     },
     {
@@ -8547,7 +9605,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:376"
+        "takoboto:376",
+        "openjlpt:sae-ba"
       ]
     },
     {
@@ -8947,7 +10006,8 @@
       "ruleVersion": 11,
       "readerLanguage": "en",
       "references": [
-        "takoboto:544"
+        "takoboto:544",
+        "openjlpt:wake-de-wa-nai"
       ]
     },
     {
@@ -9283,7 +10343,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:672"
+        "takoboto:672",
+        "openjlpt:kanenai"
       ]
     },
     {
@@ -9371,7 +10432,8 @@
       "ruleVersion": 13,
       "readerLanguage": "en",
       "references": [
-        "takoboto:703"
+        "takoboto:703",
+        "openjlpt:tsutsu-tsutsu-mo"
       ]
     },
     {
@@ -9587,7 +10649,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:761"
+        "takoboto:761",
+        "openjlpt:you-ni-suru"
       ]
     },
     {
@@ -9643,7 +10706,8 @@
       "ruleVersion": 11,
       "readerLanguage": "en",
       "references": [
-        "takoboto:777"
+        "takoboto:777",
+        "openjlpt:tsutsu-aru"
       ]
     },
     {
@@ -9683,7 +10747,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:784"
+        "takoboto:784",
+        "openjlpt:te-aru"
       ]
     },
     {
@@ -9763,7 +10828,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:823"
+        "takoboto:823",
+        "openjlpt:zaru-o-enai"
       ]
     },
     {
@@ -10243,7 +11309,8 @@
       "ruleVersion": 13,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1100"
+        "takoboto:1100",
+        "openjlpt:tari-tari-suru"
       ]
     },
     {
@@ -10667,7 +11734,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1265"
+        "takoboto:1265",
+        "openjlpt:gatera"
       ]
     },
     {
@@ -10675,7 +11743,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1266"
+        "takoboto:1266",
+        "openjlpt:kaneru"
       ]
     },
     {
@@ -10739,7 +11808,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1274"
+        "takoboto:1274",
+        "openjlpt:katawara"
       ]
     },
     {
@@ -10763,7 +11833,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1277"
+        "takoboto:1277",
+        "openjlpt:katagata"
       ]
     },
     {
@@ -10891,7 +11962,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1304"
+        "takoboto:1304",
+        "openjlpt:sae"
       ]
     },
     {
@@ -11123,7 +12195,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1350"
+        "takoboto:1350",
+        "openjlpt:te-oku"
       ]
     },
     {
@@ -11211,7 +12284,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1377"
+        "takoboto:1377",
+        "openjlpt:nagara-mo"
       ]
     },
     {
@@ -11483,7 +12557,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1507"
+        "takoboto:1507",
+        "openjlpt:sura"
       ]
     },
     {
@@ -11531,7 +12606,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1514"
+        "takoboto:1514",
+        "openjlpt:tari-tomo"
       ]
     },
     {
@@ -11723,7 +12799,8 @@
       "ruleVersion": 14,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1552"
+        "takoboto:1552",
+        "openjlpt:ni-chigai-nai"
       ]
     },
     {
@@ -11779,7 +12856,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1559"
+        "takoboto:1559",
+        "openjlpt:te-miru"
       ]
     },
     {
@@ -13156,6 +14234,161 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1797"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.dakedenaku.nominal-addition",
+      "ruleVersion": 6,
+      "readerLanguage": "en",
+      "references": [
+        "openjlpt:dake-de-naku"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1100",
+      "ruleVersion": 13,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:tari-tari-suru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.teiru.aspect",
+      "ruleVersion": 9,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:te-iru-s1",
+        "ninjal:te-iru-s5"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.784",
+      "ruleVersion": 4,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:te-aru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.nagara.link",
+      "ruleVersion": 17,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:nagara-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.703",
+      "ruleVersion": 13,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:tsutsu-tsutsu-mo-s1",
+        "ninjal:tsutsu-tsutsu-mo-s2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.777",
+      "ruleVersion": 11,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:tsutsu-aru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.376",
+      "ruleVersion": 4,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:sae-ba-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.dakedenaku.nominal-addition",
+      "ruleVersion": 6,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:dake-de-naku-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.kotonisuru.decision",
+      "ruleVersion": 10,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:koto-ni-suru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.761",
+      "ruleVersion": 6,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:you-ni-suru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1559",
+      "ruleVersion": 8,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:te-miru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1350",
+      "ruleVersion": 8,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:te-oku-s1",
+        "ninjal:te-oku-s2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1266",
+      "ruleVersion": 3,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:kaneru-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1265",
+      "ruleVersion": 3,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:gatera-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1277",
+      "ruleVersion": 3,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:katagata-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1274",
+      "ruleVersion": 3,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:katawara-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.1552",
+      "ruleVersion": 14,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:ni-chigai-nai-s1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.source.takoboto.275",
+      "ruleVersion": 5,
+      "readerLanguage": "ja",
+      "references": [
+        "ninjal:ni-kimatte-iru-s1"
       ]
     }
   ]
