@@ -30,6 +30,10 @@ run = [
   "bun run pack"
 ]
 
+[tasks.references-build]
+description = "Resolve reviewed OpenJLPT/NINJAL text and notices into an ignored portable snapshot"
+run = "python scripts/reference_sources.py"
+
 [tasks.client-test]
 description = "Execute vitest suite for the JS client"
 dir = "js-client"

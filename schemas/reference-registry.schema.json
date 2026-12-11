@@ -30,7 +30,9 @@
             "type": "string",
             "enum": [
               "takoboto",
-              "wiktionary"
+              "wiktionary",
+              "openjlpt",
+              "ninjal"
             ]
           },
           "name": {
@@ -41,7 +43,8 @@
           "licenseID": {
             "enum": [
               "CC-BY-SA-2.0",
-              "CC-BY-SA-4.0"
+              "CC-BY-SA-4.0",
+              "CC-BY-4.0"
             ]
           },
           "licenseURL": {
@@ -122,6 +125,28 @@
               }
             },
             "additionalProperties": false
+          },
+          "snapshot": {
+            "type": "object",
+            "required": [
+              "revision",
+              "assets"
+            ],
+            "properties": {
+              "revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "assets": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "$ref": "#/$defs/snapshotAsset"
+                }
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false,
@@ -166,6 +191,124 @@
                 },
                 "licenseURL": {
                   "const": "https://creativecommons.org/licenses/by-sa/4.0/"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "openjlpt"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "required": [
+                "snapshot"
+              ],
+              "properties": {
+                "licenseID": {
+                  "const": "CC-BY-SA-4.0"
+                },
+                "licenseURL": {
+                  "const": "https://creativecommons.org/licenses/by-sa/4.0/"
+                },
+                "snapshot": {
+                  "properties": {
+                    "revision": {
+                      "pattern": "^[0-9a-f]{40}$"
+                    },
+                    "assets": {
+                      "required": [
+                        "n1.json",
+                        "n2.json",
+                        "n3.json",
+                        "n4.json",
+                        "n5.json",
+                        "LICENSE",
+                        "NOTICE.md",
+                        "grammar-README.md"
+                      ],
+                      "properties": {
+                        "n1.json": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "n2.json": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "n3.json": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "n4.json": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "n5.json": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "LICENSE": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "NOTICE.md": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "grammar-README.md": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "ninjal"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "required": [
+                "snapshot"
+              ],
+              "properties": {
+                "licenseID": {
+                  "const": "CC-BY-4.0"
+                },
+                "licenseURL": {
+                  "const": "https://creativecommons.org/licenses/by/4.0/"
+                },
+                "snapshot": {
+                  "properties": {
+                    "revision": {
+                      "pattern": "^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}$"
+                    },
+                    "assets": {
+                      "required": [
+                        "archive.zip",
+                        "readme.txt"
+                      ],
+                      "properties": {
+                        "archive.zip": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        },
+                        "readme.txt": {
+                          "$ref": "#/$defs/snapshotAsset"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
                 }
               }
             }
@@ -339,6 +482,199 @@
               }
             },
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "sourceID",
+              "targetLanguage",
+              "contentLanguage",
+              "title",
+              "aliases",
+              "entryID",
+              "reviewedAt",
+              "sourceURL",
+              "selector",
+              "asset"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$"
+              },
+              "sourceID": {
+                "const": "openjlpt"
+              },
+              "targetLanguage": {
+                "const": "ja"
+              },
+              "contentLanguage": {
+                "const": "en"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "entryID": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$"
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date"
+              },
+              "sourceURL": {
+                "type": "string",
+                "pattern": "^https://github\\.com/evanclan/OpenJLPT/blob/[0-9a-f]{40}/data/json/grammar/n[1-5]\\.json$"
+              },
+              "selector": {
+                "type": "object",
+                "required": [
+                  "fields"
+                ],
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "meaning",
+                        "formation",
+                        "notes"
+                      ]
+                    },
+                    "contains": {
+                      "const": "meaning"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              },
+              "asset": {
+                "enum": [
+                  "n1.json",
+                  "n2.json",
+                  "n3.json",
+                  "n4.json",
+                  "n5.json"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "sourceID",
+              "targetLanguage",
+              "contentLanguage",
+              "title",
+              "aliases",
+              "entryID",
+              "reviewedAt",
+              "sourceURL",
+              "selector"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$"
+              },
+              "sourceID": {
+                "const": "ninjal"
+              },
+              "targetLanguage": {
+                "const": "ja"
+              },
+              "contentLanguage": {
+                "const": "ja"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "aliases": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "entryID": {
+                "type": "string",
+                "minLength": 5,
+                "pattern": "^[^/\\\\\\u0000-\\u001f\\u007f]+\\.xml$"
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date"
+              },
+              "sourceURL": {
+                "const": "https://doi.org/10.15084/0002000610"
+              },
+              "selector": {
+                "type": "object",
+                "required": [
+                  "fields",
+                  "sense",
+                  "connections"
+                ],
+                "properties": {
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "enum": [
+                        "Usage",
+                        "UsageNotes",
+                        "Style",
+                        "CommonlyUsedWordsTogether",
+                        "Orthography",
+                        "AlternativeForm",
+                        "SimilarExpressions",
+                        "ContrastingExpression"
+                      ]
+                    },
+                    "contains": {
+                      "const": "Usage"
+                    }
+                  },
+                  "sense": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2147483647
+                  },
+                  "connections": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2147483647
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
           }
         ]
       }
@@ -381,5 +717,26 @@
       }
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "snapshotAsset": {
+      "type": "object",
+      "required": [
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }

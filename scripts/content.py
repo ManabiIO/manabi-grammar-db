@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 from schema_contract import ROOT, row_schema
+from reference_sources import SOURCE_IDS, validate_snapshot_source
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -293,18 +294,33 @@ def load_registry(path):
         return result
     registry = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs)
     validate(registry, REGISTRY_SCHEMA, path)
-    sources, references, bindings = {}, {}, set()
+    sources, references, bindings, selected_senses = {}, {}, set(), set()
     for item in registry["sources"]:
         if item["id"] in sources:
             raise ValueError(f"{path}: duplicate source ID {item['id']}")
         if (item["id"] == "takoboto") != ("release" in item):
-            raise ValueError(f"{path}: Takoboto requires one pinned release; Wiktionary uses per-page revisions")
+            raise ValueError(f"{path}: only Takoboto requires a pinned release")
+        if (item["id"] in SOURCE_IDS) != ("snapshot" in item):
+            raise ValueError(f"{path}: OpenJLPT and NINJAL require pinned source snapshots")
+        if item["id"] in SOURCE_IDS:
+            validate_snapshot_source(item)
         sources[item["id"]] = item
     for item in registry["references"]:
         if item["id"] in references or item["sourceID"] not in sources or not item["id"].startswith(item["sourceID"] + ":"):
             raise ValueError(f"{path}: duplicate/unknown source reference {item['id']}")
         if item["sourceID"] == "takoboto" and item["id"] != f"takoboto:{item['entryID']}":
             raise ValueError(f"{path}: foreign entry ID disagrees with reference ID")
+        if item["sourceID"] == "openjlpt":
+            source = sources[item["sourceID"]]
+            revision = source["snapshot"]["revision"]
+            expected_url = f"https://github.com/evanclan/OpenJLPT/blob/{revision}/data/json/grammar/{item['asset']}"
+            if item["id"] != f"openjlpt:{item['entryID']}" or item["sourceURL"] != expected_url:
+                raise ValueError(f"{path}: OpenJLPT foreign identity or revision URL disagrees with its pin")
+        if item["sourceID"] == "ninjal":
+            sense = item["entryID"], item["selector"]["sense"]
+            if sense in selected_senses:
+                raise ValueError(f"{path}: duplicate NINJAL source sense: {sense}")
+            selected_senses.add(sense)
         references[item["id"]] = item
     for binding in registry["bindings"]:
         key = binding["ruleID"], binding["readerLanguage"]

@@ -1,6 +1,6 @@
 # Manabi Grammar DB
 
-Public grammar explanations, page identities, multilingual content metadata and citation foreign keys. The library contains 646 points covering the 643 pinned Takoboto records and original families. External explanation bodies are resolved during builds and remain outside Git.
+Public grammar explanations, page identities, multilingual content metadata and citation foreign keys. The library contains 647 points covering the 643 pinned Takoboto records and original families. External explanation bodies are resolved during builds and remain outside Git.
 
 Executable matching rules, compiler tooling, matching schemas and regression corpora live in the private Manabi Grammar implementation repository. They are not included in this repository or its SQLite/releases. `ruleID` and `ruleVersion` remain public identifiers for associating a private match with its explanation page; neither contains detection logic.
 
@@ -57,13 +57,45 @@ unchanged.
 
 The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
 
-The current adapters support Japanese entries with English explanation text:
-Takoboto/JGram uses CC-BY-SA-2.0, and English Wiktionary uses CC-BY-SA-4.0.
-The registry rejects contradictory language/license metadata; Wiktionary
-selectors must start in the Japanese section. Takoboto titles and aliases are
-checked against the pinned release, so metadata changes cannot silently disappear
-during projection. Adding another source language requires an adapter update.
-Reader-language bindings can differ from the source explanation language.
+The adapters support English explanations from Takoboto/JGram (CC-BY-SA-2.0),
+English Wiktionary (CC-BY-SA-4.0), and selected OpenJLPT entries (CC-BY-SA-4.0),
+plus Japanese explanations from NINJAL (CC-BY-4.0). The registry rejects
+contradictory language/license metadata. Wiktionary selectors start in the
+Japanese section; Takoboto titles and aliases are checked against its pinned
+release. OpenJLPT uses exact native IDs and selected fields; NINJAL uses exact
+archive filenames, sense ordinals, fields and connection ordinals. Source text
+is never selected by fuzzy title matching. Reader-language bindings can differ
+from the source explanation language.
+
+### Reviewed source pilot
+
+The pilot adds 28 OpenJLPT entries to 28 existing English pages and 21 NINJAL
+senses to Japanese companions for 18 of those same points. All existing rule
+identities and versions are preserved. The [review record](docs/source-pilot.md)
+documents source comparisons, controls, omitted fields and sense boundaries.
+The publisher's original NINJAL archive notice verifies its CC-BY-4.0 license.
+No structured example records or automatic translations are imported.
+
+`scripts/reference_sources.py` is the shared source resolver used by the web
+build. It checks pinned data and original license/credit assets before selecting
+text, including on offline builds. Changed, missing or malformed inputs fail the
+build. It also generates a standalone portable catalog for other consumers:
+
+```sh
+mise run references-build
+# Reuse downloaded assets without making network requests:
+python scripts/reference_sources.py --offline
+```
+
+Verified assets are cached under ignored
+`.cache/open-grammar-sources/<sourceID>/<revision>/<asset>`. The CLI writes
+content-addressed catalog, detail and notice files plus a manifest to ignored
+`dist/open-grammar-references/`; `--cache` and `--output` override those paths.
+The standalone catalog contains only these two selected sources and their
+current bindings, while the web build combines them with existing sources.
+Source credits, licenses, original notices, selection locators and declared
+changes travel with the generated output. New source adapters require the
+corresponding portable-client support before a downstream deployment.
 
 Releases include the DB, three self-contained schemas, `reference-registry.json`, the self-contained client ZIP, and SHA-256 `checksums.txt`. ZIP packaging excludes earlier archives. Consumers must install one coherent release and support the versioned content schema; matching definitions are not distributed by this repository.
 
