@@ -1,10 +1,13 @@
 from pathlib import Path
+import os
 import shutil
 import json
 import sqlite3
+import stat
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import yaml
 
@@ -75,6 +78,73 @@ class DatabasePublicationTests(unittest.TestCase):
                 build_db.create_database([("ja", "犬", 1, {})])
             self.assertEqual(self.database.read_bytes(), before)
             self.assertEqual(list(self.output.glob(".grammar-*.sqlite")), [])
+
+    def client_bundles(self):
+        source = self.work / "new-client.zip"
+        target = self.output / "manabi-grammar-db-client.zip"
+        for path, text in [(source, "Updated synthetic client"), (target, "Previous synthetic client")]:
+            with zipfile.ZipFile(path, "w") as bundle:
+                bundle.writestr("index.js", text)
+        return source, target
+
+    def test_final_client_copy_failures_preserve_the_public_zip(self):
+        source, target = self.client_bundles()
+        original = target.read_bytes()
+        copy2 = shutil.copy2
+
+        def interrupted_copy(source, target):
+            Path(target).write_bytes(b"PK\x03\x04partial-copy")
+            raise OSError("copy interrupted")
+
+        def metadata_failure(source, target):
+            copy2(source, target)
+            raise OSError("metadata copy failed")
+
+        failures = [
+            patch.object(shutil, "copy2", side_effect=interrupted_copy),
+            patch.object(shutil, "copy2", side_effect=metadata_failure),
+            patch.object(Path, "replace", side_effect=OSError("publication failed")),
+        ]
+        for failure in failures:
+            with patch.object(build_db, "JS_CLIENT_ZIP", source), failure, self.assertRaises(OSError):
+                build_db.copy_js_client_bundle()
+            self.assertEqual(target.read_bytes(), original)
+            self.assertEqual(list(self.output.glob(".distribution-*")), [])
+            with zipfile.ZipFile(target) as bundle:
+                self.assertIsNone(bundle.testzip())
+                self.assertEqual(bundle.read("index.js"), b"Previous synthetic client")
+
+    def test_final_client_copy_stages_beside_target_and_preserves_metadata(self):
+        source, target = self.client_bundles()
+        source.chmod(0o640)
+        os.utime(source, ns=(1_700_000_000_000_000_000, 1_700_000_000_123_456_789))
+        copy2 = shutil.copy2
+
+        def observe_copy(source, staged):
+            self.assertEqual(Path(staged).parent, self.output)
+            self.assertNotEqual(Path(staged), target)
+            return copy2(source, staged)
+
+        with patch.object(build_db, "JS_CLIENT_ZIP", source), \
+                patch.object(shutil, "copy2", side_effect=observe_copy), \
+                patch.object(tempfile, "gettempdir", side_effect=AssertionError("system temp directory")):
+            build_db.copy_js_client_bundle()
+        self.assertEqual(target.read_bytes(), source.read_bytes())
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), stat.S_IMODE(source.stat().st_mode))
+        self.assertEqual(target.stat().st_mtime_ns, source.stat().st_mtime_ns)
+        self.assertEqual(list(self.output.glob(".distribution-*")), [])
+
+    def test_final_client_copy_rejects_a_symlink_without_changing_its_target(self):
+        source, target = self.client_bundles()
+        elsewhere = self.work / "unrelated.zip"
+        elsewhere.write_bytes(b"Preserve unrelated file")
+        target.unlink()
+        target.symlink_to(elsewhere)
+        with patch.object(build_db, "JS_CLIENT_ZIP", source):
+            with self.assertRaisesRegex(ValueError, "Unexpected client output target"):
+                build_db.copy_js_client_bundle()
+        self.assertEqual(elsewhere.read_bytes(), b"Preserve unrelated file")
+        self.assertEqual(list(self.output.glob(".distribution-*")), [])
 
     def test_rule_ids_are_unique_and_payload_identity_matches_path(self):
         directory = self.work / "grammar-ja"

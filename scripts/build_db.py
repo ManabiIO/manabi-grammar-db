@@ -111,6 +111,23 @@ def create_database(rows: list[tuple[str, str, int, dict]]) -> None:
             shutil.move(str(staged), str(trash / f"manabi-failed-grammar-{uuid.uuid4()}.sqlite"))
 
 
+def copy_file_atomically(source: Path, target: Path) -> None:
+    """Publish copied bytes and metadata without truncating an existing asset."""
+    if target.resolve() != target:
+        raise ValueError(f"Unexpected distribution output target: {target}")
+    staged = None
+    try:
+        with tempfile.NamedTemporaryFile(prefix=".distribution-", dir=target.parent, delete=False) as temporary:
+            staged = Path(temporary.name)
+        shutil.copy2(source, staged)
+        if target.resolve() != target:
+            raise ValueError(f"Unexpected distribution output target: {target}")
+        staged.replace(target)
+    finally:
+        if staged is not None:
+            staged.unlink(missing_ok=True)
+
+
 def copy_schemas() -> None:
     for schema_name in ("grammar-table-row.schema.json", "grammar-yaml.schema.json", "reference-registry.schema.json"):
         source = SCHEMAS / schema_name
@@ -128,7 +145,7 @@ def copy_js_client_bundle() -> None:
     target = OUTDIR / "manabi-grammar-db-client.zip"
     if target.resolve() != target:
         raise ValueError(f"Unexpected client output target: {target}")
-    shutil.copy2(JS_CLIENT_ZIP, target)
+    copy_file_atomically(JS_CLIENT_ZIP, target)
 
 
 def main() -> int:
@@ -142,7 +159,7 @@ def main() -> int:
     registry_target = OUTDIR / "reference-registry.json"
     if registry_target.resolve() != registry_target:
         raise ValueError(f"Unexpected registry output target: {registry_target}")
-    shutil.copy2(registry, registry_target)
+    copy_file_atomically(registry, registry_target)
     print(f"Wrote {DBFILE} with {len(rows)} rows")
     return 0
 
