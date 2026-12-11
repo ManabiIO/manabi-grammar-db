@@ -57,7 +57,7 @@ class SourceSnapshotTests(unittest.TestCase):
     def test_offline_resolution_keeps_selected_content_and_license_notices(self):
         registry, blobs = fixture()
         with tempfile.TemporaryDirectory() as directory:
-            cache = Path(directory) / "cache"
+            cache = Path(directory).resolve() / "cache"
             self.cache_fixture(cache, registry, blobs)
             with patch("reference_sources.urllib.request.urlopen", side_effect=AssertionError("network")):
                 result = resolve_sources(registry, cache, offline=True)
@@ -74,7 +74,7 @@ class SourceSnapshotTests(unittest.TestCase):
         registry, blobs = fixture()
         source = registry["sources"][0]
         with tempfile.TemporaryDirectory() as directory:
-            cache = Path(directory)
+            cache = Path(directory).resolve()
             self.cache_fixture(cache, registry, blobs)
             notice = cache / "openjlpt" / source["snapshot"]["revision"] / "LICENSE"
             notice.unlink()
@@ -89,7 +89,7 @@ class SourceSnapshotTests(unittest.TestCase):
         registry, blobs = fixture()
         source = registry["sources"][0]
         with tempfile.TemporaryDirectory() as directory:
-            cache = Path(directory)
+            cache = Path(directory).resolve()
             with patch("reference_sources.urllib.request.urlopen", return_value=io.BytesIO(b"wrong bytes")):
                 with self.assertRaisesRegex(ValueError, "checksum or size mismatch"):
                     read_asset(cache, source, "n5.json", offline=False)
@@ -103,7 +103,7 @@ class SourceSnapshotTests(unittest.TestCase):
     def test_symlink_cache_cannot_redirect_downloads(self):
         registry, _ = fixture()
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             cache, elsewhere = root / "cache", root / "elsewhere"
             cache.mkdir()
             elsewhere.mkdir()
@@ -116,7 +116,7 @@ class SourceSnapshotTests(unittest.TestCase):
     def test_registry_rejects_mutable_urls_wrong_licenses_and_unreviewed_selectors(self):
         registry, _ = fixture()
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "registry.json"
+            path = Path(directory).resolve() / "registry.json"
             path.write_text(json.dumps(registry))
             load_registry(path)
             invalid = []
@@ -149,7 +149,7 @@ class SourceSnapshotTests(unittest.TestCase):
         # become unresolved foreign keys in this standalone selected-source bundle.
         registry["bindings"][0]["references"].insert(0, "takoboto:123")
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             self.cache_fixture(root / "cache", registry, blobs)
             resolved = resolve_sources(registry, root / "cache", offline=True)
             manifest = build_snapshot(registry, resolved, root / "output")
@@ -162,21 +162,57 @@ class SourceSnapshotTests(unittest.TestCase):
             }])
             self.assertNotIn("snapshot", catalog["sources"][0])
             self.assertEqual(catalog["sources"][0]["licenseID"], "CC-BY-SA-4.0")
+            self.assertEqual(catalog["sources"][0]["noticeSHA256"], {
+                name: registry["sources"][0]["snapshot"]["assets"][name]["sha256"]
+                for name in ("LICENSE", "NOTICE.md", "grammar-README.md")
+            })
             for name, digest in manifest["notices"].items():
                 self.assertEqual(hashlib.sha256((root / "output" / name).read_bytes()).hexdigest(), digest)
             self.assertEqual(manifest, build_snapshot(registry, resolved, root / "output"))
 
+    def test_notice_revision_changes_catalog_identity_and_rejects_mixed_generations(self):
+        registry, blobs = fixture()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            self.cache_fixture(root / "cache", registry, blobs)
+            resolved = resolve_sources(registry, root / "cache", offline=True)
+            output = root / "output"
+            original = build_snapshot(registry, resolved, output)
+            original_bytes = (output / "manifest.json").read_bytes()
+            changed_registry = copy.deepcopy(registry)
+            changed = copy.deepcopy(resolved)
+            changed["notices"]["openjlpt-NOTICE.md"] = b"Updated publisher credit notice"
+            new_digest = hashlib.sha256(changed["notices"]["openjlpt-NOTICE.md"]).hexdigest()
+            changed_registry["sources"][0]["snapshot"]["assets"]["NOTICE.md"]["sha256"] = new_digest
+            for stale_registry, stale_resolved in [(registry, changed), (changed_registry, resolved)]:
+                with self.assertRaisesRegex(ValueError, "notice checksum mismatch"):
+                    build_snapshot(stale_registry, stale_resolved, output)
+                self.assertEqual((output / "manifest.json").read_bytes(), original_bytes)
+            missing = copy.deepcopy(resolved)
+            del missing["notices"]["openjlpt-LICENSE"]
+            with self.assertRaisesRegex(ValueError, "Missing or unexpected"):
+                build_snapshot(registry, missing, output)
+            current = build_snapshot(changed_registry, changed, output)
+            self.assertNotEqual(current["identity"], original["identity"])
+            catalog = json.loads((output / current["catalog"]).read_bytes())
+            self.assertEqual(catalog["sources"][0]["noticeSHA256"]["NOTICE.md"], new_digest)
+            self.assertEqual(current["notices"][f"notices/{new_digest}-openjlpt-NOTICE.md"], new_digest)
+
     def test_interrupted_publication_preserves_previous_manifest_and_notices(self):
         registry, blobs = fixture()
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             self.cache_fixture(root / "cache", registry, blobs)
             resolved = resolve_sources(registry, root / "cache", offline=True)
             output = root / "output"
             old_manifest = build_snapshot(registry, resolved, output)
             old_bytes = (output / "manifest.json").read_bytes()
+            updated_registry = copy.deepcopy(registry)
             updated = copy.deepcopy(resolved)
             updated["notices"]["openjlpt-LICENSE"] = b"Changed notice in a later revision"
+            updated_registry["sources"][0]["snapshot"]["assets"]["LICENSE"]["sha256"] = hashlib.sha256(
+                updated["notices"]["openjlpt-LICENSE"]
+            ).hexdigest()
 
             def fail_manifest(path, blob):
                 if path.name == "manifest.json":
@@ -185,7 +221,7 @@ class SourceSnapshotTests(unittest.TestCase):
 
             with patch("reference_sources.atomic_write", side_effect=fail_manifest):
                 with self.assertRaisesRegex(OSError, "interrupted publication"):
-                    build_snapshot(registry, updated, output)
+                    build_snapshot(updated_registry, updated, output)
             self.assertEqual((output / "manifest.json").read_bytes(), old_bytes)
             for name, digest in old_manifest["notices"].items():
                 self.assertEqual(hashlib.sha256((output / name).read_bytes()).hexdigest(), digest)

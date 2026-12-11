@@ -107,11 +107,23 @@ Five note fields are deliberately omitted:
 - `kanenai`: the absolute undesirable-outcome restriction is stronger than this pilot needs.
 
 The OpenJLPT たり excerpt does **not** settle single-item use or adjective/nominal
-listings. The separately reviewed NINJAL sense below supports those claims. The
-Meaning evidence inventory still records the lack of direct documentation for
-the voiced だり allomorph, negative-expression listings in the selected fields,
-and the exact example's provenance. Adding a binding never certifies an entire
-authored Meaning section.
+listings. The separately reviewed NINJAL sense below supports those claims.
+Additional source examples, cited as evidence without importing their arrays,
+attest voiced だり and negative verbal/nominal forms:
+
+| Pinned source | Original locator | Evidence scope |
+| --- | --- | --- |
+| OpenJLPT `n5.json`, entry `tari-tari-suru` | Second example, `examples[1].ja` | Attests 読んだり in a longer sentence with a different ending. |
+| NINJAL `〜たり〜たり.xml` | `/Entry/Sense[1]/Connection[1]/ExampleSet[4–6]/Example` | Attests voiced だり with 遊ぶ, 飲む, and 飛ぶ. |
+| NINJAL `〜たり〜たり.xml` | `/Entry/Sense[2]/Connection[1]/ExampleSet[3]/Example` | Attests a negative verbal form in contrasting alternatives. |
+| NINJAL `〜たり〜たり.xml` | `/Entry/Sense[2]/Connection[4]/ExampleSet[3]/Example` | Attests a negative nominal form in contrasting alternatives. |
+
+The XML ordinals are 1-based within the archive whose hash is recorded below;
+`4–6` denotes three consecutive ExampleSet elements. Negative-form evidence
+comes from unimported sense 2, not the representative-listing sense 1. The
+Meaning evidence inventory preserves that distinction and the lack of provenance
+for the exact authored Japanese sentence and English translation. Adding a
+binding never certifies an entire authored Meaning section.
 
 ## Japanese source and original license
 
@@ -145,21 +157,21 @@ No new rule identity or rule version is introduced.
 Each reference selects an exact XML member, a 1-based Sense ordinal, named
 explanation fields, and 1-based Connection ordinals. The archive supplies no
 intrinsic sense IDs, so these ordinals are meaningful only within the pinned
-archive. Every selected sense includes Usage; all except にきまっている also
-include UsageNotes. Style is selected for つつ sense 1, つつある, に違いない,
-and にきまっている. The registry records the exact selections.
+archive. Every selected sense includes Usage; all except てある, だけでなく,
+ことにする, and にきまっている also include UsageNotes. Style is selected for つつ sense 1,
+つつある, に違いない, and にきまっている. The registry records the exact selections.
 
 | Existing Manabi page | Archive member | Sense → connections | Review purpose |
 | --- | --- | --- | --- |
 | たり する form | `〜たり〜たり.xml` | 1 → 1–4 | Representative listing, colloquial single-item use, adjective and nominal forms. Contrast and alternation senses are excluded. |
 | ている | `〜ている.xml` | 1 → 1; 5 → 1 | Progress and continuing result states as controls against the broader authored English explanation. |
-| て形+ある | `〜てある.xml` | 1 → 1 | Intentional transitive action; distinguishes が focus on the object from を focus on the action. |
+| て形+ある | `〜てある.xml` | 1 → 1 | Continuing result of an intentional action; overbroad agent-omission restriction excluded. |
 | ながら | `〜ながら.xml` | 1 → 1 | Simultaneous actions, shared subject, and main action last. |
 | つつ | `〜つつ.xml` | 1 → 1; 2 → 1 | Separate simultaneous and concessive senses; shared subject and continuation restrictions. |
 | つつある | `〜つつある.xml` | 1 → 1 | Change-of-state verbs and formal register. |
 | 〜さえ〜ば | `〜さえ〜ば.xml` | 1 → 1–4 | Conditional construction, with verb/adjective/nominal formations. |
-| だけでなく～も | `〜だけでなく.xml` | 1 → 4 | Additive sense; only the nominal connection is selected for the nominal-addition rule identity. |
-| ことにする | `〜ことにする.xml` | 1 → 1 | Decision sense and volitional-action formation as a control. |
+| だけでなく～も | `〜だけでなく.xml` | 1 → 1–4 | General addition with verb, い-adjective, な-adjective, and nominal formations; same-evaluation restriction omitted. |
+| ことにする | `〜ことにする.xml` | 1 → 1 | Decision sense and positive/negative nonpast formation as a control; overbroad person restriction omitted. |
 | ようにする | `〜ようにする.xml` | 1 → 1 | Habitual effort, volitional actions, and ようにしている. |
 | て形+みる | `〜てみる.xml` | 1 → 1 | Trying an action to discover its outcome; volitional-action requirement. |
 | おく | `〜ておく.xml` | 1 → 1; 2 → 1 | Preparation and deliberate continuation of an existing state. Source sense 3 is deferred. |
@@ -176,6 +188,35 @@ that source sense gives a same-subject restriction, while the existing English
 page cites a Japan Foundation concessive example with different subjects. The
 simultaneous sense selected here agrees with that page's shared-subject scope.
 
+Three nonempty UsageNotes fields are omitted after cross-checking their restrictions:
+
+- **てある**: the notes prohibit an overt agent while also covering the を
+  construction. [Yamamori (2010), “「てある」・「ておく」構文について,”
+  §§2.3–2.4, pp. 111–114](https://doi.org/10.24546/81001861) distinguishes the
+  constructions and analyzes overt agents as topics or with で／から in the を
+  type. The whole field is omitted, including its otherwise useful case-marking
+  explanation; the intentional-result Usage and connection remain.
+- **だけでなく**: the notes require matching positive or negative evaluations.
+  [The Japan Foundation's BMA00003, explanation A and structure chart](https://www.kyozai.jpf.go.jp/kyozai/material/BMA00003/ja/render.do)
+  supports general addition and all four selected formation types. Primary usage
+  also includes opposite evaluations: [GLOBIS University's own “コンフリクト”
+  entry](https://mba.globis.ac.jp/about_mba/glossary/detail-11812.html) uses
+  “マイナス面だけでなく、プラス面もある.” That attestation is sufficient reason
+  to withhold an unqualified same-evaluation requirement from this pilot; it does
+  not establish that the construction has no discourse constraints. Usage and
+  connections 1–4 remain, consistent with the page's existing broad additive
+  meaning. The historical rule identity name does not restrict this selection
+  to noun attachment.
+- **ことにする**: the third-person restriction does not distinguish the nonpast
+  decision declaration from past decisions. [Abe (2013), “「ことにする」について
+  —人称・時制の観点から—,” §3, pp. 27–28](https://doi.org/10.32150/00010667)
+  explicitly contrasts those forms and analyzes a third-person ことにした decision
+  without a hearsay or conjectural ending. The retained Usage describes the
+  speaker's decision as a use, while the connection gives positive and negative
+  nonpast attachment.
+
+These restrictions are not silently rewritten as source text.
+
 The resolver removes reading annotations, normalizes title wave dashes, and
 adds Japanese paragraph labels. A struck-out suffix remains an explicit deletion
 instruction: the synthetic formation `V<s>ます</s>＋試験` renders as
@@ -184,11 +225,16 @@ attachment form. Unknown or malformed markup fails resolution. Two malformed
 strikeout closures in the unselected `〜ようがない.xml` and malformed ruby in
 the unselected `〜と言っても過言ではない.xml` are not normalized implicitly.
 
-No ExampleSet content, example notes, translations, or website-interface text is
-imported. Existing English explanations and example sentences are retained;
-source notes identify the additional evidence only where a Meaning already
-exists. The たり English evidence record cites the selected Japanese source as
-an additional registry reference, without adding it to the English binding.
+No ExampleSet arrays, example notes, translations, or website-interface text enter
+the imported summaries. Existing English explanations and example sentences are
+retained; source notes identify additional evidence only where a Meaning already
+exists. The たり and ことにする English evidence records cite the selected
+Japanese sources as additional registry references without adding them to the
+English bindings. The たり record separately cites nonimported archive examples;
+this is evidence from the same source, not another independent authority.
+The ことにする record recognizes the invitation forms in selected Usage while
+retaining the gap for a complete inflection paradigm, focus-particle behavior,
+the detailed contrast with ことになる, and exact example provenance.
 
 ## Reproducibility and failure behavior
 

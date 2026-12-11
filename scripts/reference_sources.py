@@ -17,6 +17,10 @@ import urllib.request
 
 
 SOURCE_IDS = {"openjlpt", "ninjal"}
+NOTICE_FILES = {
+    "openjlpt": ("LICENSE", "NOTICE.md", "grammar-README.md"),
+    "ninjal": ("readme.txt",),
+}
 MAX_ASSET_BYTES = 16 * 1024 * 1024
 OPENJLPT_PATHS = {
     **{f"n{level}.json": f"data/json/grammar/n{level}.json" for level in range(1, 6)},
@@ -54,6 +58,30 @@ def validate_snapshot_source(source):
         asset = assets[name]
         if asset.get("url") != url or not re.fullmatch(r"[0-9a-f]{64}", asset.get("sha256", "")):
             raise ValueError(f"Invalid pinned publisher asset: {source['id']}/{name}")
+
+
+def project_source_metadata(source):
+    """Keep attribution and pinned notice identities in every portable catalog."""
+    metadata = {key: value for key, value in source.items() if key not in {"release", "snapshot"}}
+    if source["id"] in NOTICE_FILES:
+        assets = source["snapshot"]["assets"]
+        metadata["noticeSHA256"] = {
+            name: assets[name]["sha256"] for name in NOTICE_FILES[source["id"]]
+        }
+    return metadata
+
+
+def validate_source_notices(sources, notices):
+    """A publication must retain the exact notices named by its catalog."""
+    expected = {
+        f"{source['id']}-{name}": digest
+        for source in sources for name, digest in source.get("noticeSHA256", {}).items()
+    }
+    if set(notices) != set(expected):
+        raise ValueError("Missing or unexpected selected-source notice files")
+    for name, digest in expected.items():
+        if hashlib.sha256(notices[name]).hexdigest() != digest:
+            raise ValueError(f"Selected-source notice checksum mismatch: {name}")
 
 
 def checked_path(path):
@@ -124,8 +152,7 @@ def resolve_sources(registry, cache, offline=False):
                  for name in source["snapshot"]["assets"]}
         references = [ref for ref in registry["references"] if ref["sourceID"] == source_id]
         entries.extend(adapters[source_id](source, references, blobs))
-        notice_names = ("readme.txt",) if source_id == "ninjal" else ("LICENSE", "NOTICE.md", "grammar-README.md")
-        for name in notice_names:
+        for name in NOTICE_FILES[source_id]:
             notices[f"{source_id}-{name}"] = blobs[name]
     return {"entries": entries, "notices": notices}
 
@@ -141,13 +168,15 @@ def build_snapshot(registry, resolved, output):
         if selected:
             links.append({**binding, "references": selected})
     sources = [source for source in registry["sources"] if source["id"] in SOURCE_IDS]
+    source_metadata = [project_source_metadata(source) for source in sources]
+    validate_source_notices(source_metadata, resolved["notices"])
     upstream = {
         "registrySHA256": hashlib.sha256(encode(registry)).hexdigest(),
         "sources": [{"sourceID": source["id"], "snapshot": source["snapshot"]} for source in sources],
     }
     catalog = {
         "schemaVersion": 2,
-        "sources": [{key: value for key, value in source.items() if key != "snapshot"} for source in sources],
+        "sources": source_metadata,
         "entries": entries, "ruleLinks": links, "upstream": upstream,
     }
     catalog["identity"] = hashlib.sha256(encode(catalog)).hexdigest()

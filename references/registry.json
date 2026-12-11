@@ -8682,8 +8682,7 @@
       "selector": {
         "sense": 1,
         "fields": [
-          "Usage",
-          "UsageNotes"
+          "Usage"
         ],
         "connections": [
           1
@@ -8813,10 +8812,12 @@
       "selector": {
         "sense": 1,
         "fields": [
-          "Usage",
-          "UsageNotes"
+          "Usage"
         ],
         "connections": [
+          1,
+          2,
+          3,
           4
         ]
       }
@@ -8834,8 +8835,7 @@
       "selector": {
         "sense": 1,
         "fields": [
-          "Usage",
-          "UsageNotes"
+          "Usage"
         ],
         "connections": [
           1
