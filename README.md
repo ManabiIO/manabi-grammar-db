@@ -29,6 +29,33 @@ Add `--all-guides` to include links without fragments. This mode also checks for
 
 ## Building licensed explanations
 
+### All current lessons in one build
+
+Use this optional export for a reader that needs all five sources in one file. It works independently of the legacy web exporter. Keep the generated file outside the repository and the public SQLite distribution.
+
+```sh
+mise exec -- python scripts/build_lesson_sources.py \
+  --takoboto /path/to/grammar.sqlite \
+  --ninjal /path/to/nihongo_bunkei_database20260126.zip \
+  --wiki-cache .cache/wiktionary --answer-cache .cache/jlse \
+  --output /path/to/lesson-sources.json
+```
+
+The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 647 lesson versions and 1,651 placements, stores 1,551 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
+
+Read `lessons[ruleID].references` in order. Each ID selects an `entries` record and its `sourceID` selects the matching `sources` header. Keep both records together, including the author, contributor history, source and revision links, license and modification notice where applicable. The English reader binding can lead to a Japanese source. JGram’s English gloss and Japanese notes retain their separate fields. NINJAL includes display segments for formations. Use the separate graph for comparisons and the historical catalog for archived observations.
+
+```js
+import { lookupLessonSources } from 'manabi-grammar-db-client';
+
+const row = client.getByRuleID('grammar.ja.ha.topic');
+const sources = lookupLessonSources(bundle, row, registrySHA256);
+```
+
+The lookup checks the supplied registry digest, rule version, citation order, source language and attribution. It expects an integrity-checked export. Render the text as plain text and follow the source-specific instructions below.
+
+### JGram via Takoboto
+
 Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.6.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.
 
 ```sh
@@ -174,6 +201,8 @@ After building the JS client, SQLite database and six external catalogs from the
 node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json /path/to/jawiktionary.json
 ```
 
+Append `--lessons /path/to/lesson-sources.json` at the end to compare each portable entry and source header with the individual catalogs through the packaged client.
+
 Append a relationship graph JSON path as a seventh argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence, declared destinations and individual note and discussion links. Use the same `--include-comment-links` setting for both builders. The check also verifies every incoming reference returned by the history client, including repeated mentions. If annotations are present it checks the selection, dates and exact wording against the historical catalog.
 
 This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It compares credits, licenses, modification notices and revision metadata, checks each variant for a guide outside Takoboto and rejects dangling NINJAL comparison targets. The report counts direct historical captures and shows distinct rules, cited references and placements per source. `multiSourceRules` counts variants with at least two distinct catalog sources. Multiple definitions from one publisher count as one source. It does not test live HTTP availability.
@@ -299,7 +328,7 @@ Lint and build use the same strict loader (`scripts/content.py`). It rejects dup
 
 `references/registry.json` is the only maintained source registry and binding collection. It contains metadata, foreign entry/page IDs, pinned release/revision IDs, hashes, selectors, source attribution and original labels; it contains **no fetched explanations, snippets or wiki markup**. Its strict `reference-registry.schema.json` rejects unknown fields, duplicate identities, unresolved keys and invalid metadata. Bindings explicitly carry stable `ruleID`, reviewed `ruleVersion`, reader language and source IDs. Changed matching semantics increment the rule version and require citation review; citation edits alone do not change matcher versions.
 
-The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
+The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. Build the credited source bodies separately with the lesson export or the individual catalog builders. Hosts must support each source’s license and citation fields before displaying it. Alias/title discovery never selects a rule sense or creates a grammar match.
 
 The adapters support Japanese entries with English or Japanese explanations.
 Takoboto/JGram uses CC-BY-SA-2.0, both Wiktionary editions and the selected Stack Exchange answers use CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.

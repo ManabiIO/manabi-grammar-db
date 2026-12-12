@@ -1,18 +1,29 @@
 // Exercise the packaged API against real, separately generated source catalogs.
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
+const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
 assert.ok(paths.length === 6 || paths.length === 7,
     'Expected JGram, history, English Wiktionary, NINJAL, Stack Exchange, Japanese Wiktionary and optionally a relationship graph');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const [jgram, history, wiki, ninjal, answers, jaWiki, graph] = paths.map(read);
-const registry = read(new URL('../../dist/reference-registry.json', import.meta.url));
+const registryBytes = readFileSync(new URL('../../dist/reference-registry.json', import.meta.url));
+const registry = JSON.parse(registryBytes);
+const registrySHA256 = createHash('sha256').update(registryBytes).digest('hex');
+const bundle = bundlePath === undefined ? undefined : read(bundlePath);
+if (bundlePath !== undefined) assert.equal(bundle?.schemaVersion, 1, 'Invalid lesson sources');
 const refs = new Map(registry.references.map(r => [r.id, r]));
 const rules = Map.groupBy(registry.bindings, b => b.ruleID);
+if (bundle) {
+    assert.equal(Object.keys(bundle.lessons).length, rules.size);
+    assert.equal(Object.keys(bundle.entries).length, refs.size);
+    assert.equal(Object.keys(bundle.sources).length, registry.sources.length);
+}
 const counts = { rules: 0, guides: 0, placements: 0, directCaptures: 0, comparisons: 0 };
 const uniqueLinks = new Set();
 const bySource = new Map();
@@ -225,7 +236,8 @@ if (graph !== undefined) {
 
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
-    for (const { data } of client.all()) {
+    for (const row of client.all()) {
+        const { data } = row;
         const { ruleID, ruleVersion } = data;
         const bindings = rules.get(ruleID);
         if (graph !== undefined) {
@@ -262,6 +274,20 @@ try {
             ...client.getStackExchangeAnswers(ruleID, answers),
         ].filter(Boolean);
         assert.deepEqual(results.map(r => r.entry.referenceID).sort(), bindings.flatMap(b => b.references).sort(), ruleID);
+        if (bundle) {
+            const hits = lookupLessonSources(bundle, row, registrySHA256);
+            assert.deepEqual(hits.map(h => h.entry.referenceID), expected[0].references, ruleID);
+            const indexed = new Map(results.map(r => [r.entry.referenceID, r]));
+            for (const { source, entry } of hits) {
+                const canonical = indexed.get(entry.referenceID);
+                assert.deepEqual(source, canonical.source);
+                const { id, ...reference } = refs.get(entry.referenceID);
+                const { ruleID: _, ruleVersion: version, bindings: placements, relationships, ...fields } = canonical.entry;
+                if (source.id === 'ninjal') delete fields.formations;
+                assert.deepEqual(entry, { ...reference, ...fields }, id);
+            }
+            counts.lessonSources = (counts.lessonSources ?? 0) + hits.length;
+        }
         if (new Set(results.map(r => r.source.id)).size > 1) counts.multiSourceRules++;
         for (const { source, entry } of results) {
             const coverage = bySource.get(source.id);
