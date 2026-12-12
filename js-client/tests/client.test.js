@@ -43,6 +43,17 @@ describe('ManabiGrammarDbClient', () => {
     }
   });
 
+  it('retains the Tanaka attribution when the export lists no Japanese owner', () => {
+    const item = client.get('ja', 'なり', 2).data.exampleSentences[0];
+    expect(item.translationOrigin).toBe('source-unknown');
+    expect(item.provenance.original).toMatchObject({
+      corpus: 'Tanaka Corpus', corpusID: '119335', sentenceID: '109989',
+      attribution: 'Tatoeba contributors, sentence 109989 (no current owner in export)'
+    });
+    expect(item.provenance.original).not.toHaveProperty('currentOwner');
+    expect(item.provenance.translation.currentOwner).toBe('CK');
+  });
+
   it('keeps Wikipedia sentence credits separate from labeled English', () => {
     const item = client.get('ja', '不調法 or 無調法', 1).data.exampleSentences[0];
     expect(item.translationOrigin).toBe('ai');

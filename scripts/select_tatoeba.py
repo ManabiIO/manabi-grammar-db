@@ -7,6 +7,8 @@ import re
 
 import yaml
 
+import tanaka
+
 from local_translation import AI_PREFIX
 from sentence_shards import document_lines
 from verify_sentence_db import LICENSE_URL, cited_pairs, read_catalog, verify_pair
@@ -15,10 +17,15 @@ from verify_sentence_db import LICENSE_URL, cited_pairs, read_catalog, verify_pa
 def citation(row, credit, language):
     match = re.fullmatch(r"Tatoeba contributors, sentence \d+ \(current owner: (.+)\)",
                          credit["attribution"]["text"])
-    if not match:
+    if match:
+        attribution = {"currentOwner": match[1]}
+    elif (language == "ja" and row["native_id"] in tanaka.PAIRS and "Tanaka Corpus" in row.get("tags", [])
+          and credit["attribution"]["text"] == tanaka.credit(row["native_id"])["attribution"]):
+        attribution = tanaka.credit(row["native_id"])
+    else:
         raise ValueError(f"No current owner for Tatoeba sentence {row['native_id']}")
     return {
-        "language": language, "sentenceID": row["native_id"], "currentOwner": match[1],
+        "language": language, "sentenceID": row["native_id"], **attribution,
         "url": credit["attribution"]["url"], "publishedText": row["text"],
         "publishedTextSHA256": row["text_sha256"],
     }

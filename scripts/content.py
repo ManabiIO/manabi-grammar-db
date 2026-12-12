@@ -18,6 +18,7 @@ import kyoto_examples as kyoto
 import realpersonachat as chat
 import vfd_examples as vfd
 import wikipedia_examples as wikipedia
+import tanaka
 
 ORIGINAL_VALIDATORS = {chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate,
                        wikipedia.PROVIDER: wikipedia.validate}
@@ -198,6 +199,8 @@ def validate_example_provenance(data, target_language, source):
             continue
         original = provenance["original"]
         translation = provenance["translation"]
+        if "corpusID" in original:
+            tanaka.validate_pair(provenance)
         errors = validate_tatoeba_record(original, target_language, f"{prefix}.original")
         translation_language = translation["language"]
         errors.extend(validate_tatoeba_record(

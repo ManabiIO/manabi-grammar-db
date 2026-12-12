@@ -1,3 +1,37 @@
 ruleID: grammar.ja.source.takoboto.1524
 ruleVersion: 10
 examples: []
+exampleSentences:
+- sentence: 彼に金を貸したらダメだってことを分かっていようものを。
+  translations:
+    en: You should have known better than to lend him money.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '118624'
+      attribution: Tatoeba contributors, sentence 118624 (no current owner in export)
+      corpus: Tanaka Corpus
+      corpusID: '110164'
+      corpusURL: https://www.edrdg.org/wiki/Tanaka_Corpus.html
+      url: https://tatoeba.org/en/sentences/show/118624
+      publishedText: 彼に金を貸したらダメだってことを分かっていようものを。
+      publishedTextSHA256: daa8d2832653d688e8e82a99bf28e4665a0431cf602cdb65e12e719b7ab67397
+    translation:
+      language: en
+      sentenceID: '285039'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/285039
+      publishedText: You should have known better than to lend him money.
+      publishedTextSHA256: 6b8cd27a3d69dcec6d4715b9ecefd93c31e8faca74a6883c2daad1d849340932
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000088.jsonl
+      line: 415
+      occurrenceID: sent_273c8932dec8182f39d1df8b39dbf155
+      translationID: tr_fe6a6f9bde5de2f7955d213cdb9c820f

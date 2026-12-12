@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -5,6 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import tanaka
 from select_tatoeba import select
 from verify_sentence_db import verify_sentence_db
 
@@ -120,6 +122,49 @@ class VerifySentenceDBTests(unittest.TestCase):
                 self.write_build()
                 with patch("verify_sentence_db.CATALOG_SHA256", self.pin), self.assertRaisesRegex(ValueError, reason):
                     select(self.build, [(SHARD, 2, "5", "9")])
+
+    def test_tanaka_requires_exact_pair_tag_export_credit_and_english_owner(self):
+        text = self.occurrence["text"] + "\t" + self.linked["text"]
+        self.occurrence["tags"] = ["Tanaka Corpus"]
+        with patch.dict(tanaka.PAIRS, {"5": ("9", "123", sha256(text.encode()))}, clear=True):
+            self.document["attribution"]["text"] = tanaka.credit("5")["attribution"]
+            self.write_build()
+            with patch("verify_sentence_db.CATALOG_SHA256", self.pin):
+                item, = select(self.build, [(SHARD, 2, "5", "9")])
+            ja = item["provenance"]["original"]
+            self.assertNotIn("currentOwner", ja)
+            self.assertEqual(ja["corpusID"], "123")
+            self.example.update(item)
+            self.assertEqual(self.verify()["pairs"], 1)
+            for row, changes in [
+                (ja, {"currentOwner": "someone"}), (ja, {"corpusID": "124"}),
+                (ja, {"attribution": "unknown"}), (self.occurrence, {"tags": []}),
+                (self.document["attribution"], {"text": "other"}),
+                (self.document["license"], {"id": "unknown"}),
+                (item["provenance"]["translation"], {"currentOwner": ""}),
+                (item["provenance"]["translation"], {"publishedText": "different"}),
+            ]:
+                with self.subTest(changes=changes), patch.dict(row, changes):
+                    self.write_build()
+                    with self.assertRaises(ValueError):
+                        self.verify()
+
+    def test_tanaka_archive_checks_digest_and_unique_exact_pair(self):
+        text = self.occurrence["text"] + "\t" + self.linked["text"]
+        path = self.build / "examples_pd.gz"
+        line = ("A: " + text + "#ID=123\r\n").encode("euc-jp")
+        with patch.dict(tanaka.PAIRS, {"5": ("9", "123", sha256(text.encode()))}, clear=True):
+            path.write_bytes(gzip.compress(line))
+            with self.assertRaisesRegex(ValueError, "digest"):
+                tanaka.verify_archive(path)
+            for data in [line, line * 2, line.replace(b"cat", b"dog"), line.replace(b"123", b"124")]:
+                path.write_bytes(gzip.compress(data))
+                with patch.object(tanaka, "ARCHIVE_SHA256", sha256(path.read_bytes())):
+                    if data == line:
+                        tanaka.verify_archive(path)
+                    else:
+                        with self.assertRaises(ValueError):
+                            tanaka.verify_archive(path)
 
     def test_original_only_requires_an_empty_link_set_and_verified_japanese(self):
         keys = [(SHARD, 2, "5", None)]

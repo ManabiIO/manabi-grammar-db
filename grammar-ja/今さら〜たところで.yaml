@@ -1,3 +1,26 @@
 ruleID: grammar.ja.source.takoboto.1089
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 今更気づいたところであとの祭りだ。
+  translations:
+    en: 'AI translation: Even if you realize it now, it’s too late.'
+  translationOrigin: ai
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '7562201'
+      currentOwner: Sonata
+      url: https://tatoeba.org/en/sentences/show/7562201
+      publishedText: 今更気づいたところであとの祭りだ。
+      publishedTextSHA256: 9e769150f8277ced7c32a03b27188d4ed0d51cc7515a7ab5fe5e644bacfc85cf
+    translationRelation: original-only
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000366.jsonl
+      line: 199
+      occurrenceID: sent_30ef03c3ef6911c9670f47b1f46f1753

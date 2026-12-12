@@ -1,3 +1,37 @@
 ruleID: grammar.ja.source.takoboto.1546
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: 彼は一週間前に家を出たなり帰ってこない。
+  translations:
+    en: He hasn't come home since he left last week.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '109989'
+      attribution: Tatoeba contributors, sentence 109989 (no current owner in export)
+      corpus: Tanaka Corpus
+      corpusID: '119335'
+      corpusURL: https://www.edrdg.org/wiki/Tanaka_Corpus.html
+      url: https://tatoeba.org/en/sentences/show/109989
+      publishedText: 彼は一週間前に家を出たなり帰ってこない。
+      publishedTextSHA256: 0fa4d683191cfb082e015b919173878f9bea63755c0beef47528b26d0fe8d3a3
+    translation:
+      language: en
+      sentenceID: '293699'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/293699
+      publishedText: He hasn't come home since he left last week.
+      publishedTextSHA256: 3c2933df8fa194684cb2afb0ffbd190876f74c2c71564a63f520869b34d258ab
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000071.jsonl
+      line: 483
+      occurrenceID: sent_4ec7d33ba021fd1076c924e36fcc3859
+      translationID: tr_a5d013928d47d2aeb75a33f3bca3e475

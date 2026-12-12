@@ -307,7 +307,7 @@
       "required": ["provider", "original", "translation", "translationRelation", "license"],
       "properties": {
         "provider": {"const": "Tatoeba"},
-        "original": {"$ref": "#/$defs/attributedSentence"},
+        "original": {"oneOf": [{"$ref": "#/$defs/attributedSentence"}, {"$ref": "#/$defs/tanakaSentence"}]},
         "translation": {"$ref": "#/$defs/attributedSentence"},
         "translationRelation": {"enum": ["direct", "alternative"]},
         "license": {"$ref": "#/$defs/exampleLicense"},
@@ -418,6 +418,22 @@
       "properties": {
         "language": {"enum": ["ja", "en"]},
         "sentenceID": {"$ref": "#/$defs/attributedSentence/properties/sentenceID"},
+        "url": {"$ref": "#/$defs/attributedSentence/properties/url"},
+        "publishedText": {"$ref": "#/$defs/attributedSentence/properties/publishedText"},
+        "publishedTextSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"}
+      }
+    },
+    "tanakaSentence": {
+      "type": "object",
+      "required": ["language", "sentenceID", "attribution", "corpus", "corpusID", "corpusURL", "url", "publishedText", "publishedTextSHA256"],
+      "additionalProperties": false,
+      "properties": {
+        "language": {"const": "ja"},
+        "sentenceID": {"$ref": "#/$defs/attributedSentence/properties/sentenceID"},
+        "attribution": {"type": "string", "minLength": 1},
+        "corpus": {"const": "Tanaka Corpus"},
+        "corpusID": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+        "corpusURL": {"const": "https://www.edrdg.org/wiki/Tanaka_Corpus.html"},
         "url": {"$ref": "#/$defs/attributedSentence/properties/url"},
         "publishedText": {"$ref": "#/$defs/attributedSentence/properties/publishedText"},
         "publishedTextSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"}

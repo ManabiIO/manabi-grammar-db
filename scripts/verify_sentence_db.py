@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+import tanaka
 import realpersonachat as chat
 import vfd_examples as vfd
 import wikipedia_examples as wikipedia
@@ -158,7 +159,16 @@ def verify_pair(document, example, snapshot_id, context):
             raise ValueError(f"{context}: unreviewed Sentence DB tags {tags!r}")
 
     verify_wording(occurrence, original, example["sentence"], context, "Japanese")
-    verify_credit(document, document.get("url"), original, context, "Japanese")
+    if "corpusID" in original:
+        if provenance["translationRelation"] != "direct" or "Tanaka Corpus" not in occurrence.get("tags", []):
+            raise ValueError(f"{context}: expected a tagged Tanaka Corpus pair")
+        tanaka.validate_pair(provenance)
+        url = f"https://tatoeba.org/en/sentences/show/{original['sentenceID']}"
+        if (document.get("attribution") != {"text": original["attribution"], "url": url}
+                or document.get("url") != url or original["url"] != url or document.get("license") != LICENSE):
+            raise ValueError(f"{context}: Tanaka Corpus credit, URL or license mismatch")
+    else:
+        verify_credit(document, document.get("url"), original, context, "Japanese")
     if provenance["translationRelation"] != "original-only":
         translation = provenance["translation"]
         verify_wording(linked, translation, example["translations"]["en"], context, "English")
@@ -184,6 +194,7 @@ def verify_sentence_db(build, root=ROOT, *, rows=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path, help="local Sentence DB build directory with the pinned catalog.json")
+    parser.add_argument("--tanaka-archive", type=Path, help="also compare reviewed pairs with EDRDG examples_pd.gz")
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
@@ -201,6 +212,8 @@ def main():
     try:
         rows = validate_source_content(collect_rows(ROOT))
         result = verify_sentence_db(args.build, rows=rows)
+        if args.tanaka_archive:
+            tanaka.verify_archive(args.tanaka_archive)
         snapshot = args.talpco_snapshot or args.build.resolve().parent.parent / "snapshots/talpco-eb474624-20261031"
         talpco_count = verify_talpco(rows, snapshot)
         kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"

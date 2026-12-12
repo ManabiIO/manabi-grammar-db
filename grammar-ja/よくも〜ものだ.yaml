@@ -1,3 +1,37 @@
 ruleID: grammar.ja.source.takoboto.1787
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 彼はよくも私の手紙を開封したものだな。
+  translations:
+    en: How dare he open my letters!
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '110428'
+      attribution: Tatoeba contributors, sentence 110428 (no current owner in export)
+      corpus: Tanaka Corpus
+      corpusID: '118868'
+      corpusURL: https://www.edrdg.org/wiki/Tanaka_Corpus.html
+      url: https://tatoeba.org/en/sentences/show/110428
+      publishedText: 彼はよくも私の手紙を開封したものだな。
+      publishedTextSHA256: 3b426991a974541973991f194bcf12783c57b51f69db55130230e8ab108f3e77
+    translation:
+      language: en
+      sentenceID: '293259'
+      currentOwner: Eldad
+      url: https://tatoeba.org/en/sentences/show/293259
+      publishedText: How dare he open my letters!
+      publishedTextSHA256: fa2b29661fe1547ef9b5eabb57248bd88a779646d92e053a027dcd18dce2f096
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000072.jsonl
+      line: 410
+      occurrenceID: sent_1489cf8fdd7a838546398ce695e154fc
+      translationID: tr_4b036f446bd8f605553feafd1a2a515e
