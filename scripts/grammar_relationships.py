@@ -1,11 +1,23 @@
 """Validate the pinned, prose-free JGram relationship snapshot for database builds."""
 
+import hashlib
 import json
 from pathlib import Path
 
+CANONICAL_RELATIONSHIP_ROWS_SHA256 = "5e8ff0d23670565258f3e2c7671b0ea0170d526d2d10c534dcf720445155ac77"
 
-def load_relationships(path, registry, *, expected_count=788):
-    """Load IDs and positions only, checking archive pin and registry endpoints."""
+
+def relationship_rows_sha256(links):
+    """Hash compact canonical JSON of relationship objects, independent of key order."""
+    canonical = json.dumps(links, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def load_relationships(
+    path, registry, *, expected_count=788,
+    expected_rows_sha256=CANONICAL_RELATIONSHIP_ROWS_SHA256,
+):
+    """Load IDs and positions only, checking archive pin, endpoints, and canonical row digest."""
     path = Path(path)
     raw = json.loads(path.read_text(encoding="utf-8"))
     if set(raw) != {"schemaVersion", "archiveSHA256", "relatedEntries"} or raw["schemaVersion"] != 1:
@@ -46,13 +58,19 @@ def load_relationships(path, registry, *, expected_count=788):
         links.append(link)
     if expected_count is not None and len(links) != expected_count:
         raise ValueError(f"{path}: expected {expected_count} relationships, found {len(links)}")
+    if relationship_rows_sha256(links) != expected_rows_sha256:
+        raise ValueError(f"{path}: JGram relationship rows do not match the canonical archive digest")
     return source, entry_references, links
 
 
-def normalize_relationships(snapshot_path, registry, rows, *, expected_count=788):
+def normalize_relationships(
+    snapshot_path, registry, rows, *, expected_count=788,
+    expected_rows_sha256=CANONICAL_RELATIONSHIP_ROWS_SHA256,
+):
     """Resolve pinned archive entry IDs to current reference and grammar identities."""
     source, references, links = load_relationships(
-        snapshot_path, registry, expected_count=expected_count
+        snapshot_path, registry, expected_count=expected_count,
+        expected_rows_sha256=expected_rows_sha256,
     )
     bindings = {}
     for binding in registry["bindings"]:

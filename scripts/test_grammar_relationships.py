@@ -3,7 +3,11 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from grammar_relationships import load_relationships, normalize_relationships
+from grammar_relationships import (
+    load_relationships,
+    normalize_relationships,
+    relationship_rows_sha256,
+)
 
 
 class GrammarRelationshipTests(unittest.TestCase):
@@ -47,12 +51,16 @@ class GrammarRelationshipTests(unittest.TestCase):
             ("ja", "一", 1, {"ruleID": "grammar.ja.first", "ruleVersion": 2}),
             ("ja", "二", 1, {"ruleID": "grammar.ja.second", "ruleVersion": 4}),
         ]
+        self.rows_sha256 = relationship_rows_sha256(self.snapshot["relatedEntries"])
 
     def save(self):
         self.path.write_text(json.dumps(self.snapshot), encoding="utf-8")
 
     def test_positions_resolve_by_reference_id_and_include_source_revision(self):
-        links = normalize_relationships(self.path, self.registry, self.rows, expected_count=2)
+        links = normalize_relationships(
+            self.path, self.registry, self.rows, expected_count=2,
+            expected_rows_sha256=self.rows_sha256,
+        )
         self.assertEqual(len(links), 2)
         self.assertEqual([link["position"] for link in links], [1, 5])
         self.assertEqual({link["targetReferenceID"] for link in links}, {"takoboto:23"})
@@ -68,18 +76,36 @@ class GrammarRelationshipTests(unittest.TestCase):
         self.snapshot["archiveSHA256"] = "c" * 64
         self.save()
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            load_relationships(self.path, self.registry, expected_count=2)
+            load_relationships(
+                self.path, self.registry, expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
         self.snapshot["archiveSHA256"] = self.pin
         self.snapshot["relatedEntries"].append(dict(self.snapshot["relatedEntries"][0]))
         self.save()
         with self.assertRaisesRegex(ValueError, "duplicate relationship position"):
-            load_relationships(self.path, self.registry, expected_count=2)
+            load_relationships(
+                self.path, self.registry, expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
 
     def test_dangling_endpoints_and_prose_are_rejected(self):
         self.snapshot["relatedEntries"][0]["targetEntryID"] = 99
         self.save()
         with self.assertRaisesRegex(ValueError, "endpoint"):
-            load_relationships(self.path, self.registry, expected_count=2)
+            load_relationships(
+                self.path, self.registry, expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
+
+    def test_valid_endpoint_corruption_is_rejected_by_canonical_rows_digest(self):
+        self.snapshot["relatedEntries"][0]["targetEntryID"] = 17
+        self.save()
+        with self.assertRaisesRegex(ValueError, "canonical archive digest"):
+            load_relationships(
+                self.path, self.registry, expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
         self.snapshot["relatedEntries"][0]["targetEntryID"] = 23
         self.snapshot["relatedEntries"][0]["label"] = "source prose"
         self.save()
@@ -88,10 +114,16 @@ class GrammarRelationshipTests(unittest.TestCase):
 
     def test_stale_or_missing_rule_bindings_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "No current grammar row"):
-            normalize_relationships(self.path, self.registry, self.rows[:1], expected_count=2)
+            normalize_relationships(
+                self.path, self.registry, self.rows[:1], expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
         self.rows[0][3]["ruleVersion"] = 3
         with self.assertRaisesRegex(ValueError, "Stale Takoboto rule binding"):
-            normalize_relationships(self.path, self.registry, self.rows, expected_count=2)
+            normalize_relationships(
+                self.path, self.registry, self.rows, expected_count=2,
+                expected_rows_sha256=self.rows_sha256,
+            )
 
 
 if __name__ == "__main__":
