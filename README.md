@@ -95,6 +95,18 @@ The pinned `references/ninjal-comparisons.json` records each reviewed choice by 
 
 Resolution is a Manabi lookup decision. Only the labels, categories and relationship kinds come from the publication.
 
+### Combined relationship graph
+
+Build a separate JSON index for lesson navigation with the same pinned NINJAL ZIP. JGram links come from the verified relationship snapshot. The graph omits example sentences and explanation text.
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --output /path/to/graph.json
+```
+
+Look up `rules[ruleID].outgoing` or `rules[ruleID].incoming` and read each key in `positions`. Each key identifies a source reference, kind and position. The 2,482 positions retain the original direction and repetitions. JGram supplies 788 `related` positions. NINJAL supplies 1,559 `similar` and 135 `contrasting` positions. Keep the corresponding `sources[sourceID]` attribution, license and modification notices with each result.
+
+For an outgoing position, follow each `targetReferenceIDs` item to `references[id].bindings`. For incoming positions use `originReferenceID`. A binding identifies a lesson and rule version. Multiple senses can lead to the same lesson, including the starting lesson. A sense without a current lesson has empty bindings. An unresolved comparison has no targets even when it has candidates. The incoming index records each position once per lesson and never adds a reverse assertion.
+
 ### Japanese Language Stack Exchange
 
 ```sh
