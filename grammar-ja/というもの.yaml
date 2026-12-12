@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.403
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 左手を保護する押し手弽というものもある。
+  translations:
+    en: There is also oshitegake for protecting the left hand.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00351
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '146'
+      url: https://ja.wikipedia.org/w/index.php?curid=32903
+      publishedText: 左手を保護する押し手弽というものもある。
+      publishedTextSHA256: fdca2a6811f2cafbf7dab9f4d769f84f11da794572aa202a99cf6d4d1907ffb7
+    translation:
+      language: en
+      sentenceID: '146'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: There is also oshitegake for protecting the left hand.
+      publishedTextSHA256: 00f061dea753b86ccb0e6b89f56621121a7f3775685003c838c57b1fe035fa93
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00351.xml
+      sha256: 6231ffac5f462d79e023e16d41608b32083477d2d6e0465f3ab31db899690b5c
+      title: 弓道
+      pageID: '32903'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Hwoarang17(id:108462), 霧木諒二(id:9795), Nnh(id:474), Suutaroka(id:174573), 0null0(id:582), Cprobot(id:97843), Eskimbot(id:29676), Mercurius(id:57130), Halfd(id:145364), Ediae(id:202972), 赤井彗星(id:18381), A-Taul(id:41790), BotMultichill(id:132395), Point136(id:211299), Ökonomie(id:205615), Bit(id:2197), Yas(id:739), FlaBot(id:30804), スイメン老師(id:60506), IP94.138.167.98(id:275491), たね(id:10372), BIBLO(id:200476), Complex01(id:10454), Twentyfourseven(id:40583), MIO(id:31681), BOT-Superzerocool(id:65015), MDR-SK(id:192066), 子パンダ(id:178397), Furusato(id:131802), Phew(id:74086), Jade0416(id:104181), Monchan1244(id:73063), 久太郎(id:188054), MelancholieBot(id:31942), 徳田龍之介(id:29633), Kumatora(id:16941), Shigekata(id:72788), Mintleaf(id:2216), Toto-tarou(id:16648), Uraios(id:72687), さららゆら(id:12274), Bandalgom(id:31841), 嫦娥(id:81469), AEIA(id:23851), Nsasaoka(id:42088), Darkmagus(id:52740), An-chan(id:14590), MizunoH(id:112470), Rei-bot(id:94097), Fffkk(id:261100), Yamabig(id:21134), Izayohi(id:13095), いちごミルク(id:62955), Ami-bone(id:14230), Robbot(id:3063), 章奴(id:50198), 道雪流(id:216472), 目玉焼きご飯(id:284213), VolkovBot(id:105371), YurikBot(id:18605), Mochi(id:9489), アセルス(id:87426), 福太郎(id:132415), Freeway787(id:146296), Emonue(id:11273), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=32903&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Hwoarang17(id:108462), 霧木諒二(id:9795), Nnh(id:474), Suutaroka(id:174573), 0null0(id:582), Cprobot(id:97843), Eskimbot(id:29676), Mercurius(id:57130), Halfd(id:145364), Ediae(id:202972), 赤井彗星(id:18381), A-Taul(id:41790), BotMultichill(id:132395), Point136(id:211299), Ökonomie(id:205615), Bit(id:2197), Yas(id:739), FlaBot(id:30804), スイメン老師(id:60506), IP94.138.167.98(id:275491), たね(id:10372), BIBLO(id:200476), Complex01(id:10454), Twentyfourseven(id:40583), MIO(id:31681), BOT-Superzerocool(id:65015), MDR-SK(id:192066), 子パンダ(id:178397), Furusato(id:131802), Phew(id:74086), Jade0416(id:104181), Monchan1244(id:73063), 久太郎(id:188054), MelancholieBot(id:31942), 徳田龍之介(id:29633), Kumatora(id:16941), Shigekata(id:72788), Mintleaf(id:2216), Toto-tarou(id:16648), Uraios(id:72687), さららゆら(id:12274), Bandalgom(id:31841), 嫦娥(id:81469), AEIA(id:23851), Nsasaoka(id:42088), Darkmagus(id:52740), An-chan(id:14590), MizunoH(id:112470), Rei-bot(id:94097), Fffkk(id:261100), Yamabig(id:21134), Izayohi(id:13095), いちごミルク(id:62955), Ami-bone(id:14230), Robbot(id:3063), 章奴(id:50198), 道雪流(id:216472), 目玉焼きご飯(id:284213), VolkovBot(id:105371), YurikBot(id:18605), Mochi(id:9489), アセルス(id:87426), 福太郎(id:132415), Freeway787(id:146296), Emonue(id:11273), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1dafc8c24c401fe7daadfec8b10ef944
+      translationID: tr_8edd9803030a3c99499306ac36d86243
 - sentence: "馬というものは非常に役に立つ。"
   translations:
     en: "A horse is very useful."

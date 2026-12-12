@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1620
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: どの薫物も皆それぞれに素晴らしく、さすがの蛍宮も優劣を定めかねるほどだった。
+  translations:
+    en: Every incense smelled so wonderful that even Hotaru no Miya could not decide which was better.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00400
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=1418744
+      publishedText: どの薫物も皆それぞれに素晴らしく、さすがの蛍宮も優劣を定めかねるほどだった。
+      publishedTextSHA256: 9dec5e3dbdc1e4ef7927c79bb4f3eca40a1f6b8568f4b93bd2331103c7589dde
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Every incense smelled so wonderful that even Hotaru no Miya could not decide which was better.
+      publishedTextSHA256: d36e86d1ea4c7632181f58300a922c0af0c86f535ec3dcbbb3d0513bf1f013a8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00400.xml
+      sha256: c109f8a52f80e1de12d8d43404f57c2425e8fe4bbfa2c2167def81682b826f92
+      title: 梅枝
+      pageID: '1418744'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Masyu(id:31065), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1418744&action=history
+    attribution: 'copyright (c) 2010 Masyu(id:31065), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ea6e901eb5d6f8e9dc28a2ceef67d620
+      translationID: tr_d48abb01e7cce112f564348cf7fc619c
 - sentence: "彼女の美しさは言葉では表現できないほどだった。"
   translations:
     en: "Her beauty was beyond description."

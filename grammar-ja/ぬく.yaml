@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.309
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 上野戦争から箱館戦争まで、戊辰戦争を戦い抜いた。
+  translations:
+    en: He fought through the Boshin War, from the Battle of Ueno to the Battle of Hakodate.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04146
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '2'
+      url: https://ja.wikipedia.org/w/index.php?curid=1343489
+      publishedText: 上野戦争から箱館戦争まで、戊辰戦争を戦い抜いた。
+      publishedTextSHA256: fb98ec48ec2e91e9505bcee6af73a43b3a7ab9d12c9038622ad25f3a46ed3387
+    translation:
+      language: en
+      sentenceID: '2'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He fought through the Boshin War, from the Battle of Ueno to the Battle of Hakodate.
+      publishedTextSHA256: ac166f917f7e708cf446ce2bad1036c48b88a8cb162c14d4e1db5ed7632b5120
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04146.xml
+      sha256: 26b8bf485921c8f0b5428afb0db587450d465696894a6f3e8806700dcab26283
+      title: 大塚霍之丞
+      pageID: '1343489'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_6416
+      copyright: copyright (c) 2010 Seibuabina(id:37532), Komatta(id:52309), Spadaforte(id:154325), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1343489&action=history
+    attribution: 'copyright (c) 2010 Seibuabina(id:37532), Komatta(id:52309), Spadaforte(id:154325), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a650078b27402f172531abcdcaafaef2
+      translationID: tr_0da26ca3e22b94e3b5c71ab3b96a1557
 - sentence: "彼は約束を守り抜いた。"
   translations:
     en: "He stuck to his promise."

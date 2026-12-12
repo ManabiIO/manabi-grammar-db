@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.256
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 討ち入りの際に討死した。
+  translations:
+    en: He was killed in the raid.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01234
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '388'
+      url: https://ja.wikipedia.org/w/index.php?curid=293164
+      publishedText: 討ち入りの際に討死した。
+      publishedTextSHA256: 479e299bdb3980ecc02de6ed497f6ee4125b142f7a30c4d6073846326d143540
+    translation:
+      language: en
+      sentenceID: '388'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was killed in the raid.
+      publishedTextSHA256: 9520ed6f3d315d9721b0efff23e831695ff8c0ec9b13247f84beebb550784956
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01234.xml
+      sha256: 3e97434b93e49637866d042c6767fde8a0236b12f8bd46ce09abb67a62c0f94f
+      title: 赤穂浪士
+      pageID: '293164'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YY_6632
+      copyright: copyright (c) 2010 山十山(id:66374), Tomzo(id:16777), Papamaruchan22(id:71152), 翠碧晶(id:68524), Nnh(id:474), Kazuhiro Amano(id:133530), 大樹水鏡(id:287277), Lupinoid(id:68), Extrahitz(id:26245), CommonsDelinker(id:84593), Tokyo Watcher(id:95142), Charon(id:9162), 味っ子(id:17086), Dobata2008(id:253774), Mishika(id:276), Toto-tarou(id:16648), KAWASAKI Hiroyuki(id:1514), MioUzaki(id:89034), A-Taul(id:41790), Knua(id:66861), ごんた(id:62449), 竹麦魚(id:11012), Yas(id:739), Maakun(id:16735), Sampo(id:1041), Izayohi(id:13095), Jmacs(id:72704), 松茸(id:27535), Seibuabina(id:37532), Norio-abc(id:106785), Tamtarm(id:35495), 彩華1226(id:64711), MDR-SK(id:192066), Rusk(id:9895), Fryed-peach(id:63402), TakuyaMurata(id:156), SuisuiBot(id:10165), ゐ(id:795), Geogie(id:143809), 海衛士(id:19229), Okztosh(id:27983), Corwin(id:973), Junger(id:10282), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=293164&action=history
+    attribution: 'copyright (c) 2010 山十山(id:66374), Tomzo(id:16777), Papamaruchan22(id:71152), 翠碧晶(id:68524), Nnh(id:474), Kazuhiro Amano(id:133530), 大樹水鏡(id:287277), Lupinoid(id:68), Extrahitz(id:26245), CommonsDelinker(id:84593), Tokyo Watcher(id:95142), Charon(id:9162), 味っ子(id:17086), Dobata2008(id:253774), Mishika(id:276), Toto-tarou(id:16648), KAWASAKI Hiroyuki(id:1514), MioUzaki(id:89034), A-Taul(id:41790), Knua(id:66861), ごんた(id:62449), 竹麦魚(id:11012), Yas(id:739), Maakun(id:16735), Sampo(id:1041), Izayohi(id:13095), Jmacs(id:72704), 松茸(id:27535), Seibuabina(id:37532), Norio-abc(id:106785), Tamtarm(id:35495), 彩華1226(id:64711), MDR-SK(id:192066), Rusk(id:9895), Fryed-peach(id:63402), TakuyaMurata(id:156), SuisuiBot(id:10165), ゐ(id:795), Geogie(id:143809), 海衛士(id:19229), Okztosh(id:27983), Corwin(id:973), Junger(id:10282), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2f49dd221193293ea8e154b2686d0f84
+      translationID: tr_f5e62d94fe904eeeb2cea218de2ca482
 - sentence: "お礼を申し上げるのが遅くなりましたが、貴国訪問の際にはお世話になりました。"
   translations:
     en: "I regret the delay in writing to you to thank you for your hospitality on my visit to your country."

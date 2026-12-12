@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1776
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: この脚本を読んだ大映のスター乙羽信子がどうしても妻の役をやりたいと願い出てくる。
+  translations:
+    en: Daiei Motion Picture Company star actress Nobuko OTOWA read the screenplay and expressed that she earnestly wished to play the role of the wife.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00925
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '58'
+      url: https://ja.wikipedia.org/w/index.php?curid=147748
+      publishedText: この脚本を読んだ大映のスター乙羽信子がどうしても妻の役をやりたいと願い出てくる。
+      publishedTextSHA256: 3a8cdb95ef36aefe3972e3979cccc29a48f71a7de244ad499a65de8f06b5b28b
+    translation:
+      language: en
+      sentenceID: '58'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Daiei Motion Picture Company star actress Nobuko OTOWA read the screenplay and expressed that she earnestly wished to play the role of the wife.
+      publishedTextSHA256: f63b4b63ed52b31ab143ecaa91e1f4c200fa3657552e9cf573f4b31fb646fa3a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00925.xml
+      sha256: 0903f286a6cf010307e7439280116516c5030dea91b1062e00c3c2d66a09e924
+      title: 新藤兼人
+      pageID: '147748'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 MD242(id:11277), Straysheep(id:42448), クモハモハ大王(id:185685), E-190(id:74680), 0null0(id:582), 空即是色(id:150251), Charenji(id:7908), Wing09(id:11788), 武蔵野武蔵(id:7343), PipepBot(id:146181), Shikeishu(id:86649), 代言人(id:33675), Crazy柔術(id:3818), IwaimBot(id:190695), Point136(id:211299), 兇状旅(id:137772), Hinonbey(id:56556), 竹麦魚(id:11012), Yas(id:739), Okoku(id:32451), Sayno(id:195698), GENMEI(id:31879), Okc(id:17021), 崎井智縁(id:179536), Juqipedia(id:188816), 江口磐世☆(id:168037), Okozuchi(id:48279), Robbot(id:3063), Norio-abc(id:106785), Sh(id:2707), Hatsune(id:26654), Diogenesis(id:13947), MDR-SK(id:192066), Kyube(id:9866), ゐ(id:795), Hotneko(id:38627), レタス(id:219801), R28Bot(id:177951), Thijssie!bot(id:111619), Ptbotgourou(id:229657), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=147748&action=history
+    attribution: 'copyright (c) 2010 MD242(id:11277), Straysheep(id:42448), クモハモハ大王(id:185685), E-190(id:74680), 0null0(id:582), 空即是色(id:150251), Charenji(id:7908), Wing09(id:11788), 武蔵野武蔵(id:7343), PipepBot(id:146181), Shikeishu(id:86649), 代言人(id:33675), Crazy柔術(id:3818), IwaimBot(id:190695), Point136(id:211299), 兇状旅(id:137772), Hinonbey(id:56556), 竹麦魚(id:11012), Yas(id:739), Okoku(id:32451), Sayno(id:195698), GENMEI(id:31879), Okc(id:17021), 崎井智縁(id:179536), Juqipedia(id:188816), 江口磐世☆(id:168037), Okozuchi(id:48279), Robbot(id:3063), Norio-abc(id:106785), Sh(id:2707), Hatsune(id:26654), Diogenesis(id:13947), MDR-SK(id:192066), Kyube(id:9866), ゐ(id:795), Hotneko(id:38627), レタス(id:219801), R28Bot(id:177951), Thijssie!bot(id:111619), Ptbotgourou(id:229657), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_abbc2daeb351c17629540714f8fe40b3
+      translationID: tr_d3934c34832b311723ef5bee9f579e14
 - sentence: "どうしても決心がつかないんだ。"
   translations:
     en: "I just can't make up my mind."

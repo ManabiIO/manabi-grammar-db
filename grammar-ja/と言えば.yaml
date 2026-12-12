@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1712
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: また、宗達の名を知らずとも、風神・雷神と言えばまずこの画がイメージされるほどの画である。
+  translations:
+    en: Moreover, the painting is so famous that someone who does not know Sotatsu may imagine the painting when "Wind God and Thunder God" is mentioned.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00228
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=1023041
+      publishedText: また、宗達の名を知らずとも、風神・雷神と言えばまずこの画がイメージされるほどの画である。
+      publishedTextSHA256: 73cfc5d1ada03c9fa5f503a777413303601d6d5530a9682160a50654639bab0c
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Moreover, the painting is so famous that someone who does not know Sotatsu may imagine the painting when "Wind God and Thunder God" is mentioned.
+      publishedTextSHA256: 5f153290b3c3f10382f1f39355e6d73889de93883fde1efad9d86b5ec9132789
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00228.xml
+      sha256: 002e7f179ca69b177c4d04bdca3fd199ec0c582a723b825d9212dd19a689a94e
+      title: 風神雷神図
+      pageID: '1023041'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KY_4945
+      copyright: copyright (c) 2010 663highland(id:18755), 蜂谷(id:92541), ととりん(id:31982), 日陰猫Joga(id:9749), Sosyi(id:100360), Greenland4(id:114494), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1023041&action=history
+    attribution: 'copyright (c) 2010 663highland(id:18755), 蜂谷(id:92541), ととりん(id:31982), 日陰猫Joga(id:9749), Sosyi(id:100360), Greenland4(id:114494), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_45f5d7c5afa1241149236eba70abff23
+      translationID: tr_45b9c5cc6deddb7c7c21efa197a28257
 - sentence: "メアリーと言えば、しばらく会ってないな。"
   translations:
     en: "Speaking of Mary, I have not seen her for a long time."

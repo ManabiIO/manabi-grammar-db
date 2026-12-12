@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.352
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 金銭抜きで教団の擁護として弁護士を紹介した。
+  translations:
+    en: HIGAI introduced a lawyer to support the organization without receiving any money.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00580
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '88'
+      url: https://ja.wikipedia.org/w/index.php?curid=50930
+      publishedText: 金銭抜きで教団の擁護として弁護士を紹介した。
+      publishedTextSHA256: 2c0e1d1290d52c885f1e8fa37c132b6b3ba668e6b6002432b80127fcc5fc44d9
+    translation:
+      language: en
+      sentenceID: '88'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: HIGAI introduced a lawyer to support the organization without receiving any money.
+      publishedTextSHA256: a815258a268fbb98025eecc687aaccbd0ce2f008a7caeccae77db1638b2ec8d7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00580.xml
+      sha256: bbbe7a9ea396f2d0193795d054a2cb5af9acc721f18d419bb5146b1329d9ee92
+      title: 伊藤真乗
+      pageID: '50930'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 Tommy6-bot(id:171289), MikeAz800o(id:58193), BOTarate(id:185620), 蒲生直義(id:235164), 0null0(id:582), Kstigarbha(id:13376), Cprobot(id:97843), ブリキの太鼓叩き(id:3586), Makotozushi(id:4545), Call Tenderas(id:169753), Nakadati(id:26815), Boca samba(id:137526), R28Bot(id:177951), Fumisha(id:103507), Toki-ho(id:10691), きまま(id:183217), Bankokuya(id:91191), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=50930&action=history
+    attribution: 'copyright (c) 2010 Tommy6-bot(id:171289), MikeAz800o(id:58193), BOTarate(id:185620), 蒲生直義(id:235164), 0null0(id:582), Kstigarbha(id:13376), Cprobot(id:97843), ブリキの太鼓叩き(id:3586), Makotozushi(id:4545), Call Tenderas(id:169753), Nakadati(id:26815), Boca samba(id:137526), R28Bot(id:177951), Fumisha(id:103507), Toki-ho(id:10691), きまま(id:183217), Bankokuya(id:91191), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7366da9d0d9f219a102ace00ca485f02
+      translationID: tr_9dc7a377d111b8008f5e14b939cb83a7
 - sentence: "朝はいつも、朝食抜きですか？"
   translations:
     en: "Do you skip breakfast in the mornings?"

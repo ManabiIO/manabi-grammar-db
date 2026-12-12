@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1761
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 本人が知らないうちに、複雑に絡み合う因縁に捕らわれることになる。
+  translations:
+    en: Unknowingly, he gets involved in an intricate web of destinies.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01573
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '40'
+      url: https://ja.wikipedia.org/w/index.php?curid=1614386
+      publishedText: 本人が知らないうちに、複雑に絡み合う因縁に捕らわれることになる。
+      publishedTextSHA256: 90d950108c78838013651203c3b46dc74a64a54ca6badc772738ad91d52e734e
+    translation:
+      language: en
+      sentenceID: '40'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Unknowingly, he gets involved in an intricate web of destinies.
+      publishedTextSHA256: ed1ed2be167b8fd3e208f287a12ffd9193338c69b01e168ee34c40eb1e972c92
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01573.xml
+      sha256: a37ca51f3d6c110431433593701cf805385fbee884a399418de283ef08291dac
+      title: 機巧童子ULTIMO
+      pageID: '1614386'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HY_6216
+      copyright: copyright (c) 2010 DumZiBoT(id:230315), オハチヨ(id:260544), Cosmos2000(id:295303), Cross-j(id:44270), いろはにほへと(id:89648), Championship2006(id:38664), Fievarsty(id:201483), リトルスター(id:189200), ふにゃお(id:143379), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1614386&action=history
+    attribution: 'copyright (c) 2010 DumZiBoT(id:230315), オハチヨ(id:260544), Cosmos2000(id:295303), Cross-j(id:44270), いろはにほへと(id:89648), Championship2006(id:38664), Fievarsty(id:201483), リトルスター(id:189200), ふにゃお(id:143379), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ad23ab81ad18bfaea2028499fcdf5371
+      translationID: tr_8e3101a355244615ace52bdea45377af
 - sentence: "あまり待たないうちに彼が現れた。"
   translations:
     en: "I had not waited long before he appeared."

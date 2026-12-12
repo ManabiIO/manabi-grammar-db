@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.413
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: そこで叔母から貰った袋を開けたところ、火打石が入っていた。
+  translations:
+    en: When he opened the bag that his aunt had given him, he found a piece of flint in it.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00437
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '66'
+      url: https://ja.wikipedia.org/w/index.php?curid=76790
+      publishedText: そこで叔母から貰った袋を開けたところ、火打石が入っていた。
+      publishedTextSHA256: d8c600ecda1843bbb082caf8579f916c6af3306184e0e3b374c8bd7bfd439ee3
+    translation:
+      language: en
+      sentenceID: '66'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: When he opened the bag that his aunt had given him, he found a piece of flint in it.
+      publishedTextSHA256: 64beab264d842cc9c12f7a30cf6ccdda360d80953a60a201dc2d36dd558b4e67
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00437.xml
+      sha256: e7ee28fb1068cdd474b6ade83cc2b1be179613a73f6a10ef4f0d36b9133fd250
+      title: ヤマトタケル
+      pageID: '76790'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 田英(id:85936), Takehirakanta(id:205811), AlleborgoBot(id:119729), 向日葵三十郎(id:45034), 月下薄氷(id:47743), Nnh(id:474), 宗純(id:232846), Eskimbot(id:29676), KurmUmy(id:202680), Lupinoid(id:68), Hanabishi(id:34182), Gombe(id:27), Hiroyuki0904(id:142660), 橄欖岩(id:24996), 代言人(id:33675), Whiteapple(id:1178), KAMUI(id:9330), GURAX(id:107578), Kzhr(id:131), Kurayamizaka(id:7150), Marcus(id:18078), とらでじこ(id:11570), Fujikko(id:62756), Asura2007(id:78364), Carbuncle(id:346), Stanislaus(id:1806), MlolM(id:24777), Baldanders(id:81163), Album(id:74976), Hatsune(id:26654), 白拍子花子(id:244805), Rusk(id:9895), Miketsukunibito(id:10208), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Ikedat76(id:34218), おうみや(id:41553), 弥(id:61590), Bakkai(id:7233), Charenji(id:7908), 二八(id:10408), Yamamotoknj(id:191457), 味っ子(id:17086), Shinichi-38(id:93152), Dr.NOMAD(id:199216), Tjan(id:17305), Sutou(id:32), Sillago(id:187189), Jason1208(id:101327), Hhst(id:13720), Johncapistrano(id:969), ホルン(id:91797), Masyu(id:31065), 玄史生(id:43670), Nevylax(id:38464), Kone(id:377), Chobot(id:20846), KASAGI(id:24405), Izayohi(id:13095), 蒼海牧菜(id:78923), VanishingDuck(id:125995), Aphaia(id:3132), Oiseau tonnerre(id:293945), Kyube(id:9866), Fromm(id:71291), N yotarou(id:60870), Geogie(id:143809), YOSHI438(id:174755), Corwin(id:973), Akimoto(id:6951), Ssudo2002(id:22689), RYOUYU(id:111164), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=76790&action=history
+    attribution: 'copyright (c) 2010 田英(id:85936), Takehirakanta(id:205811), AlleborgoBot(id:119729), 向日葵三十郎(id:45034), 月下薄氷(id:47743), Nnh(id:474), 宗純(id:232846), Eskimbot(id:29676), KurmUmy(id:202680), Lupinoid(id:68), Hanabishi(id:34182), Gombe(id:27), Hiroyuki0904(id:142660), 橄欖岩(id:24996), 代言人(id:33675), Whiteapple(id:1178), KAMUI(id:9330), GURAX(id:107578), Kzhr(id:131), Kurayamizaka(id:7150), Marcus(id:18078), とらでじこ(id:11570), Fujikko(id:62756), Asura2007(id:78364), Carbuncle(id:346), Stanislaus(id:1806), MlolM(id:24777), Baldanders(id:81163), Album(id:74976), Hatsune(id:26654), 白拍子花子(id:244805), Rusk(id:9895), Miketsukunibito(id:10208), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Ikedat76(id:34218), おうみや(id:41553), 弥(id:61590), Bakkai(id:7233), Charenji(id:7908), 二八(id:10408), Yamamotoknj(id:191457), 味っ子(id:17086), Shinichi-38(id:93152), Dr.NOMAD(id:199216), Tjan(id:17305), Sutou(id:32), Sillago(id:187189), Jason1208(id:101327), Hhst(id:13720), Johncapistrano(id:969), ホルン(id:91797), Masyu(id:31065), 玄史生(id:43670), Nevylax(id:38464), Kone(id:377), Chobot(id:20846), KASAGI(id:24405), Izayohi(id:13095), 蒼海牧菜(id:78923), VanishingDuck(id:125995), Aphaia(id:3132), Oiseau tonnerre(id:293945), Kyube(id:9866), Fromm(id:71291), N yotarou(id:60870), Geogie(id:143809), YOSHI438(id:174755), Corwin(id:973), Akimoto(id:6951), Ssudo2002(id:22689), RYOUYU(id:111164), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_99c0f6bd9dbf89fea0142e74d4cd8c2d
+      translationID: tr_e5566521167d2dd31b85290bc6bedee1
 - sentence: "ちょうど宿題を終えたところだ。"
   translations:
     en: "I have just finished my homework."

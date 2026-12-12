@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1213
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: お茶請けのお菓子としては、スタンダードなものの一つ。
+  translations:
+    en: It is a standard cake served with tea.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01722
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=260532
+      publishedText: お茶請けのお菓子としては、スタンダードなものの一つ。
+      publishedTextSHA256: a673ffac5cc599dfda4cb55a058eccfe7922fe5f1648c2b616630183c7815a37
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is a standard cake served with tea.
+      publishedTextSHA256: d09eeafbb23e66cee27e4cd24abc57a0287857965befd748e2ce79e567de5f8f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01722.xml
+      sha256: c6abc599f45b8f99a944a205da9c2e14699c98db5e68142d7e02adcf3fd2eeb1
+      title: 利休饅頭
+      pageID: '260532'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Mikeneko(id:18205), Ponta2(id:129030), Kouchiumi(id:19253), Kangoshiyouichi(id:100531), Charenji(id:7908), Lupinoid(id:68), Point136(id:211299), Yanahan(id:2437), Sprinkler(id:14399), Clarin(id:60278), Ckun(id:95246), かおる(id:8643), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=260532&action=history
+    attribution: 'copyright (c) 2010 Mikeneko(id:18205), Ponta2(id:129030), Kouchiumi(id:19253), Kangoshiyouichi(id:100531), Charenji(id:7908), Lupinoid(id:68), Point136(id:211299), Yanahan(id:2437), Sprinkler(id:14399), Clarin(id:60278), Ckun(id:95246), かおる(id:8643), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_328cc9544188773a9f124685a0ac952a
+      translationID: tr_c7e08fc6dfe5a3808891e4ca19262d7c
 - sentence: "１０歳の少年としては彼は利口だ。"
   translations:
     en: "He is very clever for a boy of ten."

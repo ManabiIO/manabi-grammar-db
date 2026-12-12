@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.418
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 一方、海外の幽霊は足があるものが多い。
+  translations:
+    en: In contrast, ghosts outside Japan usually have legs.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01645
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '72'
+      url: https://ja.wikipedia.org/w/index.php?curid=60456
+      publishedText: 一方、海外の幽霊は足があるものが多い。
+      publishedTextSHA256: fa563384d092e7647d5536ca7657bec470d3e1e78cbeeced0ed8bea103def627
+    translation:
+      language: en
+      sentenceID: '72'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In contrast, ghosts outside Japan usually have legs.
+      publishedTextSHA256: 83f150ae0d407d3470a1a34e0225d9def6b43a62612941703ccc155925a2c255
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01645.xml
+      sha256: e04c0928363de65c8601f97489eac32f656f5dc85c03be4d4e89f4a426ce1747
+      title: 幽霊
+      pageID: '60456'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 Watatti(id:98053), MR, KM(id:124108), Suguri F(id:11127), Asura2007(id:78364), 逃亡者(id:14864), Seibuabina(id:37532), Iovzyakasi-01-(id:219572), 怪盗蓬月(id:132496), Ryota7906(id:156126), 梁幡(id:131959), Ekuwan(id:246356), 磯キリン(id:64770), Mt3(id:118081), 虎虻(id:233395), Rusk(id:9895), 日陰猫Joga(id:9749), クロサキ(id:169477), ＮｉＫｅ(id:7512), Lemmingdead(id:16179), Kadzuwo(id:3701), Fandory(id:70527), Muneco(id:30867), Nzero(id:18138), おーた(id:83215), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=60456&action=history
+    attribution: 'copyright (c) 2010 Watatti(id:98053), MR, KM(id:124108), Suguri F(id:11127), Asura2007(id:78364), 逃亡者(id:14864), Seibuabina(id:37532), Iovzyakasi-01-(id:219572), 怪盗蓬月(id:132496), Ryota7906(id:156126), 梁幡(id:131959), Ekuwan(id:246356), 磯キリン(id:64770), Mt3(id:118081), 虎虻(id:233395), Rusk(id:9895), 日陰猫Joga(id:9749), クロサキ(id:169477), ＮｉＫｅ(id:7512), Lemmingdead(id:16179), Kadzuwo(id:3701), Fandory(id:70527), Muneco(id:30867), Nzero(id:18138), おーた(id:83215), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c279d91e64c0e010cadf51a1badd8afa
+      translationID: tr_f1b337ba5a171b139b33edcedd138a81
 - sentence: "一方で彼は私の報告書を賞賛したが、他方ではそれを批判した。"
   translations:
     en: "On one hand he praised my report, but on the other hand he criticized it."
