@@ -2,6 +2,64 @@ ruleID: grammar.ja.source.takoboto.729
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: あした晴れたら、テニスをしましょう。
+  translations:
+    en: If it is sunny tomorrow, let's play tennis.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3041'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L544
+      publishedText: あした 晴れたら、 テニスを しましょう。
+      publishedTextSHA256: 216712d4c72978a072963ae8071c0a19827b941b7a655e0cab5d00c0ca59c46c
+    translation:
+      language: en
+      sentenceID: '3041'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L544
+      publishedText: If it is sunny tomorrow, let's play tennis.
+      publishedTextSHA256: 7473a946af1343d61ef1f5ac3d6f94fb4b53885206100adb9839b23e005dbe43
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 544
+- sentence: 家に着いたら、連絡します。
+  translations:
+    en: I will contact you when I get home.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3081'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L580
+      publishedText: 家に 着いたら、 連絡します。
+      publishedTextSHA256: a29364066931f0ef7138ed002b62e29c1aeeed37355a7a45d730d64ee2638680
+    translation:
+      language: en
+      sentenceID: '3081'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L580
+      publishedText: I will contact you when I get home.
+      publishedTextSHA256: d260e87349df24bbb7b3e203dce2f9159e12eab3f87467543e0892a6c09603ed
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 580
 - sentence: "このにわか雨がやんだら、私たちは出かけるつもりです。"
   translations:
     en: "We'll go out when this shower is over."

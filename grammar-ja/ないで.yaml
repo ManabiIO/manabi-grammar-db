@@ -2,6 +2,64 @@ ruleID: grammar.ja.source.takoboto.1619
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: けさごはんを食べないで、家を出ました。
+  translations:
+    en: I left the house without eating this morning.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3442'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L911
+      publishedText: けさ ごはんを 食べないで、 家を 出ました。
+      publishedTextSHA256: 0b15ed7531e19ad13df0dc03a241baa0f33ef7f828af710f42c658a93a050740
+    translation:
+      language: en
+      sentenceID: '3442'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L911
+      publishedText: I left the house without eating this morning.
+      publishedTextSHA256: e88ee80c6a077132bfa17f8415bc94fe63ca70b8e94b038cee317e7fb21798c0
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 911
+- sentence: この料理は何もつけないで食べます。
+  translations:
+    en: We eat this without putting anything on it.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3201'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L686
+      publishedText: この 料理は 何も つけないで 食べます。
+      publishedTextSHA256: 542f4c32a9fe613698566262ef9e6f098776e505a578f0ee5a4d783e853a9c38
+    translation:
+      language: en
+      sentenceID: '3201'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L686
+      publishedText: We eat this without putting anything on it.
+      publishedTextSHA256: 82e809d6efb6e025bbe2cedf6903af71d80fa7dcf48701997608599833f3db60
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 686
 - sentence: "彼はテニスをしないで魚釣りに行った。"
   translations:
     en: "He went fishing instead of playing tennis."

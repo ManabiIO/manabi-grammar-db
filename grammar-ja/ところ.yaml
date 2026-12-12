@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.888
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 海に近いところでは、魚がおいしいです。
+  translations:
+    en: The fish is delicious at places near the sea.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2958'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L473
+      publishedText: 海に 近い ところでは、 魚が おいしいです。
+      publishedTextSHA256: 297b2851544e2a98dd7fad8fb37f1be94c052b9b894cac337b92dffbd29e646d
+    translation:
+      language: en
+      sentenceID: '2958'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L473
+      publishedText: The fish is delicious at places near the sea.
+      publishedTextSHA256: d483d52a6cee44a29a595335972c28616a7918ba6a252c61819e024eb9ff3c32
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 473
 - sentence: "誰かが門のところに立っている。"
   translations:
     en: "Someone is standing at the gate."

@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.988
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: こんな黒い財布を探しています。
+  translations:
+    en: I am looking for a black wallet like this.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3790'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1250
+      publishedText: こんな 黒い 財布を 探して います。
+      publishedTextSHA256: 4b315a27e6a633fcfa3d4077be5bfafededfaf9589383af8d6545da638a1f5f1
+    translation:
+      language: en
+      sentenceID: '3790'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1250
+      publishedText: I am looking for a black wallet like this.
+      publishedTextSHA256: cee6464eb34ee57177e1dfa21174eea33c2d6654a75a2e3dec78aa91f8ba61be
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1250
 - sentence: "こんなおいしいスープを味わったことがありますか。"
   translations:
     en: "Have you ever tasted such a good soup?"
