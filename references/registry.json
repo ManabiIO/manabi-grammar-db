@@ -17094,6 +17094,48 @@
           1
         ]
       }
+    },
+    {
+      "id": "jlse:82209.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 82209,
+      "revisionNumber": 1,
+      "revisionGUID": "DDD546FB-2C98-4CF2-8C4A-DD334523A7FE",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "5bb8673bf302e28edbe0a89cd2fe16fc433e98f37ebbcd65a50905dec8bd5729",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:112648.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 112648,
+      "revisionNumber": 3,
+      "revisionGUID": "BE69DEF6-C15C-4CC3-B4D1-244EF1B6DDFB",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "8c4cddaf328800dfa99caf3f99e09bc97169fc3a2e13649ff386fecd862636dd",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:111903.6",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 111903,
+      "revisionNumber": 6,
+      "revisionGUID": "49FAE669-E254-40A4-BCD4-288878F64B72",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "64f3600afff458c7269c50035e2a2610f06d5146205e932c894e36a7148dc834",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -17960,7 +18002,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:482"
+        "takoboto:482",
+        "jlse:111903.6"
       ]
     },
     {
@@ -18095,7 +18138,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:527",
-        "wiktionary:ja-nioite"
+        "wiktionary:ja-nioite",
+        "jlse:82209.1"
       ]
     },
     {
@@ -21396,7 +21440,8 @@
         "takoboto:1562",
         "ninjal:25857e819f8fc563.1",
         "ninjal:060062e6aed3e858.1",
-        "wiktionary:ja-mono-reason"
+        "wiktionary:ja-mono-reason",
+        "jlse:112648.3"
       ]
     },
     {

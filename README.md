@@ -99,7 +99,7 @@ Resolution is a Manabi lookup decision. Only the labels, categories and relation
 mise exec -- python scripts/build_jlse_catalog.py --cache .cache/jlse --output /path/to/jlse.json
 ```
 
-The builder uses the Stack Exchange API and supports `--offline` after the first download. The reviewed [answer by naruto](https://japanese.stackexchange.com/a/103714) compares と見られる and と思われる. The builder verifies the answer, author, revision, license and complete HTML digest before selecting the first plain paragraph. Use `getStackExchangeAnswers(ruleID, catalog)` and display the author with profile, answer and revision links, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the source modification notice.
+The builder uses the Stack Exchange API and supports `--offline` after the first download. The catalog includes four answers by naruto on [と見られる and と思われる](https://japanese.stackexchange.com/a/103714), [において and で](https://japanese.stackexchange.com/a/82209), [もの and もん](https://japanese.stackexchange.com/a/112648) and [ものだ and ことだ](https://japanese.stackexchange.com/a/111903). The builder verifies the answer, author, revision, license and complete HTML digest before selecting the first plain paragraph. Use `getStackExchangeAnswers(ruleID, catalog)` and display the author with profile, answer and revision links, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the source modification notice.
 
 ### Cross-checking the client and source catalogs
 
@@ -234,7 +234,7 @@ Lint and build use the same strict loader (`scripts/content.py`). It rejects dup
 The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
 
 The adapters support Japanese entries with English or Japanese explanations.
-Takoboto/JGram uses CC-BY-SA-2.0, English Wiktionary and the selected Stack Exchange answer use CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.
+Takoboto/JGram uses CC-BY-SA-2.0, English Wiktionary and the selected Stack Exchange answers use CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.
 The registry rejects contradictory language and license metadata. Wiktionary
 selectors must start in the Japanese section. Takoboto titles and aliases are
 checked against the pinned release, so metadata changes cannot silently disappear
