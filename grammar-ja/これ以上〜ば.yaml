@@ -1,3 +1,32 @@
 ruleID: grammar.ja.source.takoboto.1094
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: そして、これ以上シャドートラベルすればこの世から消えてしまうかもしれないニコに代わって、ペガサスの長を始めとしてその仲間たちがアテナ像の輸送の協力に駆けつける。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109742752
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_b297ba361320035dddff2ae1b909e258
+      url: https://ja.wikipedia.org/w/index.php?oldid=109742752
+      publishedText: そして、これ以上シャドートラベルすればこの世から消えてしまうかもしれないニコに代わって、ペガサスの長を始めとしてその仲間たちがアテナ像の輸送の協力に駆けつける。
+      publishedTextSHA256: 22c14f3573e2838329eea61dcbfa5c919a4c07322d454ea77021a860b695d75a
+    article:
+      title: オリンポスの神々と7人の英雄
+      pageID: '2447897'
+      revisionID: '109742752'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%9D%E3%82%B9%E3%81%AE%E7%A5%9E%E3%80%85%E3%81%A87%E4%BA%BA%E3%81%AE%E8%8B%B1%E9%9B%84&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=84511612
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: オリンポスの神々と7人の英雄 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      archive: corpus-0008.normalized.zip
+      occurrenceID: sent_b297ba361320035dddff2ae1b909e258
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Nico might vanish from this world if he did any more shadow travel, so the leader of the pegasi and his companions rushed in to help transport the statue of Athena in his place.'

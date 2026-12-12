@@ -1,3 +1,32 @@
 ruleID: grammar.ja.source.takoboto.1638
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 1回の訓練を長々やっていても効果が上がらないばかりか逆効果である。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110805857
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_13200401fb99d0a29ddcfcd10bcb96e6
+      url: https://ja.wikipedia.org/w/index.php?oldid=110805857
+      publishedText: 1回の訓練を長々やっていても効果が上がらないばかりか逆効果である。
+      publishedTextSHA256: 357cab667e1e5f0fdb8c3d422257e4cd567288f71c04eb96d5a2d964990db8d4
+    article:
+      title: 自律訓練法
+      pageID: '366822'
+      revisionID: '110805857'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E8%87%AA%E5%BE%8B%E8%A8%93%E7%B7%B4%E6%B3%95&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=82422931
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 自律訓練法 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      archive: corpus-0001.normalized.zip
+      occurrenceID: sent_13200401fb99d0a29ddcfcd10bcb96e6
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Dragging out a single training session doesn''t just fail to improve the results. It actually has the opposite effect.'

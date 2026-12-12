@@ -1,3 +1,32 @@
 ruleID: grammar.ja.source.takoboto.1114
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: だが長輝にとっても、よもや総大将がこのような形で逃亡するとは思いもしなかったという向きもある。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110667491
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_c8d0f01959ad1d31eec20d67dc8bf996
+      url: https://ja.wikipedia.org/w/index.php?oldid=110667491
+      publishedText: だが長輝にとっても、よもや総大将がこのような形で逃亡するとは思いもしなかったという向きもある。
+      publishedTextSHA256: 795ceddd810fc5f74fc7bbcac7e20a71bcbcc59374e1fcfcd5e116913aa52b5e
+    article:
+      title: 鳥羽・伏見の戦い
+      pageID: '119061'
+      revisionID: '110667491'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E9%B3%A5%E7%BE%BD%E3%83%BB%E4%BC%8F%E8%A6%8B%E3%81%AE%E6%88%A6%E3%81%84&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86840409
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 鳥羽・伏見の戦い — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      archive: corpus-0000.normalized.zip
+      occurrenceID: sent_c8d0f01959ad1d31eec20d67dc8bf996
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Some say that even Nagateru never imagined the commander in chief would flee like this.'

@@ -2,26 +2,31 @@ ruleID: grammar.ja.source.takoboto.1607
 ruleVersion: 1
 examples: []
 exampleSentences:
-- sentence: いえ、酒は不調法なんです。
-  translations:
-    en: 'AI translation: No, thanks. I don''t really drink.'
-  translationOrigin: ai
-  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/vfd.md
+- sentence: 神戸康右衛門は、後に仁右衛門と改めたが、不調法があり世禄を50石減石され150石。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=106095272
   provenance:
-    provider: Yahoo VFD
+    provider: Japanese Wikipedia
     original:
       language: ja
-      sentenceID: '226570'
-      url: https://github.com/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/vfd.tsv#L226571
-      publishedText: いえ、酒は不調法なんです。
-      publishedTextSHA256: a7e0e92c7fed8ae3d470a6b8df14acd531f36eb66409ab600a32e66ff5e188ff
+      sentenceID: sent_3e1baa8253fa1c39e9446156dc5b7a43
+      url: https://ja.wikipedia.org/w/index.php?oldid=106095272
+      publishedText: 神戸康右衛門は、後に仁右衛門と改めたが、不調法があり世禄を50石減石され150石。
+      publishedTextSHA256: 14dec3a9a782dfa5927eb7601ece7c1e410c98d49a310b3fcebf9d4a58ad7dbe
+    article:
+      title: 越後長岡藩の家臣団
+      pageID: '673569'
+      revisionID: '106095272'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E8%B6%8A%E5%BE%8C%E9%95%B7%E5%B2%A1%E8%97%A9%E3%81%AE%E5%AE%B6%E8%87%A3%E5%9B%A3&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=83747359
     license:
-      id: CC-BY-4.0
-      url: https://creativecommons.org/licenses/by/4.0/
-    attribution: 'VFD Dataset: Hisashi Kamezawa, Noriki Nishida, Nobuyuki Shimizu, Takashi Miyazaki and Hideki Nakayama (EMNLP 2020), Yahoo Japan Corporation and contributing crowdworkers. Spoken Japanese selected and segmented by Manabi Sentence DB. Images, gaze annotations and non-verbal action descriptions are not included.'
-    modifications: Selected verbal response. NFC normalization and outer whitespace trimming.
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 越後長岡藩の家臣団 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
     sentenceDB:
-      snapshotID: a234a1a4f683e404e2ea35deb246bf6c248fa932624eba7c11dfbca014fa1ec8
-      line: 226571
-      field: verbal_response
-      occurrenceID: sent_e5a3dff2947ed21a8cc59846c4229ddc
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      archive: corpus-0002.normalized.zip
+      occurrenceID: sent_3e1baa8253fa1c39e9446156dc5b7a43
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: 神戸康右衛門 later changed his name to 仁右衛門, but a blunder cost him 50 koku of his hereditary stipend, leaving him with 150.'

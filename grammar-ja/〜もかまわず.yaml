@@ -1,3 +1,32 @@
 ruleID: grammar.ja.source.takoboto.1164
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: そして、退治された竜の元に駆けつけて、自身が血だらけになるのにも構わず、瀕死の竜にすがりついて泣き崩れた。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109002591
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_27f074572a589cea1662a99e1f2e52f2
+      url: https://ja.wikipedia.org/w/index.php?oldid=109002591
+      publishedText: そして、退治された竜の元に駆けつけて、自身が血だらけになるのにも構わず、瀕死の竜にすがりついて泣き崩れた。
+      publishedTextSHA256: a953fbfc99cbe40a77a254710abf2e66d3809e8b3870c472941ebb24e7006176
+    article:
+      title: モーディフォードの竜
+      pageID: '2664736'
+      revisionID: '109002591'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E3%83%A2%E3%83%BC%E3%83%87%E3%82%A3%E3%83%95%E3%82%A9%E3%83%BC%E3%83%89%E3%81%AE%E7%AB%9C&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=58875321
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: モーディフォードの竜 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      archive: corpus-0008.normalized.zip
+      occurrenceID: sent_27f074572a589cea1662a99e1f2e52f2
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: She ran to the fallen dragon and, heedless of getting covered in blood, clung to the dying creature and broke down in tears.'
