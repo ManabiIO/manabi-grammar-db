@@ -107,6 +107,14 @@ Look up `rules[ruleID].outgoing` or `rules[ruleID].incoming` and read each key i
 
 For an outgoing position, follow each `targetReferenceIDs` item to `references[id].bindings`. For incoming positions use `originReferenceID`. A binding identifies a lesson and rule version. Multiple senses can lead to the same lesson, including the starting lesson. A sense without a current lesson has empty bindings. An unresolved comparison has no targets even when it has candidates. The incoming index records each position once per lesson and never adds a reverse assertion.
 
+Look up one lesson in the built graph. Omit `--kind` to include all three kinds of relationship.
+
+```sh
+mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json grammar.ja.souda.appearance --kind contrasting
+```
+
+Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.
+
 ### Japanese Language Stack Exchange
 
 ```sh

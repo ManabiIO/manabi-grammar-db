@@ -1,6 +1,7 @@
 import unittest
 
 from build_relationship_graph import index_graph
+from query_relationship_graph import lookup
 
 
 class RelationshipGraphTests(unittest.TestCase):
@@ -68,3 +69,36 @@ class RelationshipGraphTests(unittest.TestCase):
         self.entries[0]["bindings"][0]["ruleVersion"] += 1
         with self.assertRaisesRegex(ValueError, "binding"):
             self.graph()
+
+    def test_lookup_preserves_publisher_evidence_without_promoting_candidates(self):
+        graph = self.graph()
+        result = lookup(graph, "a")
+        self.assertEqual(result["lesson"]["variant"], 1)
+        self.assertEqual(result["outgoing"]["neighbors"]["b"]["positions"],
+                         ["takoboto:1/related/2", "takoboto:1/related/5", "A/similar/0"])
+        self.assertEqual(result["outgoing"]["neighbors"]["c"]["positions"], ["A/similar/0"])
+        self.assertEqual(result["outgoing"]["withoutNeighbor"], ["A/contrasting/0", "A/similar/1"])
+        self.assertEqual(result["incoming"], {"neighbors": {}, "withoutNeighbor": []})
+        self.assertEqual(result["sources"], graph["sources"])
+        contrast = lookup(graph, "a", "contrasting")
+        self.assertEqual(set(contrast["sources"]), {"ninjal"})
+        self.assertEqual(set(contrast["references"]), {"A", "B", "C"})
+        self.assertEqual(list(contrast["positions"]), ["A/contrasting/0"])
+        self.assertFalse(contrast["outgoing"]["neighbors"])
+
+    def test_lookup_keeps_incoming_direction_and_self_positions(self):
+        self.entries[1]["bindings"].append({"ruleID": "a", "ruleVersion": 1})
+        graph = self.graph()
+        result = lookup(graph, "b", "similar")
+        self.assertEqual(result["incoming"]["neighbors"]["a"]["positions"], ["A/similar/0"])
+        self.assertFalse(result["outgoing"]["neighbors"])
+        result = lookup(graph, "a", "similar")
+        self.assertNotIn("a", result["outgoing"]["neighbors"])
+        self.assertEqual(result["incoming"]["withoutNeighbor"], ["A/similar/0"])
+        self.assertEqual(result["outgoing"]["neighbors"]["b"]["variant"], 2)
+
+    def test_lookup_rejects_unknown_lessons_and_graph_versions(self):
+        with self.assertRaisesRegex(ValueError, "Unknown lesson"):
+            lookup(self.graph(), "missing")
+        with self.assertRaisesRegex(ValueError, "version"):
+            lookup({"schemaVersion": 2}, "a")
