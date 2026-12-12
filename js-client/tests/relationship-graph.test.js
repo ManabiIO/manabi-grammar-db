@@ -1,0 +1,86 @@
+import { it, expect } from 'vitest';
+import { lookupRelationshipGraph } from '../dist/index.js';
+
+function fixture() {
+    const source = {
+        id: 'ninjal', licenseID: 'CC-BY-4.0', licenseURL: 'https://creativecommons.org/licenses/by/4.0/',
+        attribution: 'test', modifications: 'test', attributionURL: 'https://example.com/credits',
+    };
+    function rule(id, outgoing, incoming) {
+        return { ruleVersion: 1, variant: 1, targetLanguage: 'ja', headword: id, outgoing, incoming,
+            referenceIDs: id === 'a' ? ['ninjal:1'] : ['ninjal:2', 'ninjal:3'] };
+    }
+    function ref(id) {
+        return { sourceID: source.id, bindings: id ? [{ ruleID: id, ruleVersion: 1 }] : [] };
+    }
+    const link = { sourceID: source.id, kind: 'similar', originReferenceID: 'ninjal:1', position: 0,
+        targetReferenceIDs: ['ninjal:3', 'ninjal:2'] };
+    return {
+        schemaVersion: 1, sources: { ninjal: source },
+        rules: { a: rule('a', ['group', 'again', 'ambiguous', 'self', 'unbound'], ['self']),
+            b: rule('b', [], ['group', 'again']) },
+        references: { 'ninjal:1': ref('a'), 'ninjal:2': ref('b'), 'ninjal:3': ref('b'), 'ninjal:4': ref() },
+        positions: {
+            group: link, again: { ...link, position: 1, targetReferenceIDs: ['ninjal:2'] },
+            ambiguous: { ...link, kind: 'contrasting', targetReferenceIDs: [], candidateReferenceIDs: ['ninjal:2'] },
+            self: { ...link, position: 2, targetReferenceIDs: ['ninjal:1'] },
+            unbound: { ...link, position: 3, targetReferenceIDs: ['ninjal:4'] },
+        },
+    };
+}
+
+it('keeps publisher order, repeated positions, credits and unresolved labels in both directions', () => {
+    const graph = fixture();
+    const view = lookupRelationshipGraph(graph, 'a');
+    expect(view.sources).toEqual(graph.sources);
+    expect(view.positions).toEqual(graph.positions);
+    expect(view.outgoing.neighbors.b.positions).toEqual(['group', 'again']);
+    expect(view.outgoing.withoutNeighbor).toEqual(['ambiguous', 'self', 'unbound']);
+    expect(view.incoming).toEqual({ neighbors: {}, withoutNeighbor: ['self'] });
+    const reverse = lookupRelationshipGraph(graph, 'b', 'similar');
+    expect(reverse.incoming.neighbors.a.positions).toEqual(['group', 'again']);
+    const uncertain = lookupRelationshipGraph(graph, 'a', 'contrasting');
+    expect(uncertain.outgoing.neighbors).toEqual({});
+    expect(uncertain.references['ninjal:2']).toEqual(graph.references['ninjal:2']);
+    expect(Object.keys(uncertain.positions)).toEqual(['ambiguous']);
+    expect(lookupRelationshipGraph(graph, 'b', 'comment-link').sources).toEqual({});
+});
+
+it('rejects unsupported queries, missing source credits and inconsistent bindings', () => {
+    const graph = fixture();
+    expect(() => lookupRelationshipGraph(graph, 'a', 'unknown')).toThrow(/Unsupported/);
+    expect(() => lookupRelationshipGraph(graph, 'constructor')).toThrow(/Missing/);
+    expect(() => lookupRelationshipGraph({ ...graph, schemaVersion: 2 }, 'a')).toThrow(/Unsupported/);
+    for (const change of [
+        g => { g.sources.ninjal.attribution = ' '; }, g => { g.sources.ninjal.licenseID = 'CC0'; },
+        g => { g.rules.b.ruleVersion++; }, g => { g.rules.a.incoming.push('group'); },
+        g => { g.rules.a.outgoing.push('group'); }, g => { delete g.references['ninjal:3']; },
+    ]) {
+        const bad = fixture();
+        change(bad);
+        expect(() => lookupRelationshipGraph(bad, 'a')).toThrow(/relationship/);
+    }
+});
+
+it('requires attribution and the original destination for discussion mentions', () => {
+    const graph = fixture();
+    const id = 'jgram-wayback:one';
+    const key = id + '/comment-link/2/3';
+    graph.rules.a.outgoing = [key];
+    graph.rules.a.incoming = [];
+    graph.rules.a.referenceIDs = [id];
+    graph.references[id] = { sourceID: 'jgram-wayback', label: 'one', bindings: [{ ruleID: 'a', ruleVersion: 1 }] };
+    graph.sources['jgram-wayback'] = { ...graph.sources.ninjal, id: 'jgram-wayback', licenseID: 'CC-BY-SA-2.0',
+        licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/' };
+    const link = { originReferenceID: id, kind: 'comment-link', sourceID: 'jgram-wayback', targetReferenceIDs: [],
+        commentPosition: 2, position: 3, targetCaptureKey: null, credits: 'author', targetLabel: 'two words',
+        targetPageURL: 'http://jgram.org/pages/viewOne.php?tagE=two+words' };
+    graph.positions[key] = link;
+    const read = () => lookupRelationshipGraph(graph, 'a', 'comment-link');
+    expect(read().outgoing.withoutNeighbor).toEqual([key]);
+    for (const changes of [{ credits: ' ' }, { targetPageURL: 'https://example.org/' },
+        { targetLabel: 'other' }, { commentPosition: 3 }, { targetCaptureKey: 'absent' }]) {
+        graph.positions[key] = { ...link, ...changes };
+        expect(read).toThrow(/discussion reference/);
+    }
+});

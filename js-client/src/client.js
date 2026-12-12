@@ -329,4 +329,5 @@ export class ManabiGrammarDbClient {
     }
 }
 
+export { lookupRelationshipGraph } from './relationship-graph.js';
 export default ManabiGrammarDbClient;

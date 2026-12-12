@@ -115,6 +115,17 @@ Look up one lesson in the built graph. Omit `--kind` to include all relationship
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json grammar.ja.souda.appearance --kind contrasting
 ```
 
+In JavaScript, import `lookupRelationshipGraph` from `manabi-grammar-db-client`. Pass a trusted JSON graph, the rule ID and optionally a kind such as `similar` or `note-link`. The returned fields match the Python lookup. Verify the graph before loading it and compare `lesson.ruleVersion` with the current lesson before presenting results.
+
+```js
+import { lookupRelationshipGraph } from 'manabi-grammar-db-client';
+
+const view = lookupRelationshipGraph(graph, 'grammar.ja.souda.appearance', 'contrasting');
+for (const neighbor of Object.values(view.outgoing.neighbors)) {
+    console.log(neighbor.headword, neighbor.positions.map(key => view.positions[key].label));
+}
+```
+
 Use `python scripts/query_relationship_graph.py /path/to/graph.json --summary` to count distinct directed lesson pairs and list lessons with no incoming or outgoing neighbor. Add `--kind` to limit all counts to one relationship kind. The `unresolvedPositions` count covers source labels with no confirmed destination. A resolved position can still lack a lesson neighbor when either endpoint has no binding or both refer to the same lesson. A group can reach multiple lessons from one position.
 
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.

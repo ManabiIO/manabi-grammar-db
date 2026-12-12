@@ -10,6 +10,10 @@ npm install manabi-grammar-db-client
 bun add manabi-grammar-db-client
 ```
 
+## Relationship graph
+
+The named export `lookupRelationshipGraph(graph, ruleID, kind)` queries the separate JSON output of `scripts/build_relationship_graph.py` without opening SQLite. Supply a trusted build and verify its integrity first. Omit `kind` for all recorded links. Use `incoming.neighbors` and `outgoing.neighbors` to navigate. Each neighbor lists the keys of its supporting `positions`. Keep the corresponding `references` and `sources` with their attribution and license notices. Show optional `comment-link` records as discussion mentions. Unknown lessons, stale bindings and uncredited sources throw.
+
 ## Usage
 
 ```js
