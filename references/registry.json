@@ -38,6 +38,14 @@
       "attribution": "Prashant Pardeshi and Yuriko Sunakawa (eds.), Nihongo Bunkei Database. Tokyo, NINJAL Research Department, 26 January 2026. https://doi.org/10.15084/0002000610",
       "modifications": "Extracted Japanese usage, formation and comparison fields from XML. Removed furigana markup and readings from annotated text, trimmed field boundaries and excluded example sets. Added sense IDs, selected rule bindings and unique target lookups.",
       "archiveSHA256": "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
+    },
+    {
+      "id": "jlse",
+      "name": "Japanese Language Stack Exchange",
+      "licenseID": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Japanese Language Stack Exchange contributors. Credit the named author with their profile, answer and revision links.",
+      "modifications": "Selected the opening paragraph of a pinned answer revision, removed paragraph markup and decoded HTML entities. Remaining paragraphs and links excluded."
     }
   ],
   "references": [
@@ -11860,6 +11868,20 @@
       "memberSHA256": "5bb2772fee921eb34ce611d9e691c86c97c4fbd0cca38a87344a1e87e2b81d47",
       "sense": 1,
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:103714.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 103714,
+      "revisionNumber": 2,
+      "revisionGUID": "21FBA36C-025E-4A67-9B48-D1D14F44EBB8",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "ea0955cde8f557dfaaeef0e93d59bcf6ca322773752a05da1f0ea1b86447ea09",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -17322,6 +17344,14 @@
       "readerLanguage": "en",
       "references": [
         "ninjal:4cadc77330e57f8e.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.tomirareru.assessment",
+      "ruleVersion": 8,
+      "readerLanguage": "en",
+      "references": [
+        "jlse:103714.2"
       ]
     }
   ]

@@ -360,6 +360,8 @@ def load_registry(path):
         if (item["sourceID"] == "ninjal"
                 and item["id"] != f"ninjal:{item['memberSHA256'][:16]}.{item['sense']}"):
             raise ValueError(f"{path}: NINJAL member or sense disagrees with reference ID")
+        if item["sourceID"] == "jlse" and item["id"] != f"jlse:{item['answerID']}.{item['revisionNumber']}":
+            raise ValueError(f"{path}: answer revision disagrees with reference ID")
         references[item["id"]] = item
     for binding in registry["bindings"]:
         key = binding["ruleID"], binding["readerLanguage"]

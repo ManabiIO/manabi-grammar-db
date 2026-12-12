@@ -181,6 +181,41 @@ export class ManabiGrammarDbClient {
         return ids.map(id => matches.get(id));
     }
 
+    getStackExchangeAnswers(ruleID, catalog) {
+        const row = this.getByRuleID(ruleID);
+        if (!row) return [];
+        const source = catalog?.source;
+        if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.entries) || source?.id !== 'jlse' ||
+            source.licenseID !== 'CC-BY-SA-4.0' || source.licenseURL !== 'https://creativecommons.org/licenses/by-sa/4.0/' ||
+            !source.attribution?.trim() || !source.modifications?.trim()) {
+            throw new Error('Invalid or unattributed Stack Exchange catalog');
+        }
+        const ids = (row.data.referenceBindings ?? [])
+            .filter(b => b.ruleVersion === row.data.ruleVersion && b.readerLanguage === 'en')
+            .flatMap(b => b.references.filter(id => id.startsWith('jlse:')));
+        const matches = catalog.entries.filter(entry => entry.ruleID === ruleID);
+        const byID = new Map(matches.map(entry => [entry.referenceID, entry]));
+        if (matches.length !== ids.length || byID.size !== ids.length) {
+            throw new Error('Duplicate or incomplete Stack Exchange bindings');
+        }
+        const site = 'https://japanese.stackexchange.com';
+        return ids.map(id => {
+            const entry = byID.get(id);
+            if (!entry || entry.ruleVersion !== row.data.ruleVersion || !entry.author?.trim() ||
+                entry.contentLanguage !== 'en' || entry.targetLanguage !== row.targetLanguage ||
+                !entry.excerpt?.trim() || entry.selector !== 'firstParagraph' ||
+                !/^[a-f0-9]{64}$/.test(entry.bodySHA256) ||
+                !Number.isSafeInteger(entry.authorID) || entry.authorID < 1 ||
+                id !== 'jlse:' + entry.answerID + '.' + entry.revisionNumber ||
+                entry.sourceURL !== site + '/a/' + entry.answerID ||
+                entry.authorURL !== site + '/users/' + entry.authorID ||
+                entry.revisionURL !== site + '/revisions/' + entry.answerID + '/' + entry.revisionNumber) {
+                throw new Error('Invalid or stale Stack Exchange binding');
+            }
+            return { source, entry };
+        });
+    }
+
     // Historical annotations and inline cross-references have separate provenance.
     getJGramHistory(ruleID, catalog) {
         const row = this.getByRuleID(ruleID);

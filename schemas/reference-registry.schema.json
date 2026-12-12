@@ -31,7 +31,8 @@
             "enum": [
               "takoboto",
               "wiktionary",
-              "ninjal"
+              "ninjal",
+              "jlse"
             ]
           },
           "name": {
@@ -157,7 +158,10 @@
             "if": {
               "properties": {
                 "id": {
-                  "const": "wiktionary"
+                  "enum": [
+                    "wiktionary",
+                    "jlse"
+                  ]
                 }
               },
               "required": [
@@ -416,6 +420,73 @@
               "sense": {
                 "type": "integer",
                 "minimum": 1
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "sourceID",
+              "targetLanguage",
+              "contentLanguage",
+              "answerID",
+              "revisionNumber",
+              "revisionGUID",
+              "authorID",
+              "author",
+              "bodySHA256",
+              "selector",
+              "reviewedAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^jlse:[1-9][0-9]*\\.[1-9][0-9]*$"
+              },
+              "sourceID": {
+                "const": "jlse"
+              },
+              "targetLanguage": {
+                "const": "ja"
+              },
+              "contentLanguage": {
+                "const": "en"
+              },
+              "answerID": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "revisionNumber": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "revisionGUID": {
+                "type": "string",
+                "pattern": "^[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}$"
+              },
+              "authorID": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "author": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "bodySHA256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "selector": {
+                "const": "firstParagraph"
               },
               "reviewedAt": {
                 "type": "string",
