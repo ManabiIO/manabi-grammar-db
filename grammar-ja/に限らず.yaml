@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.380
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 男性・女性に限らず着用され、形は羽織に近い。
+  translations:
+    en: It's worn by both men and women and shaped like a haori (Japanese half-coat).
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01593
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=1680479
+      publishedText: 男性・女性に限らず着用され、形は羽織に近い。
+      publishedTextSHA256: 484f11c4612db793e4db7e2ed77b811eca8dbc6ca80871623fd9d2cf1067050e
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It's worn by both men and women and shaped like a haori (Japanese half-coat).
+      publishedTextSHA256: 5140ab141cba76c5aee032d8305097c56fb00f739abe5cccc520c367e9e66980
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01593.xml
+      sha256: 14a2bb43dd400b13a3ce68a8e6ed1799f7f668aadeb9eb67bf18174afb650145
+      title: 袢纏
+      pageID: '1680479'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TI_4556
+      copyright: copyright (c) 2010 いろはにほへと(id:89648), 与左衛門(id:159462), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1680479&action=history
+    attribution: 'copyright (c) 2010 いろはにほへと(id:89648), 与左衛門(id:159462), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5c764645f9893e3250c28f5e6af83638
+      translationID: tr_1bc7ff80b7b5cc1702b209027546b05f
 - sentence: "TOEICの学習に限らず、英語を学ぶのであれば英和辞典は必携の書の一つでしょう。"
   translations:
     en: "An English-Japanese dictionary is surely a must have book, not just for those taking TOEIC, but for all studying English."

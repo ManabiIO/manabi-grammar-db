@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.668
 ruleVersion: 14
 examples: []
 exampleSentences:
+- sentence: 有世の予知については、現代では俄かに信じがたいところである。
+  translations:
+    en: Nowadays, it is hard to believe the predictions made by Ariyo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00401
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '31'
+      url: https://ja.wikipedia.org/w/index.php?curid=295444
+      publishedText: 有世の予知については、現代では俄かに信じがたいところである。
+      publishedTextSHA256: b2f3815a9d4aeb5a5da8f14062e153acb5d03c36ebe72df6139c54bd5f19869a
+    translation:
+      language: en
+      sentenceID: '31'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Nowadays, it is hard to believe the predictions made by Ariyo.
+      publishedTextSHA256: 1eec5607f9da02416c106cc587b74d98ed8e625139a2711ea4fcf54c7b1b464b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00401.xml
+      sha256: 607f7888cc7a076df450921bf3eecbaf2367932aede1d48798982beda5ba58d4
+      title: 安倍有世
+      pageID: '295444'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: HM_4567
+      copyright: copyright (c) 2010 Rusk(id:9895), ととりん(id:31982), 代言人(id:33675), Soramine(id:15940), Cprobot(id:97843), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=295444&action=history
+    attribution: 'copyright (c) 2010 Rusk(id:9895), ととりん(id:31982), 代言人(id:33675), Soramine(id:15940), Cprobot(id:97843), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_30cba647f2500747c72550ab84dc5d35
+      translationID: tr_a72f8be18ea13a6d7aedc67909a23b11
 - sentence: "君の言うことは信じがたい。"
   translations:
     en: "I find it difficult to believe."

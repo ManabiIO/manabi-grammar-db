@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.672
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 伊藤の建白書はその計画を壊しかねないものであった。
+  translations:
+    en: Ito's petition could destroy that plan.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01681
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=1211260
+      publishedText: 伊藤の建白書はその計画を壊しかねないものであった。
+      publishedTextSHA256: b14361e60eebfd43b147abccb7677438ec006270e9281594905585f0f13f0ff5
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Ito's petition could destroy that plan.
+      publishedTextSHA256: 5c3893aee50592af453d28ce294d8a85df0f1982c5cfc77d023e10687e8ea0ed
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01681.xml
+      sha256: 302531d92ae096ab7aed5933a0d9d8aaa87d1562f8a8ff68b56a24b77ee099a6
+      title: 国是綱目
+      pageID: '1211260'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_6656
+      copyright: copyright (c) 2010 Tomo suzuki(id:11928), Straysheep(id:42448), クモハモハ大王(id:185685), Dokutou(id:14850), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1211260&action=history
+    attribution: 'copyright (c) 2010 Tomo suzuki(id:11928), Straysheep(id:42448), クモハモハ大王(id:185685), Dokutou(id:14850), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_295f632b869b924d70bba4630cbd91b6
+      translationID: tr_53d6dce9bbbc609dd63fcbc821d976e3
 - sentence: "宇宙塵はあまり危険そうに思えないかもしれないが、ごく小さな粒であっても、銃弾の何倍もの速度で飛んでくるので、怪我をしかねない。"
   translations:
     en: "Space dust may not sound very dangerous, but when even a tiny object is moving many times faster than a bullet, it can cause injury."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.893
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 実在したかどうかは疑問視される場合もある。
+  translations:
+    en: Whether or not he really existed is sometimes questioned.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01776
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '2'
+      url: https://ja.wikipedia.org/w/index.php?curid=237455
+      publishedText: 実在したかどうかは疑問視される場合もある。
+      publishedTextSHA256: 6a27e942a2aee1ad8276daa35aa35fa925f4cd79986ec2e7a2f59d31818b29cd
+    translation:
+      language: en
+      sentenceID: '2'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Whether or not he really existed is sometimes questioned.
+      publishedTextSHA256: a9d0c8188649c45efd35c1f57561ddb0b321e06c7e37b45012b7c6e0b6663423
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01776.xml
+      sha256: 81f8646a5bbec5263ca4fabe6d301bb4e1975077cd44c093d6509593d87740cb
+      title: 王仁
+      pageID: '237455'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TA_6414
+      copyright: copyright (c) 2010 Himasaram(id:20350), AlleborgoBot(id:119729), Izayohi(id:13095), Straysheep(id:42448), Carbuncle(id:346), 水野白楓(id:22811), Hannah(id:15935), KurmUmy(id:202680), Alertkeep(id:220001), Extrahitz(id:26245), Kansai explorer(id:48975), Aboshi(id:9318), Jihi(id:261170), Pushhigh(id:172781), Commonsenses(id:11185), らりた(id:1327), Yonoemon(id:55450), Sionnach(id:21673), Lulusuke(id:44392), Tatsujin28(id:9300), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=237455&action=history
+    attribution: 'copyright (c) 2010 Himasaram(id:20350), AlleborgoBot(id:119729), Izayohi(id:13095), Straysheep(id:42448), Carbuncle(id:346), 水野白楓(id:22811), Hannah(id:15935), KurmUmy(id:202680), Alertkeep(id:220001), Extrahitz(id:26245), Kansai explorer(id:48975), Aboshi(id:9318), Jihi(id:261170), Pushhigh(id:172781), Commonsenses(id:11185), らりた(id:1327), Yonoemon(id:55450), Sionnach(id:21673), Lulusuke(id:44392), Tatsujin28(id:9300), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d201d19f3bd865c0996b553c6fe96de5
+      translationID: tr_5736e679197f90b4cb18f9b82fe19a27
 - sentence: "彼が来るかどうかは重要ではない。"
   translations:
     en: "It doesn't matter whether he comes or not."

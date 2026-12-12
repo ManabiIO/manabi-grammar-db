@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1584
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 珠の材質に関しても制限はない。
+  translations:
+    en: No rule exists concerning the materials of beads either.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00104
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '116'
+      url: https://ja.wikipedia.org/w/index.php?curid=182818
+      publishedText: 珠の材質に関しても制限はない。
+      publishedTextSHA256: 7d23179012ee6ed6933ebb014a93e9d2330bf444ff00f0fc2ad52901798784e5
+    translation:
+      language: en
+      sentenceID: '116'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: No rule exists concerning the materials of beads either.
+      publishedTextSHA256: e8fcc3d5b1e6b719f6b3a6bff825a7178fcc7dd17ea1525f82592441052598f5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00104.xml
+      sha256: 2687617c7a36aa41fd40b28108ebfb5708cee5c8321a7c82f555c5ab92312a58
+      title: 数珠
+      pageID: '182818'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TN_4975
+      copyright: copyright (c) 2010 ロリ(id:613), Suguri F(id:11127), Michey.M(id:906), 釣本直紀(id:85142), たね(id:10372), 草薙(id:23262), Kstigarbha(id:13376), Backflip(id:135197), Authority(id:10737), テオフィロ(id:18904), Revth(id:12179), Corwin(id:973), Taoka(id:106371), Pack372sd(id:191577), Gik-boz(id:21470), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=182818&action=history
+    attribution: 'copyright (c) 2010 ロリ(id:613), Suguri F(id:11127), Michey.M(id:906), 釣本直紀(id:85142), たね(id:10372), 草薙(id:23262), Kstigarbha(id:13376), Backflip(id:135197), Authority(id:10737), テオフィロ(id:18904), Revth(id:12179), Corwin(id:973), Taoka(id:106371), Pack372sd(id:191577), Gik-boz(id:21470), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f312a3827607b8255d96391aae0b36e8
+      translationID: tr_ffddea96800662ad7bc477cb1695edc8
 - sentence: "この件に関しては彼らに賛成できない。"
   translations:
     en: "I can't agree with them on this matter."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.dakedenaku.nominal-addition
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 夏場は朝だけでなく、夕方も打ち水を行った。
+  translations:
+    en: In summer, Uchimizu was done not only in the morning but also in the evening.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00460
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '36'
+      url: https://ja.wikipedia.org/w/index.php?curid=114722
+      publishedText: 夏場は朝だけでなく、夕方も打ち水を行った。
+      publishedTextSHA256: d9d73e6ffe60873fb8adb5b9abf66a776a9363ad575b70e0cf5104937a98ec56
+    translation:
+      language: en
+      sentenceID: '36'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In summer, Uchimizu was done not only in the morning but also in the evening.
+      publishedTextSHA256: 630e6d56455b9053f49e075b8d775a3161f227f43f292fe5ffe88b98da53131b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00460.xml
+      sha256: d012140b67a0be099bfdd60c1188aaf6c46303b6110aeb50dfcc03519cbfd3bf
+      title: 打ち水
+      pageID: '114722'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Peka(id:15022), 銀色しっぽ(id:197919), Luxin(id:148976), 0null0(id:582), あずきもなか(id:125012), JINKY.ECLEO(id:141716), Mishika(id:276), Idea(id:35707), Kiku-zou(id:65314), 竹太郎(id:79053), Wind of tukishiro(id:10247), After 0(id:132693), Special rapid(id:96013), Afaz(id:64776), NORN(id:52924), Ribbon(id:172), Num(id:10832), 上(id:14148), Point136(id:211299), Etoa(id:20987), Toki-ho(id:10691), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=114722&action=history
+    attribution: 'copyright (c) 2010 Peka(id:15022), 銀色しっぽ(id:197919), Luxin(id:148976), 0null0(id:582), あずきもなか(id:125012), JINKY.ECLEO(id:141716), Mishika(id:276), Idea(id:35707), Kiku-zou(id:65314), 竹太郎(id:79053), Wind of tukishiro(id:10247), After 0(id:132693), Special rapid(id:96013), Afaz(id:64776), NORN(id:52924), Ribbon(id:172), Num(id:10832), 上(id:14148), Point136(id:211299), Etoa(id:20987), Toki-ho(id:10691), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_99bfa674e69940fd09ecb3e5cf5946d8
+      translationID: tr_867284794c3af0693ee978c7560468a2
 - sentence: "彼は、英語だけでなくタイ語も話せます。"
   translations:
     en: "He can speak Thai as well as English."

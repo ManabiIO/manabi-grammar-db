@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.644
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: かつては上演のたびに登場人物が変わっていた。
+  translations:
+    en: In the old days, characters were not fixed; they changed at every performance.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01800
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=480982
+      publishedText: かつては上演のたびに登場人物が変わっていた。
+      publishedTextSHA256: 9763595ae66dc3a11ac5a293ad493e0937a44d0483bb0d6a9cd25b2391942355
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In the old days, characters were not fixed; they changed at every performance.
+      publishedTextSHA256: daa8130d213d33cf9a89d46edafb538e458c858ee5e7c60a5a5c907ffd4c1fd5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01800.xml
+      sha256: 71dd5e05df96e6532500d92162d21d81d32d97cff2cd410c61f38dae42179b61
+      title: 暫
+      pageID: '480982'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_6436
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Lonicera(id:20638), ととりん(id:31982), Charenji(id:7908), D.h(id:79056), Kuupre(id:251423), Yas(id:739), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=480982&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Lonicera(id:20638), ととりん(id:31982), Charenji(id:7908), D.h(id:79056), Kuupre(id:251423), Yas(id:739), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dc9f4a90b78e165ad84bdc2aef5273b8
+      translationID: tr_3632e914ecb3a9c24c0385dde5443b29
 - sentence: "彼は会うたびに車の自慢をする。"
   translations:
     en: "Every time he meets me, he brags about his car."

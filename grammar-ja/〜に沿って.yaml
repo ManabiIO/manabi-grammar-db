@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1347
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 王寺 - 柏原間は大和川に沿って走る。
+  translations:
+    en: Trains run along the Yamato-gawa River from Oji to Kashiwara.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00276
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '424'
+      url: https://ja.wikipedia.org/w/index.php?curid=18286
+      publishedText: 王寺 - 柏原間は大和川に沿って走る。
+      publishedTextSHA256: f48cbe89e3551904699079a8f4f461c3611e687da57b03951a631d199f862840
+    translation:
+      language: en
+      sentenceID: '424'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Trains run along the Yamato-gawa River from Oji to Kashiwara.
+      publishedTextSHA256: 665643a9444319c963bce219cf594c1107e30c025b9f81c1a1fa4a40b01b253f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00276.xml
+      sha256: a581d338d4e55be7ddff8b3077970af76371a50a687ff8fae138279b25ad7158
+      title: 関西本線
+      pageID: '18286'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 SPMilK(id:66047), Nnh(id:474), 天然ガス(id:98149), Lupinoid(id:68), Tamikiku(id:11462), Maxima m(id:28947), 名一(id:69248), Houteng(id:24770), Mop(id:12061), Rapit(id:37566), もんじゃ(id:180813), RailRider(id:239245), 準急三条(id:25072), 継之助(id:39352), 菊地 英仁(id:139139), Yuumi(id:16779), 新幹線(id:57409), Starbacks(id:1018), 超プロ住民(id:279825), ZZZ(id:9462), Laichuan Yinfu(id:152533), にこにこのり(id:152857), かわペディア681(id:226842), Utsuda(id:605), Ikaxer(id:61759), Faddishness(id:171575), Rusk(id:9895), SilvonenBot(id:190970), にゆうてい(id:24530), Tawashi2006(id:95112), Ribbon(id:172), Mutumi(id:42390), Oosakasi(id:198604), Mutumi06(id:82739), 三菱善次郎(id:21924), Alexbot(id:157199), NIKE(id:16342), Junger(id:10282), Rsa(id:38453), Si-take.(id:91094), Hisa-shi(id:33480), Penguin(id:728), Kansai explorer(id:48975), Shurey(id:79722), Jr223(id:102454), わだらん(id:84854), Uenokami(id:179211), Sunen(id:10700), Tekuno(id:144739), Goki(id:7107), JRjr(id:42104), Nimnim(id:110756), Chobot(id:20846), Kone(id:377), Hirotaro(id:1437), Ahya15(id:21711), 庄田昌弘(id:67925), 鈴木崇之(id:136514), Outside147(id:64766), ＳＴＫ(id:29099), W0746203-1(id:143726), MASA(id:2399), Makiharashouten(id:1021), Sat.K(id:3751), Mover(id:7146), Kaiba21(id:108650), 鈴原みさきち(id:168059), Shinkansen(id:13703), Akira e233(id:145360), Carkuni(id:79281), Kyube(id:9866), 210.(id:9838), オナガドリ(id:15179), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=18286&action=history
+    attribution: 'copyright (c) 2010 SPMilK(id:66047), Nnh(id:474), 天然ガス(id:98149), Lupinoid(id:68), Tamikiku(id:11462), Maxima m(id:28947), 名一(id:69248), Houteng(id:24770), Mop(id:12061), Rapit(id:37566), もんじゃ(id:180813), RailRider(id:239245), 準急三条(id:25072), 継之助(id:39352), 菊地 英仁(id:139139), Yuumi(id:16779), 新幹線(id:57409), Starbacks(id:1018), 超プロ住民(id:279825), ZZZ(id:9462), Laichuan Yinfu(id:152533), にこにこのり(id:152857), かわペディア681(id:226842), Utsuda(id:605), Ikaxer(id:61759), Faddishness(id:171575), Rusk(id:9895), SilvonenBot(id:190970), にゆうてい(id:24530), Tawashi2006(id:95112), Ribbon(id:172), Mutumi(id:42390), Oosakasi(id:198604), Mutumi06(id:82739), 三菱善次郎(id:21924), Alexbot(id:157199), NIKE(id:16342), Junger(id:10282), Rsa(id:38453), Si-take.(id:91094), Hisa-shi(id:33480), Penguin(id:728), Kansai explorer(id:48975), Shurey(id:79722), Jr223(id:102454), わだらん(id:84854), Uenokami(id:179211), Sunen(id:10700), Tekuno(id:144739), Goki(id:7107), JRjr(id:42104), Nimnim(id:110756), Chobot(id:20846), Kone(id:377), Hirotaro(id:1437), Ahya15(id:21711), 庄田昌弘(id:67925), 鈴木崇之(id:136514), Outside147(id:64766), ＳＴＫ(id:29099), W0746203-1(id:143726), MASA(id:2399), Makiharashouten(id:1021), Sat.K(id:3751), Mover(id:7146), Kaiba21(id:108650), 鈴原みさきち(id:168059), Shinkansen(id:13703), Akira e233(id:145360), Carkuni(id:79281), Kyube(id:9866), 210.(id:9838), オナガドリ(id:15179), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_58e9c70418a9b584830ce8e7df1f69d6
+      translationID: tr_c4874870b7cb3b548fb72c65cdb6c8f1
 - sentence: "私たちは湖の岸に沿って歩いた。"
   translations:
     en: "We walked along the shore of the lake."

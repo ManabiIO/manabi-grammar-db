@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.113
 ruleVersion: 23
 examples: []
 exampleSentences:
+- sentence: ヒットにもかかわらず映画化シリーズは中断された。
+  translations:
+    en: Despite a big hit, the film adaptation series was discontinued.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01002
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=329416
+      publishedText: ヒットにもかかわらず映画化シリーズは中断された。
+      publishedTextSHA256: 6147e44d98aa937d6af1dc04e60765afce3debc0a6873287e7bbd65a39122417
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Despite a big hit, the film adaptation series was discontinued.
+      publishedTextSHA256: 1a43536ee447c42cd1603c59d625ebe5317f66438b6c95ebb3138a16c8de4d63
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01002.xml
+      sha256: 2d518cce7c4df59fd94b7dfd90d8f1d24d8b3b9a727e188b18c1deedf4f406ee
+      title: 浦山桐郎
+      pageID: '329416'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Diogenesis(id:13947), Tietew(id:4054), Kzt007(id:25003), 江口磐世☆(id:168037), 仮面ドライバー(id:217314), Cprobot(id:97843), ねこぱんだ(id:35119), Point136(id:211299), Sgi1962(id:80778), Ha～Ha(id:36403), 伊集院聖(id:53199), 松木完之(id:26818), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=329416&action=history
+    attribution: 'copyright (c) 2010 Diogenesis(id:13947), Tietew(id:4054), Kzt007(id:25003), 江口磐世☆(id:168037), 仮面ドライバー(id:217314), Cprobot(id:97843), ねこぱんだ(id:35119), Point136(id:211299), Sgi1962(id:80778), Ha～Ha(id:36403), 伊集院聖(id:53199), 松木完之(id:26818), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8951872cfa78c9c1eef2990c8582858d
+      translationID: tr_49bb399f651d7167561e55d40cc9a6a7
 - sentence: "晴天にもかかわらず、空気は冷え冷えとしていた。"
   translations:
     en: "In spite of the sunny weather, the air was rather chilly."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1583
 ruleVersion: 14
 examples: []
 exampleSentences:
+- sentence: そのせいで婚期が遅れたものと考えられる。
+  translations:
+    en: That seems to be the reason for his late marriage.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02458
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=16793
+      publishedText: そのせいで婚期が遅れたものと考えられる。
+      publishedTextSHA256: ed9f4fbf1d9fc4a9dca3444f1f09e90c5bbcced970ef9559fe1e794aca0a1e28
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: That seems to be the reason for his late marriage.
+      publishedTextSHA256: 832b92189d7fcd346add3ae4b1d43f953a02073fc73c349e69317c707fdcd6ea
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02458.xml
+      sha256: b43c882853a11391161ce5c96bd9bb56c4d75b427d1f224fa95137178ba766e6
+      title: 酒井忠次
+      pageID: '16793'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_6759
+      copyright: copyright (c) 2010 ドルチェット(id:46458), Nnh(id:474), Nekomiminarikin(id:199247), たね(id:10372), Aotake(id:34929), ポテンシャル0(id:160803), PATMAN(id:145791), Torneco(id:23897), ベルゼブブ(id:184141), Chocoyoshi(id:170796), るがこむ(id:181), Tanuki Z(id:612), VolkovBot(id:105371), ルイ20世(id:213226), Me468646(id:37179), 秀の介(id:490), Wakkubox(id:30396), Point136(id:211299), 故城一片之月(id:109503), Maakun(id:16735), Safkan(id:423), Choihei(id:122228), 満月(id:82772), SieBot(id:126695), Jmho(id:10472), ウィキ豊(id:82961), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=16793&action=history
+    attribution: 'copyright (c) 2010 ドルチェット(id:46458), Nnh(id:474), Nekomiminarikin(id:199247), たね(id:10372), Aotake(id:34929), ポテンシャル0(id:160803), PATMAN(id:145791), Torneco(id:23897), ベルゼブブ(id:184141), Chocoyoshi(id:170796), るがこむ(id:181), Tanuki Z(id:612), VolkovBot(id:105371), ルイ20世(id:213226), Me468646(id:37179), 秀の介(id:490), Wakkubox(id:30396), Point136(id:211299), 故城一片之月(id:109503), Maakun(id:16735), Safkan(id:423), Choihei(id:122228), 満月(id:82772), SieBot(id:126695), Jmho(id:10472), ウィキ豊(id:82961), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f893f2caeaa2f58c9ed8e98f860d232d
+      translationID: tr_eda52d64ca49a5ac701ae2d147126273
 - sentence: "お前のせいで全てが台無しだよ。"
   translations:
     en: "Everything is ruined because of you."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.100
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: しかし、この伝説は史実に反している。
+  translations:
+    en: However, this legend goes against historical evidence.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#gnm00190
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=338547
+      publishedText: しかし、この伝説は史実に反している。
+      publishedTextSHA256: e3256b59cacbbfafa0530baacf7e69c8e6dcc4209bbf75475a3760f6b53d2bed
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, this legend goes against historical evidence.
+      publishedTextSHA256: 9b3f2970534aff321ba19204f124334a242f2e9513caf2d899c886887200da96
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: GNM/GNM00190.xml
+      sha256: 45b7a5a7d98bb23c6b3840d47e7184de8d568d03de9c7c4465b7306aa7989150
+      title: 洞ヶ峠
+      pageID: '338547'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TH_ 5445
+      copyright: copyright (c) 2010 Okapia2(id:98589), Pixan(id:24280), Kozagawa(id:195338), ラハール(id:72484), Kansai explorer(id:48975), Ikaxer(id:61759), 目蒲東急之介(id:34741), Ajax(id:11202), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=338547&action=history
+    attribution: 'copyright (c) 2010 Okapia2(id:98589), Pixan(id:24280), Kozagawa(id:195338), ラハール(id:72484), Kansai explorer(id:48975), Ikaxer(id:61759), 目蒲東急之介(id:34741), Ajax(id:11202), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6821f05799d102ffcfde710f70ba2bb9
+      translationID: tr_c01a6e8dc4e8d72ea6df5d0ae50fc5c1
 - sentence: "予想に反して楽に勝てましたね。"
   translations:
     en: "Contrary to expectations, they won with ease."

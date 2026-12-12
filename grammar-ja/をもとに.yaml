@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1259
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: これらをもとに長大な作品が創作された。
+  translations:
+    en: A long work was created using these as a base.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01815
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=528153
+      publishedText: これらをもとに長大な作品が創作された。
+      publishedTextSHA256: 9d94630f4e9d49212d98a34e1aad119e9e83059adb804a973905cf3bd3411d97
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: A long work was created using these as a base.
+      publishedTextSHA256: d149072ab7bb617bb899faeb90082a96dc45a162a98deafcc243111734a8d5d3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01815.xml
+      sha256: a055545b5f4577cd3eddd2018d9c13fd92f8029c6ffa1a3deeea054c4d8cfbd8
+      title: 菅原伝授手習鑑
+      pageID: '528153'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RK_4723
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Oxhop(id:2551), Dr jimmy(id:111486), Nnh(id:474), ととりん(id:31982), Fg2(id:216015), D.h(id:79056), BitBucket(id:30999), 表現等規制委員会(id:61918), Andee(id:20421), Tinecici(id:192914), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=528153&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Oxhop(id:2551), Dr jimmy(id:111486), Nnh(id:474), ととりん(id:31982), Fg2(id:216015), D.h(id:79056), BitBucket(id:30999), 表現等規制委員会(id:61918), Andee(id:20421), Tinecici(id:192914), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_569527a03eb743e590ea33fb111428bc
+      translationID: tr_95442a991ee606f71b69ad35fd95ea1a
 - sentence: "この映画は小説をもとにしている。"
   translations:
     en: "This film is an adaptation of a novel."

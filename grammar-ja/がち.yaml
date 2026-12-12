@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1238
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: このため、江戸幕府の刑罰は厳格に傾きがちであった。
+  translations:
+    en: That is why punishments of the Edo Shogunate were inclined to be severe.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01581
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=969853
+      publishedText: このため、江戸幕府の刑罰は厳格に傾きがちであった。
+      publishedTextSHA256: b2d52ca0dcca2ad6713f4904da48ce08bbc8020ab79673d86c1f36ff4302b5ce
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: That is why punishments of the Edo Shogunate were inclined to be severe.
+      publishedTextSHA256: d364a3351627c64bac657f2f59439663b141a57122df8fd75d4723b89ce3fbd8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01581.xml
+      sha256: 4a073b1b2a49d29179d805a96b64aff8511d2c49c5c7bcadb5a91dcd4ec6df13
+      title: 赦律
+      pageID: '969853'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RD_5702
+      copyright: copyright (c) 2010 欅(id:170341), 磯多申紋(id:36455), 嫦娥(id:81469), わずか(id:126848), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=969853&action=history
+    attribution: 'copyright (c) 2010 欅(id:170341), 磯多申紋(id:36455), 嫦娥(id:81469), わずか(id:126848), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d07c1b5ecc5202bc890f021c88138b12
+      translationID: tr_c7596454948a235cd00a79786c10456e
 - sentence: "この手のミスは見過ごされがちだ。"
   translations:
     en: "This kind of mistake is easy to overlook."

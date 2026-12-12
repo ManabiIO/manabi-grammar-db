@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.618
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: が、両者の区別は必ずしも明確ではない。
+  translations:
+    en: But there is not necessarily a clear distinction between them.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds01013
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=729259
+      publishedText: が、両者の区別は必ずしも明確ではない。
+      publishedTextSHA256: b35fc23d6b6a0b9b61fb8c2593aac043d19328d32898b3d22514d4b9120f6468
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: But there is not necessarily a clear distinction between them.
+      publishedTextSHA256: ecfa778a459bbcceb5909c3fbf03370ef010e3e3388958fa1a7ded2cef996fa9
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS01013.xml
+      sha256: 0eb695b55f8fcd45309a071ce8c11912240a320a0386a2a6acbd9a42525251f1
+      title: 磨崖仏
+      pageID: '729259'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 Kesikurikararin(id:57386), BoB774(id:148281), Si-take.(id:91094), FCTR2(id:213046), Kstigarbha(id:13376), R28Bot(id:177951), Urania(id:7213), OiOiO(id:94238), 踏蹟(id:51201), Stone Buddhas(id:89224), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=729259&action=history
+    attribution: 'copyright (c) 2010 Kesikurikararin(id:57386), BoB774(id:148281), Si-take.(id:91094), FCTR2(id:213046), Kstigarbha(id:13376), R28Bot(id:177951), Urania(id:7213), OiOiO(id:94238), 踏蹟(id:51201), Stone Buddhas(id:89224), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d6f77e70a5358a462a6eda6078cc4dea
+      translationID: tr_8ca3f43574f96626441ebc868125680c
 - sentence: "金持ちは必ずしも幸せではない。"
   translations:
     en: "The rich are not always happy."

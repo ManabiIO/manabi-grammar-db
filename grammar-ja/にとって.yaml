@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.117
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 俳句にとって、季語は大きな役割がある。
+  translations:
+    en: Kigo plays a major role in haiku.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00209
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '57'
+      url: https://ja.wikipedia.org/w/index.php?curid=301255
+      publishedText: 俳句にとって、季語は大きな役割がある。
+      publishedTextSHA256: 20e3d1eebc3f2992c01934e4bc5602b817c0f14d6645bef7bd54d0f584043bc9
+    translation:
+      language: en
+      sentenceID: '57'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kigo plays a major role in haiku.
+      publishedTextSHA256: ca6a63d46202f452baffedb0291f5226a8a98fc1f7b75a3fbf09ff44d9a21f15
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00209.xml
+      sha256: 932ed85741f522747535a9a9ca197d2c8d1d1f411cfbe1aaa418db7dbfabc391
+      title: 俳句
+      pageID: '301255'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 杉田菜穂(id:106299), AlleborgoBot(id:119729), Los688(id:12316), JAnDbot(id:66507), Finnrind(id:221907), Bluesky07(id:121929), Green3558(id:59508), Nnh(id:474), 937(id:48634), DragonBot(id:161936), Cureless(id:85558), Eskimbot(id:29676), Takashi4678(id:19085), Ideal(id:236), Goldenv825(id:73603), Lupinoid(id:68), いけ(id:87659), L⇔R(id:16314), Audio Uncle(id:141106), S.Takebayashi(id:24747), 矢刺幹人(id:10639), Trois(id:225906), Nevylax(id:38464), Gekiyasu ryoma(id:73606), TY(id:1386), Chobot(id:20846), Yas(id:739), 竹麦魚(id:11012), Jun(id:136), TARBOT(id:73059), DumZiBoT(id:230315), Camelia(id:112815), Brave7(id:129379), Kurayamizaka(id:7150), Izayohi(id:13095), Deepimpact(id:129352), Carbuncle(id:346), YonaBot(id:125006), Weihnachtsbaum(id:195078), Shiorigusa(id:203404), Martin(id:6394), Zwobot(id:23873), Escarbot(id:59151), Kamitani(id:30757), Leonard(id:782), かなべえコバトン(id:15491), Vina-iwbot(id:56449), Mooko(id:36162), VolkovBot(id:105371), Nnn(id:26535), YurikBot(id:18605), TaBOT-zerem(id:257085), いけ2(id:94729), Sekibun(id:41695), Chlewbot(id:33904), Aladdin1938(id:53150), Tunabay(id:20), 運座(id:213056), Alexbot(id:157199), ウミユスリカ(id:9504), Louperibot(id:128971), SieBot(id:126695), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=301255&action=history
+    attribution: 'copyright (c) 2010 杉田菜穂(id:106299), AlleborgoBot(id:119729), Los688(id:12316), JAnDbot(id:66507), Finnrind(id:221907), Bluesky07(id:121929), Green3558(id:59508), Nnh(id:474), 937(id:48634), DragonBot(id:161936), Cureless(id:85558), Eskimbot(id:29676), Takashi4678(id:19085), Ideal(id:236), Goldenv825(id:73603), Lupinoid(id:68), いけ(id:87659), L⇔R(id:16314), Audio Uncle(id:141106), S.Takebayashi(id:24747), 矢刺幹人(id:10639), Trois(id:225906), Nevylax(id:38464), Gekiyasu ryoma(id:73606), TY(id:1386), Chobot(id:20846), Yas(id:739), 竹麦魚(id:11012), Jun(id:136), TARBOT(id:73059), DumZiBoT(id:230315), Camelia(id:112815), Brave7(id:129379), Kurayamizaka(id:7150), Izayohi(id:13095), Deepimpact(id:129352), Carbuncle(id:346), YonaBot(id:125006), Weihnachtsbaum(id:195078), Shiorigusa(id:203404), Martin(id:6394), Zwobot(id:23873), Escarbot(id:59151), Kamitani(id:30757), Leonard(id:782), かなべえコバトン(id:15491), Vina-iwbot(id:56449), Mooko(id:36162), VolkovBot(id:105371), Nnn(id:26535), YurikBot(id:18605), TaBOT-zerem(id:257085), いけ2(id:94729), Sekibun(id:41695), Chlewbot(id:33904), Aladdin1938(id:53150), Tunabay(id:20), 運座(id:213056), Alexbot(id:157199), ウミユスリカ(id:9504), Louperibot(id:128971), SieBot(id:126695), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fa6235311c2cb88345621bfd5dcac0d0
+      translationID: tr_f931d63b133f7984e69f6de8527fad0c
 - sentence: "教師にとって忍耐力は不可欠だ。"
   translations:
     en: "Patience is essential for a teacher."

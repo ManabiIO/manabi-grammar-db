@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.901
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: この事件をきっかけに文化財保護法が制定された。
+  translations:
+    en: The accident triggered the establishment of the Law for the Protection of Cultural Properties.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds01036
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1163087
+      publishedText: この事件をきっかけに文化財保護法が制定された。
+      publishedTextSHA256: b530a307cd1656923b96f4a3de48017661aa0f7842b18c9dd63d5fd29ae05fae
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The accident triggered the establishment of the Law for the Protection of Cultural Properties.
+      publishedTextSHA256: 3c0717bd7518bb701d142eb5ca2c262a4a68785a66a2c219d3e99784b5ee4873
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS01036.xml
+      sha256: 5e22d65eff47a6b733089027a8508497e363525f088e5211da27255ea7a7e768
+      title: 法隆寺金堂壁画
+      pageID: '1163087'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: OR_6541
+      copyright: copyright (c) 2010 Point136(id:211299), 新茶(id:157775), 浩(id:70121), 竃馬(id:102733), Mooko(id:36162), Bergmann(id:85282), Urania(id:7213), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1163087&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), 新茶(id:157775), 浩(id:70121), 竃馬(id:102733), Mooko(id:36162), Bergmann(id:85282), Urania(id:7213), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_72b6a60983e090b785304738c28a15bc
+      translationID: tr_6b786d6d440d9f515a3ef08774f0bde7
 - sentence: "松川先生との出会いをきっかけに、私の人生は変わった。"
   translations:
     en: "My life changed, sparked by meeting Mr Matsukawa."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.348
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: ただし、半跏思惟像だからといって弥勒菩薩像であるとは限らない。
+  translations:
+    en: However, a hanka-shiyui image is not always a statue of Miroku Bosatsu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00017
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '51'
+      url: https://ja.wikipedia.org/w/index.php?curid=10481
+      publishedText: ただし、半跏思惟像だからといって弥勒菩薩像であるとは限らない。
+      publishedTextSHA256: 9afe888f61b7012df6ae24f7be8b198d04c32272a2754171c28df61249d2438c
+    translation:
+      language: en
+      sentenceID: '51'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, a hanka-shiyui image is not always a statue of Miroku Bosatsu.
+      publishedTextSHA256: 952c3a4da0788dd0311577b4d87172959e44aebc933faf652f5151b3b469c331
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00017.xml
+      sha256: a081fe30a34c2fa5cb3e45ddfb356e385050025b72e28be76f1aa76661d2067d
+      title: 弥勒菩薩
+      pageID: '10481'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 JAnDbot(id:66507), AlleborgoBot(id:119729), KMT(id:1772), Mait(id:73947), Urania(id:7213), Charenji(id:7908), Eskimbot(id:29676), Wei Yuan(id:13342), Katekate(id:95362), PipepBot(id:146181), Akiyoshi's Room(id:146283), るがこむ(id:181), Opponent(id:720), Jugger90(id:17088), Snow steed(id:9428), らりた(id:1327), ReijiYamashina(id:29567), Ｍ．Ｇ(id:27945), Kwjbot(id:191419), 興梠健(id:40000), Riku(id:16088), Ko-ken(id:49348), くっちゃめ(id:86793), うぃき野郎(id:53567), 斉藤一(id:141943), あお。(id:39226), Chobot(id:20846), マイコン坊主(id:338), 無空(id:17049), FlaBot(id:30804), Calvero(id:38360), Izayohi(id:13095), Toroia(id:31889), Peehyoro Acala(id:170), とらでじこ(id:11570), Enthousiasme(id:42600), Maris stella(id:10043), Stanislaus(id:1806), ラスト番長(id:188377), PixelBot(id:166734), Tomos(id:10), Setu(id:88), 256(id:11889), Trisahasra(id:160332), Fryed-peach(id:63402), Rusk(id:9895), Thijs!bot(id:69644), Mooko(id:36162), 唯(id:15499), Boca samba(id:137526), YurikBot(id:18605), Fromm(id:71291), Αιων(id:93884), Adacom(id:303), Mitra(id:15447), Jedi(id:732), Louperibot(id:128971), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=10481&action=history
+    attribution: 'copyright (c) 2010 JAnDbot(id:66507), AlleborgoBot(id:119729), KMT(id:1772), Mait(id:73947), Urania(id:7213), Charenji(id:7908), Eskimbot(id:29676), Wei Yuan(id:13342), Katekate(id:95362), PipepBot(id:146181), Akiyoshi''s Room(id:146283), るがこむ(id:181), Opponent(id:720), Jugger90(id:17088), Snow steed(id:9428), らりた(id:1327), ReijiYamashina(id:29567), Ｍ．Ｇ(id:27945), Kwjbot(id:191419), 興梠健(id:40000), Riku(id:16088), Ko-ken(id:49348), くっちゃめ(id:86793), うぃき野郎(id:53567), 斉藤一(id:141943), あお。(id:39226), Chobot(id:20846), マイコン坊主(id:338), 無空(id:17049), FlaBot(id:30804), Calvero(id:38360), Izayohi(id:13095), Toroia(id:31889), Peehyoro Acala(id:170), とらでじこ(id:11570), Enthousiasme(id:42600), Maris stella(id:10043), Stanislaus(id:1806), ラスト番長(id:188377), PixelBot(id:166734), Tomos(id:10), Setu(id:88), 256(id:11889), Trisahasra(id:160332), Fryed-peach(id:63402), Rusk(id:9895), Thijs!bot(id:69644), Mooko(id:36162), 唯(id:15499), Boca samba(id:137526), YurikBot(id:18605), Fromm(id:71291), Αιων(id:93884), Adacom(id:303), Mitra(id:15447), Jedi(id:732), Louperibot(id:128971), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_683e70e2693251163e77c00087e4c457
+      translationID: tr_fc796c7d58e8119538902844c82047eb
 - sentence: "新型だからといって旧型より良いとは限らない。"
   translations:
     en: "A new model isn't necessarily any better than the older one."

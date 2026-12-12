@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.518
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 1ヶ月間にわたってデモ走行も行った。
+  translations:
+    en: The demonstration run was also held for one month.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01507
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=747913
+      publishedText: 1ヶ月間にわたってデモ走行も行った。
+      publishedTextSHA256: de6b791bd83959da44f8be87a6c75e70e379002203036e59c0f483d4d415123f
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The demonstration run was also held for one month.
+      publishedTextSHA256: 6112cc5d37ea75108433249026437d3f402a3ce2d3f4a979581f30cb94ba1e55
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01507.xml
+      sha256: df25d99dff859b8ffebb57efd74fad21ef6b8659acfe72910c1970ecc0548c6f
+      title: 日本の鉄道開業
+      pageID: '747913'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_4945
+      copyright: copyright (c) 2010 Hanabi123(id:10476), 砂の妖精(id:24382), 花いちもんめ(id:39081), Masserie(id:167210), Maxima m(id:28947), N.C(id:84637), Shinkansen(id:13703), Rusk(id:9895), FOZ(id:44646), 玄史生(id:43670), Miya(id:1881), Dagon sato(id:12438), Kone(id:377), 210.(id:9838), Zunda(id:57280), Quatro(id:114377), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=747913&action=history
+    attribution: 'copyright (c) 2010 Hanabi123(id:10476), 砂の妖精(id:24382), 花いちもんめ(id:39081), Masserie(id:167210), Maxima m(id:28947), N.C(id:84637), Shinkansen(id:13703), Rusk(id:9895), FOZ(id:44646), 玄史生(id:43670), Miya(id:1881), Dagon sato(id:12438), Kone(id:377), 210.(id:9838), Zunda(id:57280), Quatro(id:114377), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_683920b7f9355ca9a714aad10e228547
+      translationID: tr_f122c7a0dc8283808e415408afa930d9
 - sentence: "インドは長年にわたって英国に支配されていた。"
   translations:
     en: "India was governed by Great Britain for many years."

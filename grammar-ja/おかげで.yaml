@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.55
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: 果安の逡巡のおかげで、吹負は援軍と合流し敗走した兵を集める猶予を得た。
+  translations:
+    en: The hesitation of Hatayasu gave Fukei time to join the reinforcements and gather the withdrawing soldiers.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03504
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=509812
+      publishedText: 果安の逡巡のおかげで、吹負は援軍と合流し敗走した兵を集める猶予を得た。
+      publishedTextSHA256: e0f3c0e2d51a29af4c4b5ce3f1149db29c9567631149b3843c411335cca35c3f
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The hesitation of Hatayasu gave Fukei time to join the reinforcements and gather the withdrawing soldiers.
+      publishedTextSHA256: 5481dd2ba2a41224aa247a4a3cae40a82d051f4da186090e7db171c644d065a1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03504.xml
+      sha256: 8cf7e42d5c57561beaa22bf557cab81bc5a7924d3afd482ae4556711b353fa4d
+      title: 大野果安
+      pageID: '509812'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AT_6415
+      copyright: copyright (c) 2010 Riden(id:27573), Kinori(id:443), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=509812&action=history
+    attribution: 'copyright (c) 2010 Riden(id:27573), Kinori(id:443), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_673c932bd36f05b69e7fb36b4d384163
+      translationID: tr_0d3bec93f156c790730e5502a5d24a8e
 - sentence: "彼のおかげで就職できた。"
   translations:
     en: "Thanks to him, I could get a job."

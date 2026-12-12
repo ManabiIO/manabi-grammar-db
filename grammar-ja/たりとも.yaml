@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1514
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 土方は手柄を横取りされぬように、一歩たりとも近づけさせなかったという。
+  translations:
+    en: HIJIKATA would not let them anywhere near, to ensure that they could not take credit.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00002
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=9895
+      publishedText: 土方は手柄を横取りされぬように、一歩たりとも近づけさせなかったという。
+      publishedTextSHA256: 84d6da158e8bab2763d61bd452bfbea7d5b7a904086ce1f674fb374634774772
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: HIJIKATA would not let them anywhere near, to ensure that they could not take credit.
+      publishedTextSHA256: acbe16004024caff47c9539bdc36c5c9323e657e46d5011919145fffbcc39e80
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00002.xml
+      sha256: b164e4e87633792b4bbfb5ef996dd284a21b5c66565921cc0335fc102fd098a3
+      title: 池田屋事件
+      pageID: '9895'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: WP_5283
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), 東 遥(id:37435), Nnh(id:474), Reggaeman(id:6214), Nonomura(id:72557), ＤＦ．Ｋｉｎｇ(id:48817), Lupinoid(id:68), 武蔵野武蔵(id:7343), 土方　誠(id:3651), Mishika(id:276), Toto-tarou(id:16648), Dream100(id:41924), Kurz(id:1601), Sasakireo(id:84498), YASUO(id:51433), Anchinanami(id:12615), Trxken(id:18136), Loveless(id:129239), Yas(id:739), Maakun(id:16735), Peehyoro Acala(id:170), ととりん(id:31982), けいちゃ(id:88068), Martin(id:6394), BOT-Superzerocool(id:65015), Dale(id:108779), Vina-iwbot(id:56449), Interregnum(id:25269), Miyuki h(id:84952), Tietew(id:4054), Yukichin(id:725), VolkovBot(id:105371), 上田隼人(id:23104), Geogie(id:143809), Baffclan(id:499), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=9895&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), 東 遥(id:37435), Nnh(id:474), Reggaeman(id:6214), Nonomura(id:72557), ＤＦ．Ｋｉｎｇ(id:48817), Lupinoid(id:68), 武蔵野武蔵(id:7343), 土方　誠(id:3651), Mishika(id:276), Toto-tarou(id:16648), Dream100(id:41924), Kurz(id:1601), Sasakireo(id:84498), YASUO(id:51433), Anchinanami(id:12615), Trxken(id:18136), Loveless(id:129239), Yas(id:739), Maakun(id:16735), Peehyoro Acala(id:170), ととりん(id:31982), けいちゃ(id:88068), Martin(id:6394), BOT-Superzerocool(id:65015), Dale(id:108779), Vina-iwbot(id:56449), Interregnum(id:25269), Miyuki h(id:84952), Tietew(id:4054), Yukichin(id:725), VolkovBot(id:105371), 上田隼人(id:23104), Geogie(id:143809), Baffclan(id:499), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fecd4fe7453e50092febbda6a15d61be
+      translationID: tr_ce5c88f566220b2255cd324dc3726603
 - sentence: "ご飯の一粒たりとも無駄にするな！"
   translations:
     en: "Waste not a single grain of rice!"

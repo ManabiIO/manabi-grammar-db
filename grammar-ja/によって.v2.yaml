@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1249
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 文楽は男性によって演じられる。
+  translations:
+    en: Bunraku is performed by men.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01644
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=55405
+      publishedText: 文楽は男性によって演じられる。
+      publishedTextSHA256: bad59a7b706bbb3adba6a96d571ab7051822aa96660f3313bef8d4c3d1695773
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Bunraku is performed by men.
+      publishedTextSHA256: a17d1a19961c6bb65e7ffb08fc7b9f3d263bb6d8aece434e6c88e22761543bdd
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01644.xml
+      sha256: 7e71a6152427d144b6640c6c8eb7dbb5ea76242db95fa638021f56de43677cb5
+      title: 文楽
+      pageID: '55405'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 Ligar(id:12623), Hareno(id:9960), HASIDATE(id:181052), ノルゲイ(id:165463), JAnDbot(id:66507), Nnh(id:474), Suguri F(id:11127), Cprobot(id:97843), D.h(id:79056), Sina(id:10021), 味っ子(id:17086), Kotoito(id:21045), Tjan(id:17305), Jazzy(id:3202), Aska-sacra(id:8180), KAWASAKI Hiroyuki(id:1514), SpBot(id:209743), Penpen(id:18815), AlnoktaBOT(id:135808), Kanegon3(id:35378), Redattore(id:30931), Goki(id:7107), Adriano(id:12894), TY(id:1386), Loveless(id:129239), Yas(id:739), Nopira(id:29335), FlaBot(id:30804), Hanabi123(id:10476), いろはにほへと(id:89648), ととりん(id:31982), DOERAX(id:25212), MH(id:1586), LaaknorBot(id:220851), BOT-Superzerocool(id:65015), Escarbot(id:59151), Zwobot(id:23873), MDR-SK(id:192066), VolkovBot(id:105371), Thijssie!bot(id:111619), 663highland(id:18755), To-emon(id:23140), Seelee(id:149131), Alexbot(id:157199), NDR(id:5500), 海の家(id:26045), Bot-Schafter(id:94967), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=55405&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Hareno(id:9960), HASIDATE(id:181052), ノルゲイ(id:165463), JAnDbot(id:66507), Nnh(id:474), Suguri F(id:11127), Cprobot(id:97843), D.h(id:79056), Sina(id:10021), 味っ子(id:17086), Kotoito(id:21045), Tjan(id:17305), Jazzy(id:3202), Aska-sacra(id:8180), KAWASAKI Hiroyuki(id:1514), SpBot(id:209743), Penpen(id:18815), AlnoktaBOT(id:135808), Kanegon3(id:35378), Redattore(id:30931), Goki(id:7107), Adriano(id:12894), TY(id:1386), Loveless(id:129239), Yas(id:739), Nopira(id:29335), FlaBot(id:30804), Hanabi123(id:10476), いろはにほへと(id:89648), ととりん(id:31982), DOERAX(id:25212), MH(id:1586), LaaknorBot(id:220851), BOT-Superzerocool(id:65015), Escarbot(id:59151), Zwobot(id:23873), MDR-SK(id:192066), VolkovBot(id:105371), Thijssie!bot(id:111619), 663highland(id:18755), To-emon(id:23140), Seelee(id:149131), Alexbot(id:157199), NDR(id:5500), 海の家(id:26045), Bot-Schafter(id:94967), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_057b33e9e15171039d9c290c1c0433e9
+      translationID: tr_1e405fa73904ee1e2cec2367f35c7a7a
 - sentence: "思考は言葉によって表現される。"
   translations:
     en: "Thoughts are expressed by means of words."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1243
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 覚醒した維茂は鬼を退治すべく身構える。
+  translations:
+    en: Koreshige wakes up and stands ready to slay the oni.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01770
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '30'
+      url: https://ja.wikipedia.org/w/index.php?curid=388370
+      publishedText: 覚醒した維茂は鬼を退治すべく身構える。
+      publishedTextSHA256: dc61367a0f196b42537a41b6edc270e57d12754bb813bb3ecd12db99f058ccd8
+    translation:
+      language: en
+      sentenceID: '30'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Koreshige wakes up and stands ready to slay the oni.
+      publishedTextSHA256: 3a27becfbaa7e3ed16756a7a83f0b3b6a0dcc0350bf3deeda76883666fbb4c03
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01770.xml
+      sha256: d76f9cdd946efea319a48ce1cf75193d401eb71caec4721d4646aac65e955c44
+      title: 紅葉狩 (能)
+      pageID: '388370'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CA_6434
+      copyright: copyright (c) 2010 Oxhop(id:2551), U3002(id:66126), ととりん(id:31982), Miya(id:1881), ささがに(id:228586), NekoJaNekoJa(id:23311), Qurren(id:20140), YukkeBot(id:251107), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=388370&action=history
+    attribution: 'copyright (c) 2010 Oxhop(id:2551), U3002(id:66126), ととりん(id:31982), Miya(id:1881), ささがに(id:228586), NekoJaNekoJa(id:23311), Qurren(id:20140), YukkeBot(id:251107), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_334519a4008e74f8790f34f5e99b5225
+      translationID: tr_328e87ef7e3453d7dd2839d83c4800a2
 - sentence: "彼は技術者になるべく生まれてきた。"
   translations:
     en: "He was born to be a technician."

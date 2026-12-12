@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.976
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 偈文は宗旨によって異なる。
+  translations:
+    en: Gebun varies among religious doctrines.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00557
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '28'
+      url: https://ja.wikipedia.org/w/index.php?curid=12221
+      publishedText: 偈文は宗旨によって異なる。
+      publishedTextSHA256: 1f7420f5b5d62737d4eb05c570b406f52a3f937020744a15263ab9e87b540dce
+    translation:
+      language: en
+      sentenceID: '28'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Gebun varies among religious doctrines.
+      publishedTextSHA256: 3350f137dcb9cdc083180a761ebdbeff7d186ce1e7acc591b8adc359137f4f3f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00557.xml
+      sha256: cbaf51e00e0ebab2c61a9b7bc9ebbea690b010c712557ed4431a64587364b433
+      title: 回向
+      pageID: '12221'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Authority(id:10737), マイコン坊主(id:338), Resto1578(id:168692), 無空(id:17049), けんち(id:5147), 江口磐世☆(id:168037), Kstigarbha(id:13376), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=12221&action=history
+    attribution: 'copyright (c) 2010 Authority(id:10737), マイコン坊主(id:338), Resto1578(id:168692), 無空(id:17049), けんち(id:5147), 江口磐世☆(id:168037), Kstigarbha(id:13376), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8e688c85e3026830cb1b37e55d52f0f0
+      translationID: tr_13ba749859e6fd6b0e258a45a0766719
 - sentence: "社会の習慣は国によって異なる。"
   translations:
     en: "Social customs vary from country to country."

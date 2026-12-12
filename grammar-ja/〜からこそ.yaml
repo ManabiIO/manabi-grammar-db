@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1541
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 小童だからこそ悪質ないたずらも許される。
+  translations:
+    en: Even despicable trickery is overlooked because it is committed by little children.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00535
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '58'
+      url: https://ja.wikipedia.org/w/index.php?curid=197392
+      publishedText: 小童だからこそ悪質ないたずらも許される。
+      publishedTextSHA256: e5cc9ea663e71c0985ed3b55d28f937a469aa9029a18d04a6368884e26ba7bf3
+    translation:
+      language: en
+      sentenceID: '58'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even despicable trickery is overlooked because it is committed by little children.
+      publishedTextSHA256: 4b0e0acd9e69f986b4f28df0ee6db4d6072ecfd419dc9b3330b7cbc03b484c7d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00535.xml
+      sha256: 54fdfac12209327fd521f05190c8feee08e464546e43dbf0526af03ed886c009
+      title: 一寸法師
+      pageID: '197392'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Tail furry(id:100962), Dog-dog(id:111630), D.h(id:79056), MIO(id:31681), 逃亡者(id:14864), Encyacht(id:225036), Revth(id:12179), Tjan(id:17305), Anexus6(id:190046), Greenland4(id:114494), Boca samba(id:137526), K-Phil(id:53114), Loveless(id:129239), Yas(id:739), TANUKI(id:28527), Junger(id:10282), Riden(id:27573), Kouko0515(id:100370), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=197392&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Tail furry(id:100962), Dog-dog(id:111630), D.h(id:79056), MIO(id:31681), 逃亡者(id:14864), Encyacht(id:225036), Revth(id:12179), Tjan(id:17305), Anexus6(id:190046), Greenland4(id:114494), Boca samba(id:137526), K-Phil(id:53114), Loveless(id:129239), Yas(id:739), TANUKI(id:28527), Junger(id:10282), Riden(id:27573), Kouko0515(id:100370), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_73cab344b92f1387ac2c70f187292278
+      translationID: tr_9d26f6d789c8a7b484d2632c346004bf
 - sentence: "彼女のことを愛していたからこそ、結婚しなかったんだ。"
   translations:
     en: "It's because I loved her that I didn't marry her."

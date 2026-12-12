@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.225
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 演目によっては、刀に加えて扇子を用いることもある。
+  translations:
+    en: In some dances a fan is used along with a sword.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01535
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=1494871
+      publishedText: 演目によっては、刀に加えて扇子を用いることもある。
+      publishedTextSHA256: ab7035b73156e247150ed8248941abaa0b28f881d25cee89f176d980b953b664
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In some dances a fan is used along with a sword.
+      publishedTextSHA256: 1fa37656ec43d358db4ae3bf616e2a2ab7f6e589f745bd58dee0d1aac0fbc438
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01535.xml
+      sha256: 186cef664273dcd47e201a9a6a5fae771f743ba5ed1de3995893309e453905b0
+      title: 剣詩舞
+      pageID: '1494871'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_5545
+      copyright: copyright (c) 2010 臥迷天(id:169397), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1494871&action=history
+    attribution: 'copyright (c) 2010 臥迷天(id:169397), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4380b130ee938f536861e9d30c731f76
+      translationID: tr_cf2d4d22a0b2b5349ff2cc6c565c15c4
 - sentence: "濃霧に加えてうねりも高かった。"
   translations:
     en: "In addition to a thick fog, there was a heavy swell."
