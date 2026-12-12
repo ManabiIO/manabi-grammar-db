@@ -2,8 +2,12 @@ ruleID: grammar.ja.source.takoboto.721
 ruleVersion: 3
 examples: []
 exampleSentences:
-- sentence: 死んじゃ、ダメ！
-- sentence: 落としてはまずい。
+- sentence: ここで遊んじゃだめだよ。
+  translations:
+    en: You can’t play here.
+- sentence: 今ドアを開けては猫が逃げてしまう。
+  translations:
+    en: If you open the door now, the cat will get out.
 - sentence: ここで泳いでは危険だ。
 - sentence: 遅れちゃ困る。
 - sentence: そんなことを言ってはいけません。

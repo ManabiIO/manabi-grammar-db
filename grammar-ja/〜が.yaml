@@ -3,8 +3,20 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 雨だが出発する。
+  translations:
+    en: It’s raining, but we’re setting out.
 - sentence: 彼は来たが帰った。
+  translations:
+    en: He came but went home again.
 - sentence: 寒いが我慢する。
+  translations:
+    en: It’s cold, but I’ll put up with it.
 - sentence: 静かですが不便です。
+  translations:
+    en: It’s quiet but inconvenient.
 - sentence: 彼は来ないが心配ない。
+  translations:
+    en: He’s not coming, but there’s no need to worry.
 - sentence: 雨だったが、出発した。
+  translations:
+    en: It was raining, but we set out.

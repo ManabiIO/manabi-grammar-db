@@ -2,41 +2,54 @@ ruleID: grammar.ja.source.takoboto.609
 ruleVersion: 7
 examples: []
 exampleSentences:
-- sentence: 本屋に行って買います。
-- sentence: この赤くて大きい車は田中さんのです。
-- sentence: メロンを食べて、コーヒーを飲みました。
-- sentence: 歩いて来ます。
-- sentence: 妹は遊んでいます。
-- sentence: 喜んで手伝います。
+- sentence: 湯を沸かして、お茶をいれた。
+  translations:
+    en: I boiled some water and made tea.
+- sentence: 薄くて軽い毛布を探しています。
+  translations:
+    en: I’m looking for a blanket that’s thin and light.
+- sentence: 切符を買って、ホームに上がった。
+  translations:
+    en: I bought a ticket and went up to the platform.
+- sentence: 駅から自転車を押して帰った。
+  translations:
+    en: I walked my bike home from the station.
+- sentence: 弟はベランダで朝顔を育てています。
+  translations:
+    en: My younger brother is growing morning glories on the balcony.
+- sentence: 両手で箱を抱えて階段を下りた。
+  translations:
+    en: I walked down the stairs carrying the box in both hands.
 - sentence: 手紙を持って行きました。
+  translations:
+    en: I took the letter with me.
 - sentence: 待って。
-- sentence: 行きたくて休んだ。
-- sentence: 食べたくて注文した。
+  translations:
+    en: Wait!
 - sentence: 行かなくて済んだ。
+  translations:
+    en: I didn’t have to go.
 - sentence: 買わなくてよい。
+  translations:
+    en: There’s no need to buy it.
 - sentence: 高くなくて安心した。
-- sentence: 寒くなくて助かった。
-- sentence: 元気ではなくて休んだ。
-- sentence: 学生でなくて教師だった。
-- sentence: 言われなくてよかった。
-- sentence: 助けられたくて叫んだ。
+  translations:
+    en: I was relieved it wasn’t expensive.
 - sentence: 見ていなくて分からなかった。
+  translations:
+    en: I didn’t know because I hadn’t been watching.
 - sentence: 読んでいなくて答えられなかった。
+  translations:
+    en: I couldn’t answer because I hadn’t read it.
 - sentence: 静かで落ち着く。
+  translations:
+    en: It’s quiet and relaxing.
 - sentence: 彼は学生で、妹は会社員だ。
+  translations:
+    en: He’s a student and his younger sister works for a company.
 - sentence: お金がなくて困った。
+  translations:
+    en: I was in a bind because I had no money.
 - sentence: 忙しくて行けなかった。
-- sentence: 「なくて」という文字だ。
-- sentence: なくてと書いた。
-- sentence: お金はなくて困った。
-- sentence: お金もなくて困った。
-- sentence: 学生でもなくて教師だった。
-- sentence: 学生では無くて教師だった。
-- sentence: 答えは「はい」であった。
-- sentence: 語尾は『すれば』であった。
-- sentence: 「読んで」である。
-- sentence: 学生であります。
-- sentence: 適当である。
-- sentence: 静かであった。
-- sentence: 静かであろう。
-- sentence: 静かであります。
+  translations:
+    en: I was too busy to go.

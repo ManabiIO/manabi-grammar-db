@@ -1,3 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1626
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: 受付でかばんから学生証を出して係の人に見せた。
+  translations:
+    en: At the front desk, I took my student ID out of my bag and showed it to the clerk.
+- sentence: 今日は資源ごみを出す日なので、朝のうちに古新聞を出した。
+  translations:
+    en: It’s recycling day, so I put out the old newspapers this morning.

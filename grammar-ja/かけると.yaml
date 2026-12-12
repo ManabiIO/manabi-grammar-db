@@ -6,5 +6,7 @@ exampleSentences:
 - sentence: 数学にかけるとだれにも負けない。
 - sentence: 運転にかけると誰にも負けません。
 - sentence: 彼は将棋にかけると誰にも負けない。
-- sentence: 母は料理にかけるとだれにも負けない自信がある。
+- sentence: 魚をさばくことにかけると、姉の右に出る者はいない。
+  translations:
+    en: When it comes to preparing fish, no one can beat my older sister.
 - sentence: 語学にかけると誰にも負けなかった。

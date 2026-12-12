@@ -3,5 +3,7 @@ ruleVersion: 4
 examples: []
 exampleSentences:
 - sentence: 男性であれ女性であれ平等だ。
-- sentence: 有名であれ無名であれ人生は短い。
+- sentence: 平日であれ休日であれ、毎朝六時に犬を散歩に連れ出す。
+  translations:
+    en: Whether it’s a weekday or a holiday, I walk the dog at six every morning.
 - sentence: 本であれ雑誌であれ読む。

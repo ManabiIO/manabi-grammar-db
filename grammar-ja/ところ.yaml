@@ -2,7 +2,9 @@ ruleID: grammar.ja.source.takoboto.888
 ruleVersion: 5
 examples: []
 exampleSentences:
-- sentence: 今着いたところです。
+- sentence: ちょうど最後の箱を開けたところです。
+  translations:
+    en: I’ve just opened the last box.
 - sentence: ちょうど読み終えたところだ。
 - sentence: 今から出かけるところだ。
 - sentence: ちょうど読んでいるところです。

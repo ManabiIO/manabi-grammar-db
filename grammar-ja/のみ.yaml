@@ -2,6 +2,8 @@ ruleID: grammar.ja.source.takoboto.1381
 ruleVersion: 3
 examples: []
 exampleSentences:
-- sentence: 家族のみが来た。
+- sentence: 午後の見学は予約した方のみ参加できます。
+  translations:
+    en: Only people with reservations can join the afternoon tour.
 - sentence: 大人のみに適用する。
 - sentence: 読むのみだ。

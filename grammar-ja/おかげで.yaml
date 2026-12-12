@@ -3,6 +3,14 @@ ruleVersion: 13
 examples: []
 exampleSentences:
 - sentence: 両親のおかげで勉強できる。
+  translations:
+    en: I can study thanks to my parents.
 - sentence: あいつのお陰で助かった。
+  translations:
+    en: They really got me out of a bind.
 - sentence: 雨がやんだおかげで帰れた。
+  translations:
+    en: Luckily the rain stopped and I was able to get home.
 - sentence: 涼しいおかげでよく眠れる。
+  translations:
+    en: I sleep well thanks to the cool air.

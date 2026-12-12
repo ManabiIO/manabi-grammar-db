@@ -3,7 +3,6 @@ ruleVersion: 10
 examples: []
 exampleSentences:
 - sentence: 何度も言ったというのに聞かない。
-- sentence: 何度も言ったというのに聞かない。
 - sentence: 雨が降るというのに出かけた。
 - sentence: 忙しいというのに呼び出された。
 - sentence: 知っていると言うのに教えない。

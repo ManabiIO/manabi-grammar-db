@@ -3,12 +3,32 @@ ruleVersion: 8
 examples: []
 exampleSentences:
 - sentence: この服を着てみる。
+  translations:
+    en: I'll try this on.
 - sentence: 薬を飲んでみた。
+  translations:
+    en: I tried taking the medicine.
 - sentence: 新しい方法を試してみよう。
+  translations:
+    en: Let's give the new method a try.
 - sentence: 将来の計画を考えて見るべきだ。
+  translations:
+    en: You should give some thought to your plans for the future.
 - sentence: 別の方法を考えて見るべきです。
+  translations:
+    en: You should try thinking of another way.
 - sentence: 一度やって見ようか。
+  translations:
+    en: Shall we give it a try?
 - sentence: この作業もやって見ようか？
+  translations:
+    en: Shall we try doing this task too?
 - sentence: 一緒にやって見よう。
+  translations:
+    en: Let's try doing it together.
 - sentence: 試してはみた。
+  translations:
+    en: I gave it a try, at least.
 - sentence: 食べてもみた。
+  translations:
+    en: I even tried eating it.

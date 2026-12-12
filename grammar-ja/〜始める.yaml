@@ -3,5 +3,11 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 雨が降り始めた。
+  translations:
+    en: It started raining.
 - sentence: 本を読み始める。
+  translations:
+    en: I'll start reading the book.
 - sentence: 彼は話し始めた。
+  translations:
+    en: He began to speak.

@@ -3,5 +3,11 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 扉が開くか開かないかのうちに乗り込んだ。
+  translations:
+    en: "I got on as soon as the doors began to open."
 - sentence: 話が終わるか終わらないかのうちに帰った。
+  translations:
+    en: "I went home just as the talk was ending."
 - sentence: 座るか座らないかのうちに呼ばれた。
+  translations:
+    en: "I was called over just as I was sitting down."

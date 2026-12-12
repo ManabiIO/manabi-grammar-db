@@ -3,8 +3,12 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: あまり本を読まない。
-- sentence: 余り寒くないですよ。
+- sentence: この辺りでは冬も余り雪が降らない。
+  translations:
+    en: It doesn’t snow much around here, even in winter.
 - sentence: あまりにも速すぎる。
 - sentence: あまり遅いので電話した。
-- sentence: 彼は余り金持ちじゃない。
+- sentence: 朝は余り食欲がありません。
+  translations:
+    en: I don’t have much of an appetite in the morning.
 - sentence: あまり期待をかけすぎるな。

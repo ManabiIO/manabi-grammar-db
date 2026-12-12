@@ -2,7 +2,9 @@ ruleID: grammar.ja.source.takoboto.1267
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: 雨が降るようではないか。
+- sentence: さっきより風が弱まったようではないか。
+  translations:
+    en: Doesn’t the wind seem to have died down a bit?
 - sentence: 彼が知っているようではないか。
 - sentence: 進んでいないようではないか。
 - sentence: みんなで行こうではないか。

@@ -3,5 +3,11 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: つい秘密を話した。
+  translations:
+    en: I let the secret slip.
 - sentence: つい食べすぎた。
+  translations:
+    en: I ended up eating too much.
 - sentence: ついうっかり忘れた。
+  translations:
+    en: It slipped my mind.

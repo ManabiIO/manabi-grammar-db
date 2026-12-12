@@ -31,4 +31,8 @@ exampleSentences:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
 - sentence: 港には船が到着した。
-- sentence: 「始める」は答えではない。
+  translations:
+    en: A ship arrived at the port.
+- sentence: この坂は雨の日によく滑る。
+  translations:
+    en: This slope gets slippery on rainy days.

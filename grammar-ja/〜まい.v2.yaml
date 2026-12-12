@@ -7,4 +7,6 @@ exampleSentences:
 - sentence: 遠くあるまい。
 - sentence: 彼は来るまい。
 - sentence: もう教えまい。
-- sentence: 彼女はそんなことはすまい。
+- sentence: この雨では客は集まるまい。
+  translations:
+    en: With all this rain, we probably won’t draw much of a crowd.

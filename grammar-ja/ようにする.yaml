@@ -3,6 +3,14 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 朝に走るようにした。
+  translations:
+    en: I decided to start running in the mornings.
 - sentence: 忘れないようにする。
+  translations:
+    en: I'll make sure I remember.
 - sentence: 本を読むようにしています。
+  translations:
+    en: I make a point of reading books.
 - sentence: 名前を覚えるようにします。
+  translations:
+    en: I'll make an effort to remember the names.

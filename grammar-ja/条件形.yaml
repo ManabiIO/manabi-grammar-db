@@ -3,5 +3,11 @@ ruleVersion: 4
 examples: []
 exampleSentences:
 - sentence: 行けば分かる。
+  translations:
+    en: You'll find out if you go.
 - sentence: 安ければ買う。
+  translations:
+    en: I'll buy it if it's cheap.
 - sentence: 食べなければ元気が出ない。
+  translations:
+    en: I won't have any energy if I don't eat.

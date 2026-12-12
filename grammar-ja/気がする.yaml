@@ -8,4 +8,6 @@ exampleSentences:
 - sentence: 彼は来ない気がする。
 - sentence: 彼に会ったような気がする。
 - sentence: 私は帰りたいような気がする。
-- sentence: 高いような気がしている。
+- sentence: この坂は昔より急になった気がする。
+  translations:
+    en: I get the feeling this slope is steeper than it used to be.

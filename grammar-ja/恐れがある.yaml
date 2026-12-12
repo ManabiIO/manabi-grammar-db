@@ -2,7 +2,9 @@ ruleID: grammar.ja.source.takoboto.563
 ruleVersion: 9
 examples: []
 exampleSentences:
-- sentence: 戦争になるおそれがある。
+- sentence: 大雨で川があふれる恐れがある。
+  translations:
+    en: The heavy rain could cause the river to overflow.
 - sentence: 橋が崩れる恐れがある。
 - sentence: 道路が凍るおそれがある。
 - sentence: 事故が起こる恐れがある。

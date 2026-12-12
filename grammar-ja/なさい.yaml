@@ -3,5 +3,7 @@ ruleVersion: 10
 examples: []
 exampleSentences:
 - sentence: 早く寝なさい。
-- sentence: 野菜を食べなさい。
+- sentence: 帰る前に机の上を片付けなさい。
+  translations:
+    en: Clear your desk before you go home.
 - sentence: ここに座りなさい。

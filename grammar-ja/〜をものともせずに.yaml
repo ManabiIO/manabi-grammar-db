@@ -5,4 +5,6 @@ exampleSentences:
 - sentence: 反対をものともせずに進んだ。
 - sentence: 困難を物ともせずに挑戦した。
 - sentence: 攻撃を物ともせず進んだ。
-- sentence: 難題XYZをものともせずに進んだ。
+- sentence: 選手たちは強い向かい風をものともせずに走り続けた。
+  translations:
+    en: The runners kept going undeterred by the strong headwind.

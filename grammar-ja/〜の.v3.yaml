@@ -3,8 +3,23 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: どこへ行くの？
+  translations:
+    en: "Where are you going?"
 - sentence: 何をしているの？
+  translations:
+    en: "What are you doing?"
 - sentence: 彼は来ないの？
+  translations:
+    en: "Isn’t he coming?"
 - sentence: これは本なの？
+  translations:
+    en: "Is this a book?"
 - sentence: もう帰ったの？
+  translations:
+    en: "Did you go home already?"
 - sentence: 本当にいいの？
+  translations:
+    en: "Are you sure it’s okay?"
+- sentence: 今日は先に帰るね。明日の朝が早いの。
+  translations:
+    en: I’m heading home ahead of you today. I have an early start tomorrow.

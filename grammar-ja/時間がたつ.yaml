@@ -1,3 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1719
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: 時間がたつにつれて、新しい眼鏡にも慣れてきた。
+  translations:
+    en: As time went by, I got used to my new glasses.
+- sentence: 話に夢中で、こんなに時間がたったことに気づかなかった。
+  translations:
+    en: I was so caught up in the conversation that I didn’t realize how much time had passed.

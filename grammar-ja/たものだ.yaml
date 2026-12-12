@@ -5,7 +5,9 @@ exampleSentences:
 - sentence: 昔はよく川で遊んだものだ。
 - sentence: かつてはここから海が見えたものだ。
 - sentence: 毎朝よく走ったものです。
-- sentence: 日曜日にはいつも釣りに行ったものだ。
+- sentence: 夏休みには兄とよく川で泳いだものだ。
+  translations:
+    en: My older brother and I used to swim in the river during summer vacation.
 - sentence: 子供の頃はよく泣いたものだった。
 - sentence: 子供のころはよく川で泳いだものだ。
 - sentence: 若いころはよく旅をしたものです。

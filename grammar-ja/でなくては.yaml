@@ -5,6 +5,8 @@ exampleSentences:
 - sentence: 君でなくては書けない。
 - sentence: 母親でなくては作れない。
 - sentence: 健康でなくては暮らせない。
-- sentence: そうでなくては話にならない。
+- sentence: 本人でなくては受け取れません。
+  translations:
+    en: Only the addressee can collect it.
 - sentence: 勤勉でなくてはならない。
 - sentence: 忠実でなくてはいけない。

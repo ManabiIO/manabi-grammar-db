@@ -2,6 +2,8 @@ ruleID: grammar.ja.source.takoboto.1588
 ruleVersion: 3
 examples: []
 exampleSentences:
-- sentence: 今日は暑くてたまらない。
+- sentence: 合格の知らせがうれしくてたまらない。
+  translations:
+    en: I’m overjoyed to hear I passed.
 - sentence: 子供が心配でたまらない。
 - sentence: その話がおかしくてたまらなかった。

@@ -3,4 +3,8 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 税金に関して話す。
+  translations:
+    en: We'll talk about taxes.
 - sentence: 税金に関する本を読む。
+  translations:
+    en: I'll read a book about taxes.

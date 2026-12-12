@@ -3,6 +3,14 @@ ruleVersion: 8
 examples: []
 exampleSentences:
 - sentence: 資料を読んでほしい。
+  translations:
+    en: I'd like you to read the materials.
 - sentence: 窓を開けて欲しかった。
+  translations:
+    en: I wanted you to open the window.
 - sentence: 名前を忘れないでほしい。
+  translations:
+    en: I don't want you to forget the name.
 - sentence: 新しい靴が欲しい。
+  translations:
+    en: I want some new shoes.

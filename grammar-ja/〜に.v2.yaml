@@ -3,8 +3,20 @@ ruleVersion: 4
 examples: []
 exampleSentences:
 - sentence: 姉に花を贈った。
+  translations:
+    en: I gave my older sister some flowers.
 - sentence: 父に本をもらった。
+  translations:
+    en: I got a book from my father.
 - sentence: 先生に質問した。
+  translations:
+    en: I asked my teacher a question.
 - sentence: 友人に電話をした。
+  translations:
+    en: I called a friend.
 - sentence: 子供に答えを教えた。
+  translations:
+    en: I told the child the answer.
 - sentence: 弟に叱られた。
+  translations:
+    en: My younger brother told me off.

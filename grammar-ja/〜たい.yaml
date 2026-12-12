@@ -3,5 +3,11 @@ ruleVersion: 11
 examples: []
 exampleSentences:
 - sentence: 日本語を学びたい。
+  translations:
+    en: I want to learn Japanese.
 - sentence: 家に帰りたいです。
+  translations:
+    en: I'd like to go home.
 - sentence: まだ寝たくない。
+  translations:
+    en: I don't want to go to bed yet.

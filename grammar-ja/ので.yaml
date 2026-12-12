@@ -3,6 +3,14 @@ ruleVersion: 12
 examples: []
 exampleSentences:
 - sentence: 雨が降ったので帰る。
+  translations:
+    en: It started raining, so I'm going home.
 - sentence: 今日は寒いので休む。
+  translations:
+    en: It's cold today, so I'm taking the day off.
 - sentence: 明日は休日なので休みます。
+  translations:
+    en: Tomorrow is a holiday, so I'll be off.
 - sentence: これから出発しますので座ってください。
+  translations:
+    en: We're about to depart, so please take your seats.

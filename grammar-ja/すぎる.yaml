@@ -3,5 +3,11 @@ ruleVersion: 16
 examples: []
 exampleSentences:
 - sentence: 昨日は食べすぎました。
+  translations:
+    en: I ate too much yesterday.
 - sentence: 値段が高すぎる。
+  translations:
+    en: The price is too high.
 - sentence: 彼は飲み過ぎた。
+  translations:
+    en: He drank too much.

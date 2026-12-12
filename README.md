@@ -1,6 +1,6 @@
 # Manabi Grammar DB
 
-Public grammar explanations, page identities, multilingual content metadata and citation foreign keys. The library contains 646 points covering the 643 pinned Takoboto records and original families. External explanation bodies are resolved during builds and remain outside Git.
+Manabi Grammar DB contains 647 Japanese grammar entries, including all 643 pinned Takoboto records. Each entry has Japanese examples. The 113 entries with an English Meaning section also have English translations for every structured example. Other pages can show an explanation through their reference bindings. External explanation bodies stay outside Git.
 
 Executable matching rules, compiler tooling, matching schemas and regression corpora live in the private Manabi Grammar implementation repository. They are not included in this repository or its SQLite/releases. `ruleID` and `ruleVersion` remain public identifiers for associating a private match with its explanation page; neither contains detection logic.
 
@@ -38,7 +38,19 @@ only for its credited locale, after checking the recorded wording and digest
 against the committed YAML. The report runs offline. Use the external records
 to verify attribution and the publication links to trace the project's wording.
 
-Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields and malformed example entries. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
+### Checking example overlap
+
+To compare the working tree with the Takoboto release pinned in the registry, supply a local copy of that release’s SQLite database.
+
+```sh
+mise exec python -- python -B scripts/audit_example_overlap.py /path/to/grammar.sqlite
+```
+
+The offline audit verifies the SHA-256 before opening the archive read-only. It reports entry and example IDs, a one-based position in the local entry, and whether the local example carries a source URL or provenance record. An exact match has identical wording. A normalized match ignores punctuation and whitespace after Unicode NFKC normalization. The report contains no archive text.
+
+Review matches in context. Short everyday sentences can coincide independently. A match cannot establish origin or permission, and the recorded source may be a different provider. The command succeeds when it finds matches so that credited examples remain visible for review. It does not compare translations, Markdown, or paraphrases.
+
+Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields, blank example text or translations, and duplicate example objects within an entry. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
 
 `grammar-yaml.schema.json` owns shared definitions. `scripts/schema_contract.py --write` derives a **self-contained** row schema from it; lint/tests reject a stale generated schema. No external schema resolution is needed by release consumers.
 

@@ -117,6 +117,21 @@ def validate(data, schema, source):
         raise ValueError(f"{source}: {details}")
 
 
+def validate_example_sentences(data, source):
+    first_seen = {}
+    for index, example in enumerate(data.get("exampleSentences", [])):
+        prefix = f"{source}: exampleSentences[{index}]"
+        if not example["sentence"].strip():
+            raise ValueError(f"{prefix}.sentence: must contain non-whitespace text")
+        for locale, translation in example.get("translations", {}).items():
+            if not translation.strip():
+                raise ValueError(f"{prefix}.translations.{locale}: must contain non-whitespace text")
+        identity = json.dumps(example, sort_keys=True)
+        if identity in first_seen:
+            raise ValueError(f"{prefix}: duplicate of exampleSentences[{first_seen[identity]}]")
+        first_seen[identity] = index
+
+
 def validate_tatoeba_record(record, expected_language, prefix):
     """Validate the identity and immutable wording for one native record."""
     errors = []
@@ -339,6 +354,7 @@ def collect_rows(root=ROOT, registry=None):
             headword, variant = entry_identity(path.stem)
             data = load_yaml(path.read_text(encoding="utf-8"), path)
             validate(data, YAML_SCHEMA, path)  # No lossy aliases, filtering or numeric coercion.
+            validate_example_sentences(data, path)
             validate_example_provenance(data, target, path)
             data.setdefault("targetLanguage", target)
             data.setdefault("headword", headword)

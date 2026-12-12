@@ -3,37 +3,47 @@ ruleVersion: 10
 examples: []
 exampleSentences:
 - sentence: 日本語について話す。
+  translations:
+    en: We'll talk about the Japanese language.
 - sentence: 計画について説明する。
+  translations:
+    en: I'll explain the plan.
 - sentence: どこで会うかについて話した。
-- sentence: 誰が来たかについて調べる。
-- sentence: 何を買わないかについて相談した。
-- sentence: 参加するかについて
-- sentence: 参加するかについては
+  translations:
+    en: We talked about where to meet.
 - sentence: 参加するかについても説明した。
-- sentence: いつ帰るかについては相談した。
-- sentence: 誰が来ましたかについて話した。
-- sentence: どちらが安いかについて調べた。
+  translations:
+    en: I also explained whether we would participate.
 - sentence: 誰が担当かについて確認した。
-- sentence: 誰が担当だったかについて話した。
-- sentence: 誰が担当ですかについて話した。
+  translations:
+    en: I checked who was in charge.
 - sentence: 誰が来なかったかについて調べた。
+  translations:
+    en: I looked into who hadn’t come.
 - sentence: 何が必要だったかについて考えた。
-- sentence: どこに住んでいるかについて話した。
-- sentence: 何を食べたいかについて相談した。
-- sentence: 誰かについて話した。
-- sentence: 何かについては話した。
+  translations:
+    en: I thought about what we’d needed.
 - sentence: 計画について話した。
+  translations:
+    en: We talked about the plan.
 - sentence: 駅についての説明を読んだ。
-- sentence: 正午ごろについてどう思う？
-- sentence: 「誰が来たか」という文字について説明した。
+  translations:
+    en: I read a description of the station.
 - sentence: 誰が担当だったかについては確認した。
-- sentence: 何が必要かについては答えた。
+  translations:
+    en: I did check who had been in charge.
 - sentence: 計画については話した。
-- sentence: 床について話した。
-- sentence: 床についてすぐ説明した。
+  translations:
+    en: We did talk about the plan.
 - sentence: 先生について話した。
-- sentence: 猫については詳しい。
-- sentence: 駅についてはすぐ説明した。
+  translations:
+    en: We talked about the teacher.
 - sentence: 制度の対象について、担当者は説明した。
+  translations:
+    en: The person in charge explained who the program covers.
 - sentence: 歴史について歩きながら話した。
+  translations:
+    en: We talked about history as we walked.
 - sentence: 猫についての本を読んだ。
+  translations:
+    en: I read a book about cats.

@@ -1,3 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1666
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: 湯気で曇った窓の向こうに、街灯の明かりがぼんやり見えた。
+  translations:
+    en: I could just make out the glow of a streetlight through the steamed-up window.
+- sentence: 電車でぼんやりしていたら、降りる駅を一つ過ぎてしまった。
+  translations:
+    en: I zoned out on the train and went one stop past mine.

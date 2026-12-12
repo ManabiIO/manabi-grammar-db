@@ -3,8 +3,20 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 彼は来るね。
+  translations:
+    en: He’s coming, right?
 - sentence: 寒いですね。
+  translations:
+    en: It’s cold, isn’t it?
 - sentence: 雨だったね。
+  translations:
+    en: It rained, didn’t it?
 - sentence: 彼は来たね。
+  translations:
+    en: He did come, didn’t he?
 - sentence: もう帰りますね。
-- sentence: 本当だね
+  translations:
+    en: I’ll be heading home now, okay?
+- sentence: 本当だね。
+  translations:
+    en: That’s true, isn’t it?

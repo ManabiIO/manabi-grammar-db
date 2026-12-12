@@ -1,3 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1607
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: お酒は不調法なもので、乾杯のときだけ少しいただきます。
+  translations:
+    en: I’m not much of a drinker, so I’ll just have a little for the toast.
+- sentence: 茶道の作法には疎いもので、多少の無調法はお許しください。
+  translations:
+    en: I’m unfamiliar with tea ceremony etiquette, so please forgive any lapses in manners.

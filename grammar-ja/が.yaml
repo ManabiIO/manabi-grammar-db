@@ -30,4 +30,6 @@ exampleSentences:
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
-- sentence: 「始める」が条件だ。
+- sentence: この箱には赤いボタンが二つ付いている。
+  translations:
+    en: There are two red buttons on this box.

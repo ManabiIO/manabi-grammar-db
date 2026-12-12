@@ -2,128 +2,48 @@ ruleID: grammar.ja.source.takoboto.1590
 ruleVersion: 7
 examples: []
 exampleSentences:
-- sentence: 暑くてたまらない。
+- sentence: 隣の工事の音がうるさくてたまらない。
+  translations:
+    en: I can’t stand the noise from the construction next door.
 - sentence: 嬉しくてたまらなかった。
+  translations:
+    en: I was absolutely delighted.
 - sentence: 旅行に行きたくてたまらない。
+  translations:
+    en: I’m dying to take a trip.
 - sentence: 彼女が心配でたまらない。
+  translations:
+    en: I’m terribly worried about her.
 - sentence: 水が欲しくてたまりません。
+  translations:
+    en: I’m desperate for some water.
 - sentence: たまらなく嬉しい。
-- sentence: たまらなく寂しかった。
+  translations:
+    en: I’m overjoyed.
 - sentence: たまらなく会いたい。
-- sentence: たまらなく会いたかった。
+  translations:
+    en: I want to see you so badly.
 - sentence: たまらなく不安だ。
-- sentence: たまらなく嫌です。
-- sentence: たまらなく嫌な音だ。
-- sentence: たまらなく好きだった。
+  translations:
+    en: I’m terribly anxious.
 - sentence: たまらなく眠い。
-- sentence: たまらなくおいしい。
-- sentence: たまらなく欲しくて買った。
-- sentence: たまらなく会いたくて出かけた。
-- sentence: たまらなく彼女に会いたい。
-- sentence: たまらなく母の声が聞きたい。
-- sentence: たまらなく彼女に手紙を送りたい。
-- sentence: たまらなく頭が痛い。
-- sentence: たまらなく不安に感じた。
-- sentence: たまらなく不安になった。
-- sentence: たまらなく欲しくなった。
-- sentence: たまらなく嬉しく感じる。
-- sentence: たまらなく彼の話が嫌だった。
-- sentence: たまらなく彼女を抱きしめたかった。
-- sentence: たまらなく好きだ。
-- sentence: 寒くてたまらなかった。
+  translations:
+    en: I can barely keep my eyes open.
 - sentence: 会いたくてたまりません。
-- sentence: 眠くてたまりませんでした。
-- sentence: 不便でたまらない。
-- sentence: 楽しみでたまらなかった。
-- sentence: 寒くてたまらなくなった。
+  translations:
+    en: I’m longing to see you.
+- sentence: 新刊の発売日が待ち遠しくてたまらない。
+  translations:
+    en: I can hardly wait for the new book to come out.
 - sentence: 続きが知りたくてたまらなくなった。
-- sentence: 欲しくてたまらなくなる。
-- sentence: 寒くてたまらなくなっています。
-- sentence: 会いたくてたまらなくなりました。
+  translations:
+    en: I couldn’t wait to find out what happened next.
 - sentence: 痛くてたまらなくて眠れない。
+  translations:
+    en: It hurts so much I can’t sleep.
 - sentence: 寒くて堪らない。
-- sentence: 会いたくて堪らなかった。
-- sentence: たまらなく彼女の歌が好きだった。
-- sentence: たまらなく彼女には会いたい。
-- sentence: たまらなく彼女に会いたくない。
-- sentence: たまらなく帰りたくなかった。
-- sentence: たまらなく母にも会いたい。
-- sentence: たまらなく母の声が聞きたくて泣いた。
-- sentence: たまらなく彼女に手紙を送りたかった。
-- sentence: 助けられたくてたまらない。
-- sentence: ここにいたくてたまらない。
-- sentence: 働いていたくてたまらない。
-- sentence: たまらなく彼女と話したい。
-- sentence: たまらなく故郷へ帰りたい。
-- sentence: たまらなく母から話を聞きたい。
-- sentence: たまらなくそこまで行きたい。
-- sentence: たまらなく母も会いたい。
-- sentence: たまらなく彼女は好きだった。
-- sentence: たまらなく母の友人の声が聞きたい。
-- sentence: たまらなく母の友人に彼女の手紙を送りたい。
-- sentence: たまらなく不安に感じました。
-- sentence: 寒くてたまらなくなっていました。
-- sentence: たまらなく助けられたい。
-- sentence: たまらなく助けられたかった。
-- sentence: たまらなく助けられたくて泣いた。
-- sentence: たまらなく助けられたくない。
-- sentence: たまらなく助けられたくなかった。
-- sentence: たまらなく愛されたい。
-- sentence: たまらなく褒められたい。
-- sentence: たまらなく認められたい。
-- sentence: たまらなく守られたい。
-- sentence: たまらなく名前を呼ばれたい。
-- sentence: たまらなく母に褒められたい。
-- sentence: たまらなく彼女から頼られたい。
-- sentence: たまらなく皆には認められたい。
-- sentence: たまらなく母の友人に褒められたかった。
-- sentence: たまらなく彼女に名前を呼ばれたい。
-- sentence: たまらなく彼女の父に自分の名前を呼ばれたい。
-- sentence: たまらなく母にも褒められたくない。
-- sentence: たまらなく彼に助けられたくなかった。
-- sentence: たまらなく不安に感じています。
-- sentence: たまらなく嬉しく感じています。
-- sentence: たまらなく幸せに感じています。
-- sentence: たまらなく寂しく感じています。
-- sentence: たまらなく母の声を懐かしく感じています。
-- sentence: たまらなく彼女が愛しく思えています。
-- sentence: 堪らなく助けられたい。
-- sentence: 堪らなく助けられたかった。
-- sentence: 堪らなく助けられたくて泣いた。
-- sentence: 堪らなく助けられたくない。
-- sentence: 堪らなく助けられたくなかった。
-- sentence: 堪らなく愛されたい。
-- sentence: 堪らなく褒められたい。
-- sentence: 堪らなく認められたい。
-- sentence: 堪らなく守られたい。
-- sentence: 堪らなく名前を呼ばれたい。
-- sentence: 堪らなく母に褒められたい。
-- sentence: 堪らなく彼女から頼られたい。
-- sentence: 堪らなく皆には認められたい。
-- sentence: 堪らなく母の友人に褒められたかった。
-- sentence: 堪らなく彼女に名前を呼ばれたい。
-- sentence: 堪らなく彼女の父に自分の名前を呼ばれたい。
-- sentence: 堪らなく母にも褒められたくない。
-- sentence: 堪らなく彼に助けられたくなかった。
-- sentence: 堪らなく不安に感じています。
-- sentence: 堪らなく嬉しく感じています。
-- sentence: 堪らなく幸せに感じています。
-- sentence: 堪らなく寂しく感じています。
-- sentence: 堪らなく母の声を懐かしく感じています。
-- sentence: 堪らなく彼女が愛しく思えています。
-- sentence: 堪らなく彼女に会いたい。
-- sentence: 堪らなく会いたくない。
-- sentence: 堪らなく母の友人に彼女の手紙を送りたい。
-- sentence: 堪らなく母の友人の声が聞きたかった。
-- sentence: 堪らなく彼女には会いたい。
-- sentence: 堪らなく母にも会いたい。
-- sentence: 堪らなく彼女が好きだった。
-- sentence: 堪らなく不安だ。
-- sentence: 堪らなく好きな人だ。
-- sentence: 堪らなく嬉しく感じた。
-- sentence: 堪らなく不安に感じました。
-- sentence: 堪らなく母の声が聞きたい。
-- sentence: 堪らなく寂しかった。
-- sentence: 堪らなく彼女と話したくて泣いた。
-- sentence: 堪らなく彼女に手紙を送りたくなかった。
-- sentence: 堪らなく母の友人に彼女の手紙を送られたい。
+  translations:
+    en: It’s unbearably cold.
+- sentence: 真夏の満員電車の暑さはたまらない。
+  translations:
+    en: I can’t stand the heat on a packed train in midsummer.

@@ -3,7 +3,17 @@ ruleVersion: 9
 examples: []
 exampleSentences:
 - sentence: 手紙が読まれた。
+  translations:
+    en: "The letter was read."
 - sentence: 辛い物は食べられる。
+  translations:
+    en: "I can eat spicy food."
 - sentence: 先生が話されます。
+  translations:
+    en: "The teacher will speak."
 - sentence: 昔のことが思われる。
+  translations:
+    en: "The old days come to mind."
 - sentence: 私は本を読ませられた。
+  translations:
+    en: "I was made to read a book."

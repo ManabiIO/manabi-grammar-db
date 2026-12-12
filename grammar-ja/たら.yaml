@@ -3,5 +3,11 @@ ruleVersion: 11
 examples: []
 exampleSentences:
 - sentence: 朝起きたら水を飲む。
+  translations:
+    en: I drink water when I get up in the morning.
 - sentence: 雨が降ったら休む。
+  translations:
+    en: If it rains, I'll take the day off.
 - sentence: 鳥だったら空を飛びたい。
+  translations:
+    en: If I were a bird, I'd want to fly.

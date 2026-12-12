@@ -3,5 +3,11 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 本を読んでしまう。
+  translations:
+    en: I'll finish reading the book.
 - sentence: ケーキを食べちゃう。
+  translations:
+    en: I'll finish off the cake.
 - sentence: 約束を忘れてしまった。
+  translations:
+    en: I completely forgot about our appointment.

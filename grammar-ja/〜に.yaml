@@ -3,8 +3,20 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 東京に住んでいる。
+  translations:
+    en: I live in Tokyo.
 - sentence: かばんの中に猫がいる。
+  translations:
+    en: There's a cat in the bag.
 - sentence: 学校に行きます。
+  translations:
+    en: I'm going to school.
 - sentence: 午後三時に集合した。
+  translations:
+    en: We met at three in the afternoon.
 - sentence: 遊びに来た。
+  translations:
+    en: I came over to hang out.
 - sentence: 勉強しに図書館へ行った。
+  translations:
+    en: I went to the library to study.

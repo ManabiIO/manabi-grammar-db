@@ -3,5 +3,11 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 彼は新しい車を欲しがる。
+  translations:
+    en: He seems to want a new car.
 - sentence: 子供は暗闇を怖がった。
+  translations:
+    en: The child was afraid of the dark.
 - sentence: 彼女は恥ずかしがって顔を伏せた。
+  translations:
+    en: She lowered her head in embarrassment.

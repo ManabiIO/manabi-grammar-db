@@ -2,13 +2,33 @@ ruleID: grammar.ja.source.takoboto.767
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: 部屋を出た。
-- sentence: 大阪を出発する。
-- sentence: 去年日本を離れた。
-- sentence: 彼はイギリスを去った。
+- sentence: 開演前に一度ホールを出た。
+  translations:
+    en: I stepped out of the hall briefly before the show.
+- sentence: 夜行列車は十一時に上野駅を出発する。
+  translations:
+    en: The night train leaves Ueno Station at eleven.
+- sentence: 卒業して初めて地元を離れた。
+  translations:
+    en: After graduation I moved away from my hometown for the first time.
+- sentence: 祖父は十六歳で島を去った。
+  translations:
+    en: My grandfather left the island at sixteen.
 - sentence: 駅を出て右に曲がる。
+  translations:
+    en: Leave the station and turn right.
 - sentence: 故郷を離れて暮らす。
+  translations:
+    en: I live away from my hometown.
 - sentence: 家を出ます。
+  translations:
+    en: I’m leaving the house.
 - sentence: 港を出発した。
+  translations:
+    en: We set out from the harbor.
 - sentence: 親元を離れない。
+  translations:
+    en: I won’t leave my parents’ home.
 - sentence: 席を立った。
+  translations:
+    en: I got up from my seat.

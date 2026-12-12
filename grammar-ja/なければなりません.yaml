@@ -3,8 +3,20 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 食べなければなりません。
+  translations:
+    en: "I have to eat."
 - sentence: 行かなければなりません。
+  translations:
+    en: "I have to go."
 - sentence: 読まなければなりません。
+  translations:
+    en: "I have to read it."
 - sentence: しなければなりません。
+  translations:
+    en: "I have to do it."
 - sentence: 来なければなりません。
+  translations:
+    en: "I have to come."
 - sentence: 安くなければなりません。
+  translations:
+    en: "It has to be inexpensive."

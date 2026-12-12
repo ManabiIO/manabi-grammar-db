@@ -3,5 +3,11 @@ ruleVersion: 14
 examples: []
 exampleSentences:
 - sentence: 寝不足のせいで疲れた。
+  translations:
+    en: I'm worn out from getting too little sleep.
 - sentence: 雨が降ったせいで遅れた。
+  translations:
+    en: The rain made me late.
 - sentence: 暑いせいで眠れない。
+  translations:
+    en: I can't sleep because of the heat.

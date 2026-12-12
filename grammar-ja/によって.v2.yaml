@@ -3,7 +3,17 @@ ruleVersion: 8
 examples: []
 exampleSentences:
 - sentence: 職員による点検を始める。
+  translations:
+    en: Staff will begin the inspection.
 - sentence: 電話による調査を続ける。
+  translations:
+    en: We'll continue conducting the survey by phone.
 - sentence: 大雪によって電車が止まった。
+  translations:
+    en: Heavy snow brought the trains to a halt.
 - sentence: 企業への不正アクセスによる情報の流出が続いた。
+  translations:
+    en: Unauthorized access to a company's systems led to an ongoing leak of information.
 - sentence: 学校への寄付による基金の増加を報告した。
+  translations:
+    en: We reported that donations to the school had increased the fund's balance.

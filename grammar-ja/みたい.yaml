@@ -3,6 +3,8 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: あの雲は魚みたいだ。
-- sentence: 彼は風邪をひいたみたいです。
+- sentence: 隣の店は今日は休みみたいだ。
+  translations:
+    en: It looks like the shop next door is closed today.
 - sentence: 夢みたいな話だ。
 - sentence: 今日は寒いみたいだ。

@@ -18,9 +18,11 @@ Thanks for helping improve **Manabi Grammar DB**!
 - For an English `Meaning`, maintain a claim-scoped source note and review status in `docs/meaning-evidence.json`. Lint checks that each note links a source, identifies its limited scope, and matches the exact Meaning text hash. Record sentence provenance separately; when origin is unknown, do not describe an example as original or quoted.
 
 ## Checks
-- Run `mise run lint` before sending PRs. CI will block merges if checks fail.
+- Run `mise run lint` locally before sending PRs. Run `mise run build-db` for full local content, schema, database and client checks. Pushes and pull requests do not run hosted qualification.
+- Give examples enough context to make the intended reading clear. Keep test fragments out of learner content. Lint rejects blank sentences, blank translations and identical example rows within an entry.
+- For a wording review, run the [offline example overlap audit](README.md#checking-example-overlap) against the pinned local archive. Keep source credits and license notices with reused wording. A grammar citation alone does not establish the origin of a sentence.
 
 ## License
-- All content in this repository is licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. See `LICENSE`.
+- The Manabi grammar dataset is licensed under **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**. See `LICENSE` and [Terms of Use](TERMS_OF_USE.md). Respect the separate licenses and attribution requirements on external references and credited examples.
 
 Matching definitions and regression fixtures belong in the private implementation repository. Public changes must not add executable matching fields or generated rule catalogs.

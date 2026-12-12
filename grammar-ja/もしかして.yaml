@@ -3,5 +3,7 @@ ruleVersion: 2
 examples: []
 exampleSentences:
 - sentence: もしかして彼が犯人ですか。
-- sentence: もしかして、あなたは社長ですか。
+- sentence: もしかして、この傘を探していましたか。
+  translations:
+    en: Were you looking for this umbrella by any chance?
 - sentence: もしかして雨が降るかもしれない。

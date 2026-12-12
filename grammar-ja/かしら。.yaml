@@ -4,7 +4,9 @@ examples: []
 exampleSentences:
 - sentence: 彼は来るかしら。
 - sentence: 誰がテレビをつけたかしら。
-- sentence: いくらかしら。
+- sentence: 今からでも予約できるかしら。
+  translations:
+    en: I wonder if I can still make a reservation.
 - sentence: 今日は暑いかしら
 - sentence: 本当かしら。
 - sentence: 彼は来ないかしら。

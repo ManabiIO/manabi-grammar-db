@@ -3,10 +3,14 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 彼は来るって言った。
-- sentence: 知らないって。
+- sentence: 店長は明日戻るって。
+  translations:
+    en: They say the manager will be back tomorrow.
 - sentence: 明日は雨だって聞いた。
 - sentence: 行かないって言った。
 - sentence: 『本』って言った。
 - sentence: 「行く」って言った。
-- sentence: 幾らたのまれたってできない。
+- sentence: 今さら謝ったって、割れた皿は元に戻らない。
+  translations:
+    en: Even if you apologize now, it won’t put the broken plate back together.
 - sentence: 彼は鍵ってこれと言った。

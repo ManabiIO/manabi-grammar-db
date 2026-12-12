@@ -2,7 +2,9 @@ ruleID: grammar.ja.source.takoboto.681
 ruleVersion: 6
 examples: []
 exampleSentences:
-- sentence: そんなこと有り得っこない。
+- sentence: この量の荷物は一人じゃ運べっこない。
+  translations:
+    en: There’s no way I can carry all this luggage by myself.
 - sentence: 今から走っても間に合いっこない。
 - sentence: そんな話は信じっこない。
 - sentence: 彼には理解できっこない。

@@ -3,7 +3,9 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 出かけようとすると、電話が鳴った。
-- sentence: バスを降りようとすると、後ろから押された。
+- sentence: 席を立とうとすると、猫が膝に飛び乗った。
+  translations:
+    en: Just as I was about to get up, the cat jumped onto my lap.
 - sentence: お風呂に入ろうとしたときに、電話が鳴った。
 - sentence: 彼女に告白しようとすると、友達が来た。
 - sentence: 話そうとすると、電話が鳴る。

@@ -3,6 +3,154 @@
   "description": "Scoped evidence inventory for every current English Meaning section. Status is partial unless all specific claims are reviewed. Each Meaning hash requires source review when changed; sentence-level example provenance is recorded separately and is not inferred from adjacent grammar references.",
   "entries": [
     {
+      "path": "grammar-ja/〜か.en.md",
+      "ruleID": "grammar.ja.source.takoboto.693",
+      "meaningSHA256": "89a118f89a6cd59880ef8cf071640a1627ebd59a0a8ace9141f044daa5ae9f2e",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:693",
+          "label": "〜か (entry 693)",
+          "url": "https://takoboto.jp/bunpo/693/",
+          "scope": "The gloss and examples 6996 and 7223 put a question inside a statement or request.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:775",
+          "label": "〜か (entry 775)",
+          "url": "https://takoboto.jp/bunpo/775/",
+          "scope": "The formation puts か at the end of a sentence. Examples 621 and 8628 show ですか and ましたか.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The references illustrate a plain embedded question. They do not cover every combination of politeness and quotation.",
+      "exampleProvenance": "Written for this entry with English translations — 「荷物がどの店に届いたか調べます。」、「次の当番が誰か、掲示板で確認した。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:693"],
+          "reading": "A question word supplies the unknown information inside a statement or request.",
+          "examples": {
+            "誰が来たか教えてください。": "Please tell me who came.",
+            "荷物がどの店に届いたか調べます。": "I’ll check which store received the package.",
+            "どの本を買うか決めた。": "I’ve decided which book to buy.",
+            "次の当番が誰か、掲示板で確認した。": "I checked the noticeboard to see whose turn was next.",
+            "彼が誰か知っています。": "I know who he is.",
+            "どこで会うかについて話した。": "We talked about where to meet.",
+            "どちらが安いかについて調べた。": "I checked which one was cheaper.",
+            "誰が来なかったかについて調べた。": "I checked who hadn’t come.",
+            "何を食べたいかについて相談した。": "We discussed what we wanted to eat."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜か.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.775",
+      "meaningSHA256": "73616701cfe9b9c5a1514a334dbcef6dfbb4d211e0d37e2da13884a127082883",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:775",
+          "label": "〜か (entry 775)",
+          "url": "https://takoboto.jp/bunpo/775/",
+          "scope": "The formation puts か at the end of a sentence. Examples 621 and 8628 show ですか and ましたか.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:693",
+          "label": "〜か (entry 693)",
+          "url": "https://takoboto.jp/bunpo/693/",
+          "scope": "The gloss and examples 6996 and 7223 put a question inside a statement or request.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:775"],
+          "reading": "A direct question ends in the polite predicate followed by か.",
+          "examples": {
+            "明日は休みですか。": "Do we have tomorrow off?",
+            "お茶を飲みますか？": "Would you like some tea?",
+            "もう出発しましたか。": "Have you left yet?",
+            "ここで待ってもいいですか。": "May I wait here?",
+            "日本語が分かりますか。": "Do you understand Japanese?",
+            "これは本ですか。": "Is this a book?"
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜かな.en.md",
+      "ruleID": "grammar.ja.source.takoboto.749",
+      "meaningSHA256": "3513986efab15d5a03cf75f2fb12afffab2e9d1edbe42a628faab55134419b5b",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:749",
+          "label": "〜かな (entry 749)",
+          "url": "https://takoboto.jp/bunpo/749/",
+          "scope": "The gloss expresses wondering. Example 5286 uses a volitional verb before かな.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The source illustrates wondering and deliberation. Tone and the surrounding conversation affect how much of an answer is expected.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:749"],
+          "reading": "The speaker considers a possibility or a course of action.",
+          "examples": {
+            "彼は来るかな。": "I wonder if he’ll come.",
+            "間違えたかな？": "Did I make a mistake, I wonder?",
+            "本当かな。": "I wonder if that’s true.",
+            "明日は暑いかな。": "I wonder if it’ll be hot tomorrow.",
+            "行こうかな。": "Maybe I’ll go.",
+            "行こうかなと考えている。": "I’m thinking I might go."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜が.en.md",
+      "ruleID": "grammar.ja.source.takoboto.725",
+      "meaningSHA256": "5407fbff72c6c25e01145f76b5c10cebcfba4fa63619444a2c8ea3b93ccb3e86",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:725",
+          "label": "〜が (entry 725)",
+          "url": "https://takoboto.jp/bunpo/725/",
+          "scope": "The formation joins two clauses. Example 4790 shows an outcome that goes against an intention.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:754",
+          "label": "〜が (entry 754)",
+          "url": "https://takoboto.jp/bunpo/754/",
+          "scope": "The gloss identifies が as the marker of the subject.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:725"],
+          "reading": "Two clauses express a contrast or an unexpected result.",
+          "examples": {
+            "雨だが出発する。": "It’s raining, but we’re setting out.",
+            "彼は来たが帰った。": "He came but went home again.",
+            "寒いが我慢する。": "It’s cold, but I’ll put up with it.",
+            "静かですが不便です。": "It’s quiet but inconvenient.",
+            "彼は来ないが心配ない。": "He’s not coming, but there’s no need to worry.",
+            "雨だったが、出発した。": "It was raining, but we set out."
+          }
+        }
+      ]
+    },
+    {
       "path": "grammar-ja/〜しかない.en.md",
       "ruleID": "grammar.ja.source.takoboto.259",
       "meaningSHA256": "636b68600b88d7db31b3e1f0224966994cfd6b9390e25111eb6a70a52b349f67",
@@ -24,7 +172,97 @@
         }
       ],
       "uncovered": "The source origins of the existing 水しかない and 待つしかない example sentences are unassigned; their English translations are editorial glosses.",
-      "exampleProvenance": "TUFS §V example 34 supplies the Japanese sentence ジュースしかありません; its English translation is editorial. The source origin of the existing 水しかない and 待つしかない examples remains unknown or unassigned; their English translations are editorial glosses."
+      "exampleProvenance": "TUFS §V example 34 supplies the Japanese sentence ジュースしかありません; its English translation is editorial. The source origin of the existing 水しかない and 待つしかない examples remains unknown or unassigned; their English translations are editorial glosses. New English translations of the other Japanese examples are editorial."
+    },
+    {
+      "path": "grammar-ja/〜たい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1538",
+      "meaningSHA256": "a27fa43c7fba898b69e80eacbfd0dcc5f5e548c957a7e38c9e35ee2a4394ee1c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1538",
+          "label": "〜たい (entry 1538)",
+          "url": "https://takoboto.jp/bunpo/1538/",
+          "scope": "The formation attaches たい to a verb stem. Examples 6442 and 8780 show a wish and a question in polite speech.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The source establishes the positive formation. It does not illustrate the negative たくない in the examples.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1538"],
+          "reading": "The speaker wants to perform an action.",
+          "examples": {
+            "日本語を学びたい。": "I want to learn Japanese.",
+            "家に帰りたいです。": "I'd like to go home."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜て.en.md",
+      "ruleID": "grammar.ja.source.takoboto.609",
+      "meaningSHA256": "d427bff3aef6601f75cd90e461f74960d0c5c8446cc55f881307c4819a616e03",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:609",
+          "label": "〜て (entry 609)",
+          "url": "https://takoboto.jp/bunpo/609/",
+          "scope": "The gloss identifies the linking use. Example 6248 joins two actions and example 707 joins adjective descriptions.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:783",
+          "label": "て形+いる (て居る) (entry 783)",
+          "url": "https://takoboto.jp/bunpo/783/",
+          "scope": "The gloss and example 5210 illustrate an activity in progress with ている.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "Other uses in the examples, including a short request and reasons with なくて, need separate evidence.",
+      "exampleProvenance": "Written for this entry with English translations — 「湯を沸かして、お茶をいれた。」、「薄くて軽い毛布を探しています。」、「切符を買って、ホームに上がった。」、「駅から自転車を押して帰った。」、「弟はベランダで朝顔を育てています。」、「両手で箱を抱えて階段を下りた。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:609"],
+          "reading": "The first form connects an action or a description to what follows.",
+          "examples": {
+            "湯を沸かして、お茶をいれた。": "I boiled some water and made tea.",
+            "薄くて軽い毛布を探しています。": "I’m looking for a blanket that’s thin and light.",
+            "切符を買って、ホームに上がった。": "I bought a ticket and went up to the platform."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜で.en.md",
+      "ruleID": "grammar.ja.source.takoboto.624",
+      "meaningSHA256": "4d13c5d36ce2f0b476153959d262f7dec0b69de57c55ea14695e80897cad3610",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:624",
+          "label": "〜で (entry 624)",
+          "url": "https://takoboto.jp/bunpo/624/",
+          "scope": "The gloss and examples 4782 and 7236 identify a tool and the place of an action. Example 7243 shows で after a period of time.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The price use and the example with 自分で are outside the reviewed place, means and duration evidence.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:624"],
+          "reading": "The phrase identifies transport, a tool, or an action’s location.",
+          "examples": {
+            "電車で港へ向かった。": "I headed to the port by train.",
+            "木のペンで手紙を書く。": "I write letters with a wooden pen.",
+            "森で鳥を観察した。": "I watched birds in the forest."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/〜と.en.md",
@@ -69,7 +307,7 @@
         }
       ],
       "uncovered": "The sources support the cited conditional, quotation, noun-listing, and polite forms only within their stated scopes. They do not establish frequency for the polite forms, generalize the single ませんと attestation, or establish the origins of the other page examples.",
-      "exampleProvenance": "Takoboto phrase #181, by Amatuka, supplies the quoted rain sentence and English translation under CC BY-SA 2.0. The origins of the other examples on this page remain unknown.",
+      "exampleProvenance": "Takoboto phrase #181, by Amatuka, supplies the quoted rain sentence and English translation under CC BY-SA 2.0. The origins of the other examples on this page remain unknown. New English translations of the other Japanese examples are editorial.",
       "exampleAttributions": [
         {
           "id": "creativecommons:by-sa-2.0",
@@ -81,9 +319,48 @@
       ]
     },
     {
+      "path": "grammar-ja/〜な.en.md",
+      "ruleID": "grammar.ja.source.takoboto.638",
+      "meaningSHA256": "296670b1eabe148710ddc0bdb5dd7bf9d45c780b20b4f19fbfe9be760f95f44b",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:638",
+          "label": "〜な (entry 638)",
+          "url": "https://takoboto.jp/bunpo/638/",
+          "scope": "Examples 719 and 5324 show な linking a description to a noun, including after きれい.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:737",
+          "label": "〜の (entry 737)",
+          "url": "https://takoboto.jp/bunpo/737/",
+          "scope": "Example 4836 illustrates なの at the end of a question with a な-adjective.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The contracted explanatory form なんです in the examples goes beyond the cited question.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:638"],
+          "reading": "A な-adjective describes the noun that follows.",
+          "examples": {
+            "変な人に会った。": "I met a strange person.",
+            "きれいな花が咲く。": "Beautiful flowers bloom.",
+            "静かな部屋で読む。": "I read in a quiet room.",
+            "便利な道具を使う。": "I use a handy tool.",
+            "元気な子供だ。": "That’s an energetic child.",
+            "親切な先生だ。": "She’s a kind teacher.",
+            "好きな人だ。": "That’s the person I like."
+          }
+        }
+      ]
+    },
+    {
       "path": "grammar-ja/〜に.en.md",
       "ruleID": "grammar.ja.source.takoboto.626",
-      "meaningSHA256": "3881e006cbd9c825ef7dead3fc2647a104036479e7cb9283b4f493b13a5f2531",
+      "meaningSHA256": "0cb65009ab3cf3427b61af93a771ff55fa79304f66337716b8567281255971d1",
       "status": "partial",
       "sources": [
         {
@@ -101,8 +378,28 @@
           "kind": "independent"
         }
       ],
-      "uncovered": "The bound entry is broad; TUFS pins the listed location, destination, time, and purpose sections. The claim that one sentence may contain independent に roles and the page example translation remain unchecked.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The source sections cover each use separately. The sentence combining time and purpose was written to illustrate the distinction.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:626"],
+          "reading": "A location of existence, a destination or a point in time precedes に.",
+          "examples": {
+            "東京に住んでいる。": "I live in Tokyo.",
+            "かばんの中に猫がいる。": "There's a cat in the bag.",
+            "学校に行きます。": "I'm going to school.",
+            "午後三時に集合した。": "We met at three in the afternoon."
+          }
+        },
+        {
+          "sourceIDs": ["tufs:053"],
+          "reading": "The verb stem before に expresses the purpose of the trip.",
+          "examples": {
+            "遊びに来た。": "I came over to hang out.",
+            "勉強しに図書館へ行った。": "I went to the library to study."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/〜に.v2.en.md",
@@ -133,31 +430,534 @@
         }
       ],
       "uncovered": "The origins of the six example sentences in the entry are unassigned.",
-      "exampleProvenance": "The flower and book illustrations in the explanation use the first two sentences from this entry. The English descriptions explain the participant roles. Takoboto phrases #697 and #4902 and the cited TUFS examples support the grammar, but are different sentences."
+      "exampleProvenance": "The flower and book illustrations in the explanation use the first two sentences from this entry. The English descriptions explain the participant roles. Takoboto phrases #697 and #4902 and the cited TUFS examples support the grammar, but are different sentences. New English translations of the other Japanese examples are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["tufs:028"],
+          "reading": "The first sentence identifies the recipient. With もらう the person marked by に is the giver.",
+          "examples": {
+            "姉に花を贈った。": "I gave my older sister some flowers.",
+            "父に本をもらった。": "I got a book from my father."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜ね.en.md",
+      "ruleID": "grammar.ja.source.takoboto.628",
+      "meaningSHA256": "228d463795474b03de7ae532442ae76c24b510cee09fd55c44bf009a8ca4b301",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:628",
+          "label": "〜ね (entry 628)",
+          "url": "https://takoboto.jp/bunpo/628/",
+          "scope": "Examples 4875 and 4876 show agreement and a check on an arrangement.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:752",
+          "label": "〜よ (entry 752)",
+          "url": "https://takoboto.jp/bunpo/752/",
+          "scope": "The gloss describes emphasis and information the listener may be hearing for the first time.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "These are two conversational uses. The source does not settle the tone of every utterance.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:628"],
+          "reading": "The speaker invites agreement or checks something with the listener.",
+          "examples": {
+            "彼は来るね。": "He’s coming, right?",
+            "寒いですね。": "It’s cold, isn’t it?",
+            "雨だったね。": "It rained, didn’t it?",
+            "彼は来たね。": "He did come, didn’t he?",
+            "本当だね。": "That’s true, isn’t it?"
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜の.en.md",
+      "ruleID": "grammar.ja.source.takoboto.574",
+      "meaningSHA256": "6b1695d49045af64556acd1cdfa3f4a067791a63ad23ca041865900e5771b2c6",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:574",
+          "label": "〜の (entry 574)",
+          "url": "https://takoboto.jp/bunpo/574/",
+          "scope": "Examples 631 and 632 show a possessor with and without the following noun.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The cited examples establish ownership and omission. The location reading in 東京の大学 is an additional editorial illustration.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:574"],
+          "reading": "The first noun identifies the owner of an expressed or understood item.",
+          "examples": {
+            "私の本を読む。": "I read my own book.",
+            "彼の車が来た。": "His car arrived.",
+            "私のです。": "It’s mine."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜の.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.641",
+      "meaningSHA256": "f09150cd8df26b855ea375ec4896b2eb0404b316ede315c1e6bae27bd33ca5f7",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:641",
+          "label": "〜の (entry 641)",
+          "url": "https://takoboto.jp/bunpo/641/",
+          "scope": "The formation turns a verb phrase into a noun phrase. Examples 720, 757 and 8635 show のは, のを and のが.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:641"],
+          "reading": "An activity or event becomes a noun phrase followed by は, を or が.",
+          "examples": {
+            "走るのは楽しい。": "Running is fun.",
+            "彼が来るのを待つ。": "I’ll wait for him to come.",
+            "本を読むのが好きだ。": "I like reading books.",
+            "彼が来ないのは困る。": "It’s a problem if he doesn’t come."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/〜の.v3.en.md",
       "ruleID": "grammar.ja.source.takoboto.737",
-      "meaningSHA256": "e5966775b89a450757818f23955d56bb1a0b766625bbc932210c4def3e389cf0",
+      "meaningSHA256": "4c05b3e435e0320deb17a06d01e7d4181237096e6dcd1fed247d92d727d5ec50",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:737",
           "label": "〜の (entry 737)",
           "url": "https://takoboto.jp/bunpo/737/",
-          "scope": "Entry 737, Meaning gloss and phrase formation: sentence-final の can ask a question; it does not establish the explanatory use cited separately.",
+          "scope": "Examples 4833 and 4834 contrast a question and a statement ending in の. Examples 4835 and 4836 illustrate なの after a noun and a な-adjective.",
           "kind": "bound"
         },
         {
           "id": "takoboto:397",
-          "label": "Takoboto #397",
+          "label": "〜んです、〜のです (entry 397)",
           "url": "https://takoboto.jp/bunpo/397/",
-          "scope": "Entry 397, Meaning gloss and example: explanatory のです can supply a reason or explanation.",
+          "scope": "Examples 410 and 411 use んです in conversations asking for and giving explanations.",
+          "kind": "registry-reference"
+        },
+        {
+          "id": "takoboto:1731",
+          "label": "のだ (entry 1731)",
+          "url": "https://takoboto.jp/bunpo/1731/",
+          "scope": "Examples 7786 and 7787 illustrate explanatory questions and an answer with んです or のです.",
           "kind": "registry-reference"
         }
       ],
-      "uncovered": "Takoboto #737 covers interrogative sentence-final の; #397 gives an explanatory のです sense. The exact なの attachment rule and contrasts with possessive/clause-nominalizer の still need claim-level review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The conversational effect of a statement ending in の depends on context and tone. The sources do not describe every register.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. Written for this entry with English translations — 「今日は先に帰るね。明日の朝が早いの。」.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:737"],
+          "reading": "Sentence-final の asks about a situation or explains it in a reply.",
+          "examples": {
+            "どこへ行くの？": "Where are you going?",
+            "何をしているの？": "What are you doing?",
+            "彼は来ないの？": "Isn’t he coming?",
+            "これは本なの？": "Is this a book?",
+            "もう帰ったの？": "Did you go home already?",
+            "本当にいいの？": "Are you sure it’s okay?",
+            "今日は先に帰るね。明日の朝が早いの。": "I’m heading home ahead of you today. I have an early start tomorrow."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜は.en.md",
+      "ruleID": "grammar.ja.source.takoboto.660",
+      "meaningSHA256": "c42f6122f17a775360e8ee9d71a5a25ab7f5a91b3efeb88650fe402659cd5832",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:660",
+          "label": "〜は (entry 660)",
+          "url": "https://takoboto.jp/bunpo/660/",
+          "scope": "The gloss and example 4988 contrast two alternatives marked with は.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The paired contrast is explicit in the source. The implied contrast in the weekday example depends on context.",
+      "exampleProvenance": "Written for this entry with English translations — 「姉は泳げるが、私は泳げない。」、「この店は昼は混むが、夜は静かだ。」、「安くはあるが、置く場所がない。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:660"],
+          "reading": "Two marked alternatives are compared.",
+          "examples": {
+            "姉は泳げるが、私は泳げない。": "My older sister can swim, but I can’t.",
+            "紅茶は好きだがコーヒーは嫌いだ。": "I like black tea, but I hate coffee.",
+            "この店は昼は混むが、夜は静かだ。": "This place gets busy at lunchtime, but it’s quiet at night."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜へ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.778",
+      "meaningSHA256": "6c226ba0d0b17d59ce00446374696682fd56bbbfbc58aa6b33d20e48f4a66156",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:778",
+          "label": "〜へ (entry 778)",
+          "url": "https://takoboto.jp/bunpo/778/",
+          "scope": "The gloss lists direction and gives the particle’s pronunciation. Example 4810 uses へ with 行く.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:624",
+          "label": "〜で (entry 624)",
+          "url": "https://takoboto.jp/bunpo/624/",
+          "scope": "The gloss and examples 4782 and 7236 identify a tool and the place of an action.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The directional use is covered. The reference does not fully explain the separate への construction in the examples.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:778"],
+          "reading": "The noun names a direction or destination.",
+          "examples": {
+            "駅へ歩いて行く。": "I’ll walk to the station.",
+            "東京へ戻った。": "I went back to Tokyo.",
+            "海外へ引っ越す。": "I’m moving abroad."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜も.en.md",
+      "ruleID": "grammar.ja.source.takoboto.576",
+      "meaningSHA256": "5587907b28a2edf4f101201fb6e75bd561365174d7ef3e5de10d20ce4155d8ff",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:576",
+          "label": "〜も (entry 576)",
+          "url": "https://takoboto.jp/bunpo/576/",
+          "scope": "The gloss and examples 637 and 4859 add another item or person.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The paired contrast illustrates how focus changes. The negative reading has its own entry.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:576"],
+          "reading": "The marked item is added to another one already understood.",
+          "examples": {
+            "妹も音楽が好きだ。": "My younger sister likes music too.",
+            "お茶も飲みたい。": "I’d like some tea as well.",
+            "この本も私のです。": "This book is mine too.",
+            "今日も雨が降った。": "It rained again today.",
+            "あの小さいのも欲しい。": "I want that little one too."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜も.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.622",
+      "meaningSHA256": "deb9f815cd48de04755697926aa378ad93c80fad1edd9197cc9257e7a228d2ba",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:622",
+          "label": "〜も (entry 622)",
+          "url": "https://takoboto.jp/bunpo/622/",
+          "scope": "Examples 691 and 4866 show two excluded items and one additional negative statement.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「弟は納豆も豆腐も食べない。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:622"],
+          "reading": "The negative predicate applies to an additional item or to both items marked by も.",
+          "examples": {
+            "僕も知らない。": "I don’t know either.",
+            "妹も魚を食べない。": "My younger sister doesn’t eat fish either.",
+            "これも先生の車ではない。": "This isn’t the teacher’s car either.",
+            "弟も来ません。": "My younger brother isn’t coming either.",
+            "弟は納豆も豆腐も食べない。": "My younger brother eats neither natto nor tofu.",
+            "私も行かなかった。": "I didn’t go either."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜よ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.752",
+      "meaningSHA256": "370b8972da5ae03799ff41feaca6905981dfacbf302001e57b21b52d798629ed",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:752",
+          "label": "〜よ (entry 752)",
+          "url": "https://takoboto.jp/bunpo/752/",
+          "scope": "The gloss describes emphasis and information the listener may be hearing for the first time.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:628",
+          "label": "〜ね (entry 628)",
+          "url": "https://takoboto.jp/bunpo/628/",
+          "scope": "Examples 4875 and 4876 show agreement and a check on an arrangement.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "These readings describe the two conversational settings shown. Intonation can change the effect.",
+      "exampleProvenance": "Written for this entry with English translations — 「切符の売り場は二階だよ。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:752"],
+          "reading": "The speaker offers information or stresses a point.",
+          "examples": {
+            "切符の売り場は二階だよ。": "The ticket counter is on the second floor.",
+            "今日は寒いよ。": "It’s cold out today, you know.",
+            "彼は学生だよ。": "He’s a student, you know.",
+            "彼は帰ったよ。": "He’s already gone home.",
+            "本当ですよ。": "It really is true."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜を.en.md",
+      "ruleID": "grammar.ja.source.takoboto.765",
+      "meaningSHA256": "481f8815956744b9e8ecbb179c7b0df514311326f67156c40d43a1f4ccc42e9e",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:765",
+          "label": "〜を (entry 765)",
+          "url": "https://takoboto.jp/bunpo/765/",
+          "scope": "The formation places を between the object noun and the verb.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:766",
+          "label": "〜を (entry 766)",
+          "url": "https://takoboto.jp/bunpo/766/",
+          "scope": "The gloss identifies a place traversed. Examples 889 and 4954 illustrate a walk and a train route.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「旅行の前に予備の電池を買った。」、「青い封筒を二枚ください。」、「弟が夕飯の材料を買いに行った。」、「なくした鍵を探しています。」、「寝る前に白湯を飲む。」、「祖母は今も毎晩日記を書いている。」、「玄関の電気を消してくるね。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:765"],
+          "reading": "The noun before を names the object of the action.",
+          "examples": {
+            "旅行の前に予備の電池を買った。": "I bought spare batteries before the trip.",
+            "青い封筒を二枚ください。": "Two blue envelopes, please.",
+            "弟が夕飯の材料を買いに行った。": "My younger brother went out to buy ingredients for dinner.",
+            "なくした鍵を探しています。": "I’m looking for a key I lost.",
+            "寝る前に白湯を飲む。": "I drink warm water before bed.",
+            "祖母は今も毎晩日記を書いている。": "My grandmother still writes in her diary every night.",
+            "玄関の電気を消してくるね。": "I’ll go turn off the light in the entryway.",
+            "彼は歌を歌いました。": "He sang a song.",
+            "手を洗う。": "I wash my hands.",
+            "注意を払った。": "I paid attention.",
+            "時間を過ごした。": "I spent some time there."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜を.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.766",
+      "meaningSHA256": "7dca2a628f0dc971a6a3bf330d591cdeda9fc8473f6be06d28c77e3baa841c9e",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:766",
+          "label": "〜を (entry 766)",
+          "url": "https://takoboto.jp/bunpo/766/",
+          "scope": "The gloss identifies a place traversed. Examples 889 and 4954 illustrate a walk and a train route.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:767",
+          "label": "〜を (entry 767)",
+          "url": "https://takoboto.jp/bunpo/767/",
+          "scope": "The gloss names the point of departure. Examples 890 and 4950 use 出る and 出発する.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「朝市の帰りに川沿いの道を歩いた。」、「終バスが商店街をゆっくり走っていく。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:766"],
+          "reading": "The movement follows a path or passes through an area.",
+          "examples": {
+            "朝市の帰りに川沿いの道を歩いた。": "I walked along the river on my way back from the morning market.",
+            "川を泳いで渡った。": "I swam across the river.",
+            "道路を走る。": "I run along the road.",
+            "空を飛んでいる。": "It’s flying through the sky.",
+            "橋を渡りました。": "I crossed the bridge.",
+            "廊下を歩いて来た。": "I came walking down the hall.",
+            "山道を登る。": "I climb up the mountain trail.",
+            "終バスが商店街をゆっくり走っていく。": "The last bus makes its way slowly through the shopping district."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜を.v3.en.md",
+      "ruleID": "grammar.ja.source.takoboto.767",
+      "meaningSHA256": "f33a9680e467fd7ba7098723e0d487d5ac3017f390820f110311cd993176682d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:767",
+          "label": "〜を (entry 767)",
+          "url": "https://takoboto.jp/bunpo/767/",
+          "scope": "The gloss names the point of departure. Examples 890 and 4950 use 出る and 出発する.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:778",
+          "label": "〜へ (entry 778)",
+          "url": "https://takoboto.jp/bunpo/778/",
+          "scope": "The gloss lists direction and gives the particle’s pronunciation. Example 4810 uses へ with 行く.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「開演前に一度ホールを出た。」、「夜行列車は十一時に上野駅を出発する。」、「卒業して初めて地元を離れた。」、「祖父は十六歳で島を去った。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:767"],
+          "reading": "The marked place is where someone sets out or what they leave behind.",
+          "examples": {
+            "開演前に一度ホールを出た。": "I stepped out of the hall briefly before the show.",
+            "夜行列車は十一時に上野駅を出発する。": "The night train leaves Ueno Station at eleven.",
+            "卒業して初めて地元を離れた。": "After graduation I moved away from my hometown for the first time.",
+            "祖父は十六歳で島を去った。": "My grandfather left the island at sixteen.",
+            "駅を出て右に曲がる。": "Leave the station and turn right.",
+            "故郷を離れて暮らす。": "I live away from my hometown.",
+            "家を出ます。": "I’m leaving the house.",
+            "港を出発した。": "We set out from the harbor."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜んです、〜のです.en.md",
+      "ruleID": "grammar.ja.source.takoboto.397",
+      "meaningSHA256": "5cc2c2f23d44ce56162417d99d2b9d2b522325741149498a0e8d3d3c0371a70d",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:397",
+          "label": "〜んです、〜のです (entry 397)",
+          "url": "https://takoboto.jp/bunpo/397/",
+          "scope": "Examples 410 and 411 use んです in conversations asking for and giving explanations.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1731",
+          "label": "のだ (entry 1731)",
+          "url": "https://takoboto.jp/bunpo/1731/",
+          "scope": "Examples 7786 and 7787 illustrate explanatory questions and an answer with んです or のです.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The adjective connection in 静かなんです is outside the verb examples cited here.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:397"],
+          "reading": "The speaker supplies background for the situation.",
+          "examples": {
+            "明日行くんです。": "The thing is, I'm going tomorrow.",
+            "昨日休んだのです。": "You see, I took yesterday off."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜始める.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1301",
+      "meaningSHA256": "d3522a8e8399449f3f98efd862bb699811054de918a01e58ee2b49be9dd3b705",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1301",
+          "label": "〜始める (entry 1301)",
+          "url": "https://takoboto.jp/bunpo/1301/",
+          "scope": "The formation uses the verb stem. Examples 1180 and 4370 show the start of an activity and a natural event in the past.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1301"],
+          "reading": "The focus is the onset of an activity or event.",
+          "examples": {
+            "雨が降り始めた。": "It started raining.",
+            "本を読み始める。": "I'll start reading the book.",
+            "彼は話し始めた。": "He began to speak."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/〜時.en.md",
+      "ruleID": "grammar.ja.source.takoboto.509",
+      "meaningSHA256": "242d6b33d7a5f8b9c39666821d7d7b5be5c358716fd4243f5f76ba1bcc1baff3",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:509",
+          "label": "〜時 (entry 509)",
+          "url": "https://takoboto.jp/bunpo/509/",
+          "scope": "The formation lists plain verbs, い-adjectives, な-adjectives with な and nouns with の before 時. Example 531 uses a past verb.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「忙しい時は昼ご飯を机で食べる。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:509"],
+          "reading": "The phrase before 時 identifies the occasion for the main event.",
+          "examples": {
+            "日本に行った時に会った。": "We met when I went to Japan.",
+            "困ったときは相談する。": "When I run into a problem, I ask for advice.",
+            "忙しい時は昼ご飯を机で食べる。": "When I'm busy, I eat lunch at my desk.",
+            "静かな時に読む。": "I read when it's quiet.",
+            "子供の時によく泳いだ。": "I used to swim a lot as a child.",
+            "会議のときに話す。": "I'll talk about it at the meeting."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/おかげで.en.md",
@@ -181,7 +981,40 @@
         }
       ],
       "uncovered": "The linked sources support the listed forms, spellings, gratitude, and irony. They do not establish how frequent the spellings or ironic use are.",
-      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples. New English translations of the other Japanese examples are editorial."
+    },
+    {
+      "path": "grammar-ja/おく.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1350",
+      "meaningSHA256": "edb3162c4ceb0a728e1a2bcc1bf9b536d7586277d3db1870775db522b33c1706",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1350",
+          "label": "おく (entry 1350)",
+          "url": "https://takoboto.jp/bunpo/1350/",
+          "scope": "The gloss and examples 3302 and 4321 cover preparing in advance and leaving something for later.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:784",
+          "label": "て形+ある (て在る・て有る) (entry 784)",
+          "url": "https://takoboto.jp/bunpo/784/",
+          "scope": "The gloss describes a state resulting from a deliberate act. Examples 3250 and 3251 put が before the verb phrase.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The contracted forms 飲んどく and 書いといた in the examples are outside the cited full forms.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1350"],
+          "reading": "The speaker leaves something in a chosen state.",
+          "examples": {
+            "窓を開けておく。": "I'll leave the window open."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/か〜ないかのうちに.en.md",
@@ -198,7 +1031,43 @@
         }
       ],
       "uncovered": "The source supports “just as/as soon as” and gives one form. The precise “before fully happened” nuance and this page example have not been checked against a source passage.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/かどうか.en.md",
+      "ruleID": "grammar.ja.source.takoboto.893",
+      "meaningSHA256": "1946fbbaa66d70a97b4c51624723a9f61ef276cb1cec39b3e2875eb3d467ca90",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:893",
+          "label": "かどうか (entry 893)",
+          "url": "https://takoboto.jp/bunpo/893/",
+          "scope": "The formation lists plain verbs and nouns before かどうか. Example 3638 leaves a yes-or-no question open.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:693",
+          "label": "〜か (entry 693)",
+          "url": "https://takoboto.jp/bunpo/693/",
+          "scope": "The gloss and examples 6996 and 7223 put a question inside a statement or request.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:893"],
+          "reading": "The embedded question asks whether a proposition is true.",
+          "examples": {
+            "彼が来るかどうか分からない。": "I don’t know whether he’ll come.",
+            "その料理がおいしいかどうか試す。": "I’ll try the dish to see if it’s good.",
+            "明日が休みかどうか聞く。": "I’ll ask if we have tomorrow off.",
+            "彼が来なかったかどうか調べる。": "I’ll check whether he failed to show up."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/かのようだ.en.md",
@@ -215,7 +1084,76 @@
         }
       ],
       "uncovered": "The source supports the core “as if/like” meaning. The hypothetical truth condition, に/な variants, inflection, and contrasts with 誰かのようだ / 本のようだ need separate review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/から.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1216",
+      "meaningSHA256": "d6ab47206b44a1df9a54ae7b6eea73b5571f6530ea75894eefe03b991c3cceb2",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1216",
+          "label": "から (entry 1216)",
+          "url": "https://takoboto.jp/bunpo/1216/",
+          "scope": "The formation puts から after the reason. Example 471 follows it with a request. Example 8667 illustrates noun + だから.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1217",
+          "label": "ので (entry 1217)",
+          "url": "https://takoboto.jp/bunpo/1217/",
+          "scope": "The formation lists verb and adjective endings and shows な before ので with a noun or な-adjective.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1216"],
+          "reading": "The first clause explains the speaker’s choice.",
+          "examples": {
+            "雨が降るから出かけない。": "I'm staying in because it's going to rain.",
+            "今日は休日だから休む。": "I'm taking it easy because it's my day off today."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/から〜まで.en.md",
+      "ruleID": "grammar.ja.source.takoboto.169",
+      "meaningSHA256": "21704f1eeedd5dd83d7f3fa0823c7b3b76cf6c8a859aff740866a259c6f35950",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:169",
+          "label": "から〜まで (entry 169)",
+          "url": "https://takoboto.jp/bunpo/169/",
+          "scope": "The gloss and example 470 give the beginning and end of a period.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:719",
+          "label": "まで (entry 719)",
+          "url": "https://takoboto.jp/bunpo/719/",
+          "scope": "Example 838 uses から and まで with the two endpoints of a trip.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「駅から美術館まで歩いた。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:169"],
+          "reading": "The two marked points delimit a journey or period.",
+          "examples": {
+            "東京から京都まで旅をする。": "I'm going to travel from Tokyo to Kyoto.",
+            "駅から美術館まで歩いた。": "I walked from the station to the art museum.",
+            "春から寒い冬まで滞在する。": "I'll stay from spring until the cold months of winter."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/が.en.md",
@@ -253,7 +1191,7 @@
         }
       ],
       "uncovered": "The cited sources establish subject marking and the identifying use described here. They do not cover the full range of が constructions or the separate clause-linking use.",
-      "exampleProvenance": "Canonical example 雨が降っている。 / It is raining. is the direct-link Tatoeba pair: Japanese native sentence 5212, normalized occurrence sent_24c2410e9f3c23b749e12fb5bcc2cc7b, credited exactly “Tatoeba contributors, sentence 5212 (current owner: bunbuku)” at https://tatoeba.org/en/sentences/show/5212; English native sentence 1862, normalized translation tr_6e59df47eccd14775a059c62341e1b54, credited exactly “Tatoeba contributors, sentence 1862 (current owner: CK)” at https://tatoeba.org/en/sentences/show/1862. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000000.jsonl line 486, SHA-256 5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 太郎が学校に行く。 and 「始める」が条件だ。 are unknown or unassigned.",
+      "exampleProvenance": "Canonical example 雨が降っている。 / It is raining. is the direct-link Tatoeba pair: Japanese native sentence 5212, normalized occurrence sent_24c2410e9f3c23b749e12fb5bcc2cc7b, credited exactly “Tatoeba contributors, sentence 5212 (current owner: bunbuku)” at https://tatoeba.org/en/sentences/show/5212; English native sentence 1862, normalized translation tr_6e59df47eccd14775a059c62341e1b54, credited exactly “Tatoeba contributors, sentence 1862 (current owner: CK)” at https://tatoeba.org/en/sentences/show/1862. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000000.jsonl line 486, SHA-256 5bfe7943cf12cf14379aa95a12b44abee71fef24b162daea26c60aa97c1b0e8b. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 太郎が学校に行く。 and 「始める」が条件だ。 are unknown or unassigned. New English translations of the other Japanese examples are editorial. Written for this entry with English translations — 「この箱には赤いボタンが二つ付いている。」.",
       "exampleAttributions": [
         {
           "id": "tatoeba:ja-sentence-5212",
@@ -288,6 +1226,71 @@
           "url": "https://creativecommons.org/licenses/by/2.0/fr/",
           "scope": "Both records are licensed  CC BY 2.0 FR .",
           "kind": "attribution"
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/がる.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1170",
+      "meaningSHA256": "17b53a736343cb0c040ecd4ae53ec4d36bd6131e7038b774e98baa8b190d7c60",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1170",
+          "label": "がる (entry 1170)",
+          "url": "https://takoboto.jp/bunpo/1170/",
+          "scope": "The formation removes the final い. Example 713 uses を with 欲しがる to describe another person’s desire.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:756",
+          "label": "欲しい (entry 756)",
+          "url": "https://takoboto.jp/bunpo/756/",
+          "scope": "The formations distinguish a wanted item marked by が from an action in the て form followed by ほしい.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1170"],
+          "reading": "A person shows a desire, fear or embarrassment.",
+          "examples": {
+            "彼は新しい車を欲しがる。": "He seems to want a new car.",
+            "子供は暗闇を怖がった。": "The child was afraid of the dark.",
+            "彼女は恥ずかしがって顔を伏せた。": "She lowered her head in embarrassment."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/けれども.en.md",
+      "ruleID": "grammar.ja.source.takoboto.724",
+      "meaningSHA256": "3618895fd240ec75c27541a644ea6330ae8ff3426f26659012974b46a9c006da",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:724",
+          "label": "けれども (entry 724)",
+          "url": "https://takoboto.jp/bunpo/724/",
+          "scope": "The formation links two clauses. Example 862 uses けれども and example 864 uses the shorter けれど after だ.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The sentence-initial use after a full stop is separate from the linking pattern reviewed here. The origin of the earlier bilingual pair is unassigned.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. The earlier translation of 高い。けれども買った。 has no recorded source.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:724"],
+          "reading": "The second clause contrasts with the first.",
+          "examples": {
+            "雨が降っていたけれども楽しかった。": "We had fun even though it was raining.",
+            "高いけれども買った。": "It was expensive, but I bought it anyway.",
+            "便利だけれども重い。": "It's handy, but it's heavy.",
+            "知らないけれど聞いてみる。": "I don't know, but I'll ask.",
+            "歩いたけれど疲れない。": "I walked, but I don't feel tired."
+          }
         }
       ]
     },
@@ -351,7 +1354,7 @@
         }
       ],
       "uncovered": "The sources support the decision reading and the negative nonpast pattern. They do not establish the origin of 砂糖を入れないことにします。; that English translation is an editorial gloss. Inflection, the contrast with ことになる, and other example origins remain unassigned.",
-      "exampleProvenance": "The source of the existing 砂糖を入れないことにします。 sentence is unknown or unassigned. Its English translation “I've decided not to add sugar.” is an editorial gloss, not a source quotation."
+      "exampleProvenance": "The source of the existing 砂糖を入れないことにします。 sentence is unknown or unassigned. Its English translation “I've decided not to add sugar.” is an editorial gloss, not a source quotation. New English translations of the other Japanese examples are editorial. Written for this entry with English translations — 「引き受けることにはしたが、まだ少し不安だ。」、「節約のため、外で昼食を買わないことにした。」、「寝る前に小説を一章読むことにしている。」、「出発前に地図を印刷することにした。」."
     },
     {
       "path": "grammar-ja/ことになる.en.md",
@@ -375,7 +1378,7 @@
         }
       ],
       "uncovered": "Takoboto supports arrangement/outcome readings and #793 supports standing rules/arrangements. Negative contexts, agreement versus consequence, and the source of a decision remain unverified.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. Written for this entry with English translations — 「司会に加えて、開会の挨拶もすることになった。」、「発表会は延期することになったが、次の日程はまだ決まっていない。」、「毎日十ページ読めば、一か月で約三百ページ読むことになる。」、「班を代表して感想を読むことになった。」."
     },
     {
       "path": "grammar-ja/ことはない.en.md",
@@ -400,6 +1403,106 @@
       ],
       "uncovered": "The bound entry supports “no need”. Past-experience negation, the ことはありません form, and its contrast with lack of an occasion or fact need separate source review.",
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+    },
+    {
+      "path": "grammar-ja/しか.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1199",
+      "meaningSHA256": "ce65de66d687fa20782e34fb1f4151899eaade7a922bdbb640c925fe35e957d6",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1199",
+          "label": "しか (entry 1199)",
+          "url": "https://takoboto.jp/bunpo/1199/",
+          "scope": "Examples 508 and 1048 express a restriction with しか and a negative predicate.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:249",
+          "label": "だけ (entry 249)",
+          "url": "https://takoboto.jp/bunpo/249/",
+          "scope": "The first gloss limits the choice. The second covers the full extent of what someone wants or can do.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「冷蔵庫には卵が二つしかない。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1199"],
+          "reading": "The negative predicate excludes alternatives to the item or quantity before しか.",
+          "examples": {
+            "水しか飲まない。": "I only drink water.",
+            "彼しか来ません。": "He's the only one coming.",
+            "車でしか行けない。": "You can only get there by car.",
+            "冷蔵庫には卵が二つしかない。": "There are only two eggs in the fridge."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/すぎる.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1537",
+      "meaningSHA256": "7a5e70473ae9c8f275ade7bf9a8afed0b53a67f6961033447622b052e72d6a13",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1537",
+          "label": "すぎる (entry 1537)",
+          "url": "https://takoboto.jp/bunpo/1537/",
+          "scope": "The formation lists verb stems and both adjective types. Examples 5708 and 5709 show excess in an action and a quality.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1537"],
+          "reading": "The amount or degree is excessive.",
+          "examples": {
+            "昨日は食べすぎました。": "I ate too much yesterday.",
+            "値段が高すぎる。": "The price is too high.",
+            "彼は飲み過ぎた。": "He drank too much."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/ずに.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1561",
+      "meaningSHA256": "8c19facfad2b474907b1006a6b5621bb0d0814b4098554f90118f879fc576c34",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1561",
+          "label": "ずに (entry 1561)",
+          "url": "https://takoboto.jp/bunpo/1561/",
+          "scope": "The formation replaces ない with ずに. Example 6705 shows する becoming せずに.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1619",
+          "label": "ないで (entry 1619)",
+          "url": "https://takoboto.jp/bunpo/1619/",
+          "scope": "The formation adds で to the negative verb. Example 8666 shows an action omitted before another action.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1561"],
+          "reading": "One action is omitted as another takes place.",
+          "examples": {
+            "食べずに歩く。": "I'll go for a walk without eating first.",
+            "休まずに働く。": "I work without taking a break.",
+            "勉強せずに遊ぶ。": "I play without doing any studying.",
+            "何も言わずに帰る。": "I'll go home without saying a word."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/せいで.en.md",
@@ -437,7 +1540,7 @@
         }
       ],
       "uncovered": "The linked sources cover the ordinary contrast, blame, self-criticism, and non-personal causes. They do not establish the relative frequency of the kanji spelling.",
-      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples. New English translations of the other Japanese examples are editorial."
     },
     {
       "path": "grammar-ja/そうだ.en.md",
@@ -561,6 +1664,82 @@
       ]
     },
     {
+      "path": "grammar-ja/たい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.757",
+      "meaningSHA256": "97b7c2fe17ab1e618304314d7793935c3ee16b39918af3e2d55a327964f54c15",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:757",
+          "label": "たい (entry 757)",
+          "url": "https://takoboto.jp/bunpo/757/",
+          "scope": "The gloss and examples 711 and 5242 express wanting to do something.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:756",
+          "label": "欲しい (entry 756)",
+          "url": "https://takoboto.jp/bunpo/756/",
+          "scope": "The formations distinguish a wanted item marked by が from an action in the て form followed by ほしい.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The past and negative inflections are editorial illustrations beyond the cited positive examples.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:757"],
+          "reading": "The desire concerns an action.",
+          "examples": {
+            "本を読みたい。": "I want to read a book."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/たまらない.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1590",
+      "meaningSHA256": "bd871e3f9091d9930de83c64ac8e0a48235cf38dd8c347e43c0d1d6c067a489c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1590",
+          "label": "たまらない (entry 1590)",
+          "url": "https://takoboto.jp/bunpo/1590/",
+          "scope": "The first sense and example 6069 illustrate a sensation that is hard to bear. Example 6341 puts たまらなく before a description.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:832",
+          "label": "てたまらない (entry 832)",
+          "url": "https://takoboto.jp/bunpo/832/",
+          "scope": "Example 1039 uses うれしくてたまらない for intense happiness.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The source illustrates the two positions separately. It does not compare their tone.",
+      "exampleProvenance": "Written for this entry with English translations — 「隣の工事の音がうるさくてたまらない。」、「新刊の発売日が待ち遠しくてたまらない。」、「真夏の満員電車の暑さはたまらない。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1590"],
+          "reading": "An unpleasant sensation feels unbearable.",
+          "examples": {
+            "隣の工事の音がうるさくてたまらない。": "I can’t stand the noise from the construction next door."
+          }
+        },
+        {
+          "sourceIDs": ["takoboto:1590"],
+          "reading": "たまらなく before a predicate intensifies the feeling.",
+          "examples": {
+            "たまらなく嬉しい。": "I’m overjoyed.",
+            "たまらなく会いたい。": "I want to see you so badly.",
+            "たまらなく不安だ。": "I’m terribly anxious.",
+            "たまらなく眠い。": "I can barely keep my eyes open."
+          }
+        }
+      ]
+    },
+    {
       "path": "grammar-ja/ために.en.md",
       "ruleID": "grammar.ja.tameni.purpose-reason",
       "meaningSHA256": "2d4a8248f4afb118edc6df5347cc368e753e183ddc2c1f00c5684fbffdf31c6c",
@@ -606,7 +1785,7 @@
         }
       ],
       "uncovered": "TUFS supports plain た-form conditions, adjective/noun examples, sequence, and discovery, but does not document the page’s polite forms. The Diet record is one formal-speech attestation of ありませんでしたら; it does not establish frequency or general register. Other page example origins are unassigned; their English translations are editorial.",
-      "exampleProvenance": "TUFS §7 examples 3, 13–14, §9 example 17, and §15 example 25 supply Japanese examples; their English translations are editorial. The sources of other existing page examples, including the reception sentence with ませんでしたら, are unknown or unassigned. The page’s English translations of these examples are editorial. The Diet record attests ありませんでしたら but is not the source or translation provenance for that reception sentence."
+      "exampleProvenance": "TUFS §7 examples 3, 13–14, §9 example 17, and §15 example 25 supply Japanese examples; their English translations are editorial. The sources of other existing page examples, including the reception sentence with ませんでしたら, are unknown or unassigned. The page’s English translations of these examples are editorial. The Diet record attests ありませんでしたら but is not the source or translation provenance for that reception sentence. New English translations of the other Japanese examples are editorial."
     },
     {
       "path": "grammar-ja/たり する　form.en.md",
@@ -623,7 +1802,44 @@
         }
       ],
       "uncovered": "The source supports example-listing, but not the voiced だり form, single-item non-exhaustive use, adjective/negative/nominal states, or the tense/politeness claims.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. Written for this entry with English translations — 「朝は忙しくて、朝食を食べたり食べなかったりする。」."
+    },
+    {
+      "path": "grammar-ja/だけ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.249",
+      "meaningSHA256": "95d008015b573d06c1e11293748e12222ff69941d3c8eea341b4cccc2ea15e14",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:249",
+          "label": "だけ (entry 249)",
+          "url": "https://takoboto.jp/bunpo/249/",
+          "scope": "The first gloss limits the choice. The second covers the full extent of what someone wants or can do.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:249"],
+          "reading": "The restriction applies to a person, action or number of occasions.",
+          "examples": {
+            "彼だけが来た。": "He was the only one who came.",
+            "本を読むだけだ。": "I'll just read a book.",
+            "一度だけ会った。": "We met just once."
+          }
+        },
+        {
+          "sourceIDs": ["takoboto:249"],
+          "reading": "The word before だけ sets the maximum amount or extent.",
+          "examples": {
+            "好きなだけ食べる。": "I eat as much as I like.",
+            "食べたいだけ食べる。": "I eat as much as I want.",
+            "できるだけ急ぐ。": "I'll be as quick as I can."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/だけでなく～も.en.md",
@@ -657,7 +1873,35 @@
         }
       ],
       "uncovered": "Takoboto supports impulsive/unintended action. The separate recent-time use with 先ほど, its contrast, and the example translations need a source.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/つもり (積もり・積り).en.md",
+      "ruleID": "grammar.ja.source.takoboto.1483",
+      "meaningSHA256": "31e0cb00863515b06a88a833117e2caef9890da093af6649a1894a75336909df",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1483",
+          "label": "つもり (積もり・積り) (entry 1483)",
+          "url": "https://takoboto.jp/bunpo/1483/",
+          "scope": "The formation and examples 6827 and 6828 show an intended action and an intention to refrain from one.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The つもりで construction in the last example is outside the two sentence endings covered here.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1483"],
+          "reading": "The speaker states an intention about a future action.",
+          "examples": {
+            "来年留学するつもりです。": "I'm planning to study abroad next year.",
+            "今日は出かけないつもりだ。": "I don't plan to go out today.",
+            "明日は歩くつもりだ。": "I'm planning to walk tomorrow."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/ている.en.md",
@@ -886,24 +2130,85 @@
         }
       ],
       "uncovered": "The source supports after-sequence and noun + から starting points. The precise person/source readings and contrast with causal から are not established by the linked excerpt.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/てたまらない.en.md",
+      "ruleID": "grammar.ja.source.takoboto.832",
+      "meaningSHA256": "75433984de91b525ec39ab94556b161b9da745a5ceb3132f599f410a2b644156",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:832",
+          "label": "てたまらない (entry 832)",
+          "url": "https://takoboto.jp/bunpo/832/",
+          "scope": "The gloss covers intense feelings. Examples 1039 and 1040 show うれしくて and a desire ending in たくて.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1588",
+          "label": "〜でたまらない・〜てたまらない (entry 1588)",
+          "url": "https://takoboto.jp/bunpo/1588/",
+          "scope": "The headword and gloss include both でたまらない and てたまらない for intensity.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「練習のあとは喉が渇いてたまらない。」、「久しぶりに故郷の海が見たくてたまらない。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:832"],
+          "reading": "The speaker feels a strong sensation, emotion or desire.",
+          "examples": {
+            "練習のあとは喉が渇いてたまらない。": "I’m incredibly thirsty after practice.",
+            "会いたくてたまらない。": "I’m dying to see you.",
+            "眠くてたまらない。": "I can barely stay awake.",
+            "眠くてたまりませんでした。": "I could barely stay awake.",
+            "久しぶりに故郷の海が見たくてたまらない。": "I’m longing to see the sea back home again.",
+            "楽しみでたまらなかった。": "I could hardly wait.",
+            "寒くてたまらなくなった。": "The cold became unbearable.",
+            "続きが知りたくてたまらなくなった。": "I couldn’t wait to find out what happened next.",
+            "痛くてたまらなくて眠れない。": "It hurts so much I can’t sleep.",
+            "寒くて堪らない。": "It’s unbearably cold.",
+            "ここにいたくてたまらない。": "I want so badly to stay here."
+          }
+        },
+        {
+          "sourceIDs": ["takoboto:1588"],
+          "reading": "で links the noun describing the feeling to たまらない.",
+          "examples": {
+            "心配でたまらない。": "I’m worried sick."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/てはいけない.en.md",
       "ruleID": "grammar.ja.tewaikenai.prohibition",
-      "meaningSHA256": "88ba177dac5ce17c25e0ac890a4f7263d55dd66f1a7775e34375edb157bcb05e",
+      "meaningSHA256": "c61e2c099edc0a8e277c5537aa081bce26bd091769f6a6a8c43937c4fd88fe98",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1661",
           "label": "て形+はいけない (ては行け無い) (entry 1661)",
           "url": "https://takoboto.jp/bunpo/1661/",
-          "scope": "Entry 1661, Meaning gloss and example: てはいけない expresses prohibition or that an action should not be done.",
+          "scope": "Examples 6767 and 6777 use てはいけません and ではいけません. Example 6778 shows the plain prohibition ending.",
           "kind": "bound"
         }
       ],
-      "uncovered": "The source supports prohibition. The required whole negative construction, polite form, and warning about standalone いけない are not individually sourced.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The examples illustrate these particular verb forms. The source does not teach the full conjugation of the て form.",
+      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1661"],
+          "reading": "The plain or polite ending prohibits an action.",
+          "examples": {
+            "ここで泳いではいけない。": "You must not swim here.",
+            "人を押してはいけません。": "You must not push people.",
+            "この本を持ち出してはいけない。": "You must not take this book away."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/てもいいですか.en.md",
@@ -923,9 +2228,133 @@
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
+      "path": "grammar-ja/て形+ある (て在る・て有る).en.md",
+      "ruleID": "grammar.ja.source.takoboto.784",
+      "meaningSHA256": "5a7890a2030b4649fe37ff61de2e15521f1964c1c416aeed5a00656e34458d58",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:784",
+          "label": "て形+ある (て在る・て有る) (entry 784)",
+          "url": "https://takoboto.jp/bunpo/784/",
+          "scope": "The gloss describes a state resulting from a deliberate act. Examples 3250 and 3251 put が before the verb phrase.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1350",
+          "label": "おく (entry 1350)",
+          "url": "https://takoboto.jp/bunpo/1350/",
+          "scope": "The gloss and examples 3302 and 4321 cover preparing in advance and leaving something for later.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「招待状には会場までの地図が印刷してある。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:784"],
+          "reading": "A deliberate action has left a result in place.",
+          "examples": {
+            "招待状には会場までの地図が印刷してある。": "A map showing how to get to the venue is printed on the invitation.",
+            "名前が書いてある。": "There's a name written there.",
+            "準備してあります。": "Everything's been prepared."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/て形+くる (て来る).en.md",
+      "ruleID": "grammar.ja.source.takoboto.1127",
+      "meaningSHA256": "de93d5f9341d8a59149851c96b3ad5a931fecbe7f9a8105aa2fc43f6b8179cfc",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1127",
+          "label": "て形+くる (て来る) (entry 1127)",
+          "url": "https://takoboto.jp/bunpo/1127/",
+          "scope": "The formation uses the て form followed by 来る. Examples 3134 and 3136 show the trip and return in nonpast and past contexts.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "Written for this entry with English translations — 「郵便局で切手を買ってくるね。」. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1127"],
+          "reading": "The person does something away from here and returns.",
+          "examples": {
+            "郵便局で切手を買ってくるね。": "I’ll go get stamps at the post office and be right back.",
+            "本を借りてきた。": "I brought back a book I borrowed.",
+            "書類を取ってきます。": "I'll go get the documents and bring them back."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/て形+しまう (て仕舞う・て終う・て了う).en.md",
+      "ruleID": "grammar.ja.source.takoboto.1400",
+      "meaningSHA256": "4b5a1fddcacec3dec10f084bb3b825adfbf4af463db13331ba3fb3f3c735ac3e",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1400",
+          "label": "て形+しまう (て仕舞う・て終う・て了う) (entry 1400)",
+          "url": "https://takoboto.jp/bunpo/1400/",
+          "scope": "Example 5275 shows completion. The Japanese usage note describes an irreversible outcome, and example 7000 uses ちゃった in an apology.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "Regret and unintended action depend on context. The ending alone does not imply either one in every sentence.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1400"],
+          "reading": "The action reaches completion or has a consequence the speaker regrets.",
+          "examples": {
+            "本を読んでしまう。": "I'll finish reading the book.",
+            "ケーキを食べちゃう。": "I'll finish off the cake.",
+            "約束を忘れてしまった。": "I completely forgot about our appointment."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/て形+みる.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1559",
+      "meaningSHA256": "8b33195a5953c0e06c9452c8708284043317677e76af12201619c1721d8fda9f",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1559",
+          "label": "て形+みる (entry 1559)",
+          "url": "https://takoboto.jp/bunpo/1559/",
+          "scope": "The gloss describes trying something out. Examples 5904 and 5907 use the て form before みる or 見る.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The past and invitation endings and the intervening particles in the last two examples are beyond the cited formation.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1559"],
+          "reading": "Someone tries an action to see what happens.",
+          "examples": {
+            "この服を着てみる。": "I'll try this on.",
+            "薬を飲んでみた。": "I tried taking the medicine.",
+            "新しい方法を試してみよう。": "Let's give the new method a try.",
+            "将来の計画を考えて見るべきだ。": "You should give some thought to your plans for the future.",
+            "別の方法を考えて見るべきです。": "You should try thinking of another way.",
+            "一度やって見ようか。": "Shall we give it a try?",
+            "この作業もやって見ようか？": "Shall we try doing this task too?",
+            "一緒にやって見よう。": "Let's try doing it together."
+          }
+        }
+      ]
+    },
+    {
       "path": "grammar-ja/とみられる.en.md",
       "ruleID": "grammar.ja.tomirareru.assessment",
-      "meaningSHA256": "447e7eac368b4d132418b912e02178332a99004c884a017d1a4a9c9f3bf0497e",
+      "meaningSHA256": "3ccf43a674e6f16268763140a065e966b8a2d2bc61780460faad045d3f7ed322",
       "status": "partial",
       "sources": [
         {
@@ -943,8 +2372,51 @@
           "kind": "independent"
         }
       ],
-      "uncovered": "The cited sources support reporting an assessment and provide a newspaper example. Polite/past/negative forms, frequency claims, and this sentence’s provenance/translation remain unverified; a similar phrase occurs in a pinned TBS text, but no source identity is assigned here.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The sources establish the assessment reading and its use in a news report. The inflected endings and the scope of negation in the editorial example have not been separately sourced.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. Written for this entry with English translations — 「渡り鳥の群れは北へ移動したとみられ、湖は静かになった。」、「強風のため、フェリーは今日は運航を再開しないとみられる。」、「当初は工事の影響で水が濁ったと見られた。」、「古い地図にも同じ橋が描かれていたと見られました。」."
+    },
+    {
+      "path": "grammar-ja/ないで.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1619",
+      "meaningSHA256": "a294e66a0dba4f1b8e092f194767015ed6ef9fdb5eea45840ae28f9874225e0c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1619",
+          "label": "ないで (entry 1619)",
+          "url": "https://takoboto.jp/bunpo/1619/",
+          "scope": "The formation adds で to the negative verb. Example 8666 shows an action omitted before another action.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:577",
+          "label": "下さい (entry 577)",
+          "url": "https://takoboto.jp/bunpo/577/",
+          "scope": "Example 4851 shows ないでください on a sign asking people to keep off an area.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The final request using くれ is outside the cited ください pattern.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1619"],
+          "reading": "The person does the second action without doing the first.",
+          "examples": {
+            "食べないで歩く。": "I'll go for a walk without eating first.",
+            "休まないで働く。": "I work without taking a break.",
+            "朝食を食べないで学校へ行った。": "I went to school without eating breakfast.",
+            "何も言わないで帰る。": "I'll go home without saying a word."
+          }
+        },
+        {
+          "sourceIDs": ["takoboto:577"],
+          "reading": "With ください the speaker requests that someone refrain from the action.",
+          "examples": {
+            "食べないでください。": "Please don't eat it."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/ないように.en.md",
@@ -975,7 +2447,7 @@
         }
       ],
       "uncovered": "Takoboto supports avoidance/prevention. TUFS 044 and 076 support the progressive-negative and situational-inference analogues, not the exact editorial pair 彼は今、働いていないように見える。 / “It looks as though he isn’t working right now.” Its origin is unknown or unassigned.",
-      "exampleProvenance": "The contrast pair 彼は今、働いていないように見える。 / “It looks as though he isn’t working right now.” is editorial and is not quoted from TUFS. Its source origin is unknown or unassigned."
+      "exampleProvenance": "The contrast pair 彼は今、働いていないように見える。 / “It looks as though he isn’t working right now.” is editorial and is not quoted from TUFS. Its source origin is unknown or unassigned. New English translations of the other Japanese examples are editorial."
     },
     {
       "path": "grammar-ja/ながら.en.md",
@@ -1040,7 +2512,7 @@
         }
       ],
       "uncovered": "The bound entry supports obligation. Sentence-final predicate omission and sentence-medial conditional use are not covered by that gloss; examples need separate review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/なければならない.en.md",
@@ -1074,41 +2546,125 @@
         }
       ],
       "uncovered": "The source supports polite obligation. Adjective attachment and past inflection are not verified by the linked meaning excerpt; authored translations remain unchecked.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/なら.en.md",
+      "ruleID": "grammar.ja.source.takoboto.780",
+      "meaningSHA256": "9c8c2b18a11a8965f8f3aa76578d31ac9caa0f1a0c31a07d18cdbc5e3207bcb7",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:780",
+          "label": "なら (entry 780)",
+          "url": "https://takoboto.jp/bunpo/780/",
+          "scope": "The formation gives an assumed situation followed by a result, lists nouns and plain verbs, and includes optional ば. Example 906 follows a condition with a directive.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:780"],
+          "reading": "The speaker takes a possible situation as the condition for what follows.",
+          "examples": {
+            "日本に行くなら連絡して。": "If you're going to Japan, let me know.",
+            "雨なら休む。": "If it's raining, I'll take the day off.",
+            "外からならば見える。": "If you're looking from outside, you can see it."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/にくい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1408",
+      "meaningSHA256": "52778fcb0d061b5564be200e935b2f6bd201462a4c7c20760c55e5ef73f0d467",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1408",
+          "label": "にくい (entry 1408)",
+          "url": "https://takoboto.jp/bunpo/1408/",
+          "scope": "The formation adds にくい to the stem used before ます to describe difficulty.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1645",
+          "label": "やすい (entry 1645)",
+          "url": "https://takoboto.jp/bunpo/1645/",
+          "scope": "The formation adds やすい to the stem used before ます to describe ease.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The source gives the difficulty reading. Whether the speaker succeeds depends on the situation.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1408"],
+          "reading": "A feature of the writing, path or speech makes the action difficult.",
+          "examples": {
+            "この字は読みにくい。": "This character is hard to read.",
+            "この道は歩きにくかった。": "This path was hard to walk along.",
+            "彼の話は分かりにくい。": "It's hard to follow what he's saying."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/について.en.md",
       "ruleID": "grammar.ja.source.takoboto.1305",
-      "meaningSHA256": "e8b68e35b7d1949f7b08bb1ba3e832812391ac4e65baf42efe4797b53c2ff503",
+      "meaningSHA256": "a21fff1baf61008959868ab4b8c475f25cb4ed6b3be7de239947e2277fd98ff7",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1305",
           "label": "について (entry 1305)",
           "url": "https://takoboto.jp/bunpo/1305/",
-          "scope": "Entry 1305, Meaning gloss/example: について introduces the subject of discussion.",
+          "scope": "Example 8368 uses について with a verb of speaking. Example 5815 puts についての before 本.",
           "kind": "bound"
+        },
+        {
+          "id": "takoboto:562",
+          "label": "については (entry 562)",
+          "url": "https://takoboto.jp/bunpo/562/",
+          "scope": "Examples 3813 and 3815 single out a matter for comment with については.",
+          "kind": "registry-reference"
         }
       ],
-      "uncovered": "The source supports “about/regarding”. については contrast/topic shading, the alternate spelling, and the employment homophone distinction require separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The source illustrates a noun before について. Embedded questions in the examples have not been independently reviewed here.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/については.en.md",
       "ruleID": "grammar.ja.source.takoboto.562",
-      "meaningSHA256": "8026e8f3d1db3d0eb997662fb65e16304049cb884efbb6c5b2a41da753aa98ce",
+      "meaningSHA256": "3c5892c47c077e0408a66a89e6dba024bc03af0b82b631438d291c94cb15cbda",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:562",
           "label": "については (entry 562)",
           "url": "https://takoboto.jp/bunpo/562/",
-          "scope": "Entry 562, Meaning gloss: については introduces a topic, with は adding a topic/contrastive frame.",
+          "scope": "The gloss and examples 3813 and 3815 introduce the matter being discussed.",
           "kind": "bound"
+        },
+        {
+          "id": "takoboto:1305",
+          "label": "について (entry 1305)",
+          "url": "https://takoboto.jp/bunpo/1305/",
+          "scope": "Example 8368 uses について to mark the subject of a conversation.",
+          "kind": "registry-reference"
+        },
+        {
+          "id": "takoboto:660",
+          "label": "〜は (entry 660)",
+          "url": "https://takoboto.jp/bunpo/660/",
+          "scope": "The gloss and example 4988 contrast two alternatives marked with は.",
+          "kind": "registry-reference"
         }
       ],
-      "uncovered": "The source gloss supports the topic reading. The contrast nuance, required preceding noun, overlapping base construction, and matcher-selected span are not established by that gloss.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The implied contrast in the paired example depends on context. The sources do not specify what else was discussed.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/によって.v2.en.md",
@@ -1125,41 +2681,48 @@
         }
       ],
       "uncovered": "The linked entry’s gloss is broad. Separate cause, means, passive-agent and “depending on” senses, polite/formal variants, and all three translations need passage-level support.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/によると.en.md",
       "ruleID": "grammar.ja.source.takoboto.974",
-      "meaningSHA256": "d1a409d3b355c723d5b06a3ff2ac98eec1bbba2324199c64000b0a654ad0cfb7",
+      "meaningSHA256": "db3b23d30951a29214527e9baee3773ee7349d820d7fd6c498f3f8eaa90a4d4e",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:974",
           "label": "によると (entry 974)",
           "url": "https://takoboto.jp/bunpo/974/",
-          "scope": "Entry 974, Meaning gloss/example: によると introduces reported information from a source.",
+          "scope": "The gloss attributes information to a source. Example 3343 puts an estimate before によると.",
           "kind": "bound"
+        },
+        {
+          "id": "takoboto:1643",
+          "label": "によれば (entry 1643)",
+          "url": "https://takoboto.jp/bunpo/1643/",
+          "scope": "Examples 6591 and 6593 use によれば to introduce a news update and a forecast.",
+          "kind": "registry-reference"
         }
       ],
-      "uncovered": "The source supports “according to”. Source types, によれば and polite によりますと, phrase-boundary claims, and the page examples are not all evidenced by its selected gloss.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The polite variant によりますと is an editorial illustration beyond the cited examples.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial. Written for this entry with English translations — 「図書館によりますと、来月から開館時間が変わります。」、「主催者によりますと、当日券は完売したそうです。」."
     },
     {
       "path": "grammar-ja/に対して.en.md",
       "ruleID": "grammar.ja.source.takoboto.522",
-      "meaningSHA256": "a106f690197089a472dc692564ebcc0947606faaae828ae2fe75ca0264e120d5",
+      "meaningSHA256": "41764eb85da291bd87547af8701a491793d38d042bb1d20c761d5740ab79560d",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:522",
           "label": "に対して (entry 522)",
           "url": "https://takoboto.jp/bunpo/522/",
-          "scope": "Entry 522, Meaning gloss and noun/clause formations: に対して marks a target and can contrast clauses.",
+          "scope": "The formation lists noun + に対して and に対する before a noun. Examples 6391 and 6390 illustrate a target and a contrast respectively.",
           "kind": "bound"
         }
       ],
-      "uncovered": "The broad entry supports several relations. Recipient/target versus clause contrast, shortened/attributive forms, and the multiword target reading each need closer source matching.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The shorter に対し and the spelling にたいして in the examples are outside the listed formations.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/に関して.en.md",
@@ -1176,7 +2739,170 @@
         }
       ],
       "uncovered": "The source supports “concerning/about”. Formal-register and に関する attributive-form claims need evidence beyond the selected gloss.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/のだ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1731",
+      "meaningSHA256": "059871360b807ec282a01e55abcdee6669366b3ce70643ee0f331b054c26f7c1",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1731",
+          "label": "のだ (entry 1731)",
+          "url": "https://takoboto.jp/bunpo/1731/",
+          "scope": "Examples 7786 and 7787 illustrate explanatory questions and an answer with んです or のです.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:397",
+          "label": "〜んです、〜のです (entry 397)",
+          "url": "https://takoboto.jp/bunpo/397/",
+          "scope": "Examples 410 and 411 use んです in conversations asking for and giving explanations.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The references illustrate explanatory questions and replies. They do not specify the noun connection なのだ.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1731"],
+          "reading": "A statement provides an explanation in context.",
+          "examples": {
+            "頭が痛いのです。": "I have a headache, you see.",
+            "彼は来ないんだ。": "The thing is, he isn't coming."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/ので.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1217",
+      "meaningSHA256": "0bf807d2168c69be1d6a378cb166bc967b8cffb2bc308d9dd56d738961999a0c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1217",
+          "label": "ので (entry 1217)",
+          "url": "https://takoboto.jp/bunpo/1217/",
+          "scope": "The formation lists verb and adjective endings and shows な before ので with a noun or な-adjective.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The final example has polite ますので, outside the plain forms covered here.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1217"],
+          "reading": "The first clause gives a reason for the following action.",
+          "examples": {
+            "雨が降ったので帰る。": "It started raining, so I'm going home.",
+            "今日は寒いので休む。": "It's cold today, so I'm taking the day off.",
+            "明日は休日なので休みます。": "Tomorrow is a holiday, so I'll be off."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/のに.en.md",
+      "ruleID": "grammar.ja.source.takoboto.551",
+      "meaningSHA256": "a26cf7062f1d496066774c3b5fbbd74027098c715d081027a834d488adaf080c",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:551",
+          "label": "のに (entry 551)",
+          "url": "https://takoboto.jp/bunpo/551/",
+          "scope": "Examples 586, 6992 and 8863 show the time, requirement or tool for an activity.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:552",
+          "label": "のに (entry 552)",
+          "url": "https://takoboto.jp/bunpo/552/",
+          "scope": "The gloss and examples 468 and 576 show an outcome that runs counter to an expectation.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:551"],
+          "reading": "The phrase names the activity that needs a resource, tool or amount of time.",
+          "examples": {
+            "泳ぐのに水着が必要だ。": "You need a swimsuit to go swimming.",
+            "書くのにペンを使う。": "I use a pen to write.",
+            "駅へ行くのに一時間かかる。": "It takes an hour to get to the station.",
+            "この作業をするのには道具が必要です。": "You'll need tools to do this job."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/のに.v2.en.md",
+      "ruleID": "grammar.ja.source.takoboto.552",
+      "meaningSHA256": "a26a82823f5e3b3433715d8eb8ae0d5a5b665a83862599c651d35d311fc0ce99",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:552",
+          "label": "のに (entry 552)",
+          "url": "https://takoboto.jp/bunpo/552/",
+          "scope": "The gloss and examples 468 and 576 show an outcome that runs counter to an expectation.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:551",
+          "label": "のに (entry 551)",
+          "url": "https://takoboto.jp/bunpo/551/",
+          "scope": "Examples 586, 6992 and 8863 show the time, requirement or tool for an activity.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:552"],
+          "reading": "The second event runs counter to the expectation raised by the first.",
+          "examples": {
+            "急いだのに間に合わない。": "I hurried, but I'm still not going to make it in time.",
+            "寒いのに、彼は泳ぐ。": "He's going swimming even though it's cold.",
+            "雨なのに出かけた。": "I went out even though it was raining.",
+            "彼は来なかったのに準備を続けた。": "Even though he didn't come, we kept getting ready."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/のに.v3.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1593",
+      "meaningSHA256": "16a736570dffcfd8f9f4f584e22b0dea9fce4efb60421b15b07ca1381749f2ad",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1593",
+          "label": "のに (entry 1593)",
+          "url": "https://takoboto.jp/bunpo/1593/",
+          "scope": "Examples 8383 and 6072 give a wish with ばいいのに and a counterfactual wish with たらよかったのに.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The translation supplies “you” as one possible subject. The Japanese leaves it open.",
+      "exampleProvenance": "The holiday example was edited from 今日は to 今日が. The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1593"],
+          "reading": "The speaker wishes for a change or imagines a different outcome.",
+          "examples": {
+            "雨がやめばいいのに。": "I wish it would stop raining.",
+            "もっと早く来たらよかったのに。": "I wish you'd come sooner.",
+            "今日が休日だったらよかったのに。": "I wish today had been a day off.",
+            "彼がここにいればいいのに。": "I wish he were here."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/は.en.md",
@@ -1214,7 +2940,7 @@
         }
       ],
       "uncovered": "The cited sources establish topic marking, contrastive and noncontrastive uses, and the cited object topicalization. They do not cover every nuance of は or all combinations with other particles.",
-      "exampleProvenance": "Canonical example これはペンです。 / This is a pen. is the direct-link Tatoeba pair: Japanese native sentence 11600418, normalized occurrence sent_0332e9fa1b0c3a5262a410c5b94986d8, credited exactly “Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)” at https://tatoeba.org/en/sentences/show/11600418; English native sentence 55842, normalized translation tr_cdf7d114f95ce04d3715e5edc8f01acd, credited exactly “Tatoeba contributors, sentence 55842 (current owner: CK)” at https://tatoeba.org/en/sentences/show/55842. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000465.jsonl line 488, SHA-256 9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 寿司は美味しい。, 港には船が到着した。, and 「始める」は答えではない。 are unknown or unassigned.",
+      "exampleProvenance": "Canonical example これはペンです。 / This is a pen. is the direct-link Tatoeba pair: Japanese native sentence 11600418, normalized occurrence sent_0332e9fa1b0c3a5262a410c5b94986d8, credited exactly “Tatoeba contributors, sentence 11600418 (current owner: KK_kaku_)” at https://tatoeba.org/en/sentences/show/11600418; English native sentence 55842, normalized translation tr_cdf7d114f95ce04d3715e5edc8f01acd, credited exactly “Tatoeba contributors, sentence 55842 (current owner: CK)” at https://tatoeba.org/en/sentences/show/55842. The translation alignment is direct-link. Both carry CC-BY-2.0-FR at https://creativecommons.org/licenses/by/2.0/fr/. Verified in snapshot 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3, data/builds/tatoeba-20261023-current/jsonl/ja/tatoeba-ja/000465.jsonl line 488, SHA-256 9cecc655e0791fd4c5d746a7caacfa0a37176345a860b20f83f8af470e3c1aca. The snapshot credits are preserved as attribution and do not establish original authorship. The origins of the other existing examples 寿司は美味しい。, 港には船が到着した。, and 「始める」は答えではない。 are unknown or unassigned. New English translations of the other Japanese examples are editorial. Written for this entry with English translations — 「この坂は雨の日によく滑る。」.",
       "exampleAttributions": [
         {
           "id": "tatoeba:ja-sentence-11600418",
@@ -1249,6 +2975,32 @@
           "url": "https://creativecommons.org/licenses/by/2.0/fr/",
           "scope": "Both records are licensed  CC BY 2.0 FR .",
           "kind": "attribution"
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/はかどる (捗る).en.md",
+      "ruleID": "grammar.ja.source.takoboto.1262",
+      "meaningSHA256": "6cf779285eaaa2c3c95bbea31add98ed074326a346b88d50834ab692f7f2dbd5",
+      "status": "verified",
+      "sources": [
+        {
+          "id": "takoboto:1262",
+          "label": "はかどる (捗る) (entry 1262)",
+          "url": "https://takoboto.jp/bunpo/1262/",
+          "scope": "Examples 1105 and 3960 describe work progressing. Examples 3192 and 3959 ask about progress.",
+          "kind": "bound"
+        }
+      ],
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1262"],
+          "reading": "Work or study is progressing well.",
+          "examples": {
+            "午前中に資料をそろえておいたおかげで、午後は原稿の修正がはかどった。": "With the materials ready by noon, I made good progress revising the draft that afternoon.",
+            "図書館は家より静かなので、試験勉強が捗る。": "The library is quieter than home, so I get more studying done there."
+          }
         }
       ]
     },
@@ -1288,7 +3040,7 @@
         }
       ],
       "uncovered": "The sources support the causal emphasis and the listed verb and adjective patterns. They do not establish an exhaustive attachment inventory or the frequency of the different patterns.",
-      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples."
+      "exampleProvenance": "Existing Japanese example origins are unknown or unassigned. English translations in the Meaning text are editorial. The cited sources document usage and are not attributed as the sources of the existing Japanese examples. New English translations of the other Japanese examples are editorial."
     },
     {
       "path": "grammar-ja/ば～ほど.en.md",
@@ -1308,21 +3060,101 @@
       "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
     },
     {
+      "path": "grammar-ja/ぼんやり.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1666",
+      "meaningSHA256": "3dc03480a600dd4ea19b4648018e6cfa0723c7b1504010cc4289a95ab1b806ff",
+      "status": "verified",
+      "sources": [
+        {
+          "id": "takoboto:1666",
+          "label": "ぼんやり (entry 1666)",
+          "url": "https://takoboto.jp/bunpo/1666/",
+          "scope": "Examples 7093 and 7092 distinguish a faint view from a person’s distracted state.",
+          "kind": "bound"
+        }
+      ],
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1666"],
+          "reading": "The lack of clarity concerns either vision or attention.",
+          "examples": {
+            "湯気で曇った窓の向こうに、街灯の明かりがぼんやり見えた。": "I could just make out the glow of a streetlight through the steamed-up window.",
+            "電車でぼんやりしていたら、降りる駅を一つ過ぎてしまった。": "I zoned out on the train and went one stop past mine."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/まで.en.md",
+      "ruleID": "grammar.ja.source.takoboto.719",
+      "meaningSHA256": "ec22944ee842fa87b89f0ccf014f06d7fb751876c4b1c1c30b35e2866315e103",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:719",
+          "label": "まで (entry 719)",
+          "url": "https://takoboto.jp/bunpo/719/",
+          "scope": "Examples 852 and 7812 show a state or activity continuing until a time.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1737",
+          "label": "までに (entry 1737)",
+          "url": "https://takoboto.jp/bunpo/1737/",
+          "scope": "Examples 8119 and 8849 give a deadline for getting something done.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The cited examples use clock times and parts of the day. The event endpoint is an editorial extension.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:719"],
+          "reading": "An activity continues to a time or event.",
+          "examples": {
+            "夕方まで働く。": "I'll work until evening.",
+            "雨がやむまで待つ。": "I'll wait until it stops raining.",
+            "帰宅するまで待つ。": "I'll wait until you get home."
+          }
+        }
+      ]
+    },
+    {
       "path": "grammar-ja/までに.en.md",
       "ruleID": "grammar.ja.source.takoboto.1737",
-      "meaningSHA256": "3d6cc62dc42efea628dfd658e16a6791fa9956420352f6424ac8e7e359130ef4",
+      "meaningSHA256": "f678335fcbfe75858aaa1d287592285134708e2fbdf8925e6ea07c6a0eda0e32",
       "status": "partial",
       "sources": [
         {
           "id": "takoboto:1737",
           "label": "までに (entry 1737)",
           "url": "https://takoboto.jp/bunpo/1737/",
-          "scope": "Entry 1737, Meaning gloss/example: までに sets a deadline by which something happens.",
+          "scope": "Examples 8119 and 8849 give a deadline for getting something done.",
           "kind": "bound"
+        },
+        {
+          "id": "takoboto:719",
+          "label": "まで (entry 719)",
+          "url": "https://takoboto.jp/bunpo/719/",
+          "scope": "Examples 852 and 7812 show a state or activity continuing until a time.",
+          "kind": "registry-reference"
         }
       ],
-      "uncovered": "The source supports a deadline. The time/event variants and the これまでに / 今までに expressions and contrast with これまでにする need separate review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "uncovered": "The examples in the source use time expressions. 卒業するまでに and retrospective これまでに go beyond those examples.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1737"],
+          "reading": "The preceding time is a deadline for the action.",
+          "examples": {
+            "明日までに終える。": "I'll finish it by tomorrow.",
+            "金曜日までに出す。": "I'll hand it in by Friday.",
+            "五時までに帰る。": "I'll be back by five.",
+            "来週までに決める。": "I'll decide by next week."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/まま.en.md",
@@ -1339,7 +3171,42 @@
         }
       ],
       "uncovered": "The source supports an unchanged state and lists common attachments. Demonstrative forms, intentionality/context statements and the translated examples are not covered by its selected text.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/やすい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1645",
+      "meaningSHA256": "a68ad8aa67f052610793c2468bbd40a73bac9e5ef284b770af3bccdd5336df55",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1645",
+          "label": "やすい (entry 1645)",
+          "url": "https://takoboto.jp/bunpo/1645/",
+          "scope": "The formation adds やすい to the stem used before ます to describe ease.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1408",
+          "label": "にくい (entry 1408)",
+          "url": "https://takoboto.jp/bunpo/1408/",
+          "scope": "The formation adds にくい to the stem used before ます to describe difficulty.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1645"],
+          "reading": "A feature of the item or setting makes the action easy.",
+          "examples": {
+            "このペンは書きやすい。": "This pen is easy to write with.",
+            "この道は歩きやすかった。": "This path was easy to walk along.",
+            "この本は読みやすい。": "This book is easy to read."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/ような気がする.en.md",
@@ -1356,7 +3223,7 @@
         }
       ],
       "uncovered": "The selected source supports tentative impression. Prediction versus uncertain recollection, inflection and the ような気持ち contrast need separate corroboration.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/ように.v2.en.md",
@@ -1373,7 +3240,7 @@
         }
       ],
       "uncovered": "The source supports purpose. Potential/negative-predicate attachments, desired outcome, and the reported-instruction example need more specific evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/ようにする.en.md",
@@ -1390,7 +3257,7 @@
         }
       ],
       "uncovered": "The bound entry supports trying. Arrangements, established practice, success not being entailed, and contrast with ようになる need source-specific review.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/ようになる.en.md",
@@ -1424,7 +3291,7 @@
         }
       ],
       "uncovered": "The source supports telling someone to act. Negative instruction, passive form, tense/politeness, and contrasts with literal manner/purpose need additional evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/れる・られる.en.md",
@@ -1455,7 +3322,248 @@
         }
       ],
       "uncovered": "Daijisen and TUFS cover the listed auxiliary senses and potential forms. The English irrealis label, causative-passive reading, short-potential examples, and translations need separate source matching.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/一息.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1644",
+      "meaningSHA256": "bc4793fd1096d88171de9365822d151d07097bc8b07f93400989eb21ae8c57b8",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1644",
+          "label": "一息 (entry 1644)",
+          "url": "https://takoboto.jp/bunpo/1644/",
+          "scope": "Examples 6597–6599 describe a pause. Examples 6594–6596 describe the small amount of work still needed.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The pause examples in the source use 入れる. The first sentence here uses the related expression 一息つく.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1644"],
+          "reading": "The two contexts distinguish taking a break from making a final effort.",
+          "examples": {
+            "雨がやむまで、駅前の喫茶店で一息つくことにした。": "I decided to take a breather at a café by the station while I waited for the rain to stop.",
+            "あと一息で、セーターの袖が編み上がる。": "Just a little more knitting and the sweater sleeve will be done."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/下さい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.577",
+      "meaningSHA256": "f732c212f0c8091c0a16d6e9631556cec7f40485227eb0b4f9ba354c07d58d34",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:577",
+          "label": "下さい (entry 577)",
+          "url": "https://takoboto.jp/bunpo/577/",
+          "scope": "The two formations request an item with をください or an action with the て form and ください. Example 4851 illustrates a negative request with ないでください.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:577"],
+          "reading": "The speaker asks for an item, an action or restraint.",
+          "examples": {
+            "本をください。": "Please give me a book.",
+            "窓を開けてください。": "Please open the window.",
+            "ここに入らないでください。": "Please don't come in here."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/下さいませんか.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1720",
+      "meaningSHA256": "3ee3b87d69fca684dfae6b130ccf86aaa46c6ec7c4a55be2af9e9925f0991b02",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1720",
+          "label": "下さいませんか (entry 1720)",
+          "url": "https://takoboto.jp/bunpo/1720/",
+          "scope": "Examples 7515 and 7517 ask for a thing and an action respectively using くださいませんか.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:577",
+          "label": "下さい (entry 577)",
+          "url": "https://takoboto.jp/bunpo/577/",
+          "scope": "The two formations request an item with をください or an action with the て form and ください.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The examples show requests. The degree of deference depends on the relationship and setting.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1720"],
+          "reading": "A question requests an item or an action.",
+          "examples": {
+            "水を下さいませんか。": "Could I have some water, please?",
+            "本を貸してくださいませんか。": "Would you mind lending me the book?",
+            "説明してくださいませんか。": "Could you explain it, please?"
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/不調法 or 無調法.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1607",
+      "meaningSHA256": "7b435c420761a739704f736c1f021fd3ca3d28af65c5ff85542b80c1a5e6eb94",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1607",
+          "label": "不調法 or 無調法 (entry 1607)",
+          "url": "https://takoboto.jp/bunpo/1607/",
+          "scope": "The gloss includes a breach of manners. The opening illustration and example 8646 place 不調法 in a response to an offer of alcohol.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The source gives both spellings in its title. It does not compare how often each is used.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1607"],
+          "reading": "The context distinguishes a polite disclaimer about drinking from a lapse in manners.",
+          "examples": {
+            "お酒は不調法なもので、乾杯のときだけ少しいただきます。": "I’m not much of a drinker, so I’ll just have a little for the toast.",
+            "茶道の作法には疎いもので、多少の無調法はお許しください。": "I’m unfamiliar with tea ceremony etiquette, so please forgive any lapses in manners."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/儚い.en.md",
+      "ruleID": "grammar.ja.source.takoboto.886",
+      "meaningSHA256": "e4b665d44da8888edbf6eca04e03b15cb13c19951d78bfc09321c216182e24c6",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:886",
+          "label": "儚い (entry 886)",
+          "url": "https://takoboto.jp/bunpo/886/",
+          "scope": "The gloss covers transience. Examples 6398 and 6513 apply the adjective to beauty and a dream.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The light imagery is an editorial application of the sense of transience.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:886"],
+          "reading": "A brief experience or fragile hope is described as fleeting.",
+          "examples": {
+            "線香花火の儚い光が消えると、庭には虫の声だけが残った。": "When the sparkler’s fleeting glow faded, all I could hear in the garden was the chirping of insects.",
+            "二人で店を開こうという約束は、今では儚い夢のように思える。": "Our promise to open a shop together feels like a fleeting dream now."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/出す、出して、出した.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1626",
+      "meaningSHA256": "972cee7ee77c1e28d4ca99fa7686e7bfa30daf0e46bf4b8d010ab30af2e494e8",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1626",
+          "label": "出す、出して、出した (entry 1626)",
+          "url": "https://takoboto.jp/bunpo/1626/",
+          "scope": "Examples 8671 and 8673 show something being put out. Example 8672 illustrates the past form 出した.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:609",
+          "label": "〜て (entry 609)",
+          "url": "https://takoboto.jp/bunpo/609/",
+          "scope": "The gloss and example 6248 show the て form connecting actions.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The student ID and recycling settings are editorial applications of the verb.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1626"],
+          "reading": "The object is taken or put out.",
+          "examples": {
+            "受付でかばんから学生証を出して係の人に見せた。": "At the front desk, I took my student ID out of my bag and showed it to the clerk.",
+            "今日は資源ごみを出す日なので、朝のうちに古新聞を出した。": "It’s recycling day, so I put out the old newspapers this morning."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/前に.en.md",
+      "ruleID": "grammar.ja.source.takoboto.523",
+      "meaningSHA256": "fd545325962ec3994a694f691aadb89515df7c9803bed736ccacd4b8f9cca5b2",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:523",
+          "label": "前に (entry 523)",
+          "url": "https://takoboto.jp/bunpo/523/",
+          "scope": "The two formations give dictionary form + 前に and noun + の前に. Example 5239 places an instruction before another action.",
+          "kind": "bound"
+        }
+      ],
+      "uncovered": "The earlier Japanese examples have no recorded sentence-level source.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:523"],
+          "reading": "The main action comes before the event named by the verb.",
+          "examples": {
+            "彼が去る前に火を消す。": "I'll put out the fire before he leaves.",
+            "寝る前に本を読む。": "I read a book before bed.",
+            "食べる前に手を洗う。": "I wash my hands before eating.",
+            "出かける前に確認する。": "I'll check before I go out."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/時間がたつ.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1719",
+      "meaningSHA256": "6d55b2fb7f64d75a5561a1ac8b2fe36dcb4db367060d09060830494279eae760",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1719",
+          "label": "時間がたつ (entry 1719)",
+          "url": "https://takoboto.jp/bunpo/1719/",
+          "scope": "Examples 7544 and 7548 describe the speed at which time passes. Example 7506 uses 時間がたつの as the object of a verb.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:641",
+          "label": "〜の (entry 641)",
+          "url": "https://takoboto.jp/bunpo/641/",
+          "scope": "The formation turns a verb phrase into a noun phrase. Examples 720, 757 and 8635 show のは, のを and のが.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The past form and the gradual change expressed by につれて are editorial illustrations.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1719"],
+          "reading": "時間 is the subject of the verb for time passing.",
+          "examples": {
+            "時間がたつにつれて、新しい眼鏡にも慣れてきた。": "As time went by, I got used to my new glasses.",
+            "話に夢中で、こんなに時間がたったことに気づかなかった。": "I was so caught up in the conversation that I didn’t realize how much time had passed."
+          }
+        }
+      ]
     },
     {
       "path": "grammar-ja/条件形.en.md",
@@ -1472,7 +3580,7 @@
         }
       ],
       "uncovered": "The bound gloss supports conditional ば. Verb/adjective/noun conjugation instructions and the example translations need form-specific evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
     },
     {
       "path": "grammar-ja/次第.en.md",
@@ -1489,7 +3597,76 @@
         }
       ],
       "uncovered": "The entry supports “as soon as” and “depending on”. Copula/attributive variants, gradual 次第に, 手当たり次第に and the ordinary noun contrast require separate evidence.",
-      "exampleProvenance": "No sentence-specific provenance records were verified in this citation pass; example origins remain unknown or unassigned."
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial."
+    },
+    {
+      "path": "grammar-ja/欲しい.en.md",
+      "ruleID": "grammar.ja.source.takoboto.756",
+      "meaningSHA256": "18e72b6a8ebcbc85c49758b4b5ecbbf6e454b3d41c7f02705bfd5b97010a6961",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:756",
+          "label": "欲しい (entry 756)",
+          "url": "https://takoboto.jp/bunpo/756/",
+          "scope": "The formations distinguish a wanted item marked by が from an action in the て form followed by ほしい.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:1538",
+          "label": "〜たい (entry 1538)",
+          "url": "https://takoboto.jp/bunpo/1538/",
+          "scope": "The formation attaches たい to a verb stem. Examples 6442 and 8780 show a wish and a question in polite speech.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The negative request with ないでほしい in the examples is outside the two affirmative formations.",
+      "exampleProvenance": "The origins of the pre-existing Japanese examples are unassigned. English translations added here are editorial.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:756"],
+          "reading": "The speaker wants an action from someone else or wants an item.",
+          "examples": {
+            "資料を読んでほしい。": "I'd like you to read the materials.",
+            "窓を開けて欲しかった。": "I wanted you to open the window.",
+            "新しい靴が欲しい。": "I want some new shoes."
+          }
+        }
+      ]
+    },
+    {
+      "path": "grammar-ja/邪魔する.en.md",
+      "ruleID": "grammar.ja.source.takoboto.1386",
+      "meaningSHA256": "6eb53e6511ed5f1f0ab2eb0977795265ed9b678ba71013cf53d2266326c94280",
+      "status": "partial",
+      "sources": [
+        {
+          "id": "takoboto:1386",
+          "label": "邪魔する (entry 1386)",
+          "url": "https://takoboto.jp/bunpo/1386/",
+          "scope": "The gloss covers interruption. Example 6528 illustrates an obstacle to an activity with the related expression 邪魔になる.",
+          "kind": "bound"
+        },
+        {
+          "id": "takoboto:765",
+          "label": "〜を (entry 765)",
+          "url": "https://takoboto.jp/bunpo/765/",
+          "scope": "The formation places を between the object noun and the verb.",
+          "kind": "registry-reference"
+        }
+      ],
+      "uncovered": "The physical obstruction in the second sentence illustrates an extension of the core sense.",
+      "exampleProvenance": "Both Japanese sentences and their English translations were written for this entry. The grammar citations support usage only.",
+      "exampleReadingReviews": [
+        {
+          "sourceIDs": ["takoboto:1386"],
+          "reading": "Someone or something interferes with an activity.",
+          "examples": {
+            "弟のオンライン授業を邪魔するといけないので、そっと部屋を出た。": "I slipped out of the room to avoid disturbing my younger brother during his online class.",
+            "廊下の段ボール箱が人の行き来を邪魔していたので、倉庫に移した。": "The cardboard boxes in the hallway were getting in people’s way, so I moved them to the storeroom."
+          }
+        }
+      ]
     }
   ]
 }

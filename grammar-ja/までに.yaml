@@ -3,8 +3,20 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 明日までに終える。
+  translations:
+    en: I'll finish it by tomorrow.
 - sentence: 金曜日までに出す。
+  translations:
+    en: I'll hand it in by Friday.
 - sentence: 五時までに帰る。
+  translations:
+    en: I'll be back by five.
 - sentence: 来週までに決める。
+  translations:
+    en: I'll decide by next week.
 - sentence: これまでに一度もない。
+  translations:
+    en: It has never happened before.
 - sentence: 卒業するまでに決める。
+  translations:
+    en: I'll decide by the time I graduate.

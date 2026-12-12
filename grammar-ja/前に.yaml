@@ -3,7 +3,17 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 彼が去る前に火を消す。
+  translations:
+    en: I'll put out the fire before he leaves.
 - sentence: 寝る前に本を読む。
+  translations:
+    en: I read a book before bed.
 - sentence: 食べる前に手を洗う。
+  translations:
+    en: I wash my hands before eating.
 - sentence: 出かける前に確認する。
+  translations:
+    en: I'll check before I go out.
 - sentence: 確認する前に送らない。
+  translations:
+    en: I won't send it until I've checked it.

@@ -3,8 +3,20 @@ ruleVersion: 10
 examples: []
 exampleSentences:
 - sentence: 日本に行った時に会った。
+  translations:
+    en: We met when I went to Japan.
 - sentence: 困ったときは相談する。
-- sentence: 忙しい時は休む。
+  translations:
+    en: When I run into a problem, I ask for advice.
+- sentence: 忙しい時は昼ご飯を机で食べる。
+  translations:
+    en: When I'm busy, I eat lunch at my desk.
 - sentence: 静かな時に読む。
+  translations:
+    en: I read when it's quiet.
 - sentence: 子供の時によく泳いだ。
+  translations:
+    en: I used to swim a lot as a child.
 - sentence: 会議のときに話す。
+  translations:
+    en: I'll talk about it at the meeting.

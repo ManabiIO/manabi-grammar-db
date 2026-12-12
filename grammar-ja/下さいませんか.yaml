@@ -3,5 +3,11 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 水を下さいませんか。
+  translations:
+    en: Could I have some water, please?
 - sentence: 本を貸してくださいませんか。
+  translations:
+    en: Would you mind lending me the book?
 - sentence: 説明してくださいませんか。
+  translations:
+    en: Could you explain it, please?

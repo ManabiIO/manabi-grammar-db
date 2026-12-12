@@ -11,9 +11,15 @@ exampleSentences:
 - sentence: 毎朝歩くことにした。
   translations:
     en: I decided to walk every morning.
-- sentence: 読むことにはした。
-- sentence: 読まないことにもした。
-- sentence: 読むことにしている。
-- sentence: '読む
-
-    ことにした。'
+- sentence: 引き受けることにはしたが、まだ少し不安だ。
+  translations:
+    en: I did decide to take it on, but I’m still a little nervous.
+- sentence: 節約のため、外で昼食を買わないことにした。
+  translations:
+    en: I decided to stop buying lunch out to save money.
+- sentence: 寝る前に小説を一章読むことにしている。
+  translations:
+    en: I make a point of reading a chapter of a novel before bed.
+- sentence: 出発前に地図を印刷することにした。
+  translations:
+    en: I decided to print a map before leaving.

@@ -3,5 +3,11 @@ ruleVersion: 4
 examples: []
 exampleSentences:
 - sentence: 明日行くんです。
+  translations:
+    en: The thing is, I'm going tomorrow.
 - sentence: 昨日休んだのです。
+  translations:
+    en: You see, I took yesterday off.
 - sentence: 静かなんです。
+  translations:
+    en: It's quiet here, you see.

@@ -3,20 +3,32 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 変な人に会った。
+  translations:
+    en: I met a strange person.
 - sentence: きれいな花が咲く。
+  translations:
+    en: Beautiful flowers bloom.
 - sentence: 静かな部屋で読む。
+  translations:
+    en: I read in a quiet room.
 - sentence: 便利な道具を使う。
+  translations:
+    en: I use a handy tool.
 - sentence: 元気な子供だ。
+  translations:
+    en: That’s an energetic child.
 - sentence: 親切な先生だ。
-- sentence: きれいなの
-- sentence: 静かなの。
+  translations:
+    en: She’s a kind teacher.
 - sentence: 便利なの？
-- sentence: 元気なのよ。
-- sentence: 静かなのね。
-- sentence: きれいなのです。
+  translations:
+    en: Is it convenient?
 - sentence: 静かなんです。
-- sentence: 便利なので休む。
+  translations:
+    en: You see, it’s quiet here.
 - sentence: 好きな人だ。
+  translations:
+    en: That’s the person I like.
 - sentence: 静かなのが好きだ。
-- sentence: 便利なのか？
-- sentence: きれいなのだ。
+  translations:
+    en: I prefer quiet ones.

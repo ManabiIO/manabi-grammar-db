@@ -2,6 +2,8 @@ ruleID: grammar.ja.source.takoboto.1721
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: 今夜は眠れそうもない。
+- sentence: この分では、今日中に雪はやみそうもない。
+  translations:
+    en: At this rate, the snow is unlikely to stop today.
 - sentence: 明日は雨が降りそうもない。
 - sentence: 時間に間に合いそうもありません。

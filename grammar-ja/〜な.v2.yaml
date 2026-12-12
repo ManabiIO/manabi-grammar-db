@@ -2,9 +2,15 @@ ruleID: grammar.ja.source.takoboto.705
 ruleVersion: 5
 examples: []
 exampleSentences:
-- sentence: 馬鹿なことをするな。
-- sentence: あまり飲むな。
-- sentence: 誰も動くな。
+- sentence: 勝手に机の中を見るな。
+  translations:
+    en: Don’t go through my desk without asking.
+- sentence: 暗い道を一人で歩くな。
+  translations:
+    en: Don’t walk down a dark street alone.
+- sentence: 橋の上で立ち止まるな。
+  translations:
+    en: Don’t stop on the bridge.
 - sentence: 約束を破るな。
 - sentence: ここに来るな。
 - sentence: 危険な物に触るな。

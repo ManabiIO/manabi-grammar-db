@@ -3,8 +3,12 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 星のように輝く。
-- sentence: 安いようだ。
-- sentence: 重要なようです。
+- sentence: 向こうの通りのほうが近いようだ。
+  translations:
+    en: It looks as if the other street is a shorter route.
+- sentence: この書類には署名が必要なようです。
+  translations:
+    en: It appears this document needs a signature.
 - sentence: 雨が降るような音がした。
 - sentence: 猫のような動物だ。
 - sentence: そのようなこともある。

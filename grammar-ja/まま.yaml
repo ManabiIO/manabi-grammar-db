@@ -3,8 +3,20 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 靴を履いたまま座った。
+  translations:
+    en: I sat down with my shoes still on.
 - sentence: 窓を開けないまま眠った。
+  translations:
+    en: I fell asleep without opening the window.
 - sentence: 古いまま使う。
+  translations:
+    en: I'll keep using it as it is, even though it's old.
 - sentence: 昔のまま残っている。
+  translations:
+    en: It's still just as it was years ago.
 - sentence: このまま待つ。
+  translations:
+    en: I'll stay like this and wait.
 - sentence: そのまま帰った。
+  translations:
+    en: I went home just as I was.

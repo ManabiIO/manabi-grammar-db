@@ -3,5 +3,11 @@ ruleVersion: 14
 examples: []
 exampleSentences:
 - sentence: 日本に行くなら連絡して。
+  translations:
+    en: If you're going to Japan, let me know.
 - sentence: 雨なら休む。
+  translations:
+    en: If it's raining, I'll take the day off.
 - sentence: 外からならば見える。
+  translations:
+    en: If you're looking from outside, you can see it.

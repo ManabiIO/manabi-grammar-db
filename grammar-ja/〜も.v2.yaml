@@ -3,8 +3,20 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 僕も知らない。
+  translations:
+    en: I don’t know either.
 - sentence: 妹も魚を食べない。
+  translations:
+    en: My younger sister doesn’t eat fish either.
 - sentence: これも先生の車ではない。
+  translations:
+    en: This isn’t the teacher’s car either.
 - sentence: 弟も来ません。
-- sentence: コーヒーも紅茶も飲まない。
+  translations:
+    en: My younger brother isn’t coming either.
+- sentence: 弟は納豆も豆腐も食べない。
+  translations:
+    en: My younger brother eats neither natto nor tofu.
 - sentence: 私も行かなかった。
+  translations:
+    en: I didn’t go either.
