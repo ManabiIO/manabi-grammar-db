@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.375
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 子供にしたら、嬉しいですよね。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-08942
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: 08942:25
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/08942.json
+      publishedText: 子供にしたら、嬉しいですよね。
+      publishedTextSHA256: c099e5078fb6d3c31db9d819887f8dd14742f0d6dbfa488b2764fa5396c43b73
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000052.jsonl
+      line: 145
+      occurrenceID: sent_966ce7005308f405910fc3ad2cebee1c

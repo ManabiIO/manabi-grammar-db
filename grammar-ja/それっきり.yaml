@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.1487
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: 小学生の時が最後でそれっきり行ってないです。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-11276
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: '11276:12'
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/11276.json
+      publishedText: 小学生の時が最後でそれっきり行ってないです。
+      publishedTextSHA256: 75ad98727de3e1c8522d7258882ec8fe4422c76184c727cd7ff6e89ce64bbd9b
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000067.jsonl
+      line: 88
+      occurrenceID: sent_2b8c233c56b1f1c63d941cb0968b772b

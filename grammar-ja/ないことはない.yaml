@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.740
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 出来ないことはないと思うんですけどね。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-05848
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: 05848:17:segment:0:19
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/05848.json
+      publishedText: 出来ないことはないと思うんですけどね。
+      publishedTextSHA256: 2266fec374f15eba031b6f009d9b48cfa32e912f90e32fe2967577c3da9e5e39
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000034.jsonl
+      line: 110
+      occurrenceID: sent_e6c0d97022c7a37cf3a77ff0e940bac1

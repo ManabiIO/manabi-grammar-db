@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.1497
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: カレーひとつ取っても料理って奥深そう。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-09470
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: 09470:24:segment:11:30
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/09470.json
+      publishedText: カレーひとつ取っても料理って奥深そう。
+      publishedTextSHA256: 581735e7a9ef0f15260e67e32b333214eee4e8bf920d2a8d84460fed70c0b2cb
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000056.jsonl
+      line: 24
+      occurrenceID: sent_dfd0919a78e4ce76a00dcf7052ff7871

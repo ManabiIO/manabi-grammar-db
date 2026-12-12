@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.1270
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 食べたいときに食べるのも、メンタル面からいうと大切ですよね。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-10689
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: '10689:24'
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/10689.json
+      publishedText: 食べたいときに食べるのも、メンタル面からいうと大切ですよね。
+      publishedTextSHA256: 7e11254b2d30f753f93982a1b935718410b842245bbf7f17b8bc7782c801ca6f
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000063.jsonl
+      line: 143
+      occurrenceID: sent_13f333ea1c68aba195bd2728f6c8a994

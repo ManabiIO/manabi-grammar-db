@@ -1,3 +1,24 @@
 ruleID: grammar.ja.source.takoboto.1677
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: はっちゃけてください！
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-03389
+  provenance:
+    provider: RealPersonaChat
+    original:
+      language: ja
+      sentenceID: 03389:29
+      url: https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/03389.json
+      publishedText: はっちゃけてください！
+      publishedTextSHA256: 3e29644037a5351772aa6e6b5d26f2cc5842bef02cd38d162a7a34111c7cfe58
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryuichiro Higashinaka. RealPersonaChat (2023).
+    modifications: Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: aa82827d3d2428ef5992610b7f653ee7942d22a1238df1a366dd04e9b0f8f165
+      shard: jsonl/ja/realpersonachat-ja/000020.jsonl
+      line: 58
+      occurrenceID: sent_c1b60acc8b38c4b4315a8ba238d34d69
