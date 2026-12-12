@@ -35,6 +35,18 @@ class WiktionaryCatalogTests(unittest.TestCase):
              "(familiar, men's speech) A word (from 1908)."),
             ("[[again]]? {{gl|recall}}", "Again? (recall)."),
             ("{{q|final}} {{ng|used to}} [[one|two]]", "(final) Used to two."),
+            ("{{label|ja|formal}} [[but]] {{gloss|as an alternative}}", "(formal) But (as an alternative)."),
+            ("{{lb|ja|women's speech|dated}} marker", "(women's speech, dated) Marker."),
+            ("{{lb|ja|idiomatic|sort=きになる}} [[term]]", "(idiomatic) Term."),
+            ("{{ng|form of {{ja-r|だ}}}} {{defdate|from 759}}", "Form of だ (from 759)."),
+            ("{{non-gloss|An {{w|accusative case}} particle}}", "An accusative case particle."),
+            ("{{m|ja|です|tr=desu}}", "です (desu)."),
+            ("{{defdate|from 720}} {{lb|ja|mild|_|emphatic}} [[one#Pronoun|one]]",
+             "(from 720) (mild emphatic) One."),
+            ("{{ja-def|等}} [[etc.]]", "(等) Etc."),
+            ("after {{lang|ja|て}}", "After て."),
+            ("term; {{see|ja|で|tr=de|noast=1}}", "Term; see で (de)."),
+            ("verb {{+obj|ja|verb in {{ja-lg|ren'yōkei}}}}", "Verb (verb in ren'yōkei)."),
             ("plain gloss\u200b", "Plain gloss."),
         ]:
             with self.subTest(line=line):
@@ -43,6 +55,13 @@ class WiktionaryCatalogTests(unittest.TestCase):
 
     def test_unsupported_inline_syntax_is_not_silently_discarded(self):
         for line in ("{{lb|en|informal}} word", "{{lb|ja|sort=x}} word", "{{lb|ja|unknown}} word",
+                     "{{label|ja|formal|sort=x}} word", "{{lb|ja|sort=かな}} word",
+                     "{{lb|ja|formal|sort=かな|unknown}} word", "{{m|ja|です|tr=desu|extra}}",
+                     "{{ja-r|だ|t=meaning}}", "{{w|x|y}}", "word {{gloss|one|two}}",
+                     "word {{defdate|from 01}}", "{{label|ja|formal|unknown}} word",
+                     "[[x|[[one#Pronoun|one]]]]", "[[File:x#Verb|word]]", "[[x#Verb]]", "[[x=y|word]]", "{{ja-def|字|tr=ji}} x",
+                     "x {{see|ja|で|tr=de|noast=0}}", "{{lang|ja|て|x}}", "{{lb|ja|_|emphatic}} x",
+                     "x {{+obj|ja|verb in {{ja-lg|unknown}}}}", "{{defdate|from 0}} x",
                      "{{ng|{{ng|nested}}}}", "{{gl|{{ng|nested}}}}", "{{ng|a|b}}", "[[x|y|z]]",
                      "[[File:a|x]]", "[[a|<b>]]", "[[a|{{ng|b}}]]", "[https://example.org x]",
                      "plain <ref>citation</ref>", "{{lb|ja|informal}} ", "unknown {{other|x}}"):

@@ -45,30 +45,62 @@ def select_definition(wikitext, selector):
 
 def render_definition(line):
     """Render only the small, reviewed subset of Wiktionary inline syntax."""
-    # Do not flatten nested templates or silently drop unsupported parameters.
     line = line.strip().rstrip("\u200b").strip()
-    if re.search(r"[<>=]|''|https?://|[\x00-\x1f\u200b]", line):
+    line = re.sub(r"^''\((after interrogatives)\)'' ", r"{{q|\1}} ", line)
+    if re.search(r"[<>]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
-    link = r"\[\[([^\[\]{}|:#]+)(?:\|([^\[\]{}|]+))?\]\]"
-    line = re.sub(link, lambda m: m[2] or m[1], line)
+    # Accept only section links with explicit display text. A target
+    # containing a namespace or an undisplayed anchor stays unsupported.
+    anchor = r"[a-z]+#(?:Verb|Pronoun|English:_appear)\|([a-z]+)"
+    link = r"([^\[\]{}|:#=]+)(?:\|([^\[\]{}|=]+))?"
+    line = re.sub(r"\[\[(?:" + anchor + "|" + link + r")\]\]", lambda m: m[1] or m[3] or m[2], line)
     if "[" in line or "]" in line:
         raise ValueError("Unsupported Wiktionary link")
 
+    # Expand only simple display terms. Keep explicit transliterations, and
+    # ignore only a kana category sort key at the end of a Japanese label.
+    line = re.sub(r"\{\{m\|ja\|([ぁ-ゖ]+)\|tr=([a-z]+)\}\}", r"\1 (\2)", line)
+    line = re.sub(r"\{\{ja-r\|(-?[ぁ-ゖ]+)\}\}", r"\1", line)
+    line = re.sub(r"\{\{lang\|ja\|([ぁ-ゖ一-龯]+)\}\}", r"\1", line)
+    line = re.sub(r"\{\{see\|ja\|([ぁ-ゖ]+)\|tr=([a-z]+)\|noast=1\}\}$", r"see \1 (\2)", line)
+    line = re.sub(r" \{\{\+obj\|ja\|(verb in) \{\{ja-lg\|(ren'yōkei)\}\}\}\}$", r" (\1 \2)", line)
+    line = re.sub(r"\{\{w\|([a-z]+(?: [a-z]+)*)\}\}", r"\1", line)
+    line = re.sub(r"^(\{\{(?:lb|label)\|ja\|[^{}=]+)\|sort=[ぁ-ゖ]+(\}\} )", r"\1\2", line)
+    if "=" in line:
+        raise ValueError("Unsupported Wiktionary parameter")
+
     prefix = ""
-    label = re.match(r"\{\{lb\|ja\|([^{}]+)\}\} ", line)
+    date = re.match(r"\{\{defdate\|(from (?:early [1-9][0-9]00s|[1-9][0-9]{2,3}))\}\} ", line)
+    if date:
+        prefix = f"({date[1]}) "
+        line = line[date.end():]
+    spelling = re.match(r"\{\{ja-def\|([ぁ-ゖ一-龯]+(?:\|[ぁ-ゖ一-龯]+)*)\}\} ", line)
+    if spelling:
+        prefix += "(" + spelling[1].replace("|", ", ") + ") "
+        line = line[spelling.end():]
+    label = re.match(r"\{\{(?:lb|label)\|ja\|([^{}]+)\}\} ", line)
     if label:
-        labels = label[1].split("|")
-        supported = {"informal", "familiar", "men's speech", "colloquial", "idiomatic", "time"}
+        # Wiktionary uses |_| to join adjacent label words without a comma.
+        labels = label[1].replace("|_|", " ").split("|")
+        supported = {
+            "informal", "familiar", "men's speech", "colloquial", "idiomatic", "time",
+            "formal", "literary", "interrogative", "emphatic", "conjunctive", "after a phrase",
+            "with transitive verb", "with intransitive verb", "women's speech", "dated",
+            "temporal", "spatial", "negative polarity", "used with negative verbs",
+            "suffix", "in a question", "final", "with units", "mild emphatic",
+            "in a conditional phrase in -ば or -たら", "male speech in modern Japanese",
+            "added after the dictionary form of a verb", "added after the stem form of a verb",
+        }
         if not set(labels) <= supported:
             raise ValueError("Unsupported Wiktionary label")
-        prefix = "(" + ", ".join(labels) + ") "
+        prefix += "(" + ", ".join(labels) + ") "
         line = line[label.end():]
     qualifier = re.match(r"\{\{q\|([^{}|]+)\}\} ", line)
     if qualifier:
         prefix += f"({qualifier[1]}) "
         line = line[qualifier.end():]
-    line = re.sub(r" \{\{defdate\|(from [0-9]{4})\}\}$", r" (\1)", line)
-    line = re.sub(r" \{\{gl\|([^{}|]+)\}\}$", r" (\1)", line)
+    line = re.sub(r" \{\{defdate\|(from [1-9][0-9]{2,3})\}\}$", r" (\1)", line)
+    line = re.sub(r" \{\{(?:gl|gloss)\|([^{}|]+)\}\}$", r" (\1)", line)
     text = re.sub(r"\{\{(?:ng|non-gloss|n-g)\|([^{}|]+)\}\}", r"\1", line).strip()
     if not text or re.search(r"[{}|]", text):
         raise ValueError("Unsupported Wiktionary markup")
