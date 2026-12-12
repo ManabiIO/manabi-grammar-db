@@ -11,7 +11,7 @@ import wikipedia_examples as wiki
 
 class WikipediaTests(unittest.TestCase):
     def setUp(self):
-        self.occurrence = next(iter(wiki.EARLIER))
+        self.occurrence = next(iter(wiki.REVIEWED))
         self.archive = "corpus-0000.normalized.zip"
         self.item = wiki.example(self.archive, self.occurrence, "12", "A B", "123", "C")
         self.data = {"ruleID": "fixture", "targetLanguage": "ja", "info": {}, "examples": [],
@@ -47,7 +47,7 @@ class WikipediaTests(unittest.TestCase):
                 wiki.admitted(self.archive, work, occurrence, sentence)
 
     def test_requires_the_same_page_and_verbatim_earlier_wording(self):
-        rev = {"revid": int(wiki.EARLIER[self.occurrence]), "timestamp": "2021-02-03T00:00:00Z",
+        rev = {"revid": int(wiki.REVIEWED[self.occurrence][1]), "timestamp": "2021-02-03T00:00:00Z",
                "slots": {"main": {"content": "ABC"}}}
         page = {"pageid": 12, "revisions": [rev]}
         wiki.check_history(self.item, page)
@@ -57,14 +57,33 @@ class WikipediaTests(unittest.TestCase):
             with patch.dict(row, changes), self.assertRaises(ValueError):
                 wiki.check_history(self.item, page)
 
+    def test_history_compares_displayed_links_and_preserves_punctuation(self):
+        article = '[[ABC|AB]][[C]]<ref name="data" />。'
+        self.assertEqual(wiki.history_text(article), "ABC。")
+        for raw in ["A B", "[[A|B]]", "[[A|]]", "[[File:A|B]]", "A{{B}}", 'A<ref>B</ref>']:
+            self.assertNotEqual(wiki.history_text(raw), "AB")
+        self.assertEqual(wiki.history_text("[[Hidden|Shown]]"), "Shown")
+
+    def test_archive_names_are_scoped_to_their_release(self):
+        from pathlib import Path
+        with self.assertRaisesRegex(ValueError, "Missing Sentence DB release"):
+            wiki.verify(self.rows, {wiki.EXPANDED: None})
+        index = b'{"assets":[{"name":"corpus-0000.normalized.zip","sha256":"abc"}]}'
+        with patch.object(wiki, "verified_bytes", return_value=index) as read:
+            with self.assertRaisesRegex(ValueError, "occurrence for this release"):
+                wiki.select(Path.cwd(), wiki.EXPANDED, [(self.archive, self.occurrence)])
+            read.assert_called_once_with(Path.cwd(), "additions.json", wiki.INDEXES[wiki.EXPANDED])
+        with patch.dict(self.item["provenance"]["sentenceDB"], release=wiki.EXPANDED), self.assertRaises(ValueError):
+            validate_example_provenance(self.data, "ja", "fixture")
+
     def test_credits_and_ai_wording_are_separate(self):
         original = copy.deepcopy(self.item)
         self.item.update(translationOrigin="ai", translations={"en": AI_PREFIX + "B"})
         validate_source_content(self.rows)
         with patch.object(wiki, "select", return_value=[original]):
-            self.assertEqual(wiki.verify(self.rows, None), 1)
+            self.assertEqual(wiki.verify(self.rows, {wiki.FURTHER: None}), 1)
         with patch.object(wiki, "select", return_value=[]), self.assertRaises(ValueError):
-            wiki.verify(self.rows, None)
+            wiki.verify(self.rows, {wiki.FURTHER: None})
         p = self.item["provenance"]
         for row, changes in [(self.item, {"sentence": "D"}), (self.item, {"translationOrigin": "human"}),
                              (self.item, {"translations": {"en": "B"}}), (p, {"attribution": "other"}),

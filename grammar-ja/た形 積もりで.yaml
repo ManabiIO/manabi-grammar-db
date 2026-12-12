@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1635
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: これを予期していた鈴木は、兵隊に取られたつもりで1年間東京で勉強したいと考え、密かに進学の準備を進めていた。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=108254353
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_8b4005a6e2ee6d13a1ad03d3369e7581
+      url: https://ja.wikipedia.org/w/index.php?oldid=108254353
+      publishedText: これを予期していた鈴木は、兵隊に取られたつもりで1年間東京で勉強したいと考え、密かに進学の準備を進めていた。
+      publishedTextSHA256: 8deed9ff729970ca2720d76e159e047d4d6022a1c69d44c26677d6928cbc10eb
+    article:
+      title: 鈴木信雄
+      pageID: '3088887'
+      revisionID: '108254353'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E9%88%B4%E6%9C%A8%E4%BF%A1%E9%9B%84&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86379294
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 鈴木信雄 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-expanded-2026-11-04
+      archive: corpus-0010.normalized.zip
+      occurrenceID: sent_8b4005a6e2ee6d13a1ad03d3369e7581
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Anticipating this, Suzuki wanted to spend a year studying in Tokyo as if he had been drafted into the army, so he secretly began preparing to continue his education.'

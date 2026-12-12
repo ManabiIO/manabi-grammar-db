@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1491
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: この聖堂の建設経緯は複雑なものであったらしく、ブールジュとの共通点は高いアーケードを保有することをおいて他にない。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110644221
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_569506f94bb056e56405cd0398d60ec0
+      url: https://ja.wikipedia.org/w/index.php?oldid=110644221
+      publishedText: この聖堂の建設経緯は複雑なものであったらしく、ブールジュとの共通点は高いアーケードを保有することをおいて他にない。
+      publishedTextSHA256: 92821e8fce83c85e36fad51d87e024823015b64758e2c25bec9269df46b5fe16
+    article:
+      title: ゴシック建築
+      pageID: '69188'
+      revisionID: '110644221'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E3%82%B4%E3%82%B7%E3%83%83%E3%82%AF%E5%BB%BA%E7%AF%89&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86448281
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: ゴシック建築 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-expanded-2026-11-04
+      archive: corpus-0000.normalized.zip
+      occurrenceID: sent_569506f94bb056e56405cd0398d60ec0
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: The history of this cathedral’s construction appears to have been complicated, and apart from its tall arcades, it has nothing in common with Bourges Cathedral.'

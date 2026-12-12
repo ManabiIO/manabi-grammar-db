@@ -3,6 +3,7 @@ from collections import defaultdict
 import hashlib
 import io
 import json
+import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
@@ -12,26 +13,42 @@ from sentence_shards import verified_bytes
 
 PROVIDER = "Japanese Wikipedia"
 SNAPSHOT = "568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0"
-INDEX = "9cf9f8d5bf8741341db5f24516eb0a55a6c5a5a38f463470766f48cd880307b7"
+FURTHER = "corpus-wikipedia-further-2026-11-04"
+EXPANDED = "corpus-wikipedia-expanded-2026-11-04"
+INDEXES = {
+    EXPANDED: "8f3be7926ed04966e0ebc66490d0512ed4805b7dbd552fe8ce6b5bb515b6b9da",
+    FURTHER: "9cf9f8d5bf8741341db5f24516eb0a55a6c5a5a38f463470766f48cd880307b7",
+}
 LICENSE = {"id": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}
 BASE = "https://ja.wikipedia.org/w/"
 NOTICE = ("Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, "
           "normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.")
 # Each occurrence in the pinned release was also found verbatim in this earlier revision.
-EARLIER = {
-    "sent_f6b6b150d95065580c0ebaddc7a6db88": "85601350",
-    "sent_c8d0f01959ad1d31eec20d67dc8bf996": "86840409",
-    "sent_13200401fb99d0a29ddcfcd10bcb96e6": "82422931",
-    "sent_3e1baa8253fa1c39e9446156dc5b7a43": "83747359",
-    "sent_fd3daffb40e8ea43a66b13a46bdb367c": "83999838",
-    "sent_b297ba361320035dddff2ae1b909e258": "84511612",
-    "sent_27f074572a589cea1662a99e1f2e52f2": "58875321",
+REVIEWED = {
+    "sent_f6b6b150d95065580c0ebaddc7a6db88": (FURTHER, "85601350"),
+    "sent_c8d0f01959ad1d31eec20d67dc8bf996": (FURTHER, "86840409"),
+    "sent_13200401fb99d0a29ddcfcd10bcb96e6": (FURTHER, "82422931"),
+    "sent_3e1baa8253fa1c39e9446156dc5b7a43": (FURTHER, "83747359"),
+    "sent_fd3daffb40e8ea43a66b13a46bdb367c": (FURTHER, "83999838"),
+    "sent_b297ba361320035dddff2ae1b909e258": (FURTHER, "84511612"),
+    "sent_27f074572a589cea1662a99e1f2e52f2": (FURTHER, "58875321"),
+    "sent_003851f2433b98e2729b0cff244d624d": (FURTHER, "84505980"),
+    "sent_311237f9c6e1e25afb120faa2940ead3": (FURTHER, "84962140"),
+    "sent_a7d89de7261584974630a0cf910917ba": (FURTHER, "84521118"),
+    "sent_ca5c52e6e3f7b872872a1859d50b51fd": (FURTHER, "82559822"),
+    "sent_6d5ffeaf8703bb8251a3fe28f2c27eed": (EXPANDED, "86158336"),
+    "sent_8615309a3202ce113c66b6657a58acc7": (EXPANDED, "78431611"),
+    "sent_6af26ffcf43a011364df2c820b57a5f9": (EXPANDED, "84995261"),
+    "sent_8b4005a6e2ee6d13a1ad03d3369e7581": (EXPANDED, "86379294"),
+    "sent_569506f94bb056e56405cd0398d60ec0": (EXPANDED, "86448281"),
+    "sent_e1ace3af60481d3df3cfc2fd9d8ff6ce": (EXPANDED, "87002604"),
 }
 
 
 def example(archive, occurrence, page, title, revision, text):
-    if occurrence not in EARLIER or not text.strip() or not title.strip():
+    if occurrence not in REVIEWED or not text.strip() or not title.strip():
         raise ValueError("Expected a reviewed Wikipedia occurrence, title and sentence")
+    tag, earlier = REVIEWED[occurrence]
     url = BASE + "index.php?oldid=" + revision
     return {
         "sentence": text, "sourceUrl": url,
@@ -41,11 +58,12 @@ def example(archive, occurrence, page, title, revision, text):
                          "publishedText": text, "publishedTextSHA256": hashlib.sha256(text.encode()).hexdigest()},
             "article": {"title": title, "pageID": page, "revisionID": revision,
                         "historyURL": BASE + "index.php?" + urlencode({"title": title, "action": "history"}),
-                        "earlierRevisionURL": BASE + "index.php?oldid=" + EARLIER[occurrence]},
+                        "earlierRevisionURL": BASE + "index.php?oldid=" + earlier},
             "license": dict(LICENSE),
             "attribution": f"{title} — Japanese Wikipedia contributors; see revision history",
             "modifications": NOTICE,
-            "sentenceDB": {"snapshotID": SNAPSHOT, "archive": archive, "occurrenceID": occurrence},
+            "sentenceDB": {"snapshotID": SNAPSHOT, "release": tag, "archive": archive,
+                           "occurrenceID": occurrence},
         },
     }
 
@@ -93,14 +111,16 @@ def admitted(name, work, occurrence, sentence):
     return item
 
 
-def select(release, keys):
+def select(release, tag, keys):
     release = release.resolve(strict=True)
-    index = json.loads(verified_bytes(release, "additions.json", INDEX))
+    if tag not in INDEXES:
+        raise ValueError("Unknown Wikipedia release")
+    index = json.loads(verified_bytes(release, "additions.json", INDEXES[tag]))
     assets = {a["name"]: a["sha256"] for a in index["assets"]}
     grouped = defaultdict(set)
     for name, occurrence in keys:
-        if name not in assets or occurrence not in EARLIER:
-            raise ValueError("Unknown Wikipedia archive or occurrence")
+        if name not in assets or occurrence not in REVIEWED or REVIEWED[occurrence][0] != tag:
+            raise ValueError("Unknown Wikipedia archive or occurrence for this release")
         grouped[name].add(occurrence)
     selected = {}
     for name, ids in grouped.items():
@@ -115,27 +135,43 @@ def select(release, keys):
     return [selected[key] for key in keys]
 
 
+# Only simple article links and named citation reuses found in the reviewed prose.
+# Preserve all other markup, punctuation and whitespace during the comparison.
+ARTICLE_LINK = re.compile(r"\[\[([^|\[\]{}<>:#\n]+)(?:\|([^|\[\]{}<>\n]+))?\]\]")
+CITATION_REUSE = re.compile(r'<ref name="[^"<>\n]+" */>')
+
+
+def history_text(content):
+    text = ARTICLE_LINK.sub(lambda m: m[2] or m[1], content)
+    return CITATION_REUSE.sub("", text)
+
+
 def check_history(item, page):
     p = item["provenance"]
     revision, = page["revisions"]
     if (str(page["pageid"]) != p["article"]["pageID"]
-            or str(revision["revid"]) != EARLIER[p["sentenceDB"]["occurrenceID"]]
+            or str(revision["revid"]) != REVIEWED[p["sentenceDB"]["occurrenceID"]][1]
             or revision["timestamp"] >= "2022-01-01"
-            or item["sentence"] not in revision["slots"]["main"]["content"]):
+            or item["sentence"] not in history_text(revision["slots"]["main"]["content"])):
         raise ValueError("Wikipedia wording absent from the cited pre-2022 revision")
 
 
-def verify(rows, release, *, online=False):
+def verify(rows, releases, *, online=False):
     items = [source_only(e) for _, _, _, data in rows for e in data.get("exampleSentences", ())
              if e.get("provenance", {}).get("provider") == PROVIDER]
-    if not items:
-        return 0
-    locators = [item["provenance"]["sentenceDB"] for item in items]
-    if select(release, [(s["archive"], s["occurrenceID"]) for s in locators]) != items:
-        raise ValueError("Wikipedia examples differ from the pinned Sentence DB release")
+    grouped = defaultdict(list)
+    for item in items:
+        grouped[item["provenance"]["sentenceDB"]["release"]].append(item)
+    for tag, group in grouped.items():
+        if tag not in releases:
+            raise ValueError(f"Missing Sentence DB release: {tag}")
+        locators = [item["provenance"]["sentenceDB"] for item in group]
+        keys = [(s["archive"], s["occurrenceID"]) for s in locators]
+        if select(releases[tag], tag, keys) != group:
+            raise ValueError(f"Wikipedia examples differ from the pinned Sentence DB release: {tag}")
     if online:
         for item in items:
-            oldid = EARLIER[item["provenance"]["sentenceDB"]["occurrenceID"]]
+            oldid = REVIEWED[item["provenance"]["sentenceDB"]["occurrenceID"]][1]
             query = urlencode(dict(action="query", format="json", formatversion=2, prop="revisions",
                                    revids=oldid, rvprop="ids|timestamp|content", rvslots="main"))
             request = Request(BASE + "api.php?" + query, headers={

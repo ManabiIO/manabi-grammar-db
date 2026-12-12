@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1333
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: さらに病により衰えていくように思われる自分の容姿にひきかえ、日々美しくなっていく妹たちに次第に嫉妬と憎悪の念を抱くようにさえなる。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=107003075
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_8615309a3202ce113c66b6657a58acc7
+      url: https://ja.wikipedia.org/w/index.php?oldid=107003075
+      publishedText: さらに病により衰えていくように思われる自分の容姿にひきかえ、日々美しくなっていく妹たちに次第に嫉妬と憎悪の念を抱くようにさえなる。
+      publishedTextSHA256: 39ef2cb850005112eae300c8ec85c6b087622b61311f19da6b65d979f3576f76
+    article:
+      title: 或る女
+      pageID: '2267699'
+      revisionID: '107003075'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E6%88%96%E3%82%8B%E5%A5%B3&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=78431611
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 或る女 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-expanded-2026-11-04
+      archive: corpus-0008.normalized.zip
+      occurrenceID: sent_8615309a3202ce113c66b6657a58acc7
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: In contrast to her own looks, which seemed to be fading with illness, her younger sisters grew more beautiful by the day, and she gradually came to feel even jealousy and hatred toward them.'

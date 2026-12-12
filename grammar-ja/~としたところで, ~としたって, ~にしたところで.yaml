@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1693
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 渦巻に限っても、左巻きが反時計回りであるとしたところで、左に行きながらに外側に向かうのか、内側に向かうのかをはっきりさせなければ、説明にはならない。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109285871
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_311237f9c6e1e25afb120faa2940ead3
+      url: https://ja.wikipedia.org/w/index.php?oldid=109285871
+      publishedText: 渦巻に限っても、左巻きが反時計回りであるとしたところで、左に行きながらに外側に向かうのか、内側に向かうのかをはっきりさせなければ、説明にはならない。
+      publishedTextSHA256: 7980e8df7c8d57a928a58d5bf196ff7c8e69a809448fbec167da4bf51abe3c8e
+    article:
+      title: 右巻き、左巻き
+      pageID: '544748'
+      revisionID: '109285871'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E5%8F%B3%E5%B7%BB%E3%81%8D%E3%80%81%E5%B7%A6%E5%B7%BB%E3%81%8D&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=84962140
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 右巻き、左巻き — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
+      archive: corpus-0002.normalized.zip
+      occurrenceID: sent_311237f9c6e1e25afb120faa2940ead3
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Even if we limit the discussion to spirals and assume that a left-handed spiral runs counterclockwise, that explains nothing unless we specify whether it moves outward or inward as it turns left.'

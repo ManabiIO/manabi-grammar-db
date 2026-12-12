@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1587
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 教会の、もとい教皇庁のベネフィスをフランスが取り込み、百年戦争にアルマニャック傭兵団を投入する準備を整えたのである。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=104999916
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_e1ace3af60481d3df3cfc2fd9d8ff6ce
+      url: https://ja.wikipedia.org/w/index.php?oldid=104999916
+      publishedText: 教会の、もとい教皇庁のベネフィスをフランスが取り込み、百年戦争にアルマニャック傭兵団を投入する準備を整えたのである。
+      publishedTextSHA256: 24ba46d34d8ec8e85fb7e2d1d3878f9443ef88ed5bec58832a8778078b9984ab
+    article:
+      title: 譲渡抵当
+      pageID: '2580237'
+      revisionID: '104999916'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E8%AD%B2%E6%B8%A1%E6%8A%B5%E5%BD%93&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=87002604
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 譲渡抵当 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-expanded-2026-11-04
+      archive: corpus-0008.normalized.zip
+      occurrenceID: sent_e1ace3af60481d3df3cfc2fd9d8ff6ce
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: France took over the benefices of the Church, or rather of the papacy, and prepared to deploy the Armagnac mercenaries in the Hundred Years’ War.'

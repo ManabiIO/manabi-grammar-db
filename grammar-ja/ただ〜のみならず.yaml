@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1747
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: このことはただ神学的な目的論のみならず、あらゆる目的論的歴史学を拒否するものであった。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=96074853
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_a7d89de7261584974630a0cf910917ba
+      url: https://ja.wikipedia.org/w/index.php?oldid=96074853
+      publishedText: このことはただ神学的な目的論のみならず、あらゆる目的論的歴史学を拒否するものであった。
+      publishedTextSHA256: 26d527a91ffa7f618a5048981da18d4cc5beaef0bd4c7142efa66516c382ddad
+    article:
+      title: 啓蒙主義の歴史記述
+      pageID: '705552'
+      revisionID: '96074853'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E5%95%93%E8%92%99%E4%B8%BB%E7%BE%A9%E3%81%AE%E6%AD%B4%E5%8F%B2%E8%A8%98%E8%BF%B0&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=84521118
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 啓蒙主義の歴史記述 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
+      archive: corpus-0002.normalized.zip
+      occurrenceID: sent_a7d89de7261584974630a0cf910917ba
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: This amounted to a rejection of not only theological teleology but all teleological approaches to history.'

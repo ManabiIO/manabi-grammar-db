@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1781
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: サラはそれでも座ったままで演技をし続けた（木製であろうがセルロイド製であろうが義足をつけることを拒んでいた）。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109989340
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_6d5ffeaf8703bb8251a3fe28f2c27eed
+      url: https://ja.wikipedia.org/w/index.php?oldid=109989340
+      publishedText: サラはそれでも座ったままで演技をし続けた（木製であろうがセルロイド製であろうが義足をつけることを拒んでいた）。
+      publishedTextSHA256: 7a91ca88e1dca1f55a4cd3dbfee8b5d1e2c5e99d228822cf865c85cbf685cbab
+    article:
+      title: サラ・ベルナール
+      pageID: '239147'
+      revisionID: '109989340'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E3%82%B5%E3%83%A9%E3%83%BB%E3%83%99%E3%83%AB%E3%83%8A%E3%83%BC%E3%83%AB&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86158336
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: サラ・ベルナール — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-expanded-2026-11-04
+      archive: corpus-0001.normalized.zip
+      occurrenceID: sent_6d5ffeaf8703bb8251a3fe28f2c27eed
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Sarah nevertheless continued to perform while seated (she refused to wear a prosthetic leg, whether it was made of wood or celluloid).'

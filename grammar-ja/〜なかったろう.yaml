@@ -25,6 +25,7 @@ exampleSentences:
     modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
     sentenceDB:
       snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
       archive: corpus-0006.normalized.zip
       occurrenceID: sent_fd3daffb40e8ea43a66b13a46bdb367c
   translationOrigin: ai

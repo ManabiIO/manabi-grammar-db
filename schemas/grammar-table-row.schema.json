@@ -281,6 +281,7 @@
           "type": "object",
           "required": [
             "snapshotID",
+            "release",
             "archive",
             "occurrenceID"
           ],
@@ -289,6 +290,12 @@
             "snapshotID": {
               "type": "string",
               "pattern": "^[a-f0-9]{64}$"
+            },
+            "release": {
+              "enum": [
+                "corpus-wikipedia-further-2026-11-04",
+                "corpus-wikipedia-expanded-2026-11-04"
+              ]
             },
             "archive": {
               "type": "string",

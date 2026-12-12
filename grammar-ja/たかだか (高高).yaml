@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1297
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: ノードは高々1個の親ノードを持つ。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110094589
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_003851f2433b98e2729b0cff244d624d
+      url: https://ja.wikipedia.org/w/index.php?oldid=110094589
+      publishedText: ノードは高々1個の親ノードを持つ。
+      publishedTextSHA256: 46f67d387c5efa859cdcdf2b030dee1a6c4726e4376865b258dd512d085ce020
+    article:
+      title: 木構造 (データ構造)
+      pageID: '12861'
+      revisionID: '110094589'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E6%9C%A8%E6%A7%8B%E9%80%A0+%28%E3%83%87%E3%83%BC%E3%82%BF%E6%A7%8B%E9%80%A0%29&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=84505980
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 木構造 (データ構造) — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
+      archive: corpus-0000.normalized.zip
+      occurrenceID: sent_003851f2433b98e2729b0cff244d624d
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: A node has at most one parent node.'

@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1778
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 元来、ヌサとは、神に捧げる布であり、その多くが麻布（まふ）であったからして、文字に麻を当てた。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=111192252
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_ca5c52e6e3f7b872872a1859d50b51fd
+      url: https://ja.wikipedia.org/w/index.php?oldid=111192252
+      publishedText: 元来、ヌサとは、神に捧げる布であり、その多くが麻布（まふ）であったからして、文字に麻を当てた。
+      publishedTextSHA256: 968e834f37ac61203197c3f50b4fd46a293193a47f9e797dec558cc9507067e4
+    article:
+      title: 大麻 (神道)
+      pageID: '408940'
+      revisionID: '111192252'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E5%A4%A7%E9%BA%BB+%28%E7%A5%9E%E9%81%93%29&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=82559822
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 大麻 (神道) — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
+      archive: corpus-0002.normalized.zip
+      occurrenceID: sent_ca5c52e6e3f7b872872a1859d50b51fd
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Originally, nusa were cloth offerings to the gods. Because many were made of hemp cloth (mafu), the character 麻 was chosen to write the word.'
