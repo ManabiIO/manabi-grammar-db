@@ -38,6 +38,20 @@ class VFDTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "publisher"):
                 vfd.verify(self.rows, None)
 
+    def test_variant_links_are_local_and_cannot_replace_publisher_words(self):
+        original = dict(self.item)
+        url = "https://example.org/guide"
+        self.data.update(alternativeForms=["F"], info={"en": {"Guides": [{"url": url}]}})
+        self.item.update(illustratedVariant={"form": "F", "guideURLs": [url]},
+                         translationOrigin="ai", translations={"en": AI_PREFIX + "B"})
+        validate_source_content(self.rows)
+        with patch.object(vfd, "read_selected", return_value={2: original}):
+            self.assertEqual(vfd.verify(self.rows, None), 1)
+            with patch.dict(self.item, sentence="FF"), self.assertRaisesRegex(ValueError, "publisher"):
+                vfd.verify(self.rows, None)
+        with patch.dict(self.item["illustratedVariant"], guideURLs=[]), self.assertRaisesRegex(ValueError, "documented"):
+            validate_source_content(self.rows)
+
     def test_rejects_different_field_origin_or_credit(self):
         for row, changes in [
             (self.item, {"translationOrigin": "human", "translations": {"en": "B"}}),

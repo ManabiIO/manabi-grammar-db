@@ -23,7 +23,7 @@ describe('ManabiGrammarDbClient', () => {
   });
 
   it('preserves evidence for alternate forms separately from the credited Japanese wording', () => {
-    for (const [id, form] of [[1796, 'にかけては'], [1792, 'ったらありゃしない']]) {
+    for (const [id, form] of [[1796, 'にかけては'], [1792, 'ったらありゃしない'], [1267, 'ようじゃないか']]) {
       const { data } = client.getByRuleID('grammar.ja.source.takoboto.' + id);
       const item = data.exampleSentences.find(e => e.illustratedVariant?.form === form);
       expect(data.alternativeForms).toContain(form);

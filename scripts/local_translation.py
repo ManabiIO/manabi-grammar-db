@@ -4,7 +4,10 @@ AI_PREFIX = "AI translation: "
 
 
 def source_only(item):
-    """Exclude only explicitly labeled local English from the publisher comparison."""
+    """Compare publisher fields after separating locally reviewed variant links and AI English."""
+    # validate_source_content checks the form and guide URLs against the lesson.
+    if "illustratedVariant" in item:
+        item = {key: value for key, value in item.items() if key != "illustratedVariant"}
     if "translations" not in item and "translationOrigin" not in item:
         return item
     translations = item.get("translations", {})

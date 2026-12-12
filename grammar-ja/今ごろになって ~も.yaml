@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1167
 ruleVersion: 3
 examples: []
+alternativeForms:
+- 今頃〜ても
+exampleSentences:
+- sentence: 今頃言われても困ります。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/vfd.md
+  provenance:
+    provider: Yahoo VFD
+    original:
+      language: ja
+      sentenceID: '300399'
+      url: https://github.com/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/vfd.tsv#L300400
+      publishedText: 今頃言われても困ります。
+      publishedTextSHA256: 77b33dc97b07bf108aad89738a86703e8188fd3d8a18b1c841a3bc9179c05ee0
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: 'VFD Dataset: Hisashi Kamezawa, Noriki Nishida, Nobuyuki Shimizu, Takashi Miyazaki and Hideki Nakayama (EMNLP 2020), Yahoo Japan Corporation and contributing crowdworkers. Spoken Japanese selected and segmented by Manabi Sentence DB. Images, gaze annotations and non-verbal action descriptions are not included.'
+    modifications: Selected verbal response. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: a234a1a4f683e404e2ea35deb246bf6c248fa932624eba7c11dfbca014fa1ec8
+      line: 300400
+      field: verbal_response
+      occurrenceID: sent_46b4073d98af13a36fd5da88f31d1bec
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: It''s no good telling me that now.'
+  illustratedVariant:
+    form: 今頃〜ても
+    guideURLs:
+    - https://www.weblio.jp/content/%E4%BB%8A%E9%A0%83#:~:text=%E3%81%82%E3%81%8D%E3%82%8C%E3%81%9F%E6%B0%97%E6%8C%81%E3%81%A1%E3%82%92%E3%81%93%E3%82%81%E3%81%A6%E7%94%A8%E3%81%84%E3%82%8B%E8%AA%9E%E3%80%82&text=%E3%80%8C%E2%80%95%E8%A1%8C%E3%81%A3%E3%81%A6%E3%82%82%E5%A3%B2%E3%82%8A%E5%88%87%E3%82%8C%E3%81%A0%E3%82%88%E3%80%8D

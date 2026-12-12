@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1267
 ruleVersion: 4
 examples: []
+alternativeForms:
+- ようじゃないか
+exampleSentences:
+- sentence: ずいぶんと海を楽しんできたようじゃないか。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/vfd.md
+  provenance:
+    provider: Yahoo VFD
+    original:
+      language: ja
+      sentenceID: '8134'
+      url: https://github.com/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/vfd.tsv#L8135
+      publishedText: ずいぶんと海を楽しんできたようじゃないか。
+      publishedTextSHA256: bbef1cca09eefca7ba77606cb743698af0a11e2dbbf2a9cacac4085d0636b089
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: 'VFD Dataset: Hisashi Kamezawa, Noriki Nishida, Nobuyuki Shimizu, Takashi Miyazaki and Hideki Nakayama (EMNLP 2020), Yahoo Japan Corporation and contributing crowdworkers. Spoken Japanese selected and segmented by Manabi Sentence DB. Images, gaze annotations and non-verbal action descriptions are not included.'
+    modifications: Selected verbal response. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: a234a1a4f683e404e2ea35deb246bf6c248fa932624eba7c11dfbca014fa1ec8
+      line: 8135
+      field: verbal_response
+      occurrenceID: sent_ecfc86710511c4c037b06ea880199004
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Looks like you really enjoyed yourself at the beach!'
+  illustratedVariant:
+    form: ようじゃないか
+    guideURLs:
+    - https://bunpro.jp/grammar_points/%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%81%8B#:~:text=%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%81%8B%20will%20be%20used%20instead
+    - https://ejje.weblio.jp/sentence/content/%E3%81%84%E3%82%8B%E3%82%88%E3%81%86%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%81%8B#:~:text=%E5%90%9B%E3%81%AF%E9%9A%8F%E5%88%86%E9%A9%9A%E3%81%84%E3%81%A6%E3%81%84%E3%82%8B%E3%82%88%E3%81%86%E3%81%98%E3%82%83%E3%81%AA%E3%81%84%E3%81%8B
