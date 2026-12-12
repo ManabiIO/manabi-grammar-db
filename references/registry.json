@@ -28,7 +28,7 @@
       "licenseID": "CC-BY-SA-4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "English Wiktionary contributors. Contributor histories are linked for each excerpt.",
-      "modifications": "Selected Japanese particle definitions fetched from pinned external revisions. Wiki markup removed; capitalization and terminal punctuation normalized. Other senses, quotations, media and examples are excluded."
+      "modifications": "Selected Japanese definitions from pinned external revisions. Wiki markup removed and capitalization and terminal punctuation normalized. Other senses, quotations, media and examples are excluded."
     }
   ],
   "references": [
@@ -8009,6 +8009,330 @@
       ],
       "entryID": 1797,
       "sourceURL": "https://takoboto.jp/bunpo/1797/"
+    },
+    {
+      "id": "wiktionary:ja-de-location-duration",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "で — location or duration",
+      "aliases": [
+        "で"
+      ],
+      "pageID": 44827,
+      "pageTitle": "で",
+      "revision": 93364000,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "7cdc84985d9337f1645d06085d742c900f94b57595098ed36e791cb487787a80",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kashira-question",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "かしら — question particle",
+      "aliases": [
+        "かしら"
+      ],
+      "pageID": 261690,
+      "pageTitle": "かしら",
+      "revision": 96083589,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "d397a50ecc6dcc482c3c7b93a7556a8d48a1cec7478b4fe4183be5816122cd53",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nara-conditional",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "なら — conditional particle",
+      "aliases": [
+        "なら"
+      ],
+      "pageID": 59789,
+      "pageTitle": "なら",
+      "revision": 83748634,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "91ee59ad3cadce1a9d2b9625b2e58d89b372c4899e9f8cac609a16183a386c1a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-no-genitive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "の — noun linking",
+      "aliases": [
+        "の"
+      ],
+      "pageID": 44790,
+      "pageTitle": "の",
+      "revision": 96029087,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "c58f97061eda13ab6add149ffd8473b2220d3bc12731df8aa328967f1553b24e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-no-sentence-ending",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "の — sentence ending",
+      "aliases": [
+        "の"
+      ],
+      "pageID": 44790,
+      "pageTitle": "の",
+      "revision": 96029087,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "c58f97061eda13ab6add149ffd8473b2220d3bc12731df8aa328967f1553b24e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-noda-explanatory",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "のだ — explanatory assertion",
+      "aliases": [
+        "のだ"
+      ],
+      "pageID": 5184779,
+      "pageTitle": "のだ",
+      "revision": 81845149,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "6a51e08136704f53a9349aef9829e9b002c21df1245861f802ef3e617444ed1b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Phrase"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-reru-light-honorific",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "れる — light honorific suffix",
+      "aliases": [
+        "れる"
+      ],
+      "pageID": 1010698,
+      "pageTitle": "れる",
+      "revision": 85814650,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "a3716a1bca09dbd711bec256c7e0225b4b947724126c3afb5558ae725a5e0f41",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-reru-passive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "れる — passive suffix",
+      "aliases": [
+        "れる"
+      ],
+      "pageID": 1010698,
+      "pageTitle": "れる",
+      "revision": 85814650,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "a3716a1bca09dbd711bec256c7e0225b4b947724126c3afb5558ae725a5e0f41",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-reru-spontaneous",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "れる — spontaneous suffix",
+      "aliases": [
+        "れる"
+      ],
+      "pageID": 1010698,
+      "pageTitle": "れる",
+      "revision": 85814650,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "a3716a1bca09dbd711bec256c7e0225b4b947724126c3afb5558ae725a5e0f41",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-shi-listing-reasons",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "し — listing reasons",
+      "aliases": [
+        "し"
+      ],
+      "pageID": 7195,
+      "pageTitle": "し",
+      "revision": 95741757,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "5339caaba34dd1544db53153c2cae5dd7db376223c009eea914aed6be8b0a64d",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tari-listing-actions",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "たり — listing actions and states",
+      "aliases": [
+        "たり"
+      ],
+      "pageID": 6792759,
+      "pageTitle": "たり",
+      "revision": 95399377,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "423904251d7b49f7c7093fb9a6ee569716c2608cb5360ef8db86b55bc6abe0c2",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tearu-result-state",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "てある — resulting state",
+      "aliases": [
+        "てある"
+      ],
+      "pageID": 7509988,
+      "pageTitle": "てある",
+      "revision": 73307852,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "eb3b2184f8ea262081e258a3b23d860b030b9a099bc1e44b42dd8e4bfe643a3a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-yo-emphasis",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "よ — certainty and emphasis",
+      "aliases": [
+        "よ"
+      ],
+      "pageID": 44804,
+      "pageTitle": "よ",
+      "revision": 92493033,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "cbe4ee465a6701e1fa38c8ced858c5cd4152ac49beb9c3d43247f38c85a18cab",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1,
+          1
+        ]
+      }
     }
   ],
   "bindings": [
@@ -8579,7 +8903,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:397"
+        "takoboto:397",
+        "wiktionary:ja-noda-explanatory"
       ]
     },
     {
@@ -9019,7 +9344,8 @@
       "ruleVersion": 19,
       "readerLanguage": "en",
       "references": [
-        "takoboto:574"
+        "takoboto:574",
+        "wiktionary:ja-no-genitive"
       ]
     },
     {
@@ -9123,7 +9449,8 @@
       "ruleVersion": 13,
       "readerLanguage": "en",
       "references": [
-        "takoboto:624"
+        "takoboto:624",
+        "wiktionary:ja-de-location-duration"
       ]
     },
     {
@@ -9507,7 +9834,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:737"
+        "takoboto:737",
+        "wiktionary:ja-no-sentence-ending"
       ]
     },
     {
@@ -9547,7 +9875,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:752"
+        "takoboto:752",
+        "wiktionary:ja-yo-emphasis"
       ]
     },
     {
@@ -9667,7 +9996,8 @@
       "ruleVersion": 14,
       "readerLanguage": "en",
       "references": [
-        "takoboto:780"
+        "takoboto:780",
+        "wiktionary:ja-nara-conditional"
       ]
     },
     {
@@ -9683,7 +10013,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:784"
+        "takoboto:784",
+        "wiktionary:ja-tearu-result-state"
       ]
     },
     {
@@ -10243,7 +10574,8 @@
       "ruleVersion": 13,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1100"
+        "takoboto:1100",
+        "wiktionary:ja-tari-listing-actions"
       ]
     },
     {
@@ -11451,7 +11783,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1499"
+        "takoboto:1499",
+        "wiktionary:ja-shi-listing-reasons"
       ]
     },
     {
@@ -12723,7 +13056,8 @@
       "ruleVersion": 13,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1731"
+        "takoboto:1731",
+        "wiktionary:ja-noda-explanatory"
       ]
     },
     {
@@ -13019,7 +13353,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1774"
+        "takoboto:1774",
+        "wiktionary:ja-kashira-question"
       ]
     },
     {
@@ -13156,6 +13491,16 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1797"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.rerurareru.suffix",
+      "ruleVersion": 9,
+      "readerLanguage": "en",
+      "references": [
+        "wiktionary:ja-reru-passive",
+        "wiktionary:ja-reru-spontaneous",
+        "wiktionary:ja-reru-light-honorific"
       ]
     }
   ]
