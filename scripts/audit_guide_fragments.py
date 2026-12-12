@@ -1,6 +1,6 @@
 """Check guide anchors and text directives against local publisher HTML snapshots."""
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -22,7 +22,7 @@ class Page(HTMLParser):
 
     def __init__(self, raw):
         super().__init__()
-        self.anchors = set()
+        self.anchors = Counter()
         self.parts = []
         self.title = ""
         self.skip = []
@@ -38,9 +38,9 @@ class Page(HTMLParser):
             return
         if self.skip:
             return
-        for key, value in attrs:
-            if value and (key == "id" or (key == "name" and tag == "a")):
-                self.anchors.add(value)
+        # An old-style name and id may refer to the same anchor element.
+        self.anchors.update({value for key, value in attrs
+                             if value and (key == "id" or (key == "name" and tag == "a"))})
         if tag in ("br", "p", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6"):
             self.parts.append(" ")
 
@@ -59,8 +59,12 @@ class Page(HTMLParser):
             yield "invalid percent escape"
             return
         anchor, marker, directives = fragment.partition(":~:")
-        if anchor and unquote(anchor, errors="strict") not in self.anchors:
-            yield "missing anchor"
+        if anchor:
+            count = self.anchors[unquote(anchor, errors="strict")]
+            if not count:
+                yield "missing anchor"
+            elif count > 1:
+                yield "ambiguous anchor"
         if marker:
             for directive in directives.split("&"):
                 key, _, value = directive.partition("=")

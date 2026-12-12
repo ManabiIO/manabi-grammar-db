@@ -26,6 +26,15 @@ class GuideFragmentTests(unittest.TestCase):
         self.assertEqual(list(page.check(":~:text=one%2")), ["invalid percent escape"])
         self.assertEqual(list(page.check("target%XY")), ["invalid percent escape"])
 
+    def test_repeated_ids_and_legacy_named_anchors(self):
+        page = Page(b'<a name="one" id="one"></a><h2 id="two">A</h2><h2 id="two">B</h2>'
+                    b'<a name="three"></a><a name="three"></a>')
+        self.assertEqual(list(page.check("one")), [])
+        self.assertEqual(list(page.check("tw%6F")), ["ambiguous anchor"])
+        self.assertEqual(list(page.check("two:~:text=B")), ["ambiguous anchor"])
+        self.assertEqual(list(page.check("three")), ["ambiguous anchor"])
+        self.assertEqual(list(page.check(":~:text=B")), [])
+
     def test_nested_templates_cannot_supply_or_duplicate_a_target(self):
         page = Page(b'<template><template>one</template><p id="hidden">two</p>one</template><p>one</p>')
         self.assertEqual(list(page.check(":~:text=one")), [])
