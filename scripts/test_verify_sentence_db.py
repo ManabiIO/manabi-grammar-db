@@ -171,6 +171,21 @@ class VerifySentenceDBTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pair has content flags"):
             self.verify()
 
+    def test_unreviewed_source_tags_are_independent_of_importer_flags(self):
+        self.occurrence["tags"] = ["Tanaka Corpus", "OK"]
+        self.write_build()
+        self.assertEqual(self.verify()["pairs"], 1)
+        for record, tag in (
+            (self.document, "quote"),
+            (self.occurrence, "@possible copyright infringement"),
+            (self.linked, "@check translation"),
+            (self.occurrence, "unreviewed tag"),
+        ):
+            with self.subTest(tag=tag), patch.dict(record, {"tags": [tag]}):
+                self.write_build()
+                with self.assertRaisesRegex(ValueError, "unreviewed Sentence DB tags"):
+                    self.verify()
+
     def test_both_current_owner_attestations_are_exact(self):
         for field, language in (("original", "Japanese"), ("translation", "English")):
             with self.subTest(language=language), patch.dict(self.provenance[field], {"currentOwner": "other owner"}):

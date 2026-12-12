@@ -119,6 +119,14 @@ def verify_credit(row, row_url, citation, context, field):
         raise ValueError(f"{context}: {field} source record must carry the CC BY 2.0 France license and URL")
 
 
+# Tatoeba community tags are separate from the importer’s content flags.
+# Unknown tags require review before they can enter the public selection.
+REVIEWED_TAGS = frozenset({
+    "Tanaka Corpus", "OK", "male", "female", "colloquial", "Classical Japanese (Bungo)",
+    "style:classical-construction",
+})
+
+
 def verify_pair(document, example, snapshot_id, context):
     provenance = example["provenance"]
     locator = provenance["sentenceDB"]
@@ -135,6 +143,11 @@ def verify_pair(document, example, snapshot_id, context):
         raise ValueError(f"{context}: cited translation must be an English direct-link on the Japanese occurrence")
     if occurrence.get("content_flags") != [] or document.get("content_flags", []) != [] or linked.get("content_flags", []) != []:
         raise ValueError(f"{context}: cited Sentence DB pair has content flags or lacks an occurrence flag record")
+
+    for record in (document, occurrence, linked):
+        tags = record.get("tags", [])
+        if not isinstance(tags, list) or any(not isinstance(tag, str) or tag not in REVIEWED_TAGS for tag in tags):
+            raise ValueError(f"{context}: unreviewed Sentence DB tags {tags!r}")
 
     verify_wording(occurrence, original, example["sentence"], context, "Japanese")
     verify_wording(linked, translation, example["translations"]["en"], context, "English")
