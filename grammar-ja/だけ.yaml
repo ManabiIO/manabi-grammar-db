@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.249
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: パンだけ食べました。
+  translations:
+    en: I only ate bread.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1609'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L140
+      publishedText: パンだけ 食べました。
+      publishedTextSHA256: e298ecd9bff7b0b8b5ca724221af5517afcd10aa20066e2251009303a3afdb9d
+    translation:
+      language: en
+      sentenceID: '1609'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L140
+      publishedText: I only ate bread.
+      publishedTextSHA256: 054a7e6cec6f5a3a329925b9105324215ebf709510387aae30cf10fcbcceadad
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 140
 - sentence: "出来るだけ早くお返事を下さい。"
   translations:
     en: "Please give us your answer as soon as possible."

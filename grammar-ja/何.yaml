@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.629
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: すきな食べ物は何ですか。
+  translations:
+    en: What is your favourite food?
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1860'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L195
+      publishedText: すきな 食べ物は 何ですか。
+      publishedTextSHA256: 980d13e64ac05fc9072903353c0a000b894c8ed21a7a3d99a176220a48b26311
+    translation:
+      language: en
+      sentenceID: '1860'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L195
+      publishedText: What is your favourite food?
+      publishedTextSHA256: cb6a2ec189f918e3b5013dcc601a8d568e7c16e72776c8c0b8305219783841c0
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 195
 - sentence: "何にしますか？"
   translations:
     en: "What are you going to have?"

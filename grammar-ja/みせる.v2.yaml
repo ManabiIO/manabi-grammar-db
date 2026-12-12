@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.536
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: 田中さんに本を見せます。
+  translations:
+    en: I will show this book to Mr Tanaka.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1625'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L143
+      publishedText: 田中さんに 本を 見せます。
+      publishedTextSHA256: c84dea41e7bfe98fb797e226d685d3c804465a0bd44d56e7cdc85948e15cc4b0
+    translation:
+      language: en
+      sentenceID: '1625'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L143
+      publishedText: I will show this book to Mr Tanaka.
+      publishedTextSHA256: 09b09a9b2cc52518931b914db7ce4168f000aef183aecd349a7bcd1ba88d6dc5
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 143
 - sentence: "テッド叔父さんはパンダを見せるために、私たちを動物園へ連れて行った。"
   translations:
     en: "Uncle Ted took us to the zoo in order to show us the pandas."

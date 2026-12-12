@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.861
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 庭に車がありません。母は出かけているようです。
+  translations:
+    en: The car is not in the yard. It looks like my mother is out.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1935'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L206
+      publishedText: 庭に 車が ありません。 母は 出かけて いるようです。
+      publishedTextSHA256: 44b08dd48fe97864ff5ebac884e9346ffb886b8c3345083ba8e22dd727481faf
+    translation:
+      language: en
+      sentenceID: '1935'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L206
+      publishedText: The car is not in the yard. It looks like my mother is out.
+      publishedTextSHA256: 348b68c2fdad4d323b0e835a127bcdb9817878a3f0da31c7ac3addd916667fb2
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 206
 - sentence: "彼は少し疲れているようですね。"
   translations:
     en: "He looks a bit tired, doesn't he?"

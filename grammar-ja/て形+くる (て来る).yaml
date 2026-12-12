@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1127
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: きょうは友だちと夕飯を食べてきました。
+  translations:
+    en: I had dinner with my friend today.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2123'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L249
+      publishedText: きょうは 友だちと 夕飯を 食べて きました。
+      publishedTextSHA256: d689fdb312552b8e5d7763569eedb8915fc03a3cbde384d6553481e4a7c3dc94
+    translation:
+      language: en
+      sentenceID: '2123'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L249
+      publishedText: I had dinner with my friend today.
+      publishedTextSHA256: 0142c345f338ab631a69168f6a2c9ca75d4ff6950a9dcfe810a4d7968f5d6521
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 249
 - sentence: "ちょっとコンビニ行ってくるね。"
   translations:
     en: "I'm going to the convenience store."

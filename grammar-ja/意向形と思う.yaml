@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1523
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 家へ帰ったら掃除をしようと思います。
+  translations:
+    en: When I get home, I am going to clean my room.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1810'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L183
+      publishedText: 家へ 帰ったら 掃除を しようと 思います。
+      publishedTextSHA256: f59a31b4e93867089f7cb5bd244d6c9218d97644d198b038e4a6ec429b2b8cb3
+    translation:
+      language: en
+      sentenceID: '1810'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L183
+      publishedText: When I get home, I am going to clean my room.
+      publishedTextSHA256: b0d50e1ed80b412390dabf14b6debdb595e1c70f0fab312b5eea1d3f2a9781f7
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 183
 - sentence: "今夜は早めに寝ようと思う。"
   translations:
     en: "I think I'll go to bed early tonight."

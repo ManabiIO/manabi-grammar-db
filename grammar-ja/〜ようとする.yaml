@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1565
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 図書館で勉強しようとしましたが、休みでした。
+  translations:
+    en: I was going to study at the library but it was closed.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1801'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L182
+      publishedText: 図書館で 勉強しようと しましたが、 休みでした。
+      publishedTextSHA256: 518fb773ceead4ff86eb9909aadbecfdc0191b9c5a83aaccb5c6ce1443704fa8
+    translation:
+      language: en
+      sentenceID: '1801'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L182
+      publishedText: I was going to study at the library but it was closed.
+      publishedTextSHA256: 7c2b0faaffd8c8dba8aceadfce90946437d6ab0831c27ee1c876afe2d0815797
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 182
 - sentence: "一度に２つのことをしようとするな。"
   translations:
     en: "Don't try to do two things at a time."

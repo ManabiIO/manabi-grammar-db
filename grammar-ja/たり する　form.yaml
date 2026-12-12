@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1100
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: わたしは夏休みにテニスをしたり泳いだりしました。
+  translations:
+    en: I played tennis and swam during summer vacation.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1546'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L124
+      publishedText: わたしは 夏休みに テニスを したり 泳いだり しました。
+      publishedTextSHA256: 5676c7342921d29565818a5fd8e259cdbe9d28439f5a9f26f04c4901e4a22eae
+    translation:
+      language: en
+      sentenceID: '1546'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L124
+      publishedText: I played tennis and swam during summer vacation.
+      publishedTextSHA256: f079fd18feaef17bb7d1fc3dcda492ce413499d2fc1022a060e9f72b0ce9f00d
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 124
 - sentence: "歌ったり踊ったりしましょう。"
   translations:
     en: "Let's sing and dance."

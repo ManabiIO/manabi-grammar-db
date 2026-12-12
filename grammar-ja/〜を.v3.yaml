@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.767
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 九時に家を出ます。
+  translations:
+    en: I will leave the house at nine.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1601'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L138
+      publishedText: 九時に 家を 出ます。
+      publishedTextSHA256: f695b81abafedbc6bf5442eac8cca95ca0c88f1536991ed80dc636c9212fabc0
+    translation:
+      language: en
+      sentenceID: '1601'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L138
+      publishedText: I will leave the house at nine.
+      publishedTextSHA256: ffc1da9f9566569d8d39369d8bf33ad2d083d6a8b749129ef5e08498ab3aa113
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 138
 - sentence: "あなたは朝何時に家を出ますか。"
   translations:
     en: "What time do you leave home in the morning?"

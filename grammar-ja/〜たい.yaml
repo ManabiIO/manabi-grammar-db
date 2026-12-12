@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1538
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: 水が飲みたいです。
+  translations:
+    en: I want to drink water.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1818'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L187
+      publishedText: 水が 飲みたいです。
+      publishedTextSHA256: 455a58b54c67929beec269201ccbc77a4cf055db6fead3bd697ef9bece940e99
+    translation:
+      language: en
+      sentenceID: '1818'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L187
+      publishedText: I want to drink water.
+      publishedTextSHA256: ecc026dd760ca20ade2307386b5e8cd944108d78d356ba06ef51bf740ed08c43
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 187
 - sentence: "私は何か冷たいものが飲みたい。"
   translations:
     en: "I want to drink something cold."

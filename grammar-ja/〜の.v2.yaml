@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.641
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 田中さんが走っているのを見ました。
+  translations:
+    en: I saw Mr Tanaka running.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1990'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L213
+      publishedText: 田中さんが 走って いるのを 見ました。
+      publishedTextSHA256: eddb5224e1146d4bbd9e14be2f9fc6efd98f01f06e0a80a376b10410c6cdc423
+    translation:
+      language: en
+      sentenceID: '1990'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L213
+      publishedText: I saw Mr Tanaka running.
+      publishedTextSHA256: 47750d06f44e531185644759ea383c909b7382d897cd8cbf97657f02fad9da07
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 213
 - sentence: "私は人前で話をするのが嫌いだ。"
   translations:
     en: "I don't like to speak in public."

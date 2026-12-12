@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1248
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: あしたは雨なので、バスで学校へ行きます。
+  translations:
+    en: It is going to rain tomorrow, so I will go to school by bus.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3029'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L535
+      publishedText: あしたは 雨なので、 バスで 学校へ 行きます。
+      publishedTextSHA256: 7884df112e317bee392316e6d7b7b7eb5eac1174ffe9c86769fd4c0f56433f9a
+    translation:
+      language: en
+      sentenceID: '3029'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L535
+      publishedText: It is going to rain tomorrow, so I will go to school by bus.
+      publishedTextSHA256: 61242a7cdae5b592bf88ee3063a3e0d3f96bc0da7e2cdcf3c27d5e96c3c08b34
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 535
 - sentence: "今日は日曜日なので学校は休みだ。"
   translations:
     en: "It being Sunday today, we have no school."

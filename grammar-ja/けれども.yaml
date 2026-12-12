@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.724
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: わたしは東京に住んでいるけれども、弟は京都に住んでいます。
+  translations:
+    en: I live in Tokyo, whereas my little brother lives in Kyoto.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2030'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L224
+      publishedText: わたしは 東京に 住んで いるけれども、 弟は 京都に 住んで います。
+      publishedTextSHA256: 78b58ab8793324fdd4c1e88e509e21cdaaf30588554f0a6b8e22a63a4d48fc2f
+    translation:
+      language: en
+      sentenceID: '2030'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L224
+      publishedText: I live in Tokyo, whereas my little brother lives in Kyoto.
+      publishedTextSHA256: 76953f516422f222bb6b5e735f76ba157b2fffee4aa895a7e6d0575cbd0f27f7
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 224
 - sentence: "私は彼にドアを開けないように言ったけれども、彼は開けた。"
   translations:
     en: "He opened the door, though I told him not to."

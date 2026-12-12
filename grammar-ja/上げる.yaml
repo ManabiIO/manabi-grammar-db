@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1312
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 妹は父にお弁当を作ってあげました。
+  translations:
+    en: My little sister made a boxed lunch for my father.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2097'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L243
+      publishedText: 妹は 父に お弁当を 作って あげました。
+      publishedTextSHA256: 842c11f57129d782fc8b01ab773ce44ee99f081887889178a16ebb54159fd5c5
+    translation:
+      language: en
+      sentenceID: '2097'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L243
+      publishedText: My little sister made a boxed lunch for my father.
+      publishedTextSHA256: 2beaebc72f76090277f0e310ee44782d4843973440700673d5ba8e60b63a0217
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 243
 - sentence: "おいしい夕食をつくってあげるね。"
   translations:
     en: "I'm going to cook you a nice dinner."

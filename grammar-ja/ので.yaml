@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1217
 ruleVersion: 12
 examples: []
 exampleSentences:
+- sentence: かぜをひいたので、薬を飲みます。
+  translations:
+    en: I'm going to take some medicine because I have a cold.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2751'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L291
+      publishedText: かぜを ひいたので、 薬を 飲みます。
+      publishedTextSHA256: 0d76c8025cd8c553b8bb5647f4d26cec88adc2b09d71c460aadf82a4e0c94f38
+    translation:
+      language: en
+      sentenceID: '2751'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L291
+      publishedText: I'm going to take some medicine because I have a cold.
+      publishedTextSHA256: 921bc5791f786c5fa9aeefd6ade613ebe4a3458d91a86e23030b9769b7147450
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 291
 - sentence: "彼は金がなかったので失敗した。"
   translations:
     en: "He failed, due to lack of money."

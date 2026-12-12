@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.718
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: あの人の名前を忘れてしまいました。
+  translations:
+    en: I forgot that person's name.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2803'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L336
+      publishedText: あの 人の 名前を 忘れて しまいました。
+      publishedTextSHA256: 816645c6bc9bc2526f0fd00ec5d82d8e514f2c6d239b1634fef15f9eed259f19
+    translation:
+      language: en
+      sentenceID: '2803'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L336
+      publishedText: I forgot that person's name.
+      publishedTextSHA256: ba14e464eb49e03c46f48f988e1c95f157b029fffad3270c8684f9ded3dfc69a
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 336
 - sentence: "甘い物にはつい手が出てしまう。"
   translations:
     en: "I can't resist sweet things."

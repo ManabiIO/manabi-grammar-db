@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1400
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 電車に傘を忘れてしまいました。
+  translations:
+    en: I left my umbrella on the train.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2786'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L320
+      publishedText: 電車に 傘を 忘れて しまいました。
+      publishedTextSHA256: f5e7edb03085505c176aa04eec8bc11fdba08d0385338d36f1c747aabdd4d3f9
+    translation:
+      language: en
+      sentenceID: '2786'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L320
+      publishedText: I left my umbrella on the train.
+      publishedTextSHA256: e45695c9f129c7132d3830396cf93aede02b2b3b9739a23a66a8629258a03c82
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 320
 - sentence: "２日後に食べ物がなくなってしまった。"
   translations:
     en: "After two days our food gave out."

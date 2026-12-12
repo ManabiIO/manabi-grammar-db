@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.719
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 駅まで歩いていきます。
+  translations:
+    en: I will walk to the station.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2115'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L247
+      publishedText: 駅まで 歩いて いきます。
+      publishedTextSHA256: 2d0ee9377ea976554c38f0613d1dcab2af22a5df85590716fd52b4d020951187
+    translation:
+      language: en
+      sentenceID: '2115'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L247
+      publishedText: I will walk to the station.
+      publishedTextSHA256: ea19f7d84964025b9049b2ef6d81ba0600e10647d464511370acd31c08691da2
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 247
 - sentence: "銀行は何時まで開いていますか。"
   translations:
     en: "How late is the bank open?"

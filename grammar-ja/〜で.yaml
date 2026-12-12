@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.624
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: ペンで字を書きます。
+  translations:
+    en: I write with a pen.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1667'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L156
+      publishedText: ペンで 字を 書きます。
+      publishedTextSHA256: fcf74579be213e3b07d7716bdaedd142ddacb93c73002f68efb8591d654fafed
+    translation:
+      language: en
+      sentenceID: '1667'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L156
+      publishedText: I write with a pen.
+      publishedTextSHA256: 89938b60fb95a5a9f3be7179348a247570835b121909740de434bd6c00347fc6
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 156
 - sentence: "名前を大文字で書いてください。"
   translations:
     en: "Write your name in capitals."

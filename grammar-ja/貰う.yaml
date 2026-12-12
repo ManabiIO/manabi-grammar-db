@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.846
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: わたしは父に本をもらいました。
+  translations:
+    en: I received a book from my father.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2088'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L239
+      publishedText: わたしは 父に 本を もらいました。
+      publishedTextSHA256: 67addc333abc405b0daa4712d3f74f68bb5307e4da770f617411dab1155e4d0b
+    translation:
+      language: en
+      sentenceID: '2088'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L239
+      publishedText: I received a book from my father.
+      publishedTextSHA256: 8fc684cee2655663245e6fa8f7849da83417d8478aca21a90b34a2fff9b02546
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 239
 - sentence: "トロフィーをもらったのですか。"
   translations:
     en: "Did you win the trophy?"

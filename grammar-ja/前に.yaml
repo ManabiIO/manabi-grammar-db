@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.523
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 寝る前に電気を消します。
+  translations:
+    en: I turn off the lights before I go to sleep.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3129'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L619
+      publishedText: 寝る 前に 電気を 消します。
+      publishedTextSHA256: 3d7bd47fbe846f8c4b5a8062d3ce599db7160b67ca610972b9002c5ef4cd977b
+    translation:
+      language: en
+      sentenceID: '3129'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L619
+      publishedText: I turn off the lights before I go to sleep.
+      publishedTextSHA256: c6b804d038c5b5472b1095a884c8848d5011ff2c24efbc9eb0e0c4daad6ab59b
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 619
 - sentence: "寝る前に電気を消してください。"
   translations:
     en: "Turn off the light before you go to bed."

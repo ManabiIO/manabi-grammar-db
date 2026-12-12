@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.788
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: スーパーより八百屋のほうが安いです。
+  translations:
+    en: Vegetable shops are cheaper than supermarkets.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2952'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L467
+      publishedText: スーパーより 八百屋の ほうが 安いです。
+      publishedTextSHA256: 015ec6f19820f7f4ccc1ced39cead1d4c4e79a72135e83255adaf11ed91cf809
+    translation:
+      language: en
+      sentenceID: '2952'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L467
+      publishedText: Vegetable shops are cheaper than supermarkets.
+      publishedTextSHA256: c91b5a3aabff0e23d80ec4f14c4e17154ffd06aab1c34ba4e337502010ad58fe
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 467
 - sentence: "彼は私よりも２インチ背が高い。"
   translations:
     en: "He is two inches taller than I am."

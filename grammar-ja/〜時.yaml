@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.509
 ruleVersion: 10
 examples: []
 exampleSentences:
+- sentence: わたしが晩ごはんを食べているとき、友だちがうちへ来ました。
+  translations:
+    en: When I was eating dinner, my friend came over to my home.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2178'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L255
+      publishedText: わたしが 晩ごはんを 食べて いる とき、 友だちが うちへ 来ました。
+      publishedTextSHA256: 9f06609afc8c605475f4ce7604ca11f81422b9d8a6ddcf6f979de67805d9e72e
+    translation:
+      language: en
+      sentenceID: '2178'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L255
+      publishedText: When I was eating dinner, my friend came over to my home.
+      publishedTextSHA256: 118ad33b6b0f125e08389f3226e0877af01a8876696b94b045a4bb156aad2b53
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 255
 - sentence: "今度来る時は妹を連れてきます。"
   translations:
     en: "I'll bring my sister when I come next time."

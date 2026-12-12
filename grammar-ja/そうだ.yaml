@@ -2,6 +2,35 @@ ruleID: grammar.ja.souda.hearsay
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 先生から聞きましたが、来月から新しい生徒が来るそうです。
+  translations:
+    en: I heard from the teacher that there will be a new student coming next month.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1947'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L208
+      publishedText: 先生から 聞きましたが、 来月から 新しい 生徒が 来るそうです。
+      publishedTextSHA256: a05b6bc1770dc14ac962ef1fc27429cdc74827cfcbe4f50d51499b422e0d6c73
+    translation:
+      language: en
+      sentenceID: '1947'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L208
+      publishedText: I heard from the teacher that there will be a new student coming next month.
+      publishedTextSHA256: 1642a036d557fa46dc1743dffd59746ef6e04aad4521ca88f6070d962fa0f595
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 208
 - sentence: "雨が降るそうだ。"
   translations:
     en: "They say it will rain."

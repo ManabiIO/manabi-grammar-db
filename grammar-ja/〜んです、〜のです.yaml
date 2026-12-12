@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.397
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: どうしてわたしの電話番号がわかったのですか。
+  translations:
+    en: How did you know my number?
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2007'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L217
+      publishedText: どうして わたしの 電話番号が わかったのですか。
+      publishedTextSHA256: 124ad9790d528f4e762aca2ac7c64968cf8baa5e4e29316909246a680df7ad8f
+    translation:
+      language: en
+      sentenceID: '2007'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L217
+      publishedText: How did you know my number?
+      publishedTextSHA256: 5483b986aec3112d60c747895a96dff4488856298fb872f2d5667ca1eead9adc
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 217
 - sentence: "大雨で外出できなかったんです。"
   translations:
     en: "The heavy rain kept us from going out."

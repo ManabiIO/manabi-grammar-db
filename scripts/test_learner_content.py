@@ -111,6 +111,7 @@ class LearnerContentTests(unittest.TestCase):
 
     def test_source_policy_applies_even_when_an_inline_claim_has_a_citation(self):
         row = next(r for r in collect_public_rows() if r[3]["ruleID"] == "grammar.ja.ga.subject")
+        row[3]["exampleSentences"] = [e for e in row[3]["exampleSentences"] if e["provenance"]["provider"] == "Tatoeba"]
         for change, message in [
             (lambda d: d["info"].update({"ja": {"Meaning": "[text](https://example.org/)"}}), "inline Meaning"),
             (lambda d: d["info"]["en"]["Guides"][0].update(description="added gloss"), "description"),

@@ -2,6 +2,35 @@ ruleID: grammar.ja.teiru.aspect
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: 今、小林さんは図書館で本を読んでいます。
+  translations:
+    en: Mr Kobayashi is reading a book right now.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1491'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L102
+      publishedText: 今、 小林さんは 図書館で 本を 読んで います。
+      publishedTextSHA256: bdc51426a1f3eeb2d23e9cb4cad51f8ae891e61dc78b1c62b6d94c77497583fd
+    translation:
+      language: en
+      sentenceID: '1491'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L102
+      publishedText: Mr Kobayashi is reading a book right now.
+      publishedTextSHA256: c2bfbbdeca486f7b550be3597b04808a3554e962a4f1b2e4cee90adaee1755f1
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 102
 - sentence: "名札を付けてなかったよ。"
   translations:
     en: "I wasn't wearing a name tag."

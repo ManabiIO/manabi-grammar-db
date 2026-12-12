@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1645
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: この文は短いので、読みやすいです。
+  translations:
+    en: This sentence is short, so it is easy to read.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3181'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L668
+      publishedText: この 文は 短いので、 読みやすいです。
+      publishedTextSHA256: c0248fe2cdf8397f53ba59f86beb9eeade1d843dac3468d6297e75959d235b3b
+    translation:
+      language: en
+      sentenceID: '3181'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L668
+      publishedText: This sentence is short, so it is easy to read.
+      publishedTextSHA256: a0cbf70359ec89ae686dea2b2181ccbfef2b8670671a6099e99bb05c161d6865
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 668
 - sentence: "この辞書の用例はわかりやすい。"
   translations:
     en: "The examples in this dictionary are easy to understand."

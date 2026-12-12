@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.169
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 学校から家まで歩きます。
+  translations:
+    en: I will walk from school to my house.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1586'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L134
+      publishedText: 学校から 家まで 歩きます。
+      publishedTextSHA256: 4b18c38da9aac546364023486b15647b5604a15dea760eacb081dd3c92cfcf9a
+    translation:
+      language: en
+      sentenceID: '1586'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L134
+      publishedText: I will walk from school to my house.
+      publishedTextSHA256: e5aed39aa5b0eb9beab466f71e539e1d88357192493b05380ff142833942bdcf
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 134
 - sentence: "雪は月曜から金曜まで降ったよ。"
   translations:
     en: "It snowed from Monday to Friday."

@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.687
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: たくさん練習すれば、日本語が上手になります。
+  translations:
+    en: If you practise a lot, your Japanese will get better.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2860'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L387
+      publishedText: たくさん 練習すれば、 日本語が 上手に なります。
+      publishedTextSHA256: 3d6c55a45606b4c408a3822036912ca14db156d3997e45212c5823da8db044bf
+    translation:
+      language: en
+      sentenceID: '2860'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L387
+      publishedText: If you practise a lot, your Japanese will get better.
+      publishedTextSHA256: d839085af6fb0c3291b9d03030be94fd2a5acd045f4c56e85ebd7c6cfda57702
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 387
 - sentence: "信号が青になるまで待ちなさい。"
   translations:
     en: "Wait until the light changes to green."

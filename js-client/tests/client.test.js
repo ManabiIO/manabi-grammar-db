@@ -30,6 +30,11 @@ describe('ManabiGrammarDbClient', () => {
     expect(ga.data).toHaveProperty('examples');
     expect(ga.data.alternativeForms).toContain('が');
     expect(ga.data.exampleSentences[0]).toMatchObject({
+      translationOrigin: 'human',
+      translationEvidence: 'https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf',
+      provenance: { provider: 'TALPCo', license: { id: 'CC-BY-4.0' } }
+    });
+    expect(ga.data.exampleSentences.find(e => e.provenance.provider === 'Tatoeba')).toMatchObject({
       sentence: '雨が降っている。',
       translationOrigin: 'source-unknown',
       provenance: { provider: 'Tatoeba', original: { sentenceID: '5212' }, translation: { sentenceID: '1862' } }

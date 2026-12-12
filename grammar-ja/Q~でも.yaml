@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1771
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 車を買えば、どこでも行けます。
+  translations:
+    en: If you buy a car, you can go anywhere.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2061'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L232
+      publishedText: 車を 買えば、 どこでも 行けます。
+      publishedTextSHA256: 7c1465cabd15ffe950824eb49c61c137d4e24dc0bcab418f7bc3abad84adceab
+    translation:
+      language: en
+      sentenceID: '2061'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L232
+      publishedText: If you buy a car, you can go anywhere.
+      publishedTextSHA256: ed76bcceff607953ecd2ba1f98df582f0675695a329b69d5bd75f1546ea12de6
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 232
 - sentence: "彼の言う事なら何でも信じるよ。"
   translations:
     en: "I believe whatever he says."

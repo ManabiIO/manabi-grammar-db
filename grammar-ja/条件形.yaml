@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.732
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 安ければ、買います。
+  translations:
+    en: If they are cheap, I will buy them.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2047'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L228
+      publishedText: 安ければ、 買います。
+      publishedTextSHA256: f19fa68c150abe49e90c0a696ab815f5d1bf1864499fccc5f76f870e456557cd
+    translation:
+      language: en
+      sentenceID: '2047'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L228
+      publishedText: If they are cheap, I will buy them.
+      publishedTextSHA256: 63e5f74ce6adba7108cdf99e31d85b78cfae59dfa66b05009493d4b612329953
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 228
 - sentence: "走ればすぐに彼に追いつくだろう。"
   translations:
     en: "You'll soon catch up with him if you run."

@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1517
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: かばんの中にノートがあります。
+  translations:
+    en: There is a notebook in the bag.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1246'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L10
+      publishedText: かばんの 中に ノートが あります。
+      publishedTextSHA256: add70d10c0f01f53a6d5c4e119cebdac7400d8b42ce352f68f81b8637210de3e
+    translation:
+      language: en
+      sentenceID: '1246'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L10
+      publishedText: There is a notebook in the bag.
+      publishedTextSHA256: 3e9f8c6ec50e633af46ccdd1d2751c6a1bbbef2e5a15b2a2f2d816103d379513
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 10
 - sentence: "私のノートは机の中にあります。"
   translations:
     en: "My notebook is in the desk."

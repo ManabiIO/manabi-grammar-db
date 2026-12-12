@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.778
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: わたしは毎日歩いて学校へ行きます。
+  translations:
+    en: I walk to school every day.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1557'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L131
+      publishedText: わたしは 毎日 歩いて 学校へ 行きます。
+      publishedTextSHA256: 4e2564080b6b2237ee47db861daadbcb2dc2beb71a700aefe79eec1b8e9b48b2
+    translation:
+      language: en
+      sentenceID: '1557'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L131
+      publishedText: I walk to school every day.
+      publishedTextSHA256: 573b5abffed4836f1218cbabe775eca2819dd21c41f8d8ed67643cd5f7159460
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 131
 - sentence: "彼は商用でよく外国へ出かける。"
   translations:
     en: "He often goes abroad on business."

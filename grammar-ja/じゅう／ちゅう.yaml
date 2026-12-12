@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.739
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: きのうは一日中うちにいませんでした。
+  translations:
+    en: I wasn't at home all day yesterday.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3851'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1309
+      publishedText: きのうは 一日中 うちに いませんでした。
+      publishedTextSHA256: 43f470151c01bd1715bfe35a69572cc3785176d024c4af2c2be01160c9ac91c6
+    translation:
+      language: en
+      sentenceID: '3851'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1309
+      publishedText: I wasn't at home all day yesterday.
+      publishedTextSHA256: 2d83785090ac4a404ceadd0d45fde6687d105052906d08806e1112f22698d269
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1309
 - sentence: "その木は１年中青々としている。"
   translations:
     en: "The tree is green all year round."

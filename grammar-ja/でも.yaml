@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.726
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: きのうのパーティーは楽しかったです。でも、少し疲れました。
+  translations:
+    en: The party yesterday was fun, but it was tiring.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3695'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1156
+      publishedText: きのうの パーティーは 楽しかったです。 でも、 少し 疲れました。
+      publishedTextSHA256: 0a8a3d48f9698630afadc3487d2118d7dcf1f17e66c4b67acebfb368d168420e
+    translation:
+      language: en
+      sentenceID: '3695'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1156
+      publishedText: The party yesterday was fun, but it was tiring.
+      publishedTextSHA256: c229bc1935a8b19731f35f290722248ff91b55957c4099a46a808f62ff67a148
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1156
 - sentence: "でも、来なかったらどうするの。"
   translations:
     en: "But what will you do if he doesn't come?"

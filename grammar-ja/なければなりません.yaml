@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1772
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: あしたの朝洗濯をしなければなりません。
+  translations:
+    en: I must do the laundry tomorrow morning.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2995'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L504
+      publishedText: あしたの 朝 洗濯を しなければ なりません。
+      publishedTextSHA256: b853ceec2ed63d032cba44b02e089a02b811cb5b9510f7f0cf526954c3072e17
+    translation:
+      language: en
+      sentenceID: '2995'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L504
+      publishedText: I must do the laundry tomorrow morning.
+      publishedTextSHA256: 60d4f3cc0e532d2b6e14bcd8b6ae75c47c08f77389f16fb9cfa3833c6aff46f1
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 504
 - sentence: "５時前に始めなければなりません。"
   translations:
     en: "We must begin before five."

@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.757
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: 日本の音楽を聞きたいです。
+  translations:
+    en: I would like to listen to Japanese music.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1817'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L186
+      publishedText: 日本の 音楽を 聞きたいです。
+      publishedTextSHA256: f08d6d1c588b4208fbd16937defac1f79817fb652ee2f168b3d7bc6c7eec468c
+    translation:
+      language: en
+      sentenceID: '1817'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L186
+      publishedText: I would like to listen to Japanese music.
+      publishedTextSHA256: 9605b5ac523d9ef2d726092f4634649c7adc2720ec752c0da17cfc713913544a
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 186
 - sentence: "私はポピュラー音楽を聞きたい。"
   translations:
     en: "I'd like to listen to pop music."

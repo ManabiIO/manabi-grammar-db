@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.580
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: これとそれがほしいです。
+  translations:
+    en: I want this and that.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1837'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L192
+      publishedText: これと それが ほしいです。
+      publishedTextSHA256: 098309d85e347c58f6399a97198cb8620445cbf613a345f4a69f5c5242f6ef4f
+    translation:
+      language: en
+      sentenceID: '1837'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L192
+      publishedText: I want this and that.
+      publishedTextSHA256: e35936f22eceff187e81520b405d8480a552f88173b55e50e2c63070444811a3
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 192
 - sentence: "それは私にとっていい知らせだ。"
   translations:
     en: "That's good news to me."

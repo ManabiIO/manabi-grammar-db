@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1627
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: わたしの部屋はあまり広くありません。
+  translations:
+    en: My room is not that large.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1426'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L77
+      publishedText: わたしの 部屋は あまり 広くありません。
+      publishedTextSHA256: 9c40a595a23ce0cc118789684529995203b07dd475bb3478c739b3e771c01bdc
+    translation:
+      language: en
+      sentenceID: '1426'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L77
+      publishedText: My room is not that large.
+      publishedTextSHA256: 24bb65c6b138ba78207e74b4ce6527e52ce207a8913d1d7f21cb3aa865c1c5a2
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 77
 - sentence: "今はあまり話したい気がしない。"
   translations:
     en: "I don't feel much like talking right now."

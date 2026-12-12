@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.574
 ruleVersion: 19
 examples: []
 exampleSentences:
+- sentence: きのうの映画はどうでしたか。
+  translations:
+    en: How was yesterday's film?
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1423'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L76
+      publishedText: きのうの 映画は どうでしたか。
+      publishedTextSHA256: 2918a3be7b4ab81e48a26510603f698b284185009c6e961316ed1a93fca69bca
+    translation:
+      language: en
+      sentenceID: '1423'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L76
+      publishedText: How was yesterday's film?
+      publishedTextSHA256: 7c6089f445858a9205fbea0871d3fd2478cb8cdd9b6cd5fe650e1637dd1d7436
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 76
 - sentence: "これは私のお気に入りの靴です。"
   translations:
     en: "This is my favorite pair of shoes."

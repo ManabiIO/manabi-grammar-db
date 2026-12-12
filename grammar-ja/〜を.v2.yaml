@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.766
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 川の向こうへ行きたいので、橋を渡ります。
+  translations:
+    en: I want to go across the river, so I will cross the bridge.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2921'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L442
+      publishedText: 川の 向こうへ 行きたいので、 橋を 渡ります。
+      publishedTextSHA256: d211e09a2d9a7bcae1d791a15dc5e78732e095f8b783631a5aac2b6aa6a594a3
+    translation:
+      language: en
+      sentenceID: '2921'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L442
+      publishedText: I want to go across the river, so I will cross the bridge.
+      publishedTextSHA256: 2224dbaeae601e63572a1d435e048e6fdea8b054f126826160bb528f88a54a7d
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 442
 - sentence: "私たちは狭い道を歩いていった。"
   translations:
     en: "We walked along a narrow path."

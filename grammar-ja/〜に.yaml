@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.626
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 机の上に本があります。
+  translations:
+    en: There is a book on the desk.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1244'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L8
+      publishedText: 机の 上に 本が あります。
+      publishedTextSHA256: 06eff109137ebfe942f635508ae103f9fbe212dec86631fb72e4eb72c9af3951
+    translation:
+      language: en
+      sentenceID: '1244'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L8
+      publishedText: There is a book on the desk.
+      publishedTextSHA256: d4edcb53b10712383a09257dac1aba0a374c01ec3e45c981168e12f54a67b092
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 8
 - sentence: "テレビのリモコンがソファーの下にある。"
   translations:
     en: "There is a TV remote control under the couch."

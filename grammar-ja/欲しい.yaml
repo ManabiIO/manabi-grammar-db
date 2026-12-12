@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.756
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: わたしは今コンピューターがほしいです。
+  translations:
+    en: I want a computer now.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1831'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L190
+      publishedText: わたしは 今 コンピューターが ほしいです。
+      publishedTextSHA256: 997d91a22f3921acd4ecc29c73a6ac3aa193f8a91f4a051123363b51a422fdc6
+    translation:
+      language: en
+      sentenceID: '1831'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L190
+      publishedText: I want a computer now.
+      publishedTextSHA256: b9b042d22e0be58f286cd7f2f201677f1ab11a1be29103892a1260fb579d386d
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 190
 - sentence: "もう一杯ビールがほしいな。"
   translations:
     en: "I feel like another beer."
