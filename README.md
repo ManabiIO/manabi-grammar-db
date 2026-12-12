@@ -1,31 +1,34 @@
 # Manabi Grammar DB
 
-Manabi Grammar DB contains 647 Japanese grammar entries, including all 643 pinned Takoboto records. Each entry has Japanese examples. The 113 entries with an English Meaning section also have English translations for every structured example. Other pages can show an explanation through their reference bindings. External explanation bodies stay outside Git.
+The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each has a pinned source binding or a focused external guide. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no pair was selected for that sense.
+
+The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text-Archive) preserves the previous mixed-origin snapshot for historical review. Do not use it as a content source.
 
 Executable matching rules, compiler tooling, matching schemas and regression corpora live in the private Manabi Grammar implementation repository. They are not included in this repository or its SQLite/releases. `ruleID` and `ruleVersion` remain public identifiers for associating a private match with its explanation page; neither contains detection logic.
 
-## Authoring content
+## Building licensed explanations
+
+Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.2.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.2.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.
 
 ```sh
-mise exec python -- python scripts/create_stub_entry.py \
-  --headword が --target-lang ja --reader-lang en \
-  --rule-id grammar.ja.ga.subject
+mise exec -- python scripts/build_source_catalog.py /path/to/grammar.sqlite --output /path/to/grammar-sources.json
 ```
 
-Required YAML fields are `ruleID`, `ruleVersion`, and `examples` (which may be empty). Headword, target language and variant are inferred from filenames and checked if explicitly supplied. Variant 1 uses `<headword>.yaml` plus `<headword>.<reader>.md`; other variants use `.v2`, `.v3`, etc. Content/schema validation rejects unknown matching fields. The content stub creates no matcher scaffold.
+The optional offline step exports 643 English glosses, 150 Japanese notes, 360 formation records and 585 source level labels. Treat `sourceJLPTLevel` as the archive's own classification. Keep this JSON separate from the public SQLite bundle. The source header identifies JGram contributors, Takoboto, the archive release, modifications, attribution and [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Preserve the entry credits and source URL alongside the text. The client can resolve `getSourceEntry(ruleID, catalog)` using a parsed catalog from a trusted build.
 
-Markdown starts with exactly one `# <headword>` title. H2 sections are `Meaning`, `Guides`, `Q&A`, and `Related`; duplicates fail. `Meaning` retains original Markdown including H3–H6, fenced code and blank lines. Resource sections use one-line `- [Name](https://...) - description` links, with optional `⭐ ` after the dash; Related requires `### <headword>` groups. Duplicate groups fail, and empty groups are preserved. Resource/example source URLs must use HTTP(S). Hosts rendering Meaning must sanitize generated HTML with an allowlist; validation does not make Markdown executable HTML safe. `alternativeForms` and translated `exampleSentences` remain optional content metadata; `levelLabel` is explicit supported metadata. Do not infer JLPT levels or fabricate source URLs. The build serializes validated YAML plus reader Markdown into the SQLite `grammar` table's JSON payload.
+`references/jgram-relationships.json` records only directed source IDs and positions. The build checks the pinned digest and resolves 788 positions to 784 distinct ordered pairs from 382 entries in `grammar_relationships`. `getRelatedEntries(ruleID)` groups repeated targets and preserves positions and attribution. Related links make no claim of synonymy, contrast, prerequisites or reverse links.
 
-### English Meaning evidence
+## Examples and translations
 
-When a Meaning sentence makes a source-checkable grammar claim, link the source
-beside the claim and state the passage or form that supports it. A registry
-binding is an identity link, not proof that the source supports every nuance on
-the page. Keep claim scopes and remaining evidence gaps in
-[`docs/meaning-evidence.json`](docs/meaning-evidence.json); every Meaning hash is
-checked during lint so edits require a review and inventory update. Record
-example provenance separately. Until recorded, do not describe Japanese
-examples or translations as original, quoted, or copied from a source.
+The Japanese and English wording is credited to Tatoeba contributors under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. We select directly linked records in Manabi Sentence DB, checking the Japanese sense and translation together. We do not generate Japanese examples.
+
+`translationOrigin: source-unknown` means the source supplies the translation without certifying how it was written. The schema also distinguishes `human` and `human-reviewed` with `translationEvidence`, and `ai` with an explicitly alternative translation. The current import verifier accepts direct pairs with unknown method only. A direct link alone cannot establish human authorship. The SQLite `grammar_example_translations` view exposes the origin and provenance.
+
+```sh
+mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current
+```
+
+This checks the catalog, manifest and used shards by SHA-256, then looks up each credited occurrence, translation, wording, license, flags and owner. To update `references/sentence-db.sha256`, run the same command with `--print-lock` and copy the resulting digest after successful verification. Review sense assignments and pin changes together. Offline lint and build compare the digest of each selection, including its rule version and attribution, without needing Sentence DB.
 
 To audit every structured English example, run
 `mise exec python -- python scripts/audit_example_translations.py [REVISION]`.
@@ -50,22 +53,25 @@ The offline audit verifies the SHA-256 before opening the archive read-only. It 
 
 Review matches in context. Short everyday sentences can coincide independently. A match cannot establish origin or permission, and the recorded source may be a different provider. The command succeeds when it finds matches so that credited examples remain visible for review. It does not compare translations, Markdown, or paraphrases.
 
+## Authoring content
+
+```sh
+mise exec python -- python scripts/create_stub_entry.py \
+  --headword が --target-lang ja --reader-lang en \
+  --rule-id grammar.ja.ga.subject
+```
+
+Required YAML fields are `ruleID`, `ruleVersion`, and `examples` (which may be empty). Headword, target language and variant are inferred from filenames and checked if explicitly supplied. Variant 1 uses `<headword>.yaml` plus `<headword>.<reader>.md`; other variants use `.v2`, `.v3`, etc. Content/schema validation rejects unknown matching fields. The content stub creates no matcher scaffold.
+
+Start each companion with a single `# <headword>`. A title alone suffices for a bound source. Use `## Guides` or `## Q&A` and one `- [Source title](https://...)` per line for external reading. Prefix a recommended title with `⭐ `. Under `## Related`, group links by `### <headword>`. Prefer permanent section anchors or verified text fragments for lessons covering multiple points. Keep prose and matcher notes out of the Markdown. See [Contributing](CONTRIBUTING.md).
+
 Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields, blank example text or translations, and duplicate example objects within an entry. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
 
 `grammar-yaml.schema.json` owns shared definitions. `scripts/schema_contract.py --write` derives a **self-contained** row schema from it; lint/tests reject a stale generated schema. No external schema resolution is needed by release consumers.
 
-`Meaning` contains learner explanations, rather than parser coverage or matching
-implementation notes. Those notes have a private owner in the implementation
-repository's `GrammarRules/authoring-notes/`; known authoring boilerplate is
-rejected by the content validator. A title-only Markdown companion keeps a
-reference-backed explanation locale available without inventing prose. The
-scaffold creates that form; add a Meaning section when there is a real
-explanation to contribute. Citation/prose-only edits leave matcher versions
-unchanged.
-
 ## Canonical external citations
 
-`references/registry.json` is the only maintained source registry and binding collection. It contains metadata, foreign entry/page IDs, pinned release/revision IDs, hashes, selectors, source attribution and original labels; it contains **no fetched explanations, snippets or wiki markup**. Its strict `reference-registry.schema.json` rejects unknown fields, duplicate identities, unresolved keys and invalid metadata. Bindings explicitly carry stable `ruleID`, reviewed `ruleVersion`, reader language and source IDs. Changed matching semantics increment the rule version and require citation review; citation/prose edits alone do not change matcher versions.
+`references/registry.json` is the only maintained source registry and binding collection. It contains metadata, foreign entry/page IDs, pinned release/revision IDs, hashes, selectors, source attribution and original labels; it contains **no fetched explanations, snippets or wiki markup**. Its strict `reference-registry.schema.json` rejects unknown fields, duplicate identities, unresolved keys and invalid metadata. Bindings explicitly carry stable `ruleID`, reviewed `ruleVersion`, reader language and source IDs. Changed matching semantics increment the rule version and require citation review; citation edits alone do not change matcher versions.
 
 The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
 
@@ -81,7 +87,7 @@ Releases include the DB, three self-contained schemas, `reference-registry.json`
 
 Database generation rejects duplicate rule IDs and payload identities that disagree with the grammar directory/filename. It commits and checks a staged DELETE-journal database before atomically replacing the current snapshot. Failed builds preserve the prior usable database; replaced and failed snapshots are preserved in Trash. `mise run build-db` includes publication/identity and authoring/citation regressions; run them alone with `mise exec python -- python -m unittest discover -s scripts -p 'test_*.py'`.
 
-Dataset license: Creative Commons Attribution-ShareAlike 4.0. See [Terms of Use](TERMS_OF_USE.md).
+Manabi licenses the dataset under Creative Commons Attribution-ShareAlike 4.0. Credited works retain their source licenses. See [Terms of Use](TERMS_OF_USE.md).
 
 
 ## Build boundary

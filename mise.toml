@@ -37,3 +37,11 @@ run = [
   "bun install",
   "bun run test"
 ]
+
+[tasks.build-source-catalog]
+description = "Build a separate licensed JGram JSON catalog from the pinned SQLite archive"
+run = "python scripts/build_source_catalog.py"
+
+[tasks.verify-sentence-db]
+description = "Check the selected Tatoeba pairs against a pinned local Sentence DB build"
+run = "python scripts/verify_sentence_db.py"
