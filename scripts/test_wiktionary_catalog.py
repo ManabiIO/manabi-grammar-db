@@ -26,6 +26,10 @@ class WiktionaryCatalogTests(unittest.TestCase):
         for header in ["日本語", "{{ja}}", "{{L|ja}}"]:
             text = body.replace("{{ja}}", header)
             self.assertEqual(select_definition(text, selector, "ja"), "ことば、字。")
+        padded = body.replace("=={{ja}}==", "=={{ja}}== ").replace("==={{parti}}===", "==={{parti}}===\t")
+        self.assertEqual(select_definition(padded, selector, "ja"), "ことば、字。")
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            select_definition(body + "\n" + padded, selector, "ja")
         classical = {**selector, "sectionPath": ["古典日本語", "助詞"]}
         self.assertEqual(select_definition(body, classical, "ja"), "古語")
         marked = body.replace("[[語|ことば]]、[[字]]。", "'''あ'''{{ふりがな|字|じ}}")

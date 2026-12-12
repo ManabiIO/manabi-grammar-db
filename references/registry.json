@@ -19895,6 +19895,72 @@
       }
     },
     {
+      "id": "wiktionary:ja-niyotte-depending",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 7748138,
+      "revision": 63669042,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f93f7a6ce5aaba8a08cd7dbb6efba164335420c88ec550db2a5bb0ee1e347daf",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Phrase"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-niyotte-agent",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 7748138,
+      "revision": 63669042,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f93f7a6ce5aaba8a08cd7dbb6efba164335420c88ec550db2a5bb0ee1e347daf",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Phrase"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-niyotte-cause",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 7748138,
+      "revision": 63669042,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f93f7a6ce5aaba8a08cd7dbb6efba164335420c88ec550db2a5bb0ee1e347daf",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Phrase"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
       "id": "jlse:64896.1",
       "sourceID": "jlse",
       "targetLanguage": "ja",
@@ -22203,6 +22269,138 @@
         ],
         "definitionPath": [
           5
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:48016.1",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "いかなる",
+      "aliases": [],
+      "pageTitle": "いかなる",
+      "pageID": 48016,
+      "revision": 1470004,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "0b8d46851bd525c0ca70760dcd64967cd366f20f8ff8e0a408bcca6e230af9eb",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "連体詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:82934.1",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "言うまでもない",
+      "aliases": [],
+      "pageTitle": "言うまでもない",
+      "pageID": 82934,
+      "revision": 1476137,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "8509f7dc6725e9f77b5ad463470c32cf824be579e02e09498a07772f197bf281",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "慣用句"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:207442.1",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 207442,
+      "revision": 1491540,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "098a207cf586b355dd7398d12d1124dcceea0dc133e39aab566cfd5fdd73b2d4",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "複合助辞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:207442.2",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 207442,
+      "revision": 1491540,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "098a207cf586b355dd7398d12d1124dcceea0dc133e39aab566cfd5fdd73b2d4",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "複合助辞"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:207442.3",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 207442,
+      "revision": 1491540,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "098a207cf586b355dd7398d12d1124dcceea0dc133e39aab566cfd5fdd73b2d4",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "複合助辞"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:207442.4",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "によって",
+      "aliases": [],
+      "pageTitle": "によって",
+      "pageID": 207442,
+      "revision": 1491540,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "098a207cf586b355dd7398d12d1124dcceea0dc133e39aab566cfd5fdd73b2d4",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "複合助辞"
+        ],
+        "definitionPath": [
+          4
         ]
       }
     },
@@ -24925,7 +25123,9 @@
         "ninjal:67169ac72010f797.1",
         "ninjal:a1cf96012a8f36e0.1",
         "ninjal:925ebc0113f65839.1",
-        "ninjal:8416301a783247d4.1"
+        "ninjal:8416301a783247d4.1",
+        "jawiktionary:207442.4",
+        "wiktionary:ja-niyotte-depending"
       ]
     },
     {
@@ -25070,7 +25270,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1096"
+        "takoboto:1096",
+        "jawiktionary:48016.1"
       ]
     },
     {
@@ -25513,7 +25714,12 @@
         "ninjal:9b6581b4e5d31d7b.2",
         "ninjal:9b6581b4e5d31d7b.1",
         "ninjal:3f53cd073eb232d5.1",
-        "ninjal:3f53cd073eb232d5.2"
+        "ninjal:3f53cd073eb232d5.2",
+        "jawiktionary:207442.1",
+        "jawiktionary:207442.2",
+        "jawiktionary:207442.3",
+        "wiktionary:ja-niyotte-agent",
+        "wiktionary:ja-niyotte-cause"
       ]
     },
     {
@@ -26505,7 +26711,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1498"
+        "takoboto:1498",
+        "jawiktionary:82934.1"
       ]
     },
     {

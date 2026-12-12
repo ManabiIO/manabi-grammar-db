@@ -55,7 +55,7 @@ def select_definition(wikitext, selector, edition="en"):
     definition = re.compile(r"(#+)(?![#*:;])(.+)" if japanese else r"(#+) (.+)")
     sections, numbers, matches = [], [], []
     for line in wikitext.splitlines():
-        heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1", line)
+        heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)
         if heading:
             depth = len(heading[1])
             sections = [(n, s) for n, s in sections if n < depth]
