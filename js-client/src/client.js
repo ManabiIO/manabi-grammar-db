@@ -148,6 +148,63 @@ export class ManabiGrammarDbClient {
         });
     }
 
+    // Historical annotations and inline cross-references have separate provenance.
+    getJGramHistory(ruleID, catalog) {
+        const row = this.getByRuleID(ruleID);
+        if (!row) return [];
+        const source = catalog?.source;
+        if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.captures) ||
+            source?.id !== 'jgram-wayback' || source.licenseID !== 'CC-BY-SA-2.0' ||
+            source.licenseURL !== 'https://creativecommons.org/licenses/by-sa/2.0/' ||
+            !source.attribution?.trim() || !source.modifications?.trim()) {
+            throw new Error('Invalid or unattributed historical JGram catalog');
+        }
+        const stmt = this.#requireDb().prepare(
+            'SELECT archiveSHA256, attributionURL FROM grammar_relationships LIMIT 1'
+        );
+        try {
+            if (!stmt.step()) throw new Error('Missing JGram archive identity');
+            const [digest, attributionURL] = stmt.get([]);
+            if (digest !== source.release?.assets?.['grammar.sqlite'] || attributionURL !== source.attributionURL) {
+                throw new Error('Historical JGram archive mismatch');
+            }
+        } finally { stmt.finalize(); }
+
+        const matches = binding => {
+            if (binding?.ruleID !== ruleID) return false;
+            if (binding.ruleVersion !== row.data.ruleVersion ||
+                binding.referenceID !== 'takoboto:' + binding.entryID ||
+                !row.data.referenceBindings?.some(b => b.ruleVersion === binding.ruleVersion &&
+                    b.references.includes(binding.referenceID))) {
+                throw new Error('Stale historical JGram binding');
+            }
+            return true;
+        };
+        const seen = new Set();
+        const result = [];
+        for (const capture of catalog.captures) {
+            if (!/^[a-f0-9]{64}$/.test(capture.captureKey) || seen.has(capture.captureKey) ||
+                !/^\d{14}$/.test(capture.archiveTimestamp) ||
+                !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+$/.test(capture.sourceURL) ||
+                capture.archiveURL !== 'https://web.archive.org/web/' + capture.archiveTimestamp + 'id_/' + capture.sourceURL ||
+                !Array.isArray(capture.notes) || !Array.isArray(capture.relationships) || !Array.isArray(capture.noteLinks)) {
+                throw new Error('Invalid or duplicate JGram capture');
+            }
+            seen.add(capture.captureKey);
+            const direct = matches(capture.currentBinding);
+            const relationships = capture.relationships.filter(link => matches(link.targetBinding));
+            const noteLinks = capture.noteLinks.filter(link => matches(link.targetBinding));
+            if (direct || relationships.length || noteLinks.length) {
+                if ((direct && capture.sourceEntryID !== capture.currentBinding.entryID) ||
+                    capture.notes.some(note => !note.credits?.trim() || !note.text?.trim())) {
+                    throw new Error('Uncredited or mismatched JGram capture');
+                }
+                result.push({ source, capture, direct, relationships, noteLinks });
+            }
+        }
+        return result;
+    }
+
     getRelatedEntries(ruleID) {
         if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
         let stmt;
