@@ -38,6 +38,54 @@ class GuideFragmentTests(unittest.TestCase):
         self.assertEqual(page.text, "本文")
         self.assertEqual(list(page.check("x:~:text=" + quote("隠"))), ["missing anchor", "missing text"])
 
+    def test_all_guides_includes_whole_pages_and_detects_error_documents(self):
+        url = "https://example.org/lesson"
+        guides = [{"url": url + suffix} for suffix in ("", "#here")]
+        rows = [("ja", "a", 1, {"ruleID": "rule", "info": {"en": {"Guides": guides}}})]
+        pages = targets(rows, all_guides=True)
+        self.assertEqual(len(targets(rows)[url]), 1)
+        with patch("audit_guide_fragments.snapshot") as read:
+            read.return_value = b'<head><title>Lesson</title></head><p id="here">content</p>'
+            self.assertEqual(audit(pages, [], all_guides=True),
+                             dict(pages=1, targets=2, htmlPages=1, answerLinks=0, issues=[]))
+            read.assert_called_once()
+            for doc in (b'<title>404 - error</title><p>text</p>', b'<title>No body</title>', b'<p>No title</p>',
+                        b'<script>"<title>not a title</title>"</script><p>content</p>',
+                        b'<title>Just a moment...</title><p>captcha</p>'):
+                read.return_value = doc
+                self.assertEqual(audit(pages, [], all_guides=True)["issues"][0]["rules"], ["rule"])
+
+    def test_checks_answer_ids_together_and_reports_only_missing_answers(self):
+        base = "https://japanese.stackexchange.com/a/"
+        pages = {base + key: {"": {key}} for key in ("7", "2")}
+        with patch("audit_guide_fragments.snapshot") as read:
+            read.return_value = b'{"items":[{"answer_id":7,"question_id":3}],"has_more":false}'
+            report = audit(pages, [], all_guides=True)
+            self.assertEqual(report["answerLinks"], 2)
+            self.assertEqual(report["issues"], [{"url": base + "2", "error": "missing public answer", "rules": ["2"]}])
+            read.assert_called_once_with("https://api.stackexchange.com/2.3/answers/2;7?site=japanese&pagesize=100",
+                                         [], None)
+            for raw in (b'{"error_id":400}', b'{"items":[{"answer_id":3,"question_id":7}]}',
+                        b'{"items":[],"has_more":true}', b'{"items":[null]}', b'<html>error</html>'):
+                read.return_value = raw
+                self.assertEqual(audit(pages, [], all_guides=True)["issues"][0]["rules"], ["2", "7"])
+            read.return_value = b'<title>Answer</title><p>Text</p>'
+            report = audit({base + "7": {"anchor": {"7"}}}, [], all_guides=True)
+            self.assertEqual(report["answerLinks"], 0)
+            self.assertEqual(report["issues"][0]["error"], "missing anchor")
+
+    def test_answer_batches_honor_api_backoff(self):
+        import json
+        pages = {f"https://japanese.stackexchange.com/a/{n}": {"": {"rule"}} for n in range(1, 102)}
+        items = [{"answer_id": n, "question_id": 200} for n in range(1, 102)]
+        with patch("audit_guide_fragments.snapshot") as read, patch("audit_guide_fragments.time.sleep") as sleep:
+            read.side_effect = [json.dumps({"items": items[:100], "backoff": 2}), json.dumps({"items": items[100:]})]
+            report = audit(pages, [], Path("unused"), all_guides=True)
+            self.assertEqual(report["issues"], [])
+            sleep.assert_called_once_with(2)
+            self.assertEqual(read.call_count, 2)
+            self.assertIn("/answers/101?", read.call_args.args[0])
+
     def test_grouped_snapshot_is_offline_and_identifies_all_affected_rules(self):
         url = "https://example.com/?a=1"
         guides = [{"url": url + suffix} for suffix in ("", "#here", "#gone")]

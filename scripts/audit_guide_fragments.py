@@ -24,6 +24,7 @@ class Page(HTMLParser):
         super().__init__()
         self.anchors = set()
         self.parts = []
+        self.title = ""
         self.skip = []
         # Aozora Bunko declares Shift_JIS, including Windows extensions.
         charset = "cp932" if re.search(rb'charset\s*=\s*["\']?shift[-_]jis', raw[:4096], re.I) else "utf-8-sig"
@@ -32,7 +33,7 @@ class Page(HTMLParser):
         self.text = normalize("".join(self.parts))
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("head", "script", "style", "template", "noscript"):
+        if tag in ("head", "title", "script", "style", "template", "noscript"):
             self.skip.append(tag)
             return
         if self.skip:
@@ -48,7 +49,9 @@ class Page(HTMLParser):
             self.skip.pop()
 
     def handle_data(self, data):
-        if not self.skip:
+        if self.skip in (["head", "title"], ["title"]):
+            self.title += data
+        elif not self.skip:
             self.parts.append(data)
 
     def check(self, fragment):
@@ -75,13 +78,13 @@ class Page(HTMLParser):
                     yield "ambiguous text"
 
 
-def targets(rows):
+def targets(rows, *, all_guides=False):
     pages = defaultdict(lambda: defaultdict(set))
     for _, _, _, data in rows:
         for sections in data["info"].values():
             for guide in sections.get("Guides", []):
                 url, fragment = urldefrag(guide["url"])
-                if fragment:
+                if fragment or all_guides:
                     pages[url][fragment].add(data["ruleID"])
     return pages
 
@@ -107,11 +110,62 @@ def snapshot(url, caches, fetch):
     return response.stdout
 
 
-def audit(pages, caches, fetch=None):
-    issues = []
-    for url, fragments in sorted(pages.items()):
+ANSWER = re.compile(r"https://japanese\.stackexchange\.com/a/([1-9][0-9]*)")
+
+
+def audit_answers(answers, caches, fetch):
+    # Stack Exchange can challenge HTML requests. Check public answer identities
+    # through the official API in a single request per hundred answers instead.
+    ids = sorted(answers)
+    for start in range(0, len(ids), 100):
+        batch = ids[start:start + 100]
+        url = ("https://api.stackexchange.com/2.3/answers/" + ";".join(map(str, batch))
+               + "?site=japanese&pagesize=100")
         try:
-            page = Page(snapshot(url, caches, fetch))
+            data = json.loads(snapshot(url, caches, fetch))
+            if not isinstance(data, dict) or not isinstance(data.get("items"), list) or data.get("has_more"):
+                raise ValueError("invalid or incomplete Stack Exchange response")
+            found = set()
+            for item in data["items"]:
+                key = item.get("answer_id") if isinstance(item, dict) else None
+                if (type(key) is not int or key not in batch or key in found
+                        or type(item.get("question_id")) is not int or item["question_id"] <= 0):
+                    raise ValueError("invalid Stack Exchange answer identity")
+                found.add(key)
+            if start + 100 < len(ids) and data.get("backoff") and fetch:
+                delay = data["backoff"]
+                if type(delay) is not int or not 0 < delay <= 120:
+                    yield {"url": url, "error": "Stack Exchange backoff, retry remaining batches later",
+                           "rules": sorted(set.union(*(answers[k][1] for k in ids[start:])))}
+                    return
+                time.sleep(delay)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            yield {"url": url, "error": str(exc), "rules": sorted(set.union(*(answers[k][1] for k in batch)))}
+            continue
+        for key in batch:
+            if key not in found:
+                target, rules = answers[key]
+                yield {"url": target, "error": "missing public answer", "rules": sorted(rules)}
+
+
+def audit(pages, caches, fetch=None, *, all_guides=False):
+    issues = []
+    answers = {}
+    for url, fragments in sorted(pages.items()):
+        # Only bare answer permalinks can use the API. Any fragment still
+        # requires the destination HTML, including on a Stack Exchange page.
+        if all_guides and set(fragments) == {""} and (match := ANSWER.fullmatch(url)):
+            answers[int(match[1])] = url, fragments[""]
+            continue
+        try:
+            raw = snapshot(url, caches, fetch)
+            page = Page(raw)
+            if all_guides:
+                title = normalize(page.title)
+                if not page.text or not title:
+                    raise ValueError("missing HTML title or document text")
+                if re.match(r"404\b|page not found|access denied|just a moment\.{3}|ページが見つかりません", title):
+                    raise ValueError("possible error or challenge page")
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:
             issues.append({"url": url, "error": str(exc), "rules": sorted(set.union(*fragments.values()))})
             continue
@@ -122,21 +176,27 @@ def audit(pages, caches, fetch=None):
                 errors = [str(exc)]
             if errors:
                 issues.append({"url": url + "#" + fragment, "error": ", ".join(errors), "rules": sorted(rules)})
-    return {"pages": len(pages), "targets": sum(map(len, pages.values())), "issues": issues}
+    issues.extend(audit_answers(answers, caches, fetch))
+    report = {"pages": len(pages), "targets": sum(map(len, pages.values())), "issues": issues}
+    if all_guides:
+        report.update(htmlPages=len(pages) - len(answers), answerLinks=len(answers))
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path, nargs="*", help="existing HTML snapshot directories")
     parser.add_argument("--fetch-missing", type=Path, help="download missing pages with curl into a new directory")
+    parser.add_argument("--all-guides", action="store_true",
+                        help="also check whole pages and direct Japanese Stack Exchange answer IDs")
     args = parser.parse_args()
     if not (args.cache or args.fetch_missing):
         parser.error("provide a snapshot directory or --fetch-missing")
-    pages = targets(public_catalog()[0])
+    pages = targets(public_catalog()[0], all_guides=args.all_guides)
     if args.fetch_missing:
         args.fetch_missing = args.fetch_missing.resolve()
         args.fetch_missing.mkdir()
-    report = audit(pages, args.cache, args.fetch_missing)
+    report = audit(pages, args.cache, args.fetch_missing, all_guides=args.all_guides)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return int(bool(report["issues"]))
 
