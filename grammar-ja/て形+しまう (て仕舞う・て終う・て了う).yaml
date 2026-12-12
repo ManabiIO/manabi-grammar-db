@@ -1,6 +1,9 @@
 ruleID: grammar.ja.source.takoboto.1400
 ruleVersion: 6
 examples: []
+alternativeForms:
+- ちゃう
+- ちゃった
 exampleSentences:
 - sentence: 電車に傘を忘れてしまいました。
   translations:
@@ -61,3 +64,71 @@ exampleSentences:
       line: 88
       occurrenceID: sent_deab8de881b89e36cef3dc422becd8de
       translationID: tr_5bd29976aad02d3feaa248e065bf31d1
+- sentence: 切符をなくしちゃった。どうしよう。
+  translations:
+    en: I lost my ticket. What should I do?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1163934'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1163934
+      publishedText: 切符をなくしちゃった。どうしよう。
+      publishedTextSHA256: a732a14ea7005c4125e31e9c72f44a07687d8837a23f4cad39b2b6b04bbe2442
+    translation:
+      language: en
+      sentenceID: '272491'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/272491
+      publishedText: I lost my ticket. What should I do?
+      publishedTextSHA256: 7092ab0ac6ae5c7319595e509905d93d67067e385d73898e4a2326bd75190c64
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000313.jsonl
+      line: 420
+      occurrenceID: sent_261848382e1d7acbdd5ef77126656bfd
+      translationID: tr_14c2250c2c1fb66b0aec4df12bc0de33
+  illustratedVariant:
+    form: ちゃった
+    guideURLs:
+    - https://guidetojapanese.org/learn/grammar/unintended
+- sentence: ここの木、全部切っちゃうの？
+  translations:
+    en: Are you going to cut down all the trees here?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '11216040'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/11216040
+      publishedText: ここの木、全部切っちゃうの？
+      publishedTextSHA256: 3c0cc874922ba33b869c95184a180faf03857e5b6ee1b291f9d36cc861ce9971
+    translation:
+      language: en
+      sentenceID: '61680'
+      currentOwner: Eldad
+      url: https://tatoeba.org/en/sentences/show/61680
+      publishedText: Are you going to cut down all the trees here?
+      publishedTextSHA256: 9c3e03cdc579e64a8456d392a0c9b911fc398e7417aba071155092ef0b96f9ff
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000455.jsonl
+      line: 500
+      occurrenceID: sent_240a205b2bb15334e57927ddfdb919df
+      translationID: tr_618471187ce873f847e2021e0e36931e
+  illustratedVariant:
+    form: ちゃう
+    guideURLs:
+    - https://guidetojapanese.org/learn/grammar/unintended

@@ -1,6 +1,8 @@
 ruleID: grammar.ja.source.takoboto.100
 ruleVersion: 4
 examples: []
+alternativeForms:
+- に反する
 exampleSentences:
 - sentence: しかし、この伝説は史実に反している。
   translations:
@@ -73,3 +75,37 @@ exampleSentences:
       line: 97
       occurrenceID: sent_7f23d33acdfdbfa9a720180bb85e35e6
       translationID: tr_a09171b1c9841162e6dc4b2d98f2149f
+- sentence: 彼の返事は私達の期待に反するものだった。
+  translations:
+    en: His response was contrary to our expectations.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '116183'
+      currentOwner: KK_kaku_
+      url: https://tatoeba.org/en/sentences/show/116183
+      publishedText: 彼の返事は私達の期待に反するものだった。
+      publishedTextSHA256: 29db5269878e737cee6b90d043fff4aade719256f1d964d7b37a6d56a71a85e1
+    translation:
+      language: en
+      sentenceID: '287486'
+      currentOwner: Zifre
+      url: https://tatoeba.org/en/sentences/show/287486
+      publishedText: His response was contrary to our expectations.
+      publishedTextSHA256: 72735cfbc745f2e9f37270caabf7bc9968448f886cad083e5de3e771569af582
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000084.jsonl
+      line: 33
+      occurrenceID: sent_7b8f56eabd4f02b2a162acedb5301c29
+      translationID: tr_c25b35c5c2be3b2b61a6e638d6a0db48
+  illustratedVariant:
+    form: に反する
+    guideURLs:
+    - https://nihongokyoshi-net.com/2018/09/22/jlptn3-grammar-hanshite/

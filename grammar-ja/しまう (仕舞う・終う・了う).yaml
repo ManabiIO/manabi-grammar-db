@@ -1,6 +1,9 @@
 ruleID: grammar.ja.source.takoboto.718
 ruleVersion: 9
 examples: []
+alternativeForms:
+- ちゃう
+- ちゃった
 exampleSentences:
 - sentence: あの人の名前を忘れてしまいました。
   translations:
@@ -61,3 +64,71 @@ exampleSentences:
       line: 281
       occurrenceID: sent_2b1cd649331462b4a7f61851c84ac875
       translationID: tr_943516ea8f6bf002ed51c6fedf597f60
+- sentence: やばい、車の鍵なくしちゃった。
+  translations:
+    en: Oh no! I lost the car key.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '2752642'
+      currentOwner: tommy_san
+      url: https://tatoeba.org/en/sentences/show/2752642
+      publishedText: やばい、車の鍵なくしちゃった。
+      publishedTextSHA256: a734089a52f5df301ae34e2f6d4fd8374d7733c09fa5961f16182844cadc8cfd
+    translation:
+      language: en
+      sentenceID: '2757338'
+      currentOwner: orcrist
+      url: https://tatoeba.org/en/sentences/show/2757338
+      publishedText: Oh no! I lost the car key.
+      publishedTextSHA256: 19c7447a5a9faf2aa79bf930148eff52fbe80ed9b2bde88653cc287872938851
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000342.jsonl
+      line: 74
+      occurrenceID: sent_922343b90757b5f11d6137866ebee3e3
+      translationID: tr_a75f1b971bfffb9fac61d0c580948370
+  illustratedVariant:
+    form: ちゃった
+    guideURLs:
+    - https://guidetojapanese.org/learn/grammar/unintended
+- sentence: 今月のお小遣いもう全部使っちゃった。
+  translations:
+    en: I've already spent all my pocket money for this month.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '172469'
+      currentOwner: tommy__san
+      url: https://tatoeba.org/en/sentences/show/172469
+      publishedText: 今月のお小遣いもう全部使っちゃった。
+      publishedTextSHA256: fc82b9faef978f14e767a10747beb0bf15a127456fcd6dead781317b814c4b0d
+    translation:
+      language: en
+      sentenceID: '242006'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/242006
+      publishedText: I've already spent all my pocket money for this month.
+      publishedTextSHA256: 8236f8669d3a07dce58066a8ff8d77159156cf60a7e6fe474180b73225c1a0ca
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000172.jsonl
+      line: 291
+      occurrenceID: sent_5ae4baf860e6d7f297ee72a841a6d36b
+      translationID: tr_91269f495b173bcd93eb7bce0b0bedab
+  illustratedVariant:
+    form: ちゃった
+    guideURLs:
+    - https://guidetojapanese.org/learn/grammar/unintended

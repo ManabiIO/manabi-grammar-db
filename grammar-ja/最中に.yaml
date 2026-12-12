@@ -1,6 +1,8 @@
 ruleID: grammar.ja.source.takoboto.59
 ruleVersion: 6
 examples: []
+alternativeForms:
+- 最中だ
 exampleSentences:
 - sentence: 第4回衆議院議員総選挙最中に日清戦争が始まった。
   translations:
@@ -73,3 +75,37 @@ exampleSentences:
       line: 53
       occurrenceID: sent_7f105129c654a0cb94a791c2f9538a89
       translationID: tr_e073680a0c610fa8134b7927dbca1cde
+- sentence: 彼は今長い手紙を書いている最中だ。
+  translations:
+    en: He's writing a long letter.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '994751'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/994751
+      publishedText: 彼は今長い手紙を書いている最中だ。
+      publishedTextSHA256: 0e0eae1a2777309959f3dba1fc8d3dc012ab825bf5cc00f905794fd2441872bd
+    translation:
+      language: en
+      sentenceID: '301632'
+      currentOwner: Barbiche0
+      url: https://tatoeba.org/en/sentences/show/301632
+      publishedText: He's writing a long letter.
+      publishedTextSHA256: 0f843d5b361595d515c9d270e4d833e96158aa94ec174dccd26f647e322386a5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000306.jsonl
+      line: 449
+      occurrenceID: sent_aadc195cd5e0140e321d850adadb3b7a
+      translationID: tr_c17dd849f97e91c767bd7da28055e951
+  illustratedVariant:
+    form: 最中だ
+    guideURLs:
+    - https://nihongokyoshi-net.com/2018/07/24/jlptn3-grammar-saichuuni/

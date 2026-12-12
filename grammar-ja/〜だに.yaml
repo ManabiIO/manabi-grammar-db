@@ -32,3 +32,33 @@ exampleSentences:
       line: 277
       occurrenceID: sent_ef5973913ac47b113dd7200b72e2d0a8
       translationID: tr_8e4a995ce23d9a001b1515b344193b1a
+- sentence: もしあのときトムが僕の声に気づいてくれなかったら一体どうなっていただろう。考えるだに恐ろしい。
+  translations:
+    en: What if Tom hadn't heard my voice at that time? What in the world would have happened? Just thinking about it gives me the chills.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '2598445'
+      currentOwner: tommy_san
+      url: https://tatoeba.org/en/sentences/show/2598445
+      publishedText: もしあのときトムが僕の声に気づいてくれなかったら一体どうなっていただろう。考えるだに恐ろしい。
+      publishedTextSHA256: 66b8658670a6e219c74a0cebfe16ba5b58810922cd6d6f2c801b60027c9a6ca0
+    translation:
+      language: en
+      sentenceID: '2658363'
+      currentOwner: WestofEden
+      url: https://tatoeba.org/en/sentences/show/2658363
+      publishedText: What if Tom hadn't heard my voice at that time? What in the world would have happened? Just thinking about it gives me the chills.
+      publishedTextSHA256: 687176aed8cc9c8ae1db4619f62fab11a0ddbf744064a792caf7e681a34f3c64
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000339.jsonl
+      line: 19
+      occurrenceID: sent_2fa768d9990685093e67d4b148f0e2fc
+      translationID: tr_da936523480679bc058175a0ca6442c3

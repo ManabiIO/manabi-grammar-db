@@ -1,6 +1,8 @@
 ruleID: grammar.ja.source.takoboto.537
 ruleVersion: 3
 examples: []
+alternativeForms:
+- なりの
 exampleSentences:
 - sentence: "初心者なりによくやった。"
   translations:
@@ -32,3 +34,37 @@ exampleSentences:
       line: 129
       occurrenceID: sent_add7b4b8c864496f092362850ec6f175
       translationID: tr_257cb2f7e05ac4e8e951dbe504860f79
+- sentence: 君なりのやり方で仕事しなさい。
+  translations:
+    en: Do your work in your own way.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '236838'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/236838
+      publishedText: 君なりのやり方で仕事しなさい。
+      publishedTextSHA256: 8a04f121fef2499d7975a043c81dcd03db519311f9997397523de5b90d56d041
+    translation:
+      language: en
+      sentenceID: '17575'
+      currentOwner: BraveSentry
+      url: https://tatoeba.org/en/sentences/show/17575
+      publishedText: Do your work in your own way.
+      publishedTextSHA256: 1b6848d5737083b823e71b3c425e325c64a408a1af13880adcce2cb16b8c9afc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000294.jsonl
+      line: 307
+      occurrenceID: sent_4cee1b7482106bf6d4d769cf85e4b110
+      translationID: tr_fc1b43e3419daa08a77be4a97c5a8d7b
+  illustratedVariant:
+    form: なりの
+    guideURLs:
+    - https://nihongokyoshi-net.com/2019/07/01/jlptn1-grammar-narini/

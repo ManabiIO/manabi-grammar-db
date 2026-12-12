@@ -1,6 +1,8 @@
 ruleID: grammar.ja.teiru.aspect
 ruleVersion: 9
 examples: []
+alternativeForms:
+- てる
 exampleSentences:
 - sentence: 今、小林さんは図書館で本を読んでいます。
   translations:
@@ -91,3 +93,37 @@ exampleSentences:
       line: 82
       occurrenceID: sent_930352c540928f2f89a8946c2961a6eb
       translationID: tr_a40ae4e279117e4e0e561a666b87104d
+- sentence: 一日何時間寝てる？
+  translations:
+    en: How many hours a day do you sleep?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '3574901'
+      currentOwner: tommy_san
+      url: https://tatoeba.org/en/sentences/show/3574901
+      publishedText: 一日何時間寝てる？
+      publishedTextSHA256: 66e64608d412408a6a74ea584ce065c88d12bbfdc26c48c02b65d86914162552
+    translation:
+      language: en
+      sentenceID: '2991688'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/2991688
+      publishedText: How many hours a day do you sleep?
+      publishedTextSHA256: ea30b961d7eb613a28dd1231723cce2a3383017ba095be9d3259e23087c7469d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000353.jsonl
+      line: 456
+      occurrenceID: sent_f7ced5a5b602b263504840b82e828cb4
+      translationID: tr_80da613eb655b2c6c01dbd6910a65e61
+  illustratedVariant:
+    form: てる
+    guideURLs:
+    - https://www.tofugu.com/japanese-grammar/verb-continuous-form-teiru/

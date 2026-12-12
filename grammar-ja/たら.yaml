@@ -90,3 +90,33 @@ exampleSentences:
       line: 450
       occurrenceID: sent_a6068994f29336f4c763b600ea77d68d
       translationID: tr_c43879a00329e046fdbe7a23e6b0540e
+- sentence: 今朝起きたら、雨は雪に変わっていた。
+  translations:
+    en: When I woke up this morning, the rain had turned into snow.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '225257'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/225257
+      publishedText: 今朝起きたら、雨は雪に変わっていた。
+      publishedTextSHA256: 812e2ba4a9171663ac6f760a44baba1ac7f828f11cf8f8b8e93c0acac0e021ff
+    translation:
+      language: en
+      sentenceID: '62593'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/62593
+      publishedText: When I woke up this morning, the rain had turned into snow.
+      publishedTextSHA256: 7e4b9e8131caa1e917a0156377c53c2dec3ca4138ee19b4bfd1dc89a48323fe3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000272.jsonl
+      line: 262
+      occurrenceID: sent_0a88d7d4b76fd767d32963fae800004e
+      translationID: tr_84352f2171ddaa854add524b7eaf0556
