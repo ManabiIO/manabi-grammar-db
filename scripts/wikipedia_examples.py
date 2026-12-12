@@ -54,6 +54,7 @@ REVIEWED = {
     "sent_2a061b4d5a92b4d9e3bffd6de106c18c": (FURTHER, "85781532"),
     "sent_8cefd254a9e6f6850d218844f1f45196": (MORE, "86582120"),
     "sent_664fc4ec72f1e0cc835f98c7d4eba861": (SCALE, "84766609"),
+    "sent_7e131d7b7fd6c3126fef1d8ff74c973c": (EXPANDED, "86978729"),
 }
 
 
