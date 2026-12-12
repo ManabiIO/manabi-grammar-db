@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1252
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 驚いて女が我が子のもとへ行くと、子供は足を裂かれて血まみれになっていた。
+  translations:
+    en: In surprise, the woman rushed for her child and found him bloodied in the leg from a laceration.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01510
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=1411726
+      publishedText: 驚いて女が我が子のもとへ行くと、子供は足を裂かれて血まみれになっていた。
+      publishedTextSHA256: 94d1e0016165d4d3ec2f1b24c45bb0088b342ae438772ca9a231fc3c07dadc50
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In surprise, the woman rushed for her child and found him bloodied in the leg from a laceration.
+      publishedTextSHA256: a450808fff53b4f9567578aed44f594f6bda6caaf7ed15d492c7516a198edafb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01510.xml
+      sha256: 6e185463d4cfb8305307ce0857ef61ffc7b59af2b5dcda427d3043309214aed1
+      title: 片輪車
+      pageID: '1411726'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 逃亡者(id:14864), Point136(id:211299), 蒼海牧菜(id:78923), Ttkkss(id:119005), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1411726&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), Point136(id:211299), 蒼海牧菜(id:78923), Ttkkss(id:119005), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8fc4ab889945371412c6344512e28b32
+      translationID: tr_baace6f69cc50f05a2f3ed22893eb221
 - sentence: "トムは全身泥まみれで帰ってきた。"
   translations:
     en: "Tom came back home covered in mud."

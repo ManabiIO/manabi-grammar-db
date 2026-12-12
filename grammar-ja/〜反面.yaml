@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1481
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 多大な利益を渤海にもたらした反面、日本側の財政を圧迫した。
+  translations:
+    en: While this was tremendously beneficial to Bokkai, it pressured Japanese finances.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00409
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=1092113
+      publishedText: 多大な利益を渤海にもたらした反面、日本側の財政を圧迫した。
+      publishedTextSHA256: acadfe95f04ecd8fd1f0c84b895865cabe13559debe2daa1dab5943887f37fdc
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: While this was tremendously beneficial to Bokkai, it pressured Japanese finances.
+      publishedTextSHA256: 1010363849afa113c6ce3ded8b32aed7905e832e310aeb5e43f0a056f5b1437f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00409.xml
+      sha256: 2dc969cfe5610ac45fc01f5352ebe9bb472202439331e3719882f0481f545a61
+      title: 遣渤海使
+      pageID: '1092113'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 Straysheep(id:42448), István(id:222318), Greenland4(id:114494), Abc root(id:219803), Law soma(id:45202), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1092113&action=history
+    attribution: 'copyright (c) 2010 Straysheep(id:42448), István(id:222318), Greenland4(id:114494), Abc root(id:219803), Law soma(id:45202), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_baa278cc7b4133d980b6eefaaca0e4e1
+      translationID: tr_1ee34a49bd2c0400b85fb3846b310629
 - sentence: "その仕事は十分にお金になるが、その反面１日に12時間働かなくてはならない。"
   translations:
     en: "The job pays well, but on the other hand I have to work twelve hours a day."

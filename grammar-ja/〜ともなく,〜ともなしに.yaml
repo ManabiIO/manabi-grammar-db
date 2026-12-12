@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1496
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: ワラの船に乗ってどこからともなく現れ、人間の夢の中に入り込んで取り憑くとされる。
+  translations:
+    en: It is believed that it appears from nowhere on a straw boat, and enters the dreams of humans to haunt them.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00232
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=519542
+      publishedText: ワラの船に乗ってどこからともなく現れ、人間の夢の中に入り込んで取り憑くとされる。
+      publishedTextSHA256: 07af811ab3005ee43a1f07ca5c3527a8036df025c0112ef175de8c6f24d8be8b
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is believed that it appears from nowhere on a straw boat, and enters the dreams of humans to haunt them.
+      publishedTextSHA256: 30caf1b2c9741b1e7045403416335be6dbf39dd9a74cdb2dd472398ac50800d8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00232.xml
+      sha256: 0e074d765be4203f9b40c8298aa8c9b73ff0c42a1f71a1a7e4088b965d138c49
+      title: 疱瘡神
+      pageID: '519542'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 逃亡者(id:14864), Izayohi(id:13095), Kamakura(id:472), Kstigarbha(id:13376), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=519542&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), Izayohi(id:13095), Kamakura(id:472), Kstigarbha(id:13376), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a227b273c5fe326c0769a007d2a95431
+      translationID: tr_9728b6961cdd82645cce5efcf81b1b07
 - sentence: アリオンが弾き始めると、どこからともなくイルカの群れがやってきて、曲を鑑賞した。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=108832656
   provenance:

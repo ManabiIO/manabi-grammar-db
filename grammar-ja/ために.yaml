@@ -2,6 +2,47 @@ ruleID: grammar.ja.tameni.purpose-reason
 ruleVersion: 19
 examples: []
 exampleSentences:
+- sentence: 国臣は捕縛を逃れるために逃避行に出た。
+  translations:
+    en: Kuniomi ran away to escape arrest.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02837
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '53'
+      url: https://ja.wikipedia.org/w/index.php?curid=220749
+      publishedText: 国臣は捕縛を逃れるために逃避行に出た。
+      publishedTextSHA256: 89e9148c863ae0ec9356214e88e0657b530fd9c604f385265d3523ff84a6cd9a
+    translation:
+      language: en
+      sentenceID: '53'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kuniomi ran away to escape arrest.
+      publishedTextSHA256: 8704f142f95e8b002c0d8f1f74b5e66688e828a6bcd6b05518694c288274b2ec
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02837.xml
+      sha256: 7ea569dd55b2e31364569992dead4cae3e9ae954785cd32e8bd55872fef901f2
+      title: 平野国臣
+      pageID: '220749'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_4412
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), Carbuncle(id:346), Yakamaro(id:196844), 宗純(id:232846), Reggaeman(id:6214), Woyzzeck(id:8923), どうもそうらしいよ(id:114023), GoGoDoll(id:131511), アイザール(id:133157), 松茸(id:27535), Cprobot(id:97843), 陽一(id:92099), Extrahitz(id:26245), 味っ子(id:17086), Pontafon(id:33761), 橄欖岩(id:24996), 上田隼人(id:23104), Kanoe(id:17203), Point136(id:211299), Muyo(id:14948), トホホ川(id:50502), Junger(id:10282), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=220749&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), Carbuncle(id:346), Yakamaro(id:196844), 宗純(id:232846), Reggaeman(id:6214), Woyzzeck(id:8923), どうもそうらしいよ(id:114023), GoGoDoll(id:131511), アイザール(id:133157), 松茸(id:27535), Cprobot(id:97843), 陽一(id:92099), Extrahitz(id:26245), 味っ子(id:17086), Pontafon(id:33761), 橄欖岩(id:24996), 上田隼人(id:23104), Kanoe(id:17203), Point136(id:211299), Muyo(id:14948), トホホ川(id:50502), Junger(id:10282), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3f39b858b4f17a5cacf449cfcc67f4b9
+      translationID: tr_2d0f0f8eac7653636381005fac9f6cea
 - sentence: "着替えをするために家に帰った。"
   translations:
     en: "I went home to change my clothes."

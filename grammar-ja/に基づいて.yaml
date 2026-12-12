@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.813
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 私のしごと館は、雇用対策基本計画に基づいて設置された。
+  translations:
+    en: The Vocational Museum was established in accordance with the Basic Plan for Employment Measures.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00083
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '85'
+      url: https://ja.wikipedia.org/w/index.php?curid=335311
+      publishedText: 私のしごと館は、雇用対策基本計画に基づいて設置された。
+      publishedTextSHA256: e4917527403f0f23a6801bcf9ee4efe50558cfd6195e1f66f0ea2983000b7975
+    translation:
+      language: en
+      sentenceID: '85'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Vocational Museum was established in accordance with the Basic Plan for Employment Measures.
+      publishedTextSHA256: 3b4e78d74019fa44468967f8280999a152a7917e817b7796a44ea6ce56aa47eb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00083.xml
+      sha256: fcff125e4523e14e220b0b5cc86baa44c40cbe0239de18af6998298ed69de1a0
+      title: 私のしごと館
+      pageID: '335311'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TA_5344
+      copyright: copyright (c) 2010 Kikukikukikukikukiku(id:155913), ポポロ(id:119934), ROG(id:43532), 北大(id:110491), Ignis(id:28979), Crton(id:101494), Nichibi(id:163803), Cotatsu(id:90189), 野草(やそう）(id:97678), Rusk(id:9895), 準急三条(id:25072), Tsurugi(id:5534), ぱむ(id:24323), Hana-p(id:133035), T sawachan(id:29151), Pochacco562000(id:70889), Sorainu(id:64925), Imses(id:37755), Rikue(id:172140), Tamago915(id:11009), Cyberarts(id:52929), 野草(id:110313), 目蒲東急之介(id:34741), ネッツ(id:150295), 野草(やそう)(id:93101), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=335311&action=history
+    attribution: 'copyright (c) 2010 Kikukikukikukikukiku(id:155913), ポポロ(id:119934), ROG(id:43532), 北大(id:110491), Ignis(id:28979), Crton(id:101494), Nichibi(id:163803), Cotatsu(id:90189), 野草(やそう）(id:97678), Rusk(id:9895), 準急三条(id:25072), Tsurugi(id:5534), ぱむ(id:24323), Hana-p(id:133035), T sawachan(id:29151), Pochacco562000(id:70889), Sorainu(id:64925), Imses(id:37755), Rikue(id:172140), Tamago915(id:11009), Cyberarts(id:52929), 野草(id:110313), 目蒲東急之介(id:34741), ネッツ(id:150295), 野草(やそう)(id:93101), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fec5e39af584063ed9f1fdd5fc1cc45d
+      translationID: tr_8a5c3796fc0f2700112f7ecf56c2f1f6
 - sentence: "この物語は事実に基づいている。"
   translations:
     en: "This story is founded on fact."

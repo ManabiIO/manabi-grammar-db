@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.948
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: その時、うっかり手を滑らせ、指に小さな切り傷を負ってしまう。
+  translations:
+    en: He accidentally slid his hand on the blade, making a small cut on his finger.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02459
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '72'
+      url: https://ja.wikipedia.org/w/index.php?curid=16796
+      publishedText: その時、うっかり手を滑らせ、指に小さな切り傷を負ってしまう。
+      publishedTextSHA256: e006e13f09c768c30223b9bbf0861910421e394dbf3acf088c6a0b67eced073d
+    translation:
+      language: en
+      sentenceID: '72'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He accidentally slid his hand on the blade, making a small cut on his finger.
+      publishedTextSHA256: d5546e3b1fe4f6a8e001868493e9fea8c04ab1e5b990f14a5cfd8271b5fd8b62
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02459.xml
+      sha256: 6f9fb7353a512df2ee2b451f179f0568429ba9ce6df5b735e1d2d61e387ccd92
+      title: 本多忠勝
+      pageID: '16796'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 いいすく(id:136753), ドルチェット(id:46458), Bakkai(id:7233), Suguri F(id:11127), Nnh(id:474), 0null0(id:582), Reggaeman(id:6214), HI(id:72996), Tokyo Watcher(id:95142), ベルゼブブ(id:184141), Chocoyoshi(id:170796), Big-KANA(id:195421), 宮本すぐる(id:40080), Kareha(id:36360), ホンダ(id:307610), YAMAARASHI(id:18211), Easyman(id:86871), るがこむ(id:181), 嫦娥(id:81469), A-Taul(id:41790), 日本一弱い男(id:92046), Loveless(id:129239), Sabkakusikaku(id:277058), Maakun(id:16735), 六尺兄貴(id:132914), YukkeBot2(id:251491), ウィキ豊(id:82961), M-sho-gun(id:88956), Asura2007(id:78364), たね(id:10372), GoGoDoll(id:131511), 松茸(id:27535), Sat.K(id:3751), Yaky(id:22711), LaaknorBot(id:220851), 小者(id:172526), 彩華1226(id:64711), Baf(id:31737), Kamitani(id:30757), Carkuni(id:79281), Alecs.bot(id:194707), VolkovBot(id:105371), R28Bot(id:177951), Labyfrag(id:9446), Tonbi ko(id:27171), Kishitak(id:9134), Safkan(id:423), 人造人間だみゃ～ん(id:119413), SieBot(id:126695), Jmho(id:10472), 宇和島太郎(id:105130), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=16796&action=history
+    attribution: 'copyright (c) 2010 いいすく(id:136753), ドルチェット(id:46458), Bakkai(id:7233), Suguri F(id:11127), Nnh(id:474), 0null0(id:582), Reggaeman(id:6214), HI(id:72996), Tokyo Watcher(id:95142), ベルゼブブ(id:184141), Chocoyoshi(id:170796), Big-KANA(id:195421), 宮本すぐる(id:40080), Kareha(id:36360), ホンダ(id:307610), YAMAARASHI(id:18211), Easyman(id:86871), るがこむ(id:181), 嫦娥(id:81469), A-Taul(id:41790), 日本一弱い男(id:92046), Loveless(id:129239), Sabkakusikaku(id:277058), Maakun(id:16735), 六尺兄貴(id:132914), YukkeBot2(id:251491), ウィキ豊(id:82961), M-sho-gun(id:88956), Asura2007(id:78364), たね(id:10372), GoGoDoll(id:131511), 松茸(id:27535), Sat.K(id:3751), Yaky(id:22711), LaaknorBot(id:220851), 小者(id:172526), 彩華1226(id:64711), Baf(id:31737), Kamitani(id:30757), Carkuni(id:79281), Alecs.bot(id:194707), VolkovBot(id:105371), R28Bot(id:177951), Labyfrag(id:9446), Tonbi ko(id:27171), Kishitak(id:9134), Safkan(id:423), 人造人間だみゃ～ん(id:119413), SieBot(id:126695), Jmho(id:10472), 宇和島太郎(id:105130), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1d5089d5e7cf3fe58e2a4ee5f3d08c8e
+      translationID: tr_6a9edcbbfe94351856f2ae9f66986475
 - sentence: "裁判官はついうっかり笑ってしまった。"
   translations:
     en: "The judge laughed in spite of himself."

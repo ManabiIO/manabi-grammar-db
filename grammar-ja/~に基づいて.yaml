@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1688
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: また、定家自身の体験に基づいていない記録も含まれる。
+  translations:
+    en: Moreover, the diary includes some entries that are not based on Teika's personal experience.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00053
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=280885
+      publishedText: また、定家自身の体験に基づいていない記録も含まれる。
+      publishedTextSHA256: b33a015a8e1ce06f323cdf8ae96db95f179bbf2cf989cf49cf913d0349d7d5ae
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Moreover, the diary includes some entries that are not based on Teika's personal experience.
+      publishedTextSHA256: ca72540881fe8bcf8080237a75a78f2123e4c03b8288b9e37cbbc7d2ace45c0f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00053.xml
+      sha256: 4f5d63792e7b65c58377cb41d8798ccbf1c99ebc0610b91b1530afbdc16454bd
+      title: 明月記
+      pageID: '280885'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: SO_4228
+      copyright: copyright (c) 2010 Kurz(id:1601), 663highland(id:18755), Tetumusi(id:19527), Yas(id:739), Y.Sanada(id:36926), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=280885&action=history
+    attribution: 'copyright (c) 2010 Kurz(id:1601), 663highland(id:18755), Tetumusi(id:19527), Yas(id:739), Y.Sanada(id:36926), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_32bb1b81e846b535c3d668eac1d5a459
+      translationID: tr_11970f92e6c0cba98158df283f311041
 - sentence: "その劇は実話に基づいていた。"
   translations:
     en: "The play was based on a true story."

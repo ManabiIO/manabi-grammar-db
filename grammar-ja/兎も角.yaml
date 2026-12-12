@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1697
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: ともかく、信君の裏切りは武田諸将に衝撃を与え、武田氏滅亡の一因となる。
+  translations:
+    en: In any case, Nobukimi's betrayal shocked Takeda's warlords and became one of the reasons for the fall of the Takeda clan.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01616
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '24'
+      url: https://ja.wikipedia.org/w/index.php?curid=105412
+      publishedText: ともかく、信君の裏切りは武田諸将に衝撃を与え、武田氏滅亡の一因となる。
+      publishedTextSHA256: c3fe8f26b65f0208ac4c7eab3567f54a19563230a3b8e9fae592410156b39db2
+    translation:
+      language: en
+      sentenceID: '24'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In any case, Nobukimi's betrayal shocked Takeda's warlords and became one of the reasons for the fall of the Takeda clan.
+      publishedTextSHA256: 7acdea8a189e892e1d56f8774042d041f93df99b8bd392ef9d3e895c7ad52737
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01616.xml
+      sha256: e81842bc0ea5ce36b05448f0f2c59262b03f5381543b602febd5c706284577f7
+      title: 穴山信君
+      pageID: '105412'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 Flamelai(id:34490), MD242(id:11277), Los688(id:12316), 諏訪太郎頼光(id:98476), 0null0(id:582), Cprobot(id:97843), Tast(id:29478), Torneco(id:23897), でここ(id:9565), OSY(id:35563), 河雲地蔵(id:115144), らりた(id:1327), Yelm(id:33836), An-chan(id:14590), Nubolari(id:69933), クロオオアリ(id:247647), Arawodas(id:213174), 奈良たかし(id:142222), M-sho-gun(id:88956), 水野白楓(id:22811), 牛之助(id:187633), Seibuabina(id:37532), BOT-Superzerocool(id:65015), 小者(id:172526), Aboshi(id:9318), Hajimari(id:205606), Rusk(id:9895), YurikBot(id:18605), KSKS(id:97637), Kusunose(id:5719), こいつぅ(id:2105), くにゃこ(id:38684), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=105412&action=history
+    attribution: 'copyright (c) 2010 Flamelai(id:34490), MD242(id:11277), Los688(id:12316), 諏訪太郎頼光(id:98476), 0null0(id:582), Cprobot(id:97843), Tast(id:29478), Torneco(id:23897), でここ(id:9565), OSY(id:35563), 河雲地蔵(id:115144), らりた(id:1327), Yelm(id:33836), An-chan(id:14590), Nubolari(id:69933), クロオオアリ(id:247647), Arawodas(id:213174), 奈良たかし(id:142222), M-sho-gun(id:88956), 水野白楓(id:22811), 牛之助(id:187633), Seibuabina(id:37532), BOT-Superzerocool(id:65015), 小者(id:172526), Aboshi(id:9318), Hajimari(id:205606), Rusk(id:9895), YurikBot(id:18605), KSKS(id:97637), Kusunose(id:5719), こいつぅ(id:2105), くにゃこ(id:38684), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2e88d435c86cf00c5fe09e7f4c748c2e
+      translationID: tr_3dab9225acd314258f3cf24c48899ef1
 - sentence: "ともかく気にくわない。"
   translations:
     en: "Anyway, I don't like it."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.470
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: その結果、面積が小さくなるから、それによって個体群を維持できない種も出てくることは大いにあり得る。
+  translations:
+    en: As a result, the area becomes smaller, which makes it highly likely that some species will disappear.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00223
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=495545
+      publishedText: その結果、面積が小さくなるから、それによって個体群を維持できない種も出てくることは大いにあり得る。
+      publishedTextSHA256: a8243109b0f9c4dfa0ecafd61a7d9eb29af7abfbabe0135f20de5caf5f619fac
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As a result, the area becomes smaller, which makes it highly likely that some species will disappear.
+      publishedTextSHA256: c21abc8dad18c0b64efcb7cda4279691e8f74057adcec8f3c261b6d51f7981a9
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00223.xml
+      sha256: 77b9d97e23f198b2b859c083c63f20908798ed48cb1dca5ea2afaf5987ba600a
+      title: 鎮守の森
+      pageID: '495545'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 ととりん(id:31982), Nnh(id:474), D.h(id:79056), BitBucket(id:30999), Peachkiller(id:99202), Mishika(id:276), クロサキ(id:169477), 16toki(id:60127), 7793nazuna(id:139679), 参謀中佐(id:11557), 663highland(id:18755), Bit(id:2197), Shimoxx(id:9332), Namazu-tron(id:135120), ウミユスリカ(id:9504), Nopira(id:29335), Ｋｓ(id:15319), Cory(id:53735), Nog(id:53565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=495545&action=history
+    attribution: 'copyright (c) 2010 ととりん(id:31982), Nnh(id:474), D.h(id:79056), BitBucket(id:30999), Peachkiller(id:99202), Mishika(id:276), クロサキ(id:169477), 16toki(id:60127), 7793nazuna(id:139679), 参謀中佐(id:11557), 663highland(id:18755), Bit(id:2197), Shimoxx(id:9332), Namazu-tron(id:135120), ウミユスリカ(id:9504), Nopira(id:29335), Ｋｓ(id:15319), Cory(id:53735), Nog(id:53565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4207286a9bf976059d3bb8e80fabe3ce
+      translationID: tr_f3bf41302312dc38a7c8859ab9f327d9
 - sentence: "それは大いにありうることだ。"
   translations:
     en: "That is quite possible."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1305
 ruleVersion: 10
 examples: []
 exampleSentences:
+- sentence: ここでは後者について述べる。
+  translations:
+    en: Here we will describe the latter.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00400
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=514545
+      publishedText: ここでは後者について述べる。
+      publishedTextSHA256: a378a0dd1527a2bd0efd42bfa31a17f8b9859f40eaa62ed6624e41aa5502730d
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Here we will describe the latter.
+      publishedTextSHA256: e9dbb73bf70b2b63abb12a21d2496a9e3095362f62b4e8dd13644b4cd6b4874f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00400.xml
+      sha256: b8af991e69707dc189f647eca65b9ea11c7b2f3998d7be1c747d15ffb60169b7
+      title: 亀石
+      pageID: '514545'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KS_6220
+      copyright: copyright (c) 2010 MDR-SK(id:192066), ＋－(id:17104), Kstigarbha(id:13376), Tawashi2006(id:95112), Nighthawks(id:36125), Kansai explorer(id:48975), TEy(id:32722), VanishingDuck(id:125995), Ponsaku(id:31417), Ｈｉｒｏ２００６(id:59115), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=514545&action=history
+    attribution: 'copyright (c) 2010 MDR-SK(id:192066), ＋－(id:17104), Kstigarbha(id:13376), Tawashi2006(id:95112), Nighthawks(id:36125), Kansai explorer(id:48975), TEy(id:32722), VanishingDuck(id:125995), Ponsaku(id:31417), Ｈｉｒｏ２００６(id:59115), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5eb153e9d85f448f587ef5bc89d99b46
+      translationID: tr_c5eb10f6219c49c2b45f497d16b0be9f
 - sentence: "それについて議論しても無駄だ。"
   translations:
     en: "It is no use arguing about it."

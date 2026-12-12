@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1268
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 氷が溶けにくいように、肉厚の陶器の丼が用いられることもある。
+  translations:
+    en: Sometimes, a thick ceramic bowl is used to prevent ice from melting quickly.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00260
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '83'
+      url: https://ja.wikipedia.org/w/index.php?curid=2158
+      publishedText: 氷が溶けにくいように、肉厚の陶器の丼が用いられることもある。
+      publishedTextSHA256: 56c3e5743ff2de459da9fd380ec18080e9153e7af97f4cc284a97cfd3e6687f3
+    translation:
+      language: en
+      sentenceID: '83'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Sometimes, a thick ceramic bowl is used to prevent ice from melting quickly.
+      publishedTextSHA256: 34d8491fb11be377c29e317d3f22fc4598deaf742cee7e1f21ef57ff25b205e4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00260.xml
+      sha256: 22791eb2c88c766e4f03c70744b232edca17c394dbd8bb72e744323cc7c3b1ab
+      title: かき氷
+      pageID: '2158'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 Ligar(id:12623), Tangobot(id:47812), 無責任飛行物体(id:156883), Takoradee(id:82103), こたつ狼(id:27622), Ypacaraí(id:11031), Nnh(id:474), 遊翔(id:153881), 0null0(id:582), Hhaithait(id:37092), Ainda há muito a cobra(id:231267), Lupinoid(id:68), Koba-chan(id:860), Insidewest(id:212859), Charon(id:9162), Sutou(id:32), やきとり(id:126941), 南大門で会いましょう(id:189701), 日本一弱い男(id:92046), Edogawa(id:9879), Tamago915(id:11009), Point136(id:211299), Yas(id:739), 赤鉛筆(id:2434), Aska27(id:9690), Sampo(id:1041), PuzzletChung(id:13816), Bankokuya(id:91191), Hari-ruri(id:300294), カタ(id:156632), ヴォルフラム(id:228220), クロウ(id:21337), 中部コーポレーション(id:133734), たね(id:10372), しるふぃ(id:11247), マクガイア(id:33346), MlolM(id:24777), Bloodserver(id:33911), HALPHA(id:51616), Aoiya(id:44787), 2for6(id:83303), MH(id:1586), ウェルワィ(id:15692), Shinkansen(id:13703), Hajimari(id:205606), 竃馬(id:102733), Doratea(id:37080), リトルデビル(id:34455), YurikBot(id:18605), Hadge(id:9555), Ribbon(id:172), 蕎麦茶(id:129703), Nekosuki600(id:21263), Baffclan(id:499), Blackdream(id:139776), Corwin(id:973), ばろむわん(id:262), Plemling(id:90161), SieBot(id:126695), ホイップ(id:44812), Wybot(id:81801), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=2158&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Tangobot(id:47812), 無責任飛行物体(id:156883), Takoradee(id:82103), こたつ狼(id:27622), Ypacaraí(id:11031), Nnh(id:474), 遊翔(id:153881), 0null0(id:582), Hhaithait(id:37092), Ainda há muito a cobra(id:231267), Lupinoid(id:68), Koba-chan(id:860), Insidewest(id:212859), Charon(id:9162), Sutou(id:32), やきとり(id:126941), 南大門で会いましょう(id:189701), 日本一弱い男(id:92046), Edogawa(id:9879), Tamago915(id:11009), Point136(id:211299), Yas(id:739), 赤鉛筆(id:2434), Aska27(id:9690), Sampo(id:1041), PuzzletChung(id:13816), Bankokuya(id:91191), Hari-ruri(id:300294), カタ(id:156632), ヴォルフラム(id:228220), クロウ(id:21337), 中部コーポレーション(id:133734), たね(id:10372), しるふぃ(id:11247), マクガイア(id:33346), MlolM(id:24777), Bloodserver(id:33911), HALPHA(id:51616), Aoiya(id:44787), 2for6(id:83303), MH(id:1586), ウェルワィ(id:15692), Shinkansen(id:13703), Hajimari(id:205606), 竃馬(id:102733), Doratea(id:37080), リトルデビル(id:34455), YurikBot(id:18605), Hadge(id:9555), Ribbon(id:172), 蕎麦茶(id:129703), Nekosuki600(id:21263), Baffclan(id:499), Blackdream(id:139776), Corwin(id:973), ばろむわん(id:262), Plemling(id:90161), SieBot(id:126695), ホイップ(id:44812), Wybot(id:81801), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e732c103e1f85299e05b8a352627d2e3
+      translationID: tr_daf268277f79c49c13b870a775d208dd
 - sentence: "赤ん坊を起こさないように、彼女は静かに入ってきた。"
   translations:
     en: "She came in quietly so as not to wake the baby."

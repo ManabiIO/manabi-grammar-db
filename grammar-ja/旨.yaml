@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1669
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 当時の車両にはその旨を記載したものが存在した。
+  translations:
+    en: Some of the cars carried notices to that effect.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00082
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=53863
+      publishedText: 当時の車両にはその旨を記載したものが存在した。
+      publishedTextSHA256: 7b86de76bc7a44e88f4a8caac0ef79451645f49127f8ba0ea7cf597a8104168b
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Some of the cars carried notices to that effect.
+      publishedTextSHA256: f1be1c5fd873dbac4e6249e38299cf335295a1325c940e70611c8971f00dc9f7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00082.xml
+      sha256: ce81f4b0d5fa7e9afde4b1b45cd30b98b75f5b3bcfca5322f9ec2a8111217e68
+      title: 大宮駅 (京都府)
+      pageID: '53863'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KS_5549
+      copyright: copyright (c) 2010 Gargoyle(id:49233), Ogny(id:13549), Bakkai(id:7233), 城山(id:104901), Etopirica(id:32491), 松茸(id:27535), SHARU(id:86927), Wikipedianet(id:9608), Ikaxer(id:61759), Utsuda(id:605), Omodaka(id:17013), Fanvio(id:116155), MACHA-KUN(id:140454), Shinkansen(id:13703), ＋－(id:17104), 御所人間(id:143118), Rusk(id:9895), Soredewa(id:19771), YurikBot(id:18605), 金山銀山銅山(id:163855), Rislimric(id:54531), 鍛高譚(id:154933), Kone(id:377), Hirotaro(id:1437), 扇風機のせんちゃん(id:161810), 計記録(id:124500), 210.(id:9838), 目蒲東急之介(id:34741), Learnpoint(id:186718), Bsx(id:38434), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=53863&action=history
+    attribution: 'copyright (c) 2010 Gargoyle(id:49233), Ogny(id:13549), Bakkai(id:7233), 城山(id:104901), Etopirica(id:32491), 松茸(id:27535), SHARU(id:86927), Wikipedianet(id:9608), Ikaxer(id:61759), Utsuda(id:605), Omodaka(id:17013), Fanvio(id:116155), MACHA-KUN(id:140454), Shinkansen(id:13703), ＋－(id:17104), 御所人間(id:143118), Rusk(id:9895), Soredewa(id:19771), YurikBot(id:18605), 金山銀山銅山(id:163855), Rislimric(id:54531), 鍛高譚(id:154933), Kone(id:377), Hirotaro(id:1437), 扇風機のせんちゃん(id:161810), 計記録(id:124500), 210.(id:9838), 目蒲東急之介(id:34741), Learnpoint(id:186718), Bsx(id:38434), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_567b10e24be6c968769d3d9a94b81fee
+      translationID: tr_3f0ac83a2a6d9df4328e50ff1643bf13
 - sentence: "彼女はまた近いうちに便りを出す旨を手紙に付け加えた。"
   translations:
     en: "She added in her letter that she would write again soon."

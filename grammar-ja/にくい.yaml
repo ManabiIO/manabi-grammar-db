@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1408
 ruleVersion: 15
 examples: []
 exampleSentences:
+- sentence: なお、この場合、当然豊臣鶴松も秀吉の子とは考えにくい。
+  translations:
+    en: In this case, it is rather difficult to believe that Tsurumatsu TOYOTOMI was Hideyoshi's child.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02475
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '101'
+      url: https://ja.wikipedia.org/w/index.php?curid=22542
+      publishedText: なお、この場合、当然豊臣鶴松も秀吉の子とは考えにくい。
+      publishedTextSHA256: f67d4631a49ba4ccacf70421913a655f36ba27229de07837c8a96af80858c1b4
+    translation:
+      language: en
+      sentenceID: '101'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In this case, it is rather difficult to believe that Tsurumatsu TOYOTOMI was Hideyoshi's child.
+      publishedTextSHA256: b6973d7b7537731d6fbb5b4f3cb0bd04f6132517001ac6ff257f55adfed69ba3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02475.xml
+      sha256: 898eefeff0b13914e53f3ef21debc7897bb12146345ae023c75fee84da7737e0
+      title: 豊臣秀頼
+      pageID: '22542'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), ネクサー(id:126301), Bletchingly(id:21356), Nnh(id:474), 幕僚(id:77716), Eskimbot(id:29676), HI(id:72996), Hyman-roth0512(id:48989), Kamakura(id:472), ブレイズマン(id:183852), 宮本すぐる(id:40080), MURMUR4040(id:27173), でここ(id:9565), Blowback(id:173308), ブレービー(id:108476), Korokoro(id:42329), Shimoxx(id:9332), Maakun(id:16735), Jpatokal(id:1566), Kouko0515(id:100370), Sea of Japan(id:3230), 氏名不詳者(id:133523), M-sho-gun(id:88956), Mnd(id:15140), Sizuru(id:52926), ロリ(id:613), ゆず湯(id:190382), GoGoDoll(id:131511), 松茸(id:27535), Tears for Asia(id:61412), Shinyafortune(id:42940), Escarbot(id:59151), Kagetudo(id:163875), 恢徳野人(id:50207), MDR-SK(id:192066), 上(id:14148), Junger(id:10282), Mameneko(id:785), King-wise(id:19033), 立志堂(id:132177), Bakkai(id:7233), ノトス(id:42992), 二八(id:10408), TXiKiBoT(id:107492), Bmeg(id:118515), パの字(id:34188), ＩＤＳ(id:49634), Azusayumi7(id:21082), Gakuinryou(id:9665), Pecopon(id:59786), Sho-gun(id:74168), Chobot(id:20846), Ficbot(id:156903), "Ｄ"(id:30901), 越中掾(id:149423), Yosemite(id:5808), KASAGI(id:24405), GIRIGIRI99(id:54084), Lonicera(id:20638), Izayohi(id:13095), Tanabota(id:41684), Gori(id:13656), 三浦大輔(id:93377), Demoness(id:134509), Shinkansen(id:13703), 間久部緑郎(id:22345), Carkuni(id:79281), VolkovBot(id:105371), ゐ(id:795), Noritada(id:687), Kangoshiyouichi(id:100531), PrimeN(id:102297), Ash(id:15625), Safkan(id:423), Miya.m(id:4662), 歴史研究家(id:108842), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=22542&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), ネクサー(id:126301), Bletchingly(id:21356), Nnh(id:474), 幕僚(id:77716), Eskimbot(id:29676), HI(id:72996), Hyman-roth0512(id:48989), Kamakura(id:472), ブレイズマン(id:183852), 宮本すぐる(id:40080), MURMUR4040(id:27173), でここ(id:9565), Blowback(id:173308), ブレービー(id:108476), Korokoro(id:42329), Shimoxx(id:9332), Maakun(id:16735), Jpatokal(id:1566), Kouko0515(id:100370), Sea of Japan(id:3230), 氏名不詳者(id:133523), M-sho-gun(id:88956), Mnd(id:15140), Sizuru(id:52926), ロリ(id:613), ゆず湯(id:190382), GoGoDoll(id:131511), 松茸(id:27535), Tears for Asia(id:61412), Shinyafortune(id:42940), Escarbot(id:59151), Kagetudo(id:163875), 恢徳野人(id:50207), MDR-SK(id:192066), 上(id:14148), Junger(id:10282), Mameneko(id:785), King-wise(id:19033), 立志堂(id:132177), Bakkai(id:7233), ノトス(id:42992), 二八(id:10408), TXiKiBoT(id:107492), Bmeg(id:118515), パの字(id:34188), ＩＤＳ(id:49634), Azusayumi7(id:21082), Gakuinryou(id:9665), Pecopon(id:59786), Sho-gun(id:74168), Chobot(id:20846), Ficbot(id:156903), "Ｄ"(id:30901), 越中掾(id:149423), Yosemite(id:5808), KASAGI(id:24405), GIRIGIRI99(id:54084), Lonicera(id:20638), Izayohi(id:13095), Tanabota(id:41684), Gori(id:13656), 三浦大輔(id:93377), Demoness(id:134509), Shinkansen(id:13703), 間久部緑郎(id:22345), Carkuni(id:79281), VolkovBot(id:105371), ゐ(id:795), Noritada(id:687), Kangoshiyouichi(id:100531), PrimeN(id:102297), Ash(id:15625), Safkan(id:423), Miya.m(id:4662), 歴史研究家(id:108842), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fe1c049207cd5dbf837338cc4358e738
+      translationID: tr_b852ac1c73c8f6ee94b4faf31c307ef5
 - sentence: "このめずらしい切手は手にはいりにくいんだよ。"
   translations:
     en: "This rare stamp is hard to come by."

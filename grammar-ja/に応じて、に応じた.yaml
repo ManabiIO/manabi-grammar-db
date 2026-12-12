@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.975
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 必要に応じて幾度か繰り返す。
+  translations:
+    en: This process will, if necessary, be repeated several times.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00318
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '67'
+      url: https://ja.wikipedia.org/w/index.php?curid=24249
+      publishedText: 必要に応じて幾度か繰り返す。
+      publishedTextSHA256: 39e7a1b114187a47eb6dc01a65ed91987372d9b9ca836d8bb393793a99754da5
+    translation:
+      language: en
+      sentenceID: '67'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This process will, if necessary, be repeated several times.
+      publishedTextSHA256: b02f37b6b83340880dbaf2f8846f0b9d05d88359d8732a4c3e0862e63bae8483
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00318.xml
+      sha256: 596e2b7624a211efcec4766dfcf6d1b2da4fc3a78acdd8e9af3aebcde8a5eac4
+      title: 鰹節
+      pageID: '24249'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 KMT(id:1772), Nnh(id:474), 0null0(id:582), Sys kururu(id:251688), Fellfield(id:161717), 0太郎(id:7375), ぎゅうひ(id:9206), Sevenseas(id:27322), 橄欖岩(id:24996), PPP(id:22924), Michey.M(id:906), Sanctuary-jp(id:166066), KAMUI(id:9330), Adriano(id:12894), Point136(id:211299), Meltbeen(id:160811), Ｋｓ(id:15319), Excavator(id:25917), Oxhop(id:2551), Carbuncle(id:346), マクガイア(id:33346), 織部(id:21104), KKikuchi(id:102968), Martin(id:6394), ウェルワィ(id:15692), Rusk(id:9895), Miketukunibito(id:9680), Miketsukunibito(id:10208), ハイゼン(id:21182), Ribbon(id:172), Nekosuki600(id:21263), やすとし(id:63220), Bigben(id:1039), MD242(id:11277), Hareno(id:9960), 千葉県民(id:24321), Bakkai(id:7233), Takoradee(id:82103), Modeha(id:1276), Roger(id:9883), 春野秋葉(id:36725), Kumatora(id:16941), TXiKiBoT(id:107492), Tantant(id:7195), Mintleaf(id:2216), 地五郎(id:10835), To0923(id:55571), 死郎(id:1683), Ekakinomachi(id:71650), Nevylax(id:38464), こぶまき(id:38278), Mamasaid(id:2903), M-ogino(id:65364), Kalz(id:92749), Aphaia(id:3132), Dai1yasu(id:303484), Carkuni(id:79281), Yukichin(id:725), VolkovBot(id:105371), 志摩ペディア・ウォッチャー(id:47752), N yotarou(id:60870), U.S.S.Momotaro(id:646), Corwin(id:973), Comyu(id:58135), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24249&action=history
+    attribution: 'copyright (c) 2010 KMT(id:1772), Nnh(id:474), 0null0(id:582), Sys kururu(id:251688), Fellfield(id:161717), 0太郎(id:7375), ぎゅうひ(id:9206), Sevenseas(id:27322), 橄欖岩(id:24996), PPP(id:22924), Michey.M(id:906), Sanctuary-jp(id:166066), KAMUI(id:9330), Adriano(id:12894), Point136(id:211299), Meltbeen(id:160811), Ｋｓ(id:15319), Excavator(id:25917), Oxhop(id:2551), Carbuncle(id:346), マクガイア(id:33346), 織部(id:21104), KKikuchi(id:102968), Martin(id:6394), ウェルワィ(id:15692), Rusk(id:9895), Miketukunibito(id:9680), Miketsukunibito(id:10208), ハイゼン(id:21182), Ribbon(id:172), Nekosuki600(id:21263), やすとし(id:63220), Bigben(id:1039), MD242(id:11277), Hareno(id:9960), 千葉県民(id:24321), Bakkai(id:7233), Takoradee(id:82103), Modeha(id:1276), Roger(id:9883), 春野秋葉(id:36725), Kumatora(id:16941), TXiKiBoT(id:107492), Tantant(id:7195), Mintleaf(id:2216), 地五郎(id:10835), To0923(id:55571), 死郎(id:1683), Ekakinomachi(id:71650), Nevylax(id:38464), こぶまき(id:38278), Mamasaid(id:2903), M-ogino(id:65364), Kalz(id:92749), Aphaia(id:3132), Dai1yasu(id:303484), Carkuni(id:79281), Yukichin(id:725), VolkovBot(id:105371), 志摩ペディア・ウォッチャー(id:47752), N yotarou(id:60870), U.S.S.Momotaro(id:646), Corwin(id:973), Comyu(id:58135), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6739c69fafd0411db81596e0bc539f62
+      translationID: tr_8d6be84b71f04c26e06f3223b2bd3171
 - sentence: "お好みに応じて塩とこしょうを加えてください。"
   translations:
     en: "Add salt and pepper to taste."

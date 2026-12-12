@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.498
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 一部では正式名称であるかのごとく、そこまではいかないが多くの人の間でも数十年以上にわたり定着している。
+  translations:
+    en: Some people have used "koryu jujutsu" as if it were the formal name, and many others have used it for decades as a common one, if not a formal one.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00413
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '86'
+      url: https://ja.wikipedia.org/w/index.php?curid=71100
+      publishedText: 一部では正式名称であるかのごとく、そこまではいかないが多くの人の間でも数十年以上にわたり定着している。
+      publishedTextSHA256: ff1b753fa2eaab1e7fd9b5184e18d6e880b3bbf2a5ce491be3ab57604db1158d
+    translation:
+      language: en
+      sentenceID: '86'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Some people have used "koryu jujutsu" as if it were the formal name, and many others have used it for decades as a common one, if not a formal one.
+      publishedTextSHA256: 6495a30a0cdac014e2d9d83582ec9641da695f96c2af4a5a2b021180f60f2c9c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00413.xml
+      sha256: 0b87846773432ef50422aea76901ff42dfe2e8702ba5b6f6d344fb7740f412e1
+      title: 柔術
+      pageID: '71100'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), JAnDbot(id:66507), Darkicebot(id:272877), KMT(id:1772), Eskimbot(id:29676), Masatosan(id:145095), TXiKiBoT(id:107492), Kanou(id:22460), Mintleaf(id:2216), 河守晃芳(id:285967), Plume(id:28701), Opponent(id:720), さららゆら(id:12274), Loveless(id:129239), BotMultichill(id:132395), Point136(id:211299), FlaBot(id:30804), Izayohi(id:13095), Gruppetto(id:133749), Ussissi(id:43430), YonaBot(id:125006), Hideki1976(id:106957), Nallimbot(id:230812), Himazin(id:22034), やっぱこれでしょ(id:7798), Lantis92(id:189813), Ajtnk(id:18368), Neko2(id:21083), Thijs!bot(id:69644), VolkovBot(id:105371), Phew(id:74086), YurikBot(id:18605), SuisuiBot(id:10165), FeZn(id:444), CarsracBot(id:217884), Judointel(id:160133), R28Bot(id:177951), Buckstars(id:8767), Me2hero(id:12313), Thijssie!bot(id:111619), 遡雨祈胡(id:180528), 福太郎(id:132415), Hakusai(id:58284), Alexbot(id:157199), けんち(id:5147), Junger(id:10282), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=71100&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), JAnDbot(id:66507), Darkicebot(id:272877), KMT(id:1772), Eskimbot(id:29676), Masatosan(id:145095), TXiKiBoT(id:107492), Kanou(id:22460), Mintleaf(id:2216), 河守晃芳(id:285967), Plume(id:28701), Opponent(id:720), さららゆら(id:12274), Loveless(id:129239), BotMultichill(id:132395), Point136(id:211299), FlaBot(id:30804), Izayohi(id:13095), Gruppetto(id:133749), Ussissi(id:43430), YonaBot(id:125006), Hideki1976(id:106957), Nallimbot(id:230812), Himazin(id:22034), やっぱこれでしょ(id:7798), Lantis92(id:189813), Ajtnk(id:18368), Neko2(id:21083), Thijs!bot(id:69644), VolkovBot(id:105371), Phew(id:74086), YurikBot(id:18605), SuisuiBot(id:10165), FeZn(id:444), CarsracBot(id:217884), Judointel(id:160133), R28Bot(id:177951), Buckstars(id:8767), Me2hero(id:12313), Thijssie!bot(id:111619), 遡雨祈胡(id:180528), 福太郎(id:132415), Hakusai(id:58284), Alexbot(id:157199), けんち(id:5147), Junger(id:10282), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_03f54312c0502c163f939608f2c765eb
+      translationID: tr_1cf7c86ee5f250d7887cc8f6c108a64a
 - sentence: "その像は本当に素晴らしい。まるで生きているかの如く、我々を見ている。"
   translations:
     en: "That statue is truly amazing. It's looking at us as if it were alive."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.538
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: その結果、施行してみて初めて分かった矛盾・不備なども認識されるようになる。
+  translations:
+    en: As a result, contradictions and flaws came to be recognized once it was in force.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01926
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=1687492
+      publishedText: その結果、施行してみて初めて分かった矛盾・不備なども認識されるようになる。
+      publishedTextSHA256: e0e2cc8cae934500e568a6bcc7d9d294304874d7965b103f3baf4b5f07ae5350
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As a result, contradictions and flaws came to be recognized once it was in force.
+      publishedTextSHA256: 5c32157841a9d05cb2585d0f4825711604ae6a03fc8e276992ef23872127cbd7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01926.xml
+      sha256: 895df0b2b43d65c4f036c388b2e2cf016b2fa3c2356ede5b719f62dfa20ad065
+      title: 慶雲の改革
+      pageID: '1687492'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6370
+      copyright: copyright (c) 2010 トホホ川(id:50502), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1687492&action=history
+    attribution: 'copyright (c) 2010 トホホ川(id:50502), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e85a0f91b93cf6cb099e129b8b07e652
+      translationID: tr_35a99def3a1ccbe456cbdb6347977b62
 - sentence: "あとになって初めて、それをやった理由を彼は説明した。"
   translations:
     en: "Only afterward did he explain why he did it."

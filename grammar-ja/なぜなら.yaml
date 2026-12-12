@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1623
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: なぜなら、生まれることがなければ、老いることも死ぬこともないからである。
+  translations:
+    en: It is because if someone is not born, he can neither age nor die.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00551
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=11758
+      publishedText: なぜなら、生まれることがなければ、老いることも死ぬこともないからである。
+      publishedTextSHA256: 15b5bddd8a76dc7ff8615e3c942df0841ce74c248ed9b6f115e3b768d8684f7d
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is because if someone is not born, he can neither age nor die.
+      publishedTextSHA256: 26bf367aa7e0764c7e70fb75aa226cc1ce1ec62e460b9e9d43a2402ba5dbb5c9
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00551.xml
+      sha256: 0a71d6210fe1e0c2f2a2f6eae8d0ef161e96f4ab9aeb326eb9f6bd169d06cd6c
+      title: 縁起
+      pageID: '11758'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_930
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), ArthurBot(id:265089), BOTarate(id:185620), Idioma-bot(id:129667), Mait(id:73947), Kstigarbha(id:13376), Ryo 624(id:234031), MelancholieBot(id:31942), Tiyoringo(id:70026), Authority(id:10737), Robbot(id:3063), Anton21(id:158479), TAMA(id:25299), Escarbot(id:59151), Kurz(id:1601), VolkovBot(id:105371), 唯(id:15499), 析空(id:108762), くっちゃめ(id:86793), マイコン坊主(id:338), Dignaaga(id:91287), Letter500jp(id:16910), 毎月60万円(id:136235), 無空(id:17049), Alexbot(id:157199), LeonardoRob0t(id:25875), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=11758&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), ArthurBot(id:265089), BOTarate(id:185620), Idioma-bot(id:129667), Mait(id:73947), Kstigarbha(id:13376), Ryo 624(id:234031), MelancholieBot(id:31942), Tiyoringo(id:70026), Authority(id:10737), Robbot(id:3063), Anton21(id:158479), TAMA(id:25299), Escarbot(id:59151), Kurz(id:1601), VolkovBot(id:105371), 唯(id:15499), 析空(id:108762), くっちゃめ(id:86793), マイコン坊主(id:338), Dignaaga(id:91287), Letter500jp(id:16910), 毎月60万円(id:136235), 無空(id:17049), Alexbot(id:157199), LeonardoRob0t(id:25875), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6f96d793aa760bf5389cf48d5d6537dc
+      translationID: tr_bb4c9121fdcbe7d9f76b5bfc37e924e9
 - sentence: "なぜなら私は病気の人々を助けたいからです。"
   translations:
     en: "It's because I want to help sick people."

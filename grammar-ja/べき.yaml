@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.779
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 最終的には皇威に服するべきである。
+  translations:
+    en: In the end, all should yield to the majesty of the Emperor.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00052
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '27'
+      url: https://ja.wikipedia.org/w/index.php?curid=269736
+      publishedText: 最終的には皇威に服するべきである。
+      publishedTextSHA256: 100e1ab596296fc67fb9b58380ff8fdb5220864c576816f08fe1a465bd5a02d9
+    translation:
+      language: en
+      sentenceID: '27'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In the end, all should yield to the majesty of the Emperor.
+      publishedTextSHA256: abbc1ee892769b9d615ffa11b3be96397656aad82e62b45b04a30c306f8130cf
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00052.xml
+      sha256: 38eb8c478b086d909d0787220d05c52ff7bada4172d32ec2c8fe7394069ab03d
+      title: 神皇正統記
+      pageID: '269736'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: SO_4228
+      copyright: copyright (c) 2010 でここ(id:9565), Textex(id:27452), AlleborgoBot(id:119729), アンダーソン(id:45729), Nnh(id:474), MIsogi(id:20599), 海衛士(id:19229), 水野白楓(id:22811), PATMAN(id:145791), MIO(id:31681), Loveless(id:129239), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=269736&action=history
+    attribution: 'copyright (c) 2010 でここ(id:9565), Textex(id:27452), AlleborgoBot(id:119729), アンダーソン(id:45729), Nnh(id:474), MIsogi(id:20599), 海衛士(id:19229), 水野白楓(id:22811), PATMAN(id:145791), MIO(id:31681), Loveless(id:129239), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_987566626e8b5b3b65e52bb2439e70ea
+      translationID: tr_b98af4b60661df353e6f0ddeecb36574
 - sentence: "人を外見で判断すべきではない。"
   translations:
     en: "You shouldn't judge a person by his looks."

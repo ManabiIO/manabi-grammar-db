@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1001
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: このため全国で販売されるようになった。
+  translations:
+    en: This led to them being sold across the country.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00566
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=249210
+      publishedText: このため全国で販売されるようになった。
+      publishedTextSHA256: 15976dfbc085fbf87b5e8411ec1d555fd09165b978c6ac8628a23907e12d4f81
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This led to them being sold across the country.
+      publishedTextSHA256: c91b401406c87b2a898a03d2cbb4beeb97605d7d03fd388d6252617675c50b10
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00566.xml
+      sha256: d155eb3efd3abe81759eb0710c6f6740dc2f5bfb1a06317061e495ae5935f927
+      title: 木刀
+      pageID: '249210'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SU_6202
+      copyright: copyright (c) 2010 越後進一(id:161856), AlleborgoBot(id:119729), Tomzo(id:16777), Suguri F(id:11127), 田無稲子(id:63575), ポロリ大魔王(id:116747), Pazuzu(id:103079), Eskimbot(id:29676), Charon(id:9162), バオール(id:139300), Plume(id:28701), Snow steed(id:9428), A-Taul(id:41790), Aguri(id:87053), Rei-bot(id:94097), Loveless(id:129239), Yas(id:739), GENMEI(id:31879), Izayohi(id:13095), FANSTARbot(id:86806), いろはにほへと(id:89648), Robbot(id:3063), タノ(id:102440), Peachkiller(id:99202), BOT-Superzerocool(id:65015), Marine-Blue(id:20162), Escarbot(id:59151), Hajimari(id:205606), YurikBot(id:18605), 修斗(id:118782), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=249210&action=history
+    attribution: 'copyright (c) 2010 越後進一(id:161856), AlleborgoBot(id:119729), Tomzo(id:16777), Suguri F(id:11127), 田無稲子(id:63575), ポロリ大魔王(id:116747), Pazuzu(id:103079), Eskimbot(id:29676), Charon(id:9162), バオール(id:139300), Plume(id:28701), Snow steed(id:9428), A-Taul(id:41790), Aguri(id:87053), Rei-bot(id:94097), Loveless(id:129239), Yas(id:739), GENMEI(id:31879), Izayohi(id:13095), FANSTARbot(id:86806), いろはにほへと(id:89648), Robbot(id:3063), タノ(id:102440), Peachkiller(id:99202), BOT-Superzerocool(id:65015), Marine-Blue(id:20162), Escarbot(id:59151), Hajimari(id:205606), YurikBot(id:18605), 修斗(id:118782), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3f8614e141e248d964d71f0b94b17c8a
+      translationID: tr_aa258e1f35fef69d60ec1c07a9f633e6
 - sentence: "トムはすぐに泳げるようになるよ。"
   translations:
     en: "Tom will be able to swim soon."

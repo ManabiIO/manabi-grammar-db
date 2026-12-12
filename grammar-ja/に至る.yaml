@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1296
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: そして、アラスカに至るまで瞬く間に広がった。
+  translations:
+    en: And it spread rapidly as far as Alaska.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01547
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '44'
+      url: https://ja.wikipedia.org/w/index.php?curid=860731
+      publishedText: そして、アラスカに至るまで瞬く間に広がった。
+      publishedTextSHA256: e6007baf597d9ab1c30f942342323f78ffe0523b28f755a4403d60d9f8a69d34
+    translation:
+      language: en
+      sentenceID: '44'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: And it spread rapidly as far as Alaska.
+      publishedTextSHA256: 89299f7a821fc304ad8b384eab9897b24d7ad32f3964f8d5e30a6b76a219463c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01547.xml
+      sha256: 6a36eceb72620dd9fa1997ea238ae79e6705c5b916555fc2c5d3a2d70670287e
+      title: 細石器
+      pageID: '860731'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SU_6202
+      copyright: copyright (c) 2010 Gerakibot(id:144786), VolkovBot(id:105371), TXiKiBoT(id:107492), 味っ子(id:17086), 曼珠沙華(id:26417), Godaigo(id:133481), FlaBot(id:30804), Greenland4(id:114494), 00ykj00(id:104284), SieBot(id:126695), 幣原外交(id:97257), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=860731&action=history
+    attribution: 'copyright (c) 2010 Gerakibot(id:144786), VolkovBot(id:105371), TXiKiBoT(id:107492), 味っ子(id:17086), 曼珠沙華(id:26417), Godaigo(id:133481), FlaBot(id:30804), Greenland4(id:114494), 00ykj00(id:104284), SieBot(id:126695), 幣原外交(id:97257), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_91bd6ee10b8712ece01e93650aaf5e57
+      translationID: tr_d3bb4b4fdfb59278f9b4ddc0f1dace3b
 - sentence: "細部に至るまで全てが完璧だった。"
   translations:
     en: "Everything was perfect, down to the smallest detail."

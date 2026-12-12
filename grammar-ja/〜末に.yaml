@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.824
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 審議の末に阿波国への流罪に処せられた。
+  translations:
+    en: He was exiled to Awa Province after some consideration.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01454
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=1558802
+      publishedText: 審議の末に阿波国への流罪に処せられた。
+      publishedTextSHA256: 0636f70a20eef6bfc495b42614e87f3d9dae45e0020e7aa3c500f9da464b077a
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was exiled to Awa Province after some consideration.
+      publishedTextSHA256: 294e2bd240823e1aa5bc55bfb6f6e56dd46394d48ab3d74b2d28865458781163
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01454.xml
+      sha256: 019f9811be42e99f091df2252cd064132abbd7b6bd5225ff3d994285b074f289
+      title: 藤原成隆
+      pageID: '1558802'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IH_3315
+      copyright: copyright (c) 2010 Andee(id:20421), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1558802&action=history
+    attribution: 'copyright (c) 2010 Andee(id:20421), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6564baef9bb07c52e855e5d6b11405ba
+      translationID: tr_89447a99fec782960b58546dee51aaa9
 - sentence: "ジョージは、最近３時間の格闘の末に釣った、重さ３０ポンドのバスの話をしていた。"
   translations:
     en: "George was describing a 30 pound bass he'd caught recently after fighting it for three hours."

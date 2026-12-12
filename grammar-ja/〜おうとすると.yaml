@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1671
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 浅山が文を読もうとすると突如一陣の風が吹き明かりが消える。
+  translations:
+    en: A gust suddenly blows the lights out when ASAYAMA is about to read out the order.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01978
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '54'
+      url: https://ja.wikipedia.org/w/index.php?curid=1209976
+      publishedText: 浅山が文を読もうとすると突如一陣の風が吹き明かりが消える。
+      publishedTextSHA256: 19e15d643391602b5ab00f4261fd32cf25ac1a27606adb1881cce58306ec651f
+    translation:
+      language: en
+      sentenceID: '54'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: A gust suddenly blows the lights out when ASAYAMA is about to read out the order.
+      publishedTextSHA256: 323dcea7240e4a3eac450c39f6881fdb32f6214d5d7fc1769e85181366cb5d23
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01978.xml
+      sha256: 5e457c3859aa9927a0ce79efa275f12bf306f24abc3c3f41c655af15d1c76596
+      title: 時今也桔梗旗揚
+      pageID: '1209976'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_6416
+      copyright: copyright (c) 2010 ととりん(id:31982), Daddy t3(id:26516), FREEZA(id:68069), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1209976&action=history
+    attribution: 'copyright (c) 2010 ととりん(id:31982), Daddy t3(id:26516), FREEZA(id:68069), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2d16c906723cc80a725439429099f70e
+      translationID: tr_674c9759a0ff24c124dcf1509b1cdca5
 - sentence: "フランス語を話そうとすると、頭が真っ白になっちゃう。"
   translations:
     en: "Whenever I try to speak French, my mind goes blank."

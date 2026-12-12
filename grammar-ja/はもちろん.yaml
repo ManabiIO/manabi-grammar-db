@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1261
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 坂崎はもちろん、田中も土佐出身の人物である。
+  translations:
+    en: Not only SAKAZAKI but also TANAKA is from Tosa.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00016
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '114'
+      url: https://ja.wikipedia.org/w/index.php?curid=39864
+      publishedText: 坂崎はもちろん、田中も土佐出身の人物である。
+      publishedTextSHA256: ce9ca60f1ee0b0a556a4f7a6332af902e0b391409a64f3cd62badf963228a4ee
+    translation:
+      language: en
+      sentenceID: '114'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Not only SAKAZAKI but also TANAKA is from Tosa.
+      publishedTextSHA256: 56e8dc865df9e229c28f92582acb468da597741cb1aa0eccca025db884fa34c1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00016.xml
+      sha256: cf370bf243aac591914d55a58222c8b10fcb90644bbf8ac4fbc487de0ed08e52
+      title: 坂本龍馬
+      pageID: '39864'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MK_5551
+      copyright: copyright (c) 2010 Tommy6-bot(id:171289), Nnh(id:474), 0null0(id:582), 経済準学士(id:22656), Tast(id:29478), Ring Snowstorm(id:121740), 1234Gorilla(id:127546), Greenland4(id:114494), Michael Friedrich(id:44338), Mois(id:30596), Tk70(id:28827), でここ(id:9565), Parachutes(id:139813), Fxcxt(id:21803), 河雲地蔵(id:115144), リチー(id:116392), らりた(id:1327), MioUzaki(id:89034), Northface(id:70750), モンゴルの白い虎(id:134187), 紗羅 憐霞(id:170382), A-Taul(id:41790), Kahskydream(id:5116), 今門裕樹(id:107091), Squarepp(id:131094), Yorix2(id:80253), スコットチャックベス(id:58691), Maakun(id:16735), -1g(id:67660), Jkluio(id:139869), DCyokohama(id:26779), 松茸(id:27535), Huemat(id:19503), S kitahashi(id:10307), Himazin(id:22034), Seibuabina(id:37532), 浪士(id:62980), Birdie(id:36320), よもすがら(id:212112), Baldanders(id:81163), Kagetudo(id:163875), MDR-SK(id:192066), Shigechan(id:50958), Rusk(id:9895), Hamichan(id:4829), 轟俊(id:150842), 藤原朝臣太政大臣忠宣公(id:48007), 非通知設定(id:6751), Prx(id:60340), おきた(id:18906), ぴかり(id:116821), Bigben(id:1039), Junger(id:10282), Suisui(id:69), 机龍之介(id:61257), Sogiya(id:82968), Zoominshiodome(id:149045), Bluesky07(id:121929), Julius Caesar(id:181760), ノトス(id:42992), 陽一(id:92099), Koba-chan(id:860), 土方　誠(id:3651), 沢田(id:40580), MoonChronicle(id:199514), さららゆら(id:12274), An-chan(id:14590), ぎぼうし(id:139427), Chobot(id:20846), こぶまき(id:38278), 竹麦魚(id:11012), Lonicera(id:20638), Mam1kawa(id:151331), 虎水大輔(id:86189), Race(id:131322), 水野白楓(id:22811), Duke-Sillywalker(id:108015), きゅうり(id:2182), 7777(id:70360), SieBot(id:126695), Nerv4(id:38341), 戊辰龍馬(id:10371), Sapphire95(id:50211), Green3558(id:59508), ZassouTori(id:136771), Nyanya(id:55612), Opponent(id:720), Hypno(id:64354), LEVINO(id:213634), Yas(id:739), ASAMA501(id:91947), Mnd(id:15140), Clay(id:110480), GoGoDoll(id:131511), ZZZ(id:9462), MIO(id:31681), Yaky(id:22711), Cider house(id:74739), タニ公(id:100594), Baioextra(id:164616), Thijs!bot(id:69644), Naganotoshiki(id:113963), KSKS(id:97637), Nikousei(id:20326), NIKE(id:16342), ウミユスリカ(id:9504), ツナマヨ(id:40302), Kwappa(id:85455), Nog(id:53565), Thaw(id:119634), みょうじ(id:124419), E-190(id:74680), Tatsu55(id:44816), Reggaeman(id:6214), 武蔵野武蔵(id:7343), Tuffyrhodes20(id:55171), Toto-tarou(id:16648), April44(id:121522), Rita(id:19950), Kurz(id:1601), Naru-W(id:17852), Ponta2(id:129030), Nevylax(id:38464), Goki(id:7107), Alljal(id:46858), Tatsujin28(id:9300), Dokure(id:40343), Izayohi(id:13095), J-ishikawa(id:74471), クロウ(id:21337), Aphaia(id:3132), Tigerthegreat(id:32546), 間久部緑郎(id:22345), Shinkansen(id:13703), Akaloli(id:141644), Kazutoko(id:84234), まむし(id:40389), 上田隼人(id:23104), Fromm(id:71291), Pacusi(id:70460), 江戸ラー(id:30154), 663highland(id:18755), 芦原温泉(id:125555), 8マン(id:135319), Chatama(id:16156), Louperibot(id:128971), Tomorrow0622(id:26939), Tagmaniaforce(id:197220), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=39864&action=history
+    attribution: 'copyright (c) 2010 Tommy6-bot(id:171289), Nnh(id:474), 0null0(id:582), 経済準学士(id:22656), Tast(id:29478), Ring Snowstorm(id:121740), 1234Gorilla(id:127546), Greenland4(id:114494), Michael Friedrich(id:44338), Mois(id:30596), Tk70(id:28827), でここ(id:9565), Parachutes(id:139813), Fxcxt(id:21803), 河雲地蔵(id:115144), リチー(id:116392), らりた(id:1327), MioUzaki(id:89034), Northface(id:70750), モンゴルの白い虎(id:134187), 紗羅 憐霞(id:170382), A-Taul(id:41790), Kahskydream(id:5116), 今門裕樹(id:107091), Squarepp(id:131094), Yorix2(id:80253), スコットチャックベス(id:58691), Maakun(id:16735), -1g(id:67660), Jkluio(id:139869), DCyokohama(id:26779), 松茸(id:27535), Huemat(id:19503), S kitahashi(id:10307), Himazin(id:22034), Seibuabina(id:37532), 浪士(id:62980), Birdie(id:36320), よもすがら(id:212112), Baldanders(id:81163), Kagetudo(id:163875), MDR-SK(id:192066), Shigechan(id:50958), Rusk(id:9895), Hamichan(id:4829), 轟俊(id:150842), 藤原朝臣太政大臣忠宣公(id:48007), 非通知設定(id:6751), Prx(id:60340), おきた(id:18906), ぴかり(id:116821), Bigben(id:1039), Junger(id:10282), Suisui(id:69), 机龍之介(id:61257), Sogiya(id:82968), Zoominshiodome(id:149045), Bluesky07(id:121929), Julius Caesar(id:181760), ノトス(id:42992), 陽一(id:92099), Koba-chan(id:860), 土方　誠(id:3651), 沢田(id:40580), MoonChronicle(id:199514), さららゆら(id:12274), An-chan(id:14590), ぎぼうし(id:139427), Chobot(id:20846), こぶまき(id:38278), 竹麦魚(id:11012), Lonicera(id:20638), Mam1kawa(id:151331), 虎水大輔(id:86189), Race(id:131322), 水野白楓(id:22811), Duke-Sillywalker(id:108015), きゅうり(id:2182), 7777(id:70360), SieBot(id:126695), Nerv4(id:38341), 戊辰龍馬(id:10371), Sapphire95(id:50211), Green3558(id:59508), ZassouTori(id:136771), Nyanya(id:55612), Opponent(id:720), Hypno(id:64354), LEVINO(id:213634), Yas(id:739), ASAMA501(id:91947), Mnd(id:15140), Clay(id:110480), GoGoDoll(id:131511), ZZZ(id:9462), MIO(id:31681), Yaky(id:22711), Cider house(id:74739), タニ公(id:100594), Baioextra(id:164616), Thijs!bot(id:69644), Naganotoshiki(id:113963), KSKS(id:97637), Nikousei(id:20326), NIKE(id:16342), ウミユスリカ(id:9504), ツナマヨ(id:40302), Kwappa(id:85455), Nog(id:53565), Thaw(id:119634), みょうじ(id:124419), E-190(id:74680), Tatsu55(id:44816), Reggaeman(id:6214), 武蔵野武蔵(id:7343), Tuffyrhodes20(id:55171), Toto-tarou(id:16648), April44(id:121522), Rita(id:19950), Kurz(id:1601), Naru-W(id:17852), Ponta2(id:129030), Nevylax(id:38464), Goki(id:7107), Alljal(id:46858), Tatsujin28(id:9300), Dokure(id:40343), Izayohi(id:13095), J-ishikawa(id:74471), クロウ(id:21337), Aphaia(id:3132), Tigerthegreat(id:32546), 間久部緑郎(id:22345), Shinkansen(id:13703), Akaloli(id:141644), Kazutoko(id:84234), まむし(id:40389), 上田隼人(id:23104), Fromm(id:71291), Pacusi(id:70460), 江戸ラー(id:30154), 663highland(id:18755), 芦原温泉(id:125555), 8マン(id:135319), Chatama(id:16156), Louperibot(id:128971), Tomorrow0622(id:26939), Tagmaniaforce(id:197220), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_32ce4720578869aba7ffd8520615e7ab
+      translationID: tr_485809aa638595b59097f5c2cf2a73a7
 - sentence: "彼は英語はもちろんのことドイツ語も話す。"
   translations:
     en: "He speaks German, not to mention English."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1283
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: その茶は山吹色で、手揉みならではの深い香りと味わいがある。
+  translations:
+    en: The tea is bright yellow and has deep aroma and flavor unique to temomi-cha.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00574
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=276574
+      publishedText: その茶は山吹色で、手揉みならではの深い香りと味わいがある。
+      publishedTextSHA256: bf92d7ed2fe4f3ab0382ad3bfeeadf9e7ed344150177f29e5f73b95223e08453
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The tea is bright yellow and has deep aroma and flavor unique to temomi-cha.
+      publishedTextSHA256: cfb8953f74f331648afe4a55ebde780079ca0705dc90ce2171daf5a87cbccc1d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00574.xml
+      sha256: f76bd48deb043ffa2c48484ee8cfbc74e8427efb22e936880dad9bfeb819e11f
+      title: 手揉み茶
+      pageID: '276574'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IH_3315
+      copyright: copyright (c) 2010 Yoshiichi(id:27210), Izayohi(id:13095), Commonsenses(id:11185), Tribot(id:186681), マクガイア(id:33346), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=276574&action=history
+    attribution: 'copyright (c) 2010 Yoshiichi(id:27210), Izayohi(id:13095), Commonsenses(id:11185), Tribot(id:186681), マクガイア(id:33346), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ba3e44f89a94529b70480cfabbc75533
+      translationID: tr_9684502a2348c3a931798a22fe83f321
 - sentence: "田舎は何かと不便ですが、田舎ならではの良さもたくさんあります。"
   translations:
     en: "The countryside is inconvenient, but it has many advantages that you will find nowhere else."

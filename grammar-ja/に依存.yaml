@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1371
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 特定の宗教に依存しない葬儀もある。
+  translations:
+    en: Some funeral ceremonies are independent of any specific religion.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00890
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '156'
+      url: https://ja.wikipedia.org/w/index.php?curid=59604
+      publishedText: 特定の宗教に依存しない葬儀もある。
+      publishedTextSHA256: a325a3f065e39334162680328ae29db09eed20ea06d80b64824cfb65ed000373
+    translation:
+      language: en
+      sentenceID: '156'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Some funeral ceremonies are independent of any specific religion.
+      publishedTextSHA256: f60205cc6a42fcc6ad68cd31fe7a2a98c90b3a12f4e99606b5d6fa828b4df326
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00890.xml
+      sha256: d39318f8ae430c2f9cf186ecfb4523e1e8da3586b64169277b5c902a92c7a234
+      title: 葬儀
+      pageID: '59604'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_2241
+      copyright: copyright (c) 2010 Okamich(id:9088), Los688(id:12316), Gardous gardous(id:247480), 経済準学士(id:22656), Eskimbot(id:29676), Goldwin510(id:64857), Lupinoid(id:68), ZERBERUS(id:127104), Ultratomio(id:1090), Mishika(id:276), Greenland4(id:114494), Opponent(id:720), らりた(id:1327), Sato1976(id:54455), Shinku(id:22505), Danielokoshi(id:286307), 名無し(id:7386), Point136(id:211299), LR(id:9218), Blackrussian(id:52007), KERO-G(id:65282), ベル太郎(id:266366), Bergmann(id:85282), H.tanaka2(id:153471), Stanislaus(id:1806), Hideki1976(id:106957), MIO(id:31681), Snowy(id:4029), ZZZ(id:9462), ちた(id:164387), DIGITAL(id:14621), Setomanko(id:3051), BodhisattvaBot(id:185411), Tietew(id:4054), SuisuiBot(id:10165), 海衛士(id:19229), Ribbon(id:172), 西＠東(id:32113), You-kan(id:33117), けんち(id:5147), NDR(id:5500), Riden(id:27573), JAnDbot(id:66507), Dyansevastian3rd(id:164757), Kstigarbha(id:13376), MIsogi(id:20599), KOOL(id:9429), Seacat(id:132659), Aerith(id:46393), Jjw(id:130696), Tantant(id:7195), Kliment.A.K.(id:161714), タビックスJapan(id:52714), 宇都宮(id:133287), Akiyoshi's Room(id:146283), Su-no-G(id:52744), 嫦娥(id:81469), サニードレッシング(id:15736), Gakuinryou(id:9665), Nevylax(id:38464), Ryoichi Iwamoto(id:218009), Nimnim(id:110756), くっちゃめ(id:86793), Loveless(id:129239), Tomika(id:43050), OAS(id:30639), Aska27(id:9690), Cy21(id:101160), Namazu-tron(id:135120), Peek-poke(id:68004), KokoBot(id:22097), Izayohi(id:13095), クロウ(id:21337), Chi-Ham(id:143515), MKT(id:6704), Dome2000(id:15142), LaaknorBot(id:220851), 後藤充(id:65170), Yrogetac(id:87379), 文姫(id:66661), 夢の散歩(id:214093), 竃馬(id:102733), Totomatomato(id:52410), ABnormal(id:254617), Mochi(id:9489), Fromm(id:71291), Fievarsty(id:201483), Modoruseki(id:20630), LeonardoRob0t(id:25875), FelMen(id:126004), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=59604&action=history
+    attribution: 'copyright (c) 2010 Okamich(id:9088), Los688(id:12316), Gardous gardous(id:247480), 経済準学士(id:22656), Eskimbot(id:29676), Goldwin510(id:64857), Lupinoid(id:68), ZERBERUS(id:127104), Ultratomio(id:1090), Mishika(id:276), Greenland4(id:114494), Opponent(id:720), らりた(id:1327), Sato1976(id:54455), Shinku(id:22505), Danielokoshi(id:286307), 名無し(id:7386), Point136(id:211299), LR(id:9218), Blackrussian(id:52007), KERO-G(id:65282), ベル太郎(id:266366), Bergmann(id:85282), H.tanaka2(id:153471), Stanislaus(id:1806), Hideki1976(id:106957), MIO(id:31681), Snowy(id:4029), ZZZ(id:9462), ちた(id:164387), DIGITAL(id:14621), Setomanko(id:3051), BodhisattvaBot(id:185411), Tietew(id:4054), SuisuiBot(id:10165), 海衛士(id:19229), Ribbon(id:172), 西＠東(id:32113), You-kan(id:33117), けんち(id:5147), NDR(id:5500), Riden(id:27573), JAnDbot(id:66507), Dyansevastian3rd(id:164757), Kstigarbha(id:13376), MIsogi(id:20599), KOOL(id:9429), Seacat(id:132659), Aerith(id:46393), Jjw(id:130696), Tantant(id:7195), Kliment.A.K.(id:161714), タビックスJapan(id:52714), 宇都宮(id:133287), Akiyoshi''s Room(id:146283), Su-no-G(id:52744), 嫦娥(id:81469), サニードレッシング(id:15736), Gakuinryou(id:9665), Nevylax(id:38464), Ryoichi Iwamoto(id:218009), Nimnim(id:110756), くっちゃめ(id:86793), Loveless(id:129239), Tomika(id:43050), OAS(id:30639), Aska27(id:9690), Cy21(id:101160), Namazu-tron(id:135120), Peek-poke(id:68004), KokoBot(id:22097), Izayohi(id:13095), クロウ(id:21337), Chi-Ham(id:143515), MKT(id:6704), Dome2000(id:15142), LaaknorBot(id:220851), 後藤充(id:65170), Yrogetac(id:87379), 文姫(id:66661), 夢の散歩(id:214093), 竃馬(id:102733), Totomatomato(id:52410), ABnormal(id:254617), Mochi(id:9489), Fromm(id:71291), Fievarsty(id:201483), Modoruseki(id:20630), LeonardoRob0t(id:25875), FelMen(id:126004), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_52fbb552a438eff1e593b8dd3eef11b1
+      translationID: tr_ccbc3b36012752b46829bc08a1a30a16
 - sentence: "その国の経済は、農業に依存している。"
   translations:
     en: "The country's economy depends on agriculture."

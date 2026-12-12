@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.500
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 後宇多の死去が同年6月であるから、まるで父の死を待っていたかのようなタイミングである。
+  translations:
+    en: The death of Gouda was in June 1324, so the timing was as if he had waited for his father's death.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00034
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '94'
+      url: https://ja.wikipedia.org/w/index.php?curid=96112
+      publishedText: 後宇多の死去が同年6月であるから、まるで父の死を待っていたかのようなタイミングである。
+      publishedTextSHA256: d1ebbd3115557468f31039551fccbc5cc0951657e0e4e8b4790fe08e11fde3bb
+    translation:
+      language: en
+      sentenceID: '94'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The death of Gouda was in June 1324, so the timing was as if he had waited for his father's death.
+      publishedTextSHA256: 1cfc48f7d894a7a88aaeec3d582cf21b0b95b97a06e8d1ddd349d4350637718f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00034.xml
+      sha256: 537f5b6f57da70be08200c2cfcced56010ed0b7889435f27ab3347392ff3ebfe
+      title: 両統迭立
+      pageID: '96112'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: NH_5649
+      copyright: copyright (c) 2010 でここ(id:9565), ロリ(id:613), Nidarin(id:6420), 経済準学士(id:22656), MIsogi(id:20599), Law soma(id:45202), 水野白楓(id:22811), PATMAN(id:145791), VoidAimai(id:212464), 難民(id:4644), 武蔵野武蔵(id:7343), Shimoxx(id:9332), Komatta(id:52309), 伏儀(id:142093), 呆庵入道(id:74721), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=96112&action=history
+    attribution: 'copyright (c) 2010 でここ(id:9565), ロリ(id:613), Nidarin(id:6420), 経済準学士(id:22656), MIsogi(id:20599), Law soma(id:45202), 水野白楓(id:22811), PATMAN(id:145791), VoidAimai(id:212464), 難民(id:4644), 武蔵野武蔵(id:7343), Shimoxx(id:9332), Komatta(id:52309), 伏儀(id:142093), 呆庵入道(id:74721), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bc73415131ff5f28df90bd1fe109b362
+      translationID: tr_600934e1c885582d1404a2c17bca138e
 - sentence: "まるでなんでも知っているような口ぶりだね。"
   translations:
     en: "You talk as if you knew everything."

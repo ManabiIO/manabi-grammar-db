@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.297
 ruleVersion: 16
 examples: []
 exampleSentences:
+- sentence: 事実とすれば、もっとも古い物語に関する記述である。
+  translations:
+    en: If it is true, the essay would be the oldest account concerning the tale.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00025
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '16'
+      url: https://ja.wikipedia.org/w/index.php?curid=121966
+      publishedText: 事実とすれば、もっとも古い物語に関する記述である。
+      publishedTextSHA256: fef96d13a30c56010fd158ae20dede47f2f93bf65ccd78faa668ae0c57f9b89b
+    translation:
+      language: en
+      sentenceID: '16'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: If it is true, the essay would be the oldest account concerning the tale.
+      publishedTextSHA256: d17ec8a541eb5187fa4b8208d46a32333736bbbd4a5ceb1bbc08398011290745
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00025.xml
+      sha256: 53c10e54215f7f42143c60399592d30869346b71f8269e0feec03deb917c6f46
+      title: 保元物語
+      pageID: '121966'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Ktmchi(id:113301), Zerozeros(id:189962), NDR(id:5500), Kiev(id:13022), 白文鳥(id:103465), Yuming(id:17854), DorganBot(id:149946), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=121966&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Ktmchi(id:113301), Zerozeros(id:189962), NDR(id:5500), Kiev(id:13022), 白文鳥(id:103465), Yuming(id:17854), DorganBot(id:149946), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b9c7a437e7b04a4aca71c2f381afdf90
+      translationID: tr_e0144ecb4f6d25d1ff73f6ff1be89c4d
 - sentence: "付き合うとしたらトムとジョンどっちがいい？"
   translations:
     en: "Who would you rather go out with, Tom or John?"

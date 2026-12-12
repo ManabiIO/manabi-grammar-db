@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1272
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 菟が教えられた通りにすると、体は元通りに直った。
+  translations:
+    en: When the hare did as he was told his body recovered.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00584
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=118308
+      publishedText: 菟が教えられた通りにすると、体は元通りに直った。
+      publishedTextSHA256: e9e47ffd2ab8bd8ced5252ef2ba77f37b8b3d77448957aaca45b01b704792ff5
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: When the hare did as he was told his body recovered.
+      publishedTextSHA256: a668f7fc0822fe1d04ed80aa1166dcd23908baaa14665a6830f10fec2f923d83
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00584.xml
+      sha256: 7ed40e6b86d093c904af14b2353f5ff747897a7051b5db8c4c10398a60c13c33
+      title: 因幡の白兎
+      pageID: '118308'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 RIG(id:144233), Izayohi(id:13095), S.babylonica(id:147412), 全力連盟(id:258265), Nnh(id:474), SAIZI(id:212819), 掘っ立て(id:102774), Charenji(id:7908), Akane700(id:156616), Robun(id:248156), Huemat(id:19503), 無頼王(id:120889), Tatsundo h(id:238777), XOP(id:42473), Greenland4(id:114494), Rusk(id:9895), Imog(id:110565), 玄史生(id:43670), Sionnach(id:21673), 廬舎那憂(id:168188), Acurawiki(id:21087), アスタロト(id:81932), 5816K(id:102574), 化野(id:138125), Shimoxx(id:9332), 仕事中の(id:268471), Akimoto(id:6951), NDR(id:5500), Lemon(id:11234), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=118308&action=history
+    attribution: 'copyright (c) 2010 RIG(id:144233), Izayohi(id:13095), S.babylonica(id:147412), 全力連盟(id:258265), Nnh(id:474), SAIZI(id:212819), 掘っ立て(id:102774), Charenji(id:7908), Akane700(id:156616), Robun(id:248156), Huemat(id:19503), 無頼王(id:120889), Tatsundo h(id:238777), XOP(id:42473), Greenland4(id:114494), Rusk(id:9895), Imog(id:110565), 玄史生(id:43670), Sionnach(id:21673), 廬舎那憂(id:168188), Acurawiki(id:21087), アスタロト(id:81932), 5816K(id:102574), 化野(id:138125), Shimoxx(id:9332), 仕事中の(id:268471), Akimoto(id:6951), NDR(id:5500), Lemon(id:11234), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f62b2a795c3c7e38cac65a1e8c95ca45
+      translationID: tr_4228997045d0ca5f833bcab3e99dbaca
 - sentence: "私の言ったとおりにやりなさい。"
   translations:
     en: "Do it the way I told you to."

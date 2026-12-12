@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.854
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 性格はやや小心者だったらしい。
+  translations:
+    en: It appears he was rather timid.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01542
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=1725396
+      publishedText: 性格はやや小心者だったらしい。
+      publishedTextSHA256: a94c72a2c31ef039a73c20ce0b39f6a39e1de002378095da4ca933b0bde10441
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It appears he was rather timid.
+      publishedTextSHA256: dee5e5887884c3d7c16bd0bc08909b124f9c1a9c3f6b9f87e3c12b25c7099baa
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01542.xml
+      sha256: 7573aa1089884a5df3df409526b508ae47f3538335f69e9a4982d6dbc5deb89e
+      title: 藤原親孝
+      pageID: '1725396'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RH_6217
+      copyright: copyright (c) 2010 Snap55(id:89773), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1725396&action=history
+    attribution: 'copyright (c) 2010 Snap55(id:89773), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d216dc70e5322280d1521b4ff36d1534
+      translationID: tr_868c6586d47e9b0c31c07454c39050f1
 - sentence: "彼はそれを知らなかったらしい。"
   translations:
     en: "He seems not to have known it."
