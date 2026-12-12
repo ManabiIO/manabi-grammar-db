@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1678
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 彼の子供の扱い方ときたらひどいものだ。
+  translations:
+    en: It's a crime the way he treats his children.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '117211'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/117211
+      publishedText: 彼の子供の扱い方ときたらひどいものだ。
+      publishedTextSHA256: da5cfb6eabc0abcd653b445a17c1cc9373e0ac1536e1442c0d00dcc02b79b9f5
+    translation:
+      language: en
+      sentenceID: '286454'
+      currentOwner: CS
+      url: https://tatoeba.org/en/sentences/show/286454
+      publishedText: It's a crime the way he treats his children.
+      publishedTextSHA256: 7e0e6183248b90e479fb177d9fc76fc10c086a4420076fff9cae04e942fdb2e8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000086.jsonl
+      line: 38
+      occurrenceID: sent_d7a44aa1cfc07df26a86b50c22cf9784
+      translationID: tr_37604992ffea9f2f72b2064c7bb756a8

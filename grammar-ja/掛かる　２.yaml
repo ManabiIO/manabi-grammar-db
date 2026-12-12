@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1665
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: その犬は、知らない人に吠えかかる。
+  translations:
+    en: That dog barks at strangers.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9435578'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/9435578
+      publishedText: その犬は、知らない人に吠えかかる。
+      publishedTextSHA256: 574383b3e5c5e8e2b2464759e136382db59c8daa00b067d95064d6a421e1d57b
+    translation:
+      language: en
+      sentenceID: '9443769'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/9443769
+      publishedText: That dog barks at strangers.
+      publishedTextSHA256: 893917fe671f0f1cc65dd442c3482bc5e426c18c3cf572614e0431b37260acfb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000395.jsonl
+      line: 310
+      occurrenceID: sent_f679aa5b7891daa7e4c6399680795ad7
+      translationID: tr_e73e6174c74c3f8ca2a6ca740ee03855

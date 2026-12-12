@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.237
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 俺が買った日本の高性能炊飯器は、マジで高いだけのことはある。
+  translations:
+    en: The Japanese high tech rice cooker that I bought is really worth every penny.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '11605339'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/11605339
+      publishedText: 俺が買った日本の高性能炊飯器は、マジで高いだけのことはある。
+      publishedTextSHA256: 25b091718c74b6acb697d30768afce019d334b6644fa538a835dd22938b0120b
+    translation:
+      language: en
+      sentenceID: '3076630'
+      currentOwner: Hybrid
+      url: https://tatoeba.org/en/sentences/show/3076630
+      publishedText: The Japanese high tech rice cooker that I bought is really worth every penny.
+      publishedTextSHA256: 9900bbd30eee0c681eb34120d050ea08a34ac725725fffba7f2e35639fa871e0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000466.jsonl
+      line: 202
+      occurrenceID: sent_84d738149c259b534d4c813777f4c124
+      translationID: tr_2f6fdf520cda08580f1665ff9e0fff7e

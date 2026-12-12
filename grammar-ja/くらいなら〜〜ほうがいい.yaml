@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1211
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: バスを待つくらいなら、歩いた方がいいよ。
+  translations:
+    en: I'd rather walk than wait for a bus.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9962575'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/9962575
+      publishedText: バスを待つくらいなら、歩いた方がいいよ。
+      publishedTextSHA256: 7a7f9cd99d4532352263b328c83f9ea464cf6d6e4ccf53e8ddf4d2ac0bb00448
+    translation:
+      language: en
+      sentenceID: '35249'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/35249
+      publishedText: I'd rather walk than wait for a bus.
+      publishedTextSHA256: 965d4431adba5fd04e825bb9c9f6e2a600fe8738d7021a243341c9cb7451930f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000407.jsonl
+      line: 344
+      occurrenceID: sent_c455ff4562c835903dff057cd010ad69
+      translationID: tr_f6a5fceb26aa01e331125e166e98961d

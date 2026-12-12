@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1543
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 彼は何でもないようなことで怒り出すきらいがある。
+  translations:
+    en: He tends to get upset over nothing.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '869788'
+      currentOwner: thyc244
+      url: https://tatoeba.org/en/sentences/show/869788
+      publishedText: 彼は何でもないようなことで怒り出すきらいがある。
+      publishedTextSHA256: 6d079c3c7570138886c990ea54dff46201477a37d346222b4b5b687d7f12cc10
+    translation:
+      language: en
+      sentenceID: '430020'
+      currentOwner: witbrock
+      url: https://tatoeba.org/en/sentences/show/430020
+      publishedText: He tends to get upset over nothing.
+      publishedTextSHA256: a2f28368256058b46e8a051f1730cb04f5325117c9439f21123414047172830c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000303.jsonl
+      line: 454
+      occurrenceID: sent_1f1661b5a67b50fe5cf2210cd710bb86
+      translationID: tr_b09f3459a594d29d77ad453011ffc4bb

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1605
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 昨日あった老人が言うにはゴキブリは食べられるし味もそう悪くないとか。
+  translations:
+    en: According to the old man I met yesterday, cockroaches can be eaten and don't taste all that bad.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '997173'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/997173
+      publishedText: 昨日あった老人が言うにはゴキブリは食べられるし味もそう悪くないとか。
+      publishedTextSHA256: 0c1268d093150a52139a541ca00989282b4237ba842b1339fc43d6f3aa98a990
+    translation:
+      language: en
+      sentenceID: '953081'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/953081
+      publishedText: According to the old man I met yesterday, cockroaches can be eaten and don't taste all that bad.
+      publishedTextSHA256: e38fecc3fec42420895f42594ff1a2544008aef1890b036df3aad32b0f2ff04b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000307.jsonl
+      line: 86
+      occurrenceID: sent_ea9fc1f96111c0c94240e4f6debddb5d
+      translationID: tr_d55cdd370b57841e95bc3dbe0a3c7936
