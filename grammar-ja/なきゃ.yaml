@@ -2,6 +2,36 @@ ruleID: grammar.ja.nakya.negative-conditional
 ruleVersion: 1
 examples: []
 exampleSentences:
+- sentence: やらなきゃ勝てっこないよ。
+  translations:
+    en: You can't win if you don't try.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9938114'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/9938114
+      publishedText: やらなきゃ勝てっこないよ。
+      publishedTextSHA256: 462151ac47ce9c9b5431e1d358d9b4a0e82d84cd3f27a9311dfad0145de1ef4b
+    translation:
+      language: en
+      sentenceID: '9938027'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/9938027
+      publishedText: You can't win if you don't try.
+      publishedTextSHA256: fec3d76fe841b03e3a3c8ede054084ff7978c88fc871de80929cf867d6cb4692
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000406.jsonl
+      line: 393
+      occurrenceID: sent_454ad3ddc0c5dae267e844227734b4de
+      translationID: tr_3d3c4e88be267d8b64a18c42b6cde7b6
 - sentence: "追試を受けなきゃならないんだ。"
   translations:
     en: "I've got to take a make-up test."
