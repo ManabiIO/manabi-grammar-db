@@ -1,6 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1226
 ruleVersion: 3
 examples: []
+alternativeForms:
+- いかんにかかわらず
 exampleSentences:
 - sentence: 天候のいかんにかかわらず駅へ迎えに参ります。
   translations:
@@ -32,3 +34,7 @@ exampleSentences:
       line: 348
       occurrenceID: sent_938a9e2363bb18f1911024b87ca8fb9a
       translationID: tr_013a55b95e155099becde8cb1c3ec8a9
+  illustratedVariant:
+    form: いかんにかかわらず
+    guideURLs:
+    - https://nihongokyoshi-net.com/2019/07/03/jlptn1-grammar-ikannikakawarazu/
