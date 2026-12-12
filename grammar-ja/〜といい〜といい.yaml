@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1751
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 先に上洛を促していることといい、秀吉への奏者を務めていることといい、利家は伊達氏との外交についても担当していた様子である（伊達家文書）。
+  translations:
+    en: Considering that Toshiie once urged Masamune to come to the capital (Kyoto), and that he served as a soja (person in charge of informing a shogun or daimyo of the name of visitors to the residence before the meeting) to Hideyoshi, Toshiie seemed to be in charge of diplomacy with the date clan (the documents of the Date family).
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02533
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '83'
+      url: https://ja.wikipedia.org/w/index.php?curid=55334
+      publishedText: 先に上洛を促していることといい、秀吉への奏者を務めていることといい、利家は伊達氏との外交についても担当していた様子である（伊達家文書）。
+      publishedTextSHA256: 81e4a5ce40671c219282c0d6be2fe41961d5c2e6bac2e2672d1af8af795e2f0d
+    translation:
+      language: en
+      sentenceID: '83'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Considering that Toshiie once urged Masamune to come to the capital (Kyoto), and that he served as a soja (person in charge of informing a shogun or daimyo of the name of visitors to the residence before the meeting) to Hideyoshi, Toshiie seemed to be in charge of diplomacy with the date clan (the documents of the Date family).
+      publishedTextSHA256: 18b4a94a1d3bae99caf7913c64a0efc691b833071446910f774e6614aace4258
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02533.xml
+      sha256: 6377c29426cfc39d1e238c69851c6d8cc0c6dabbcca76056673b1835d68a2415
+      title: 前田利家
+      pageID: '55334'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SN_5119
+      copyright: copyright (c) 2010 いいすく(id:136753), Los688(id:12316), POPPE(id:36219), Dummyoscar(id:26399), T@ka(id:12814), Mutemode(id:15199), Nnh(id:474), 畳ゴリラ(id:147208), ブレイズマン(id:183852), Arpeggio(id:9385), MURMUR4040(id:27173), でここ(id:9565), らりた(id:1327), Midsky(id:98306), Michey.M(id:906), 紗羅 憐霞(id:170382), A-Taul(id:41790), Kanoe(id:17203), Point136(id:211299), Shimoxx(id:9332), Yasm(id:66127), Yas(id:739), Kiyoshinaka(id:105037), Maakun(id:16735), STB-1(id:8775), Kouko0515(id:100370), 辻博喜(id:100707), シェーラ(id:17988), 谷英樹(id:173520), Calvero(id:38360), V-ＳＳＫ(id:29127), Mnd(id:15140), Carbuncle(id:346), たね(id:10372), Azirosas(id:143367), 茂雄(id:53805), GoGoDoll(id:131511), Project(id:11782), 松茸(id:27535), Yumetop(id:206765), STBot(id:137943), ZZZ(id:9462), KOGARASI(id:201883), 小者(id:172526), 地理さん(id:106627), Kagetudo(id:163875), Miketsukunibito(id:10208), 海衛士(id:19229), KSKS(id:97637), Bigben(id:1039), Jmho(id:10472), 立志堂(id:132177), Tiu(id:9523), BOTarate(id:185620), キッシュ(id:78933), 檀(id:211389), Kstigarbha(id:13376), Tom-spring(id:42457), Sheepech(id:111676), Faso(id:11300), タロイモ(id:106582), 武蔵野武蔵(id:7343), Kumatora(id:16941), 味っ子(id:17086), マリアヤ(id:245178), Gnsin(id:12351), 百人(id:16483), Aizawa1(id:45968), シテヤバスター(id:118807), Ponta2(id:129030), Azusayumi7(id:21082), Sho-gun(id:74168), Chobot(id:20846), Loveless(id:129239), こぶまき(id:38278), 越中掾(id:149423), KASAGI(id:24405), 富樫仁(TOGASHI Jin)(id:53524), 三浦大輔(id:93377), YUu.yi(id:198043), 蚯蚓(id:254651), Aboshi(id:9318), Kamitani(id:30757), 新茶(id:157775), おっとー(id:73395), 鶴見元昭(id:15014), 竃馬(id:102733), 巴投(id:181114), Nalc(id:139567), Akimoto(id:6951), 中二病の端くれ(id:137185), Being123(id:152903), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=55334&action=history
+    attribution: 'copyright (c) 2010 いいすく(id:136753), Los688(id:12316), POPPE(id:36219), Dummyoscar(id:26399), T@ka(id:12814), Mutemode(id:15199), Nnh(id:474), 畳ゴリラ(id:147208), ブレイズマン(id:183852), Arpeggio(id:9385), MURMUR4040(id:27173), でここ(id:9565), らりた(id:1327), Midsky(id:98306), Michey.M(id:906), 紗羅 憐霞(id:170382), A-Taul(id:41790), Kanoe(id:17203), Point136(id:211299), Shimoxx(id:9332), Yasm(id:66127), Yas(id:739), Kiyoshinaka(id:105037), Maakun(id:16735), STB-1(id:8775), Kouko0515(id:100370), 辻博喜(id:100707), シェーラ(id:17988), 谷英樹(id:173520), Calvero(id:38360), V-ＳＳＫ(id:29127), Mnd(id:15140), Carbuncle(id:346), たね(id:10372), Azirosas(id:143367), 茂雄(id:53805), GoGoDoll(id:131511), Project(id:11782), 松茸(id:27535), Yumetop(id:206765), STBot(id:137943), ZZZ(id:9462), KOGARASI(id:201883), 小者(id:172526), 地理さん(id:106627), Kagetudo(id:163875), Miketsukunibito(id:10208), 海衛士(id:19229), KSKS(id:97637), Bigben(id:1039), Jmho(id:10472), 立志堂(id:132177), Tiu(id:9523), BOTarate(id:185620), キッシュ(id:78933), 檀(id:211389), Kstigarbha(id:13376), Tom-spring(id:42457), Sheepech(id:111676), Faso(id:11300), タロイモ(id:106582), 武蔵野武蔵(id:7343), Kumatora(id:16941), 味っ子(id:17086), マリアヤ(id:245178), Gnsin(id:12351), 百人(id:16483), Aizawa1(id:45968), シテヤバスター(id:118807), Ponta2(id:129030), Azusayumi7(id:21082), Sho-gun(id:74168), Chobot(id:20846), Loveless(id:129239), こぶまき(id:38278), 越中掾(id:149423), KASAGI(id:24405), 富樫仁(TOGASHI Jin)(id:53524), 三浦大輔(id:93377), YUu.yi(id:198043), 蚯蚓(id:254651), Aboshi(id:9318), Kamitani(id:30757), 新茶(id:157775), おっとー(id:73395), 鶴見元昭(id:15014), 竃馬(id:102733), 巴投(id:181114), Nalc(id:139567), Akimoto(id:6951), 中二病の端くれ(id:137185), Being123(id:152903), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3af263275bcef02822923563fe7df605
+      translationID: tr_84286293bce80ddd70e774bcedef51ad

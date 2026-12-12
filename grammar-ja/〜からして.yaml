@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1566
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: その発生時期からして不明であり、西山松之助によればこれが芸事に応用されるようになるのは江戸時代初期からとされている。
+  translations:
+    en: It is unclear when the kanewari measurement system originated; according to Matsunosuke NISHIYAMA, it was first applied to accomplishments in the early Edo period.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01164
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '29'
+      url: https://ja.wikipedia.org/w/index.php?curid=374490
+      publishedText: その発生時期からして不明であり、西山松之助によればこれが芸事に応用されるようになるのは江戸時代初期からとされている。
+      publishedTextSHA256: a4cd819537221667c5f33bca62ba767225361c0e597027fe3449a683b70881e8
+    translation:
+      language: en
+      sentenceID: '29'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is unclear when the kanewari measurement system originated; according to Matsunosuke NISHIYAMA, it was first applied to accomplishments in the early Edo period.
+      publishedTextSHA256: 7d88d6442b873f0738233d93bc4b1f885256e889843d7c19ccd2606b2f05898d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01164.xml
+      sha256: 385bda2124f2fbf505a8d97fd6f4e8b2f3578d7db412cc34212cb8c811fd094d
+      title: 南方録
+      pageID: '374490'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EY_5289
+      copyright: copyright (c) 2010 ZassouTori(id:136771), Court(id:154202), 瑞雲(id:27410), Urania(id:7213), 水野白楓(id:22811), Joe519(id:60307), Nighthawks(id:36125), 仰天(id:33369), こぶまき(id:38278), ФК Партизан(id:81003), 建長(id:119884), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=374490&action=history
+    attribution: 'copyright (c) 2010 ZassouTori(id:136771), Court(id:154202), 瑞雲(id:27410), Urania(id:7213), 水野白楓(id:22811), Joe519(id:60307), Nighthawks(id:36125), 仰天(id:33369), こぶまき(id:38278), ФК Партизан(id:81003), 建長(id:119884), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a3061bb2995c5c8358a831d475d14b50
+      translationID: tr_ed6c02e3f3b753fadf93beec63f184de

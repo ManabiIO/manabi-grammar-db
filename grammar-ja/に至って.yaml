@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1288
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: ここに至って、勝元と宗全の武力衝突は避けられないものとなった。
+  translations:
+    en: At this point, armed conflicts between Katsumoto and Sozen were inevitable.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00051
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '27'
+      url: https://ja.wikipedia.org/w/index.php?curid=36919
+      publishedText: ここに至って、勝元と宗全の武力衝突は避けられないものとなった。
+      publishedTextSHA256: 9be7c842b461eec2b9db821b2811543d83b65d4c049c680b99af320935765a85
+    translation:
+      language: en
+      sentenceID: '27'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: At this point, armed conflicts between Katsumoto and Sozen were inevitable.
+      publishedTextSHA256: 003de9240e2670b3d6b4e2bfe5a5422611d46eb34ed349b88f3d98a329763b3d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00051.xml
+      sha256: 594efa53702aa82924ab963d42066d24074cb85be7fbd648ef372e33482a6414
+      title: 細川勝元
+      pageID: '36919'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 Flamelai(id:34490), ドルチェット(id:46458), Ittyon(id:1348), 松茸(id:27535), Cprobot(id:97843), 水野白楓(id:22811), Eskimbot(id:29676), Doskoi 8(id:1070), Daranome(id:1429), Aibot(id:104981), 武蔵野武蔵(id:7343), ブレイズマン(id:183852), Jazzy(id:3202), Kamitani(id:30757), でここ(id:9565), Tanuki Z(id:612), Pixeltoo(id:16181), Azusayumi7(id:21082), Kangoshiyouichi(id:100531), A-Taul(id:41790), 海衛士(id:19229), Yas(id:739), ５１６(id:45205), Kouko0515(id:100370), Louperibot(id:128971), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=36919&action=history
+    attribution: 'copyright (c) 2010 Flamelai(id:34490), ドルチェット(id:46458), Ittyon(id:1348), 松茸(id:27535), Cprobot(id:97843), 水野白楓(id:22811), Eskimbot(id:29676), Doskoi 8(id:1070), Daranome(id:1429), Aibot(id:104981), 武蔵野武蔵(id:7343), ブレイズマン(id:183852), Jazzy(id:3202), Kamitani(id:30757), でここ(id:9565), Tanuki Z(id:612), Pixeltoo(id:16181), Azusayumi7(id:21082), Kangoshiyouichi(id:100531), A-Taul(id:41790), 海衛士(id:19229), Yas(id:739), ５１６(id:45205), Kouko0515(id:100370), Louperibot(id:128971), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_69e26d3a8244df8865b95f8b80e769d2
+      translationID: tr_6c178855063702d413c58eaf91d8d6d8

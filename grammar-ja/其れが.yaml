@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1488
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: それが、どういったわけか造立計画はとりやめとなり、天平17年（745年）、聖武天皇は恭仁京からの遷都を発表（とはいえ、この当時は、ほとんど紫香楽宮で行政が行われていたのであるが）、都を平城京へ復することとなった。
+  translations:
+    en: However, for some reason, the construction plan was cancelled, and in 745 Emperor Shomu announced the transfer of the capital from Kuni-kyo back to Heijo-kyo (although at that time most of the administrative affairs were conducted at the Shigaraki no Miya Palace).
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01833
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '68'
+      url: https://ja.wikipedia.org/w/index.php?curid=1478408
+      publishedText: それが、どういったわけか造立計画はとりやめとなり、天平17年（745年）、聖武天皇は恭仁京からの遷都を発表（とはいえ、この当時は、ほとんど紫香楽宮で行政が行われていたのであるが）、都を平城京へ復することとなった。
+      publishedTextSHA256: 33b8190a68bc085e6a4d998204ce267f822f46932edcd7b3db109c6ae6234f3a
+    translation:
+      language: en
+      sentenceID: '68'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, for some reason, the construction plan was cancelled, and in 745 Emperor Shomu announced the transfer of the capital from Kuni-kyo back to Heijo-kyo (although at that time most of the administrative affairs were conducted at the Shigaraki no Miya Palace).
+      publishedTextSHA256: 8a7f379c5de85ca880d583efb214cea3f4d30364be0df44e5466deb80c5ed9bb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01833.xml
+      sha256: a966170400f5736fffbf6b9ee9f0e7cdf2c95929b3dcb23808e732f23be7bc1e
+      title: 東大寺の歴史
+      pageID: '1478408'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MY_6634
+      copyright: copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218), クモハモハ大王(id:185685), ブレイズマン(id:183852), 江口磐世☆(id:168037), Lobbyonce(id:195963), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1478408&action=history
+    attribution: 'copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218), クモハモハ大王(id:185685), ブレイズマン(id:183852), 江口磐世☆(id:168037), Lobbyonce(id:195963), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_202f4eb1e8112c98731bba22de59125f
+      translationID: tr_bbe096d451989cef75149e64730760c8

@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1235
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: しかし、どのように使われたにせよ、本丸防衛が目的であった。
+  translations:
+    en: Regardless of their usage, however, their purpose was to defend the honmaru.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00229
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '57'
+      url: https://ja.wikipedia.org/w/index.php?curid=530331
+      publishedText: しかし、どのように使われたにせよ、本丸防衛が目的であった。
+      publishedTextSHA256: ed6b73f3899ee924fbc25df22f17b850efa6cb2680a5f56c19fd3cb03d46fa7b
+    translation:
+      language: en
+      sentenceID: '57'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Regardless of their usage, however, their purpose was to defend the honmaru.
+      publishedTextSHA256: 508d7e6213c135ca3cb06fb3042f74db7f37b6cb5ee92b7f2f2a240da0a75500
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00229.xml
+      sha256: 917ab8279e11d93ecdfde3d7624cd40417ecb039ef181a6f34c8dc225f3045e9
+      title: 曲輪
+      pageID: '530331'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MT_1923
+      copyright: copyright (c) 2010 BoB774(id:148281), Kazov(id:9237), Fuji-77(id:22233), カテゴリ整理専用(id:146185), こおりやんま(id:108912), HI(id:72996), BitBucket(id:30999), ブレイズマン(id:183852), 柑橘類(id:112137), Greenland4(id:114494), ムカイ(id:72972), Jyo81(id:180101), 燈之守刹那(id:44249), Kyube(id:9866), うぃき野郎(id:53567), Qje(id:160294), Noveltyghost(id:219014), Miyakemasaru(id:236167), 弥(id:61590), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=530331&action=history
+    attribution: 'copyright (c) 2010 BoB774(id:148281), Kazov(id:9237), Fuji-77(id:22233), カテゴリ整理専用(id:146185), こおりやんま(id:108912), HI(id:72996), BitBucket(id:30999), ブレイズマン(id:183852), 柑橘類(id:112137), Greenland4(id:114494), ムカイ(id:72972), Jyo81(id:180101), 燈之守刹那(id:44249), Kyube(id:9866), うぃき野郎(id:53567), Qje(id:160294), Noveltyghost(id:219014), Miyakemasaru(id:236167), 弥(id:61590), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_65260f7cbf8d88fea43a786f880b37ba
+      translationID: tr_fdcf6afde713cf8e80fd00ecd8c8d2a5

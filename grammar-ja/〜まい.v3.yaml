@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.475
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: ところが、断固としてこれを許すまいとしたのが株持ち酒屋たちであった。
+  translations:
+    en: Kabumochi breweries, however, rose up against this situation in a determined manner.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01373
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '120'
+      url: https://ja.wikipedia.org/w/index.php?curid=430671
+      publishedText: ところが、断固としてこれを許すまいとしたのが株持ち酒屋たちであった。
+      publishedTextSHA256: 65df601f4cd7aef060071819041c67b7fca73fe1cfd454a4f61c2f7b9b5b7da3
+    translation:
+      language: en
+      sentenceID: '120'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kabumochi breweries, however, rose up against this situation in a determined manner.
+      publishedTextSHA256: 833e0e19ea01f67391dee14fe2f02898d9e8c8d148c8d5159b91d57eeb8d57f1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01373.xml
+      sha256: 868d8bbbdaa94ee276ba2111e14b2430a2b51a9803ee5c37b16ea905420d30b4
+      title: 酒株
+      pageID: '430671'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KM_6394
+      copyright: copyright (c) 2010 Mobnoboka(id:35218), Koon16000(id:43615), 経済準学士(id:22656), 水野白楓(id:22811), IwaimBot(id:190695), BitBucket(id:30999), 梅澤 威志(id:17353), Nerimaman(id:61206), 青山コロハ(id:118527), Ispar(id:66258), Fwng3431(id:31854), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=430671&action=history
+    attribution: 'copyright (c) 2010 Mobnoboka(id:35218), Koon16000(id:43615), 経済準学士(id:22656), 水野白楓(id:22811), IwaimBot(id:190695), BitBucket(id:30999), 梅澤 威志(id:17353), Nerimaman(id:61206), 青山コロハ(id:118527), Ispar(id:66258), Fwng3431(id:31854), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dfa9ff1f4b59996c4c2bca3fe8ba341e
+      translationID: tr_9defc6447aa107fd50f101c41914fd2c

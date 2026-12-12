@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1785
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: このような時流を見る目の無さに基づく失敗が多い。
+  translations:
+    en: These, as well as many of his blunders, are attributable to a lack of insight into the currents of the time.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00101
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '72'
+      url: https://ja.wikipedia.org/w/index.php?curid=63585
+      publishedText: このような時流を見る目の無さに基づく失敗が多い。
+      publishedTextSHA256: c9daf6a0992dcf8f394f0970eac836abb6069858556fb481f91976654569517e
+    translation:
+      language: en
+      sentenceID: '72'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: These, as well as many of his blunders, are attributable to a lack of insight into the currents of the time.
+      publishedTextSHA256: bd1ff8020895d963559a496d9ede7c59e0d004ec6550b68090f609c22d5c3aee
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00101.xml
+      sha256: 6c8c6eb5ed9c772e95ae981dea368db1725622a035465165e81fcf201c2e76ab
+      title: 織田信雄
+      pageID: '63585'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: AI_2407
+      copyright: copyright (c) 2010 Northdown(id:13275), ドルチェット(id:46458), Aotake(id:34929), 鹿両性証明(id:71252), Kotoito(id:21045), 鞆(id:61733), 相模守信久(id:189309), ひろっきー(id:87284), Natunohi(id:6550), 墓石と鉄塔(id:18104), Jinnsg(id:43599), A6M4(id:14155), Goki(id:7107), A-Taul(id:41790), Nevylax(id:38464), 白夜(id:93867), Dagon sato(id:12438), 麦塚ほとり(id:54917), Auxgllot(id:110551), Maakun(id:16735), Kouko0515(id:100370), KASAGI(id:24405), Chao35(id:34986), Calvero(id:38360), M-sho-gun(id:88956), Izayohi(id:13095), Lombroso(id:20212), 松茸(id:27535), Nasukarasuyama(id:108967), 小者(id:172526), VolkovBot(id:105371), Tietew(id:4054), Kangoshiyouichi(id:100531), 海衛士(id:19229), Kuma83(id:31177), オナガドリ(id:15179), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=63585&action=history
+    attribution: 'copyright (c) 2010 Northdown(id:13275), ドルチェット(id:46458), Aotake(id:34929), 鹿両性証明(id:71252), Kotoito(id:21045), 鞆(id:61733), 相模守信久(id:189309), ひろっきー(id:87284), Natunohi(id:6550), 墓石と鉄塔(id:18104), Jinnsg(id:43599), A6M4(id:14155), Goki(id:7107), A-Taul(id:41790), Nevylax(id:38464), 白夜(id:93867), Dagon sato(id:12438), 麦塚ほとり(id:54917), Auxgllot(id:110551), Maakun(id:16735), Kouko0515(id:100370), KASAGI(id:24405), Chao35(id:34986), Calvero(id:38360), M-sho-gun(id:88956), Izayohi(id:13095), Lombroso(id:20212), 松茸(id:27535), Nasukarasuyama(id:108967), 小者(id:172526), VolkovBot(id:105371), Tietew(id:4054), Kangoshiyouichi(id:100531), 海衛士(id:19229), Kuma83(id:31177), オナガドリ(id:15179), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a06ec1bf70cd92f8ff679132476ee6a7
+      translationID: tr_bf15b13c7d63132f76004d95bb2bdf31

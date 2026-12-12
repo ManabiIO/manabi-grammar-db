@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.496
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: それは頼朝が清和源氏の中で嫡流であったかというよりも、東国武士を臣下としてきた河内源氏の遺産と、平家に不満のあった東国武士との政治的利害関係があればこそである。
+  translations:
+    en: The reason for this was, rather than the fact that Yoritomo was a direct descendant of the Minamoto clan among Seiwa Genji, that he had the legacy of Kawachi Genji whose vassals were warriors of the eastern provinces and that there were political stakes among the warriors of the eastern provinces who were dissatisfied with the Taira family.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01668
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '27'
+      url: https://ja.wikipedia.org/w/index.php?curid=114868
+      publishedText: それは頼朝が清和源氏の中で嫡流であったかというよりも、東国武士を臣下としてきた河内源氏の遺産と、平家に不満のあった東国武士との政治的利害関係があればこそである。
+      publishedTextSHA256: b0463484e8936e160f346c71f5ca6ee622d1ed3dcc49256f1dd9627b60f237d2
+    translation:
+      language: en
+      sentenceID: '27'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The reason for this was, rather than the fact that Yoritomo was a direct descendant of the Minamoto clan among Seiwa Genji, that he had the legacy of Kawachi Genji whose vassals were warriors of the eastern provinces and that there were political stakes among the warriors of the eastern provinces who were dissatisfied with the Taira family.
+      publishedTextSHA256: c361411a076379160f6a6f05d4fe061d49bd2c70ccacc69b1932e8bbc371ebd8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01668.xml
+      sha256: 42ab3ee206880e8089eda97d5aadb728d287ccb1c8d7a6f465ecd2f726b20cb1
+      title: 源氏嫡流
+      pageID: '114868'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 Gimbrow(id:65660), Izayohi(id:13095), Himazin(id:22034), Yanahan(id:2437), Yhiroyuki(id:84500), シティ(id:62266), 沢田(id:40580), Robert De Smith(id:28533), Sandglass(id:20488), Kamitani(id:30757), １３２人目(id:18687), Amler(id:101250), NPD(id:58640), 海衛士(id:19229), NDR(id:5500), Junger(id:10282), ASAMA501(id:91947), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=114868&action=history
+    attribution: 'copyright (c) 2010 Gimbrow(id:65660), Izayohi(id:13095), Himazin(id:22034), Yanahan(id:2437), Yhiroyuki(id:84500), シティ(id:62266), 沢田(id:40580), Robert De Smith(id:28533), Sandglass(id:20488), Kamitani(id:30757), １３２人目(id:18687), Amler(id:101250), NPD(id:58640), 海衛士(id:19229), NDR(id:5500), Junger(id:10282), ASAMA501(id:91947), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1361df9115fe10a6bae8be386ea9da03
+      translationID: tr_ad5a2c6c3919c20a2209ed80ca3e3685

@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1647
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 同年8月15日の鈴木内閣総辞職時には緊急時のこととて重臣会議は招集されず、連合国軍最高司令官総司令部の進駐によって重臣会議の権限は消滅したとされる。
+  translations:
+    en: On August 15th of the same year, at the time of the entire SUZUKI Cabinet resignation, a senior statesmen's conference was not held because it was considered an emergency, and it is assumed the occupation by the General Headquarters of the Allied Powers (GHQ) ceased the authority of senior statesmen's conferences.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01218
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=279190
+      publishedText: 同年8月15日の鈴木内閣総辞職時には緊急時のこととて重臣会議は招集されず、連合国軍最高司令官総司令部の進駐によって重臣会議の権限は消滅したとされる。
+      publishedTextSHA256: 3e9f46f5b63cc2a5bd2424f07f83046654f83d972e4ab3238e988bbf72b9ce95
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: On August 15th of the same year, at the time of the entire SUZUKI Cabinet resignation, a senior statesmen's conference was not held because it was considered an emergency, and it is assumed the occupation by the General Headquarters of the Allied Powers (GHQ) ceased the authority of senior statesmen's conferences.
+      publishedTextSHA256: d5a06850cf101d6175f264a184984e76496ebfed11f4089962179dec23929a56
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01218.xml
+      sha256: ae87e799de26b02f74c3f84888456554a2a9d8632c5bcd59627c94aebf4d8157
+      title: 重臣会議
+      pageID: '279190'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KA_6676
+      copyright: copyright (c) 2010 Kurz(id:1601), Point136(id:211299), 伏儀(id:142093), Clarin(id:60278), BAKU(id:55205), Bokka7568(id:275377), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=279190&action=history
+    attribution: 'copyright (c) 2010 Kurz(id:1601), Point136(id:211299), 伏儀(id:142093), Clarin(id:60278), BAKU(id:55205), Bokka7568(id:275377), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e98f5a4243fadb17d92710ed11ab1966
+      translationID: tr_ce1f264601f7c2157bfbfbf4a013f42f

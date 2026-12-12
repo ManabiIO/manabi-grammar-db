@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1512
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 薫は後見として彼女のために尽くすが、それがかえって匂宮に疑われる始末であった。
+  translations:
+    en: Although Kaoru serves her as a guardian, he ends up being distrusted by Niou Miya.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00050
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '291'
+      url: https://ja.wikipedia.org/w/index.php?curid=260594
+      publishedText: 薫は後見として彼女のために尽くすが、それがかえって匂宮に疑われる始末であった。
+      publishedTextSHA256: 9b51723c3dba90621ba29b92572d3aa9ec7375f42f0b6ca48b637625b1987f1d
+    translation:
+      language: en
+      sentenceID: '291'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Although Kaoru serves her as a guardian, he ends up being distrusted by Niou Miya.
+      publishedTextSHA256: 62ae09990b8e7f88cde72bf72ca50bce8e96591dda966e26ff8984a86751d6e4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00050.xml
+      sha256: f3d8c4a6018eb3da798c3f30210b537334438c8971adf49188a5c0efe058ceec
+      title: 源氏物語各帖のあらすじ
+      pageID: '260594'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Camelia(id:112815), Spirituelle(id:654), 釣ちごちゅが(id:22605), Masyu(id:31065), Maxima m(id:28947), Aphaia(id:3132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=260594&action=history
+    attribution: 'copyright (c) 2010 Camelia(id:112815), Spirituelle(id:654), 釣ちごちゅが(id:22605), Masyu(id:31065), Maxima m(id:28947), Aphaia(id:3132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_33567d116d94631917eac90bc74c6e07
+      translationID: tr_a4bfc8f38e7c08ce6e0a56b0efc35c3d
