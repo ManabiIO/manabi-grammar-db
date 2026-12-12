@@ -2,14 +2,13 @@
 
 import argparse
 from collections import defaultdict
-from contextlib import closing
-import hashlib
 import json
 from pathlib import Path
 import sqlite3
 import unicodedata
 
 from content import ROOT, collect_rows, load_registry
+from pinned_takoboto import open_pinned_takoboto, takoboto_source
 
 
 def overlap_key(sentence):
@@ -20,17 +19,7 @@ def overlap_key(sentence):
 
 
 def read_archive_examples(path, expected_sha256):
-    path = path.resolve()
-    if not path.is_file():
-        raise ValueError(f"{path}: expected a local copy of the pinned Takoboto grammar.sqlite")
-    with path.open("rb") as archive:
-        actual_sha256 = hashlib.file_digest(archive, "sha256").hexdigest()
-    if actual_sha256 != expected_sha256:
-        raise ValueError(f"{path}: SHA-256 mismatch for the pinned Takoboto grammar.sqlite")
-
-    # Inspect only the verified database file, without journal or WAL sidecars.
-    uri = f"{path.as_uri()}?mode=ro&immutable=1"
-    with closing(sqlite3.connect(uri, uri=True)) as archive:
+    with open_pinned_takoboto(path, expected_sha256) as archive:
         return archive.execute(
             "SELECT entry_id, source_id, japanese FROM examples "
             "ORDER BY entry_id, source_id, japanese"
@@ -66,10 +55,7 @@ def find_overlaps(rows, archive_examples):
 
 def audit_example_overlap(path, root=ROOT):
     registry = load_registry(root / "references/registry.json")
-    takoboto = next((source for source in registry["sources"] if source["id"] == "takoboto"), None)
-    if takoboto is None:
-        raise ValueError("The reference registry has no Takoboto grammar.sqlite SHA-256 pin")
-    pin = takoboto["release"]["assets"]["grammar.sqlite"]
+    pin = takoboto_source(registry)["release"]["assets"]["grammar.sqlite"]
     archive_examples = read_archive_examples(path, pin)
     return {"matches": find_overlaps(collect_rows(root, registry=registry), archive_examples)}
 

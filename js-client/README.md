@@ -34,6 +34,7 @@ If you already have the SQLite file loaded as a `Uint8Array`, call `ManabiGramma
 - `all(): Array<Row>` – return every grammar row. `Row` includes `targetLanguage`, `headword`, `variant`, and parsed JSON `data`.
 - `get(targetLanguage: string, headword: string, variant = 1): Row | null` – fetch a single row.
 - `getByRuleID(ruleID: string): Row | null` – resolve a grammar match's explanation by stable identity. Uses a bound indexed query; rejects ambiguous IDs in older catalogs. Use the same catalog snapshot as the matcher and verify `data.ruleVersion`.
+- `getRelatedEntries(ruleID: string): RelationshipGraph | RelationshipTarget[]` – get the directed JGram targets for a rule. Targets are deduplicated by source reference ID and retain their original relationship positions. The result carries source attribution, license, entry link, archive tag, commit, and pinned archive SHA-256. Snapshots that predate the relationship table or have no targets return an empty array.
 - `search(predicate: (row) => boolean): Array<Row>` – filter rows using a callback.
 - `close(): void` – dispose of the connection and its WASM database buffer; repeated calls are safe. Queries after close throw.
 
@@ -76,3 +77,11 @@ No persistent VFS is installed. For future editable/offline dictionary storage, 
 Build the client before testing: `mise run build-db` from the database repository builds the distribution, generates the snapshot, and runs client tests. `mise run client-build` only rebuilds the client.
 
 Public grammar SQLite snapshots contain explanation content and reference bindings only. Matching definitions are a separate private build input. The generic read-only client does not install or execute them.
+
+The default public database also exposes the directed JGram relationship graph in
+`grammar_relationships`. It stores reference and rule identities, all 788 source
+positions, and archive attribution metadata; it does not copy source prose into
+the relationship table. `getRelatedEntries(ruleID)` returns an `origin`, a
+`source` record with the CC BY-SA 2.0 license and pinned release details, and a
+`targets` array. Each target includes its reference ID, current rule ID and
+version, Takoboto entry URL, and the positions where it appeared in the archive.

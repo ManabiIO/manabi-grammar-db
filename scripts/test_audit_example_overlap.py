@@ -91,7 +91,7 @@ class ExampleOverlapAuditTests(unittest.TestCase):
     def test_missing_and_mismatched_archives_fail_before_sqlite_connects(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         path = root / "grammar.sqlite"
-        with patch("audit_example_overlap.sqlite3.connect") as connect:
+        with patch("pinned_takoboto.sqlite3.connect") as connect:
             with self.assertRaisesRegex(ValueError, "expected a local copy"):
                 read_archive_examples(path, "0" * 64)
             path.write_bytes(b"synthetic incorrect archive")

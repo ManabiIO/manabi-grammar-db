@@ -14,6 +14,16 @@ const SELECT_ONE = `
     LIMIT 1
 `;
 
+const SELECT_RELATIONSHIPS = `
+    SELECT originReferenceID, originRuleID, originRuleVersion,
+           targetReferenceID, targetRuleID, targetRuleVersion, position,
+           sourceID, sourceName, attribution, licenseID, licenseURL, sourceURL,
+           attributionURL, archiveTag, archiveCommit, archiveSHA256, archiveURL
+    FROM grammar_relationships
+    WHERE originRuleID = ?
+    ORDER BY position, targetReferenceID
+`;
+
 function parseRow(row) {
     const [targetLanguage, headword, variant, data] = row;
     return { targetLanguage, headword, variant, data: JSON.parse(data) };
@@ -78,6 +88,44 @@ export class ManabiGrammarDbClient {
             const entry = parseRow(stmt.get([]));
             if (stmt.step()) throw new Error('Ambiguous grammar rule identity');
             return entry;
+        } finally { stmt.finalize(); }
+    }
+
+    getRelatedEntries(ruleID) {
+        if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
+        let stmt;
+        try {
+            stmt = this.#requireDb().prepare(SELECT_RELATIONSHIPS);
+        } catch (error) {
+            // Older snapshots predate the additive graph table.
+            if (/no such table: grammar_relationships/i.test(error.message)) return [];
+            throw error;
+        }
+        try {
+            stmt.bind([ruleID]);
+            const targets = new Map();
+            let origin = null;
+            let source = null;
+            while (stmt.step()) {
+                const [originReferenceID, originRuleID, originRuleVersion,
+                    targetReferenceID, targetRuleID, targetRuleVersion, position,
+                    sourceID, sourceName, attribution, licenseID, licenseURL, sourceURL,
+                    attributionURL, archiveTag, archiveCommit, archiveSHA256, archiveURL] = stmt.get([]);
+                origin ??= { referenceID: originReferenceID, ruleID: originRuleID, ruleVersion: originRuleVersion };
+                source ??= {
+                    id: sourceID, name: sourceName, attribution, licenseID, licenseURL,
+                    attributionURL, archive: { tag: archiveTag, commit: archiveCommit,
+                        sha256: archiveSHA256, url: archiveURL }
+                };
+                let target = targets.get(targetReferenceID);
+                if (!target) {
+                    target = { referenceID: targetReferenceID, ruleID: targetRuleID,
+                        ruleVersion: targetRuleVersion, sourceURL, positions: [] };
+                    targets.set(targetReferenceID, target);
+                }
+                target.positions.push(position);
+            }
+            return origin ? { origin, source, targets: [...targets.values()] } : [];
         } finally { stmt.finalize(); }
     }
 

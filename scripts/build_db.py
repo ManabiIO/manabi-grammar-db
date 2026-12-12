@@ -9,7 +9,8 @@ import shutil
 import tempfile
 import uuid
 
-from content import ROOT as DBROOT, collect_rows as load_rows
+from content import ROOT as DBROOT, collect_public_rows as load_rows
+from grammar_relationships import normalize_relationships
 from schema_contract import check_row_schema
 
 SCHEMAS = DBROOT / "schemas"
@@ -26,7 +27,9 @@ def collect_rows() -> list[tuple[str, str, int, dict]]:
         raise SystemExit(str(error)) from error
 
 
-def create_database(rows: list[tuple[str, str, int, dict]]) -> None:
+def create_database(
+    rows: list[tuple[str, str, int, dict]], relationships: list[dict] | None = None
+) -> None:
     for _, _, _, data in rows:
         if {"pattern", "compiledPattern", "authoringPattern", "analysisStatus", "analysisSuppression", "testData"} & data.keys():
             raise ValueError("Public content database cannot contain private matching fields")
@@ -66,6 +69,41 @@ def create_database(rows: list[tuple[str, str, int, dict]]) -> None:
             ],
         )
         connection.execute("CREATE UNIQUE INDEX grammar_rule_id ON grammar(json_extract(data, '$.ruleID'))")
+        connection.execute("""CREATE TABLE grammar_relationships (
+            originReferenceID TEXT NOT NULL,
+            originRuleID TEXT NOT NULL,
+            originRuleVersion INTEGER NOT NULL,
+            targetReferenceID TEXT NOT NULL,
+            targetRuleID TEXT NOT NULL,
+            targetRuleVersion INTEGER NOT NULL,
+            position INTEGER NOT NULL CHECK (position >= 0),
+            sourceID TEXT NOT NULL,
+            sourceName TEXT NOT NULL,
+            attribution TEXT NOT NULL,
+            licenseID TEXT NOT NULL,
+            licenseURL TEXT NOT NULL,
+            sourceURL TEXT NOT NULL,
+            attributionURL TEXT NOT NULL,
+            archiveTag TEXT NOT NULL,
+            archiveCommit TEXT NOT NULL,
+            archiveSHA256 TEXT NOT NULL,
+            archiveURL TEXT NOT NULL,
+            PRIMARY KEY (originReferenceID, position)
+        ) STRICT, WITHOUT ROWID""")
+        connection.execute(
+            "CREATE INDEX grammar_relationships_origin_rule ON grammar_relationships(originRuleID, position)"
+        )
+        relationship_fields = (
+            "originReferenceID", "originRuleID", "originRuleVersion", "targetReferenceID",
+            "targetRuleID", "targetRuleVersion", "position", "sourceID", "sourceName",
+            "attribution", "licenseID", "licenseURL", "sourceURL", "attributionURL",
+            "archiveTag", "archiveCommit", "archiveSHA256", "archiveURL",
+        )
+        connection.executemany(
+            f"INSERT INTO grammar_relationships ({', '.join(relationship_fields)}) VALUES "
+            f"({', '.join('?' for _ in relationship_fields)})",
+            [tuple(link[field] for field in relationship_fields) for link in relationships or ()],
+        )
         # Additive, normalized read surfaces; legacy JSON/Swift clients still
         # read exactly the same grammar table. No duplicated authored bodies.
         connection.execute("""CREATE VIEW grammar_explanations AS
@@ -79,7 +117,9 @@ def create_database(rows: list[tuple[str, str, int, dict]]) -> None:
                    json_extract(g.data, '$.ruleID') AS ruleID,
                    CAST(example.key AS INTEGER) AS exampleIndex,
                    json_extract(example.value, '$.sentence') AS sentence,
-                   translation.key AS contentLocale, translation.value AS translation
+                   translation.key AS contentLocale, translation.value AS translation,
+                   json_extract(example.value, '$.translationOrigin') AS translationOrigin,
+                   json_extract(example.value, '$.provenance') AS provenance
             FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example,
                  json_each(example.value, '$.translations') AS translation""")
         connection.execute("""CREATE VIEW grammar_reference_bindings AS
@@ -135,7 +175,11 @@ def main() -> int:
     if not JS_CLIENT_ZIP.is_file():
         raise SystemExit("JS client bundle missing. Run 'mise run client-build' before rebuilding the database.")
     rows = collect_rows()
-    create_database(rows)
+    registry = json.loads((DBROOT / "references/registry.json").read_text(encoding="utf-8"))
+    relationships = normalize_relationships(
+        DBROOT / "references/jgram-relationships.json", registry, rows
+    )
+    create_database(rows, relationships)
     copy_schemas()
     copy_js_client_bundle()
     registry = DBROOT / "references/registry.json"
