@@ -8333,6 +8333,379 @@
           1
         ]
       }
+    },
+    {
+      "id": "wiktionary:ja-aru-advance-preparation",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ある — preparation with てある",
+      "aliases": [
+        "ある"
+      ],
+      "pageID": 5994,
+      "pageTitle": "ある",
+      "revision": 93764155,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "8aff92449626796df8af3d30b4739bf9cd89ff82f17e8574a335f9cb0db8de7c",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Verb"
+        ],
+        "definitionPath": [
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-da-copula",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "だ — copula",
+      "aliases": [
+        "だ"
+      ],
+      "pageID": 8839,
+      "pageTitle": "だ",
+      "revision": 60390861,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "06a1c2fc2cec0e725f592f6c6b564ddf126c0c328a167fff01541721ebfb9a7a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Verb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-i-familiar-sentence-ending",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "い — familiar forms かい and だい",
+      "aliases": [
+        "い"
+      ],
+      "pageID": 44773,
+      "pageTitle": "い",
+      "revision": 95447694,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "17dc0ae5e7d94aec384e35fbbf17dd00ceef927037d9f14439a2eae8f309f2e4",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-ippou-tendency",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "一方 — continuing tendency",
+      "aliases": [
+        "一方"
+      ],
+      "pageID": 214532,
+      "pageTitle": "一方",
+      "revision": 96029336,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "72fee50081a0b4bbccf7064eafbee49a3801661c7d2393dbc64d06b6ed551f16",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Noun"
+        ],
+        "definitionPath": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-iru-habitual",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "いる — habitual ている",
+      "aliases": [
+        "いる"
+      ],
+      "pageID": 227219,
+      "pageTitle": "いる",
+      "revision": 92256599,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "63f66074bc4ffa7606efb3b72185b40ede16e3ce260c7cb770aa32981e18829c",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Verb"
+        ],
+        "definitionPath": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-iru-resultative",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "いる — resultative ている",
+      "aliases": [
+        "いる"
+      ],
+      "pageID": 227219,
+      "pageTitle": "いる",
+      "revision": 92256599,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "63f66074bc4ffa7606efb3b72185b40ede16e3ce260c7cb770aa32981e18829c",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Verb"
+        ],
+        "definitionPath": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-koso-emphasis",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "こそ — emphatic particle",
+      "aliases": [
+        "こそ"
+      ],
+      "pageID": 268688,
+      "pageTitle": "こそ",
+      "revision": 57971998,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "2a43f8c58f4005f38b262d28b266351f9f0eb08134d719bddfabc0d7b0751b18",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-naa-reflection",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "なぁ — sentence-final なあ",
+      "aliases": [
+        "なぁ"
+      ],
+      "pageID": 272552,
+      "pageTitle": "なぁ",
+      "revision": 82274085,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "e3fc6a29865b1145e05ce6b03547896c70db66aadee62adc869b2108ac43aca2",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-no-modifier",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "の — noun modifier",
+      "aliases": [
+        "の"
+      ],
+      "pageID": 44790,
+      "pageTitle": "の",
+      "revision": 96029087,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "c58f97061eda13ab6add149ffd8473b2220d3bc12731df8aa328967f1553b24e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-noda-question",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "のだ — explanatory questions",
+      "aliases": [
+        "のだ"
+      ],
+      "pageID": 5184779,
+      "pageTitle": "のだ",
+      "revision": 81845149,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "6a51e08136704f53a9349aef9829e9b002c21df1245861f802ef3e617444ed1b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Phrase"
+        ],
+        "definitionPath": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-rareru-honorific",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "られる — light honorific suffix",
+      "aliases": [
+        "られる"
+      ],
+      "pageID": 1037453,
+      "pageTitle": "られる",
+      "revision": 87238111,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "94c94ee26047059dfee183e96e87424259cc6d5d1f25febbf8d391cbd36b681a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-rareru-passive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "られる — passive suffix",
+      "aliases": [
+        "られる"
+      ],
+      "pageID": 1037453,
+      "pageTitle": "られる",
+      "revision": 87238111,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "94c94ee26047059dfee183e96e87424259cc6d5d1f25febbf8d391cbd36b681a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-rareru-spontaneous",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "られる — spontaneous suffix",
+      "aliases": [
+        "られる"
+      ],
+      "pageID": 1037453,
+      "pageTitle": "られる",
+      "revision": 87238111,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "94c94ee26047059dfee183e96e87424259cc6d5d1f25febbf8d391cbd36b681a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tarou-past-conjecture",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "たろう — past conjectural ending",
+      "aliases": [
+        "たろう"
+      ],
+      "pageID": 2916340,
+      "pageTitle": "たろう",
+      "revision": 95985074,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "3a5c70f6f0e7a535ccd4a82d177bfc9161182f6d6a549b6f1cfb4c88c265d431",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tteba-emphasis",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ってば — sentence-final emphasis",
+      "aliases": [
+        "ってば"
+      ],
+      "pageID": 6498740,
+      "pageTitle": "ってば",
+      "revision": 75120680,
+      "reviewedAt": "2026-12-11",
+      "wikitextSHA256": "7928af33bc407e47f6a8897bc01c87dcf973e0b6e99a0f09a6b58d1c7fb9d931",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
     }
   ],
   "bindings": [
@@ -8359,7 +8732,9 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:783"
+        "takoboto:783",
+        "wiktionary:ja-iru-habitual",
+        "wiktionary:ja-iru-resultative"
       ]
     },
     {
@@ -8599,7 +8974,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:220"
+        "takoboto:220",
+        "wiktionary:ja-ippou-tendency"
       ]
     },
     {
@@ -8671,7 +9047,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:253"
+        "takoboto:253",
+        "wiktionary:ja-koso-emphasis"
       ]
     },
     {
@@ -8904,7 +9281,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:397",
-        "wiktionary:ja-noda-explanatory"
+        "wiktionary:ja-noda-explanatory",
+        "wiktionary:ja-noda-question"
       ]
     },
     {
@@ -9336,7 +9714,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:568"
+        "takoboto:568",
+        "wiktionary:ja-da-copula"
       ]
     },
     {
@@ -9345,7 +9724,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:574",
-        "wiktionary:ja-no-genitive"
+        "wiktionary:ja-no-genitive",
+        "wiktionary:ja-no-modifier"
       ]
     },
     {
@@ -9546,7 +9926,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:652"
+        "takoboto:652",
+        "wiktionary:ja-naa-reflection"
       ]
     },
     {
@@ -9722,7 +10103,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:714"
+        "takoboto:714",
+        "wiktionary:ja-i-familiar-sentence-ending"
       ]
     },
     {
@@ -10014,7 +10396,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:784",
-        "wiktionary:ja-tearu-result-state"
+        "wiktionary:ja-tearu-result-state",
+        "wiktionary:ja-aru-advance-preparation"
       ]
     },
     {
@@ -11880,7 +12263,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1516"
+        "takoboto:1516",
+        "wiktionary:ja-tteba-emphasis"
       ]
     },
     {
@@ -12000,7 +12384,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1541"
+        "takoboto:1541",
+        "wiktionary:ja-koso-emphasis"
       ]
     },
     {
@@ -13345,7 +13730,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1773"
+        "takoboto:1773",
+        "wiktionary:ja-i-familiar-sentence-ending"
       ]
     },
     {
@@ -13418,7 +13804,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1784"
+        "takoboto:1784",
+        "wiktionary:ja-tarou-past-conjecture"
       ]
     },
     {
@@ -13500,7 +13887,10 @@
       "references": [
         "wiktionary:ja-reru-passive",
         "wiktionary:ja-reru-spontaneous",
-        "wiktionary:ja-reru-light-honorific"
+        "wiktionary:ja-reru-light-honorific",
+        "wiktionary:ja-rareru-passive",
+        "wiktionary:ja-rareru-spontaneous",
+        "wiktionary:ja-rareru-honorific"
       ]
     }
   ]

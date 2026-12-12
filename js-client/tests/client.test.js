@@ -92,13 +92,19 @@ describe('ManabiGrammarDbClient', () => {
       id: 'wiktionary', attribution: 'English Wiktionary contributors', modifications: 'Markup removed',
       licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/'
     };
-    const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent('れる');
-    const entries = ['passive', 'spontaneous', 'light-honorific'].map(sense => ({
-      ruleID, ruleVersion: 9, referenceID: 'wiktionary:ja-reru-' + sense, excerpt: sense,
-      targetLanguage: 'ja', contentLanguage: 'en', pageTitle: 'れる', revision: 85814650,
-      sourceURL: base + '&oldid=85814650#Japanese', historyURL: base + '&action=history',
-      wikitextSHA256: 'a'.repeat(64)
-    }));
+    const { data } = client.getByRuleID(ruleID);
+    const ids = data.referenceBindings[0].references.filter(id => id.startsWith('wiktionary:'));
+    expect(ids).toEqual(expect.arrayContaining(['wiktionary:ja-reru-passive', 'wiktionary:ja-rareru-honorific']));
+    const entries = ids.map(referenceID => {
+      const pageTitle = referenceID.includes('-rareru-') ? 'られる' : 'れる';
+      const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(pageTitle);
+      return {
+        ruleID, ruleVersion: data.ruleVersion, referenceID, excerpt: referenceID,
+        targetLanguage: 'ja', contentLanguage: 'en', pageTitle, revision: 123,
+        sourceURL: base + '&oldid=123#Japanese', historyURL: base + '&action=history',
+        wikitextSHA256: 'a'.repeat(64)
+      };
+    });
     const catalog = { schemaVersion: 1, source, entries: [...entries].reverse() };
     const lookup = changes => client.getWiktionaryDefinitions(ruleID, { ...catalog, ...changes });
     expect(lookup({})).toEqual(entries.map(entry => ({ source, entry })));
@@ -106,7 +112,7 @@ describe('ManabiGrammarDbClient', () => {
     expect(() => lookup({ source: { ...source, attribution: '' } })).toThrow('unattributed');
     expect(() => lookup({ entries: entries.slice(1) })).toThrow('Incomplete');
     expect(() => lookup({ entries: [...entries, entries[0]] })).toThrow('duplicate');
-    for (const invalid of [{ ruleVersion: 8 }, { historyURL: '' }, { sourceURL: base },
+    for (const invalid of [{ ruleVersion: data.ruleVersion + 1 }, { historyURL: '' }, { sourceURL: 'https://example.org' },
         { referenceID: 'wiktionary:ja-ga-subject' }, { excerpt: ' ' }]) {
       expect(() => lookup({ entries: [{ ...entries[0], ...invalid }, ...entries.slice(1)] })).toThrow('binding');
     }
