@@ -2,33 +2,63 @@ ruleID: grammar.ja.source.takoboto.933
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "彼は砂糖の代わりにハチミツを使う。"
+- sentence: 手伝ってもらった代わりに彼にテキストブックを３冊あげた。
   translations:
-    en: "He uses honey instead of sugar."
+    en: I gave him three textbooks in exchange for his help.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "107003"
-      currentOwner: "small_snow"
-      url: https://tatoeba.org/en/sentences/show/107003
-      publishedText: "彼は砂糖の代わりにハチミツを使う。"
-      publishedTextSHA256: 5b204f4963048c0d429e71ce57fd950cf2fe2b9491fc5913bc82de913561e3f4
+      sentenceID: '148497'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/148497
+      publishedText: 手伝ってもらった代わりに彼にテキストブックを３冊あげた。
+      publishedTextSHA256: c5ad031db8ff9b56c6acd2f6ccb8ecb7372de83b5a3f45b8b288be9c21446545
     translation:
       language: en
-      sentenceID: "296683"
-      currentOwner: "CH"
-      url: https://tatoeba.org/en/sentences/show/296683
-      publishedText: "He uses honey instead of sugar."
-      publishedTextSHA256: 669ccad71b18c231cafbed1f165cb8b17564bc96206f3a22f5718c34dbb4df36
+      sentenceID: '266063'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/266063
+      publishedText: I gave him three textbooks in exchange for his help.
+      publishedTextSHA256: 23e8e20710d1948c154a89bdd4566ce2f4886a6952c4f519d5e027929e3e5f1f
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000066.jsonl"
-      line: 48
-      occurrenceID: sent_9690bdd8ef90e950c398d3d1aabc7b32
-      translationID: tr_0bb5f783d5ac7943b7c3fd7673ed8345
+      shard: jsonl/ja/tatoeba-ja/000125.jsonl
+      line: 480
+      occurrenceID: sent_62bab34524ee3090436ca0b1ee87f3c2
+      translationID: tr_2554ed36294f6faca25f276a9d169954
+- sentence: 勉強を見てあげる代わりに、ちょっとお願いがあるんだけど。
+  translations:
+    en: In return for helping you with your studies, I'd like to ask a small favor of you.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '83289'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/83289
+      publishedText: 勉強を見てあげる代わりに、ちょっとお願いがあるんだけど。
+      publishedTextSHA256: fe60aef7a6e51607ce8ab78ed0201dadd76ccef0ac379a8503e4857d6e8a1468
+    translation:
+      language: en
+      sentenceID: '320427'
+      currentOwner: papabear
+      url: https://tatoeba.org/en/sentences/show/320427
+      publishedText: In return for helping you with your studies, I'd like to ask a small favor of you.
+      publishedTextSHA256: 43f8e83cd41fec0a9b5b4f6780b9bfe4a62b60c2899ff49d7e981e1ea74de746
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000019.jsonl
+      line: 236
+      occurrenceID: sent_b403b8229bb6620c06cc488cc7d67283
+      translationID: tr_c6b100fbeee6d820ee71f09f6ed60532
