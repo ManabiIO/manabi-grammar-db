@@ -18741,6 +18741,146 @@
       "memberSHA256": "34b5ff26daa13cbe74ef04016a75310756d36e244a4bc2904411e7904bb2dbd0",
       "sense": 1,
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:59409.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 59409,
+      "revisionNumber": 1,
+      "revisionGUID": "84FC020C-A0AB-4E2D-A2EE-13556DE67BC5",
+      "authorID": 18608,
+      "author": "Halfway Dillitante",
+      "bodySHA256": "4d6d2e99021886af1c1be03a563bdad200050c60e1b07deedca4aeea4ac20dd4",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:60789.6",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 60789,
+      "revisionNumber": 6,
+      "revisionGUID": "19506C21-4EBE-42B3-860E-B0E2C077F5D5",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "5d5492941311cc97ff8c1185620fee51dec1f870c85f3a40ef6c70eee8ffeafa",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:61300.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 61300,
+      "revisionNumber": 1,
+      "revisionGUID": "C9F366F4-29FD-4772-A1F0-803BFF538764",
+      "authorID": 9831,
+      "author": "chocolate",
+      "bodySHA256": "1d363fb78cd24e8ba3747c92b0017a8a1dd6a39561fea8ad9ec5f62e5aa7a16c",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:65679.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 65679,
+      "revisionNumber": 2,
+      "revisionGUID": "1BFE77BA-6344-4421-96AC-68DB6ECA7353",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "cd19993f60c3689904483f2c0221e9a28a407347276cc16b5ce561c7a778a0a1",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:68895.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 68895,
+      "revisionNumber": 2,
+      "revisionGUID": "A908BFC0-24C4-4E1D-9140-17F6D57C6E49",
+      "authorID": 33435,
+      "author": "henreetee",
+      "bodySHA256": "587b1d9ef69dba5f4dd8845d32239d297a1740858804539775108088a7599943",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:69025.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 69025,
+      "revisionNumber": 3,
+      "revisionGUID": "D0B6FA64-630B-4E18-A810-033310F18CA2",
+      "authorID": 33435,
+      "author": "henreetee",
+      "bodySHA256": "5db95e64cc8a5e69a9de065c83694362729977bec47c4b2305a390de6ae8cc7e",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:69378.4",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 69378,
+      "revisionNumber": 4,
+      "revisionGUID": "6A05D9D0-C632-4F7D-92A0-642E3B99565A",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "62bb8839e526cef3fb1ee5add3bd5c8de1e3cfc948703954b5f553f99c84e519",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:94287.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 94287,
+      "revisionNumber": 3,
+      "revisionGUID": "932821BF-6AF1-461C-B3D1-ACB4BFD8456B",
+      "authorID": 21657,
+      "author": "Shurim",
+      "bodySHA256": "dcaf9b2f5aa9e5db2355f056703555f59dbd4b4714a969ddf774335f182faa0c",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:77644.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 77644,
+      "revisionNumber": 3,
+      "revisionGUID": "6394E299-EFA1-4A15-8929-3C5FD3B3C7D0",
+      "authorID": 33435,
+      "author": "henreetee",
+      "bodySHA256": "99b821256f5a606ddc82964c85243b2980fc4e0aadee81831da3fb643886ff43",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:95999.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 95999,
+      "revisionNumber": 2,
+      "revisionGUID": "6B920BF1-78AB-469D-895A-2230F1F64D19",
+      "authorID": 43676,
+      "author": "aguijonazo",
+      "bodySHA256": "d2dffd5654c70d32ee2072aec132de22d914c4b0a6fa4c26ede628902858a6f3",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -19093,7 +19233,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:237"
+        "takoboto:237",
+        "jlse:65679.2"
       ]
     },
     {
@@ -19501,7 +19642,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:418",
-        "ninjal:3e654e891e642d0b.1"
+        "ninjal:3e654e891e642d0b.1",
+        "jlse:59409.1"
       ]
     },
     {
@@ -19816,7 +19958,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:540"
+        "takoboto:540",
+        "jlse:95999.2"
       ]
     },
     {
@@ -19871,7 +20014,8 @@
       "references": [
         "takoboto:552",
         "ninjal:444fc8b441f8aa8b.1",
-        "wiktionary:ja-noni-contrast"
+        "wiktionary:ja-noni-contrast",
+        "jlse:94287.3"
       ]
     },
     {
@@ -20387,7 +20531,8 @@
         "ninjal:f54eb1a3c9d50ead.1",
         "ninjal:f54eb1a3c9d50ead.2",
         "ninjal:aa6a269ece89df40.1",
-        "ninjal:aa6a269ece89df40.2"
+        "ninjal:aa6a269ece89df40.2",
+        "jlse:77644.3"
       ]
     },
     {
@@ -20939,7 +21084,8 @@
       "references": [
         "takoboto:879",
         "ninjal:00a0d632926a8b06.1",
-        "ninjal:00a0d632926a8b06.2"
+        "ninjal:00a0d632926a8b06.2",
+        "jlse:69378.4"
       ]
     },
     {
@@ -22006,7 +22152,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1289",
-        "ninjal:c4c48f1a86127d0b.1"
+        "ninjal:c4c48f1a86127d0b.1",
+        "jlse:69025.3"
       ]
     },
     {
@@ -22507,7 +22654,9 @@
         "ninjal:f54eb1a3c9d50ead.1",
         "ninjal:f54eb1a3c9d50ead.2",
         "ninjal:aa6a269ece89df40.1",
-        "ninjal:aa6a269ece89df40.2"
+        "ninjal:aa6a269ece89df40.2",
+        "jlse:68895.2",
+        "jlse:77644.3"
       ]
     },
     {
@@ -22577,7 +22726,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1481",
-        "ninjal:f895d243628cb444.1"
+        "ninjal:f895d243628cb444.1",
+        "jlse:59409.1"
       ]
     },
     {
@@ -22681,7 +22831,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1493",
-        "wiktionary:ja-nanoni"
+        "wiktionary:ja-nanoni",
+        "jlse:94287.3"
       ]
     },
     {
@@ -23519,7 +23670,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1635"
+        "takoboto:1635",
+        "jlse:61300.1"
       ]
     },
     {
@@ -24157,7 +24309,8 @@
       "references": [
         "takoboto:1731",
         "wiktionary:ja-noda-explanatory",
-        "ninjal:7a5a089d7ffbdb63.1"
+        "ninjal:7a5a089d7ffbdb63.1",
+        "jlse:60789.6"
       ]
     },
     {
@@ -24427,7 +24580,8 @@
       "references": [
         "takoboto:1764",
         "ninjal:f097cf8ed326c637.1",
-        "ninjal:4b7ed998ad41ee1e.1"
+        "ninjal:4b7ed998ad41ee1e.1",
+        "jlse:69025.3"
       ]
     },
     {

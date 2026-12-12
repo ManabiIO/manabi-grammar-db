@@ -113,7 +113,7 @@ For an outgoing position, follow each `targetReferenceIDs` item to `references[i
 mise exec -- python scripts/build_jlse_catalog.py --cache .cache/jlse --output /path/to/jlse.json
 ```
 
-The builder uses the Stack Exchange API and supports `--offline` after the first download. The catalog includes four answers by naruto on [と見られる and と思われる](https://japanese.stackexchange.com/a/103714), [において and で](https://japanese.stackexchange.com/a/82209), [もの and もん](https://japanese.stackexchange.com/a/112648) and [ものだ and ことだ](https://japanese.stackexchange.com/a/111903). The builder verifies the answer, author, revision, license and complete HTML digest before selecting the first plain paragraph. Use `getStackExchangeAnswers(ruleID, catalog)` and display the author with profile, answer and revision links, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the source modification notice.
+The builder uses the Stack Exchange API and supports `--offline` after the first download. The catalog includes 14 accepted answers from six contributors. Its 18 placements include comparisons of [一方 and 反面](https://japanese.stackexchange.com/a/59409), [にしては and わりに](https://japanese.stackexchange.com/a/69025) and [のに and けど](https://japanese.stackexchange.com/a/94287). An answer that discusses two points can appear under both, with the same revision and credit. The builder verifies the answer, author, revision, license and complete HTML digest before selecting the first plain paragraph. Use `getStackExchangeAnswers(ruleID, catalog)` and display the author with profile, answer and revision links, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the source modification notice.
 
 ### Cross-checking the client and source catalogs
 
