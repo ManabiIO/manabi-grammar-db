@@ -1,6 +1,6 @@
 # Manabi Grammar DB
 
-The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each variant links to a focused external guide in English or Japanese. Of these entries, 645 also have pinned source bindings. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
+The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each variant links to a focused external guide in English or Japanese. Of these entries, 646 also have pinned source bindings. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
 
 The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text-Archive) preserves the previous mixed-origin snapshot for historical review. Do not use it as a content source.
 
@@ -58,6 +58,18 @@ mise exec -- python scripts/build_wiktionary_catalog.py --cache .cache/wiktionar
 ```
 
 This separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains English definitions of Japanese forms. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. The selector accepts plain definitions and a limited set of inline templates. It preserves usage labels, qualifiers and dates and rejects unsupported markup. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
+
+### NINJAL Japanese usage and comparisons
+
+Download the [26 January 2026 XML release](https://repository.ninjal.ac.jp/record/2000610/files/nihongo_bunkei_database20260126.zip) from the [Nihongo Bunkei Database](https://doi.org/10.15084/0002000610). Prashant Pardeshi and Yuriko Sunakawa edited this work, published by the NINJAL Research Department under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the source header, DOI, [credits](https://repository.ninjal.ac.jp/record/2000610/files/readme.txt), license and modifications with the excerpts.
+
+```sh
+mise exec -- python scripts/build_ninjal_catalog.py /path/to/nihongo_bunkei_database20260126.zip --output /path/to/ninjal.json
+```
+
+The offline builder checks the archive hash before reading XML. It exports 958 senses across 800 headwords and 1,988 formation records. It strips inline reading annotations and omits example sets. The original difficulty field is `sourceLevel`. Its scale is specific to NINJAL. Each reviewed selector identifies an exact filename, member hash and one-based sense number. The English reader binding can lead to Japanese text with `contentLanguage: ja`.
+
+Use `getNinjalSenses(ruleID, catalog)` for the 237 reviewed placements across 208 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. Follow `targetReferenceID` only when present. A label with multiple possible senses or no exact match stays unresolved. The builder treats the two wave dash characters as equivalent for that lookup.
 
 ## Examples and translations
 
@@ -172,9 +184,9 @@ Lint and build use the same strict loader (`scripts/content.py`). It rejects dup
 
 The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
 
-The current adapters support Japanese entries with English explanation text:
-Takoboto/JGram uses CC-BY-SA-2.0, and English Wiktionary uses CC-BY-SA-4.0.
-The registry rejects contradictory language/license metadata; Wiktionary
+The adapters support Japanese entries with English or Japanese explanations.
+Takoboto/JGram uses CC-BY-SA-2.0, English Wiktionary uses CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.
+The registry rejects contradictory language and license metadata. Wiktionary
 selectors must start in the Japanese section. Takoboto titles and aliases are
 checked against the pinned release, so metadata changes cannot silently disappear
 during projection. Adding another source language requires an adapter update.

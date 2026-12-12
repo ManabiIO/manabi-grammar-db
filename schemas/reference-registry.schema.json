@@ -30,7 +30,8 @@
             "type": "string",
             "enum": [
               "takoboto",
-              "wiktionary"
+              "wiktionary",
+              "ninjal"
             ]
           },
           "name": {
@@ -41,7 +42,8 @@
           "licenseID": {
             "enum": [
               "CC-BY-SA-2.0",
-              "CC-BY-SA-4.0"
+              "CC-BY-SA-4.0",
+              "CC-BY-4.0"
             ]
           },
           "licenseURL": {
@@ -122,6 +124,9 @@
               }
             },
             "additionalProperties": false
+          },
+          "archiveSHA256": {
+            "const": "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
           }
         },
         "additionalProperties": false,
@@ -167,6 +172,35 @@
                 "licenseURL": {
                   "const": "https://creativecommons.org/licenses/by-sa/4.0/"
                 }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "ninjal"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "archiveSHA256"
+              ],
+              "properties": {
+                "licenseID": {
+                  "const": "CC-BY-4.0"
+                },
+                "licenseURL": {
+                  "const": "https://creativecommons.org/licenses/by/4.0/"
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "archiveSHA256"
+                ]
               }
             }
           }
@@ -336,6 +370,56 @@
                 "type": "string",
                 "format": "uri",
                 "pattern": "^https://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "sourceID",
+              "targetLanguage",
+              "contentLanguage",
+              "title",
+              "member",
+              "memberSHA256",
+              "sense",
+              "reviewedAt"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^ninjal:[a-f0-9]{16}\\.[1-9][0-9]*$"
+              },
+              "sourceID": {
+                "const": "ninjal"
+              },
+              "targetLanguage": {
+                "const": "ja"
+              },
+              "contentLanguage": {
+                "const": "ja"
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "member": {
+                "type": "string",
+                "pattern": "^[^/\\\\]+\\.xml$"
+              },
+              "memberSHA256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "sense": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reviewedAt": {
+                "type": "string",
+                "format": "date"
               }
             },
             "additionalProperties": false

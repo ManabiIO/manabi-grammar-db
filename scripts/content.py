@@ -357,6 +357,9 @@ def load_registry(path):
             raise ValueError(f"{path}: duplicate/unknown source reference {item['id']}")
         if item["sourceID"] == "takoboto" and item["id"] != f"takoboto:{item['entryID']}":
             raise ValueError(f"{path}: foreign entry ID disagrees with reference ID")
+        if (item["sourceID"] == "ninjal"
+                and item["id"] != f"ninjal:{item['memberSHA256'][:16]}.{item['sense']}"):
+            raise ValueError(f"{path}: NINJAL member or sense disagrees with reference ID")
         references[item["id"]] = item
     for binding in registry["bindings"]:
         key = binding["ruleID"], binding["readerLanguage"]

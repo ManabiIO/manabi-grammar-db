@@ -1,0 +1,124 @@
+"""Build the separate, credited Japanese NINJAL usage and comparison catalog."""
+import argparse
+from collections import defaultdict
+import hashlib
+from io import BytesIO
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
+
+from build_source_catalog import write_catalog
+from content import ROOT, collect_rows, load_registry
+
+ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
+DOI = "https://doi.org/10.15084/0002000610"
+BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
+RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
+
+
+def field(parent, tag):
+    nodes = parent.findall(tag)
+    if len(nodes) != 1 or len(nodes[0]):
+        raise ValueError(f"Expected one plain NINJAL field: {tag}")
+    value = re.sub(r"〓([^〔〓]+)〔[^〕]+〕", r"\1", nodes[0].text or "").strip()
+    if "〓" in value:
+        raise ValueError(f"Unresolved NINJAL reading: {tag}")
+    return value
+
+
+def senses(member, body):
+    entry = ET.fromstring(body)
+    if entry.tag != "Entry" or not entry.findall("Sense"):
+        raise ValueError(f"Missing NINJAL entry: {member}")
+    digest = hashlib.sha256(body).hexdigest()
+    for number, sense in enumerate(entry.findall("Sense"), 1):
+        usage = field(sense, "Usage")
+        if not usage:
+            raise ValueError(f"Empty NINJAL usage: {member}/{number}")
+        yield {
+            "referenceID": f"ninjal:{digest[:16]}.{number}", "member": member,
+            "memberSHA256": digest, "sense": number, "contentLanguage": "ja",
+            "title": field(entry, "SentencePattern"), "reading": field(entry, "Reading"),
+            "generalExplanation": field(entry, "GeneralExplanation"),
+            "category": field(sense, "SenceCategory"), "sourceLevel": field(sense, "Level") or None,
+            "usage": usage, "usageNotes": field(sense, "UsageNotes"), "style": field(sense, "Style"),
+            "commonWords": field(sense, "CommonlyUsedWordsTogether"),
+            "orthography": field(sense, "Orthography"), "alternativeForm": field(sense, "AlternativeForm"),
+            "formations": [field(c, "ConnectionType") for c in sense.findall("Connection")],
+            "relationships": [
+                {"kind": kind, "position": i, "label": label}
+                for tag, kind in RELATIONS.items()
+                for i, label in enumerate(field(sense, tag).split("、")) if label
+            ],
+            "bindings": [],
+        }
+
+
+def resolve_links(entries):
+    # The source uses both wave dashes. Preserve labels, duplicate positions
+    # and ambiguous destinations. Never infer inverses or split paired forms.
+    index = defaultdict(set)
+    for e in entries:
+        for title in (e["title"], e["member"][:-4]):
+            index[title.replace("～", "〜")].add(e["referenceID"])
+    for e in entries:
+        for link in e["relationships"]:
+            matches = index[link["label"].replace("～", "〜")]
+            link["targetReferenceID"] = next(iter(matches)) if len(matches) == 1 else None
+
+
+def bind(entries, registry, rows):
+    by_id = {e["referenceID"]: e for e in entries}
+    if len(by_id) != len(entries):
+        raise ValueError("Duplicate NINJAL sense")
+    refs = {r["id"]: r for r in registry["references"] if r["sourceID"] == "ninjal"}
+    used = set()
+    for language, _, _, data in rows:
+        for binding in data.get("referenceBindings", []):
+            for key in binding["references"]:
+                if key not in refs:
+                    continue
+                ref, entry = refs[key], by_id.get(key)
+                if (not entry or language != "ja" or binding["readerLanguage"] != "en"
+                        or any(ref[k] != entry[k] for k in ("title", "member", "memberSHA256", "sense"))):
+                    raise ValueError(f"NINJAL sense identity mismatch: {key}")
+                entry["bindings"].append({"ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"],
+                                          "reviewedAt": ref["reviewedAt"]})
+                used.add(key)
+    if not used or used != refs.keys():
+        raise ValueError("Every selected NINJAL sense must have a current rule binding")
+
+
+def build_catalog(path, root=ROOT):
+    registry = load_registry(root / "references/registry.json")
+    source = next((s for s in registry["sources"] if s["id"] == "ninjal"), None)
+    if not source or source["licenseID"] != "CC-BY-4.0" or source["archiveSHA256"] != ARCHIVE:
+        raise ValueError("Expected the pinned NINJAL release under CC BY 4.0")
+    with path.open("rb") as file:
+        raw = file.read(2 * 1024 * 1024 + 1)
+    if hashlib.sha256(raw).hexdigest() != ARCHIVE:
+        raise ValueError("NINJAL ZIP SHA-256 mismatch")
+    with ZipFile(BytesIO(raw)) as archive:
+        entries = [e for name in archive.namelist() for e in senses(name, archive.read(name))]
+    resolve_links(entries)
+    bind(entries, registry, collect_rows(root, registry=registry))
+    return {"schemaVersion": 1, "source": {
+        **source, "sourceURL": DOI, "attributionURL": BASE + "readme.txt",
+        "archiveURL": BASE + "nihongo_bunkei_database20260126.zip",
+    }, "entries": entries}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--output", type=Path, required=True, help="new JSON output path")
+    args = parser.parse_args()
+    try:
+        write_catalog(args.output, build_catalog(args.archive))
+    except (OSError, ValueError, ET.ParseError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

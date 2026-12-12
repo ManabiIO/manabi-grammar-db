@@ -148,6 +148,39 @@ export class ManabiGrammarDbClient {
         });
     }
 
+    getNinjalSenses(ruleID, catalog) {
+        const row = this.getByRuleID(ruleID);
+        if (!row) return [];
+        const source = catalog?.source;
+        if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.entries) ||
+            source?.id !== 'ninjal' || source.licenseID !== 'CC-BY-4.0' ||
+            source.licenseURL !== 'https://creativecommons.org/licenses/by/4.0/' ||
+            source.sourceURL !== 'https://doi.org/10.15084/0002000610' ||
+            source.archiveSHA256 !== '21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9' ||
+            !source.attribution?.trim() || !source.modifications?.trim() || !source.attributionURL) {
+            throw new Error('Invalid or unattributed NINJAL catalog');
+        }
+        const ids = (row.data.referenceBindings ?? [])
+            .filter(b => b.ruleVersion === row.data.ruleVersion && b.readerLanguage === 'en')
+            .flatMap(b => b.references.filter(id => id.startsWith('ninjal:')));
+        const matches = new Map();
+        for (const entry of catalog.entries) {
+            for (const binding of entry.bindings) {
+                if (binding.ruleID !== ruleID) continue;
+                if (binding.ruleVersion !== row.data.ruleVersion || !ids.includes(entry.referenceID) ||
+                    matches.has(entry.referenceID) || !entry.usage?.trim() || entry.contentLanguage !== 'ja' ||
+                    !entry.member?.endsWith('.xml') || !/^[a-f0-9]{64}$/.test(entry.memberSHA256) ||
+                    !Number.isSafeInteger(entry.sense) || entry.sense < 1 ||
+                    entry.referenceID !== 'ninjal:' + entry.memberSHA256.slice(0, 16) + '.' + entry.sense) {
+                    throw new Error('Invalid or stale NINJAL binding');
+                }
+                matches.set(entry.referenceID, { source, entry, binding });
+            }
+        }
+        if (matches.size !== ids.length) throw new Error('Incomplete NINJAL bindings');
+        return ids.map(id => matches.get(id));
+    }
+
     // Historical annotations and inline cross-references have separate provenance.
     getJGramHistory(ruleID, catalog) {
         const row = this.getByRuleID(ruleID);
