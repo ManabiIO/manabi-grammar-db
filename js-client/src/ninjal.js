@@ -32,6 +32,21 @@ export function indexNinjalComparisons(entries) {
     function reviewedCandidates(entry, link, review) {
         const label = normalize(link.label);
         switch (review.via) {
+        case 'reciprocalSenses':
+        case 'usageSenses': {
+            const hits = candidatesFor(label);
+            if (hits.length < 2 || hits.some(e => normalize(e.title) !== label)) return [];
+            if (review.via === 'usageSenses') {
+                return entry.usageNotes?.includes('事実でも仮定のことでも') && hits.length === 2 &&
+                    hits[0].category === '条件｜逆接仮定' && hits[1].category === '条件｜逆接確定' ? hits : [];
+            }
+            const origins = candidatesFor(entry.title);
+            if (origins.length !== 1 || origins[0] !== entry) return [];
+            return hits.every(e => e.relationships.some(back =>
+                back.kind === link.kind && back.resolution === 'unique-label' &&
+                normalize(back.label) === normalize(entry.title) && back.targetReferenceID === entry.referenceID))
+                ? hits : [];
+        }
         case 'group': {
             const parts = label.split(/[・　]/);
             const groups = parts.map(part => entries.filter(e => normalize(e.title) === part));
@@ -101,8 +116,9 @@ export function indexNinjalComparisons(entries) {
         }
         if (grouped || form) {
             const review = reviews.forms[key];
-            if (!review || resolution !== 'unmatched' || link.label !== review.label ||
-                grouped !== (review.via === 'group') || link.reviewedVia !== review.via ||
+            const senses = ['reciprocalSenses', 'usageSenses'].includes(review?.via);
+            if (!review || resolution !== (senses ? 'ambiguous' : 'unmatched') || link.label !== review.label ||
+                grouped !== (senses || review.via === 'group') || link.reviewedVia !== review.via ||
                 link.reviewedAt !== reviews.reviewedAt || review.targets.includes(entry.referenceID)) {
                 throw new Error('Unsupported NINJAL form review for ' + key);
             }

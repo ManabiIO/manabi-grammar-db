@@ -122,6 +122,41 @@ it('keeps every destination of a reviewed NINJAL group and verifies label, order
     expect(() => resolve(a, { ...legacy, targetReferenceIDs: ids })).toThrow(/NINJAL/);
 });
 
+it('requires all three independent reverse links for the reviewed ておく senses', () => {
+    const origin = sense('～ないでおく', 'f0ac15340e9004ef');
+    const back = { kind: 'contrasting', label: origin.title, resolution: 'unique-label',
+        targetReferenceID: origin.referenceID };
+    const targets = [1, 2, 3].map(n => ({ ...sense('～ておく', 'bf9a62a489e2f8dc'),
+        sense: n, referenceID: 'ninjal:bf9a62a489e2f8dc.' + n, relationships: [{ ...back }] }));
+    const ids = targets.map(t => t.referenceID);
+    const link = { label: '～ておく', kind: 'contrasting', position: 0, targetReferenceID: null,
+        candidateReferenceIDs: ids, targetReferenceIDs: ids, resolution: 'reviewed-group',
+        reviewedAt: '2026-12-12', reviewedVia: 'reciprocalSenses' };
+    const resolve = indexNinjalComparisons([origin, ...targets]);
+    expect(resolve(origin, link).targets).toEqual(targets);
+    expect(() => resolve(origin, { ...link, targetReferenceIDs: ids.toReversed() })).toThrow(/NINJAL/);
+    targets[2].relationships[0].kind = 'similar';
+    expect(() => resolve(origin, link)).toThrow(/NINJAL/);
+    const older = { ...link, resolution: 'ambiguous' };
+    for (const key of ['reviewedVia', 'reviewedAt', 'targetReferenceIDs']) delete older[key];
+    expect(resolve(origin, older).targets).toEqual([]);
+});
+
+it('requires the usage note and both conditional categories for the たって comparison', () => {
+    const origin = { ...sense('〜たって', '7b5dc5d39209b51b'), usageNotes: '事実でも仮定のことでも' };
+    const first = { ...sense('～ても', 'ddfdad4e5e676d2b'), category: '条件｜逆接仮定' };
+    const second = { ...first, sense: 2, referenceID: 'ninjal:ddfdad4e5e676d2b.2', category: '条件｜逆接確定' };
+    const ids = [first.referenceID, second.referenceID];
+    const link = { label: '〜ても', kind: 'similar', position: 0, targetReferenceID: null,
+        candidateReferenceIDs: ids, targetReferenceIDs: ids, resolution: 'reviewed-group',
+        reviewedAt: '2026-12-12', reviewedVia: 'usageSenses' };
+    const resolve = indexNinjalComparisons([origin, first, second]);
+    expect(resolve(origin, link).targets).toEqual([first, second]);
+    expect(() => resolve({ ...origin, usageNotes: '' }, link)).toThrow(/NINJAL/);
+    second.category = first.category;
+    expect(() => resolve(origin, link)).toThrow(/NINJAL/);
+});
+
 it('requires the figurative みたいだ sense and an independent reverse link to かのようだ', () => {
     const a = { ...sense('～かのようだ', 'e4813dd2db05904b'), category: 'たとえ｜比喩' };
     const back = { label: '〜かのようだ', kind: 'similar', targetReferenceID: a.referenceID, resolution: 'unique-label' };

@@ -115,6 +115,37 @@ class NinjalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(["b", "c"], duplicate=True)
 
+    def test_group_of_senses_requires_complete_publisher_evidence(self):
+        def resolve(via="reciprocalSenses", *, targets=("b", "c"), reverse="similar",
+                    note="事実でも仮定のことでも", category="条件｜逆接確定"):
+            a = dict(self.entry, usageNotes=note, relationships=[dict(kind="similar", position=0, label="～乙")])
+            b = dict(self.entry, referenceID="b", title="～乙", member="～乙.xml", category="条件｜逆接仮定",
+                     relationships=[dict(kind="similar", position=0, label="〜甲")])
+            c = dict(b, referenceID="c", category=category, relationships=[dict(kind=reverse, position=0, label="〜甲")])
+            entries = [a, b, c]
+            resolve_links(entries)
+            key = a["referenceID"] + "/similar/0"
+            review = dict(label="～乙", via=via, targets=list(targets))
+            apply_reviews(entries, dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12",
+                                        targets={}, forms={key: review}))
+            return a["relationships"][0]
+
+        for via in ["reciprocalSenses", "usageSenses"]:
+            link = resolve(via)
+            self.assertEqual(link["resolution"], "reviewed-group")
+            self.assertEqual(link["targetReferenceIDs"], ["b", "c"])
+            self.assertEqual(link["candidateReferenceIDs"], ["b", "c"])
+            self.assertIsNone(link["targetReferenceID"])
+            for targets in [("c", "b"), ("b",), ("c", "c")]:
+                with self.assertRaises(ValueError):
+                    resolve(via, targets=targets)
+        with self.assertRaises(ValueError):
+            resolve(reverse="contrasting")
+        with self.assertRaises(ValueError):
+            resolve("usageSenses", note="")
+        with self.assertRaises(ValueError):
+            resolve("usageSenses", category="条件｜逆接仮定")
+
     def test_alternative_form_requires_independent_comparison_to_expanded_form(self):
         e = dict(self.entry, relationships=[dict(kind="similar", position=0, label="～乙"),
                                            dict(kind="similar", position=1, label="～丙")])

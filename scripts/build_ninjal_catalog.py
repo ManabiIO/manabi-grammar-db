@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
-REVIEWS_SHA256 = "3393d37a7f4d1beb09f53f31e05cb34d0c73cfe0ab1e576b4003b0b84dffe0b6"
+REVIEWS_SHA256 = "c3b44d4992d74e6e8714c2a8b29634094f5a5b591a95cf2ee2b154f55a2c1442"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -120,6 +120,21 @@ def reviewed_candidates(entries, origin, link, review):
 
     via = review["via"]
     label = norm(link["label"])
+    if via in ("reciprocalSenses", "usageSenses"):
+        # One label can intentionally cover several senses of the same headword.
+        hits = [e for e in entries if norm(e["title"]) == label]
+        if len(hits) < 2 or [e["referenceID"] for e in hits] != link["candidateReferenceIDs"]:
+            return []
+        if via == "reciprocalSenses":
+            if not all(any(back["kind"] == link["kind"] and back["resolution"] == "unique-label"
+                           and back["targetReferenceID"] == origin["referenceID"]
+                           and norm(back["label"]) == norm(origin["title"])
+                           for back in e["relationships"]) for e in hits):
+                return []
+        elif ("事実でも仮定のことでも" not in origin["usageNotes"]
+              or [e["category"] for e in hits] != ["条件｜逆接仮定", "条件｜逆接確定"]):
+            return []
+        return hits
     if via == "group":
         # Some middle dots instead separate conjugations of a single headword.
         # Split only reviewed positions and require a unique sense for every part.
@@ -191,10 +206,12 @@ def apply_reviews(entries, reviews):
                 continue
             review = forms[key]
             targets = review["targets"]
-            group = review["via"] == "group"
+            senses = review["via"] in ("reciprocalSenses", "usageSenses")
+            expected = "ambiguous" if senses else "unmatched"
+            group = senses or review["via"] == "group"
             candidates = [e["referenceID"] for e in reviewed_candidates(entries, entry, link, review)]
             supported = targets == candidates if group else len(targets) == 1 and targets[0] in candidates
-            if (key not in remaining or link["resolution"] != "unmatched" or link["label"] != review["label"]
+            if (key not in remaining or link["resolution"] != expected or link["label"] != review["label"]
                     or not candidates or len(set(targets)) != len(targets) or entry["referenceID"] in targets
                     or not supported):
                 raise ValueError(f"Unsupported NINJAL form review: {key}")

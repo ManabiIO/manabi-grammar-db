@@ -118,7 +118,8 @@
     "ninjal:08fd197d3c7434e4.1/similar/1": "ninjal:3af9b563520d12f2.1",
     "ninjal:98a63b226bf76102.1/similar/1": "ninjal:3af9b563520d12f2.1",
     "ninjal:0cc1ddf601e4a9f3.1/contrasting/0": "ninjal:7a5a089d7ffbdb63.1",
-    "ninjal:8f186cd47fba2885.1/similar/1": "ninjal:1530433a35c9bddb.1"
+    "ninjal:8f186cd47fba2885.1/similar/1": "ninjal:1530433a35c9bddb.1",
+    "ninjal:7d245bed38a4f76c.1/similar/1": "ninjal:1530433a35c9bddb.1"
   },
   "forms": {
     "ninjal:d9316f4d681982ca.1/similar/15": {
@@ -338,6 +339,32 @@
       "targets": [
         "ninjal:05e2ba34dd6255b3.1",
         "ninjal:281b70068fb2c5af.1"
+      ]
+    },
+    "ninjal:f0ac15340e9004ef.1/contrasting/0": {
+      "label": "～ておく",
+      "via": "reciprocalSenses",
+      "targets": [
+        "ninjal:bf9a62a489e2f8dc.1",
+        "ninjal:bf9a62a489e2f8dc.2",
+        "ninjal:bf9a62a489e2f8dc.3"
+      ]
+    },
+    "ninjal:4ba1c013af3784f2.1/contrasting/0": {
+      "label": "～とく",
+      "via": "reciprocalSenses",
+      "targets": [
+        "ninjal:f17909cca0449a80.1",
+        "ninjal:f17909cca0449a80.2",
+        "ninjal:f17909cca0449a80.3"
+      ]
+    },
+    "ninjal:7b5dc5d39209b51b.1/similar/0": {
+      "label": "〜ても",
+      "via": "usageSenses",
+      "targets": [
+        "ninjal:ddfdad4e5e676d2b.1",
+        "ninjal:ddfdad4e5e676d2b.2"
       ]
     }
   }
