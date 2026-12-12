@@ -327,7 +327,8 @@
             "buildID": {
               "enum": [
                 "build_199b7f4c4ca2fc4d6f9ff37cca4ec741",
-                "build_1de6decc951a63c7d41de25290870f29"
+                "build_1de6decc951a63c7d41de25290870f29",
+                "build_e8686e4ae8c43e79cee044d24134bf18"
               ]
             },
             "release": {

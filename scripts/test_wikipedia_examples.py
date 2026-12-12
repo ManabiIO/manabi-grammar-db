@@ -12,7 +12,7 @@ import wikipedia_examples as wiki
 
 class WikipediaTests(unittest.TestCase):
     def setUp(self):
-        self.occurrence = next(iter(wiki.REVIEWED))
+        self.occurrence = next(key for key, pin in wiki.REVIEWED.items() if pin[0] == wiki.FURTHER)
         self.archive = "corpus-0000.normalized.zip"
         self.item = wiki.example(self.archive, self.occurrence, "12", "A B", "123", "C")
         self.data = {"ruleID": "fixture", "targetLanguage": "ja", "info": {}, "examples": [],

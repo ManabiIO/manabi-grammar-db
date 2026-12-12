@@ -19,7 +19,9 @@ EXPANDED = "corpus-wikipedia-expanded-2026-11-04"
 # normalized archive index and keep the upstream build identity in each row.
 SCALE = "build_199b7f4c4ca2fc4d6f9ff37cca4ec741"
 MORE = "build_1de6decc951a63c7d41de25290870f29"
+TEN = "build_e8686e4ae8c43e79cee044d24134bf18"
 BUILDS = {
+    TEN: ("wiki-ten-20261212-39VujE", "8168f89ad32654ca64a80a05844eef96c88ff43af6b9885cdcbb60b566e43a27"),
     SCALE: ("wiki-scale-20261212-lQL7PT", "00b4a2b07f712887b5cfa22fc4b038981da247bedeba6eaa4ec86bc27de365a9"),
     MORE: ("wiki-more-20261212-xECkEe", "d8e083f3030dd02f3604bfc14b83c19f8e9d3980703b305e6186e022c051ed64"),
 }
@@ -33,6 +35,8 @@ NOTICE = ("Manabi Sentence DB extracted prose, excluded quotations, segmented se
           "normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.")
 # Each occurrence in the pinned release was also found verbatim in this earlier revision.
 REVIEWED = {
+    "sent_e4afb80f448a7e9045e72bed035d5b82": (TEN, "82672679"),
+    "sent_c839b53676a96334127f84913d81ceb2": (TEN, "86515054"),
     "sent_f6b6b150d95065580c0ebaddc7a6db88": (FURTHER, "85601350"),
     "sent_c8d0f01959ad1d31eec20d67dc8bf996": (FURTHER, "86840409"),
     "sent_13200401fb99d0a29ddcfcd10bcb96e6": (FURTHER, "82422931"),

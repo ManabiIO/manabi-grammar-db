@@ -2,33 +2,32 @@ ruleID: grammar.ja.source.takoboto.1756
 ruleVersion: 3
 examples: []
 exampleSentences:
-- sentence: "動物がいじめられているのは見るに堪えない。"
-  translations:
-    en: "I can't stand to see animals being teased."
-  translationOrigin: source-unknown
+- sentence: 箕子は破壊された宮殿跡に麦が生い茂っているのを見て悲しみ、感傷に堪えず号泣しようとしたが、周への気兼ねがあるので、麦秋の詩を作って詠歌した。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=105345843
   provenance:
-    provider: Tatoeba
+    provider: Japanese Wikipedia
     original:
       language: ja
-      sentenceID: "154832"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/154832
-      publishedText: "動物がいじめられているのは見るに堪えない。"
-      publishedTextSHA256: a9deb65bc6bc3295d1ed7ef1083ab017e8e6b5f5356859be3db375824ee72f6d
-    translation:
-      language: en
-      sentenceID: "10287488"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/10287488
-      publishedText: "I can't stand to see animals being teased."
-      publishedTextSHA256: 3dfbe3efcbde3dc54c0e31ce59b8f74143d9310464b465acd9b8fe46d331a580
-    translationRelation: direct
+      sentenceID: sent_c839b53676a96334127f84913d81ceb2
+      url: https://ja.wikipedia.org/w/index.php?oldid=105345843
+      publishedText: 箕子は破壊された宮殿跡に麦が生い茂っているのを見て悲しみ、感傷に堪えず号泣しようとしたが、周への気兼ねがあるので、麦秋の詩を作って詠歌した。
+      publishedTextSHA256: c40efca53de39fdde37f95e0d2670c0bade187bb56e62ed37daaeb24b94f1e56
+    article:
+      title: 箕子
+      pageID: '386951'
+      revisionID: '105345843'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E7%AE%95%E5%AD%90&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86515054
     license:
-      id: CC BY 2.0 FR
-      url: https://creativecommons.org/licenses/by/2.0/fr/
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 箕子 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
     sentenceDB:
-      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000138.jsonl"
-      line: 154
-      occurrenceID: sent_6a805ece9242a4011fb38d9b65e5b16b
-      translationID: tr_03abb9553cebc11ac7864b71d0f169ff
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      buildID: build_e8686e4ae8c43e79cee044d24134bf18
+      archive: corpus-0011.normalized.zip
+      occurrenceID: sent_c839b53676a96334127f84913d81ceb2
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Jizi was saddened to see wheat growing thickly on the ruins of the palace. Overcome with grief, he wanted to weep aloud, but out of consideration for the Zhou, he composed and sang a poem about the wheat harvest instead.'
