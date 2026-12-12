@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1523
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "今夜は早めに寝ようと思う。"
+  translations:
+    en: "I think I'll go to bed early tonight."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3313203"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/3313203
+      publishedText: "今夜は早めに寝ようと思う。"
+      publishedTextSHA256: c5521db521ac1984d98a23d7d8975d371a3c8134715575c0b5d79303e80fbed4
+    translation:
+      language: en
+      sentenceID: "2407876"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/2407876
+      publishedText: "I think I'll go to bed early tonight."
+      publishedTextSHA256: 44679f3c362e6310e39a17e6107b0e06ab859942b788ec22c8c5f84a7c166aad
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000347.jsonl"
+      line: 447
+      occurrenceID: sent_702a498be9cf8209a7d9808e7ee86a64
+      translationID: tr_87c16c8268b3dab5c8be157f671b4919

@@ -3,3 +3,34 @@ ruleVersion: 3
 examples: []
 alternativeForms:
 - 極まりない/　極まる
+exampleSentences:
+- sentence: "彼は貧乏極まりない。"
+  translations:
+    en: "He's as poor as can be."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2287147"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/2287147
+      publishedText: "彼は貧乏極まりない。"
+      publishedTextSHA256: e01ed042fb2fff70ebb3fd2469c453044c6c43bb15edbbd2efa01b803e57ab89
+    translation:
+      language: en
+      sentenceID: "10585979"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/10585979
+      publishedText: "He's as poor as can be."
+      publishedTextSHA256: 57bb5ab3531c2eb77c6d9f3dca006b3088a3cca6c334f33df6cdb33189e00800
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000334.jsonl"
+      line: 333
+      occurrenceID: sent_7114c3ae7d27bede6341f402d2078fc5
+      translationID: tr_19a9e07344392290582dfed313ba7463

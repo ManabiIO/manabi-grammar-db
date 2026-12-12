@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.309
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "彼は約束を守り抜いた。"
+  translations:
+    en: "He stuck to his promise."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "99387"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/99387
+      publishedText: "彼は約束を守り抜いた。"
+      publishedTextSHA256: a29b5a1c353c716cf37a6cfd42f62e01fbe0f0182b32966c6555a4dd9b5150e9
+    translation:
+      language: en
+      sentenceID: "304295"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/304295
+      publishedText: "He stuck to his promise."
+      publishedTextSHA256: f62f82521606ac94aec842163588242cce56139732b9c3c2646e3209228176e6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000051.jsonl"
+      line: 39
+      occurrenceID: sent_2d446353374dd411a1e1833e02e88cbc
+      translationID: tr_71b7996e01958ce8dd0c307da53f9a83

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1739
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "俺達はエベレストに登っているのではあるまいし、もうぐちぐちするな。"
+  translations:
+    en: "It's not like we are climbing Mount Everest, so stop complaining already."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "6729752"
+      currentOwner: "andresangelini"
+      url: https://tatoeba.org/en/sentences/show/6729752
+      publishedText: "俺達はエベレストに登っているのではあるまいし、もうぐちぐちするな。"
+      publishedTextSHA256: da6ade9d692d4912763331e76382ee710c85063c0d6d9b26397ad2f12f92b6d1
+    translation:
+      language: en
+      sentenceID: "6729771"
+      currentOwner: "andresangelini"
+      url: https://tatoeba.org/en/sentences/show/6729771
+      publishedText: "It's not like we are climbing Mount Everest, so stop complaining already."
+      publishedTextSHA256: 43e37fe57a1e534ac35e219014a95e327b6c09293d3cdb7ce5b876a8f484acf1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000364.jsonl"
+      line: 116
+      occurrenceID: sent_0625dbd1a5926c85028acf81a5bb0988
+      translationID: tr_25987506872688a3b6ffb96f19f12d6e

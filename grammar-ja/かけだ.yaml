@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1736
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "彼女は何かをやりかけで放っておくのが好きではない。"
+  translations:
+    en: "She doesn't like to leave anything unfinished."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1728857"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/1728857
+      publishedText: "彼女は何かをやりかけで放っておくのが好きではない。"
+      publishedTextSHA256: 6b45c860d73ec2fb5988a9315b1f7c9276efcc4f73a81a96739cffbac089598f
+    translation:
+      language: en
+      sentenceID: "312820"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/312820
+      publishedText: "She doesn't like to leave anything unfinished."
+      publishedTextSHA256: 69a3d94409b9dde46ac3936e42f8af77b84106dd10f6f91560c7d5b5ae7a16bc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000325.jsonl"
+      line: 324
+      occurrenceID: sent_930fb674f2652a08efb36c3531d8e394
+      translationID: tr_bf36c44bec566ec598baf8ad1487dce5

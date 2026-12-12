@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1592
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "「こちらの席は空いていますか？」は「ここの席座ってもいいですか？」よりもさらに自然で丁寧な表現だと私は思います。"
+  translations:
+    en: "I think that the expression \"Is this seat taken?\" is even more natural sounding and polite than \"May I sit here?\"."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "8543387"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/8543387
+      publishedText: "「こちらの席は空いていますか？」は「ここの席座ってもいいですか？」よりもさらに自然で丁寧な表現だと私は思います。"
+      publishedTextSHA256: ec1a79085b26a2f7a41c58b7e25b15f360c86a0d05d633769d307b97c6d52c53
+    translation:
+      language: en
+      sentenceID: "10071470"
+      currentOwner: "tsp_2"
+      url: https://tatoeba.org/en/sentences/show/10071470
+      publishedText: "I think that the expression \"Is this seat taken?\" is even more natural sounding and polite than \"May I sit here?\"."
+      publishedTextSHA256: b81c6472959dbbdbfaac307cd33739e516c529dd8ed81ffd2be2dbcdfc265b03
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000370.jsonl"
+      line: 443
+      occurrenceID: sent_76c599b6e6e6ed29d636f4851ad99b05
+      translationID: tr_07b33ab643ab907b3d76e841fa2f3faa

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.669
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "町の人々は物珍しげに私を見た。"
+  translations:
+    en: "The townspeople looked curiously at me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3475243"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/3475243
+      publishedText: "町の人々は物珍しげに私を見た。"
+      publishedTextSHA256: 29ac07833880b3a3ed2bb4b459bfd30bdfde56195c90b806d4c35c571ce682a0
+    translation:
+      language: en
+      sentenceID: "277869"
+      currentOwner: "CS"
+      url: https://tatoeba.org/en/sentences/show/277869
+      publishedText: "The townspeople looked curiously at me."
+      publishedTextSHA256: f421b252d433580dce843b9706309991238de77757f105ae9de61324f0e789a6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000351.jsonl"
+      line: 235
+      occurrenceID: sent_aa3a3d3ac4749275a1984e0c58f790fc
+      translationID: tr_dbeae206f2aa36cc4bbd4e3531c172d0

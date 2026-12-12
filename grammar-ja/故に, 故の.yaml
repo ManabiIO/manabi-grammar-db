@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1743
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "その起源ゆえに、カナダ英語にはアメリカ英語とイギリス英語の両方の特徴がある。"
+  translations:
+    en: "Because of its origins, Canadian English has features of both American and British English."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236966"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/236966
+      publishedText: "その起源ゆえに、カナダ英語にはアメリカ英語とイギリス英語の両方の特徴がある。"
+      publishedTextSHA256: 8289a2f7a1bbf3d3dca08bc16dfccea1bbfef52b78b07a30e63b9d2e2b40c6df
+    translation:
+      language: en
+      sentenceID: "48763"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/48763
+      publishedText: "Because of its origins, Canadian English has features of both American and British English."
+      publishedTextSHA256: 770ca7c2ece05d89468c5d21de1763f8e30ffcdca1cf25317e5c887278a8601b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000294.jsonl"
+      line: 404
+      occurrenceID: sent_e6588625659b79b2547e97c02d786fe4
+      translationID: tr_47c29a7777267e913699912409327725

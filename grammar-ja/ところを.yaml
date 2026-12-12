@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1744
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "遠いところを、わざわざおいでくださってありがとうございます。"
+  translations:
+    en: "Thank you very much for coming all the way to see me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "188713"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/188713
+      publishedText: "遠いところを、わざわざおいでくださってありがとうございます。"
+      publishedTextSHA256: b7165ae2f7ff4f318d1a82f8e5aee34fdf81a569f959077573846825dab6ce3b
+    translation:
+      language: en
+      sentenceID: "25859"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/25859
+      publishedText: "Thank you very much for coming all the way to see me."
+      publishedTextSHA256: 6606eba1afce944d43ab3cb2bf99e23bdb97ed4ded82d0448031468ff77042ef
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000200.jsonl"
+      line: 487
+      occurrenceID: sent_c33df81f5e9bc6a3edb611e78a911d4e
+      translationID: tr_d6d5322afe54def6954c8a56d3eb0e20

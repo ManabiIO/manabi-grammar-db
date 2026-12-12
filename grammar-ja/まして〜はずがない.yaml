@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1558
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼は英語ですら解さない。ましてドイツ語など分かるはずがない。"
+  translations:
+    en: "He knows no English, not to mention German."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3447494"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/3447494
+      publishedText: "彼は英語ですら解さない。ましてドイツ語など分かるはずがない。"
+      publishedTextSHA256: 369f5a181ee97b760d89194f2ca424aca044b2e40c701f063b3ebae7c44ad2d2
+    translation:
+      language: en
+      sentenceID: "291930"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/291930
+      publishedText: "He knows no English, not to mention German."
+      publishedTextSHA256: 1b125f7e6d4b4c43ece1f82f20a7c7e607c3d1c711ee720748d6cc45541fcc05
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000350.jsonl"
+      line: 44
+      occurrenceID: sent_3f5d4b84a9bc7093129b6a4c6e3d679b
+      translationID: tr_7e1e8922b9c90268758c61c8ac67a71d

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1664
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "太陽が沈みかかっていた。"
+  translations:
+    en: "The sun was setting."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "138149"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/138149
+      publishedText: "太陽が沈みかかっていた。"
+      publishedTextSHA256: e8d1ad9a0037bb1904f6629d926402a308c3d4287f2b1dec0eb254886e403862
+    translation:
+      language: en
+      sentenceID: "275086"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/275086
+      publishedText: "The sun was setting."
+      publishedTextSHA256: 9a5989f1cf4c064a5409941f74cda9c94c3fd5a9efc9e860d0d9cc04be6ba577
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000108.jsonl"
+      line: 122
+      occurrenceID: sent_ad7bfa6efbb14435814440dd1ebdebcf
+      translationID: tr_88b295de175710fe7ca2b3fb6a629f62

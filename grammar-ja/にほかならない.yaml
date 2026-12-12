@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.546
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "彼の言ったことは脅しにほかならなかった。"
+  translations:
+    en: "What he said was nothing less than a threat."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "117580"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/117580
+      publishedText: "彼の言ったことは脅しにほかならなかった。"
+      publishedTextSHA256: dc7140df5b10c53cfd21b4a47a095e881434c1a38c8a03f83d395567ad103899
+    translation:
+      language: en
+      sentenceID: "286084"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/286084
+      publishedText: "What he said was nothing less than a threat."
+      publishedTextSHA256: 8f05c110d79ec0754c7d5f2f96129b1024ac8163b7aa6263da4f330bc06ca122
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000086.jsonl"
+      line: 400
+      occurrenceID: sent_e13749dbf6e640f459c17697d18edbeb
+      translationID: tr_5f9b050d42d42b09de165b3012b40c4a

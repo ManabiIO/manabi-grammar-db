@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1679
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "私はリーさんを通して彼と知り合いになった。"
+  translations:
+    en: "I met him through Lee."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2255565"
+      currentOwner: "DiePain"
+      url: https://tatoeba.org/en/sentences/show/2255565
+      publishedText: "私はリーさんを通して彼と知り合いになった。"
+      publishedTextSHA256: 4a152f4e0b38f56db51c7e8ed20b3a9c68d7bb885f84a587270255a3afd1e054
+    translation:
+      language: en
+      sentenceID: "7679937"
+      currentOwner: "Yanahma"
+      url: https://tatoeba.org/en/sentences/show/7679937
+      publishedText: "I met him through Lee."
+      publishedTextSHA256: 8619224f8d8a146e7f7a16c0fd3a58639c689a9ff91c76cf4b511cc7d0a683f4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000333.jsonl"
+      line: 419
+      occurrenceID: sent_d0878afbda698aaaa4f78783f1ca15a6
+      translationID: tr_11c2f4c288613ecb370ff70a3e64cf94

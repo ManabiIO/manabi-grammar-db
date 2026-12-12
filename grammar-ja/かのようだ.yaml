@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1316
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "彼は何でも知っているかのように話す。"
+  translations:
+    en: "He talks as though he knew everything."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "109429"
+      currentOwner: "huizi99"
+      url: https://tatoeba.org/en/sentences/show/109429
+      publishedText: "彼は何でも知っているかのように話す。"
+      publishedTextSHA256: 7590740438adf415793608cf96fd0f0e352b1a2a83ac8b0bd7b902cdab59fa9b
+    translation:
+      language: en
+      sentenceID: "294261"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/294261
+      publishedText: "He talks as though he knew everything."
+      publishedTextSHA256: 7164ce813d1a084bd4653eb6c06481c6bc4d46a22fc0cae1defd6907f3ec5d77
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000070.jsonl"
+      line: 431
+      occurrenceID: sent_057d4bb3f218a1f83c226084ee76fdcd
+      translationID: tr_09441fb50282487fa140d40907ff097d

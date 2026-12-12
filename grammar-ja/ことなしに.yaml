@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1738
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "この写真は心を痛めることなしには見られない。"
+  translations:
+    en: "I can't look at this photo without feeling very sad."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1000755"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/1000755
+      publishedText: "この写真は心を痛めることなしには見られない。"
+      publishedTextSHA256: 4ecc5f9ba0575fcd9a7ab54146ad841489c3383add7e1f72df6d8d9ad513fc6c
+    translation:
+      language: en
+      sentenceID: "268984"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/268984
+      publishedText: "I can't look at this photo without feeling very sad."
+      publishedTextSHA256: 671e18d6979162fc1f4ec4410739dfb4f8d3835970ebaa5f811f50739842c68a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000307.jsonl"
+      line: 261
+      occurrenceID: sent_4777dc75ff13ad87107b2f4cde4768fc
+      translationID: tr_131c8cb315eab8614299be89b4d1de60

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1541
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "彼女のことを愛していたからこそ、結婚しなかったんだ。"
+  translations:
+    en: "It's because I loved her that I didn't marry her."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "9451659"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/9451659
+      publishedText: "彼女のことを愛していたからこそ、結婚しなかったんだ。"
+      publishedTextSHA256: 6413b27f772b717ecde746b316c0041323d692db16c3ae6054064d0f058ad4f0
+    translation:
+      language: en
+      sentenceID: "9451910"
+      currentOwner: "DJ_Saidez"
+      url: https://tatoeba.org/en/sentences/show/9451910
+      publishedText: "It's because I loved her that I didn't marry her."
+      publishedTextSHA256: d800d4ecffe10d1dd7d033491c7feb634d34df26e4163172bf0c0db75ed73d72
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000395.jsonl"
+      line: 417
+      occurrenceID: sent_1943ec1a3c4b4f6f33ddb6616c255bc3
+      translationID: tr_0b9d76b468e58161d7056dc0a9034323

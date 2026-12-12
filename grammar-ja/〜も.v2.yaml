@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.622
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "私も踊れません。"
+  translations:
+    en: "I can't dance either."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "10059856"
+      currentOwner: "hansolo"
+      url: https://tatoeba.org/en/sentences/show/10059856
+      publishedText: "私も踊れません。"
+      publishedTextSHA256: 15afbc6602ece7a302c212a9c6fa5eebfe1e0e7127c4b04a7c88f7a758e0010d
+    translation:
+      language: en
+      sentenceID: "1951448"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1951448
+      publishedText: "I can't dance either."
+      publishedTextSHA256: 0a7c80931ccfbe483b66e4f6f8f2cc180b2205ee1e61822f47a941c57397340a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000411.jsonl"
+      line: 90
+      occurrenceID: sent_92c0720e7c52ce6317111f23e21231ea
+      translationID: tr_f4ae6bb328a3067e7cc1abb0f824b0bc

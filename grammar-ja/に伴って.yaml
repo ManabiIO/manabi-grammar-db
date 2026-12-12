@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.645
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "台風の接近に伴い交通機関に影響が出始めておりますが、本日のミーティングは予定通り行われますでしょうか？"
+  translations:
+    en: "The approaching typhoon has started affecting transportation, so is today's meeting still likely to proceed as scheduled?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2740591"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/2740591
+      publishedText: "台風の接近に伴い交通機関に影響が出始めておりますが、本日のミーティングは予定通り行われますでしょうか？"
+      publishedTextSHA256: ef80a3a3696d8f71971407b577a35137ae4caa28513d59c9345c2babc821ac24
+    translation:
+      language: en
+      sentenceID: "7910900"
+      currentOwner: "User83551"
+      url: https://tatoeba.org/en/sentences/show/7910900
+      publishedText: "The approaching typhoon has started affecting transportation, so is today's meeting still likely to proceed as scheduled?"
+      publishedTextSHA256: 1b6ec60223f5af6b571d1dad04540943a7ca99d5f58e17e1ca43474468c3a2bb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000341.jsonl"
+      line: 437
+      occurrenceID: sent_be31a814ec9c526ff5562f99b1f56ca3
+      translationID: tr_eda62b50ee4853c492911a746712fa1f

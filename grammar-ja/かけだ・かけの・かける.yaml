@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1210
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "作業をやりかけのままにしとかないでよ。"
+  translations:
+    en: "Don't leave your work half finished."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "9336232"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/9336232
+      publishedText: "作業をやりかけのままにしとかないでよ。"
+      publishedTextSHA256: 62f38413eb103958c79453c176751b2520ba72743372561ab2a74752bf3fb2df
+    translation:
+      language: en
+      sentenceID: "245455"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/245455
+      publishedText: "Don't leave your work half finished."
+      publishedTextSHA256: 1d760d2dbbe5e4ae79c8787f935fd7748d29bd72654c736f21cc777d6445d5fe
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000394.jsonl"
+      line: 197
+      occurrenceID: sent_684c39db8b17ae80c7f4c838af8ec429
+      translationID: tr_437545257d81aad8a7462652165a0c88

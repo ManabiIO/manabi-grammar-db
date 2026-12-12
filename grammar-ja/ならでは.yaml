@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1283
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "田舎は何かと不便ですが、田舎ならではの良さもたくさんあります。"
+  translations:
+    en: "The countryside is inconvenient, but it has many advantages that you will find nowhere else."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3423911"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/3423911
+      publishedText: "田舎は何かと不便ですが、田舎ならではの良さもたくさんあります。"
+      publishedTextSHA256: bfe21cda239c40d5e84051ea8768c577b8a1cd0a8326ee58b67cd8cd8a5c0b30
+    translation:
+      language: en
+      sentenceID: "9988476"
+      currentOwner: "tsp_2"
+      url: https://tatoeba.org/en/sentences/show/9988476
+      publishedText: "The countryside is inconvenient, but it has many advantages that you will find nowhere else."
+      publishedTextSHA256: c07b88183a8c1298e61ceb441b7dbaa110581bf0b0f0354c854fadb1731b119e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000349.jsonl"
+      line: 455
+      occurrenceID: sent_7dff1c56d563ab9c41467d1a8cbfa437
+      translationID: tr_f4694a2cd0bd0facf54789cf4a985203

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1651
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "新宿駅近くの居酒屋を予約しました。2時間飲み放題で2500円です。"
+  translations:
+    en: "I've made a reservation at an izakaya near Shinjuku Station. It's all you can drink for 2 hours for 2,500 yen."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3131941"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/3131941
+      publishedText: "新宿駅近くの居酒屋を予約しました。2時間飲み放題で2500円です。"
+      publishedTextSHA256: 8b215431e2d2e3541df54a93100f6686f7e9e991d53cb585511978f6c2426f6d
+    translation:
+      language: en
+      sentenceID: "3132019"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/3132019
+      publishedText: "I've made a reservation at an izakaya near Shinjuku Station. It's all you can drink for 2 hours for 2,500 yen."
+      publishedTextSHA256: 4cfa2e4b70c75f0555e5c2682718c3add09652f9025d9b276b84ff9d7333964e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000346.jsonl"
+      line: 366
+      occurrenceID: sent_e333a1e87667643d41b868e0a3a189b7
+      translationID: tr_eb62fccd90432226698aaff490d9ecb3

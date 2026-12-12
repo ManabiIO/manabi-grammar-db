@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1386
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "邪魔しないで。"
+  translations:
+    en: "Don't bother me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "9988871"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/9988871
+      publishedText: "邪魔しないで。"
+      publishedTextSHA256: 54fb5e3d634251a0a61ff4106c4621ae881fccd2761ae57876cc84bf6a7f6e4b
+    translation:
+      language: en
+      sentenceID: "1488089"
+      currentOwner: "arnxy20"
+      url: https://tatoeba.org/en/sentences/show/1488089
+      publishedText: "Don't bother me."
+      publishedTextSHA256: 0b577d07b88ab4e4044fdf387bb970c65d609ec701c30c8a55ecdcae4bbeb96e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000408.jsonl"
+      line: 374
+      occurrenceID: sent_1bafd7da2452cf811785a601565aa598
+      translationID: tr_e90733e7b81159f0650283dba133dceb

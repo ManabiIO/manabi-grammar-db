@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1591
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "綺麗事は抜きにして、正直に言いなさいよ。"
+  translations:
+    en: "Enough with the empty words. Speak straight with me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "10502104"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/10502104
+      publishedText: "綺麗事は抜きにして、正直に言いなさいよ。"
+      publishedTextSHA256: f445673850b77eb58a5267320480ea43273561f1d2ed582459014d34f4a2bc85
+    translation:
+      language: en
+      sentenceID: "10808781"
+      currentOwner: "tsp_2"
+      url: https://tatoeba.org/en/sentences/show/10808781
+      publishedText: "Enough with the empty words. Speak straight with me."
+      publishedTextSHA256: 6316436cf618de44a6552793cd64334bdf9c47d9a03f2c3681cedc445f429820
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000423.jsonl"
+      line: 306
+      occurrenceID: sent_8770bffa4a09dd7dd939d37fd8ad066e
+      translationID: tr_b693e48dae1d68fc02f8a67b761923b1

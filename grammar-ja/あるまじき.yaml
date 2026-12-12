@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1766
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "教師にあるまじき行為だ。"
+  translations:
+    en: "Such conduct is unworthy of a teacher."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "8318782"
+      currentOwner: "JimBreen"
+      url: https://tatoeba.org/en/sentences/show/8318782
+      publishedText: "教師にあるまじき行為だ。"
+      publishedTextSHA256: 8538405aa3c02b81401a9a4f48e81b543aae22051f570fa9deced65cc66a0252
+    translation:
+      language: en
+      sentenceID: "8318783"
+      currentOwner: "JimBreen"
+      url: https://tatoeba.org/en/sentences/show/8318783
+      publishedText: "Such conduct is unworthy of a teacher."
+      publishedTextSHA256: 8d101cee0cba3f70171febec7960481386552a4403cc5eceeb7202cb838f688c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000369.jsonl"
+      line: 199
+      occurrenceID: sent_7888a1dc7684f9a338fd053c516cdc66
+      translationID: tr_a9f3b628be685a7374b14121e346b31b

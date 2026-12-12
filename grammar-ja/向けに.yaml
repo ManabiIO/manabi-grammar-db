@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1701
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "この辞書は高校生向けにいい。"
+  translations:
+    en: "This is a good dictionary for high school students."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2974405"
+      currentOwner: "Fukuko"
+      url: https://tatoeba.org/en/sentences/show/2974405
+      publishedText: "この辞書は高校生向けにいい。"
+      publishedTextSHA256: 479dfbe81b36fa74a63ae6f585482e54e07b1fa3c79027a36eaa6e86340c2523
+    translation:
+      language: en
+      sentenceID: "55725"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/55725
+      publishedText: "This is a good dictionary for high school students."
+      publishedTextSHA256: 91656eeb60c5b78dde3aa300a481eaa03dbf618954737ac2c590a84fb7826424
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000344.jsonl"
+      line: 132
+      occurrenceID: sent_2d251b29d28a1f7ae1e698beaaa0c27a
+      translationID: tr_b4523dbf9dcaeef29a0688c978f949e9

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1783
 ruleVersion: 10
 examples: []
+exampleSentences:
+- sentence: "朝の5時だというのに明るい。"
+  translations:
+    en: "It's just five in the morning, but nevertheless it is light out."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "138773"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/138773
+      publishedText: "朝の5時だというのに明るい。"
+      publishedTextSHA256: db444df0f45da49e6f93a2681c77d011f8f88cd592ff70dfcfa97f9f6fe32c9c
+    translation:
+      language: en
+      sentenceID: "2062"
+      currentOwner: "Swift"
+      url: https://tatoeba.org/en/sentences/show/2062
+      publishedText: "It's just five in the morning, but nevertheless it is light out."
+      publishedTextSHA256: c58638631e20cffb5b4b8958606e636c09f7da80213aeb2b22d14b1f6b39f70a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000109.jsonl"
+      line: 109
+      occurrenceID: sent_50f3a644b7c28b39f41c34397f6dde3a
+      translationID: tr_f526043b6acf11af52406406ce503e94

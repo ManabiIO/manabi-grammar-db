@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.672
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "宇宙塵はあまり危険そうに思えないかもしれないが、ごく小さな粒であっても、銃弾の何倍もの速度で飛んでくるので、怪我をしかねない。"
+  translations:
+    en: "Space dust may not sound very dangerous, but when even a tiny object is moving many times faster than a bullet, it can cause injury."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "6855708"
+      currentOwner: "Sonata"
+      url: https://tatoeba.org/en/sentences/show/6855708
+      publishedText: "宇宙塵はあまり危険そうに思えないかもしれないが、ごく小さな粒であっても、銃弾の何倍もの速度で飛んでくるので、怪我をしかねない。"
+      publishedTextSHA256: 115fa99867943a331d94d83b6056eeb73cbc04e50ccbb23e4533a93fdd837910
+    translation:
+      language: en
+      sentenceID: "5322293"
+      currentOwner: "Hybrid"
+      url: https://tatoeba.org/en/sentences/show/5322293
+      publishedText: "Space dust may not sound very dangerous, but when even a tiny object is moving many times faster than a bullet, it can cause injury."
+      publishedTextSHA256: 4006d44bfb293db20029fedafea9bc01e63c7a0aa561165be09e7bda946a0874
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000365.jsonl"
+      line: 2
+      occurrenceID: sent_d9a2079b79bc4660f238d0c3f699a267
+      translationID: tr_193a873cc5995a1625b5bdd10f9fb82c

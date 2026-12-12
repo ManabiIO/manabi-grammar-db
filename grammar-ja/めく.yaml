@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1490
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "もうすっかり秋めいてきました。"
+  translations:
+    en: "It looks as if autumn is really here."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "194414"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/194414
+      publishedText: "もうすっかり秋めいてきました。"
+      publishedTextSHA256: 4143912dfa4cbeb86ff850d889118cbcfd904c49e489182089953c5146870ec4
+    translation:
+      language: en
+      sentenceID: "31587"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/31587
+      publishedText: "It looks as if autumn is really here."
+      publishedTextSHA256: 9d185a8480dc2cf8717c612ebc43d56271084cb5e060a7cf75b3badc399349d8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000212.jsonl"
+      line: 22
+      occurrenceID: sent_e171b1cfa69b2740c6f6e8350ebf7d51
+      translationID: tr_d7d47d31c4943951c3c4f2a514559dd6

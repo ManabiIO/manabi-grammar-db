@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1511
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "人生夢の如し。"
+  translations:
+    en: "Life is but an empty dream."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "143957"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/143957
+      publishedText: "人生夢の如し。"
+      publishedTextSHA256: 8d3da15cdf71f64c7bf295c3014b8e4541c4f237be3ad73b9148baf43f56b2f5
+    translation:
+      language: en
+      sentenceID: "270562"
+      currentOwner: "Dejo"
+      url: https://tatoeba.org/en/sentences/show/270562
+      publishedText: "Life is but an empty dream."
+      publishedTextSHA256: 238ae3b42693d396d385b762ec150b5836f54cb5fd5bcf282f41c685ede1dd3a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000117.jsonl"
+      line: 65
+      occurrenceID: sent_1fa2e27a42c6e88e75db4fce627f889c
+      translationID: tr_1435481b8226cfa66fc6c70950393d31

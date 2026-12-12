@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1528
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "もう一度やってみたところで無駄だよ。"
+  translations:
+    en: "There's no point in trying again."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "9152795"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/9152795
+      publishedText: "もう一度やってみたところで無駄だよ。"
+      publishedTextSHA256: 51db332d4cca14c928790fb34d29ffe71dc4b2f503dc9a0e22ba9b83e2529d6f
+    translation:
+      language: en
+      sentenceID: "8466345"
+      currentOwner: "moarplease"
+      url: https://tatoeba.org/en/sentences/show/8466345
+      publishedText: "There's no point in trying again."
+      publishedTextSHA256: cd75476af88fe8cf01fa3964b4a8c9d9b65d66d8ca39ce5ecded69eb6ad039e7
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000391.jsonl"
+      line: 251
+      occurrenceID: sent_7c2b6de4a1d18e4c1c766aec57bad618
+      translationID: tr_7bfee87e0158c4dc44fdeaac3ae1a6f2

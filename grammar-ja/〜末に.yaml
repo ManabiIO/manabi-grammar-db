@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.824
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "ジョージは、最近３時間の格闘の末に釣った、重さ３０ポンドのバスの話をしていた。"
+  translations:
+    en: "George was describing a 30 pound bass he'd caught recently after fighting it for three hours."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "215666"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/215666
+      publishedText: "ジョージは、最近３時間の格闘の末に釣った、重さ３０ポンドのバスの話をしていた。"
+      publishedTextSHA256: ce2d032e2bf5c01cd1aa5c904b087c40d0c6053866167a44f0eb67487cab3e81
+    translation:
+      language: en
+      sentenceID: "52968"
+      currentOwner: "CN"
+      url: https://tatoeba.org/en/sentences/show/52968
+      publishedText: "George was describing a 30 pound bass he'd caught recently after fighting it for three hours."
+      publishedTextSHA256: 8dce8587763980595f3f037bd45fe4c5fec20f074c93426f23511d19af2fd696
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000253.jsonl"
+      line: 321
+      occurrenceID: sent_eb1c3c084eeef512b58049cadd5d3399
+      translationID: tr_fead261c4b49876bf5d7944f752c5698

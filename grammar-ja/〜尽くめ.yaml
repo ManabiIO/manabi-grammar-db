@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1513
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "トムもメアリーも、黒ずくめの服装だった。"
+  translations:
+    en: "Tom and Mary were both dressed in black."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "8950243"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/8950243
+      publishedText: "トムもメアリーも、黒ずくめの服装だった。"
+      publishedTextSHA256: 4715d2cac93426f94532d35fdae5bbcc1087374fb2781f4f425d801a4759e964
+    translation:
+      language: en
+      sentenceID: "7980137"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/7980137
+      publishedText: "Tom and Mary were both dressed in black."
+      publishedTextSHA256: e739a4732a7b7afe1d3b8e5b8d3884deae80cb6824a4bf31daf8d3a2a54bf3ef
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000385.jsonl"
+      line: 440
+      occurrenceID: sent_026d6eaedb4c7e7a0037cde9eacc1f11
+      translationID: tr_f08aa3dd8227366478db114f9060c08d

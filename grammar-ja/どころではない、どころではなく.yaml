@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.902
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "忙しくてそれどころじゃないよ。"
+  translations:
+    en: "I've got no time for that now."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "82529"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/82529
+      publishedText: "忙しくてそれどころじゃないよ。"
+      publishedTextSHA256: a7bde7bb8d02442f84467d3a8633c2317518d970541a2d17f98a6ef9a3658961
+    translation:
+      language: en
+      sentenceID: "321187"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/321187
+      publishedText: "I've got no time for that now."
+      publishedTextSHA256: 5361e3be3dd3d59182e2ac97227c058f1d6cf7241a9e5d9c0a10a34a001dd9bd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000017.jsonl"
+      line: 488
+      occurrenceID: sent_4aaeb5413891de76b23be688fe89f524
+      translationID: tr_9d99c21dd99c3eb419abd15814026e58

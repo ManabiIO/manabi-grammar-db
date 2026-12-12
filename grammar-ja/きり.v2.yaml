@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.343
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼は今、寝たきりの状態だ。"
+  translations:
+    en: "He is confined to bed now."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2227528"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/2227528
+      publishedText: "彼は今、寝たきりの状態だ。"
+      publishedTextSHA256: 9ec6469ed1aa87078e8acc579f76d68f722c0d9d5840bc1e6d2b050486af51a1
+    translation:
+      language: en
+      sentenceID: "299624"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/299624
+      publishedText: "He is confined to bed now."
+      publishedTextSHA256: 0edfdf42d35d5f1b0ff5efbbad60eebcbddff70d15a4138935e562a134b85cb6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000332.jsonl"
+      line: 492
+      occurrenceID: sent_5e11a245cd4a51823d8d72bb99610281
+      translationID: tr_beed79086e05578236020ed0164925cd

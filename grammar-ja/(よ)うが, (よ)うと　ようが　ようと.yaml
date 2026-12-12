@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1745
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "誰が勝とうが、私には関係ないもの。"
+  translations:
+    en: "It doesn't matter to me who wins."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "10096084"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/10096084
+      publishedText: "誰が勝とうが、私には関係ないもの。"
+      publishedTextSHA256: 6cbd239605bc61202159d80b6117e56a4953413194f0de73829ee304c5fe3f0c
+    translation:
+      language: en
+      sentenceID: "812388"
+      currentOwner: "McDutchie"
+      url: https://tatoeba.org/en/sentences/show/812388
+      publishedText: "It doesn't matter to me who wins."
+      publishedTextSHA256: c20cdda2966d6a8a8c9ce3c68002fa2a29d96b6d92087c3678d5c6cb92047f92
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000413.jsonl"
+      line: 35
+      occurrenceID: sent_bd69b79d13f25345b10f3f97da782b03
+      translationID: tr_40cc40302085dc807c4235b033b0f776
