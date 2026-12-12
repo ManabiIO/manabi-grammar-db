@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.430
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 茶漬けのかけ汁は緑茶のこともあれば出汁のこともある。
+  translations:
+    en: The rice is served with green tea or soup stock.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00328
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '78'
+      url: https://ja.wikipedia.org/w/index.php?curid=25733
+      publishedText: 茶漬けのかけ汁は緑茶のこともあれば出汁のこともある。
+      publishedTextSHA256: 5b2370ecf9eca10ccb377eb7aeecf0e7ad6a1a4bb85968c9dccfc55d20d8c9fc
+    translation:
+      language: en
+      sentenceID: '78'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The rice is served with green tea or soup stock.
+      publishedTextSHA256: b63d3ce94c4e901addf70acbae5d61877342ba4d1d8ad5c28a046e918a56c32d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00328.xml
+      sha256: 710c4d019494ed08d730fb714ac07690aad79201597df35d7905a23d24ebc5fe
+      title: 豚カツ
+      pageID: '25733'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SH_2730
+      copyright: copyright (c) 2010 ☆ＴＡＣ★(id:56712), Ypacaraí(id:11031), Modeha(id:1276), Nnh(id:474), 遊翔(id:153881), Hhaithait(id:37092), Polyester(id:9559), 0null0(id:582), Eskimbot(id:29676), 二八(id:10408), Roger(id:9883), ＲＪＡＮＫＡ(id:118019), Kumatora(id:16941), やじ馬(id:9891), Halfd(id:145364), ふるさと(id:216167), Hykw-a4(id:14184), Ygn kamiya(id:627), Rurirura(id:9228), Gombe(id:27), Opponent(id:720), Michey.M(id:906), Loveless(id:129239), Point136(id:211299), 竹麦魚(id:11012), Peccafly(id:54812), 和泉飛鳥(id:208308), ５１６(id:45205), Bbcs(id:140588), Hotei(id:7664), Izayohi(id:13095), Carbuncle(id:346), マクガイア(id:33346), Openup(id:211756), Kyoku(id:2540), Pieria(id:48925), Duke-Sillywalker(id:108015), Arumakan(id:18779), 555accele(id:85185), Clarin(id:60278), Kiku-zou(id:65314), Himetv(id:21833), サーラ(id:20581), Rusk(id:9895), Otoko2008(id:238382), 竃馬(id:102733), Neko2(id:21083), エンチャンテッド・ボイセイ(id:153166), 月下美人(id:116398), Yoshiaki Takenaka(id:40607), Mochi(id:9489), Ribbon(id:172), Hyolee2(id:16439), 上(id:14148), Nekosuki600(id:21263), TTNN(id:99360), やすとし(id:63220), Bigben(id:1039), Corwin(id:973), まぬ(id:15285), If(id:10228), Manydoors(id:196294), 1029man(id:93235), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=25733&action=history
+    attribution: 'copyright (c) 2010 ☆ＴＡＣ★(id:56712), Ypacaraí(id:11031), Modeha(id:1276), Nnh(id:474), 遊翔(id:153881), Hhaithait(id:37092), Polyester(id:9559), 0null0(id:582), Eskimbot(id:29676), 二八(id:10408), Roger(id:9883), ＲＪＡＮＫＡ(id:118019), Kumatora(id:16941), やじ馬(id:9891), Halfd(id:145364), ふるさと(id:216167), Hykw-a4(id:14184), Ygn kamiya(id:627), Rurirura(id:9228), Gombe(id:27), Opponent(id:720), Michey.M(id:906), Loveless(id:129239), Point136(id:211299), 竹麦魚(id:11012), Peccafly(id:54812), 和泉飛鳥(id:208308), ５１６(id:45205), Bbcs(id:140588), Hotei(id:7664), Izayohi(id:13095), Carbuncle(id:346), マクガイア(id:33346), Openup(id:211756), Kyoku(id:2540), Pieria(id:48925), Duke-Sillywalker(id:108015), Arumakan(id:18779), 555accele(id:85185), Clarin(id:60278), Kiku-zou(id:65314), Himetv(id:21833), サーラ(id:20581), Rusk(id:9895), Otoko2008(id:238382), 竃馬(id:102733), Neko2(id:21083), エンチャンテッド・ボイセイ(id:153166), 月下美人(id:116398), Yoshiaki Takenaka(id:40607), Mochi(id:9489), Ribbon(id:172), Hyolee2(id:16439), 上(id:14148), Nekosuki600(id:21263), TTNN(id:99360), やすとし(id:63220), Bigben(id:1039), Corwin(id:973), まぬ(id:15285), If(id:10228), Manydoors(id:196294), 1029man(id:93235), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_805520d58381f23ff2badf2a18d7d60c
+      translationID: tr_647f73930e5419b6a993fe40f4e6b427
 - sentence: "話上手もいれば、聞き上手もいる。"
   translations:
     en: "Some people are good talkers and others good listeners."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1256
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 踊り念仏は尊敬してやまない市聖空也に倣ったものという。
+  translations:
+    en: It is said that Odori Nenbutsu was modeled after Kuya's way of chanting a prayer, who was also called Ichi no Hijiri (Holy man in the city) and was deeply respected by Ippen.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00954
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=92181
+      publishedText: 踊り念仏は尊敬してやまない市聖空也に倣ったものという。
+      publishedTextSHA256: 5b23675a135ac95fe6e63906bdf4a6df69b012d4edfeef6ed51728053c6566c7
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is said that Odori Nenbutsu was modeled after Kuya's way of chanting a prayer, who was also called Ichi no Hijiri (Holy man in the city) and was deeply respected by Ippen.
+      publishedTextSHA256: 8e7a071f3dbec04a0b1df48b9a64cd90680e29a83c94054746177896a946ac06
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00954.xml
+      sha256: 96a5d0561344d9fd6c4336135bff9c71af23ffe94f7c7893424c1eab46dc02fc
+      title: 一遍
+      pageID: '92181'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IH_3315
+      copyright: copyright (c) 2010 Resto1578(id:168692), Tomzo(id:16777), Utudanuki(id:227045), Kstigarbha(id:13376), Cprobot(id:97843), Urania(id:7213), Lupinoid(id:68), Wei Yuan(id:13342), Sapphire123(id:147732), 薩摩入道(id:199313), 翰林学士(id:79905), タビックスJapan(id:52714), Opponent(id:720), Jugger90(id:17088), Dr jimmy(id:111486), 代言人(id:33675), 日本一弱い男(id:92046), Qje(id:160294), Dignaaga(id:91287), Point136(id:211299), ねむりねずみ(id:127692), 無空(id:17049), Izayohi(id:13095), Sugitaro(id:35441), やりたこ(id:113528), Mooko(id:36162), YurikBot(id:18605), R28Bot(id:177951), 663highland(id:18755), 210.(id:9838), U.S.S.Momotaro(id:646), 机龍之介(id:61257), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=92181&action=history
+    attribution: 'copyright (c) 2010 Resto1578(id:168692), Tomzo(id:16777), Utudanuki(id:227045), Kstigarbha(id:13376), Cprobot(id:97843), Urania(id:7213), Lupinoid(id:68), Wei Yuan(id:13342), Sapphire123(id:147732), 薩摩入道(id:199313), 翰林学士(id:79905), タビックスJapan(id:52714), Opponent(id:720), Jugger90(id:17088), Dr jimmy(id:111486), 代言人(id:33675), 日本一弱い男(id:92046), Qje(id:160294), Dignaaga(id:91287), Point136(id:211299), ねむりねずみ(id:127692), 無空(id:17049), Izayohi(id:13095), Sugitaro(id:35441), やりたこ(id:113528), Mooko(id:36162), YurikBot(id:18605), R28Bot(id:177951), 663highland(id:18755), 210.(id:9838), U.S.S.Momotaro(id:646), 机龍之介(id:61257), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_deddf7e6fb2456cca69c30e7d34d5bf7
+      translationID: tr_c1ac42abb78c86533fc767e7a190012b
 - sentence: "あなたの幸せを祈ってやまない。"
   translations:
     en: "I pray for your happiness from the bottom of my heart."

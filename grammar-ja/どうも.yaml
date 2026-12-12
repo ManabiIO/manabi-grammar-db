@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.994
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 魁先生という名はどうもここからきたようだ。
+  translations:
+    en: This appears to be the reason for his nickname, Sakigake (literally one who charges ahead) Sensei.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00086
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=57013
+      publishedText: 魁先生という名はどうもここからきたようだ。
+      publishedTextSHA256: 07476c2245c57c086368c9a8b49abfc6bd72f957d9bce895d0df2e959bb17936
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This appears to be the reason for his nickname, Sakigake (literally one who charges ahead) Sensei.
+      publishedTextSHA256: 391c342e9416833497a1b4b77217054f012b4aa0dccea6f4a3bf2597804fed94
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00086.xml
+      sha256: d9be1aaf4a7fdcde774c100fd969296302db1f0078c896e57d3896558a319763
+      title: 藤堂平助
+      pageID: '57013'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 Nnh(id:474), ZassouTori(id:136771), ノトス(id:42992), Charenji(id:7908), Mercurius(id:57130), 土方　誠(id:3651), Kamitani(id:30757), Aboshi(id:9318), 平 誠(id:2586), ふんにゃらにゃ(id:27740), 上田隼人(id:23104), 紗羅 憐霞(id:170382), 寿司屋の湯のみ(id:156080), Loveless(id:129239), Maakun(id:16735), Maririnmanso(id:12205), KASAGI(id:24405), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=57013&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), ZassouTori(id:136771), ノトス(id:42992), Charenji(id:7908), Mercurius(id:57130), 土方　誠(id:3651), Kamitani(id:30757), Aboshi(id:9318), 平 誠(id:2586), ふんにゃらにゃ(id:27740), 上田隼人(id:23104), 紗羅 憐霞(id:170382), 寿司屋の湯のみ(id:156080), Loveless(id:129239), Maakun(id:16735), Maririnmanso(id:12205), KASAGI(id:24405), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_de99806d22c718e3a794e33b239c5b9c
+      translationID: tr_56a7e40acd98d9b5f38bdd8bd61d3171
 - sentence: "どうもおなかの具合がよくない。"
   translations:
     en: "Something seems to be wrong with my stomach."

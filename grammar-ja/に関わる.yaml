@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1255
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 家光に関わる説話が残されている。
+  translations:
+    en: There is a story about Iemitsu that remains in existence today.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00970
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '70'
+      url: https://ja.wikipedia.org/w/index.php?curid=271226
+      publishedText: 家光に関わる説話が残されている。
+      publishedTextSHA256: 5efe271011b36305b204b8c2d4bc9f972e4856383be724e49d42db1063fd3ff6
+    translation:
+      language: en
+      sentenceID: '70'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: There is a story about Iemitsu that remains in existence today.
+      publishedTextSHA256: 653279f2bfe9fb4c5d585c9d6e39c9d6f9ed8c0b24f642e42d3e2b236981f48a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00970.xml
+      sha256: 912d42f54d133aef809e0806845cc6b43e625fa1be0a03c1cdc912a9750d724c
+      title: 五色不動
+      pageID: '271226'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 Kentin(id:6768), Tomzo(id:16777), ☆ＴＡＣ★(id:56712), Kstigarbha(id:13376), Urania(id:7213), 松永英明(id:10337), お掃除大好き(id:99320), Artfan(id:15278), 酢溜まり氷(id:65987), Rusk(id:9895), OSY(id:35563), 日陰猫Joga(id:9749), Gwano(id:185367), IwaimBot(id:190695), Knua(id:66861), Triglav(id:97297), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=271226&action=history
+    attribution: 'copyright (c) 2010 Kentin(id:6768), Tomzo(id:16777), ☆ＴＡＣ★(id:56712), Kstigarbha(id:13376), Urania(id:7213), 松永英明(id:10337), お掃除大好き(id:99320), Artfan(id:15278), 酢溜まり氷(id:65987), Rusk(id:9895), OSY(id:35563), 日陰猫Joga(id:9749), Gwano(id:185367), IwaimBot(id:190695), Knua(id:66861), Triglav(id:97297), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_78832b028eac876bd2f3cb949be632a3
+      translationID: tr_31ea6085269369692703b4b8738c4dca
 - sentence: "これは我が校の名誉にかかわる問題だ。"
   translations:
     en: "The problem affects the prestige of our school."

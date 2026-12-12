@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1624
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 誰が埋葬されているかは未だ判然としていない。
+  translations:
+    en: Who was buried in it is not yet known.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00374
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=174699
+      publishedText: 誰が埋葬されているかは未だ判然としていない。
+      publishedTextSHA256: d9b1fd7f48ab8cb29923b40682bd8a373c663495d6f67023e2cfcafcbf57f783
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Who was buried in it is not yet known.
+      publishedTextSHA256: f8a347e62f0357f45287132d182ba86fe199f675aaf25905c33001bc17776461
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00374.xml
+      sha256: 2d034b8801250d40654462aba0b9347ce02a9ce1273ed6bbf865811991359f33
+      title: キトラ古墳
+      pageID: '174699'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_2241
+      copyright: copyright (c) 2010 Kanejan(id:78613), 月下薄氷(id:47743), Nnh(id:474), Reggaeman(id:6214), 二八(id:10408), Ffokoob(id:259570), BAKU(id:55205), 矢刺幹人(id:10639), 高木あゆみ(id:6492), SKI(id:37176), MAGERY(id:260410), 日陰猫Joga(id:9749), Rekishi(id:13885), Alljal(id:46858), Aduma(id:32899), Higashi(id:8842), Shishin(id:22312), BoB774(id:148281), Hibiki-c(id:171692), Japan Maik(id:254359), Risu1999(id:307403), Law soma(id:45202), VanishingDuck(id:125995), New Japan(id:310406), Hokuto7(id:18100), Ｈｉｒｏ２００６(id:59115), 彩華1226(id:64711), Ryoswd7(id:52452), 663highland(id:18755), Alexbot(id:157199), Ha～Ha(id:36403), Louperibot(id:128971), Tiu(id:9523), PCH(id:148258), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=174699&action=history
+    attribution: 'copyright (c) 2010 Kanejan(id:78613), 月下薄氷(id:47743), Nnh(id:474), Reggaeman(id:6214), 二八(id:10408), Ffokoob(id:259570), BAKU(id:55205), 矢刺幹人(id:10639), 高木あゆみ(id:6492), SKI(id:37176), MAGERY(id:260410), 日陰猫Joga(id:9749), Rekishi(id:13885), Alljal(id:46858), Aduma(id:32899), Higashi(id:8842), Shishin(id:22312), BoB774(id:148281), Hibiki-c(id:171692), Japan Maik(id:254359), Risu1999(id:307403), Law soma(id:45202), VanishingDuck(id:125995), New Japan(id:310406), Hokuto7(id:18100), Ｈｉｒｏ２００６(id:59115), 彩華1226(id:64711), Ryoswd7(id:52452), 663highland(id:18755), Alexbot(id:157199), Ha～Ha(id:36403), Louperibot(id:128971), Tiu(id:9523), PCH(id:148258), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0eeafb5f711d409228aca83c88c940b3
+      translationID: tr_dd0bf209769a8a3e36d625294536f647
 - sentence: "私の両親はまだ年寄りではない。"
   translations:
     en: "My parents aren't old yet."

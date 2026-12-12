@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1759
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 回峰行は七年間にわたる行である。
+  translations:
+    en: The circumambulation spans 7 years.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#sat00005
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '255'
+      url: https://ja.wikipedia.org/w/index.php?curid=30497
+      publishedText: 回峰行は七年間にわたる行である。
+      publishedTextSHA256: c618a90032974ea56c6e1958e477bad1472ef2d34ac7206b3a5bff8dd45f331c
+    translation:
+      language: en
+      sentenceID: '255'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The circumambulation spans 7 years.
+      publishedTextSHA256: c111c1616b4355b7f0d53a1749e1d88b381724aa5e43f0ab03f4832f8ba88335
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SAT/SAT00005.xml
+      sha256: dc0bb4060844be8c5c57433dec6da1696351ad243a42a393d020082dc7a4a38d
+      title: 延暦寺
+      pageID: '30497'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: WP_5283
+      copyright: copyright (c) 2010 Los688(id:12316), Nnh(id:474), Poppy(id:6431), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Kamakura(id:472), Halfd(id:145364), Jazzy(id:3202), ＋－(id:17104), ファービィ(id:129184), OSY(id:35563), Yas(id:739), あなん(id:6904), ウィキ豊(id:82961), ロリ(id:613), Bergmann(id:85282), たね(id:10372), КОЛЯ(id:59429), 松茸(id:27535), Shn(id:4425), Vrijbuiter(id:190856), Ｈｉｒｏ２００６(id:59115), Zwobot(id:23873), 公平(id:27915), Soudyui(id:213462), Thijs!bot(id:69644), スプライト(id:125926), 上(id:14148), AuBot(id:179501), ななみ(id:167248), Dnssgh(id:118255), トホホ川(id:50502), Junger(id:10282), こんにゃく(id:213491), Suisui(id:69), 机龍之介(id:61257), Zippin(id:9885), Modeha(id:1276), Kstigarbha(id:13376), Reggaeman(id:6214), Urania(id:7213), D.h(id:79056), 春野秋葉(id:36725), 武蔵野武蔵(id:7343), Kumatora(id:16941), Kurz(id:1601), ミッキーマウスのぬいぐるみ(id:80103), An-chan(id:14590), 大石寺信徒(id:59000), Loveless(id:129239), Chobot(id:20846), Comasyu(id:131941), Nopira(id:29335), 一休(id:17559), しるふぃ(id:11247), 水野白楓(id:22811), Tcyiswalk(id:7279), Oilstreet(id:31325), Aboshi(id:9318), Monado(id:53906), 663highland(id:18755), Dodon(id:187283), レジリデンス(id:57773), Chibang(id:19967), 商事品川(id:68669), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=30497&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), Nnh(id:474), Poppy(id:6431), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Kamakura(id:472), Halfd(id:145364), Jazzy(id:3202), ＋－(id:17104), ファービィ(id:129184), OSY(id:35563), Yas(id:739), あなん(id:6904), ウィキ豊(id:82961), ロリ(id:613), Bergmann(id:85282), たね(id:10372), КОЛЯ(id:59429), 松茸(id:27535), Shn(id:4425), Vrijbuiter(id:190856), Ｈｉｒｏ２００６(id:59115), Zwobot(id:23873), 公平(id:27915), Soudyui(id:213462), Thijs!bot(id:69644), スプライト(id:125926), 上(id:14148), AuBot(id:179501), ななみ(id:167248), Dnssgh(id:118255), トホホ川(id:50502), Junger(id:10282), こんにゃく(id:213491), Suisui(id:69), 机龍之介(id:61257), Zippin(id:9885), Modeha(id:1276), Kstigarbha(id:13376), Reggaeman(id:6214), Urania(id:7213), D.h(id:79056), 春野秋葉(id:36725), 武蔵野武蔵(id:7343), Kumatora(id:16941), Kurz(id:1601), ミッキーマウスのぬいぐるみ(id:80103), An-chan(id:14590), 大石寺信徒(id:59000), Loveless(id:129239), Chobot(id:20846), Comasyu(id:131941), Nopira(id:29335), 一休(id:17559), しるふぃ(id:11247), 水野白楓(id:22811), Tcyiswalk(id:7279), Oilstreet(id:31325), Aboshi(id:9318), Monado(id:53906), 663highland(id:18755), Dodon(id:187283), レジリデンス(id:57773), Chibang(id:19967), 商事品川(id:68669), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dd7ba2f29b54e0d5b9b3d51470f8f580
+      translationID: tr_3dba278dedd8267273253e9862fbfa3b
 - sentence: "トムとは長年にわたって親しくしている。"
   translations:
     en: "I've been friends with Tom for many years."

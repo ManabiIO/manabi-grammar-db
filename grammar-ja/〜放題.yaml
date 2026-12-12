@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1651
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 連続する3日間乗り放題、かつ指定された施設で割引などの特典を受けられる。
+  translations:
+    en: The ticket can be used without limit for three consecutive days, and you can enjoy discounts from certain facilities.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00009
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '63'
+      url: https://ja.wikipedia.org/w/index.php?curid=3935
+      publishedText: 連続する3日間乗り放題、かつ指定された施設で割引などの特典を受けられる。
+      publishedTextSHA256: 925ec60f52f617da62a18300b82cb9084d635a68fe8a10d05b525bd543fec481
+    translation:
+      language: en
+      sentenceID: '63'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The ticket can be used without limit for three consecutive days, and you can enjoy discounts from certain facilities.
+      publishedTextSHA256: db4bbf4f8dd884e3973189f1ddcfbeaa246305398f4ce1deb3d2ea2ee62d04f3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00009.xml
+      sha256: 0ecfab6b353f1e3cb37bc7220571919a7345983565610a4c3a08e68198c44efb
+      title: スルッとKANSAI
+      pageID: '3935'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: RS_5522
+      copyright: copyright (c) 2010 Kakiemon(id:137948), ヒロリン(id:15886), Nnh(id:474), バンデベル将軍(id:57494), BJP039(id:47469), Okome(id:98), Heavy Frisker(id:160741), Sina(id:10021), Kkhgl(id:21275), Lupinoid(id:68), Maxima m(id:28947), Gombe(id:27), マリンライン2(id:147814), 準急三条(id:25072), Amateur(id:58459), Alive(id:88260), Mikomaid(id:56139), Teru2005(id:15878), Hoge-(id:158), Starbacks(id:1018), Ai*matsushima(id:44965), Newsliner(id:9132), Hideyuki(id:9577), Bergmann(id:85282), Renaik(id:11096), Tomos(id:10), Utsuda(id:605), Kiku-zou(id:65314), Setomanko(id:3051), Petty(id:43013), 公平(id:27915), Rusk(id:9895), Miri(id:164), Mutumi06(id:82739), To-emon(id:23140), Suisui(id:69), Broad-Sky(id:68334), Kazu44(id:20963), Bakkai(id:7233), Excl-zoo(id:47086), 春野秋葉(id:36725), T.shima(id:67243), Mkb(id:11233), 暇・カキコ(id:65563), KARS(id:43022), Ohura(id:5986), Mari(id:1553), Sunen(id:10700), 崎宏(id:64519), サニードレッシング(id:15736), Dane-EV(id:56855), Hirotaro(id:1437), にとら(id:118146), 目蒲東急之介(id:34741), フルザエモン(id:118027), F-21(id:59339), W0746203-1(id:143726), Masa hey(id:15089), Shinkansen(id:13703), Tanuki Z(id:612), Unamu(id:14627), Twilight2640(id:134273), 210.(id:9838), オナガドリ(id:15179), ホイップ(id:44812), VZP10224(id:103223), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=3935&action=history
+    attribution: 'copyright (c) 2010 Kakiemon(id:137948), ヒロリン(id:15886), Nnh(id:474), バンデベル将軍(id:57494), BJP039(id:47469), Okome(id:98), Heavy Frisker(id:160741), Sina(id:10021), Kkhgl(id:21275), Lupinoid(id:68), Maxima m(id:28947), Gombe(id:27), マリンライン2(id:147814), 準急三条(id:25072), Amateur(id:58459), Alive(id:88260), Mikomaid(id:56139), Teru2005(id:15878), Hoge-(id:158), Starbacks(id:1018), Ai*matsushima(id:44965), Newsliner(id:9132), Hideyuki(id:9577), Bergmann(id:85282), Renaik(id:11096), Tomos(id:10), Utsuda(id:605), Kiku-zou(id:65314), Setomanko(id:3051), Petty(id:43013), 公平(id:27915), Rusk(id:9895), Miri(id:164), Mutumi06(id:82739), To-emon(id:23140), Suisui(id:69), Broad-Sky(id:68334), Kazu44(id:20963), Bakkai(id:7233), Excl-zoo(id:47086), 春野秋葉(id:36725), T.shima(id:67243), Mkb(id:11233), 暇・カキコ(id:65563), KARS(id:43022), Ohura(id:5986), Mari(id:1553), Sunen(id:10700), 崎宏(id:64519), サニードレッシング(id:15736), Dane-EV(id:56855), Hirotaro(id:1437), にとら(id:118146), 目蒲東急之介(id:34741), フルザエモン(id:118027), F-21(id:59339), W0746203-1(id:143726), Masa hey(id:15089), Shinkansen(id:13703), Tanuki Z(id:612), Unamu(id:14627), Twilight2640(id:134273), 210.(id:9838), オナガドリ(id:15179), ホイップ(id:44812), VZP10224(id:103223), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_28549f96c3c36a3c58f39f1b9ab9074b
+      translationID: tr_311fe4fc9d0e264653d928f197e78957
 - sentence: "新宿駅近くの居酒屋を予約しました。2時間飲み放題で2500円です。"
   translations:
     en: "I've made a reservation at an izakaya near Shinjuku Station. It's all you can drink for 2 hours for 2,500 yen."

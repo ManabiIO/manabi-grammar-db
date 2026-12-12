@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.312
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 医師に診せても、手の施しようがない、と見放される。
+  translations:
+    en: Doctors gave up on them saying that they couldn't be cured.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00192
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=793693
+      publishedText: 医師に診せても、手の施しようがない、と見放される。
+      publishedTextSHA256: 2ff8ceda09d7f2618a2e735feb6530c3745bbd84eb345ff8d083d0721c30a683
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Doctors gave up on them saying that they couldn't be cured.
+      publishedTextSHA256: fd616ade92b602f31972b5032b56e97c3450aea0603bb5c81d188b7a00aaf6f0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00192.xml
+      sha256: 5b7077b6ffcf3bad632f5a33f4cc0f66757e2ce0efec24e0eb2df668a9397069
+      title: 粉河寺縁起絵巻
+      pageID: '793693'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: HM_4567
+      copyright: copyright (c) 2010 663highland(id:18755), ととりん(id:31982), Mooko(id:36162), Urania(id:7213), Charenji(id:7908), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=793693&action=history
+    attribution: 'copyright (c) 2010 663highland(id:18755), ととりん(id:31982), Mooko(id:36162), Urania(id:7213), Charenji(id:7908), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bbccf1c8c6672df203275bbb77b96316
+      translationID: tr_78a044cfc4d67dae9d558aee6424ea89
 - sentence: "何とも言いようがないなあ。"
   translations:
     en: "I just don't know what to say."

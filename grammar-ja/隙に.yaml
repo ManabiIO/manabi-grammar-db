@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1611
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: その隙に李敬玄は全軍を退却させた。
+  translations:
+    en: Ri Keigen took advantage of this opportunity to have his forces retreat.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03664
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '44'
+      url: https://ja.wikipedia.org/w/index.php?curid=744290
+      publishedText: その隙に李敬玄は全軍を退却させた。
+      publishedTextSHA256: cb4bf447842f972413426c8c5510c9eda690cbae92c61b0d4dea4e496ddd5060
+    translation:
+      language: en
+      sentenceID: '44'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Ri Keigen took advantage of this opportunity to have his forces retreat.
+      publishedTextSHA256: aa3f2ee6b416146cfcfa02dedbbd16e0a4b380095e9c8ce6a38222d321517596
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03664.xml
+      sha256: 3413a91388524433d7598d6560e5813a5a6f633c8f31fb1015fd20fd980ba771
+      title: 黒歯常之
+      pageID: '744290'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MK_6637
+      copyright: copyright (c) 2010 Nlu(id:31402), 田英(id:85936), Yonoemon(id:55450), ひろくん(id:79638), Alex72(id:85353), Dabbler(id:65389), 葉月(id:25674), 伏儀(id:142093), Blooms(id:30658), Revi(id:119090), Wybot(id:81801), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=744290&action=history
+    attribution: 'copyright (c) 2010 Nlu(id:31402), 田英(id:85936), Yonoemon(id:55450), ひろくん(id:79638), Alex72(id:85353), Dabbler(id:65389), 葉月(id:25674), 伏儀(id:142093), Blooms(id:30658), Revi(id:119090), Wybot(id:81801), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d0471753a042ffa0b9b9759e18de2a17
+      translationID: tr_a4b3bf5f0d9f64932141a46f6e02e324
 - sentence: "犯人とその仲間は目を離した隙に逃げ出した。"
   translations:
     en: "The criminal and his companions ran away while we weren't looking."

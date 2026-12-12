@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1316
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: 同志社は国賊であるかのように罵られたという。
+  translations:
+    en: Doshisha was cursed, as if it were a traitor to Japan.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#scl00005
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '119'
+      url: https://ja.wikipedia.org/w/index.php?curid=59425
+      publishedText: 同志社は国賊であるかのように罵られたという。
+      publishedTextSHA256: 014b5ab62b479e9f29aa343b1b5fb09060ec9cf43d6f8b567968adadb279f662
+    translation:
+      language: en
+      sentenceID: '119'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Doshisha was cursed, as if it were a traitor to Japan.
+      publishedTextSHA256: 5f20fee83423fb909f9657a9780d9a470fa425afa91455e1fa4219432fda9567
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SCL/SCL00005.xml
+      sha256: 50e35d2b528d853bc49a44d9b7ec578a8e5408d49c33cd090dba145c3b761db7
+      title: 学校法人同志社
+      pageID: '59425'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Koujirou(id:123455), Mait(id:73947), 松浸史(id:78240), TI(id:29132), Yukke123(id:178302), 春野秋葉(id:36725), Kaityo(id:89922), Erlebnistypus(id:19099), サヴォイ(id:15873), S ysk126(id:115169), 秋の虹(id:18259), NORITO,S(id:30100), Ons(id:21830), 三菱善次郎(id:21924), Akinoniji(id:56111), Shadow ump(id:112836), NIKE(id:16342), Component(id:146478), TATSUNORI(id:186675), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=59425&action=history
+    attribution: 'copyright (c) 2010 Koujirou(id:123455), Mait(id:73947), 松浸史(id:78240), TI(id:29132), Yukke123(id:178302), 春野秋葉(id:36725), Kaityo(id:89922), Erlebnistypus(id:19099), サヴォイ(id:15873), S ysk126(id:115169), 秋の虹(id:18259), NORITO,S(id:30100), Ons(id:21830), 三菱善次郎(id:21924), Akinoniji(id:56111), Shadow ump(id:112836), NIKE(id:16342), Component(id:146478), TATSUNORI(id:186675), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e0906da8c2127475b6e80a1a7395d056
+      translationID: tr_d49e78f5935ad91ad4cef6a257d14a5a
 - sentence: "彼は何でも知っているかのように話す。"
   translations:
     en: "He talks as though he knew everything."

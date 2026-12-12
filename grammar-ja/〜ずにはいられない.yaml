@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1315
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: この火の玉が飛び回る光景を目にした者は、1人残らず驚かずにはいられなかったという。
+  translations:
+    en: It is said that all people who saw the fiery apparition flying around were completely stunned.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01387
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=940091
+      publishedText: この火の玉が飛び回る光景を目にした者は、1人残らず驚かずにはいられなかったという。
+      publishedTextSHA256: 80638cb3bccdfd088ae0c609f3e3bd5c0c99cddb0c5d0c1cc589178d10f55080
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is said that all people who saw the fiery apparition flying around were completely stunned.
+      publishedTextSHA256: ddd4f78a30a4d5da5eec443393b78fca2720dac8b727aad73c5f246fe9caadcd
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01387.xml
+      sha256: 2cbf3cbe77f05dbe0f6c9f16ea8dc805a8caade2c220c124ef5feb7f47af823c
+      title: 姥ヶ火
+      pageID: '940091'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SS_6374
+      copyright: copyright (c) 2010 逃亡者(id:14864), 蒼海牧菜(id:78923), クモハモハ大王(id:185685), Buckstars(id:8767), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=940091&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), 蒼海牧菜(id:78923), クモハモハ大王(id:185685), Buckstars(id:8767), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_02597e3c45ba278ce2b445b893c4fe63
+      translationID: tr_8eaeaa09b6fa290f4fd8e24067597de6
 - sentence: "将来の事を考えずにはいられない。"
   translations:
     en: "I can't help thinking of the future."

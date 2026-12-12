@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.886
 ruleVersion: 1
 examples: []
 exampleSentences:
+- sentence: 今日・明日の事しか考えない人々の姿を見て考えると、人の生涯は儚いものであります。
+  translations:
+    en: Judging from people who think about today and tomorrow only, human life is transitory.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00836
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=1401825
+      publishedText: 今日・明日の事しか考えない人々の姿を見て考えると、人の生涯は儚いものであります。
+      publishedTextSHA256: fa6adb72b9747527ddf611302148635ffefb70cd2253b236dd89e4db00e4846c
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Judging from people who think about today and tomorrow only, human life is transitory.
+      publishedTextSHA256: 40c589c0fbcaee77add5d36977f5f62f72bba1286fa77b2bd72d71e074c02a7c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00836.xml
+      sha256: 21edbf6e09bc95a5c0512f40b52a2b9d904041bf023422bb7d8db426f823b646
+      title: 白骨 (御文)
+      pageID: '1401825'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AK_4150
+      copyright: copyright (c) 2010 Kurz(id:1601), Resto1578(id:168692), MioUzaki(id:89034), アイザール(id:133157), 磯キリン(id:64770), Mishika(id:276), Klesha(id:203751), Namazu-tron(id:135120), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1401825&action=history
+    attribution: 'copyright (c) 2010 Kurz(id:1601), Resto1578(id:168692), MioUzaki(id:89034), アイザール(id:133157), 磯キリン(id:64770), Mishika(id:276), Klesha(id:203751), Namazu-tron(id:135120), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dea829b13d32921055aa5ddbbc14d878
+      translationID: tr_ab07c508f908633e962cc2090894dc41
 - sentence: "人生は儚いよ、とよく人は言う。"
   translations:
     en: "They often say that life is short."

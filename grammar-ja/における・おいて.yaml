@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.970
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 日本においては、春分の日は国民の祝日となる。
+  translations:
+    en: In Japan, Shunbun No Hi (Vernal Equinox Day) is a public holiday.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00278
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=14306
+      publishedText: 日本においては、春分の日は国民の祝日となる。
+      publishedTextSHA256: e16b9c4876cf95edcc145622fc5efacb296d8ff1764898d39c5318e07b6a3710
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In Japan, Shunbun No Hi (Vernal Equinox Day) is a public holiday.
+      publishedTextSHA256: 89fc8b527567be8a242193f741b0665e08ac857600c65a4b5b91a1dde30e6d1f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00278.xml
+      sha256: 8e8c16e46f1347d5e59b3b0c516be0a87ba92ca0eced17fe9e1c4c5f271475b7
+      title: 春分
+      pageID: '14306'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: PB_5149
+      copyright: copyright (c) 2010 TRIBESMAN(id:4735), Ligar(id:12623), クモハモハ大王(id:185685), Nnh(id:474), Carbuncle(id:346), たね(id:10372), まじかんと(id:10923), 春野秋葉(id:36725), Aphaia(id:3132), 柑橘類(id:112137), Dada(id:17342), 伊６８(id:2852), Ribbon(id:172), Chobot(id:20846), Point136(id:211299), Mr．100(id:40549), Hina(id:5799), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=14306&action=history
+    attribution: 'copyright (c) 2010 TRIBESMAN(id:4735), Ligar(id:12623), クモハモハ大王(id:185685), Nnh(id:474), Carbuncle(id:346), たね(id:10372), まじかんと(id:10923), 春野秋葉(id:36725), Aphaia(id:3132), 柑橘類(id:112137), Dada(id:17342), 伊６８(id:2852), Ribbon(id:172), Chobot(id:20846), Point136(id:211299), Mr．100(id:40549), Hina(id:5799), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5609a06d83338fe2ef06c045cd361645
+      translationID: tr_15b7671ebaad2917b3fa730142621993
 - sentence: "音楽における好みは人によって異なる。"
   translations:
     en: "Tastes in music vary from person to person."

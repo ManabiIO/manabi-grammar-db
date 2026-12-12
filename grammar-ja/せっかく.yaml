@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.852
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: これにより、信長はせっかく得た越前を一向宗に奪われることになった。
+  translations:
+    en: This means Nobunaga was deprived of his hard-earned Echizen by the Ikko sect.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01316
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '50'
+      url: https://ja.wikipedia.org/w/index.php?curid=348163
+      publishedText: これにより、信長はせっかく得た越前を一向宗に奪われることになった。
+      publishedTextSHA256: e8e92e954229f7b03cd9f2dffd3775062f64af71c20dae3f58be8ac42a28948d
+    translation:
+      language: en
+      sentenceID: '50'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This means Nobunaga was deprived of his hard-earned Echizen by the Ikko sect.
+      publishedTextSHA256: c2db3a4947533ad40743278ee42c0f21412d5afdcca32720c0d03f5839037c52
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01316.xml
+      sha256: 840be08a8b09b15468f653d346a731309725c6a97ea7b7baf5def069c5fea429
+      title: 石山合戦
+      pageID: '348163'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HO_6740
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Okapia2(id:98589), Tantalos(id:241617), ZassouTori(id:136771), Chi-Ham(id:143515), 麝香(id:89874), 水野白楓(id:22811), Tast(id:29478), 219.106の者(id:151047), Yanahan(id:2437), Kamakura(id:472), 蚯蚓(id:254651), ブレイズマン(id:183852), Kagetudo(id:163875), Aboshi(id:9318), Kamitani(id:30757), 前田左衛門佐(id:194701), Rusk(id:9895), 日本一弱い男(id:92046), Sabkakusikaku(id:277058), Bramble(id:30443), R2d2(id:48878), Nopira(id:29335), Tokugawa(id:61656), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=348163&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Okapia2(id:98589), Tantalos(id:241617), ZassouTori(id:136771), Chi-Ham(id:143515), 麝香(id:89874), 水野白楓(id:22811), Tast(id:29478), 219.106の者(id:151047), Yanahan(id:2437), Kamakura(id:472), 蚯蚓(id:254651), ブレイズマン(id:183852), Kagetudo(id:163875), Aboshi(id:9318), Kamitani(id:30757), 前田左衛門佐(id:194701), Rusk(id:9895), 日本一弱い男(id:92046), Sabkakusikaku(id:277058), Bramble(id:30443), R2d2(id:48878), Nopira(id:29335), Tokugawa(id:61656), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7133f7f5515300a312def13834709bd6
+      translationID: tr_93a9d666eb55b5da5d6e748f1981f805
 - sentence: "あーあ、せっかくお母さんには内緒にしてた計画なのに、もうばれちゃった。"
   translations:
     en: "Oh no... I tried so hard to keep the plan secret from my mom, but she already found out."

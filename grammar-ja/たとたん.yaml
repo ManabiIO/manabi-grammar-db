@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1642
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 春永は、久吉の活花を激賞するが光秀のを見たとたん機嫌を損ね、けなしている。
+  translations:
+    en: Harunaga extravagantly praises Hisayoshi's flower arrangement, but after seeing Mitsuhide's, his mood suddenly worsens.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01978
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '16'
+      url: https://ja.wikipedia.org/w/index.php?curid=1209976
+      publishedText: 春永は、久吉の活花を激賞するが光秀のを見たとたん機嫌を損ね、けなしている。
+      publishedTextSHA256: 113d5d1790f2b70aef26523fadeb4e2bd71221ae83f1a97558cef72ab51b3eec
+    translation:
+      language: en
+      sentenceID: '16'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Harunaga extravagantly praises Hisayoshi's flower arrangement, but after seeing Mitsuhide's, his mood suddenly worsens.
+      publishedTextSHA256: 67f3bac58eeb3894e19bfc30d30f6cbdf9f70fa2d6883d71eab5935fb9eebf3a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01978.xml
+      sha256: 5e457c3859aa9927a0ce79efa275f12bf306f24abc3c3f41c655af15d1c76596
+      title: 時今也桔梗旗揚
+      pageID: '1209976'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_6416
+      copyright: copyright (c) 2010 ととりん(id:31982), Daddy t3(id:26516), FREEZA(id:68069), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1209976&action=history
+    attribution: 'copyright (c) 2010 ととりん(id:31982), Daddy t3(id:26516), FREEZA(id:68069), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ba204faa727de9e9ebf4f916756f0344
+      translationID: tr_490c3772f5b1bd183c17025f2a38091e
 - sentence: "電話を切ったとたんにまた鳴り出した。"
   translations:
     en: "No sooner had I hung up than the phone started ringing again."

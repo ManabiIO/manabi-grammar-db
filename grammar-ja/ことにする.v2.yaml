@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1769
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: そこで、一寸法師は自分から家を出ることにした。
+  translations:
+    en: Therefore, Issunboshi decided for himself to leave his home.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00535
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '19'
+      url: https://ja.wikipedia.org/w/index.php?curid=197392
+      publishedText: そこで、一寸法師は自分から家を出ることにした。
+      publishedTextSHA256: 237067fb2203f965048d7191a65b12becfec5d74812ab39ad0735c29fe038331
+    translation:
+      language: en
+      sentenceID: '19'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Therefore, Issunboshi decided for himself to leave his home.
+      publishedTextSHA256: 7fdcb38aaf423e5539b65e87a90af7a8cacc1af12b74945186a3c94dc60dbeae
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00535.xml
+      sha256: 54fdfac12209327fd521f05190c8feee08e464546e43dbf0526af03ed886c009
+      title: 一寸法師
+      pageID: '197392'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Tail furry(id:100962), Dog-dog(id:111630), D.h(id:79056), MIO(id:31681), 逃亡者(id:14864), Encyacht(id:225036), Revth(id:12179), Tjan(id:17305), Anexus6(id:190046), Greenland4(id:114494), Boca samba(id:137526), K-Phil(id:53114), Loveless(id:129239), Yas(id:739), TANUKI(id:28527), Junger(id:10282), Riden(id:27573), Kouko0515(id:100370), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=197392&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Tail furry(id:100962), Dog-dog(id:111630), D.h(id:79056), MIO(id:31681), 逃亡者(id:14864), Encyacht(id:225036), Revth(id:12179), Tjan(id:17305), Anexus6(id:190046), Greenland4(id:114494), Boca samba(id:137526), K-Phil(id:53114), Loveless(id:129239), Yas(id:739), TANUKI(id:28527), Junger(id:10282), Riden(id:27573), Kouko0515(id:100370), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_08b06aaae996572da1604b307ebd0c5c
+      translationID: tr_96855eb6e37764ecd2c48ac33fb5bdf5
 - sentence: "ここで迷わず迂回路を取ることにする。"
   translations:
     en: "Here I decide, without hesitating, to take the alternative route."
