@@ -3,6 +3,9 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 味だけならともかく、利益を考えるとそうもいかないでしょうねぇ。
+  translations:
+    en: 'AI translation: If it were just a question of taste, maybe, but once you factor in making a profit, I doubt it''d be that simple.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-10864
   provenance:
     provider: RealPersonaChat

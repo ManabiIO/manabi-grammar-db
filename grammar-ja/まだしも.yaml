@@ -3,6 +3,9 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: せめて興味がある本ならまだしもおかたい本はさすがに酷ですよね。
+  translations:
+    en: 'AI translation: It might be different if it were at least a book you were interested in, but a dry, serious book is asking a bit much, isn''t it?'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-06932
   provenance:
     provider: RealPersonaChat

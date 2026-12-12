@@ -15,6 +15,7 @@ def coverage(rows, relationships):
     credits = Counter()
     methods = Counter()
     distinct_pairs = set()
+    ai_originals = set()
     untranslated = set()
     untranslated_count = 0
     hosts = Counter()
@@ -36,6 +37,9 @@ def coverage(rows, relationships):
             origin = example["translationOrigin"]
             methods[origin] += 1
             human += origin in {"human", "human-reviewed"}
+            if origin == "ai":
+                ai_originals.add((provenance["provider"], provenance["original"]["sentenceID"]))
+                continue
             distinct_pairs.add((provenance["provider"], provenance.get("article", {}).get("member"),
                                 provenance["original"]["sentenceID"],
                                 provenance["translation"]["sentenceID"]))
@@ -50,6 +54,7 @@ def coverage(rows, relationships):
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
                           for field in ("references", "guides", "examples", "humanTranslations", "outgoingTargets")},
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
+        "distinctAITranslatedOriginals": len(ai_originals),
         "untranslatedPlacements": untranslated_count, "distinctUntranslatedSentences": len(untranslated),
         "byProvider": dict(credits), "byTranslationOrigin": dict(methods),
         "guideLinks": sum(hosts.values()), "guideTextFragments": fragments, "byGuideHost": dict(hosts),

@@ -3,6 +3,9 @@ ruleVersion: 2
 examples: []
 exampleSentences:
 - sentence: 小学生の時が最後でそれっきり行ってないです。
+  translations:
+    en: 'AI translation: The last time I went was in elementary school, and I haven''t been back since.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-11276
   provenance:
     provider: RealPersonaChat

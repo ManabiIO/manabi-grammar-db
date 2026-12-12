@@ -3,6 +3,9 @@ ruleVersion: 2
 examples: []
 exampleSentences:
 - sentence: 今から思えば、私は何も心構えができていなかったと思います。
+  translations:
+    en: 'AI translation: Looking back, I don''t think I was mentally prepared at all.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-01744
   provenance:
     provider: RealPersonaChat

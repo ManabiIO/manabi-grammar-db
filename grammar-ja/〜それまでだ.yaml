@@ -3,6 +3,9 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 結局スパイスはプラスアルファ的要素なので、苦手ならそれまでですよね。
+  translations:
+    en: 'AI translation: Spices are just an extra, after all, so if you don''t like them, that''s that, right?'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-11002
   provenance:
     provider: RealPersonaChat

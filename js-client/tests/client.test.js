@@ -22,6 +22,17 @@ describe('ManabiGrammarDbClient', () => {
     client?.close();
   });
 
+  it('distinguishes AI translations from the source dialogue in text and metadata', () => {
+    const item = client.get('ja', '今から思えば', 1).data.exampleSentences.find(
+      e => e.provenance.provider === 'RealPersonaChat'
+    );
+    expect(item.translationOrigin).toBe('ai');
+    expect(item.translations.en).toMatch(/^AI translation: \S/);
+    expect(item.provenance.original.publishedText).toBe(item.sentence);
+    expect(item.provenance).not.toHaveProperty('translation');
+    expect(item.sourceUrl).toContain('realpersonachat.md#dialogue-01744');
+  });
+
   it('returns all rows with parsed JSON', () => {
     const rows = client.all();
     expect(rows.length).toBeGreaterThan(0);

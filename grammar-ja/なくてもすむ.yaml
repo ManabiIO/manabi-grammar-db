@@ -3,6 +3,9 @@ ruleVersion: 5
 examples: []
 exampleSentences:
 - sentence: 雑談系と言うか、画面見なくても済むものをよく見てます
+  translations:
+    en: 'AI translation: I often watch things like chat shows where I don''t have to look at the screen.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-05195
   provenance:
     provider: RealPersonaChat

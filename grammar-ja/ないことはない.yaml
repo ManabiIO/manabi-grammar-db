@@ -3,6 +3,9 @@ ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: 出来ないことはないと思うんですけどね。
+  translations:
+    en: 'AI translation: Well, I wouldn''t say it''s impossible.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-05848
   provenance:
     provider: RealPersonaChat

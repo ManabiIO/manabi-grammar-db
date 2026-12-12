@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import realpersonachat as chat
 from audit_example_translations import audit_example_translations
 from content import parse_markdown_sections
 
@@ -48,6 +49,18 @@ class ExampleTranslationAuditTests(unittest.TestCase):
         self.git("-c", "user.name=Audit Test", "-c", "user.email=test@example.com", "commit",
                  "--no-gpg-sign", "--no-verify", "-q", "-m", message)
         return self.git("rev-parse", "HEAD")
+
+    def test_ai_wording_keeps_only_the_japanese_publisher_credit(self):
+        item = chat.example("00001:3", "A", "jsonl/ja/realpersonachat-ja/000000.jsonl", 1, "sent_" + "a" * 32)
+        item.update(translations={"en": chat.AI_PREFIX + "B"}, translationOrigin="ai")
+        path = self.repo / "grammar-ja" / "A.yaml"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"ruleID": "grammar.ja.audit", "exampleSentences": [item]}))
+        self.commit("Local translation")
+        row, = audit_example_translations(self.repo)["examples"]
+        self.assertEqual(row["translationOrigin"], "ai")
+        self.assertIsNone(row["externalProvenance"])
+        self.assertEqual(row["originalProvenance"], item["provenance"])
 
     def test_reads_exact_rows_and_line_ranges_from_committed_yaml(self):
         repo = self.repo

@@ -1,6 +1,6 @@
 # Manabi Grammar DB
 
-The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each has a pinned source binding or a focused external guide. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no pair was selected for that sense.
+The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each has a pinned source binding or a focused external guide. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
 
 The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text-Archive) preserves the previous mixed-origin snapshot for historical review. Do not use it as a content source.
 
@@ -33,8 +33,9 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 - [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for English. The original authorship language of the Japanese article is unknown.
 - [Tatoeba](https://tatoeba.org/) contributors supply directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
+- [RealPersonaChat](docs/realpersonachat.md) provides original human Japanese dialogue under CC BY-SA 4.0. Manabi adds English translations with `translationOrigin: ai` and a visible `AI translation: ` prefix for readers that display only the text. Keep the label when displaying the translation. The publisher credit covers Japanese only.
 
-The SQLite `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed` and `ai`. Neither is imported by the current adapters.
+The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed`.
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
@@ -47,6 +48,13 @@ For Tatoeba, pass the shard path, one-based document line, Japanese sentence ID 
 ```sh
 mise exec -- python scripts/select_tatoeba.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
   jsonl/ja/tatoeba-ja/000303.jsonl:454:869788:430020
+```
+
+Use the human conversation build for RealPersonaChat. The selector exports Japanese only. Pass `--chat-build DIR` to the verifier if the build is outside the default sibling location. Use `--print-chat-credits` to regenerate `docs/realpersonachat.md`. The source check compares the Japanese text and credits with the conversation record. The selection digest also covers any local English wording and its label.
+
+```sh
+mise exec -- python scripts/realpersonachat.py ../manabi-sentence-db/data/builds/qualified-expanded-20261023 \
+  jsonl/ja/realpersonachat-ja/000010.jsonl:70:sent_d42a633a3636f92f444254ade27013e4
 ```
 
 Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded.
@@ -69,7 +77,7 @@ English locale. `projectPublication` points to the sentence and translation
 lines at the resolved commit. `exampleSourceUrl` preserves any example-level
 source link. `externalProvenance` reports a stored direct or alternative pair
 only for its credited locale, after checking the recorded wording and digest
-against the committed YAML. The report runs offline. Use the external records
+against the committed YAML. For locally translated dialogue, `originalProvenance` identifies the Japanese source and `externalProvenance` is null. The report runs offline. Use the external records
 to verify attribution and the publication links to trace the project's wording.
 
 ### Checking example overlap
@@ -86,7 +94,7 @@ Review matches in context. Short everyday sentences can coincide independently. 
 
 ## Measuring coverage
 
-Run `mise exec -- python scripts/audit_coverage.py` for an offline summary. Use `--missing examples` to list the remaining points by headword, variant and stable ID. Other filters are `references`, `guides`, `humanTranslations` and `outgoingTargets`. A repeated pair counts once per placement and once overall as a distinct source pair. An absent outgoing link means the source declares no such link.
+Run `mise exec -- python scripts/audit_coverage.py` for an offline summary. Use `--missing examples` to list the remaining points by headword, variant and stable ID. Other filters are `references`, `guides`, `humanTranslations` and `outgoingTargets`. The report counts AI translations and untranslated originals separately from published pairs. A repeated pair counts once per placement and once overall as a distinct source pair. An absent outgoing link means the source declares no such link.
 
 ## Authoring content
 

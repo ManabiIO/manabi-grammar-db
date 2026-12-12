@@ -180,7 +180,7 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                 first = min(sentence_lines[0], translation_lines[0])
                 last = max(sentence_lines[1], translation_lines[1])
                 pair = (
-                    provenance if provenance and provenance["translation"]["language"] == locale
+                    provenance if provenance and provenance.get("translation", {}).get("language") == locale
                     else None
                 )
                 anchor = f"L{first}" if first == last else f"L{first}-L{last}"
@@ -199,6 +199,7 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                     },
                     "exampleSourceUrl": example.get("sourceUrl"),
                     "externalProvenance": pair,
+                    **({"originalProvenance": provenance} if provenance and "translation" not in provenance else {}),
                     "readingReview": reviews.get((example["sentence"], english)) if locale == "en" else None,
                 })
     if review_records:

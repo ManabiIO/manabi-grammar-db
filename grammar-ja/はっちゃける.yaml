@@ -3,6 +3,9 @@ ruleVersion: 1
 examples: []
 exampleSentences:
 - sentence: はっちゃけてください！
+  translations:
+    en: 'AI translation: Go ahead and let loose!'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-03389
   provenance:
     provider: RealPersonaChat

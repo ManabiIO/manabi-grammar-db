@@ -44,6 +44,22 @@ class DialogueTests(unittest.TestCase):
         self.assertIn(chat.url("00001"), chat.credits(self.rows))
         self.assertTrue(self.item["sourceUrl"].endswith("#dialogue-00001"))
 
+    def test_ai_english_is_labeled_and_never_counted_as_a_source_pair(self):
+        original = dict(self.item)
+        self.item.update(translations={"en": chat.AI_PREFIX + "B"}, translationOrigin="ai")
+        validate_example_provenance(self.rows[0][-1], "ja", "fixture")
+        with patch.object(chat, "select", return_value=[original]):
+            self.assertEqual(chat.verify(self.rows, None), 1)
+        summary, _ = coverage(self.rows, [])
+        self.assertEqual(summary["byTranslationOrigin"], {"ai": 1})
+        self.assertEqual(summary["distinctSourcePairs"], 0)
+        self.assertEqual(summary["distinctAITranslatedOriginals"], 1)
+        for changes in ({"translations": {"en": "B"}}, {"translations": {"en": chat.AI_PREFIX}},
+                        {"translationOrigin": "source-unknown"}, {"translationOrigin": "human"},
+                        {"translationEvidence": "https://example.org"}):
+            with patch.dict(self.item, changes), self.assertRaises(ValueError):
+                validate_example_provenance(self.rows[0][-1], "ja", "fixture")
+
     def test_rejects_uncredited_wording_and_translation_claims(self):
         data = self.rows[0][-1]
         validate_example_provenance(data, "ja", "fixture")

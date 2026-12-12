@@ -20,6 +20,7 @@ CREDIT = ("Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahar
           "and Ryuichiro Higashinaka. RealPersonaChat (2023).")
 LICENSE = {"id": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}
 NOTICE = "Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming."
+AI_PREFIX = "AI translation: "
 CREDIT_PAGE = "https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md"
 
 
@@ -45,13 +46,26 @@ def example(identifier, text, shard, line, occurrence):
     }
 
 
+def source_only(item):
+    """Exclude only explicitly labeled local English from the publisher comparison."""
+    if "translations" not in item and "translationOrigin" not in item:
+        return item
+    translations = item.get("translations", {})
+    english = translations.get("en")
+    if (item.get("translationOrigin") != "ai" or set(translations) != {"en"}
+            or not isinstance(english, str) or not english.startswith(AI_PREFIX)
+            or not english.removeprefix(AI_PREFIX).strip()):
+        raise ValueError("RealPersonaChat English requires an explicit AI translation label and origin")
+    return {key: value for key, value in item.items() if key not in {"translations", "translationOrigin"}}
+
+
 def validate(example_row, target, context):
     p = example_row["provenance"]
     original, loc = p["original"], p["sentenceDB"]
     expected = example(original["sentenceID"], original["publishedText"],
                        loc["shard"], loc["line"], loc["occurrenceID"])
-    if target != "ja" or example_row != expected:
-        raise ValueError(f"{context}: expected a credited Japanese-only RealPersonaChat excerpt")
+    if target != "ja" or source_only(example_row) != expected:
+        raise ValueError(f"{context}: expected a credited RealPersonaChat excerpt")
 
 
 def admitted(doc, shard, line, occurrence):
@@ -111,7 +125,7 @@ def verify(rows, build):
     if entries:
         locators = [e["provenance"]["sentenceDB"] for e in entries]
         keys = [(loc["shard"], loc["line"], loc["occurrenceID"]) for loc in locators]
-        if entries != select(build, keys):
+        if [source_only(item) for item in entries] != select(build, keys):
             raise ValueError("RealPersonaChat selection disagrees with the pinned Sentence DB records")
     return len(entries)
 
@@ -120,7 +134,9 @@ def credits(rows):
     lines = ["# RealPersonaChat", "", CREDIT, "",
              f"The [publisher]({PROJECT}/tree/{REVISION}) licenses these conversations under "
              f"[CC BY-SA 4.0]({LICENSE['url']}). The excerpts retain that license.", "",
-             NOTICE, "Only human conversations are included. No translation is supplied.", "",
+             NOTICE, "Only human conversations are included. The publisher supplies Japanese only.", "",
+             "Manabi added the English translations using AI. They are marked as AI translations "
+             "and shared under the same [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.", "",
              "Each ID starts with the dialogue number and zero-based utterance index. "
              "Optional segment offsets identify a sentence within the utterance.", ""]
     grouped = defaultdict(set)

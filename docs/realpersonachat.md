@@ -5,7 +5,9 @@ Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahara, and Ryui
 The [publisher](https://github.com/nu-dialogue/real-persona-chat/tree/28d0b6b3865b29cabc26c230a2db37cdf315e937) licenses these conversations under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The excerpts retain that license.
 
 Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming.
-Only human conversations are included. No translation is supplied.
+Only human conversations are included. The publisher supplies Japanese only.
+
+Manabi added the English translations using AI. They are marked as AI translations and shared under the same [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
 
 Each ID starts with the dialogue number and zero-based utterance index. Optional segment offsets identify a sentence within the utterance.
 

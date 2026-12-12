@@ -3,6 +3,9 @@ ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 戸棚とか冷蔵庫とか、そういうのには向かないということですね。
+  translations:
+    en: 'AI translation: So you mean it''s not suitable for things like cupboards or refrigerators.'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-00467
   provenance:
     provider: RealPersonaChat

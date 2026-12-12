@@ -3,6 +3,9 @@ ruleVersion: 3
 examples: []
 exampleSentences:
 - sentence: 子供にしたら、嬉しいですよね。
+  translations:
+    en: 'AI translation: From a child''s point of view, that must be exciting, right?'
+  translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-08942
   provenance:
     provider: RealPersonaChat
