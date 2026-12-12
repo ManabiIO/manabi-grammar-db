@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import sys
-from content import ROOT, collect_public_rows
+from content import ROOT, public_catalog
 from schema_contract import check_row_schema
 
 
 def main() -> int:
     try:
         check_row_schema()
-        collect_public_rows(ROOT)
-    except ValueError as error:
+        public_catalog(ROOT)
+    except (OSError, ValueError) as error:
         print(f"::error::{error}")
         return 1
     from validate_meaning_evidence import validate as validate_meaning_evidence

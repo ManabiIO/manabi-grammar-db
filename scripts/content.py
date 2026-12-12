@@ -442,8 +442,8 @@ def example_digest(rows):
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
-def collect_public_rows(root=ROOT):
-    rows = validate_source_content(collect_rows(root))
+def collect_public_rows(root=ROOT, *, registry=None):
+    rows = validate_source_content(collect_rows(root, registry=registry))
     pin = root / "references/sentence-db.sha256"
     if pin.exists() or any(data.get("exampleSentences") for *_, data in rows):
         if not pin.is_file() or pin.read_text(encoding="ascii").strip() != example_digest(rows):
@@ -451,7 +451,21 @@ def collect_public_rows(root=ROOT):
     return rows
 
 
+def public_catalog(root=ROOT):
+    """Validate the same source coverage and graph for lint, audits and SQLite."""
+    from grammar_relationships import normalize_relationships
+    registry = load_registry(root / "references/registry.json")
+    rows = collect_public_rows(root, registry=registry)
+    for _, _, _, data in rows:
+        if not data.get("referenceBindings") and not any(
+            sections.get("Guides") for sections in data["info"].values()
+        ):
+            raise ValueError(f"{data['ruleID']}: missing source binding or focused guide")
+    relationships = normalize_relationships(root / "references/jgram-relationships.json", registry, rows)
+    return rows, relationships
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] != ["--json"]: raise SystemExit("Usage: python scripts/content.py --json")
-    print(json.dumps(collect_public_rows(), ensure_ascii=False, separators=(",", ":")))
+    print(json.dumps(public_catalog()[0], ensure_ascii=False, separators=(",", ":")))

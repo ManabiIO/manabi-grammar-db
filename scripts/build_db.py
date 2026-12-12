@@ -9,8 +9,7 @@ import shutil
 import tempfile
 import uuid
 
-from content import ROOT as DBROOT, collect_public_rows as load_rows
-from grammar_relationships import normalize_relationships
+from content import ROOT as DBROOT, collect_public_rows as load_rows, public_catalog
 from schema_contract import check_row_schema
 
 SCHEMAS = DBROOT / "schemas"
@@ -175,11 +174,8 @@ def copy_js_client_bundle() -> None:
 def main() -> int:
     if not JS_CLIENT_ZIP.is_file():
         raise SystemExit("JS client bundle missing. Run 'mise run client-build' before rebuilding the database.")
-    rows = collect_rows()
-    registry = json.loads((DBROOT / "references/registry.json").read_text(encoding="utf-8"))
-    relationships = normalize_relationships(
-        DBROOT / "references/jgram-relationships.json", registry, rows
-    )
+    check_row_schema()
+    rows, relationships = public_catalog(DBROOT)
     create_database(rows, relationships)
     copy_schemas()
     copy_js_client_bundle()

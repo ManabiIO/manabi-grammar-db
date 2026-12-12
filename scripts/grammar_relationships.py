@@ -73,11 +73,15 @@ def normalize_relationships(
         expected_rows_sha256=expected_rows_sha256,
     )
     bindings = {}
+    bound_rules = set()
     for binding in registry["bindings"]:
         for reference_id in binding["references"]:
             if reference_id.startswith("takoboto:"):
                 if reference_id in bindings:
                     raise ValueError(f"Multiple active Takoboto rule bindings for {reference_id}")
+                if binding["ruleID"] in bound_rules:
+                    raise ValueError(f"Multiple Takoboto entries for rule {binding['ruleID']}")
+                bound_rules.add(binding["ruleID"])
                 bindings[reference_id] = binding
 
     rules = {}
@@ -93,7 +97,7 @@ def normalize_relationships(
         reference_id = reference["id"]
         binding = bindings.get(reference_id)
         if binding is None:
-            continue
+            raise ValueError(f"Missing current Takoboto rule binding for {reference_id}")
         rule = rules.get(binding["ruleID"])
         if rule is None:
             raise ValueError(f"No current grammar row for Takoboto reference {reference_id}")

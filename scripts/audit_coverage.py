@@ -1,0 +1,66 @@
+"""Summarize source-backed coverage and list specific gaps by stable rule ID."""
+import argparse
+from collections import Counter, defaultdict
+import json
+from urllib.parse import urlsplit
+
+from content import public_catalog
+
+
+def coverage(rows, relationships):
+    targets = defaultdict(set)
+    for link in relationships:
+        targets[link["originRuleID"]].add(link["targetRuleID"])
+    points = []
+    credits = Counter()
+    methods = Counter()
+    distinct_pairs = set()
+    hosts = Counter()
+    fragments = 0
+    for language, headword, variant, data in rows:
+        guides = [link["url"] for sections in data["info"].values() for link in sections.get("Guides", ())]
+        hosts.update(urlsplit(url).hostname for url in guides)
+        fragments += sum(":~:text=" in urlsplit(url).fragment for url in guides)
+        references = sorted({ref for binding in data.get("referenceBindings", ()) for ref in binding["references"]})
+        examples = data.get("exampleSentences", ())
+        human = 0
+        for example in examples:
+            provenance = example["provenance"]
+            origin = example["translationOrigin"]
+            methods[origin] += 1
+            human += origin in {"human", "human-reviewed"}
+            credits[provenance["provider"]] += 1
+            distinct_pairs.add((provenance["provider"], provenance["original"]["sentenceID"],
+                                provenance["translation"]["sentenceID"]))
+        points.append({
+            "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "targetLanguage": language,
+            "headword": headword, "variant": variant, "references": references,
+            "guides": len(guides), "examples": len(examples), "humanTranslations": human,
+            "outgoingTargets": len(targets.get(data["ruleID"], ())),
+        })
+    summary = {
+        "points": len(points),
+        "coveredPoints": {field: sum(bool(p[field]) for p in points)
+                          for field in ("references", "guides", "examples", "humanTranslations", "outgoingTargets")},
+        "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
+        "byProvider": dict(credits), "byTranslationOrigin": dict(methods),
+        "guideLinks": sum(hosts.values()), "guideTextFragments": fragments, "byGuideHost": dict(hosts),
+        "directedPairs": sum(map(len, targets.values())), "relationshipPositions": len(relationships),
+    }
+    return summary, points
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "outgoingTargets"],
+                        help="include only points missing this field, with the full catalog summary")
+    args = parser.parse_args()
+    summary, points = coverage(*public_catalog())
+    report = {"summary": summary}
+    if args.missing:
+        report["missing"] = [point for point in points if not point[args.missing]]
+    print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

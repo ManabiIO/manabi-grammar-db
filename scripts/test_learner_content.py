@@ -4,7 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from content import example_digest, collect_rows, collect_public_rows, parse_markdown_sections, validate_source_content
+from audit_coverage import coverage
+from content import example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections, validate_source_content
 from create_stub_entry import build_markdown_stub
 
 
@@ -96,6 +97,32 @@ class LearnerContentTests(unittest.TestCase):
             self.assertEqual(pair["translationOrigin"], "source-unknown")
             self.assertEqual(pair["provenance"]["translation"]["sentenceID"], en_id)
             self.assertEqual(pair["translations"]["en"], pair["provenance"]["translation"]["publishedText"])
+
+    def test_public_catalog_rejects_entry_without_a_binding_or_guide(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        directory = root / "grammar-ja"
+        directory.mkdir()
+        (directory / "猫.yaml").write_text('{"ruleID":"grammar.ja.cat","ruleVersion":1,"examples":[]}', encoding="utf-8")
+        (directory / "猫.en.md").write_text("# 猫\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "grammar.ja.cat: missing source"):
+            public_catalog(root)
+
+    def test_report_distinguishes_duplicate_placements_variants_and_directed_edges(self):
+        a = {"ruleID": "grammar.ja.first", "ruleVersion": 1,
+             "info": {"ja": {"Guides": [{"url": "https://example.org/a#:~:text=one"}]}},
+             "exampleSentences": [{"translationOrigin": "human", "provenance": {
+                 "provider": "TALPCo", "original": {"sentenceID": "1"}, "translation": {"sentenceID": "1"},
+             }}]}
+        b = {**a, "ruleID": "grammar.ja.second", "info": {}}
+        edge = {"originRuleID": a["ruleID"], "targetRuleID": b["ruleID"]}
+        summary, points = coverage([("ja", "同", 1, a), ("ja", "同", 2, b)], [edge, edge])
+        self.assertEqual(summary["distinctSourcePairs"], 1)
+        self.assertEqual(summary["examplePlacements"], 2)
+        self.assertEqual(summary["coveredPoints"]["humanTranslations"], 2)
+        self.assertEqual(summary["guideTextFragments"], 1)
+        self.assertEqual(summary["directedPairs"], 1)
+        self.assertEqual(summary["relationshipPositions"], 2)
+        self.assertEqual([(p["variant"], p["outgoingTargets"]) for p in points], [(1, 1), (2, 0)])
 
     def test_verified_example_digest_tracks_writing_credits_and_sense(self):
         row = next(row for row in collect_public_rows() if row[3].get("exampleSentences"))

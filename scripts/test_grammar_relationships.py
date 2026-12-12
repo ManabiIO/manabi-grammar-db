@@ -112,6 +112,16 @@ class GrammarRelationshipTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "only endpoint IDs and position"):
             load_relationships(self.path, self.registry)
 
+    def test_unlinked_archive_reference_must_still_have_its_own_rule(self):
+        self.references.append({**self.references[0], "entryID": 99, "id": "takoboto:99"})
+        with self.assertRaisesRegex(ValueError, "Missing current Takoboto rule binding for takoboto:99"):
+            normalize_relationships(self.path, self.registry, self.rows, expected_count=2,
+                                    expected_rows_sha256=self.rows_sha256)
+        self.registry["bindings"][0]["references"].append("takoboto:99")
+        with self.assertRaisesRegex(ValueError, "Multiple Takoboto entries for rule"):
+            normalize_relationships(self.path, self.registry, self.rows, expected_count=2,
+                                    expected_rows_sha256=self.rows_sha256)
+
     def test_stale_or_missing_rule_bindings_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "No current grammar row"):
             normalize_relationships(

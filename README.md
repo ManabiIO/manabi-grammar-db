@@ -57,6 +57,10 @@ The offline audit verifies the SHA-256 before opening the archive read-only. It 
 
 Review matches in context. Short everyday sentences can coincide independently. A match cannot establish origin or permission, and the recorded source may be a different provider. The command succeeds when it finds matches so that credited examples remain visible for review. It does not compare translations, Markdown, or paraphrases.
 
+## Measuring coverage
+
+Run `mise exec -- python scripts/audit_coverage.py` for an offline summary. Use `--missing examples` to list the remaining points by headword, variant and stable ID. Other filters are `references`, `guides`, `humanTranslations` and `outgoingTargets`. A repeated pair counts once per placement and once overall as a distinct source pair. An absent outgoing link means the source declares no such link.
+
 ## Authoring content
 
 ```sh
