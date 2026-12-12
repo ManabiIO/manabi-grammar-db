@@ -1,4 +1,4 @@
-"""Check Tatoeba and TALPCo examples against pinned local Sentence DB inputs."""
+"""Check Tatoeba, TALPCo and NICT Kyoto examples against pinned local Sentence DB inputs."""
 
 import argparse
 from collections import defaultdict
@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 from talpco_examples import verify_talpco
+from kyoto_examples import verify_kyoto
 from content import ROOT, collect_rows, example_digest, validate_source_content
 
 
@@ -176,6 +177,7 @@ def main():
     parser.add_argument("build", type=Path, help="local Sentence DB build directory with the pinned catalog.json")
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
+    parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
     parser.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
     args = parser.parse_args()
     try:
@@ -183,11 +185,14 @@ def main():
         result = verify_sentence_db(args.build, rows=rows)
         snapshot = args.talpco_snapshot or args.build.resolve().parent.parent / "snapshots/talpco-eb474624-20261031"
         talpco_count = verify_talpco(rows, snapshot)
+        kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"
+        kyoto_count = verify_kyoto(rows, kyoto)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.print_lock:
         print(example_digest(rows))
         return
+    print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
     print(f"Verified {result['pairs']} Tatoeba pairs across {result['shards']} shards in snapshot {result['snapshotID']}.")
 

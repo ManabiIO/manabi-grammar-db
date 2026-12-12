@@ -169,6 +169,9 @@
         },
         {
           "$ref": "#/$defs/talpcoProvenance"
+        },
+        {
+          "$ref": "#/$defs/kyotoProvenance"
         }
       ]
     },
@@ -254,10 +257,10 @@
           "const": "TALPCo"
         },
         "original": {
-          "$ref": "#/$defs/talpcoSentence"
+          "$ref": "#/$defs/corpusSentence"
         },
         "translation": {
-          "$ref": "#/$defs/talpcoSentence"
+          "$ref": "#/$defs/corpusSentence"
         },
         "translationRelation": {
           "const": "direct"
@@ -294,7 +297,125 @@
         }
       }
     },
+    "kyotoProvenance": {
+      "type": "object",
+      "required": [
+        "provider",
+        "original",
+        "translation",
+        "translationRelation",
+        "license",
+        "article",
+        "historyURL",
+        "attribution",
+        "modifications",
+        "sentenceDB"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "NICT Kyoto"
+        },
+        "original": {
+          "$ref": "#/$defs/corpusSentence"
+        },
+        "translation": {
+          "$ref": "#/$defs/corpusSentence"
+        },
+        "translationRelation": {
+          "const": "direct"
+        },
+        "license": {
+          "const": {
+            "id": "CC-BY-SA-3.0",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        "historyURL": {
+          "$ref": "#/$defs/attributedSentence/properties/url"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modifications": {
+          "type": "string",
+          "minLength": 1
+        },
+        "article": {
+          "type": "object",
+          "required": [
+            "member",
+            "sha256",
+            "title",
+            "pageID",
+            "dump",
+            "primaryTranslatorID",
+            "copyright"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "member": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}/[A-Z]{3}[0-9]{5}[.]xml$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "pageID": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "dump": {
+              "enum": [
+                "jawiki-20080607-pages-articles.xml",
+                "jawiki-20090527-pages-articles.xml"
+              ]
+            },
+            "primaryTranslatorID": {
+              "type": "string",
+              "minLength": 1
+            },
+            "copyright": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "sentenceDB": {
+          "type": "object",
+          "required": [
+            "snapshotID",
+            "occurrenceID",
+            "translationID"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "occurrenceID": {
+              "type": "string",
+              "pattern": "^sent_[a-f0-9]{32}$"
+            },
+            "translationID": {
+              "type": "string",
+              "pattern": "^tr_[a-f0-9]{32}$"
+            }
+          }
+        }
+      }
+    },
     "talpcoSentence": {
+      "$ref": "#/$defs/corpusSentence"
+    },
+    "corpusSentence": {
       "type": "object",
       "required": [
         "language",

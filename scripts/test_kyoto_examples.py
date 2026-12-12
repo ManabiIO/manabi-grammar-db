@@ -1,0 +1,88 @@
+import copy
+import hashlib
+import io
+import json
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from audit_coverage import coverage
+from content import validate_example_provenance
+import kyoto_examples as ky
+
+
+class KyotoTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.key = ("CLT/CLT00001.xml", "1")
+        self.article = {
+            "member": self.key[0], "sha256": "f" * 64, "title": "A", "pageID": "10",
+            "dump": "jawiki-20090527-pages-articles.xml", "primaryTranslatorID": "AB_1",
+            "copyright": "A & B, Creative Commons Attribution-Share-Alike License 3.0",
+        }
+        self.example = ky.pair(self.article, "1", "A", "B")
+
+    def rows(self, *examples):
+        return [("ja", "A", 1, {"ruleID": "grammar.ja.fixture", "ruleVersion": 1,
+                                "info": {}, "exampleSentences": examples})]
+
+    def fixture(self, final):
+        source = {"id": "wikipedia-kyoto-ja"}
+        manifest = {"schema_version": 1, "source_id": source["id"], "source_config_sha256": ky.digest(source),
+                    "mode": "full", "upstream_date": None, "request": {}, "files": []}
+        pin = ky.digest(manifest)
+        manifest.update(source=source, snapshot_id=pin)
+        (self.root / "manifest.json").write_text(json.dumps(manifest))
+        self.enterContext(patch.object(ky, "SNAPSHOT", pin))
+        archive = self.root / ky.ARCHIVE
+        xml = ('<art><inf>jawiki-20090527-pages-articles.xml</inf><tit><j>A</j></tit>'
+               '<sen id="1"><j>A</j><e type="trans" ver="2">draft</e>' + final + '</sen>'
+               '<copyright>A &amp; B, Creative Commons Attribution-Share-Alike License 3.0</copyright></art>')
+        index = 'File name,Wikipedia ID,Translator ID\nCLT00001.xml,10,AB_1\n'
+        with tarfile.open(archive, "x:gz") as tar:
+            for name, data in [(self.key[0], xml), ("Wiki_Corpus_List_2.01.csv", index)]:
+                member = tarfile.TarInfo(name)
+                member.size = len(data.encode())
+                tar.addfile(member, io.BytesIO(data.encode()))
+        self.enterContext(patch.object(ky, "SHA256", hashlib.sha256(archive.read_bytes()).hexdigest()))
+
+    def test_final_pair_not_draft_is_pinned_with_article_credits(self):
+        self.fixture('<e type="check" ver="1">B</e>')
+        example = ky.read_selected(self.root, {self.key})[self.key]
+        self.assertEqual(example["translations"], {"en": "B"})
+        self.assertEqual(ky.verify_kyoto(self.rows(example), self.root), 1)
+        self.assertIn("A &amp; B", ky.credits(self.rows(example)))
+        self.assertIn("#clt00001", example["sourceUrl"])
+        example["provenance"]["article"]["primaryTranslatorID"] = "other"
+        with self.assertRaisesRegex(ValueError, "pinned publisher"):
+            ky.verify_kyoto(self.rows(example), self.root)
+        with patch.object(ky, "SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
+            ky.read_selected(self.root, {self.key})
+
+    def test_no_fallback_to_an_unchecked_translation(self):
+        self.fixture('<e type="check" ver="2">B</e>')
+        with self.assertRaisesRegex(ValueError, "final translation"):
+            ky.read_selected(self.root, {self.key})
+
+    def test_article_scoped_sentence_numbers(self):
+        other = ky.pair({**self.article, "member": "CLT/CLT00002.xml"}, "1", "A", "B")
+        summary, _ = coverage(self.rows(self.example, self.example, other), [])
+        self.assertEqual(summary["distinctSourcePairs"], 2)
+        self.assertEqual(summary["examplePlacements"], 3)
+        self.assertEqual(summary["byTranslationOrigin"], {"human": 3})
+
+    def test_tampered_credits_wording_and_alignment_rejected(self):
+        for path in ("translationOrigin", "sentence", "translations.en", "translationEvidence",
+                     "provenance.historyURL", "provenance.attribution", "provenance.license.id",
+                     "provenance.sentenceDB.occurrenceID", "provenance.sentenceDB.translationID",
+                     "provenance.translation.sentenceID", "provenance.original.publishedText"):
+            example = copy.deepcopy(self.example)
+            field = example
+            *parents, key = path.split(".")
+            for parent in parents:
+                field = field[parent]
+            field[key] = "wrong"
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "Kyoto"):
+                validate_example_provenance({"exampleSentences": [example]}, "ja", "fixture")

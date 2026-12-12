@@ -30,7 +30,8 @@ def coverage(rows, relationships):
             methods[origin] += 1
             human += origin in {"human", "human-reviewed"}
             credits[provenance["provider"]] += 1
-            distinct_pairs.add((provenance["provider"], provenance["original"]["sentenceID"],
+            distinct_pairs.add((provenance["provider"], provenance.get("article", {}).get("member"),
+                                provenance["original"]["sentenceID"],
                                 provenance["translation"]["sentenceID"]))
         points.append({
             "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "targetLanguage": language,

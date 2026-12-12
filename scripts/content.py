@@ -13,6 +13,7 @@ from markdown_it import MarkdownIt
 
 from schema_contract import ROOT, row_schema
 from talpco_examples import validate_talpco
+import kyoto_examples as kyoto
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -163,6 +164,9 @@ def validate_example_provenance(data, target_language, source):
         if provenance is None:
             continue
         prefix = f"{source}: exampleSentences[{index}].provenance"
+        if provenance.get("provider") == kyoto.PROVIDER:
+            kyoto.validate_kyoto(example, target_language, prefix)
+            continue
         if provenance.get("provider") == "TALPCo":
             validate_talpco(example, target_language, prefix)
             continue
@@ -412,6 +416,9 @@ def validate_source_content(rows):
         for index, example in enumerate(data.get("exampleSentences", [])):
             prefix = f"{rule_id}: exampleSentences[{index}]"
             provenance = example.get("provenance", {})
+            if provenance.get("provider") == kyoto.PROVIDER:
+                kyoto.validate_kyoto(example, data["targetLanguage"], prefix)
+                continue
             if provenance.get("provider") == "TALPCo":
                 validate_talpco(example, data["targetLanguage"], prefix)
                 continue
@@ -444,6 +451,9 @@ def example_digest(rows):
 
 def collect_public_rows(root=ROOT, *, registry=None):
     rows = validate_source_content(collect_rows(root, registry=registry))
+    credits = kyoto.credits(rows)
+    if credits and (root / "docs/kyoto.md").read_text(encoding="utf-8") != credits:
+        raise ValueError("Kyoto contributor credits do not match the selected articles")
     pin = root / "references/sentence-db.sha256"
     if pin.exists() or any(data.get("exampleSentences") for *_, data in rows):
         if not pin.is_file() or pin.read_text(encoding="ascii").strip() != example_digest(rows):
