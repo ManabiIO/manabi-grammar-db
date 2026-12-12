@@ -101,7 +101,7 @@ Resolution is a Manabi lookup decision. Only the labels, categories and relation
 
 ### Combined relationship graph
 
-Build a separate JSON index for lesson navigation with the same pinned NINJAL ZIP. JGram links come from the verified relationship snapshot. The graph omits example sentences and explanation text.
+Build a separate JSON index for lesson navigation with the same pinned NINJAL ZIP. JGram links come from the verified relationship snapshot. The default graph omits example sentences and explanation text.
 
 ```sh
 mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --output /path/to/graph.json
@@ -139,7 +139,9 @@ mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_
 mise exec -- python scripts/query_relationship_graph.py /path/to/with-history.json grammar.ja.source.takoboto.780 --kind note-link
 ```
 
-The expanded graph has 5,025 positions. It keeps 1,936 historical relationship declarations under `archived-related` and 607 internal links from contributor notes under `note-link`. A note link identifies a mention. It makes no claim of equivalence, contrast or recommendation. The link’s `position` is local to its `notePosition`. Separate captures can repeat the same observation. The graph omits note bodies and annotations.
+The expanded graph has 5,025 positions. It keeps 1,936 historical relationship declarations under `archived-related` and 607 internal links from contributor notes under `note-link`. A note link identifies a mention. It makes no claim of equivalence, contrast or recommendation. The link’s `position` is local to its `notePosition`. Separate captures can repeat the same observation. By default the graph omits note bodies and annotations.
+
+Add `--include-annotations` alongside `--jgram-archive` for 100 distinct contributor annotations across 180 historical positions and 85 lessons. For example, query `grammar.ja.souda.appearance --kind archived-related` to see the contributor’s comparison of two uses of そう. This option attaches `annotation` and `annotationReviewedAt` to [selected positions](references/jgram-annotations.json) without changing the graph’s links. The two numbers for each capture and position are the originating and destination entry IDs. Repeated captures can have identical annotations. Display the whole string as plain text with its credit, source and replay links, license and modification notice. These are historical JGram contributor observations. The selection does not assign a relationship type beyond the original declaration.
 
 For discussion links, add `--include-comment-links` alongside `--jgram-archive`. This opt-in graph includes 306 cross-page mentions from archived JGram comments, separately queryable with `--kind comment-link`. A mention may be a question, a correction or an administrative suggestion. Display it as a discussion reference. The graph keeps the contributor credit, `commentPosition`, zero-based link position within the comment and original `targetPageURL`. Use the origin capture’s `archiveURL` to read the discussion. Comment text stays out of the graph. The per-capture counts `samePageCommentLinkCount` and `omittedCommentLinkCount` cover 1,743 same-page jumps and 266 unreadable destinations. These positions are skipped without renumbering later links.
 

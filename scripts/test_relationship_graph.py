@@ -34,9 +34,9 @@ class RelationshipGraphTests(unittest.TestCase):
              "targetReferenceID": "D", "candidateReferenceIDs": ["D"]},
         ]
 
-    def graph(self, history=None):
+    def graph(self, history=None, **options):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0"}, "entries": self.entries}
-        return index_graph(self.rows, self.links, self.registry, catalog, history)
+        return index_graph(self.rows, self.links, self.registry, catalog, history, **options)
 
     def test_separate_credits_and_repeated_directed_positions(self):
         graph = self.graph()
@@ -163,6 +163,35 @@ class RelationshipGraphTests(unittest.TestCase):
                          ["jgram-wayback:one/archived-related/0"])
         self.assertEqual(lookup(graph, "a", "archived-related")["outgoing"]["withoutNeighbor"],
                          ["jgram-wayback:one/archived-related/1"])
+
+    def test_annotation_review_is_specific_to_capture_position_and_both_lessons(self):
+        with self.assertRaisesRegex(ValueError, "requires --jgram-archive"):
+            build_graph(None, include_annotations=True)
+        history = self.history()
+        link = history["captures"][0]["relationships"][0]
+        text = "two　(甲) [contributor]"
+        link.update(annotation=text, annotationOmitted=False)
+        plain = self.graph(history)
+        review = {"positions": {"one/0": [1, 2]}, "reviewedAt": "2026-12-12"}
+        graph = self.graph(history, annotations=review)
+        self.assertEqual(plain["rules"], graph["rules"])
+        self.assertNotIn(text, str(plain))
+        for rule in ["a", "b"]:
+            view = lookup(graph, rule, "archived-related")
+            hit = view["positions"]["jgram-wayback:one/archived-related/0"]
+            self.assertEqual(hit["annotation"], text)
+            self.assertEqual(hit["annotationReviewedAt"], review["reviewedAt"])
+            self.assertEqual(hit["credits"], "contributor")
+        self.assertNotIn("EXCLUDED", str(graph))
+        self.assertNotIn(text, str(lookup(graph, "a", "note-link")))
+        for positions in [{"one/0": [2, 1]}, {"one/7": [1, 2]}, {"two/0": [1, 2]}]:
+            with self.assertRaisesRegex(ValueError, "reviewed JGram"):
+                self.graph(history, annotations=dict(review, positions=positions))
+        for fields in [dict(credits=""), dict(credits="someone else"), dict(annotationOmitted=True),
+                       dict(annotation=None), dict(annotation="\ufffd" + text), dict(annotation="<a>" + text)]:
+            history["captures"][0]["relationships"][0] = dict(link, **fields)
+            with self.assertRaisesRegex(ValueError, "Invalid reviewed"):
+                self.graph(history, annotations=review)
 
     def test_rename_evidence_travels_with_archived_references(self):
         history = self.history()

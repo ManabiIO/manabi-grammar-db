@@ -1,17 +1,34 @@
 """Index directed JGram links and NINJAL comparisons by source sense and current lesson."""
 import argparse
+import hashlib
+import json
 import sqlite3
 from pathlib import Path
 from urllib.parse import unquote_plus
 import xml.etree.ElementTree as ET
 
-from build_jgram_history import JGRAM_PAGE, build_history
+from build_jgram_history import JGRAM_PAGE, build_history, damaged
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from content import ROOT, load_registry, public_catalog
 
 
-def index_graph(rows, links, registry, ninjal, history=None):
+ANNOTATIONS_SHA256 = "df5e81a46cdb330a48a679425f34d13e06b59862a0e551f3551e9e64c87b787a"
+
+
+def annotation_reviews(root, history):
+    raw = (root / "references/jgram-annotations.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ANNOTATIONS_SHA256:
+        raise ValueError("JGram annotation review SHA-256 mismatch")
+    review = json.loads(raw)
+    source = history["source"]
+    if (review["sourceID"] != source["id"]
+            or review["archiveSHA256"] != source["release"]["assets"]["grammar.sqlite"]):
+        raise ValueError("JGram annotation review release mismatch")
+    return review
+
+
+def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -83,9 +100,10 @@ def index_graph(rows, links, registry, ninjal, history=None):
         header = history["source"]
         if header["id"] != source or header["release"] != jgram["release"]:
             raise ValueError("JGram history must match the pinned release")
-        sources[source] = {
-            **header, "modifications": header["modifications"] + " Graph omits note and annotation text.",
-        }
+        pending = dict(annotations["positions"]) if annotations is not None else {}
+        notice = (" Graph includes selected whole contributor annotations and omits note bodies."
+                  if annotations is not None else " Graph omits note and annotation text.")
+        sources[source] = {**header, "modifications": header["modifications"] + notice}
 
         def checked_binding(binding):
             if binding is None:
@@ -138,7 +156,19 @@ def index_graph(rows, links, registry, ninjal, history=None):
                         # A label may identify a current lesson even without a replay in this collection.
                         targets.append(binding["referenceID"])
                     evidence = {k: link[k] for k in ("targetLabel", "targetCaptureKey", "credits")}
-                    if kind == "note-link":
+                    locator = f"{item['captureKey']}/{link['position']}"
+                    if kind == "archived-related" and locator in pending:
+                        raw = link["annotation"]
+                        credit = link["credits"]
+                        current = item["currentBinding"]
+                        if (not current or not binding or current["ruleID"] == binding["ruleID"]
+                                or pending.pop(locator) != [current["entryID"], binding["entryID"]]
+                                or not raw or link["annotationOmitted"] or damaged(raw) or "<" in raw
+                                or not credit or not credit.strip() or damaged(credit)
+                                or not raw.endswith(f" [{credit}]")):
+                            raise ValueError(f"Invalid reviewed JGram annotation: {locator}")
+                        evidence.update(annotation=raw, annotationReviewedAt=annotations["reviewedAt"])
+                    elif kind == "note-link":
                         evidence["notePosition"] = link["notePosition"]
                     elif kind == "comment-link":
                         page = JGRAM_PAGE.fullmatch(link["targetPageURL"])
@@ -149,10 +179,14 @@ def index_graph(rows, links, registry, ninjal, history=None):
                         evidence["commentPosition"] = link["commentPosition"]
                         evidence["targetPageURL"] = link["targetPageURL"]
                     add(source, origin, kind, link["position"], targets, **evidence)
+        if pending:
+            raise ValueError(f"Missing reviewed JGram annotations: {sorted(pending)}")
     return {"schemaVersion": 1, "sources": sources, "rules": rules, "references": references, "positions": positions}
 
 
-def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False):
+def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False):
+    if include_annotations and jgram_archive is None:
+        raise ValueError("--include-annotations requires --jgram-archive")
     if include_comment_links and jgram_archive is None:
         raise ValueError("--include-comment-links requires --jgram-archive")
     rows, links = public_catalog(root)
@@ -160,20 +194,23 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
     history = None
     if jgram_archive is not None:
         history = build_history(jgram_archive, root, include_comment_links=include_comment_links)
-    return index_graph(rows, links, registry, build_catalog(archive, root), history)
+    annotations = annotation_reviews(root, history) if include_annotations else None
+    return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="pinned NINJAL XML ZIP")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
+    parser.add_argument("--include-annotations", action="store_true",
+                        help="include selected credited JGram annotations on historical relationships")
     parser.add_argument("--include-comment-links", action="store_true",
                         help="include credited cross-page mentions in archived JGram discussions")
     parser.add_argument("--output", type=Path, required=True, help="new graph JSON path")
     args = parser.parse_args()
     try:
         graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
-                            include_comment_links=args.include_comment_links)
+                            include_comment_links=args.include_comment_links, include_annotations=args.include_annotations)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))
