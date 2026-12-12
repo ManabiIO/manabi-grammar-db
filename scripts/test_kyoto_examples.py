@@ -62,6 +62,23 @@ class KyotoTests(unittest.TestCase):
         with patch.object(ky, "SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             ky.read_selected(self.root, {self.key})
 
+    def test_xml_escape_repair_is_member_and_digest_specific_and_preserves_credit(self):
+        contributor = "AEONseven&i(id:89677)"
+        raw = f"<art><copyright>{contributor}</copyright></art>".encode()
+        with self.assertRaisesRegex(ValueError, "repair input"):
+            ky.parse_article(ky.REPAIR_MEMBER, raw)
+        with patch.object(ky, "REPAIR_SHA256", hashlib.sha256(raw).hexdigest()):
+            root = ky.parse_article(ky.REPAIR_MEMBER, raw)
+            self.assertEqual(root.findtext("copyright"), contributor)
+            with self.assertRaisesRegex(ValueError, "Malformed Kyoto"):
+                ky.parse_article("GNM/GNM00001.xml", raw)
+            with self.assertRaisesRegex(ValueError, "repair input"):
+                ky.parse_article(ky.REPAIR_MEMBER, raw + b" ")
+        for wrong in [b"<art/>", raw.replace(b"</copyright>", contributor.encode() + b"</copyright>")]:
+            with patch.object(ky, "REPAIR_SHA256", hashlib.sha256(wrong).hexdigest()):
+                with self.assertRaisesRegex(ValueError, "repair input"):
+                    ky.parse_article(ky.REPAIR_MEMBER, wrong)
+
     def test_no_fallback_to_an_unchecked_translation(self):
         self.fixture('<e type="check" ver="2">B</e>')
         with self.assertRaisesRegex(ValueError, "final translation"):

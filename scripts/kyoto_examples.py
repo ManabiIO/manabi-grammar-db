@@ -74,6 +74,24 @@ def validate_kyoto(example, target, context):
         raise ValueError(f"{context}: Kyoto pair, rights or citation mismatch")
 
 
+# Sentence DB's exact Kyoto v2.01 XML exception. The publisher's original
+# article bytes remain the sole input to the provenance hash.
+REPAIR_MEMBER = "GNM/GNM00155.xml"
+REPAIR_SHA256 = "d132655cade52c6b252eb2e68745e6ee8e812684cafbcbf873deb42c3b88017b"
+
+
+def parse_article(name, raw):
+    if name == REPAIR_MEMBER:
+        contributor = b"AEONseven&i(id:89677)"
+        if hashlib.sha256(raw).hexdigest() != REPAIR_SHA256 or raw.count(contributor) != 1:
+            raise ValueError("Unexpected Kyoto contributor XML repair input")
+        raw = raw.replace(contributor, b"AEONseven&amp;i(id:89677)")
+    try:
+        return ElementTree.fromstring(raw)
+    except ElementTree.ParseError as error:
+        raise ValueError(f"Malformed Kyoto article: {name}") from error
+
+
 def read_selected(snapshot, requested):
     """Read selected members without extracting files or trusting source-supplied paths."""
     snapshot = Path(snapshot).resolve(strict=True)
@@ -107,7 +125,7 @@ def read_selected(snapshot, requested):
     metadata = {row["File name"]: row for row in index}
     result = {}
     for name, raw in records.items():
-        root = ElementTree.fromstring(raw)
+        root = parse_article(name, raw)
         row = metadata[Path(name).name]
         article = {
             "member": name, "sha256": hashlib.sha256(raw).hexdigest(), "title": root.findtext("tit/j").strip(),

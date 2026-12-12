@@ -174,7 +174,7 @@ For VFD, run `sentence-db snapshot --source yahoo-vfd-ja --mode full --output /p
 ../manabi-sentence-db/.venv/bin/python scripts/vfd_examples.py /path/to/vfd-snapshot 151290 73772 226570
 ```
 
-Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded.
+Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded. One publisher file, `GNM/GNM00155.xml`, contains an unescaped ampersand in a contributor name. As in Sentence DB, the parser escapes it only for the pinned file digest and exact contributor string. The parsed credit retains the literal ampersand and the citation hashes the original bytes.
 
 To select another Kyoto example by its exact article and sentence ID, run the importer with the sibling Sentence DB environment. It checks both publisher records and Sentence DB’s current admission filters.
 
