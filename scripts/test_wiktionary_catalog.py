@@ -47,6 +47,8 @@ class WiktionaryCatalogTests(unittest.TestCase):
             ("after {{lang|ja|て}}", "After て."),
             ("term; {{see|ja|で|tr=de|noast=1}}", "Term; see で (de)."),
             ("verb {{+obj|ja|verb in {{ja-lg|ren'yōkei}}}}", "Verb (verb in ren'yōkei)."),
+            ("{{lb|ja|after a plain verb}} [[about to]]", "(after a plain verb) About to."),
+            ("[[post#Verb 2|post]] (''someone does something'')", "Post (someone does something)."),
             ("plain gloss\u200b", "Plain gloss."),
         ]:
             with self.subTest(line=line):

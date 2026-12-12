@@ -17136,6 +17136,1248 @@
       "bodySHA256": "64f3600afff458c7269c50035e2a2610f06d5146205e932c894e36a7148dc834",
       "selector": "firstParagraph",
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "wiktionary:ja-kore",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "これ",
+      "aliases": [
+        "これ"
+      ],
+      "pageID": 210621,
+      "pageTitle": "これ",
+      "revision": 89529272,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "77537a8b7494b606a2c047f298890b87d702bb0aa472feb2986eef861df9180b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Pronoun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-sore",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "それ",
+      "aliases": [
+        "それ"
+      ],
+      "pageID": 6100,
+      "pageTitle": "それ",
+      "revision": 88425612,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "8ae70ff3b2edec014f9f9384e1887dafd3ad31b133d793ea34dee39a17f7314d",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Pronoun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-are",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "あれ",
+      "aliases": [
+        "あれ"
+      ],
+      "pageID": 6220,
+      "pageTitle": "あれ",
+      "revision": 92197421,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "cbc1e06946e6fafa8c4f9a2706a35e63523ce9524b450a9d664f9b1a45b932e5",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Pronoun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-garu",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "がる",
+      "aliases": [
+        "がる"
+      ],
+      "pageID": 3361752,
+      "pageTitle": "がる",
+      "revision": 84726138,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "efd5dbd389e77d8fc4bd37dd2bf83efc6ca0a847d975a7fac665c59bc4c12329",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-imadani",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "いまだに",
+      "aliases": [
+        "いまだに"
+      ],
+      "pageID": 4105615,
+      "pageTitle": "いまだに",
+      "revision": 92205191,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "599c1a3fc02fc22d9505866bbda4c324d4134fb545c6502575859c95e1ce9004",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-imasara",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "いまさら",
+      "aliases": [
+        "いまさら"
+      ],
+      "pageID": 7740659,
+      "pageTitle": "いまさら",
+      "revision": 92285623,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "2a59fb6c08a6e293597f4b8fb6a70e23580248afa4fd6597758b653e0eab3c2e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-arumajiki",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "あるまじき",
+      "aliases": [
+        "あるまじき"
+      ],
+      "pageID": 9140461,
+      "pageTitle": "あるまじき",
+      "revision": 92211565,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "914c8ae3a95a7e8b08d1171e7266a2ecb892e92f73483c00b8db7e35857a11da",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adnominal"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-shiyoutosuru",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "しようとする",
+      "aliases": [
+        "しようとする"
+      ],
+      "pageID": 9178712,
+      "pageTitle": "しようとする",
+      "revision": 90120767,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "86a480ab6b79c95a98e5a3fbbc8feb496ca79a76419a8fd2204b5e8bf78dbd0d",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-toiu-called",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "という",
+      "aliases": [
+        "という"
+      ],
+      "pageID": 579688,
+      "pageTitle": "という",
+      "revision": 96149284,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "dcee2f29ef7f4bbb50ec388152c88a5ddc7c365559c007181965d15ae6966c5e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Phrase"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nitsuite",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "について",
+      "aliases": [
+        "について"
+      ],
+      "pageID": 3913712,
+      "pageTitle": "について",
+      "revision": 75690053,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "876681ab62afde968a54e828839fc5509db381c7b1148d7da8fd4830e0e5615f",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-masaka-event",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "まさか",
+      "aliases": [
+        "まさか"
+      ],
+      "pageID": 3993774,
+      "pageTitle": "まさか",
+      "revision": 92223506,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "efa1ffe4848b3aea9753029e8dd1833dce101fff8924c636364e336d945cfdad",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-bekarazu",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "べからず",
+      "aliases": [
+        "べからず"
+      ],
+      "pageID": 8178324,
+      "pageTitle": "べからず",
+      "revision": 88765015,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "9ddf4ce6f891103f6e4a86e13dc7a1b37b626a9abb09c3e42234788afa603ad2",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-irai-since",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "以来",
+      "aliases": [
+        "以来"
+      ],
+      "pageID": 215012,
+      "pageTitle": "以来",
+      "revision": 92237635,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "157ce2ccfcc55f0bd1fdbcb1f448acd3d6326201608231305ecf9cb85acd6b3b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-rashii-inference",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "らしい",
+      "aliases": [
+        "らしい"
+      ],
+      "pageID": 565655,
+      "pageTitle": "らしい",
+      "revision": 92197746,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "3919cc86b144f519b7c746750ed38318950d263f2577342bc7cbac7546760a17",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-mama-state",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "まま",
+      "aliases": [
+        "まま"
+      ],
+      "pageID": 2300350,
+      "pageTitle": "まま",
+      "revision": 84384396,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f91ec41d32e41e96cf198b3be4b7cd4aa8fdc6bb487fb279d0237e03b6a4c9fb",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-wake-meaning",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "わけ",
+      "aliases": [
+        "わけ"
+      ],
+      "pageID": 3750837,
+      "pageTitle": "わけ",
+      "revision": 96183593,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "fa7046c95f406da6021bd1fae189c5de1e3d42ae6be50b36af3eeefc4e0e8e31",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Noun"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-wake-reason",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "わけ",
+      "aliases": [
+        "わけ"
+      ],
+      "pageID": 3750837,
+      "pageTitle": "わけ",
+      "revision": 96183593,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "fa7046c95f406da6021bd1fae189c5de1e3d42ae6be50b36af3eeefc4e0e8e31",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Noun"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-wake-circumstances",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "わけ",
+      "aliases": [
+        "わけ"
+      ],
+      "pageID": 3750837,
+      "pageTitle": "わけ",
+      "revision": 96183593,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "fa7046c95f406da6021bd1fae189c5de1e3d42ae6be50b36af3eeefc4e0e8e31",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Noun"
+        ],
+        "definitionPath": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-uchi-time",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "内",
+      "aliases": [
+        "内"
+      ],
+      "pageID": 11429,
+      "pageTitle": "内",
+      "revision": 95839232,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "27d2dc91e9c354610ca2437f94e232bd464f1eb8175d347aec86b9b1ee92de95",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Pronunciation 1",
+          "Noun"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-dasu-show",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "出す",
+      "aliases": [
+        "出す"
+      ],
+      "pageID": 515063,
+      "pageTitle": "出す",
+      "revision": 92810945,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "be7b4940544a22cc8d8c414ef286cb0a416300a854b688596d52e888db33f404",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-dasu-post",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "出す",
+      "aliases": [
+        "出す"
+      ],
+      "pageID": 515063,
+      "pageTitle": "出す",
+      "revision": 92810945,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "be7b4940544a22cc8d8c414ef286cb0a416300a854b688596d52e888db33f404",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-dasu-serve",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "出す",
+      "aliases": [
+        "出す"
+      ],
+      "pageID": 515063,
+      "pageTitle": "出す",
+      "revision": 92810945,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "be7b4940544a22cc8d8c414ef286cb0a416300a854b688596d52e888db33f404",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-dasu-begin",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "出す",
+      "aliases": [
+        "出す"
+      ],
+      "pageID": 515063,
+      "pageTitle": "出す",
+      "revision": 92810945,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "be7b4940544a22cc8d8c414ef286cb0a416300a854b688596d52e888db33f404",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tonikaku",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "兎に角",
+      "aliases": [
+        "兎に角"
+      ],
+      "pageID": 2455145,
+      "pageTitle": "兎に角",
+      "revision": 92262457,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "053f06fe4bef2ea82458e8e833017f231ecf7870664badb853a32ab4fa970928",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kikkake-opportunity",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "切っ掛け",
+      "aliases": [
+        "切っ掛け"
+      ],
+      "pageID": 3735737,
+      "pageTitle": "切っ掛け",
+      "revision": 72877093,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "aad15ecc90525234dd7286f83bb00c85d779181283ab4e5d172936c88d7adbde",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kikkake-occasion",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "切っ掛け",
+      "aliases": [
+        "切っ掛け"
+      ],
+      "pageID": 3735737,
+      "pageTitle": "切っ掛け",
+      "revision": 72877093,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "aad15ecc90525234dd7286f83bb00c85d779181283ab4e5d172936c88d7adbde",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-sanagara",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "宛ら",
+      "aliases": [
+        "宛ら"
+      ],
+      "pageID": 3773938,
+      "pageTitle": "宛ら",
+      "revision": 86456773,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "16393769eb2b7e7957dbdeb248f1808085a05b66617b961833faf746184920ab",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nantonaku",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "何となく",
+      "aliases": [
+        "何となく"
+      ],
+      "pageID": 4095302,
+      "pageTitle": "何となく",
+      "revision": 92293933,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "3d328a52741a7954b9461553509a8bbd69da54376eb32967bcb0991e09234b99",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tossani",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "咄嗟に",
+      "aliases": [
+        "咄嗟に"
+      ],
+      "pageID": 7015037,
+      "pageTitle": "咄嗟に",
+      "revision": 92213812,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "dc6ea8ca42dfef15de6f72c89d75877f68addd7a8299c15c77cb4ce6b7709f28",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-dekirudake",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "出来るだけ",
+      "aliases": [
+        "出来るだけ"
+      ],
+      "pageID": 7858147,
+      "pageTitle": "出来るだけ",
+      "revision": 92281674,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "4f6ba02507d5ec4ffc25642ff86d7c095d772034eb04fb0b6dc23948a598046c",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokoro-place",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所",
+      "aliases": [
+        "所"
+      ],
+      "pageID": 15962,
+      "pageTitle": "所",
+      "revision": 96316104,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "573d9103e4a70b5df447406bd6a69e150fc53d4f626e2a63b05c370e6da68ca7",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Noun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokoro-time",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所",
+      "aliases": [
+        "所"
+      ],
+      "pageID": 15962,
+      "pageTitle": "所",
+      "revision": 96316104,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "573d9103e4a70b5df447406bd6a69e150fc53d4f626e2a63b05c370e6da68ca7",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Noun"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokoro-about-to",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所",
+      "aliases": [
+        "所"
+      ],
+      "pageID": 15962,
+      "pageTitle": "所",
+      "revision": 96316104,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "573d9103e4a70b5df447406bd6a69e150fc53d4f626e2a63b05c370e6da68ca7",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Noun"
+        ],
+        "definitionPath": [
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokoro-just",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所",
+      "aliases": [
+        "所"
+      ],
+      "pageID": 15962,
+      "pageTitle": "所",
+      "revision": 96316104,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "573d9103e4a70b5df447406bd6a69e150fc53d4f626e2a63b05c370e6da68ca7",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Noun"
+        ],
+        "definitionPath": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kanarazushimo",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "必ずしも",
+      "aliases": [
+        "必ずしも"
+      ],
+      "pageID": 1098368,
+      "pageTitle": "必ずしも",
+      "revision": 92231794,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "1524605fe1198a123acc215f6f5bf56343928413f10d0001ecc4379bffc98537",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokorode-topic",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所で",
+      "aliases": [
+        "所で"
+      ],
+      "pageID": 1181402,
+      "pageTitle": "所で",
+      "revision": 92215249,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "d6da6d0bb9b1122858d398320443cc39527d714e5f614e4752d2ed357aeecd1b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tokorode-even-if",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所で",
+      "aliases": [
+        "所で"
+      ],
+      "pageID": 1181402,
+      "pageTitle": "所で",
+      "revision": 92215249,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "d6da6d0bb9b1122858d398320443cc39527d714e5f614e4752d2ed357aeecd1b",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-gimi-tendency",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "気味",
+      "aliases": [
+        "気味"
+      ],
+      "pageID": 1572078,
+      "pageTitle": "気味",
+      "revision": 88047721,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "5c78504487181760c6a052f2c87d7bd529e8b63936256e0c0afdc3732ed9b4ca",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-sei-fault",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "所為",
+      "aliases": [
+        "所為"
+      ],
+      "pageID": 2629551,
+      "pageTitle": "所為",
+      "revision": 92236102,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "00363f9788a7603e3f6ba0c8f1849b1004f6cd52e822d9718b649a092f69013a",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Noun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-mushiro",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "寧ろ",
+      "aliases": [
+        "寧ろ"
+      ],
+      "pageID": 2895282,
+      "pageTitle": "寧ろ",
+      "revision": 92237010,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f472b00fff704aec4356f6ef86f210f314d0fe2a0f29bce3fa3d695c42736be2",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-osore-risk",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "恐れ",
+      "aliases": [
+        "恐れ"
+      ],
+      "pageID": 2964813,
+      "pageTitle": "恐れ",
+      "revision": 92734732,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "3473cdd16fe4d3f6b3de12c201538d22d807bb20c765bdf8546fac626a5ad2cc",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-sekkaku",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "折角",
+      "aliases": [
+        "折角"
+      ],
+      "pageID": 3641532,
+      "pageTitle": "折角",
+      "revision": 92237665,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "d02ab435359cf1233ef425605da3062d97798349a17a6855eb20679fae81fa87",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-buri-interval",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "振り",
+      "aliases": [
+        "振り"
+      ],
+      "pageID": 5568318,
+      "pageTitle": "振り",
+      "revision": 92275285,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "672d8cd84f09d46ac1689b2476d0aae7b41b6c35270965cacef0250a96a91342",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-sukoshimo",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "少しも",
+      "aliases": [
+        "少しも"
+      ],
+      "pageID": 7755322,
+      "pageTitle": "少しも",
+      "revision": 92296315,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "902dde06f54ee79a79e82887c5726186d58aa5701f681b86d19885af988e4a16",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-hazu-expectation",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "筈",
+      "aliases": [
+        "筈"
+      ],
+      "pageID": 22739,
+      "pageTitle": "筈",
+      "revision": 96200082,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "812c820e3a067147390b19fa4bb3ea954ea4438e49f24f0e578f6b91b77d9863",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Pronunciation",
+          "Noun"
+        ],
+        "definitionPath": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kinjienai",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "禁じ得ない",
+      "aliases": [
+        "禁じ得ない"
+      ],
+      "pageID": 2911609,
+      "pageTitle": "禁じ得ない",
+      "revision": 88674526,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "00ad9167f1de879ca59186f32f38159bb7b20b7e04d95849d67f4f76f5dbf951",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adjective"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-seizei-effort",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "精々",
+      "aliases": [
+        "精々"
+      ],
+      "pageID": 3832292,
+      "pageTitle": "精々",
+      "revision": 92285832,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "7b6e53078d42120741e7fad251d89fcc61dfeda3c5cb59e8cbbee7b0ce1579fd",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-seizei-limit",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "精々",
+      "aliases": [
+        "精々"
+      ],
+      "pageID": 3832292,
+      "pageTitle": "精々",
+      "revision": 92285832,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "7b6e53078d42120741e7fad251d89fcc61dfeda3c5cb59e8cbbee7b0ce1579fd",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nashi-without",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "無し",
+      "aliases": [
+        "無し"
+      ],
+      "pageID": 4043265,
+      "pageTitle": "無し",
+      "revision": 89044352,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "ffb7dd5c0c33013642211fde33d71dd2d7ae5c408a8f185dea607dd418a2c392",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-naki",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "無き",
+      "aliases": [
+        "無き"
+      ],
+      "pageID": 9540421,
+      "pageTitle": "無き",
+      "revision": 92285276,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "1828ca9d21dba5b3ad1a1cc2336f6e15b11349b92880039f6383790b6b18b7bf",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-takadaka",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "高々",
+      "aliases": [
+        "高々"
+      ],
+      "pageID": 560229,
+      "pageTitle": "高々",
+      "revision": 90064290,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "23dfb5d488d4cbfa171e6c1c458e5181f1a23f982831965738be094f7ae6412f",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
     }
   ],
   "bindings": [
@@ -17331,7 +18573,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:69",
-        "ninjal:ae6f3797776621c0.1"
+        "ninjal:ae6f3797776621c0.1",
+        "wiktionary:ja-irai-since"
       ]
     },
     {
@@ -17814,7 +19057,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:403"
+        "takoboto:403",
+        "wiktionary:ja-toiu-called"
       ]
     },
     {
@@ -17844,7 +19088,8 @@
         "takoboto:413",
         "ninjal:585298a886a04f58.1",
         "ninjal:b7ba98403e280c39.3",
-        "ninjal:1ef534b6fa69474e.1"
+        "ninjal:1ef534b6fa69474e.1",
+        "wiktionary:ja-tokoro-just"
       ]
     },
     {
@@ -18271,7 +19516,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:562"
+        "takoboto:562",
+        "wiktionary:ja-nitsuite"
       ]
     },
     {
@@ -18279,7 +19525,8 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:563"
+        "takoboto:563",
+        "wiktionary:ja-osore-risk"
       ]
     },
     {
@@ -18324,7 +19571,10 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:580"
+        "takoboto:580",
+        "wiktionary:ja-kore",
+        "wiktionary:ja-sore",
+        "wiktionary:ja-are"
       ]
     },
     {
@@ -18344,7 +19594,8 @@
       "references": [
         "takoboto:589",
         "ninjal:b7ba98403e280c39.1",
-        "ninjal:0f2860ad2fc029e0.1"
+        "ninjal:0f2860ad2fc029e0.1",
+        "wiktionary:ja-tokoro-about-to"
       ]
     },
     {
@@ -18379,7 +19630,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:618"
+        "takoboto:618",
+        "wiktionary:ja-kanarazushimo"
       ]
     },
     {
@@ -18580,7 +19832,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:670",
-        "ninjal:25d2b196dff0b2fb.1"
+        "ninjal:25d2b196dff0b2fb.1",
+        "wiktionary:ja-gimi-tendency"
       ]
     },
     {
@@ -19052,7 +20305,10 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:781"
+        "takoboto:781",
+        "wiktionary:ja-wake-meaning",
+        "wiktionary:ja-wake-reason",
+        "wiktionary:ja-wake-circumstances"
       ]
     },
     {
@@ -19212,7 +20468,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:842"
+        "takoboto:842",
+        "wiktionary:ja-mushiro"
       ]
     },
     {
@@ -19229,7 +20486,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:852"
+        "takoboto:852",
+        "wiktionary:ja-sekkaku"
       ]
     },
     {
@@ -19239,7 +20497,8 @@
       "references": [
         "takoboto:854",
         "ninjal:e07a070b4c2e1e3d.1",
-        "ninjal:e07a070b4c2e1e3d.2"
+        "ninjal:e07a070b4c2e1e3d.2",
+        "wiktionary:ja-rashii-inference"
       ]
     },
     {
@@ -19274,7 +20533,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:868"
+        "takoboto:868",
+        "wiktionary:ja-tokorode-topic"
       ]
     },
     {
@@ -19319,7 +20579,9 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:888"
+        "takoboto:888",
+        "wiktionary:ja-tokoro-place",
+        "wiktionary:ja-tokoro-time"
       ]
     },
     {
@@ -19344,7 +20606,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:901"
+        "takoboto:901",
+        "wiktionary:ja-kikkake-opportunity"
       ]
     },
     {
@@ -19362,7 +20625,8 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:905"
+        "takoboto:905",
+        "wiktionary:ja-tonikaku"
       ]
     },
     {
@@ -19396,7 +20660,9 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:937"
+        "takoboto:937",
+        "wiktionary:ja-seizei-effort",
+        "wiktionary:ja-seizei-limit"
       ]
     },
     {
@@ -19645,7 +20911,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1089"
+        "takoboto:1089",
+        "wiktionary:ja-imasara"
       ]
     },
     {
@@ -19767,7 +21034,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1131"
+        "takoboto:1131",
+        "wiktionary:ja-uchi-time"
       ]
     },
     {
@@ -19813,7 +21081,8 @@
       "references": [
         "takoboto:1154",
         "ninjal:93eb0ccbe3917484.1",
-        "ninjal:93eb0ccbe3917484.2"
+        "ninjal:93eb0ccbe3917484.2",
+        "wiktionary:ja-hazu-expectation"
       ]
     },
     {
@@ -19867,7 +21136,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1170",
-        "ninjal:a637fa36b8f355a3.1"
+        "ninjal:a637fa36b8f355a3.1",
+        "wiktionary:ja-garu"
       ]
     },
     {
@@ -19921,7 +21191,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1203"
+        "takoboto:1203",
+        "wiktionary:ja-nashi-without"
       ]
     },
     {
@@ -20368,7 +21639,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1297"
+        "takoboto:1297",
+        "wiktionary:ja-takadaka"
       ]
     },
     {
@@ -20442,7 +21714,8 @@
       "references": [
         "takoboto:1305",
         "ninjal:53c32a85e7c50c48.1",
-        "ninjal:62082d761b105d8d.1"
+        "ninjal:62082d761b105d8d.1",
+        "wiktionary:ja-nitsuite"
       ]
     },
     {
@@ -20513,7 +21786,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1319"
+        "takoboto:1319",
+        "wiktionary:ja-nashi-without"
       ]
     },
     {
@@ -20643,7 +21917,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1342",
-        "ninjal:fe0df115d789f47d.1"
+        "ninjal:fe0df115d789f47d.1",
+        "wiktionary:ja-bekarazu"
       ]
     },
     {
@@ -20717,7 +21992,8 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1358"
+        "takoboto:1358",
+        "wiktionary:ja-kinjienai"
       ]
     },
     {
@@ -20852,7 +22128,8 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1473"
+        "takoboto:1473",
+        "wiktionary:ja-dekirudake"
       ]
     },
     {
@@ -20868,7 +22145,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1475"
+        "takoboto:1475",
+        "wiktionary:ja-nantonaku"
       ]
     },
     {
@@ -20884,7 +22162,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1478"
+        "takoboto:1478",
+        "wiktionary:ja-sukoshimo"
       ]
     },
     {
@@ -21103,7 +22382,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1509"
+        "takoboto:1509",
+        "wiktionary:ja-kikkake-occasion"
       ]
     },
     {
@@ -21236,7 +22516,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1528",
-        "ninjal:c79edd7ede74ed0b.1"
+        "ninjal:c79edd7ede74ed0b.1",
+        "wiktionary:ja-tokorode-even-if"
       ]
     },
     {
@@ -21244,7 +22525,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1529"
+        "takoboto:1529",
+        "wiktionary:ja-sanagara"
       ]
     },
     {
@@ -21394,7 +22676,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1557"
+        "takoboto:1557",
+        "wiktionary:ja-masaka-event"
       ]
     },
     {
@@ -21449,7 +22732,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1563"
+        "takoboto:1563",
+        "wiktionary:ja-sei-fault"
       ]
     },
     {
@@ -21458,7 +22742,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1565",
-        "ninjal:11c7ef226609851f.1"
+        "ninjal:11c7ef226609851f.1",
+        "wiktionary:ja-shiyoutosuru"
       ]
     },
     {
@@ -21476,7 +22761,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1583",
-        "ninjal:d69af9212c7cb408.1"
+        "ninjal:d69af9212c7cb408.1",
+        "wiktionary:ja-sei-fault"
       ]
     },
     {
@@ -21596,7 +22882,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1597"
+        "takoboto:1597",
+        "wiktionary:ja-shiyoutosuru"
       ]
     },
     {
@@ -21744,7 +23031,8 @@
       "references": [
         "takoboto:1621",
         "ninjal:177340b7d6ea13e4.1",
-        "ninjal:177340b7d6ea13e4.2"
+        "ninjal:177340b7d6ea13e4.2",
+        "wiktionary:ja-mama-state"
       ]
     },
     {
@@ -21769,7 +23057,10 @@
       "ruleVersion": 1,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1626"
+        "takoboto:1626",
+        "wiktionary:ja-dasu-show",
+        "wiktionary:ja-dasu-post",
+        "wiktionary:ja-dasu-serve"
       ]
     },
     {
@@ -21806,7 +23097,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1631"
+        "takoboto:1631",
+        "wiktionary:ja-tossani"
       ]
     },
     {
@@ -21999,7 +23291,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1662"
+        "takoboto:1662",
+        "wiktionary:ja-dasu-begin"
       ]
     },
     {
@@ -22187,7 +23480,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1686"
+        "takoboto:1686",
+        "wiktionary:ja-buri-interval"
       ]
     },
     {
@@ -22195,7 +23489,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1687"
+        "takoboto:1687",
+        "wiktionary:ja-naki"
       ]
     },
     {
@@ -22293,7 +23588,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1704"
+        "takoboto:1704",
+        "wiktionary:ja-imadani"
       ]
     },
     {
@@ -22425,7 +23721,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1728",
-        "ninjal:22d8f7b14fbbbd31.1"
+        "ninjal:22d8f7b14fbbbd31.1",
+        "wiktionary:ja-dasu-begin"
       ]
     },
     {
@@ -22732,7 +24029,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1766",
-        "ninjal:8d4aa333315fdbc9.1"
+        "ninjal:8d4aa333315fdbc9.1",
+        "wiktionary:ja-arumajiki"
       ]
     },
     {

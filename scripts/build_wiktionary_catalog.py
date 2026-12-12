@@ -47,11 +47,12 @@ def render_definition(line):
     """Render only the small, reviewed subset of Wiktionary inline syntax."""
     line = line.strip().rstrip("\u200b").strip()
     line = re.sub(r"^''\((after interrogatives)\)'' ", r"{{q|\1}} ", line)
+    line = re.sub(r"\(''(someone does something)''\)$", r"(\1)", line)
     if re.search(r"[<>]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
     # Accept only section links with explicit display text. A target
     # containing a namespace or an undisplayed anchor stays unsupported.
-    anchor = r"[a-z]+#(?:Verb|Pronoun|English:_appear)\|([a-z]+)"
+    anchor = r"[a-z]+#(?:Verb(?: 2)?|Pronoun|English:_appear)\|([a-z]+)"
     link = r"([^\[\]{}|:#=]+)(?:\|([^\[\]{}|=]+))?"
     line = re.sub(r"\[\[(?:" + anchor + "|" + link + r")\]\]", lambda m: m[1] or m[3] or m[2], line)
     if "[" in line or "]" in line:
@@ -87,6 +88,7 @@ def render_definition(line):
             "formal", "literary", "interrogative", "emphatic", "conjunctive", "after a phrase",
             "with transitive verb", "with intransitive verb", "women's speech", "dated",
             "temporal", "spatial", "negative polarity", "used with negative verbs",
+            "after a plain verb", "after a verb in the past tense",
             "suffix", "in a question", "final", "with units", "mild emphatic",
             "in a conditional phrase in -ば or -たら", "male speech in modern Japanese",
             "added after the dictionary form of a verb", "added after the stem form of a verb",
