@@ -115,6 +115,8 @@ Look up one lesson in the built graph. Omit `--kind` to include all relationship
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json grammar.ja.souda.appearance --kind contrasting
 ```
 
+Use `python scripts/query_relationship_graph.py /path/to/graph.json --summary` to count distinct directed lesson pairs and list lessons with no incoming or outgoing neighbor. Add `--kind` to limit all counts to one relationship kind. The `unresolvedPositions` count covers source labels with no confirmed destination. A resolved position can still lack a lesson neighbor when either endpoint has no binding or both refer to the same lesson. A group can reach multiple lessons from one position.
+
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.
 
 To include the archived JGram material, supply the same pinned SQLite archive as the historical catalog. For example, this lookup shows the links from contributor notes on なら to 条件形, 〜と and たら.

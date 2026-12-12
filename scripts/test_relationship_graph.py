@@ -1,7 +1,7 @@
 import unittest
 
 from build_relationship_graph import index_graph
-from query_relationship_graph import lookup
+from query_relationship_graph import lookup, summarize
 
 
 class RelationshipGraphTests(unittest.TestCase):
@@ -96,6 +96,30 @@ class RelationshipGraphTests(unittest.TestCase):
         self.assertNotIn("a", result["outgoing"]["neighbors"])
         self.assertEqual(result["incoming"]["withoutNeighbor"], ["A/similar/0"])
         self.assertEqual(result["outgoing"]["neighbors"]["b"]["variant"], 2)
+
+    def test_summary_counts_repetitions_groups_and_isolated_lessons(self):
+        graph = self.graph(self.history())
+        # The same pair appears in two current links, a group, a historical
+        # declaration and two note links. The group also reaches lesson c.
+        self.assertEqual(summarize(graph), {
+            "rules": 3, "positions": 9, "unresolvedPositions": 2, "positionsBetweenLessons": 6,
+            "directedPairs": 2, "rulesWithOutgoing": 1, "rulesWithIncoming": 2,
+            "rulesWithNeighbors": 3, "isolatedRuleIDs": [],
+        })
+        self.assertEqual(summarize(graph, "related")["isolatedRuleIDs"], ["c"])
+        self.assertEqual(summarize(graph, "contrasting")["isolatedRuleIDs"], ["a", "b", "c"])
+        self.assertEqual(summarize(graph, "similar")["positionsBetweenLessons"], 1)
+        self.assertEqual(summarize(graph, "similar")["unresolvedPositions"], 0)
+        with self.assertRaisesRegex(ValueError, "version"):
+            summarize({"schemaVersion": 2})
+
+    def test_summary_ignores_links_within_one_lesson(self):
+        for entry in self.entries[1:3]:
+            entry["bindings"] = [{"ruleID": "a", "ruleVersion": 1}]
+        result = summarize(self.graph(), "similar")
+        self.assertEqual(result["directedPairs"], 0)
+        self.assertEqual(result["positionsBetweenLessons"], 0)
+        self.assertEqual(result["isolatedRuleIDs"], ["a", "b", "c"])
 
     def test_lookup_rejects_unknown_lessons_and_graph_versions(self):
         with self.assertRaisesRegex(ValueError, "Unknown lesson"):
