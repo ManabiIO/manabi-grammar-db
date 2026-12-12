@@ -116,6 +116,186 @@
     "ninjal:3e654e891e642d0b.1/similar/1": "ninjal:09578624550af2ce.2",
     "ninjal:9ab1af69afad67f3.1/similar/1": "ninjal:09578624550af2ce.2",
     "ninjal:08fd197d3c7434e4.1/similar/1": "ninjal:3af9b563520d12f2.1",
-    "ninjal:98a63b226bf76102.1/similar/1": "ninjal:3af9b563520d12f2.1"
+    "ninjal:98a63b226bf76102.1/similar/1": "ninjal:3af9b563520d12f2.1",
+    "ninjal:0cc1ddf601e4a9f3.1/contrasting/0": "ninjal:7a5a089d7ffbdb63.1",
+    "ninjal:8f186cd47fba2885.1/similar/1": "ninjal:1530433a35c9bddb.1"
+  },
+  "forms": {
+    "ninjal:d9316f4d681982ca.1/similar/15": {
+      "label": "　ご～くださいますか",
+      "via": "title",
+      "targets": [
+        "ninjal:9f40d0bd782c2107.1"
+      ]
+    },
+    "ninjal:5a921e7ac8d3fe83.5/contrasting/0": {
+      "label": "なくて",
+      "via": "title",
+      "targets": [
+        "ninjal:e7a8a0d4b732642f.1"
+      ]
+    },
+    "ninjal:8f954c41cd9a7aa1.1/similar/4": {
+      "label": "なくちゃいけない",
+      "via": "title",
+      "targets": [
+        "ninjal:0039535b3371a895.1"
+      ]
+    },
+    "ninjal:0039535b3371a895.1/similar/7": {
+      "label": "なければ",
+      "via": "title",
+      "targets": [
+        "ninjal:ffab3cee14767ed4.1"
+      ]
+    },
+    "ninjal:522d871a5d3392e7.1/similar/1": {
+      "label": "もんで",
+      "via": "title",
+      "targets": [
+        "ninjal:e5758cc8423f3a99.1"
+      ]
+    },
+    "ninjal:b3ccc1968bac6c06.1/similar/0": {
+      "label": "ように",
+      "via": "title",
+      "targets": [
+        "ninjal:459d6efd1a4242b7.1"
+      ]
+    },
+    "ninjal:aaf1299afd153f88.1/similar/0": {
+      "label": "以上",
+      "via": "title",
+      "targets": [
+        "ninjal:ef5ef76be68c898f.1"
+      ]
+    },
+    "ninjal:c34bd7670ae6780b.1/similar/0": {
+      "label": "～だす",
+      "via": "reading",
+      "targets": [
+        "ninjal:22d8f7b14fbbbd31.1"
+      ]
+    },
+    "ninjal:c8dc26cef7827915.1/similar/1": {
+      "label": "〜んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.1"
+      ]
+    },
+    "ninjal:c8dc26cef7827915.2/similar/1": {
+      "label": "～んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.2"
+      ]
+    },
+    "ninjal:085435963c99ab8a.1/similar/3": {
+      "label": "〜んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.1"
+      ]
+    },
+    "ninjal:e71b1d0e68730b7a.1/similar/3": {
+      "label": "〜んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.1"
+      ]
+    },
+    "ninjal:5a921e7ac8d3fe83.5/similar/5": {
+      "label": "〜んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.1"
+      ]
+    },
+    "ninjal:b1a99622519fb636.2/similar/5": {
+      "label": "〜んで",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:b4d05a4c578a1191.1"
+      ]
+    },
+    "ninjal:9741ea2da3845ebc.1/similar/2": {
+      "label": "〜んだ",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:7a5a089d7ffbdb63.3"
+      ]
+    },
+    "ninjal:2ab40a7e2422dc96.1/similar/2": {
+      "label": "〜んだ",
+      "via": "alternativeForm",
+      "targets": [
+        "ninjal:7a5a089d7ffbdb63.3"
+      ]
+    },
+    "ninjal:e68be6e7b4cb6647.1/similar/1": {
+      "label": "～れる（可能）",
+      "via": "member",
+      "targets": [
+        "ninjal:2371d2a116c162b3.1"
+      ]
+    },
+    "ninjal:e68be6e7b4cb6647.2/similar/1": {
+      "label": "～れる（可能）",
+      "via": "member",
+      "targets": [
+        "ninjal:2371d2a116c162b3.2"
+      ]
+    },
+    "ninjal:e65f64ae519d8230.1/contrasting/0": {
+      "label": "〜なすぎる・〜なさすぎる",
+      "via": "group",
+      "targets": [
+        "ninjal:a07fabaf6332ce90.1",
+        "ninjal:433d914f888a002e.1"
+      ]
+    },
+    "ninjal:7df7f43ef4f6070b.1/similar/1": {
+      "label": "～でかまわない　～でいい",
+      "via": "group",
+      "targets": [
+        "ninjal:cc3a2827e5f25c46.1",
+        "ninjal:f1292b2e3fcf2b92.1"
+      ]
+    },
+    "ninjal:0f2e92c634feaf68.1/similar/0": {
+      "label": "〜にしても〜にしても・〜にしろ〜にしろ",
+      "via": "group",
+      "targets": [
+        "ninjal:ddc0fe8750ddb4bb.1",
+        "ninjal:8d209fb90c2b4d69.1"
+      ]
+    },
+    "ninjal:a1cf96012a8f36e0.1/similar/0": {
+      "label": "～次第では・～いかんでは・～いかんによっては",
+      "via": "group",
+      "targets": [
+        "ninjal:7079ee3cb4393a64.1",
+        "ninjal:700d3311468ea25f.1",
+        "ninjal:94e25c603870b66e.1"
+      ]
+    },
+    "ninjal:76ad50f4d38f4c22.1/similar/0": {
+      "label": "〜ばかりでなく・〜だけでなく・〜だけではなく",
+      "via": "group",
+      "targets": [
+        "ninjal:fda6b3ab827fc62d.1",
+        "ninjal:4cadc77330e57f8e.1",
+        "ninjal:5664897549bdaae1.1"
+      ]
+    },
+    "ninjal:838db15d0d374899.1/contrasting/0": {
+      "label": "〜べきではない・〜べきでない",
+      "via": "group",
+      "targets": [
+        "ninjal:5ce59cd925bca06b.1",
+        "ninjal:3bdd3cfb70c88f85.1"
+      ]
+    }
   }
 }

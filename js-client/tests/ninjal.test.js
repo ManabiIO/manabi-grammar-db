@@ -84,3 +84,30 @@ it('validates the reviewed がたい comparison against its exact source positio
         expect(compare({ resolution: 'ambiguous', targetReferenceID: null, reviewedAt: undefined })[0].target).toBeNull();
     } finally { client.close(); }
 });
+
+it('keeps every destination of a reviewed NINJAL group and verifies label, order and membership', async () => {
+    const { indexNinjalComparisons } = await import('../src/ninjal.js');
+    const sense = (title, prefix) => ({
+        title, member: title + '.xml', memberSHA256: prefix.padEnd(64, '0'), sense: 1,
+        referenceID: 'ninjal:' + prefix + '.1', contentLanguage: 'ja', usage: 'fixture', relationships: [],
+    });
+    const a = sense('～すぎる', 'e65f64ae519d8230');
+    const b = sense('～なすぎる', 'a07fabaf6332ce90'), c = sense('～なさすぎる', '433d914f888a002e');
+    const ids = [b.referenceID, c.referenceID];
+    const link = { label: '〜なすぎる・〜なさすぎる', kind: 'contrasting', position: 0, targetReferenceID: null,
+        candidateReferenceIDs: ids, targetReferenceIDs: ids, resolution: 'reviewed-group',
+        reviewedAt: '2026-12-12', reviewedVia: 'group' };
+    const resolve = indexNinjalComparisons([a, c, b]);
+    expect(resolve(a, link).targets).toEqual([b, c]);
+    expect(resolve(a, link).target).toBeNull();
+    for (const fields of [{ label: '〜なすぎる' }, { targetReferenceID: c.referenceID }, { position: 1 },
+        { targetReferenceIDs: ids.toReversed() }, { targetReferenceIDs: [b.referenceID] },
+        { reviewedVia: 'title' }, { reviewedAt: '2026-12-11' }]) {
+        expect(() => resolve(a, { ...link, ...fields })).toThrow(/NINJAL/);
+    }
+    expect(() => indexNinjalComparisons([a, b])(a, link)).toThrow(/NINJAL/);
+    const legacy = { kind: link.kind, position: 0, label: link.label, resolution: 'unmatched',
+        targetReferenceID: null, candidateReferenceIDs: [] };
+    expect(resolve(a, legacy).targets).toEqual([]);
+    expect(() => resolve(a, { ...legacy, targetReferenceIDs: ids })).toThrow(/NINJAL/);
+});

@@ -79,17 +79,19 @@ For display, use `entry.formationSegments` from a freshly built catalog. Each po
 
 Use `getNinjalSenses(ruleID, catalog)` for the 471 reviewed placements across 318 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
-Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link, matching candidates and a nullable target. The builder retains the publisher’s label and records how it matched the destination in `link.resolution`. Only follow a resolved `target`.
+Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,569 resolved positions with 1,577 destinations, counting repeats.
 
 | Resolution | Positions | Evidence |
 | --- | ---: | --- |
 | `unique-label` | 1,224 | One sense matches the title or XML filename. |
 | `reciprocal-category` | 205 | Both senses list each other under the same relationship kind. Each label selects exactly one sense within the shared NINJAL category. |
-| `reviewed-sense` | 114 | Review of the source usage and category identified one of the listed candidates. |
-| `ambiguous` | 11 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
-| `unmatched` | 140 | No matching label exists in the release. |
+| `reviewed-sense` | 116 | Review of the source usage and category identified one of the listed candidates. |
+| `reviewed-form` | 18 | A reviewed spelling, reading, listed alternative or filename identifies a single sense. |
+| `reviewed-group` | 6 | A single source position explicitly lists multiple expressions. Each has one matching sense. |
+| `ambiguous` | 9 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
+| `unmatched` | 116 | No verified destination for this source label. |
 
-The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The destination must already match the publisher’s label. The builder rejects stale positions and preserves all candidates. The client checks the destination and review date against the same list. Earlier catalogs may still show these links as unresolved.
+The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The `targets` map selects existing exact-label candidates. The `forms` map additionally pins the verbatim label, evidence field (`reviewedVia`) and ordered target IDs. A listed alternative must also have a separate comparison to the expanded form. For the abbreviated potential suffix, the full filename and reciprocal comparison must agree. The builder and client check each group against the complete set of titles. Only reviewed positions can be split because a middle dot can also separate conjugations of a single headword. Earlier catalogs may still show these links as unresolved.
 
 Resolution is a Manabi lookup decision. Only the labels, categories and relationship kinds come from the publication.
 

@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
-REVIEWS_SHA256 = "55d6bb452782ba7ea9c209a836821cd63aeadbcdf258665ca58f50c9d63338df"
+REVIEWS_SHA256 = "466436c7cd62c77576e8ddb18711d7d4debd7881188588d31fd2473e4074ecff"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -113,6 +113,44 @@ def resolve_links(entries):
                         break
 
 
+def reviewed_candidates(entries, origin, link, review):
+    """Check publisher evidence for one pinned comparison, never infer new links globally."""
+    def norm(text):
+        return text.replace("～", "〜")
+
+    via = review["via"]
+    label = norm(link["label"])
+    if via == "group":
+        # Some middle dots instead separate conjugations of a single headword.
+        # Split only reviewed positions and require a unique sense for every part.
+        result = []
+        for part in re.split("[・　]", label):
+            hits = [e for e in entries if norm(e["title"]) == part]
+            if len(hits) != 1:
+                return []
+            result.extend(hits)
+        return result if len(result) > 1 else []
+    if via == "title":
+        return [e for e in entries if norm(e["title"]).removeprefix("〜") == label.strip().removeprefix("〜")]
+    if via == "reading":
+        return [e for e in entries if norm(e["reading"]) == label]
+    if via == "alternativeForm":
+        # The source also cites the expanded form at another position.
+        if not any(other["kind"] == link["kind"] and other["targetReferenceID"] in review["targets"]
+                   for other in origin["relationships"] if other is not link):
+            return []
+        return [e for e in entries if label in norm(e["alternativeForm"]).split("、")]
+    if via == "member" and label == "〜れる（可能）":
+        # The filename lists both potential suffixes. Require the reverse
+        # comparison to have independently identified this precise sense.
+        candidates = [e for e in entries if norm(e["member"]) == "〜れる・〜られる（可能）.xml"]
+        if any(e["referenceID"] in review["targets"] and any(
+                back["kind"] == link["kind"] and back["targetReferenceID"] == origin["referenceID"]
+                for back in e["relationships"]) for e in candidates):
+            return candidates
+    return []
+
+
 def apply_reviews(entries, reviews):
     """Apply only reviewed, source-declared comparisons to existing label candidates."""
     if reviews["sourceID"] != "ninjal" or reviews["archiveSHA256"] != ARCHIVE:
@@ -131,6 +169,32 @@ def apply_reviews(entries, reviews):
             link.update(targetReferenceID=target, resolution="reviewed-sense", reviewedAt=reviews["reviewedAt"])
     if remaining:
         raise ValueError(f"Stale NINJAL comparison reviews: {sorted(remaining)}")
+
+    # Apply these after exact sense reviews, which can supply independent evidence.
+    forms = reviews.get("forms", {})
+    remaining = set(forms)
+    for entry in entries:
+        for link in entry["relationships"]:
+            key = f"{entry['referenceID']}/{link['kind']}/{link['position']}"
+            if key not in forms:
+                continue
+            review = forms[key]
+            targets = review["targets"]
+            group = review["via"] == "group"
+            candidates = [e["referenceID"] for e in reviewed_candidates(entries, entry, link, review)]
+            supported = targets == candidates if group else len(targets) == 1 and targets[0] in candidates
+            if (key not in remaining or link["resolution"] != "unmatched" or link["label"] != review["label"]
+                    or not candidates or len(set(targets)) != len(targets) or entry["referenceID"] in targets
+                    or not supported):
+                raise ValueError(f"Unsupported NINJAL form review: {key}")
+            remaining.remove(key)
+            link.update(candidateReferenceIDs=candidates, reviewedAt=reviews["reviewedAt"], reviewedVia=review["via"])
+            if group:
+                link.update(resolution="reviewed-group", targetReferenceIDs=targets)
+            else:
+                link.update(resolution="reviewed-form", targetReferenceID=targets[0])
+    if remaining:
+        raise ValueError(f"Stale NINJAL form reviews: {sorted(remaining)}")
 
 
 def bind(entries, registry, rows):

@@ -30,6 +30,13 @@ counts.multiSourceRules = 0;
 const resolve = indexNinjalComparisons(ninjal.entries);
 counts.resolutions = {};
 counts.displayableFormations = 0;
+counts.resolvedPositions = 0;
+counts.comparisonDestinations = 0;
+function checkComparison({ link, targets }) {
+    const expected = link.targetReferenceIDs ?? (link.targetReferenceID ? [link.targetReferenceID] : []);
+    assert.deepEqual(targets.map(t => t.referenceID), expected);
+    return expected.length;
+}
 for (const entry of ninjal.entries) {
     assert.equal(entry.formationSegments.length, entry.formations.length, entry.referenceID);
     for (const [index, parts] of entry.formationSegments.entries()) {
@@ -48,7 +55,9 @@ for (const entry of ninjal.entries) {
         if (parts.length) counts.displayableFormations++;
     }
     for (const link of entry.relationships) {
-        resolve(entry, link);
+        const destinations = checkComparison(resolve(entry, link));
+        if (destinations) counts.resolvedPositions++;
+        counts.comparisonDestinations += destinations;
         counts.resolutions[link.resolution] = (counts.resolutions[link.resolution] ?? 0) + 1;
         counts.comparisons++;
     }
@@ -75,6 +84,7 @@ try {
         for (const result of comparisons) {
             assert.ok(result.source === ninjal.source && result.binding.ruleID === ruleID &&
                 expectedLinks.includes(result.link), ruleID);
+            checkComparison(result);
             assert.deepEqual(result.candidates.map(e => e.referenceID), result.link.candidateReferenceIDs);
             assert.equal(result.target?.referenceID ?? null, result.link.targetReferenceID);
         }

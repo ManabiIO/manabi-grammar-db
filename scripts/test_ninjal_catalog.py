@@ -88,6 +88,50 @@ class NinjalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_reviews([self.entry], reviews)
 
+    def test_grouped_labels_require_all_destinations_in_source_order(self):
+        def check(targets, label="～乙・〜丙", duplicate=False):
+            a = dict(self.entry, relationships=[dict(kind="similar", position=0, label=label)])
+            entries = [a, dict(self.entry, referenceID="c", title="～丙", relationships=[]),
+                       dict(self.entry, referenceID="b", title="～乙", relationships=[])]
+            if duplicate:
+                entries.append(dict(entries[1], referenceID="c2"))
+            resolve_links(entries)
+            key = a["referenceID"] + "/similar/0"
+            review = dict(label="～乙・〜丙", via="group", targets=targets)
+            apply_reviews(entries, dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12",
+                                        targets={}, forms={key: review}))
+            return a["relationships"][0]
+
+        link = check(["b", "c"])
+        self.assertEqual(link["resolution"], "reviewed-group")
+        self.assertEqual(link["targetReferenceIDs"], ["b", "c"])
+        self.assertEqual(link["candidateReferenceIDs"], ["b", "c"])
+        self.assertIsNone(link["targetReferenceID"])
+        for ids in (["b"], ["c", "b"], ["b", "b"], []):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                check(ids)
+        with self.assertRaises(ValueError):
+            check(["b", "c"], label="～乙・～丁")
+        with self.assertRaises(ValueError):
+            check(["b", "c"], duplicate=True)
+
+    def test_alternative_form_requires_independent_comparison_to_expanded_form(self):
+        e = dict(self.entry, relationships=[dict(kind="similar", position=0, label="～乙"),
+                                           dict(kind="similar", position=1, label="～丙")])
+        b = dict(self.entry, referenceID="b", title="～乙", alternativeForm="〜丁、〜丙", relationships=[])
+        key = e["referenceID"] + "/similar/1"
+        review = dict(label="～丙", via="alternativeForm", targets=["b"])
+        reviews = dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12",
+                       targets={}, forms={key: review})
+        resolve_links([e, b])
+        apply_reviews([e, b], reviews)
+        self.assertEqual(e["relationships"][1]["targetReferenceID"], "b")
+        self.assertEqual(e["relationships"][1]["resolution"], "reviewed-form")
+        e["relationships"][0]["kind"] = "contrasting"
+        resolve_links([e, b])
+        with self.assertRaises(ValueError):
+            apply_reviews([e, b], reviews)
+
     def test_member_sense_and_rule_have_to_agree(self):
         e = self.entry
         ref = {k: e[k] for k in ("title", "member", "memberSHA256", "sense")}

@@ -36,7 +36,7 @@
       "licenseID": "CC-BY-4.0",
       "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
       "attribution": "Prashant Pardeshi and Yuriko Sunakawa (eds.), Nihongo Bunkei Database. Tokyo, NINJAL Research Department, 26 January 2026. https://doi.org/10.15084/0002000610",
-      "modifications": "Extracted Japanese usage, formation and comparison fields from XML. Removed furigana markup and readings from annotated text, trimmed field boundaries and excluded example sets. Added sense IDs and selected rule bindings. Matched comparison labels to candidates and identified unique targets by label or reciprocal links within one source category. Selected additional targets from ambiguous labels by reviewing the source senses. Parsed formation strikethroughs for display, including irregular closing tags, and withheld one conflicting formation from display.",
+      "modifications": "Extracted Japanese usage, formation and comparison fields from XML. Removed furigana markup and readings from annotated text, trimmed field boundaries and excluded example sets. Added sense IDs and selected rule bindings. Matched comparison labels to candidates and identified unique targets by label or reciprocal links within one source category. Reviewed ambiguous senses, spelling and reading variants, and labels grouping several comparisons. Kept the source labels and positions and listed grouped destinations in source order. Parsed formation strikethroughs for display, including irregular closing tags, and withheld one conflicting formation from display.",
       "archiveSHA256": "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
     },
     {

@@ -29,12 +29,39 @@ export function indexNinjalComparisons(entries) {
         return matches.length === 1 ? matches[0] : null;
     }
 
+    function reviewedCandidates(entry, link, review) {
+        const label = normalize(link.label);
+        switch (review.via) {
+        case 'group': {
+            const parts = label.split(/[・　]/);
+            const groups = parts.map(part => entries.filter(e => normalize(e.title) === part));
+            return parts.length > 1 && groups.every(g => g.length === 1) ? groups.flat() : [];
+        }
+        case 'title':
+            return entries.filter(e => normalize(e.title).replace(/^〜/, '') === label.trim().replace(/^〜/, ''));
+        case 'reading':
+            return entries.filter(e => normalize(e.reading ?? '') === label);
+        case 'alternativeForm':
+            if (!entry.relationships.some(other => other !== link && other.kind === link.kind &&
+                review.targets.includes(other.targetReferenceID))) return [];
+            return entries.filter(e => normalize(e.alternativeForm ?? '').split('、').includes(label));
+        case 'member': {
+            if (label !== '〜れる（可能）') return [];
+            const options = entries.filter(e => normalize(e.member) === '〜れる・〜られる（可能）.xml');
+            return options.some(e => review.targets.includes(e.referenceID) && e.relationships.some(back =>
+                back.kind === link.kind && back.targetReferenceID === entry.referenceID)) ? options : [];
+        }
+        default:
+            return [];
+        }
+    }
+
     return (entry, link) => {
         if (!['similar', 'contrasting'].includes(link.kind) || !link.label?.trim() ||
             !Number.isSafeInteger(link.position) || link.position < 0) {
             throw new Error('Invalid NINJAL comparison');
         }
-        const candidates = candidatesFor(link.label);
+        let candidates = candidatesFor(link.label);
         let target = null;
         let resolution = candidates.length ? 'ambiguous' : 'unmatched';
         if (candidates.length === 1) {
@@ -51,7 +78,33 @@ export function indexNinjalComparisons(entries) {
         const key = [entry.referenceID, link.kind, link.position].join('/');
         const reviewedID = reviews.targets[key];
         // Older catalogs can safely retain an unresolved comparison.
-        if (link.resolution === 'reviewed-sense') {
+        const grouped = link.resolution === 'reviewed-group';
+        const form = link.resolution === 'reviewed-form';
+        if ((!grouped && link.targetReferenceIDs !== undefined) ||
+            (!grouped && !form && link.reviewedVia !== undefined)) {
+            throw new Error('Unexpected NINJAL form metadata for ' + key);
+        }
+        if (grouped || form) {
+            const review = reviews.forms[key];
+            if (!review || resolution !== 'unmatched' || link.label !== review.label ||
+                grouped !== (review.via === 'group') || link.reviewedVia !== review.via ||
+                link.reviewedAt !== reviews.reviewedAt || review.targets.includes(entry.referenceID)) {
+                throw new Error('Unsupported NINJAL form review for ' + key);
+            }
+            candidates = reviewedCandidates(entry, link, review);
+            if (grouped) {
+                const group = link.targetReferenceIDs;
+                if (!Array.isArray(group) || group.length !== review.targets.length ||
+                    candidates.length !== group.length || candidates.some((e, i) =>
+                        e.referenceID !== group[i] || group[i] !== review.targets[i])) {
+                    throw new Error('Unsupported NINJAL comparison group for ' + key);
+                }
+            } else {
+                target = candidates.find(e => e.referenceID === review.targets[0]);
+                if (!target) throw new Error('Missing NINJAL form for ' + key);
+            }
+            resolution = link.resolution;
+        } else if (link.resolution === 'reviewed-sense') {
             const reviewed = candidates.find(e => e.referenceID === reviewedID);
             if (!reviewed || reviewed === entry || resolution !== 'ambiguous' ||
                 link.reviewedAt !== reviews.reviewedAt) {
@@ -68,6 +121,7 @@ export function indexNinjalComparisons(entries) {
             link.resolution !== resolution || link.targetReferenceID !== (target?.referenceID ?? null)) {
             throw new Error('Unsupported NINJAL comparison target for ' + entry.referenceID);
         }
-        return { link, target, candidates };
+        const targets = grouped ? candidates : target ? [target] : [];
+        return { link, target, candidates, targets };
     };
 }
