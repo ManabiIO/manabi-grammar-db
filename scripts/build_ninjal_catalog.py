@@ -56,16 +56,40 @@ def senses(member, body):
 
 
 def resolve_links(entries):
-    # The source uses both wave dashes. Preserve labels, duplicate positions
-    # and ambiguous destinations. Never infer inverses or split paired forms.
-    index = defaultdict(set)
-    for e in entries:
-        for title in (e["title"], e["member"][:-4]):
-            index[title.replace("～", "〜")].add(e["referenceID"])
-    for e in entries:
-        for link in e["relationships"]:
-            matches = index[link["label"].replace("～", "〜")]
-            link["targetReferenceID"] = next(iter(matches)) if len(matches) == 1 else None
+    """Retain all exact label candidates, including those without a unique sense."""
+    def normalize(label):
+        return label.replace("～", "〜")
+
+    index = defaultdict(list)
+    for entry in entries:
+        for title in {normalize(entry["title"]), normalize(entry["member"][:-4])}:
+            index[title].append(entry)
+
+    def in_category(label, category):
+        return [e for e in index[normalize(label)] if category and e["category"] == category]
+
+    for entry in entries:
+        for link in entry["relationships"]:
+            matches = index[normalize(link["label"])]
+            link["candidateReferenceIDs"] = [e["referenceID"] for e in matches]
+            link["targetReferenceID"] = None
+            link["resolution"] = "ambiguous" if matches else "unmatched"
+            if len(matches) == 1:
+                link.update(targetReferenceID=matches[0]["referenceID"], resolution="unique-label")
+            elif matches:
+                # Only narrow a label when both directions uniquely identify
+                # each other within the exact category supplied by NINJAL.
+                category = entry["category"]
+                same = in_category(link["label"], category)
+                if len(same) != 1 or same[0] is entry:
+                    continue
+                for reverse in same[0]["relationships"]:
+                    if reverse["kind"] != link["kind"]:
+                        continue
+                    origins = in_category(reverse["label"], category)
+                    if len(origins) == 1 and origins[0] is entry:
+                        link.update(targetReferenceID=same[0]["referenceID"], resolution="reciprocal-category")
+                        break
 
 
 def bind(entries, registry, rows):

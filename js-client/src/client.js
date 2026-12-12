@@ -1,3 +1,4 @@
+import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
 export { ManabiJmdictLexiconClient } from './lexicon.js';
 
@@ -179,6 +180,15 @@ export class ManabiGrammarDbClient {
         }
         if (matches.size !== ids.length) throw new Error('Incomplete NINJAL bindings');
         return ids.map(id => matches.get(id));
+    }
+
+    getNinjalComparisons(ruleID, catalog) {
+        const origins = this.getNinjalSenses(ruleID, catalog);
+        if (!origins.length) return [];
+        const resolve = indexNinjalComparisons(catalog.entries);
+        return origins.flatMap(origin => origin.entry.relationships.map(link => ({
+            ...origin, ...resolve(origin.entry, link),
+        })));
     }
 
     getStackExchangeAnswers(ruleID, catalog) {

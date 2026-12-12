@@ -31,6 +31,31 @@ class NinjalTests(unittest.TestCase):
         self.assertEqual([(r["kind"], r["position"], r["targetReferenceID"]) for r in entry["relationships"]],
                          [("similar", 0, "b"), ("similar", 1, None), ("similar", 2, "b"), ("contrasting", 0, None)])
 
+        self.assertEqual([r["resolution"] for r in entry["relationships"]],
+                         ["unique-label", "ambiguous", "unique-label", "unmatched"])
+        self.assertEqual(entry["relationships"][1]["candidateReferenceIDs"], ["c", "c2"])
+        self.assertEqual(entry["relationships"][3]["candidateReferenceIDs"], [])
+
+    def test_reciprocal_resolution_requires_unique_senses_in_both_directions(self):
+        def entry(key, title, category, label, kind="similar"):
+            return dict(referenceID=key, title=title, member=title + ".xml", category=category,
+                        relationships=[dict(kind=kind, label=label, position=0)])
+        a = entry("a", "～甲", "x", "～乙")
+        b = entry("b", "〜乙", "x", "〜甲")
+        c = entry("c", "〜乙", "y", "〜甲")
+        resolve_links([a, b, c])
+        link, = a["relationships"]
+        self.assertEqual(link["candidateReferenceIDs"], ["b", "c"])
+        self.assertEqual(link["resolution"], "reciprocal-category")
+        self.assertEqual(link["targetReferenceID"], "b")
+        for other in ([a, b, c, dict(a, referenceID="a2")], [a, b, c, dict(b, referenceID="b2")],
+                      [a, dict(b, relationships=[]), c], [a, dict(b, category="x｜y"), c],
+                      [a, entry("b", "〜乙", "x", "〜甲", "contrasting"), c]):
+            with self.subTest(entries=other):
+                resolve_links(other)
+                self.assertIsNone(link["targetReferenceID"])
+                self.assertEqual(link["resolution"], "ambiguous")
+
     def test_member_sense_and_rule_have_to_agree(self):
         e = self.entry
         ref = {k: e[k] for k in ("title", "member", "memberSHA256", "sense")}

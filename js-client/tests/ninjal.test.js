@@ -24,5 +24,29 @@ it('resolves the nominal だけでなく sense with attribution and rejects stal
             { entries: [{ ...entry, sense: 2 }] }, { entries: [{ ...entry, bindings: [{ ruleID, ruleVersion: 0 }] }] }]) {
             expect(() => lookup(changes)).toThrow(/NINJAL/);
         }
+        const other = (id, category) => ({
+            ...entry, title: '～乙', member: '〜乙.xml', category, bindings: [],
+            referenceID: 'ninjal:' + id.repeat(16) + '.1', memberSHA256: id.repeat(64),
+            relationships: [{ label: '～甲', kind: 'similar', position: 0 }],
+        });
+        const b = other('b', 'x'), c = other('c', 'y');
+        const link = { kind: 'similar', position: 0, label: '〜乙', targetReferenceID: b.referenceID,
+            candidateReferenceIDs: [b.referenceID, c.referenceID], resolution: 'reciprocal-category' };
+        const compare = (overrides, target = b) => client.getNinjalComparisons(ruleID, {
+            schemaVersion: 1, source, entries: [
+                { ...entry, title: '～甲', category: 'x', relationships: [{ ...link, ...overrides }] }, target, c,
+            ],
+        });
+        const [result] = compare({});
+        expect(result.target).toBe(b);
+        expect(result.source).toBe(source);
+        expect(result.candidates).toEqual([b, c]);
+        expect(() => compare({ targetReferenceID: c.referenceID })).toThrow(/NINJAL/);
+        expect(() => compare({ candidateReferenceIDs: [b.referenceID] })).toThrow(/NINJAL/);
+        const oneWay = { ...b, relationships: [] };
+        expect(() => compare({}, oneWay)).toThrow(/NINJAL/);
+        expect(compare({ resolution: 'ambiguous', targetReferenceID: null }, oneWay)[0].target).toBeNull();
+        expect(compare({ label: '〜丁', resolution: 'unmatched', targetReferenceID: null,
+            candidateReferenceIDs: [] })[0].candidates).toEqual([]);
     } finally { client.close(); }
 });

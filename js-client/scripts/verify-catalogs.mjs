@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { indexNinjalComparisons } from '../src/ninjal.js';
 import { ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
@@ -14,13 +15,12 @@ const rules = Map.groupBy(registry.bindings, b => b.ruleID);
 const counts = { rules: 0, guides: 0, placements: 0, directCaptures: 0, comparisons: 0 };
 const uniqueLinks = new Set();
 
-const senses = new Map(ninjal.entries.map(e => [e.referenceID, e]));
-assert.equal(senses.size, ninjal.entries.length, 'Duplicate NINJAL sense');
-for (const entry of senses.values()) {
+const resolve = indexNinjalComparisons(ninjal.entries);
+counts.resolutions = {};
+for (const entry of ninjal.entries) {
     for (const link of entry.relationships) {
-        assert.ok(['similar', 'contrasting'].includes(link.kind) && link.label.trim(), entry.referenceID);
-        assert.ok(link.targetReferenceID === null || senses.has(link.targetReferenceID),
-            'Dangling NINJAL target for ' + entry.referenceID);
+        resolve(entry, link);
+        counts.resolutions[link.resolution] = (counts.resolutions[link.resolution] ?? 0) + 1;
         counts.comparisons++;
     }
 }
@@ -39,6 +39,16 @@ try {
             'Missing independent guide for ' + ruleID);
         counts.guides += guides.length;
         for (const url of guides) uniqueLinks.add(url.href);
+        const comparisons = client.getNinjalComparisons(ruleID, ninjal);
+        const expectedLinks = ninjal.entries.filter(entry => entry.bindings.some(b => b.ruleID === ruleID))
+            .flatMap(e => e.relationships);
+        assert.equal(comparisons.length, expectedLinks.length, ruleID);
+        for (const result of comparisons) {
+            assert.ok(result.source === ninjal.source && result.binding.ruleID === ruleID &&
+                expectedLinks.includes(result.link), ruleID);
+            assert.deepEqual(result.candidates.map(e => e.referenceID), result.link.candidateReferenceIDs);
+            assert.equal(result.target?.referenceID ?? null, result.link.targetReferenceID);
+        }
         const results = [
             client.getSourceEntry(ruleID, jgram),
             ...client.getWiktionaryDefinitions(ruleID, wiki),
