@@ -114,6 +114,40 @@ export class ManabiGrammarDbClient {
         return { source, entry };
     }
 
+    getWiktionaryDefinitions(ruleID, catalog) {
+        const row = this.getByRuleID(ruleID);
+        if (!row) return [];
+        const source = catalog?.source;
+        if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.entries) ||
+            source?.id !== 'wiktionary' || source.licenseID !== 'CC-BY-SA-4.0' ||
+            source.licenseURL !== 'https://creativecommons.org/licenses/by-sa/4.0/' ||
+            !source.attribution?.trim() || !source.modifications?.trim()) {
+            throw new Error('Invalid or unattributed Wiktionary catalog');
+        }
+        const references = (row.data.referenceBindings ?? [])
+            .filter(b => b.readerLanguage === 'en' && b.ruleVersion === row.data.ruleVersion)
+            .flatMap(b => b.references.filter(id => id.startsWith('wiktionary:')));
+        const matches = catalog.entries.filter(entry => entry.ruleID === ruleID);
+        const byID = new Map(matches.map(entry => [entry.referenceID, entry]));
+        if (matches.length !== references.length || byID.size !== matches.length) {
+            throw new Error('Incomplete or duplicate Wiktionary bindings');
+        }
+        return references.map(id => {
+            const entry = byID.get(id);
+            const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(entry?.pageTitle);
+            if (!entry || entry.ruleVersion !== row.data.ruleVersion ||
+                entry.contentLanguage !== 'en' || entry.targetLanguage !== row.targetLanguage ||
+                !entry.pageTitle || !entry.excerpt?.trim() ||
+                !Number.isSafeInteger(entry.revision) || entry.revision < 1 ||
+                !/^[0-9a-f]{64}$/.test(entry.wikitextSHA256) ||
+                entry.sourceURL !== base + '&oldid=' + entry.revision + '#Japanese' ||
+                entry.historyURL !== base + '&action=history') {
+                throw new Error('Stale or invalid Wiktionary binding');
+            }
+            return { source, entry };
+        });
+    }
+
     getRelatedEntries(ruleID) {
         if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
         let stmt;

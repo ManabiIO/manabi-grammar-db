@@ -86,6 +86,32 @@ describe('ManabiGrammarDbClient', () => {
     expect(() => client.getSourceEntry(ruleID, { ...catalog, source: {} })).toThrow('unattributed');
   });
 
+  it('preserves multiple Wiktionary senses, attribution and registry order', () => {
+    const ruleID = 'grammar.ja.rerurareru.suffix';
+    const source = {
+      id: 'wiktionary', attribution: 'English Wiktionary contributors', modifications: 'Markup removed',
+      licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/'
+    };
+    const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent('れる');
+    const entries = ['passive', 'spontaneous', 'light-honorific'].map(sense => ({
+      ruleID, ruleVersion: 9, referenceID: 'wiktionary:ja-reru-' + sense, excerpt: sense,
+      targetLanguage: 'ja', contentLanguage: 'en', pageTitle: 'れる', revision: 85814650,
+      sourceURL: base + '&oldid=85814650#Japanese', historyURL: base + '&action=history',
+      wikitextSHA256: 'a'.repeat(64)
+    }));
+    const catalog = { schemaVersion: 1, source, entries: [...entries].reverse() };
+    const lookup = changes => client.getWiktionaryDefinitions(ruleID, { ...catalog, ...changes });
+    expect(lookup({})).toEqual(entries.map(entry => ({ source, entry })));
+    expect(client.getWiktionaryDefinitions('grammar.ja.missing', catalog)).toEqual([]);
+    expect(() => lookup({ source: { ...source, attribution: '' } })).toThrow('unattributed');
+    expect(() => lookup({ entries: entries.slice(1) })).toThrow('Incomplete');
+    expect(() => lookup({ entries: [...entries, entries[0]] })).toThrow('duplicate');
+    for (const invalid of [{ ruleVersion: 8 }, { historyURL: '' }, { sourceURL: base },
+        { referenceID: 'wiktionary:ja-ga-subject' }, { excerpt: ' ' }]) {
+      expect(() => lookup({ entries: [{ ...entries[0], ...invalid }, ...entries.slice(1)] })).toThrow('binding');
+    }
+  });
+
   it('search filters results', () => {
     const onlyGa = client.search((row) => row.headword === 'が');
     expect(onlyGa).toHaveLength(1);
