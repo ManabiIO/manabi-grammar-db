@@ -18,6 +18,16 @@ The optional offline step exports 643 English glosses, 150 Japanese notes, 360 f
 
 `references/jgram-relationships.json` records only directed source IDs and positions. The build checks the pinned digest and resolves 788 positions to 784 distinct ordered pairs from 382 entries in `grammar_relationships`. `getRelatedEntries(ruleID)` groups repeated targets and preserves positions and attribution. Related links make no claim of synonymy, contrast, prerequisites or reverse links.
 
+### Historical JGram lessons and comparisons
+
+```sh
+mise exec -- python scripts/build_jgram_history.py /path/to/grammar.sqlite --output /path/to/jgram-history.json
+```
+
+This optional [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) catalog keeps 25 archived JGram pages separate from the current collection. It includes 14 selected whole notes, 45 annotated relationship positions and 100 internal links found in the original note markup. A link can occur more than once or come from a note whose body was omitted. The historical contributors' observations can differ from the current entries. A capture timestamp dates the archived copy.
+
+`relationships` preserves the source's declared links and annotations. `noteLinks` preserves each internal destination in reading order within its note. Neither implies a synonym or a reverse link. The builder matches current targets by exact unique source label and requires the numeric source ID as well for a captured page itself. Unresolved destinations keep their original label. Display the original and archive URLs, contributor credits, license and modifications with these excerpts. Treat the strings as plain text. Avoid mixing historical examples in the notes with the verified Sentence DB selections.
+
 ### English Wiktionary definitions
 
 ```sh
