@@ -1,14 +1,16 @@
 """Index directed JGram links and NINJAL comparisons by source sense and current lesson."""
 import argparse
+import sqlite3
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from build_jgram_history import build_history
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from content import ROOT, load_registry, public_catalog
 
 
-def index_graph(rows, links, registry, ninjal):
+def index_graph(rows, links, registry, ninjal, history=None):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -44,10 +46,14 @@ def index_graph(rows, links, registry, ninjal):
                  {k: entry[k] for k in ("title", "member", "memberSHA256", "sense", "category")})
 
     def add(source, origin, kind, position, targets, **evidence):
-        key = f"{origin}/{kind}/{position}"
+        # Link numbering restarts in each contributor note.
+        scope = f"/{evidence['notePosition']}" if kind == "note-link" else ""
+        key = f"{origin}/{kind}{scope}/{position}"
         if key in positions:
             raise ValueError(f"Duplicate graph position: {key}")
         for ref in [origin, *targets, *evidence.get("candidateReferenceIDs", [])]:
+            if source == "jgram-wayback" and ref in targets and ref in by_ref:
+                continue
             if references.get(ref, {}).get("sourceID") != source:
                 raise ValueError(f"Invalid graph endpoint: {ref}")
         positions[key] = {
@@ -69,23 +75,80 @@ def index_graph(rows, links, registry, ninjal):
             evidence = {k: link[k] for k in ("label", "resolution", "candidateReferenceIDs", "reviewedAt",
                                              "reviewedVia") if k in link}
             add("ninjal", entry["referenceID"], link["kind"], link["position"], targets, **evidence)
+    if history is not None:
+        source = "jgram-wayback"
+        header = history["source"]
+        if header["id"] != source or header["release"] != jgram["release"]:
+            raise ValueError("JGram history must match the pinned release")
+        sources[source] = {
+            **header, "modifications": header["modifications"] + " Graph omits note and annotation text.",
+        }
+
+        def checked_binding(binding):
+            if binding is None:
+                return []
+            current = binding["referenceID"]
+            identity = {k: binding[k] for k in ("ruleID", "ruleVersion")}
+            if current != f"takoboto:{binding['entryID']}" or by_ref.get(current) != identity:
+                raise ValueError(f"Invalid historical lesson binding: {current}")
+            return [identity]
+
+        def historical_ref(key):
+            return f"{source}:{key}"
+
+        for item in history["captures"]:
+            metadata = {k: item[k] for k in (
+                "captureKey", "sourceEntryID", "label", "title", "collection", "pageEntryPosition",
+                "archiveURL", "archiveTimestamp", "sourceURL", "credits", "sourceSectionsComplete",
+                "omittedSections", "omittedNoteLinkCount", "damagedTitle", "damagedLabel",
+            )}
+            if item["damagedTitle"]:
+                metadata["title"] = None
+            if item["damagedLabel"]:
+                metadata["label"] = None
+            register(historical_ref(item["captureKey"]), source, checked_binding(item["currentBinding"]), metadata)
+
+        for item in history["captures"]:
+            origin = historical_ref(item["captureKey"])
+            for field, kind in (("relationships", "archived-related"), ("noteLinks", "note-link")):
+                for link in item[field]:
+                    capture = link["targetCaptureKey"]
+                    binding = link["targetBinding"]
+                    expected = checked_binding(binding)
+                    targets = []
+                    if capture is not None:
+                        ref = historical_ref(capture)
+                        target = references.get(ref)
+                        if (not target or target["collection"] != item["collection"]
+                                or target["bindings"] != expected or target["label"] != link["targetLabel"]):
+                            raise ValueError(f"Invalid historical destination: {ref}")
+                        targets.append(ref)
+                    elif binding:
+                        # A label may identify a current lesson even without a replay in this collection.
+                        targets.append(binding["referenceID"])
+                    evidence = {k: link[k] for k in ("targetLabel", "targetCaptureKey", "credits")}
+                    if kind == "note-link":
+                        evidence["notePosition"] = link["notePosition"]
+                    add(source, origin, kind, link["position"], targets, **evidence)
     return {"schemaVersion": 1, "sources": sources, "rules": rules, "references": references, "positions": positions}
 
 
-def build_graph(archive, root=ROOT):
+def build_graph(archive, root=ROOT, *, jgram_archive=None):
     rows, links = public_catalog(root)
     registry = load_registry(root / "references/registry.json")
-    return index_graph(rows, links, registry, build_catalog(archive, root))
+    history = build_history(jgram_archive, root) if jgram_archive is not None else None
+    return index_graph(rows, links, registry, build_catalog(archive, root), history)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="pinned NINJAL XML ZIP")
+    parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
     parser.add_argument("--output", type=Path, required=True, help="new graph JSON path")
     args = parser.parse_args()
     try:
-        write_catalog(args.output, build_graph(args.archive))
-    except (OSError, ValueError, ET.ParseError) as error:
+        write_catalog(args.output, build_graph(args.archive, jgram_archive=args.jgram_archive))
+    except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))
 
 

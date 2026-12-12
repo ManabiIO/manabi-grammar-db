@@ -34,9 +34,9 @@ class RelationshipGraphTests(unittest.TestCase):
              "targetReferenceID": "D", "candidateReferenceIDs": ["D"]},
         ]
 
-    def graph(self):
+    def graph(self, history=None):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0"}, "entries": self.entries}
-        return index_graph(self.rows, self.links, self.registry, catalog)
+        return index_graph(self.rows, self.links, self.registry, catalog, history)
 
     def test_separate_credits_and_repeated_directed_positions(self):
         graph = self.graph()
@@ -102,3 +102,65 @@ class RelationshipGraphTests(unittest.TestCase):
             lookup(self.graph(), "missing")
         with self.assertRaisesRegex(ValueError, "version"):
             lookup({"schemaVersion": 2}, "a")
+
+    def history(self):
+        self.registry["sources"][0]["release"] = {"tag": "test"}
+
+        def capture(key, number, rule):
+            return {
+                "captureKey": key, "sourceEntryID": number, "label": key, "title": "甲",
+                "collection": "latest-indexed", "pageEntryPosition": 0, "sourceURL": "original",
+                "archiveURL": "replay", "archiveTimestamp": "20210101000000", "credits": "entry",
+                "sourceSectionsComplete": True, "omittedSections": [], "omittedNoteLinkCount": 0,
+                "damagedTitle": False, "damagedLabel": False, "notes": [{"text": "EXCLUDED"}],
+                "currentBinding": {"entryID": number, "ruleID": rule, "ruleVersion": number,
+                                   "referenceID": f"takoboto:{number}"},
+                "relationships": [], "noteLinks": [],
+            }
+        a, b = capture("one", 1, "a"), capture("two", 2, "b")
+        link = {"targetLabel": "two", "targetCaptureKey": "two", "targetBinding": b["currentBinding"],
+                "position": 0, "credits": "contributor"}
+        a["noteLinks"] = [dict(link, notePosition=n) for n in (0, 3)]
+        a["relationships"] = [dict(link, annotation="EXCLUDED"),
+                              dict(link, position=1, targetCaptureKey=None, targetBinding=None, targetLabel="missing")]
+        return {"source": {"id": "jgram-wayback", "release": {"tag": "test"}, "modifications": "Selected."},
+                "captures": [a, b]}
+
+    def test_preserves_note_local_positions_and_keeps_archived_relations_separate(self):
+        graph = self.graph(self.history())
+        view = lookup(graph, "a", "note-link")
+        self.assertEqual(view["outgoing"]["neighbors"]["b"]["positions"],
+                         ["jgram-wayback:one/note-link/0/0", "jgram-wayback:one/note-link/3/0"])
+        self.assertEqual(list(view["sources"]), ["jgram-wayback"])
+        self.assertEqual(view["references"]["jgram-wayback:one"]["archiveURL"], "replay")
+        self.assertEqual(view["positions"]["jgram-wayback:one/note-link/3/0"]["credits"], "contributor")
+        self.assertNotIn("EXCLUDED", str(graph))
+        self.assertEqual(lookup(graph, "b", "archived-related")["incoming"]["neighbors"]["a"]["positions"],
+                         ["jgram-wayback:one/archived-related/0"])
+        self.assertEqual(lookup(graph, "a", "archived-related")["outgoing"]["withoutNeighbor"],
+                         ["jgram-wayback:one/archived-related/1"])
+
+    def test_current_binding_without_replay_keeps_both_credits(self):
+        history = self.history()
+        history["captures"][0]["relationships"][0]["targetCaptureKey"] = None
+        history["captures"][1]["damagedTitle"] = True
+        graph = self.graph(history)
+        self.assertIsNone(graph["references"]["jgram-wayback:two"]["title"])
+        view = lookup(graph, "b", "archived-related")
+        self.assertEqual(set(view["sources"]), {"takoboto", "jgram-wayback"})
+        self.assertEqual(set(view["references"]), {"jgram-wayback:one", "takoboto:2"})
+        self.assertEqual(set(view["incoming"]["neighbors"]), {"a"})
+
+    def test_refuses_cross_collection_links_and_stale_history(self):
+        history = self.history()
+        history["captures"][1]["collection"] = "archivebot-2015-02"
+        with self.assertRaisesRegex(ValueError, "destination"):
+            self.graph(history)
+        history = self.history()
+        history["captures"][0]["currentBinding"]["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "lesson binding"):
+            self.graph(history)
+        history = self.history()
+        history["source"]["release"]["tag"] = "other"
+        with self.assertRaisesRegex(ValueError, "release"):
+            self.graph(history)

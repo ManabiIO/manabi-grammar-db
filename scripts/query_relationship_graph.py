@@ -22,13 +22,14 @@ def lookup(graph, rule_id, kind=None):
             position = graph["positions"][key]
             if kind and position["kind"] != kind:
                 continue
-            source = position["sourceID"]
-            result["sources"][source] = graph["sources"][source]
             result["positions"][key] = position
             origin = position["originReferenceID"]
             targets = position["targetReferenceIDs"]
             for ref in [origin, *targets, *position.get("candidateReferenceIDs", [])]:
-                result["references"][ref] = graph["references"][ref]
+                reference = graph["references"][ref]
+                result["references"][ref] = reference
+                source = reference["sourceID"]
+                result["sources"][source] = graph["sources"][source]
 
             # Preserve source order when a group points to several senses of one lesson.
             endpoints = targets if direction == "outgoing" else [origin]
@@ -52,7 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path, help="JSON from build_relationship_graph.py")
     parser.add_argument("rule_id", help="stable lesson ID")
-    parser.add_argument("--kind", choices=["related", "similar", "contrasting"])
+    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())

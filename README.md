@@ -107,13 +107,24 @@ Look up `rules[ruleID].outgoing` or `rules[ruleID].incoming` and read each key i
 
 For an outgoing position, follow each `targetReferenceIDs` item to `references[id].bindings`. For incoming positions use `originReferenceID`. A binding identifies a lesson and rule version. Multiple senses can lead to the same lesson, including the starting lesson. A sense without a current lesson has empty bindings. An unresolved comparison has no targets even when it has candidates. The incoming index records each position once per lesson and never adds a reverse assertion.
 
-Look up one lesson in the built graph. Omit `--kind` to include all three kinds of relationship.
+Look up one lesson in the built graph. Omit `--kind` to include all relationship kinds in that file.
 
 ```sh
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json grammar.ja.souda.appearance --kind contrasting
 ```
 
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.
+
+To include the archived JGram material, supply the same pinned SQLite archive as the historical catalog. For example, this lookup shows the links from contributor notes on なら to 条件形, 〜と and たら.
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --jgram-archive /path/to/grammar.sqlite --output /path/to/with-history.json
+mise exec -- python scripts/query_relationship_graph.py /path/to/with-history.json grammar.ja.source.takoboto.780 --kind note-link
+```
+
+The expanded graph has 5,025 positions. It keeps 1,936 historical relationship declarations under `archived-related` and 607 internal links from contributor notes under `note-link`. A note link identifies a mention. It makes no claim of equivalence, contrast or recommendation. The link’s `position` is local to its `notePosition`. Separate captures can repeat the same observation. The graph omits note bodies and annotations.
+
+Keep the collection, original and replay URLs, entry and link credits, and source notices with historical results. A link may identify a current lesson even when no destination was captured in that collection. In this case `targetCaptureKey` is null and the lookup includes both the archive and current JGram credits. A label with neither a confirmed lesson nor a unique capture has an empty target list.
 
 ### Japanese Language Stack Exchange
 
