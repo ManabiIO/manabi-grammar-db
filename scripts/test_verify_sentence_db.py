@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from select_tatoeba import select
 from verify_sentence_db import verify_sentence_db
 
 
@@ -99,6 +100,26 @@ class VerifySentenceDBTests(unittest.TestCase):
             result = verify_sentence_db(self.build, root=self.build)
             collect.assert_called_once_with(self.build)
             return result
+
+    def test_selector_exports_the_exact_verified_pair(self):
+        with patch("verify_sentence_db.CATALOG_SHA256", self.pin):
+            self.assertEqual(select(self.build, [(SHARD, 2, "5", "9")]), [self.example])
+            for key in [(SHARD, 2, "5", "8"), (SHARD, 2, "4", "9"),
+                        (SHARD, 0, "5", "9"), ("../other", 2, "5", "9")]:
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    select(self.build, [key])
+
+    def test_selector_requires_credits_and_runs_admission_checks(self):
+        for row, changes, reason in [
+            (self.document, {"attribution": {"text": "no current owner in export"}}, "No current owner"),
+            (self.linked, {"alignment": "indirect-link"}, "direct-link"),
+            (self.occurrence, {"content_flags": ["flag"]}, "content flags"),
+            (self.linked, {"tags": ["quote"]}, "unreviewed"),
+        ]:
+            with self.subTest(reason=reason), patch.dict(row, changes):
+                self.write_build()
+                with patch("verify_sentence_db.CATALOG_SHA256", self.pin), self.assertRaisesRegex(ValueError, reason):
+                    select(self.build, [(SHARD, 2, "5", "9")])
 
     def test_verified_pair_reports_the_pinned_snapshot(self):
         self.assertEqual(self.verify(), {"snapshotID": SNAPSHOT_ID, "pairs": 1, "shards": 1})

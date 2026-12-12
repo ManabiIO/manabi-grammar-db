@@ -42,6 +42,13 @@ mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/bui
 mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
 
+For Tatoeba, pass the shard path, one-based document line, Japanese sentence ID and English sentence ID from the pinned build. The selector prints YAML after validating the direct link and both credits. Check that the usage and translation fit the intended grammar point before adding it.
+
+```sh
+mise exec -- python scripts/select_tatoeba.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
+  jsonl/ja/tatoeba-ja/000303.jsonl:454:869788:430020
+```
+
 Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded.
 
 To select another Kyoto example by its exact article and sentence ID, run the importer with the sibling Sentence DB environment. It checks both publisher records and Sentence DB’s current admission filters.
