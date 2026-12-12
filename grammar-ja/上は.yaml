@@ -1,3 +1,33 @@
 ruleID: grammar.ja.source.takoboto.1155
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 一方で土佐藩の面子を立てて事態を収拾するには、両成敗で柴を処断する以外になかったが、いったん正当と裁決した上は柴に切腹を命じる名分がなく、不可能であった。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=108496388
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_2a061b4d5a92b4d9e3bffd6de106c18c
+      url: https://ja.wikipedia.org/w/index.php?oldid=108496388
+      publishedText: 一方で土佐藩の面子を立てて事態を収拾するには、両成敗で柴を処断する以外になかったが、いったん正当と裁決した上は柴に切腹を命じる名分がなく、不可能であった。
+      publishedTextSHA256: 0c7f184cedb8761c4d91dedfc8d744724d136dfcfdddcdc3b6f8472680e04ecf
+    article:
+      title: 明保野亭事件
+      pageID: '150504'
+      revisionID: '108496388'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E6%98%8E%E4%BF%9D%E9%87%8E%E4%BA%AD%E4%BA%8B%E4%BB%B6&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=85781532
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 明保野亭事件 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      release: corpus-wikipedia-further-2026-11-04
+      archive: corpus-0000.normalized.zip
+      occurrenceID: sent_2a061b4d5a92b4d9e3bffd6de106c18c
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: On the other hand, the only way to save face for the Tosa domain and settle the matter was to punish Shiba as well. But once his actions had been ruled justified, there were no grounds for ordering him to commit seppuku, so that was out of the question.'
