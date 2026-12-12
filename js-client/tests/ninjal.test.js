@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
 import { ManabiGrammarDbClient } from '../dist/index.js';
 
-it('resolves the nominal だけでなく sense with attribution and rejects stale or duplicate records', async () => {
+it('resolves both nominal だけでなく and だけではなく senses in registry order with attribution and rejects stale or duplicate records', async () => {
     const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
     try {
         const ruleID = 'grammar.ja.dakedenaku.nominal-addition';
@@ -19,10 +19,18 @@ it('resolves the nominal だけでなく sense with attribution and rejects stal
             memberSHA256: '4cadc77330e57f8e1e55beee652526685d0e801557e542871d300674e0d5ed5e',
             bindings: [{ ruleID, ruleVersion: row.data.ruleVersion }], usage: 'fixture', contentLanguage: 'ja',
         };
-        const lookup = changes => client.getNinjalSenses(ruleID, { schemaVersion: 1, source, entries: [entry], ...changes });
-        expect(lookup({})).toEqual([{ source, entry, binding: entry.bindings[0] }]);
-        for (const changes of [{ source: { ...source, attribution: '' } }, { entries: [] }, { entries: [entry, entry] },
-            { entries: [{ ...entry, sense: 2 }] }, { entries: [{ ...entry, bindings: [{ ruleID, ruleVersion: 0 }] }] }]) {
+        const expanded = {
+            ...entry, referenceID: 'ninjal:5664897549bdaae1.1', member: '〜だけではなく.xml',
+            memberSHA256: '5664897549bdaae16f4e9204af5f399c938171ba0edf006cacb4ffd749dbae2c',
+        };
+        const lookup = changes => client.getNinjalSenses(ruleID, {
+            schemaVersion: 1, source, entries: [expanded, entry], ...changes,
+        });
+        expect(lookup({})).toEqual([entry, expanded].map(e => ({ source, entry: e, binding: e.bindings[0] })));
+        expect(() => lookup({ entries: [entry] })).toThrow(/Incomplete NINJAL/);
+        for (const changes of [{ source: { ...source, attribution: '' } }, { entries: [] }, { entries: [entry, expanded, entry] },
+            { entries: [expanded, { ...entry, sense: 2 }] },
+            { entries: [expanded, { ...entry, bindings: [{ ruleID, ruleVersion: 0 }] }] }]) {
             expect(() => lookup(changes)).toThrow(/NINJAL/);
         }
         const other = (id, category) => ({
@@ -35,7 +43,8 @@ it('resolves the nominal だけでなく sense with attribution and rejects stal
             candidateReferenceIDs: [b.referenceID, c.referenceID], resolution: 'reciprocal-category' };
         const compare = (overrides, target = b) => client.getNinjalComparisons(ruleID, {
             schemaVersion: 1, source, entries: [
-                { ...entry, title: '～甲', category: 'x', relationships: [{ ...link, ...overrides }] }, target, c,
+                { ...entry, title: '～甲', category: 'x', relationships: [{ ...link, ...overrides }] },
+                { ...expanded, title: '～だけではなく', relationships: [] }, target, c,
             ],
         });
         const [result] = compare({});
