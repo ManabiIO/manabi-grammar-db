@@ -143,7 +143,95 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
-      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}]
+      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}]
+    },
+    "realPersonaChatProvenance": {
+      "type": "object",
+      "required": [
+        "provider",
+        "original",
+        "license",
+        "attribution",
+        "modifications",
+        "sentenceDB"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "RealPersonaChat"
+        },
+        "original": {
+          "type": "object",
+          "required": [
+            "language",
+            "sentenceID",
+            "url",
+            "publishedText",
+            "publishedTextSHA256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "language": {
+              "const": "ja"
+            },
+            "sentenceID": {
+              "type": "string",
+              "pattern": "^[0-9]{5}:[0-9]+(:segment:[0-9]+:[0-9]+)?$"
+            },
+            "url": {
+              "$ref": "#/$defs/attributedSentence/properties/url"
+            },
+            "publishedText": {
+              "$ref": "#/$defs/attributedSentence/properties/publishedText"
+            },
+            "publishedTextSHA256": {
+              "$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"
+            }
+          }
+        },
+        "license": {
+          "const": {
+            "id": "CC-BY-SA-4.0",
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modifications": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sentenceDB": {
+          "type": "object",
+          "required": [
+            "snapshotID",
+            "shard",
+            "line",
+            "occurrenceID"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "shard": {
+              "type": "string",
+              "pattern": "^jsonl/ja/realpersonachat-ja/[0-9]{6}[.]jsonl$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "occurrenceID": {
+              "type": "string",
+              "pattern": "^sent_[a-f0-9]{32}$"
+            }
+          }
+        }
+      }
     },
     "tatoebaProvenance": {
       "type": "object",

@@ -15,6 +15,8 @@ def coverage(rows, relationships):
     credits = Counter()
     methods = Counter()
     distinct_pairs = set()
+    untranslated = set()
+    untranslated_count = 0
     hosts = Counter()
     fragments = 0
     for language, headword, variant, data in rows:
@@ -26,10 +28,14 @@ def coverage(rows, relationships):
         human = 0
         for example in examples:
             provenance = example["provenance"]
+            credits[provenance["provider"]] += 1
+            if not example.get("translations"):
+                untranslated_count += 1
+                untranslated.add((provenance["provider"], provenance["original"]["sentenceID"]))
+                continue
             origin = example["translationOrigin"]
             methods[origin] += 1
             human += origin in {"human", "human-reviewed"}
-            credits[provenance["provider"]] += 1
             distinct_pairs.add((provenance["provider"], provenance.get("article", {}).get("member"),
                                 provenance["original"]["sentenceID"],
                                 provenance["translation"]["sentenceID"]))
@@ -44,6 +50,7 @@ def coverage(rows, relationships):
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
                           for field in ("references", "guides", "examples", "humanTranslations", "outgoingTargets")},
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
+        "untranslatedPlacements": untranslated_count, "distinctUntranslatedSentences": len(untranslated),
         "byProvider": dict(credits), "byTranslationOrigin": dict(methods),
         "guideLinks": sum(hosts.values()), "guideTextFragments": fragments, "byGuideHost": dict(hosts),
         "directedPairs": sum(map(len, targets.values())), "relationshipPositions": len(relationships),

@@ -1,4 +1,4 @@
-"""Check Tatoeba, TALPCo and NICT Kyoto examples against pinned local Sentence DB inputs."""
+"""Check examples against pinned local Sentence DB inputs."""
 
 import argparse
 from collections import defaultdict
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+import realpersonachat as chat
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
 from kyoto_examples import credits, verify_kyoto
@@ -165,7 +166,9 @@ def main():
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
+    parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
     output = parser.add_mutually_exclusive_group()
+    output.add_argument("--print-chat-credits", action="store_true", help="emit the verified dialogue attribution page")
     output.add_argument("--print-kyoto-credits", action="store_true", help="emit the verified Kyoto attribution page")
     output.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
     args = parser.parse_args()
@@ -176,14 +179,19 @@ def main():
         talpco_count = verify_talpco(rows, snapshot)
         kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"
         kyoto_count = verify_kyoto(rows, kyoto)
+        chat_count = chat.verify(rows, args.chat_build or args.build.resolve().parent / "qualified-expanded-20261023")
     except (OSError, ValueError) as error:
         parser.error(str(error))
+    if args.print_chat_credits:
+        print(chat.credits(rows), end="")
+        return
     if args.print_kyoto_credits:
         print(credits(rows), end="")
         return
     if args.print_lock:
         print(example_digest(rows))
         return
+    print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
     print(f"Verified {result['pairs']} Tatoeba pairs across {result['shards']} shards in snapshot {result['snapshotID']}.")

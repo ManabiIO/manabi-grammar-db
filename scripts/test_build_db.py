@@ -107,6 +107,20 @@ class DatabasePublicationTests(unittest.TestCase):
             build_db.create_database(rows + [("ja", "犬", 1, {"ruleID": "grammar.ja.cat"})])
         self.assertEqual(self.database.read_bytes(), before)
 
+    def test_untranslated_examples_remain_visible_without_a_translation_row(self):
+        data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [
+            {"sentence": "A", "provenance": {"provider": "fixture"}},
+            {"sentence": "B", "translations": {"en": "C"}},
+        ]}
+        build_db.create_database([("ja", "A", 1, data)])
+        with sqlite3.connect(self.database) as connection:
+            self.assertEqual(connection.execute(
+                "SELECT sentence, provider, translationOrigin FROM grammar_examples ORDER BY exampleIndex"
+            ).fetchall(), [("A", "fixture", None), ("B", None, None)])
+            self.assertEqual(connection.execute(
+                "SELECT exampleIndex, translation FROM grammar_example_translations"
+            ).fetchall(), [(1, "C")])
+
     def test_translation_view_exposes_credit_link_and_provider_license(self):
         data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [{
             "sentence": "A", "translations": {"en": "B"}, "sourceUrl": "https://example.org/credits",

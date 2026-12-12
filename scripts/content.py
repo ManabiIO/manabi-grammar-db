@@ -14,6 +14,7 @@ from markdown_it import MarkdownIt
 from schema_contract import ROOT, row_schema
 from talpco_examples import validate_talpco
 import kyoto_examples as kyoto
+import realpersonachat as chat
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -164,6 +165,9 @@ def validate_example_provenance(data, target_language, source):
         if provenance is None:
             continue
         prefix = f"{source}: exampleSentences[{index}].provenance"
+        if provenance.get("provider") == chat.PROVIDER:
+            chat.validate(example, target_language, prefix)
+            continue
         if provenance.get("provider") == kyoto.PROVIDER:
             kyoto.validate_kyoto(example, target_language, prefix)
             continue
@@ -416,6 +420,9 @@ def validate_source_content(rows):
         for index, example in enumerate(data.get("exampleSentences", [])):
             prefix = f"{rule_id}: exampleSentences[{index}]"
             provenance = example.get("provenance", {})
+            if provenance.get("provider") == chat.PROVIDER:
+                chat.validate(example, data["targetLanguage"], prefix)
+                continue
             if provenance.get("provider") == kyoto.PROVIDER:
                 kyoto.validate_kyoto(example, data["targetLanguage"], prefix)
                 continue

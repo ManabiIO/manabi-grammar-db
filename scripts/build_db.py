@@ -111,12 +111,12 @@ def create_database(
                    json_extract(g.data, '$.ruleVersion') AS ruleVersion,
                    explanation.key AS contentLocale, explanation.value AS sections
             FROM grammar AS g, json_each(g.data, '$.info') AS explanation""")
-        connection.execute("""CREATE VIEW grammar_example_translations AS
+        connection.execute("""CREATE VIEW grammar_examples AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,
                    CAST(example.key AS INTEGER) AS exampleIndex,
                    json_extract(example.value, '$.sentence') AS sentence,
-                   translation.key AS contentLocale, translation.value AS translation,
+                   json_extract(example.value, '$.translations') AS translations,
                    json_extract(example.value, '$.translationOrigin') AS translationOrigin,
                    json_extract(example.value, '$.provenance') AS provenance,
                    json_extract(example.value, '$.translationEvidence') AS translationEvidence,
@@ -124,8 +124,13 @@ def create_database(
                    json_extract(example.value, '$.provenance.provider') AS provider,
                    json_extract(example.value, '$.provenance.license.id') AS licenseID,
                    json_extract(example.value, '$.provenance.license.url') AS licenseURL
-            FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example,
-                 json_each(example.value, '$.translations') AS translation""")
+            FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example""")
+        connection.execute("""CREATE VIEW grammar_example_translations AS
+            SELECT e.targetLanguage, e.headword, e.variant, e.ruleID, e.exampleIndex, e.sentence,
+                   translation.key AS contentLocale, translation.value AS translation,
+                   e.translationOrigin, e.provenance, e.translationEvidence, e.sourceUrl,
+                   e.provider, e.licenseID, e.licenseURL
+            FROM grammar_examples AS e, json_each(e.translations) AS translation""")
         connection.execute("""CREATE VIEW grammar_reference_bindings AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,
