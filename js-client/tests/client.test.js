@@ -33,6 +33,29 @@ describe('ManabiGrammarDbClient', () => {
     expect(item.sourceUrl).toContain('realpersonachat.md#dialogue-01744');
   });
 
+  it('retains a guide on every variant and distinguishes the two senses of まいか', () => {
+    for (const { data } of client.all()) {
+      expect(Object.values(data.info).some(section => section.Guides?.length), data.ruleID).toBe(true);
+    }
+    for (const [variant, id] of [[1, 264], [2, 474]]) {
+      const { data } = client.get('ja', 'まいか', variant);
+      expect(data.info.en.Guides.map(link => link.url)).toContain(`https://takoboto.jp/bunpo/${id}/`);
+    }
+  });
+
+  it('keeps Wikipedia sentence credits separate from labeled English', () => {
+    const item = client.get('ja', '不調法 or 無調法', 1).data.exampleSentences[0];
+    expect(item.translationOrigin).toBe('ai');
+    expect(item.translations.en).toMatch(/^AI translation: \S/);
+    expect(item.provenance).toMatchObject({
+      provider: 'Japanese Wikipedia',
+      original: { publishedText: item.sentence, url: item.sourceUrl },
+      article: { pageID: '673569', earlierRevisionURL: 'https://ja.wikipedia.org/w/index.php?oldid=83747359' },
+      license: { id: 'CC-BY-SA-4.0' }
+    });
+    expect(item.provenance).not.toHaveProperty('translation');
+  });
+
   it('returns all rows with parsed JSON', () => {
     const rows = client.all();
     expect(rows.length).toBeGreaterThan(0);

@@ -69,7 +69,7 @@ def main():
     parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "outgoingTargets"],
                         help="include only points missing this field, with the full catalog summary")
     args = parser.parse_args()
-    summary, points = coverage(*public_catalog())
+    summary, points = coverage(*public_catalog(allow_missing_guides=True))
     report = {"summary": summary}
     if args.missing:
         report["missing"] = [point for point in points if not point[args.missing]]

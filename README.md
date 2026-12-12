@@ -1,10 +1,23 @@
 # Manabi Grammar DB
 
-The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each has a pinned source binding or a focused external guide. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
+The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each variant links to a focused external guide in English or Japanese. Of these entries, 644 also have pinned source bindings. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
 
 The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text-Archive) preserves the previous mixed-origin snapshot for historical review. Do not use it as a content source.
 
 Executable matching rules, compiler tooling, matching schemas and regression corpora live in the private Manabi Grammar implementation repository. They are not included in this repository or its SQLite/releases. `ruleID` and `ruleVersion` remain public identifiers for associating a private match with its explanation page; neither contains detection logic.
+
+## External guides
+
+Use the SQLite `grammar_guides` view to retrieve the links for one rule. The zero-based `guideIndex` preserves the order within each companion. `contentLocale` identifies the companion language. English companions can also link to Japanese publications. Keep section anchors and text fragments intact when opening URLs.
+
+```sql
+SELECT contentLocale, name, url, recommended
+FROM grammar_guides
+WHERE ruleID = ?
+ORDER BY contentLocale, guideIndex;
+```
+
+In the JS client, read `client.getByRuleID(ruleID)?.data.info.en?.Guides` for the English companion. Check the variant when linking by headword. A publisher can cover different senses on different pages or in different sections of the same article.
 
 ## Building licensed explanations
 
@@ -128,7 +141,7 @@ mise exec python -- python scripts/create_stub_entry.py \
 
 Required YAML fields are `ruleID`, `ruleVersion`, and `examples` (which may be empty). Headword, target language and variant are inferred from filenames and checked if explicitly supplied. Variant 1 uses `<headword>.yaml` plus `<headword>.<reader>.md`; other variants use `.v2`, `.v3`, etc. Content/schema validation rejects unknown matching fields. The content stub creates no matcher scaffold.
 
-Start each companion with a single `# <headword>`. A title alone suffices for a bound source. Use `## Guides` or `## Q&A` and one `- [Source title](https://...)` per line for external reading. Prefix a recommended title with `⭐ `. Under `## Related`, group links by `### <headword>`. Prefer permanent section anchors or verified text fragments for lessons covering multiple points. Keep prose and matcher notes out of the Markdown. See [Contributing](CONTRIBUTING.md).
+Start each companion with a single `# <headword>`. Include at least one English or Japanese guide for the specific sense under `## Guides`. Put one `- [Source title](https://...)` per line. A Takoboto grammar guide must match the bound entry ID. Use `## Q&A` for additional discussion links. Prefix a recommended title with `⭐ `. Under `## Related`, group links by `### <headword>`. Prefer permanent section anchors or verified text fragments for lessons covering multiple points. Keep prose and matcher notes out of the Markdown. See [Contributing](CONTRIBUTING.md).
 
 Lint and build use the same strict loader (`scripts/content.py`). It rejects duplicate YAML keys, non-string mapping keys, aliases/merges, unknown fields, blank example text or translations, and duplicate example objects within an entry. Only `true`/`false` spellings resolve implicitly as booleans; unquoted language key `no` remains a string. Other PyYAML safe-loader scalar semantics remain in effect: this is not a full YAML 1.2 parser. Use canonical camelCase keys; legacy snake_case aliases are rejected. Translation/reader language keys use 2–3 lowercase letters. Numeric identity/version fields fit the shared 32-bit WASM contract.
 

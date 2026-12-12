@@ -34,8 +34,7 @@ def build_yaml_stub(headword: str, target_lang: str, reader_lang: str, rule_id: 
 
 
 def build_markdown_stub(headword: str) -> str:
-    # A reference-backed page needs no invented explanation or published TODO.
-    # Add Meaning only when there is real learner-facing prose to contribute.
+    # The author adds a verified guide for this sense before publication.
     return f"# {headword}\n"
 
 

@@ -107,6 +107,25 @@ class DatabasePublicationTests(unittest.TestCase):
             build_db.create_database(rows + [("ja", "犬", 1, {"ruleID": "grammar.ja.cat"})])
         self.assertEqual(self.database.read_bytes(), before)
 
+    def test_guide_view_keeps_fragments_order_and_variant_boundaries(self):
+        first = {"name": "A", "url": "https://example.org/a#:~:text=a%20b", "recommended": True}
+        second = {"name": "B", "url": "https://example.org/b#section"}
+        build_db.create_database([
+            ("ja", "A", 1, {"ruleID": "a", "ruleVersion": 3,
+                            "info": {"en": {"Guides": [first, second]}, "ja": {"Q&A": [second]}}}),
+            ("ja", "A", 2, {"ruleID": "b", "ruleVersion": 4, "info": {"ja": {"Guides": [second]}}}),
+        ])
+        with sqlite3.connect(self.database) as connection:
+            rows = connection.execute("""
+                SELECT variant, ruleID, ruleVersion, contentLocale, guideIndex, name, url, recommended
+                FROM grammar_guides ORDER BY variant, guideIndex
+            """).fetchall()
+        self.assertEqual(rows, [
+            (1, "a", 3, "en", 0, "A", first["url"], 1),
+            (1, "a", 3, "en", 1, "B", second["url"], 0),
+            (2, "b", 4, "ja", 0, "B", second["url"], 0),
+        ])
+
     def test_untranslated_examples_remain_visible_without_a_translation_row(self):
         data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [
             {"sentence": "A", "provenance": {"provider": "fixture"}},

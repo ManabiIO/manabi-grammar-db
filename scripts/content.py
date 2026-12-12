@@ -495,16 +495,27 @@ def collect_public_rows(root=ROOT, *, registry=None):
     return rows
 
 
-def public_catalog(root=ROOT):
+def validate_guides(data, *, allow_missing=False):
+    """A guide belongs to this sense, even when several variants share a title."""
+    guides = [link for sections in data["info"].values() for link in sections.get("Guides", ())]
+    if not guides and not allow_missing:
+        raise ValueError(f"{data['ruleID']}: missing focused guide")
+    bindings = {ref for binding in data.get("referenceBindings", ()) for ref in binding["references"]}
+    for link in guides:
+        url = urlsplit(link["url"])
+        if url.hostname == "takoboto.jp" and url.path.startswith("/bunpo/"):
+            entry = re.fullmatch(r"/bunpo/([0-9]+)/?", url.path)
+            if not entry or f"takoboto:{entry[1]}" not in bindings:
+                raise ValueError(f"{data['ruleID']}: Takoboto guide does not match this variant's binding")
+
+
+def public_catalog(root=ROOT, *, allow_missing_guides=False):
     """Validate the same source coverage and graph for lint, audits and SQLite."""
     from grammar_relationships import normalize_relationships
     registry = load_registry(root / "references/registry.json")
     rows = collect_public_rows(root, registry=registry)
     for _, _, _, data in rows:
-        if not data.get("referenceBindings") and not any(
-            sections.get("Guides") for sections in data["info"].values()
-        ):
-            raise ValueError(f"{data['ruleID']}: missing source binding or focused guide")
+        validate_guides(data, allow_missing=allow_missing_guides)
     relationships = normalize_relationships(root / "references/jgram-relationships.json", registry, rows)
     return rows, relationships
 

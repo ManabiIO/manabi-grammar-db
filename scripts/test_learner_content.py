@@ -5,7 +5,8 @@ import tempfile
 import unittest
 
 from audit_coverage import coverage
-from content import example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections, validate_source_content
+from content import (example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections,
+                     validate_guides, validate_source_content)
 from create_stub_entry import build_markdown_stub
 
 
@@ -84,7 +85,7 @@ class LearnerContentTests(unittest.TestCase):
         rows = collect_public_rows()
         self.assertEqual(len(rows), 647)
         for _, _, _, data in rows:
-            self.assertTrue(data.get("referenceBindings") or data["info"]["en"].get("Guides"), data["ruleID"])
+            validate_guides(data)
             self.assertFalse(any("Meaning" in section for section in data["info"].values()))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
         for rule, ja_id, en_id in [
@@ -104,8 +105,21 @@ class LearnerContentTests(unittest.TestCase):
         directory.mkdir()
         (directory / "猫.yaml").write_text('{"ruleID":"grammar.ja.cat","ruleVersion":1,"examples":[]}', encoding="utf-8")
         (directory / "猫.en.md").write_text("# 猫\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "grammar.ja.cat: missing source"):
+        with self.assertRaisesRegex(ValueError, "grammar.ja.cat: missing focused guide"):
             public_catalog(root)
+
+    def test_source_binding_cannot_replace_a_guide_or_supply_another_variants_link(self):
+        data = {"ruleID": "grammar.ja.source.takoboto.474", "info": {"en": {}},
+                "referenceBindings": [{"references": ["takoboto:474"]}]}
+        with self.assertRaisesRegex(ValueError, "missing focused guide"):
+            validate_guides(data)
+        validate_guides(data, allow_missing=True)  # The coverage audit needs to list missing rows.
+        link = {"url": "https://takoboto.jp/bunpo/264/"}
+        data["info"]["ja"] = {"Guides": [link]}
+        with self.assertRaisesRegex(ValueError, "variant"):
+            validate_guides(data)
+        link["url"] = "https://takoboto.jp/bunpo/474/"
+        validate_guides(data)
 
     def test_report_distinguishes_duplicate_placements_variants_and_directed_edges(self):
         a = {"ruleID": "grammar.ja.first", "ruleVersion": 1,

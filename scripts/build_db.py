@@ -111,6 +111,13 @@ def create_database(
                    json_extract(g.data, '$.ruleVersion') AS ruleVersion,
                    explanation.key AS contentLocale, explanation.value AS sections
             FROM grammar AS g, json_each(g.data, '$.info') AS explanation""")
+        connection.execute("""CREATE VIEW grammar_guides AS
+            SELECT e.targetLanguage, e.headword, e.variant, e.ruleID, e.ruleVersion, e.contentLocale,
+                   CAST(guide.key AS INTEGER) AS guideIndex,
+                   json_extract(guide.value, '$.name') AS name,
+                   json_extract(guide.value, '$.url') AS url,
+                   coalesce(json_extract(guide.value, '$.recommended'), 0) AS recommended
+            FROM grammar_explanations AS e, json_each(e.sections, '$.Guides') AS guide""")
         connection.execute("""CREATE VIEW grammar_examples AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,
