@@ -49,6 +49,27 @@ class NinjalTests(unittest.TestCase):
         self.assertIsNone(formation_segments("ninjal:9c77ce8f88e46c3d.1", text))
         self.assertEqual(formation_segments("another", text)[1], {"text": "ます", "strikethrough": True})
 
+    def test_polite_counterpart_needs_explicit_usage_and_both_categories(self):
+        def check(usage="「～（よ）うか」の丁寧体として", category="offer", duplicate=False):
+            origin = dict(self.entry, category=category, relationships=[
+                dict(kind="similar", position=1, label="～うか・ようか")])
+            other = dict(self.entry, title="～ましょうか", member="～ましょうか.xml", category="offer",
+                         referenceID="b", usage=usage, relationships=[])
+            entries = [origin, other, dict(other, referenceID="c", category="offer" if duplicate else "invite")]
+            resolve_links(entries)
+            key = origin["referenceID"] + "/similar/1"
+            review = dict(label="～うか・ようか", via="politeForm", title=other["title"],
+                          originCategory="offer", targetCategory="offer", targets=["b"])
+            apply_reviews(entries, dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12",
+                                        targets={}, forms={key: review}))
+            return origin["relationships"][0]
+
+        link = check()
+        self.assertEqual((link["targetReferenceID"], link["label"]), ("b", "～うか・ようか"))
+        for changes in (dict(usage="「〜（よ）うか」"), dict(category="invite"), dict(duplicate=True)):
+            with self.assertRaisesRegex(ValueError, "form review"):
+                check(**changes)
+
     def test_reciprocal_resolution_requires_unique_senses_in_both_directions(self):
         def entry(key, title, category, label, kind="similar"):
             return dict(referenceID=key, title=title, member=title + ".xml", category=category,

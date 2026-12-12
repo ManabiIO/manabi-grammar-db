@@ -119,19 +119,21 @@ For display, use `entry.formationSegments` from a freshly built catalog. Each po
 
 Use `getNinjalSenses(ruleID, catalog)` for the 613 reviewed placements across 338 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
-Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,578 resolved positions with 1,592 destinations, counting repeats.
+Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,582 resolved positions with 1,596 destinations, counting repeats.
 
 | Resolution | Positions | Evidence |
 | --- | ---: | --- |
 | `unique-label` | 1,224 | One sense matches the title or XML filename. |
 | `reciprocal-category` | 205 | Both senses list each other under the same relationship kind. Each label selects exactly one sense within the shared NINJAL category. |
 | `reviewed-sense` | 117 | Review of the source usage and category identified one of the listed candidates. |
-| `reviewed-form` | 22 | A reviewed spelling, formation, reading, listed alternative or filename identifies a single sense. |
+| `reviewed-form` | 26 | A reviewed spelling, formation, reading, polite counterpart, listed alternative or filename identifies a single sense. |
 | `reviewed-group` | 10 | Seven positions list multiple expressions. Three more point to multiple senses of one headword. |
 | `ambiguous` | 5 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
-| `unmatched` | 111 | No verified destination for this source label. |
+| `unmatched` | 107 | No verified destination for this source label. |
 
 The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The `targets` map selects existing exact-label candidates. The `forms` map additionally pins the verbatim label, evidence field (`reviewedVia`) and ordered target IDs. A listed alternative must also have a separate comparison to the expanded form. For the abbreviated potential suffix, the full filename and reciprocal comparison must agree. A `formation` review requires the exact title and formation. A `reciprocalTitle` review also checks a shared category and a unique reverse link of the same kind, plus any pinned formation. For example, the comparison from ～かのようだ to ～みたい selects the figurative sense of ～みたいだ. The builder and client check each group against the complete set of titles. Only reviewed positions can be split because a middle dot can also separate conjugations of a single headword. Earlier catalogs may still show these links as unresolved.
+
+Three `politeForm` lookups lead to a different register. Show the original comparison label alongside the destination title. NINJAL explicitly identifies the plain form in the destination’s usage text. The review pins both categories to distinguish the invitation and offer senses of ～ましょうか. The third lookup leads from 〜かろう’s comparison with 〜だろう to the inference sense of 〜でしょう. No new comparison is inferred for other positions.
 
 For a single label with several senses, `reciprocalSenses` requires every target sense to point uniquely back to the origin under the same relationship kind. This covers the three senses each of ～ておく and ～とく. The `usageSenses` check for 〜たって uses the source’s usage note and both conditional categories for ～ても. The purpose ～ため → ～に review follows the parallel ～ために comparison and its reciprocal link. The original candidate lists remain available.
 

@@ -366,6 +366,44 @@
         "ninjal:ddfdad4e5e676d2b.1",
         "ninjal:ddfdad4e5e676d2b.2"
       ]
+    },
+    "ninjal:c4ddcc697814534f.1/similar/1": {
+      "label": "お～になる",
+      "via": "reciprocalTitle",
+      "title": "お～になります",
+      "targets": [
+        "ninjal:b494b1287852ac56.1"
+      ]
+    },
+    "ninjal:3dc308caa55c4c2e.2/similar/1": {
+      "label": "～うか・～ようか",
+      "via": "politeForm",
+      "title": "～ましょうか",
+      "originCategory": "提案｜誘い",
+      "targetCategory": "提案｜提案",
+      "targets": [
+        "ninjal:d8fccdf5c0f43137.1"
+      ]
+    },
+    "ninjal:3dc308caa55c4c2e.3/similar/1": {
+      "label": "～うか・ようか",
+      "via": "politeForm",
+      "title": "～ましょうか",
+      "originCategory": "提案｜提案｜申し出",
+      "targetCategory": "提案｜提案｜申し出",
+      "targets": [
+        "ninjal:d8fccdf5c0f43137.2"
+      ]
+    },
+    "ninjal:60a5f8c799991645.1/similar/0": {
+      "label": "〜だろう",
+      "via": "politeForm",
+      "title": "〜でしょう",
+      "originCategory": "根拠に基づく判断｜推量",
+      "targetCategory": "根拠に基づく判断｜推量",
+      "targets": [
+        "ninjal:74223848083b06e6.1"
+      ]
     }
   }
 }

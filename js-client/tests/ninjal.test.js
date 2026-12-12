@@ -157,6 +157,20 @@ it('requires the usage note and both conditional categories for the たって co
     expect(() => resolve(origin, link)).toThrow(/NINJAL/);
 });
 
+it('checks the cited plain form and the category before following a polite counterpart', () => {
+    const category = '根拠に基づく判断｜推量';
+    const origin = { ...sense('〜かろう', '60a5f8c799991645'), category };
+    const target = { ...sense('〜でしょう', '74223848083b06e6'), category, usage: '「～だろう」の丁寧な言い方です。' };
+    const link = { label: '〜だろう', kind: 'similar', position: 0, targetReferenceID: target.referenceID,
+        candidateReferenceIDs: [target.referenceID], resolution: 'reviewed-form',
+        reviewedAt: '2026-12-12', reviewedVia: 'politeForm' };
+    const resolve = indexNinjalComparisons([origin, target]);
+    expect(resolve(origin, link).target).toBe(target);
+    expect(() => resolve({ ...origin, category: 'other' }, link)).toThrow(/NINJAL/);
+    target.usage = '「〜だろう」';
+    expect(() => resolve(origin, link)).toThrow(/NINJAL/);
+});
+
 it('requires the figurative みたいだ sense and an independent reverse link to かのようだ', () => {
     const a = { ...sense('～かのようだ', 'e4813dd2db05904b'), category: 'たとえ｜比喩' };
     const back = { label: '〜かのようだ', kind: 'similar', targetReferenceID: a.referenceID, resolution: 'unique-label' };

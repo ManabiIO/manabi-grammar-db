@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
-REVIEWS_SHA256 = "c3b44d4992d74e6e8714c2a8b29634094f5a5b591a95cf2ee2b154f55a2c1442"
+REVIEWS_SHA256 = "56c2f44ce4c85c2e8b1867335fd86a0c6970a11c4eac3cd9d24d70f9a1ddabb6"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -159,6 +159,17 @@ def reviewed_candidates(entries, origin, link, review):
                 back["kind"] == link["kind"] and back["resolution"] == "unique-label"
                 and norm(back["label"]) == norm(origin["title"])
                 and back["targetReferenceID"] == origin["referenceID"] for back in e["relationships"])]
+        return hits if len(hits) == 1 else []
+    if via == "politeForm":
+        # Only publisher-identified plain/polite counterparts, never a general
+        # conjugation rule. Keep the distinction between invitation and offer.
+        plain = {"〜うか・〜ようか": "〜（よ）うか", "〜うか・ようか": "〜（よ）うか",
+                 "〜だろう": "〜だろう"}.get(label)
+        if not plain or origin["category"] != review["originCategory"]:
+            return []
+        hits = [e for e in entries if e["title"] == review["title"]
+                and e["category"] == review["targetCategory"]
+                and f"「{plain}」の丁寧" in norm(e["usage"])]
         return hits if len(hits) == 1 else []
     if via == "alternativeForm":
         # The source also cites the expanded form at another position.

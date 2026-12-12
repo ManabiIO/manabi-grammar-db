@@ -71,6 +71,14 @@ export function indexNinjalComparisons(entries) {
             }
             return hits.length === 1 ? hits : [];
         }
+        case 'politeForm': {
+            const plain = new Map([['〜うか・〜ようか', '〜（よ）うか'], ['〜うか・ようか', '〜（よ）うか'],
+                ['〜だろう', '〜だろう']]).get(label);
+            if (!plain || entry.category !== review.originCategory) return [];
+            const hits = entries.filter(e => e.title === review.title && e.category === review.targetCategory &&
+                normalize(e.usage).includes('「' + plain + '」の丁寧'));
+            return hits.length === 1 ? hits : [];
+        }
         case 'alternativeForm':
             if (!entry.relationships.some(other => other !== link && other.kind === link.kind &&
                 review.targets.includes(other.targetReferenceID))) return [];
