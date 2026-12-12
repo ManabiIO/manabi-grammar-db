@@ -143,7 +143,52 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
-      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}]
+      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}, {"$ref": "#/$defs/wikipediaProvenance"}]
+    },
+    "wikipediaProvenance": {
+      "type": "object",
+      "required": ["provider", "original", "article", "license", "attribution", "modifications", "sentenceDB"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"const": "Japanese Wikipedia"},
+        "original": {
+          "type": "object",
+          "required": ["language", "sentenceID", "url", "publishedText", "publishedTextSHA256"],
+          "additionalProperties": false,
+          "properties": {
+            "language": {"const": "ja"},
+            "sentenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"},
+            "url": {"$ref": "#/$defs/attributedSentence/properties/url"},
+            "publishedText": {"$ref": "#/$defs/attributedSentence/properties/publishedText"},
+            "publishedTextSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"}
+          }
+        },
+        "article": {
+          "type": "object",
+          "required": ["title", "pageID", "revisionID", "historyURL", "earlierRevisionURL"],
+          "additionalProperties": false,
+          "properties": {
+            "title": {"type": "string", "minLength": 1},
+            "pageID": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+            "revisionID": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+            "historyURL": {"$ref": "#/$defs/attributedSentence/properties/url"},
+            "earlierRevisionURL": {"$ref": "#/$defs/attributedSentence/properties/url"}
+          }
+        },
+        "license": {"const": {"id": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}},
+        "attribution": {"type": "string", "minLength": 1},
+        "modifications": {"type": "string", "minLength": 1},
+        "sentenceDB": {
+          "type": "object",
+          "required": ["snapshotID", "archive", "occurrenceID"],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "archive": {"type": "string", "pattern": "^corpus-[0-9]{4}[.]normalized[.]zip$"},
+            "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"}
+          }
+        }
+      }
     },
     "vfdProvenance": {
       "type": "object",

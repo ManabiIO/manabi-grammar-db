@@ -9,6 +9,7 @@ import re
 
 import realpersonachat as chat
 import vfd_examples as vfd
+import wikipedia_examples as wikipedia
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
 from kyoto_examples import credits, verify_kyoto
@@ -188,6 +189,9 @@ def main():
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
     parser.add_argument("--vfd-snapshot", type=Path, help="full Yahoo VFD Sentence DB snapshot")
     parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
+    parser.add_argument("--wikipedia-release", type=Path, help="Sentence DB Further Wikipedia prose release")
+    parser.add_argument("--check-wikipedia-history", action="store_true",
+                        help="also check verbatim Japanese against the earlier revisions online")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--print-chat-credits", action="store_true", help="emit the verified dialogue attribution page")
     output.add_argument("--print-kyoto-credits", action="store_true", help="emit the verified Kyoto attribution page")
@@ -202,6 +206,8 @@ def main():
         kyoto_count = verify_kyoto(rows, kyoto)
         vfd_count = vfd.verify(rows, args.vfd_snapshot or args.build.resolve().parent.parent / "snapshots/yahoo-vfd-ja")
         chat_count = chat.verify(rows, args.chat_build or args.build.resolve().parent / "qualified-expanded-20261023")
+        release = args.wikipedia_release or args.build.resolve().parent.parent / "releases/wikipedia-further-20261104"
+        wiki_count = wikipedia.verify(rows, release, online=args.check_wikipedia_history)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.print_chat_credits:
@@ -213,6 +219,7 @@ def main():
     if args.print_lock:
         print(example_digest(rows))
         return
+    print(f"Verified {wiki_count} Japanese Wikipedia sentences from the Further Wikipedia release.")
     print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")

@@ -17,8 +17,10 @@ from talpco_examples import validate_talpco
 import kyoto_examples as kyoto
 import realpersonachat as chat
 import vfd_examples as vfd
+import wikipedia_examples as wikipedia
 
-DIALOGUE_VALIDATORS = {chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate}
+ORIGINAL_VALIDATORS = {chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate,
+                       wikipedia.PROVIDER: wikipedia.validate}
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -182,8 +184,8 @@ def validate_example_provenance(data, target_language, source):
         if provenance is None:
             continue
         prefix = f"{source}: exampleSentences[{index}].provenance"
-        if check_dialogue := DIALOGUE_VALIDATORS.get(provenance.get("provider")):
-            check_dialogue(example, target_language, prefix)
+        if check_original := ORIGINAL_VALIDATORS.get(provenance.get("provider")):
+            check_original(example, target_language, prefix)
             continue
         if provenance.get("provider") == kyoto.PROVIDER:
             kyoto.validate_kyoto(example, target_language, prefix)
@@ -440,8 +442,8 @@ def validate_source_content(rows):
         for index, example in enumerate(data.get("exampleSentences", [])):
             prefix = f"{rule_id}: exampleSentences[{index}]"
             provenance = example.get("provenance", {})
-            if check_dialogue := DIALOGUE_VALIDATORS.get(provenance.get("provider")):
-                check_dialogue(example, data["targetLanguage"], prefix)
+            if check_original := ORIGINAL_VALIDATORS.get(provenance.get("provider")):
+                check_original(example, data["targetLanguage"], prefix)
                 continue
             if provenance.get("provider") == kyoto.PROVIDER:
                 kyoto.validate_kyoto(example, data["targetLanguage"], prefix)
@@ -484,6 +486,8 @@ def collect_public_rows(root=ROOT, *, registry=None):
     credits = kyoto.credits(rows)
     if credits and (root / "docs/kyoto.md").read_text(encoding="utf-8") != credits:
         raise ValueError("Kyoto contributor credits do not match the selected articles")
+    if chat.examples(rows) and (root / "docs/realpersonachat.md").read_text(encoding="utf-8") != chat.credits(rows):
+        raise ValueError("RealPersonaChat credits do not match the selected dialogues")
     pin = root / "references/sentence-db.sha256"
     if pin.exists() or any(data.get("exampleSentences") for *_, data in rows):
         if not pin.is_file() or pin.read_text(encoding="ascii").strip() != example_digest(rows):
