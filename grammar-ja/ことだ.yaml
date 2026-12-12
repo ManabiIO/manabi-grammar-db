@@ -1,3 +1,27 @@
 ruleID: grammar.ja.source.takoboto.1273
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: まだ始めたばかりだから焦らないことです。
+  translations:
+    en: 'AI translation: You''ve only just started, so you shouldn''t rush.'
+  translationOrigin: ai
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/vfd.md
+  provenance:
+    provider: Yahoo VFD
+    original:
+      language: ja
+      sentenceID: '151290'
+      url: https://github.com/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/vfd.tsv#L151291
+      publishedText: まだ始めたばかりだから焦らないことです。
+      publishedTextSHA256: d96290effc7dd71807213f687b6adcd1d8f866755ec8aae012d92f8b1e66617a
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: 'VFD Dataset: Hisashi Kamezawa, Noriki Nishida, Nobuyuki Shimizu, Takashi Miyazaki and Hideki Nakayama (EMNLP 2020), Yahoo Japan Corporation and contributing crowdworkers. Spoken Japanese selected and segmented by Manabi Sentence DB. Images, gaze annotations and non-verbal action descriptions are not included.'
+    modifications: Selected verbal response. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: a234a1a4f683e404e2ea35deb246bf6c248fa932624eba7c11dfbca014fa1ec8
+      line: 151291
+      field: verbal_response
+      occurrenceID: sent_e5e06b55c71fd5430f8bc8bb70f60758
