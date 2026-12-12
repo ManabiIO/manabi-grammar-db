@@ -1,3 +1,5 @@
+import reviews from '../../references/ninjal-comparisons.json' with { type: 'json' };
+
 // Match both wave dashes, preserving all other spelling and sense distinctions.
 const normalize = value => value.replaceAll('～', '〜');
 
@@ -45,6 +47,20 @@ export function indexNinjalComparisons(entries) {
                 target = same;
                 resolution = 'reciprocal-category';
             }
+        }
+        const key = [entry.referenceID, link.kind, link.position].join('/');
+        const reviewedID = reviews.targets[key];
+        // Older catalogs can safely retain an unresolved comparison.
+        if (link.resolution === 'reviewed-sense') {
+            const reviewed = candidates.find(e => e.referenceID === reviewedID);
+            if (!reviewed || reviewed === entry || resolution !== 'ambiguous' ||
+                link.reviewedAt !== reviews.reviewedAt) {
+                throw new Error('Unsupported NINJAL comparison review for ' + key);
+            }
+            target = reviewed;
+            resolution = 'reviewed-sense';
+        } else if (link.reviewedAt !== undefined) {
+            throw new Error('Unexpected NINJAL comparison review date for ' + key);
         }
         const ids = link.candidateReferenceIDs;
         if (!Array.isArray(ids) || candidates.length !== ids.length ||

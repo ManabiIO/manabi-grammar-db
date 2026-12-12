@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import re
@@ -12,6 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
+REVIEWS_SHA256 = "55d6bb452782ba7ea9c209a836821cd63aeadbcdf258665ca58f50c9d63338df"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -111,6 +113,26 @@ def resolve_links(entries):
                         break
 
 
+def apply_reviews(entries, reviews):
+    """Apply only reviewed, source-declared comparisons to existing label candidates."""
+    if reviews["sourceID"] != "ninjal" or reviews["archiveSHA256"] != ARCHIVE:
+        raise ValueError("Wrong NINJAL comparison release")
+    remaining = set(reviews["targets"])
+    for entry in entries:
+        for link in entry["relationships"]:
+            key = f"{entry['referenceID']}/{link['kind']}/{link['position']}"
+            if key not in reviews["targets"]:
+                continue
+            target = reviews["targets"][key]
+            if (key not in remaining or link["resolution"] != "ambiguous"
+                    or target not in link["candidateReferenceIDs"] or target == entry["referenceID"]):
+                raise ValueError(f"Unsupported NINJAL comparison review: {key}")
+            remaining.remove(key)
+            link.update(targetReferenceID=target, resolution="reviewed-sense", reviewedAt=reviews["reviewedAt"])
+    if remaining:
+        raise ValueError(f"Stale NINJAL comparison reviews: {sorted(remaining)}")
+
+
 def bind(entries, registry, rows):
     by_id = {e["referenceID"]: e for e in entries}
     if len(by_id) != len(entries):
@@ -145,6 +167,10 @@ def build_catalog(path, root=ROOT):
     with ZipFile(BytesIO(raw)) as archive:
         entries = [e for name in archive.namelist() for e in senses(name, archive.read(name))]
     resolve_links(entries)
+    reviews = (root / "references/ninjal-comparisons.json").read_bytes()
+    if hashlib.sha256(reviews).hexdigest() != REVIEWS_SHA256:
+        raise ValueError("NINJAL comparison review SHA-256 mismatch")
+    apply_reviews(entries, json.loads(reviews))
     bind(entries, registry, collect_rows(root, registry=registry))
     return {"schemaVersion": 1, "source": {
         **source, "sourceURL": DOI, "attributionURL": BASE + "readme.txt",

@@ -50,3 +50,37 @@ it('resolves the nominal だけでなく sense with attribution and rejects stal
             candidateReferenceIDs: [] })[0].candidates).toEqual([]);
     } finally { client.close(); }
 });
+
+it('validates the reviewed がたい comparison against its exact source position and sense', async () => {
+    const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
+    try {
+        const ruleID = 'grammar.ja.source.takoboto.668';
+        const { ruleVersion } = client.getByRuleID(ruleID).data;
+        const source = {
+            id: 'ninjal', licenseID: 'CC-BY-4.0', licenseURL: 'https://creativecommons.org/licenses/by/4.0/',
+            sourceURL: 'https://doi.org/10.15084/0002000610', attribution: 'test', modifications: 'test',
+            attributionURL: 'https://repository.ninjal.ac.jp/record/2000610/files/readme.txt',
+            archiveSHA256: '21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9',
+        };
+        const sense = (title, memberSHA256, n) => ({
+            title, memberSHA256, sense: n, member: title + '.xml', usage: 'fixture', contentLanguage: 'ja',
+            referenceID: 'ninjal:' + memberSHA256.slice(0, 16) + '.' + n, relationships: [], bindings: [],
+        });
+        const a = sense('〜がたい', '182b857fe706d868588e0361fd8120c680b12a7f149d21c74e6dea40cf135683', 1);
+        a.bindings.push({ ruleID, ruleVersion });
+        const [b, c] = [1, 2].map(n =>
+            sense('〜にくい', '997557b1dea2d7e653ee6a7880ca20a3460bec2b289b80a6a5b4c224bfd4fcbc', n));
+        const compare = overrides => {
+            a.relationships = [{ kind: 'similar', position: 0, label: '～にくい',
+                candidateReferenceIDs: [b.referenceID, c.referenceID], targetReferenceID: b.referenceID,
+                resolution: 'reviewed-sense', reviewedAt: '2026-12-12', ...overrides }];
+            return client.getNinjalComparisons(ruleID, { schemaVersion: 1, source, entries: [a, b, c] });
+        };
+        expect(compare({})[0].target).toBe(b);
+        for (const changes of [{ targetReferenceID: c.referenceID }, { position: 1 }, { kind: 'contrasting' },
+            { reviewedAt: '2026-12-11' }, { candidateReferenceIDs: [b.referenceID] }]) {
+            expect(() => compare(changes)).toThrow(/NINJAL/);
+        }
+        expect(compare({ resolution: 'ambiguous', targetReferenceID: null, reviewedAt: undefined })[0].target).toBeNull();
+    } finally { client.close(); }
+});

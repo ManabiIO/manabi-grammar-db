@@ -85,8 +85,11 @@ Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each r
 | --- | ---: | --- |
 | `unique-label` | 1,224 | One sense matches the title or XML filename. |
 | `reciprocal-category` | 205 | Both senses list each other under the same relationship kind. Each label selects exactly one sense within the shared NINJAL category. |
-| `ambiguous` | 125 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
+| `reviewed-sense` | 114 | Review of the source usage and category identified one of the listed candidates. |
+| `ambiguous` | 11 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
 | `unmatched` | 140 | No matching label exists in the release. |
+
+The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The destination must already match the publisher’s label. The builder rejects stale positions and preserves all candidates. The client checks the destination and review date against the same list. Earlier catalogs may still show these links as unresolved.
 
 Resolution is a Manabi lookup decision. Only the labels, categories and relationship kinds come from the publication.
 

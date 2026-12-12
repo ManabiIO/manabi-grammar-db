@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_ninjal_catalog import bind, build_catalog, formation_segments, resolve_links, senses
+from build_ninjal_catalog import ARCHIVE, apply_reviews, bind, build_catalog, formation_segments, resolve_links, senses
 
 # Synthetic markup for field handling only.
 BODY = """<Entry><SentencePattern>～〓甲〔こう〕</SentencePattern><Reading>～こう</Reading>
@@ -68,6 +68,25 @@ class NinjalTests(unittest.TestCase):
                 resolve_links(other)
                 self.assertIsNone(link["targetReferenceID"])
                 self.assertEqual(link["resolution"], "ambiguous")
+
+    def test_reviews_only_select_known_candidates_at_the_exact_source_position(self):
+        key = self.entry["referenceID"] + "/similar/1"
+        targets = [{"title": "〜丙", "member": "〜丙.xml", "referenceID": i, "relationships": []}
+                   for i in ("c", "c2")]
+        resolve_links([self.entry, *targets])
+        reviews = dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12", targets={key: "c2"})
+        for changes in (dict(archiveSHA256="wrong"), dict(targets={key: "x"}),
+                        dict(targets={key.replace("similar", "contrasting"): "c2"}),
+                        dict(targets={key[:-1] + "0": "c2"})):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                apply_reviews([self.entry], {**reviews, **changes})
+        apply_reviews([self.entry], reviews)
+        link = self.entry["relationships"][1]
+        self.assertEqual(link["candidateReferenceIDs"], ["c", "c2"])
+        self.assertEqual((link["resolution"], link["targetReferenceID"], link["reviewedAt"]),
+                         ("reviewed-sense", "c2", reviews["reviewedAt"]))
+        with self.assertRaises(ValueError):
+            apply_reviews([self.entry], reviews)
 
     def test_member_sense_and_rule_have_to_agree(self):
         e = self.entry
