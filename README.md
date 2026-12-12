@@ -18,6 +18,14 @@ The optional offline step exports 643 English glosses, 150 Japanese notes, 360 f
 
 `references/jgram-relationships.json` records only directed source IDs and positions. The build checks the pinned digest and resolves 788 positions to 784 distinct ordered pairs from 382 entries in `grammar_relationships`. `getRelatedEntries(ruleID)` groups repeated targets and preserves positions and attribution. Related links make no claim of synonymy, contrast, prerequisites or reverse links.
 
+### English Wiktionary definitions
+
+```sh
+mise exec -- python scripts/build_wiktionary_catalog.py --cache .cache/wiktionary --output /path/to/wiktionary.json
+```
+
+This separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains English definitions of Japanese forms. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
+
 ## Examples and translations
 
 We use existing Japanese examples from Manabi Sentence DB. Check each sentence and its English translation against the intended sense. When both providers supply a suitable example, the human translation comes first.

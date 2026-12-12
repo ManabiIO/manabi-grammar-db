@@ -1,0 +1,78 @@
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from build_wiktionary_catalog import build_catalog, read_revision, select_definition
+from content import ROOT
+
+
+class WiktionaryCatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.body = ("==Japanese==\n===Particle===\n# first\n#: ignored\n"
+                     "## {{ng|[[token|label]]}}\n## {{n-g|last!}}\n===Other===\n# ignored")
+        self.selector = {"sectionPath": ["Japanese", "Particle"], "definitionPath": [1, 1]}
+        self.ref = {"pageID": 123, "pageTitle": "が", "revision": 456,
+                    "wikitextSHA256": hashlib.sha256(self.body.encode()).hexdigest()}
+
+    def test_only_one_exact_sense_can_be_selected(self):
+        self.assertEqual(select_definition(self.body, self.selector), "Label.")
+        self.assertEqual(select_definition(self.body, {**self.selector, "definitionPath": [1, 2]}), "Last!")
+        for body in ("", self.body + "\n" + self.body, self.body.replace("# first\n", ""),
+                     self.body.replace("ng|", "other|"), self.body.replace("[[token|label]]", "{{nested}}"),
+                     self.body.replace("[[token|label]]", "value=parameter")):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                select_definition(body, self.selector)
+
+    @patch("build_wiktionary_catalog.urlopen")
+    def test_download_checks_page_identity_before_caching_and_rechecks_bytes_offline(self, fetch):
+        revision = {"revid": 456, "slots": {"main": {"*": self.body}}}
+        page = {"pageid": 123, "title": "が", "revisions": [revision]}
+        for overrides in ({"pageid": 124}, {"title": "は"}, {"revisions": [{**revision, "revid": 455}]},
+                          {"revisions": [revision, revision]}):
+            fetch.return_value = BytesIO(json.dumps({"query": {"pages": {"123": {**page, **overrides}}}}).encode())
+            with self.assertRaisesRegex(ValueError, "identity"):
+                read_revision(self.ref, self.root, False)
+        fetch.return_value = BytesIO(json.dumps({"query": {"pages": {"123": page}}}).encode())
+        self.assertEqual(read_revision(self.ref, self.root, False), self.body)
+        fetch.reset_mock()
+        self.assertEqual(read_revision(self.ref, self.root, True), self.body)
+        cached, = self.root.glob("*.wikitext")
+        self.assertEqual(cached.resolve(), cached)
+        cached.write_bytes(b"tampered")
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            read_revision(self.ref, self.root, True)
+        with self.assertRaisesRegex(ValueError, "Missing pinned"):
+            read_revision({**self.ref, "revision": 457}, self.root, True)
+        fetch.assert_not_called()
+
+    def test_catalog_preserves_binding_and_credits_and_rejects_relicensing(self):
+        registry = json.loads((ROOT / "references/registry.json").read_text())
+        source = next(s for s in registry["sources"] if s["id"] == "wiktionary")
+        ref = next(r for r in registry["references"] if r["id"] == "wiktionary:ja-ga-subject")
+        ref.update(self.ref, selector=self.selector)
+        binding = {"ruleID": "grammar.ja.test", "ruleVersion": 1, "readerLanguage": "en", "references": [ref["id"]]}
+        fixture = {"schemaVersion": 1, "sources": [source], "references": [ref], "bindings": [binding]}
+        refs = self.root / "references"
+        refs.mkdir()
+        grammar = self.root / "grammar-ja"
+        grammar.mkdir()
+        (grammar / "が.en.md").write_text("# が\n", encoding="utf-8")
+        (grammar / "が.yaml").write_text('{"ruleID":"grammar.ja.test","ruleVersion":1,"examples":[]}')
+        (refs / "registry.json").write_text(json.dumps(fixture))
+        (refs / f"456-{ref['wikitextSHA256']}.wikitext").write_text(self.body)
+        catalog = build_catalog(refs, offline=True, root=self.root)
+        self.assertEqual(catalog["source"], source)
+        entry, = catalog["entries"]
+        self.assertEqual(entry["ruleID"], binding["ruleID"])
+        self.assertEqual(entry["excerpt"], "Label.")
+        self.assertTrue(entry["sourceURL"].endswith("&oldid=456#Japanese"))
+        self.assertTrue(entry["historyURL"].endswith("&action=history"))
+        source["licenseID"] = "CC-BY-SA-2.0"
+        (refs / "registry.json").write_text(json.dumps(fixture))
+        with self.assertRaisesRegex(ValueError, "CC-BY-SA-4.0"):
+            build_catalog(refs, offline=True, root=self.root)
