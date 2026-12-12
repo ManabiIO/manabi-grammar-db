@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1685
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: そのため春風に依頼して書き直させた。
+  translations:
+    en: Then Harukaze was requested to rewrite them.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01463
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=1570267
+      publishedText: そのため春風に依頼して書き直させた。
+      publishedTextSHA256: 6720ef1bb46fb179f7107cdd47035a762c3ad8b89e073d92ff03ae333c76eae2
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Then Harukaze was requested to rewrite them.
+      publishedTextSHA256: 5d36f95012f52ae38a46c078a15f30a640b45441ecff95cee64de619018b90f6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01463.xml
+      sha256: b02cf7d71ee474da42970e916ee2a41540186f8e9b198b72da26e90abbdc2e42
+      title: 時原春風
+      pageID: '1570267'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 岡部碩道(id:182846), YOSHI438(id:174755), Tribot(id:186681), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1570267&action=history
+    attribution: 'copyright (c) 2010 岡部碩道(id:182846), YOSHI438(id:174755), Tribot(id:186681), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c5d6f9f0c17ee142abddede4c1353e05
+      translationID: tr_496997cc4bdb7f5a7568f1d0dcd1e23b
 - sentence: "この原稿は書き直したほうがいいな。"
   translations:
     en: "I'd better rewrite this paper."

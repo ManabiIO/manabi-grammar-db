@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1731
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: 小春に会いに来たのだ。
+  translations:
+    en: He came to see Koharu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01814
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '42'
+      url: https://ja.wikipedia.org/w/index.php?curid=527237
+      publishedText: 小春に会いに来たのだ。
+      publishedTextSHA256: b1df235ea8562226584645e56b32bde257b994588e47235ef8429932d27cbc59
+    translation:
+      language: en
+      sentenceID: '42'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He came to see Koharu.
+      publishedTextSHA256: 99cd3b91cd82f4f57b83ed738d5e434a7f56c6eb9910a49b2cc2065aab2f518c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01814.xml
+      sha256: 46bc2ae7a031d589ce06ab8bad1363f101e8c4d57c8ffce3ffce3600ddf2c55d
+      title: 心中天網島
+      pageID: '527237'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_1759
+      copyright: copyright (c) 2010 白拍子花子(id:244805), MorinoMashio(id:250265), Izayohi(id:13095), ととりん(id:31982), DOERAX(id:25212), 松茸(id:27535), D.h(id:79056), Maxima m(id:28947), -1g(id:67660), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=527237&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), MorinoMashio(id:250265), Izayohi(id:13095), ととりん(id:31982), DOERAX(id:25212), 松茸(id:27535), D.h(id:79056), Maxima m(id:28947), -1g(id:67660), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bf16625e5b6e7922b1d78ccfa6540b23
+      translationID: tr_d41501b008f43374095075c9ba217ae4
 - sentence: "そういうわけで彼は怒ったのだ。"
   translations:
     en: "That is why he got angry."

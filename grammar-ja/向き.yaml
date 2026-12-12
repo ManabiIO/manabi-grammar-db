@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.308
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 夏向きの料理である。
+  translations:
+    en: The dish is preferably served during summer.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01080
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=174372
+      publishedText: 夏向きの料理である。
+      publishedTextSHA256: 3f9a6962e5b79f110b5d65b8d08bffae424e7166f34206eadd3b8c8152de6974
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The dish is preferably served during summer.
+      publishedTextSHA256: 02691e6d3afcf68aeb608239618844af8c3b33408a7faeaacfe6982e9831f254
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01080.xml
+      sha256: cf343bcb4775a371d66f32fab09526950ad94b9b8dbb5701247ebcd6434c32a1
+      title: 洗い
+      pageID: '174372'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MT_6440
+      copyright: copyright (c) 2010 竃馬(id:102733), Etopirica(id:32491), Kussy(id:3128), マクガイア(id:33346), 午後紅茶(id:14285), Lebit(id:11805), Igitur(id:124814), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=174372&action=history
+    attribution: 'copyright (c) 2010 竃馬(id:102733), Etopirica(id:32491), Kussy(id:3128), マクガイア(id:33346), 午後紅茶(id:14285), Lebit(id:11805), Igitur(id:124814), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ef6bbab7349b031299faedb546042d58
+      translationID: tr_620908f284ae7f7685426ddc28df0d62
 - sentence: "これは若者向きの車です。"
   translations:
     en: "This is a car for young people."

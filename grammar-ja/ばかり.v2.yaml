@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1502
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: そこに佐藤忠信がやってくるが、自分は故郷から戻ったばかりで、静の事は知らないという。
+  translations:
+    en: Tadanobu SATO visits Yoshitsune there, and says that he does not know about Shizuka since he has just come back from his hometown.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01868
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '138'
+      url: https://ja.wikipedia.org/w/index.php?curid=648616
+      publishedText: そこに佐藤忠信がやってくるが、自分は故郷から戻ったばかりで、静の事は知らないという。
+      publishedTextSHA256: 828d836c8741202f127170e12c272b7c2c4336df58dced48862424ccc8c9aab8
+    translation:
+      language: en
+      sentenceID: '138'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Tadanobu SATO visits Yoshitsune there, and says that he does not know about Shizuka since he has just come back from his hometown.
+      publishedTextSHA256: 5318ac5fe39db1fd27c4183a1bc9397ea5b273e9f7674f53b504c7be12e86b6f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01868.xml
+      sha256: 8e7e4a1972b561bf917a79f5e0c9c11a0e968fc8995106b7f32e88b8d2f0effe
+      title: 義経千本桜
+      pageID: '648616'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MD_5813
+      copyright: copyright (c) 2010 少量法律助言者(id:105707), ととりん(id:31982), 釣本直紀(id:85142), IwaimBot(id:190695), D.h(id:79056), Masao(id:953), 河竹黙阿弥(id:216186), Yas(id:739), 絵鞠(id:56670), 雅楽頭(id:137022), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=648616&action=history
+    attribution: 'copyright (c) 2010 少量法律助言者(id:105707), ととりん(id:31982), 釣本直紀(id:85142), IwaimBot(id:190695), D.h(id:79056), Masao(id:953), 河竹黙阿弥(id:216186), Yas(id:739), 絵鞠(id:56670), 雅楽頭(id:137022), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_156ec30ac07f13db9bd359f2c1c21f08
+      translationID: tr_4e8b3d54b9e53a8b15a985d1c726853c
 - sentence: "私は引っ越してきたばかりです。"
   translations:
     en: "I just moved."

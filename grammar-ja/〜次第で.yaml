@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.260
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 散髪のやり方次第で頭脳は発達すると考えて、どの店の散髪がよいか理髪店を絶えず替えていた。
+  translations:
+    en: Believing that the right haircut would result in brain development, he kept changing where he had his hair cut.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03717
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=800418
+      publishedText: 散髪のやり方次第で頭脳は発達すると考えて、どの店の散髪がよいか理髪店を絶えず替えていた。
+      publishedTextSHA256: f0343a43bd677040226881bfde4319bbfe35e56a137794df0a292f360df69ebc
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Believing that the right haircut would result in brain development, he kept changing where he had his hair cut.
+      publishedTextSHA256: f6fa7e16758f01505935c60d98083a5e72a89226cd1bcc0318cb6eff39b979ee
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03717.xml
+      sha256: 224d67a6c5fcc53c0c89a047d9313196c6c9f6d88275c5bc0ee7107b64e29b22
+      title: 外山正一
+      pageID: '800418'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 Occhanikov(id:15354), ひろゆき＠1976(id:96198), Straysheep(id:42448), 江口磐世☆(id:168037), ぼぼんぼんぼん(id:92074), R28Bot(id:177951), 松茸(id:27535), Cprobot(id:97843), カニサボテン(id:174710), 宗治(id:111540), Auxgllot(id:110551), Jazzy(id:3202), 三日月(id:19540), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=800418&action=history
+    attribution: 'copyright (c) 2010 Occhanikov(id:15354), ひろゆき＠1976(id:96198), Straysheep(id:42448), 江口磐世☆(id:168037), ぼぼんぼんぼん(id:92074), R28Bot(id:177951), 松茸(id:27535), Cprobot(id:97843), カニサボテン(id:174710), 宗治(id:111540), Auxgllot(id:110551), Jazzy(id:3202), 三日月(id:19540), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4330647a43c4187b0994898405036556
+      translationID: tr_610b2cdf3e460565a612e9aaac37845c
 - sentence: "行くか行かないかは天気次第です。"
   translations:
     en: "Whether we go or not depends on the weather."

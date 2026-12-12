@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1686
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 589年、隋は約270年ぶりに中国統一を果たした。
+  translations:
+    en: In 589, the Sui Dynasty unified China for the first time in about 270 years.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00910
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '62'
+      url: https://ja.wikipedia.org/w/index.php?curid=24057
+      publishedText: 589年、隋は約270年ぶりに中国統一を果たした。
+      publishedTextSHA256: 01fb6ba8600292e565179666a244cd75f5023c486cd59ac0ab6e68cb8872ef04
+    translation:
+      language: en
+      sentenceID: '62'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In 589, the Sui Dynasty unified China for the first time in about 270 years.
+      publishedTextSHA256: 7db8fbda62d9115f3485fee69d12696592ed6582c3ac2a36232c4db1e04faf5d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00910.xml
+      sha256: 1d07d34501b0cf43088e1cfd3a287aeeef063b6976ca9b7593496b3017206221
+      title: 律令制
+      pageID: '24057'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 ドラムスコ(id:40234), Hyuuga(id:14767), Bletchingly(id:21356), 月下薄氷(id:47743), Non-stop24(id:10471), Andre Engels(id:202), 二八(id:10408), Shikire(id:1623), Extrahitz(id:26245), Tekune(id:2690), Uraios(id:72687), Kurz(id:1601), らりた(id:1327), Michey.M(id:906), 怪蘇(id:45514), Tamago915(id:11009), Shimoxx(id:9332), 李(id:10582), タケル(id:10666), Mnd(id:15140), Poe(id:16973), Izayohi(id:13095), Lonicera(id:20638), Stanislaus(id:1806), Auf(id:633), 水野白楓(id:22811), S kitahashi(id:10307), Seibuabina(id:37532), Izuamagigoe(id:17784), Memosa(id:131221), Tcyiswalk(id:7279), コータ(id:22095), ごまふあざ(id:36855), Gleam(id:4760), Sarumann(id:56190), Yonoemon(id:55450), Mooko(id:36162), Miketsukunibito(id:10208), Yukichin(id:725), ヤマト(id:8425), Junger(id:10282), 6144(id:19613), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24057&action=history
+    attribution: 'copyright (c) 2010 ドラムスコ(id:40234), Hyuuga(id:14767), Bletchingly(id:21356), 月下薄氷(id:47743), Non-stop24(id:10471), Andre Engels(id:202), 二八(id:10408), Shikire(id:1623), Extrahitz(id:26245), Tekune(id:2690), Uraios(id:72687), Kurz(id:1601), らりた(id:1327), Michey.M(id:906), 怪蘇(id:45514), Tamago915(id:11009), Shimoxx(id:9332), 李(id:10582), タケル(id:10666), Mnd(id:15140), Poe(id:16973), Izayohi(id:13095), Lonicera(id:20638), Stanislaus(id:1806), Auf(id:633), 水野白楓(id:22811), S kitahashi(id:10307), Seibuabina(id:37532), Izuamagigoe(id:17784), Memosa(id:131221), Tcyiswalk(id:7279), コータ(id:22095), ごまふあざ(id:36855), Gleam(id:4760), Sarumann(id:56190), Yonoemon(id:55450), Mooko(id:36162), Miketsukunibito(id:10208), Yukichin(id:725), ヤマト(id:8425), Junger(id:10282), 6144(id:19613), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_53e80601a89e7ab3ede43acc2be5c052
+      translationID: tr_6ac0f6d26083fcca1c179d183dab077d
 - sentence: "１０年ぶりに、彼は家に戻った。"
   translations:
     en: "He returned home for the first time in ten years."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1640
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 戦局が悪化するにつれ、近衛は独自の終戦工作を展開した。
+  translations:
+    en: As the war situation worsened Konoe developed his own plans to end the war.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00046
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '127'
+      url: https://ja.wikipedia.org/w/index.php?curid=33175
+      publishedText: 戦局が悪化するにつれ、近衛は独自の終戦工作を展開した。
+      publishedTextSHA256: 79b6ac9797542ae923a3e79d01b5636079b3be644a5b44a7b8cb858d919a31a1
+    translation:
+      language: en
+      sentenceID: '127'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As the war situation worsened Konoe developed his own plans to end the war.
+      publishedTextSHA256: 066db16fdf1e325c095f184275b7debc33a166896e5c250bb17b3c3ce32c3bde
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00046.xml
+      sha256: 26f55ec6d209ecaa3728dd850c413e2492ce36d1bd6ab58a9598a00fb77b660f
+      title: 近衞文麿
+      pageID: '33175'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 Los688(id:12316), R-h(id:46562), 経済準学士(id:22656), 0null0(id:582), Akoyano(id:56905), شيوعية(id:206578), 78(id:10935), Arpeggio(id:9385), PeachLover(id:56909), Takeler(id:51437), 日陰猫Joga(id:9749), 代言人(id:33675), IwaimBot(id:190695), BotMultichill(id:132395), Kanoe(id:17203), Point136(id:211299), とんちゃん2(id:39111), Aloha-vodka(id:22493), Klesha(id:203751), FlaBot(id:30804), F.V.E(id:33231), Stmmtmt(id:53085), Asia(id:14392), M-sho-gun(id:88956), Oxhop(id:2551), 浩(id:70121), たね(id:10372), Stanislaus(id:1806), Woyzzeck(id:8923), 松茸(id:27535), Okozuchi(id:48279), PixelBot(id:166734), Kome(id:46586), Memosa(id:131221), Robotje(id:11192), Sh(id:2707), 編集しても良いですか?(id:14251), 彩華1226(id:64711), MDR-SK(id:192066), 杉山真大(id:2297), Histwr(id:15646), Blueroses5327(id:97718), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), R28Bot(id:177951), 総督(id:124846), 海衛士(id:19229), Kawanobe(id:15459), Alexbot(id:157199), キヨンネ(id:56097), Straysheep(id:42448), Goodmoon(id:1219), Wiki0825(id:34646), 都の西西八王子(id:38026), 松浸史(id:78240), とっち(id:70461), MIsogi(id:20599), 鹿両性証明(id:71252), 陽一(id:92099), Tom-spring(id:42457), にごう(id:23317), Extrahitz(id:26245), BLUE MONDAY(id:96831), Kumatora(id:16941), Johncapistrano(id:969), パの字(id:34188), Tomo suzuki(id:11928), 氷鷺(id:73707), 下総大納言(id:43461), 玄史生(id:43670), Rei-bot(id:94097), こぶまき(id:38278), 竹麦魚(id:11012), Nopira(id:29335), KASAGI(id:24405), Tatsujin28(id:9300), Ujimotoryoga(id:29789), LERK(id:4460), Poe(id:16973), Lonicera(id:20638), PANYNJ(id:38638), Race(id:131322), Law soma(id:45202), Cuniculus(id:53663), 水野白楓(id:22811), うまやど(id:93760), Clarin(id:60278), Aboshi(id:9318), Ajtnk(id:18368), Kafuka1964(id:105407), ゐ(id:795), Mumur(id:58068), Shikai shaw(id:14306), Kuma83(id:31177), ささら(id:55949), Meat ball(id:19377), LeonardoRob0t(id:25875), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=33175&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), R-h(id:46562), 経済準学士(id:22656), 0null0(id:582), Akoyano(id:56905), شيوعية(id:206578), 78(id:10935), Arpeggio(id:9385), PeachLover(id:56909), Takeler(id:51437), 日陰猫Joga(id:9749), 代言人(id:33675), IwaimBot(id:190695), BotMultichill(id:132395), Kanoe(id:17203), Point136(id:211299), とんちゃん2(id:39111), Aloha-vodka(id:22493), Klesha(id:203751), FlaBot(id:30804), F.V.E(id:33231), Stmmtmt(id:53085), Asia(id:14392), M-sho-gun(id:88956), Oxhop(id:2551), 浩(id:70121), たね(id:10372), Stanislaus(id:1806), Woyzzeck(id:8923), 松茸(id:27535), Okozuchi(id:48279), PixelBot(id:166734), Kome(id:46586), Memosa(id:131221), Robotje(id:11192), Sh(id:2707), 編集しても良いですか?(id:14251), 彩華1226(id:64711), MDR-SK(id:192066), 杉山真大(id:2297), Histwr(id:15646), Blueroses5327(id:97718), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), R28Bot(id:177951), 総督(id:124846), 海衛士(id:19229), Kawanobe(id:15459), Alexbot(id:157199), キヨンネ(id:56097), Straysheep(id:42448), Goodmoon(id:1219), Wiki0825(id:34646), 都の西西八王子(id:38026), 松浸史(id:78240), とっち(id:70461), MIsogi(id:20599), 鹿両性証明(id:71252), 陽一(id:92099), Tom-spring(id:42457), にごう(id:23317), Extrahitz(id:26245), BLUE MONDAY(id:96831), Kumatora(id:16941), Johncapistrano(id:969), パの字(id:34188), Tomo suzuki(id:11928), 氷鷺(id:73707), 下総大納言(id:43461), 玄史生(id:43670), Rei-bot(id:94097), こぶまき(id:38278), 竹麦魚(id:11012), Nopira(id:29335), KASAGI(id:24405), Tatsujin28(id:9300), Ujimotoryoga(id:29789), LERK(id:4460), Poe(id:16973), Lonicera(id:20638), PANYNJ(id:38638), Race(id:131322), Law soma(id:45202), Cuniculus(id:53663), 水野白楓(id:22811), うまやど(id:93760), Clarin(id:60278), Aboshi(id:9318), Ajtnk(id:18368), Kafuka1964(id:105407), ゐ(id:795), Mumur(id:58068), Shikai shaw(id:14306), Kuma83(id:31177), ささら(id:55949), Meat ball(id:19377), LeonardoRob0t(id:25875), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c43f6755c60aaaf97a4387313431b9a8
+      translationID: tr_e143f5a4e28933706593c9b16d5bfa8e
 - sentence: "日が沈むにつれて寒くなった。"
   translations:
     en: "It grew cold as the sun went down."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1485
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 横浜に創立されたばかりの大正活映に入社し、トーマス・栗原監督の助手を務める。
+  translations:
+    en: Tomu joined Taisho Katsuei, which had recently been founded in Yokohama, where he served as an assistant to Thomas Kurihara.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01001
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=328724
+      publishedText: 横浜に創立されたばかりの大正活映に入社し、トーマス・栗原監督の助手を務める。
+      publishedTextSHA256: 81aaaad4a42821760a6c6cbce3baef2579165bdffe93074035b2f9617fa38c2b
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Tomu joined Taisho Katsuei, which had recently been founded in Yokohama, where he served as an assistant to Thomas Kurihara.
+      publishedTextSHA256: 5c5c76b2e282190b5c4b96710590dc7990132afa3951cb4d84be7c7930ecf731
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01001.xml
+      sha256: 3cbc68c0f138ebd0271248fb930516ade3403e7bd7f4ea512cb9c83928352f45
+      title: 内田吐夢
+      pageID: '328724'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SE_5686
+      copyright: copyright (c) 2010 Huugo(id:61491), Kmrt(id:101778), ZassouTori(id:136771), 代言人(id:33675), Cprobot(id:97843), Knua(id:66861), 663highland(id:18755), ハチオ(id:233597), 積みゲくずし(id:37925), 竹麦魚(id:11012), Shinnoji65(id:166104), 松木完之(id:26818), Tatsujin28(id:9300), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=328724&action=history
+    attribution: 'copyright (c) 2010 Huugo(id:61491), Kmrt(id:101778), ZassouTori(id:136771), 代言人(id:33675), Cprobot(id:97843), Knua(id:66861), 663highland(id:18755), ハチオ(id:233597), 積みゲくずし(id:37925), 竹麦魚(id:11012), Shinnoji65(id:166104), 松木完之(id:26818), Tatsujin28(id:9300), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_41877e33834521b489b8f0fb7d04f32e
+      translationID: tr_0b60c1fad2822b614eb5346c3acb9738
 - sentence: "あなたはいつも私のあら捜しばかりしている。"
   translations:
     en: "You are always finding fault with me."

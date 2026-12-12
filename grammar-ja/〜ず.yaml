@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1172
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 結婚はできず、子もなかった。
+  translations:
+    en: She never married nor did she have any children.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00504
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=81820
+      publishedText: 結婚はできず、子もなかった。
+      publishedTextSHA256: 94110691bb559a440945a8570f0536cf58cba2ec8ea4947a30d20c25f9c4da93
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: She never married nor did she have any children.
+      publishedTextSHA256: 6e073536e64401eaa5e5880965b6f93471249706d767add27e2efd7bd780a8f2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00504.xml
+      sha256: 4bfc20d80cc191c237cb6bee49368a7e8190c0feb4c3823011dba9c8c26489b3
+      title: 孝謙天皇
+      pageID: '81820'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TN_6710
+      copyright: copyright (c) 2010 Korg(id:21048), 講師(id:71860), 霧木諒二(id:9795), Nnh(id:474), China(id:10362), Cprobot(id:97843), Charenji(id:7908), Eskimbot(id:29676), PATMAN(id:145791), Udon-ya(id:48431), 味っ子(id:17086), Mintleaf(id:2216), 行動で挽回するしかない(id:31799), Elniece(id:313538), Masyu(id:31065), 代言人(id:33675), 名無し(id:7386), Rei-bot(id:94097), こぶまき(id:38278), 麦塚ほとり(id:54917), Kouko0515(id:100370), LERK(id:4460), M-sho-gun(id:88956), Equaly(id:89792), 松茸(id:27535), 水野白楓(id:22811), Nallimbot(id:230812), Web.dweller(id:153933), Aphaia(id:3132), Sh(id:2707), 彩華1226(id:64711), ごまふあざ(id:36855), Murasagi(id:79122), Thijs!bot(id:69644), VolkovBot(id:105371), Tietew(id:4054), SuisuiBot(id:10165), Thijssie!bot(id:111619), Louperibot(id:128971), SieBot(id:126695), Tora23(id:149039), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=81820&action=history
+    attribution: 'copyright (c) 2010 Korg(id:21048), 講師(id:71860), 霧木諒二(id:9795), Nnh(id:474), China(id:10362), Cprobot(id:97843), Charenji(id:7908), Eskimbot(id:29676), PATMAN(id:145791), Udon-ya(id:48431), 味っ子(id:17086), Mintleaf(id:2216), 行動で挽回するしかない(id:31799), Elniece(id:313538), Masyu(id:31065), 代言人(id:33675), 名無し(id:7386), Rei-bot(id:94097), こぶまき(id:38278), 麦塚ほとり(id:54917), Kouko0515(id:100370), LERK(id:4460), M-sho-gun(id:88956), Equaly(id:89792), 松茸(id:27535), 水野白楓(id:22811), Nallimbot(id:230812), Web.dweller(id:153933), Aphaia(id:3132), Sh(id:2707), 彩華1226(id:64711), ごまふあざ(id:36855), Murasagi(id:79122), Thijs!bot(id:69644), VolkovBot(id:105371), Tietew(id:4054), SuisuiBot(id:10165), Thijssie!bot(id:111619), Louperibot(id:128971), SieBot(id:126695), Tora23(id:149039), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_01383e1ba100cadc7c2670fa0d7d04e1
+      translationID: tr_cd14a594aaf34dd279d2ba16f7d661a3
 - sentence: "彼は学校に行かずに家にいた。"
   translations:
     en: "Instead of going to school, he stayed at home."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1725
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: ネギが回転しないようにしばしば2本の串が刺してある。
+  translations:
+    en: Two skewers may be used to prevent the green onion pieces from turning.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00385
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '61'
+      url: https://ja.wikipedia.org/w/index.php?curid=44934
+      publishedText: ネギが回転しないようにしばしば2本の串が刺してある。
+      publishedTextSHA256: 7cf89001538ec00c17b2d850902f4063d535824e9a322fa179cf154175e6ec3f
+    translation:
+      language: en
+      sentenceID: '61'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Two skewers may be used to prevent the green onion pieces from turning.
+      publishedTextSHA256: f48c63e2f7926eb8bc8a7d9c0ebe8f1acfdfadac0d97aeb48e77b84546cf3392
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00385.xml
+      sha256: 1bdaa40dce8f6528b2c2adf354eeac90a70d87c1080c5a965c488d54877a301b
+      title: 焼き鳥
+      pageID: '44934'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MK_5925
+      copyright: copyright (c) 2010 Yoshipie nofear1983(id:31609), Pastern(id:36207), Ypacaraí(id:11031), SAM(id:4827), 経済準学士(id:22656), Hhaithait(id:37092), 0null0(id:582), Eskimbot(id:29676), Yurio(id:231979), Hykw-a4(id:14184), Jnr bus(id:33651), Qawben(id:205634), たぬき(id:27723), Sanpei(id:100623), Point136(id:211299), 百楽天(id:5266), Yas(id:739), あなひろ(id:45821), 白糸(id:47025), FlaBot(id:30804), K's(id:26137), Jilan(id:39381), いろはにほへと(id:89648), 藤井三方(id:9431), マクガイア(id:33346), わがまま小皇帝(id:39717), Seibuabina(id:37532), Yiuchan(id:28580), ぽえこ(id:88711), Zwobot(id:23873), Himetv(id:21833), 白拍子花子(id:244805), Petty(id:43013), Nikai(id:1648), Fryed-peach(id:63402), はるまき(id:125965), SilvonenBot(id:190970), Boca samba(id:137526), 月下美人(id:116398), Tsube(id:6279), 扇風機のせんちゃん(id:161810), Totti(id:35433), ヤスダタカユキ(id:304183), 三日月(id:19540), 立志堂(id:132177), 峯松啓太の大事典(id:26126), Miuharehareyukai(id:172205), Roger(id:9883), 春野秋葉(id:36725), Hachikou(id:10676), 高柳雄弘(id:85494), Anankoko(id:188902), Toto-tarou(id:16648), BOSEonline(id:246341), Kinori(id:443), 笹沢秋武(id:158948), Loveless(id:129239), 竹麦魚(id:11012), Mochi333(id:183358), Qurren(id:20140), 金沢文鎮(id:10856), Xanut(id:48705), Bsx(id:38434), Hokutoseip(id:139095), Transpassive(id:12204), なおぞー(id:80442), 神代 刹那(id:94620), Sat.K(id:3751), 欅(id:170341), Yanahan(id:2437), 炭火焼(id:311588), 555accele(id:85185), Yakitori-midori(id:157443), のり230(id:125870), Ishida(id:7805), 竃馬(id:102733), TottyBot(id:101680), Kropsoq(id:10072), ほくなん(id:17810), Corwin(id:973), Louperibot(id:128971), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=44934&action=history
+    attribution: 'copyright (c) 2010 Yoshipie nofear1983(id:31609), Pastern(id:36207), Ypacaraí(id:11031), SAM(id:4827), 経済準学士(id:22656), Hhaithait(id:37092), 0null0(id:582), Eskimbot(id:29676), Yurio(id:231979), Hykw-a4(id:14184), Jnr bus(id:33651), Qawben(id:205634), たぬき(id:27723), Sanpei(id:100623), Point136(id:211299), 百楽天(id:5266), Yas(id:739), あなひろ(id:45821), 白糸(id:47025), FlaBot(id:30804), K''s(id:26137), Jilan(id:39381), いろはにほへと(id:89648), 藤井三方(id:9431), マクガイア(id:33346), わがまま小皇帝(id:39717), Seibuabina(id:37532), Yiuchan(id:28580), ぽえこ(id:88711), Zwobot(id:23873), Himetv(id:21833), 白拍子花子(id:244805), Petty(id:43013), Nikai(id:1648), Fryed-peach(id:63402), はるまき(id:125965), SilvonenBot(id:190970), Boca samba(id:137526), 月下美人(id:116398), Tsube(id:6279), 扇風機のせんちゃん(id:161810), Totti(id:35433), ヤスダタカユキ(id:304183), 三日月(id:19540), 立志堂(id:132177), 峯松啓太の大事典(id:26126), Miuharehareyukai(id:172205), Roger(id:9883), 春野秋葉(id:36725), Hachikou(id:10676), 高柳雄弘(id:85494), Anankoko(id:188902), Toto-tarou(id:16648), BOSEonline(id:246341), Kinori(id:443), 笹沢秋武(id:158948), Loveless(id:129239), 竹麦魚(id:11012), Mochi333(id:183358), Qurren(id:20140), 金沢文鎮(id:10856), Xanut(id:48705), Bsx(id:38434), Hokutoseip(id:139095), Transpassive(id:12204), なおぞー(id:80442), 神代 刹那(id:94620), Sat.K(id:3751), 欅(id:170341), Yanahan(id:2437), 炭火焼(id:311588), 555accele(id:85185), Yakitori-midori(id:157443), のり230(id:125870), Ishida(id:7805), 竃馬(id:102733), TottyBot(id:101680), Kropsoq(id:10072), ほくなん(id:17810), Corwin(id:973), Louperibot(id:128971), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0e11ada3659c098803813ee0fbbca5cb
+      translationID: tr_81428ac87c1da49243324d5e6a913d37
 - sentence: "ケーキを食べ過ぎないようにね。"
   translations:
     en: "Do not eat too much cake."

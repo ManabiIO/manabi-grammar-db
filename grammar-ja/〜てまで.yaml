@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1797
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: この時、弥之助は兄から借金をしてまで買ったという。
+  translations:
+    en: It is reported that he even borrowed money from his brother to buy it.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01351
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '41'
+      url: https://ja.wikipedia.org/w/index.php?curid=882699
+      publishedText: この時、弥之助は兄から借金をしてまで買ったという。
+      publishedTextSHA256: babc95bf3e00b294962080f3548fc2cca78f6f7ba0693d32345a340baf94e30a
+    translation:
+      language: en
+      sentenceID: '41'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is reported that he even borrowed money from his brother to buy it.
+      publishedTextSHA256: 6181117e4363d7d60ef1f09f9c11b785cd2ec1d9481098b6f99b4ba04800306e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01351.xml
+      sha256: 4334a39beae864ec1863d82f43438635fed0aea6175d14fc494d1bea6725ad04
+      title: 九十九髪茄子
+      pageID: '882699'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SU_6202
+      copyright: copyright (c) 2010 てら1971(id:131768), Blowback(id:173308), 麝香(id:89874), 白鉢巻(id:250052), KurmUmy(id:202680), Point136(id:211299), Yanahan(id:2437), ブレイズマン(id:183852), オナガドリ(id:15179), Kamitani(id:30757), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=882699&action=history
+    attribution: 'copyright (c) 2010 てら1971(id:131768), Blowback(id:173308), 麝香(id:89874), 白鉢巻(id:250052), KurmUmy(id:202680), Point136(id:211299), Yanahan(id:2437), ブレイズマン(id:183852), オナガドリ(id:15179), Kamitani(id:30757), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b61212816e7b6d8075884413ac169daa
+      translationID: tr_4761143ad1b60b82f862dac5328e81e2
 - sentence: "自分の家を売ってまでフェラーリは欲しくないよ。"
   translations:
     en: "I don't want a Ferrari bad enough to sell my house to get one."

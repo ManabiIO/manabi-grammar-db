@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1178
 ruleVersion: 17
 examples: []
 exampleSentences:
+- sentence: 管領に任じられたものの、短期間で辞職している。
+  translations:
+    en: Although he was appointed Kanrei, he resigned after a short while.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00052
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=36922
+      publishedText: 管領に任じられたものの、短期間で辞職している。
+      publishedTextSHA256: bdfee47321f40c406546febc60a0f7c279c8f1766a4e27fd9f862506d6968178
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Although he was appointed Kanrei, he resigned after a short while.
+      publishedTextSHA256: 56daba3517fa7168beb89a3772e93bfdfc7a0ab8db47b24e1e4c7bea8cec3283
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00052.xml
+      sha256: d5839fe94ed3e37ed73e44d2e3faee90334d89ae6a823813f3ce1b5939b186e7
+      title: 細川政元
+      pageID: '36922'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 ドルチェット(id:46458), Bletchingly(id:21356), Ittyon(id:1348), 可怜(id:206074), 松茸(id:27535), Cprobot(id:97843), 水野白楓(id:22811), 富樫仁(TOGASHI Jin)(id:53524), Doskoi 8(id:1070), Daranome(id:1429), Yanahan(id:2437), 武蔵野武蔵(id:7343), Rai koku(id:1661), Greenland4(id:114494), Kamitani(id:30757), Johncapistrano(id:969), Sanmari(id:1707), でここ(id:9565), Rusk(id:9895), Tanuki Z(id:612), Kangoshiyouichi(id:100531), A-Taul(id:41790), 海衛士(id:19229), Kuma83(id:31177), ５１６(id:45205), KASAGI(id:24405), Suisui(id:69), 氏名不詳者(id:133523), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=36922&action=history
+    attribution: 'copyright (c) 2010 ドルチェット(id:46458), Bletchingly(id:21356), Ittyon(id:1348), 可怜(id:206074), 松茸(id:27535), Cprobot(id:97843), 水野白楓(id:22811), 富樫仁(TOGASHI Jin)(id:53524), Doskoi 8(id:1070), Daranome(id:1429), Yanahan(id:2437), 武蔵野武蔵(id:7343), Rai koku(id:1661), Greenland4(id:114494), Kamitani(id:30757), Johncapistrano(id:969), Sanmari(id:1707), でここ(id:9565), Rusk(id:9895), Tanuki Z(id:612), Kangoshiyouichi(id:100531), A-Taul(id:41790), 海衛士(id:19229), Kuma83(id:31177), ５１６(id:45205), KASAGI(id:24405), Suisui(id:69), 氏名不詳者(id:133523), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9689ad2c97e6a6e95ff8d25dabb6e1ee
+      translationID: tr_ba219d151da6510dc822cedf1fa9cf04
 - sentence: "パーティーに行くことにしたものの、気が進まない。"
   translations:
     en: "Though I have decided to go to the party, I'm not looking forward to it."

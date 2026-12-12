@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1474
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 近代になって、人身売買に等しいものとして禁止された。
+  translations:
+    en: The modern government banned this type of business, considering it equivalent to human trafficking.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00006
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=25352
+      publishedText: 近代になって、人身売買に等しいものとして禁止された。
+      publishedTextSHA256: ca0cfc6e961d0de9eef0d920ef5b145ec7646fcd794ef6c62cffc860fc7d1215
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The modern government banned this type of business, considering it equivalent to human trafficking.
+      publishedTextSHA256: d3c3df96ddcac92c69b37fd79c0968b0687cc1117e83c3b6bcbe2f9bd9d50466
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00006.xml
+      sha256: 206ad94615655809efddd2eb0e5383fcec52bb15ef0a37e3c038ec4f108d85eb
+      title: 巫女
+      pageID: '25352'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YT_3996
+      copyright: copyright (c) 2010 Bluesky07(id:121929), Bakkai(id:7233), Suguri F(id:11127), Nnh(id:474), T.Saito(id:64009), Eskimbot(id:29676), CommonsDelinker(id:84593), 海那(id:69795), Greenland4(id:114494), Idea(id:35707), Carpkazu(id:27566), Gombe(id:27), 相川　優作(id:29754), 思兼(id:116425), 神祇官(id:99217), Bandalgom(id:31841), Snow steed(id:9428), Loveless(id:129239), Metronome(id:81545), Tsubame-ex(id:53988), Bankokuya(id:91191), Japanese Boy(id:96234), Mikomaid(id:56139), 翰林硯士(id:99377), Toroia(id:31889), Izayohi(id:13095), Kkkdc(id:32227), Keito771(id:67804), U3002(id:66126), Deepimpact(id:129352), 与左衛門(id:159462), しるふぃ(id:11247), マクガイア(id:33346), Jmacs(id:72704), 水野白楓(id:22811), Memosa(id:131221), Areare(id:119960), スーパーゴルフ(id:82367), Kafuka1964(id:105407), MegMilk(id:87329), Hhhhhhhh(id:143356), SuisuiBot(id:10165), Fromm(id:71291), MS472(id:58603), Alexbot(id:157199), Sakura2008(id:182339), 10cm(id:147838), Cpro(id:28341), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=25352&action=history
+    attribution: 'copyright (c) 2010 Bluesky07(id:121929), Bakkai(id:7233), Suguri F(id:11127), Nnh(id:474), T.Saito(id:64009), Eskimbot(id:29676), CommonsDelinker(id:84593), 海那(id:69795), Greenland4(id:114494), Idea(id:35707), Carpkazu(id:27566), Gombe(id:27), 相川　優作(id:29754), 思兼(id:116425), 神祇官(id:99217), Bandalgom(id:31841), Snow steed(id:9428), Loveless(id:129239), Metronome(id:81545), Tsubame-ex(id:53988), Bankokuya(id:91191), Japanese Boy(id:96234), Mikomaid(id:56139), 翰林硯士(id:99377), Toroia(id:31889), Izayohi(id:13095), Kkkdc(id:32227), Keito771(id:67804), U3002(id:66126), Deepimpact(id:129352), 与左衛門(id:159462), しるふぃ(id:11247), マクガイア(id:33346), Jmacs(id:72704), 水野白楓(id:22811), Memosa(id:131221), Areare(id:119960), スーパーゴルフ(id:82367), Kafuka1964(id:105407), MegMilk(id:87329), Hhhhhhhh(id:143356), SuisuiBot(id:10165), Fromm(id:71291), MS472(id:58603), Alexbot(id:157199), Sakura2008(id:182339), 10cm(id:147838), Cpro(id:28341), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_665ececb8886524c3847170a5ee2d6be
+      translationID: tr_fabd26482f08bd7195edb5283ad015ab
 - sentence: "３角形のすべての角の和は１８０度に等しい。"
   translations:
     en: "The sum of all the angles in a triangle equals 180 degrees."

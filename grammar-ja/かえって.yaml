@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.399
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: かえって翌月、22名の廷臣が譴責処分を受けることとなった。
+  translations:
+    en: Instead, 22 retainers of the Imperial Court ended up being reprimanded the following month.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00700
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '24'
+      url: https://ja.wikipedia.org/w/index.php?curid=874161
+      publishedText: かえって翌月、22名の廷臣が譴責処分を受けることとなった。
+      publishedTextSHA256: ca1ed4a3f0244e5ebc71e773c1546c804e706dd0a2d3ece89326a4412d9ed279
+    translation:
+      language: en
+      sentenceID: '24'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Instead, 22 retainers of the Imperial Court ended up being reprimanded the following month.
+      publishedTextSHA256: c2d4ab1a035360fb12f56330ea0ed183e8a531e01aa2cc95360bcbf851cf2580
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00700.xml
+      sha256: bfa83a4ee3ae1b47f35dd3b09b1ef43b9ed4f680a365a3b52e35cf9a3620b0d5
+      title: 二条斉敬
+      pageID: '874161'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 DCyokohama(id:26779), トホホ川(id:50502), 伏儀(id:142093), TakuyaMurata(id:156), たね(id:10372), El bot de la dieta(id:181702), 氏名不詳者(id:133523), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=874161&action=history
+    attribution: 'copyright (c) 2010 DCyokohama(id:26779), トホホ川(id:50502), 伏儀(id:142093), TakuyaMurata(id:156), たね(id:10372), El bot de la dieta(id:181702), 氏名不詳者(id:133523), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8051f903d979e421d55a6aff225f9d23
+      translationID: tr_842c0628a44a89c2d5fc65aa277992e2
 - sentence: "安いと思って買ったのに、腐っていたのでかえって損をした。"
   translations:
     en: "I bought it thinking it was cheap, but it was rotten, so I ended up losing out."

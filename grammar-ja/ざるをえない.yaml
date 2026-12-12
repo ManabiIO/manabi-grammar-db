@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.823
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 彼らは展示物に対し素直に賛嘆し、そこに明治維新の成果を認めざるを得なかった。
+  translations:
+    en: They simply admired what was exhibited and had no choice but to recognize the achievements of the Meiji restoration.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01314
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=344023
+      publishedText: 彼らは展示物に対し素直に賛嘆し、そこに明治維新の成果を認めざるを得なかった。
+      publishedTextSHA256: c720aca4a8021cb9c448a14b0e09de90014312b8757af22efa1b6eed0a667081
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: They simply admired what was exhibited and had no choice but to recognize the achievements of the Meiji restoration.
+      publishedTextSHA256: 6ea23f7957d7956e400171bde97a7636147c022e2e7788dcb77fe5302aeefcf8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01314.xml
+      sha256: d2736d1fe7ffc0ea432fa3d02ded92427b322503e79300e82ae4aa9c995ce34c
+      title: 人類館事件
+      pageID: '344023'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HM_6372
+      copyright: copyright (c) 2010 Kurz(id:1601), 釣ちごちゅが(id:22605), Juqipedia(id:188816), 愛子(id:82637), カテゴリ整理専用(id:146185), 杉原からの手紙(id:69849), 0null0(id:582), 経済準学士(id:22656), Dokutou(id:14850), Tears for Asia(id:61412), Nonomura(id:72557), スミス16号(id:189050), Kamura tohru(id:314610), 村人A(id:70657), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=344023&action=history
+    attribution: 'copyright (c) 2010 Kurz(id:1601), 釣ちごちゅが(id:22605), Juqipedia(id:188816), 愛子(id:82637), カテゴリ整理専用(id:146185), 杉原からの手紙(id:69849), 0null0(id:582), 経済準学士(id:22656), Dokutou(id:14850), Tears for Asia(id:61412), Nonomura(id:72557), スミス16号(id:189050), Kamura tohru(id:314610), 村人A(id:70657), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4cc5798db58c4a2731223f39f108bc8b
+      translationID: tr_232e149fd922307c1f7858e6fa359d2b
 - sentence: "彼が嘘をついていると思わざるをえない。"
   translations:
     en: "I can't help suspecting that he is lying."

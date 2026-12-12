@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1112
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 複数の段が続き物の話を構成している場合もあれば、1段ごとに独立した話となっている場合もある。
+  translations:
+    en: At times, multiple chapters constitute a serialized story and at times, a single chapter tells an independent story.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00153
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '45'
+      url: https://ja.wikipedia.org/w/index.php?curid=83654
+      publishedText: 複数の段が続き物の話を構成している場合もあれば、1段ごとに独立した話となっている場合もある。
+      publishedTextSHA256: ab95f1100f3ae217e3a4553f8ac35a28a39346f9aa3ccadf970de92af1f7332b
+    translation:
+      language: en
+      sentenceID: '45'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: At times, multiple chapters constitute a serialized story and at times, a single chapter tells an independent story.
+      publishedTextSHA256: ab869b4fae3b709c81d06433e2fe84a584e347f63393060bfa0721a30b353359
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00153.xml
+      sha256: 1692d433a5c4ae03084bfb45eff954e4813a8f2d48740bda273fe5d527261d59
+      title: 伊勢物語
+      pageID: '83654'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id:71152), Yukawaguchi(id:247744), Charon(id:9162), Jazzy(id:3202), Aiko17(id:28386), Kiev(id:13022), Sshima(id:27978), Masyu(id:31065), Janus01(id:69663), さららゆら(id:12274), 名無し(id:7386), Shimoxx(id:9332), Avxz(id:123412), FlaBot(id:30804), Tiger aki(id:29320), Izayohi(id:13095), SK(id:64397), Transpassive(id:12204), Aney(id:10520), STBot(id:137943), PixelBot(id:166734), しまながし(id:90740), Aphaia(id:3132), NekoJaNekoJa(id:23311), Peachkiller(id:99202), 榎(id:91458), Carkuni(id:79281), VolkovBot(id:105371), 頭痛(id:201680), Corwin(id:973), Alexbot(id:157199), Fir(id:10210), Terotako(id:11853), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=83654&action=history
+    attribution: 'copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id:71152), Yukawaguchi(id:247744), Charon(id:9162), Jazzy(id:3202), Aiko17(id:28386), Kiev(id:13022), Sshima(id:27978), Masyu(id:31065), Janus01(id:69663), さららゆら(id:12274), 名無し(id:7386), Shimoxx(id:9332), Avxz(id:123412), FlaBot(id:30804), Tiger aki(id:29320), Izayohi(id:13095), SK(id:64397), Transpassive(id:12204), Aney(id:10520), STBot(id:137943), PixelBot(id:166734), しまながし(id:90740), Aphaia(id:3132), NekoJaNekoJa(id:23311), Peachkiller(id:99202), 榎(id:91458), Carkuni(id:79281), VolkovBot(id:105371), 頭痛(id:201680), Corwin(id:973), Alexbot(id:157199), Fir(id:10210), Terotako(id:11853), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fe0062086dafe74189338dbc60f1d255
+      translationID: tr_2cb87aa7b1029c0798c7adbff1f29f87
 - sentence: "良いこともあれば悪いこともあるのだ。"
   translations:
     en: "Where there's good, there's also bad."

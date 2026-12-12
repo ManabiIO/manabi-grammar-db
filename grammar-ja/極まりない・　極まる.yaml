@@ -4,6 +4,47 @@ examples: []
 alternativeForms:
 - 極まりない/　極まる
 exampleSentences:
+- sentence: これでは海洋に出たときに波で船が揺れ遠洋航海は危険極まりないものであった。
+  translations:
+    en: With these ships, it was quite dangerous to sail over oceans because they were easily swayed by the waves.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00278
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '31'
+      url: https://ja.wikipedia.org/w/index.php?curid=335465
+      publishedText: これでは海洋に出たときに波で船が揺れ遠洋航海は危険極まりないものであった。
+      publishedTextSHA256: d403f68199b23ce525d472194372790a02b458dd9c23248125b7c29b45bdfbf6
+    translation:
+      language: en
+      sentenceID: '31'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: With these ships, it was quite dangerous to sail over oceans because they were easily swayed by the waves.
+      publishedTextSHA256: 9ce35014a350c707323d99fec09bb22f5f3339b0e5120fd0d00ad0ebc7255104
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00278.xml
+      sha256: 69164941a7a22b8723479f39a4eb7c5ae33d3791379d13d1a51789c4cc30122e
+      title: 南蛮貿易
+      pageID: '335465'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 TT(id:46431), Los688(id:12316), HerculeBot(id:238004), AlleborgoBot(id:119729), けふこえて(id:17107), Straysheep(id:42448), Forestfarmer(id:59407), D.h(id:79056), HI(id:72996), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Ash Crow(id:26765), LaaknorBot(id:220851), Greenland4(id:114494), Toto-tarou(id:16648), Hamo73(id:99533), Carkuni(id:79281), SilvonenBot(id:190970), VolkovBot(id:105371), Gakuinryou(id:9665), Abc root(id:219803), Loveless(id:129239), スミス16号(id:189050), 人間学者(id:135122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=335465&action=history
+    attribution: 'copyright (c) 2010 TT(id:46431), Los688(id:12316), HerculeBot(id:238004), AlleborgoBot(id:119729), けふこえて(id:17107), Straysheep(id:42448), Forestfarmer(id:59407), D.h(id:79056), HI(id:72996), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Ash Crow(id:26765), LaaknorBot(id:220851), Greenland4(id:114494), Toto-tarou(id:16648), Hamo73(id:99533), Carkuni(id:79281), SilvonenBot(id:190970), VolkovBot(id:105371), Gakuinryou(id:9665), Abc root(id:219803), Loveless(id:129239), スミス16号(id:189050), 人間学者(id:135122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8ea90e76010b6014366b4f843fdb9aaf
+      translationID: tr_229e3c8950f4eb4910cefc5760848df1
 - sentence: "彼は貧乏極まりない。"
   translations:
     en: "He's as poor as can be."

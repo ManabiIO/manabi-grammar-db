@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1360
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 長歌が作られることがなくなるにつれて、和歌といえば短歌をさすようになった。
+  translations:
+    en: As choka (literally, long poems) lost popularity, tanka came to be representative of the waka form of poetry.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00208
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=301245
+      publishedText: 長歌が作られることがなくなるにつれて、和歌といえば短歌をさすようになった。
+      publishedTextSHA256: 41bb58057ad0ba3c34dc583e01ea47fff0b5441557a052dea1c7a6cf642da63f
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As choka (literally, long poems) lost popularity, tanka came to be representative of the waka form of poetry.
+      publishedTextSHA256: e1fda54d63902f417a00cc1b6614a23872dd9882438f47d4a445bb59f537824a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00208.xml
+      sha256: ae5693b97806b9a31516e618433ab9fc840e53229acf275e74d7d929a6ac6100
+      title: 短歌
+      pageID: '301245'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 BOTarate(id:185620), アイザール(id:133157), Eskimbot(id:29676), Ideal(id:236), おすぽん(id:16560), 春野秋葉(id:36725), Lupinoid(id:68), TXiKiBoT(id:107492), Yuichiokubo(id:88759), 秋の虹(id:18259), 矢刺幹人(id:10639), Geyogeyo(id:35444), さららゆら(id:12274), Hph.ppk(id:298575), カイの迷宮(id:72682), Nevylax(id:38464), Nickpon(id:43612), TY(id:1386), Sasara(id:28616), Point136(id:211299), 竹麦魚(id:11012), Kamocoara(id:30680), FlaBot(id:30804), Yamabig(id:21134), Raffles07tk(id:133137), Starbacks(id:1018), ArthurBot(id:265089), Dover202(id:203983), Ks8823(id:130146), 愛国の歌人(id:173428), Robbot(id:3063), Mkill(id:22697), かなべえコバトン(id:15491), VolkovBot(id:105371), YI9896(id:186957), YurikBot(id:18605), Thijssie!bot(id:111619), U.S.S.Momotaro(id:646), Lake-side(id:90252), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=301245&action=history
+    attribution: 'copyright (c) 2010 BOTarate(id:185620), アイザール(id:133157), Eskimbot(id:29676), Ideal(id:236), おすぽん(id:16560), 春野秋葉(id:36725), Lupinoid(id:68), TXiKiBoT(id:107492), Yuichiokubo(id:88759), 秋の虹(id:18259), 矢刺幹人(id:10639), Geyogeyo(id:35444), さららゆら(id:12274), Hph.ppk(id:298575), カイの迷宮(id:72682), Nevylax(id:38464), Nickpon(id:43612), TY(id:1386), Sasara(id:28616), Point136(id:211299), 竹麦魚(id:11012), Kamocoara(id:30680), FlaBot(id:30804), Yamabig(id:21134), Raffles07tk(id:133137), Starbacks(id:1018), ArthurBot(id:265089), Dover202(id:203983), Ks8823(id:130146), 愛国の歌人(id:173428), Robbot(id:3063), Mkill(id:22697), かなべえコバトン(id:15491), VolkovBot(id:105371), YI9896(id:186957), YurikBot(id:18605), Thijssie!bot(id:111619), U.S.S.Momotaro(id:646), Lake-side(id:90252), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a7e5d1a038aa679b61ba1880713d752e
+      translationID: tr_8eb2700c39dfeef07ed06a352f18c58b
 - sentence: "時が経つにつれて、悲しみは薄らぐ。"
   translations:
     en: "As time goes on, grief fades away."

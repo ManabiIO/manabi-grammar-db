@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1768
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: まるで幻のようなものです。
+  translations:
+    en: It is like a phantom.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00836
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=1401825
+      publishedText: まるで幻のようなものです。
+      publishedTextSHA256: f15410c93f1e32aee09818379a24618349fd2824c5c41b051f8682430e6600fb
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is like a phantom.
+      publishedTextSHA256: 997bb45839c18541f2792ad4ee6f8fd79e0f1efc699b26c48ee8271ce11b0c93
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00836.xml
+      sha256: 21edbf6e09bc95a5c0512f40b52a2b9d904041bf023422bb7d8db426f823b646
+      title: 白骨 (御文)
+      pageID: '1401825'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AK_4150
+      copyright: copyright (c) 2010 Kurz(id:1601), Resto1578(id:168692), MioUzaki(id:89034), アイザール(id:133157), 磯キリン(id:64770), Mishika(id:276), Klesha(id:203751), Namazu-tron(id:135120), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1401825&action=history
+    attribution: 'copyright (c) 2010 Kurz(id:1601), Resto1578(id:168692), MioUzaki(id:89034), アイザール(id:133157), 磯キリン(id:64770), Mishika(id:276), Klesha(id:203751), Namazu-tron(id:135120), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_816b3b1e47b81f0b4de5a72a48a4b242
+      translationID: tr_abe8b8e02073e351074052777c252eeb
 - sentence: "この子は大人のような口を利く。"
   translations:
     en: "This child talks like an adult."

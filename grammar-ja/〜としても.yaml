@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.410
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: 入浴許可を受けたとしても、長時間の入浴は避けた方が無難である。
+  translations:
+    en: Even if permitted to bathe, it is better to avoid prolonged bathing.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00268
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '219'
+      url: https://ja.wikipedia.org/w/index.php?curid=6771
+      publishedText: 入浴許可を受けたとしても、長時間の入浴は避けた方が無難である。
+      publishedTextSHA256: cf9d75e3bdb4f584e4e74f546ee439ca0d1b6bafe685f30a01ae34a40ae0e154
+    translation:
+      language: en
+      sentenceID: '219'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even if permitted to bathe, it is better to avoid prolonged bathing.
+      publishedTextSHA256: 5eedb53b05fa553fc46b29c2b1ad898b66a5314640f61420db4a999561e8db90
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00268.xml
+      sha256: 635cb444ae3dd9b1e0cd849e6d7b16a6e4b2fb15930ab32bcf2dd1b6b470e860
+      title: 温泉
+      pageID: '6771'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 月と太陽(id:16140), 東京特許許可局(id:7229), 鳥津 邦広(id:106355), Los688(id:12316), Urans(id:36426), Nnh(id:474), Poppy(id:6431), 0null0(id:582), 県(id:92510), 謫士(id:162591), Onsenjapan(id:243852), Mishika(id:276), Alex K(id:86829), Yogy(id:36183), Tmtm(id:14181), Opponent(id:720), たぬき(id:27723), 赤井彗星(id:18381), A-Taul(id:41790), 海獺(id:153448), IwaimBot(id:190695), Arisin(id:150204), Point136(id:211299), Bit(id:2197), 新幹線(id:57409), Ik1973(id:293582), Sinryow(id:4485), Gomi 53(id:231010), Hiroakita(id:25946), Hoge-(id:158), ロリ(id:613), Starbacks(id:1018), Oxhop(id:2551), 白石誠(id:147927), さなぢ(id:156608), Bergmann(id:85282), MizusumashiBot(id:180225), 秘湯発掘班 丸園半輔(id:146389), Emk(id:78926), NekoJaNekoJa(id:23311), Laurelin(id:37101), Eikuch(id:81786), Gussan01-cat(id:182813), Hyolee2(id:16439), ウッでやんす高橋(id:11540), TANUKI(id:28527), NDR(id:5500), Polaris(id:93099), 閑素(id:183305), MD242(id:11277), KISS(id:28504), Hatto(id:29246), Pippi(id:37264), Hachikou(id:10676), Mintleaf(id:2216), Dowpar(id:192231), Toto-tarou(id:16648), やきとり(id:126941), 浜松屋(id:294328), こうのいち(id:1215), Naru-W(id:17852), 嫦娥(id:81469), Take22(id:194025), An-chan(id:14590), Chobot(id:20846), Shiny green(id:79276), Aska27(id:9690), 赤鉛筆(id:2434), ざざむし(id:9415), Namazu-tron(id:135120), りょほう(id:334), マイタケ(id:106207), Bankokuya(id:91191), Izayohi(id:13095), 加藤義隆(id:177363), Goobee(id:287188), G(id:21), Hsst(id:63189), 江口磐世☆(id:168037), 欅(id:170341), Yanahan(id:2437), かば(id:162310), Carkuni(id:79281), 合意(id:183310), 水天堂(id:87261), Yuyu6212(id:70230), Miya(id:1881), Mochi(id:9489), Rislimric(id:54531), Fromm(id:71291), Tokorozawa22(id:111065), Baba(id:2635), 663highland(id:18755), YOSHI438(id:174755), Spica2001(id:293072), 編集仁王(id:208160), Miya.m(id:4662), 大石典子(id:108130), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=6771&action=history
+    attribution: 'copyright (c) 2010 月と太陽(id:16140), 東京特許許可局(id:7229), 鳥津 邦広(id:106355), Los688(id:12316), Urans(id:36426), Nnh(id:474), Poppy(id:6431), 0null0(id:582), 県(id:92510), 謫士(id:162591), Onsenjapan(id:243852), Mishika(id:276), Alex K(id:86829), Yogy(id:36183), Tmtm(id:14181), Opponent(id:720), たぬき(id:27723), 赤井彗星(id:18381), A-Taul(id:41790), 海獺(id:153448), IwaimBot(id:190695), Arisin(id:150204), Point136(id:211299), Bit(id:2197), 新幹線(id:57409), Ik1973(id:293582), Sinryow(id:4485), Gomi 53(id:231010), Hiroakita(id:25946), Hoge-(id:158), ロリ(id:613), Starbacks(id:1018), Oxhop(id:2551), 白石誠(id:147927), さなぢ(id:156608), Bergmann(id:85282), MizusumashiBot(id:180225), 秘湯発掘班 丸園半輔(id:146389), Emk(id:78926), NekoJaNekoJa(id:23311), Laurelin(id:37101), Eikuch(id:81786), Gussan01-cat(id:182813), Hyolee2(id:16439), ウッでやんす高橋(id:11540), TANUKI(id:28527), NDR(id:5500), Polaris(id:93099), 閑素(id:183305), MD242(id:11277), KISS(id:28504), Hatto(id:29246), Pippi(id:37264), Hachikou(id:10676), Mintleaf(id:2216), Dowpar(id:192231), Toto-tarou(id:16648), やきとり(id:126941), 浜松屋(id:294328), こうのいち(id:1215), Naru-W(id:17852), 嫦娥(id:81469), Take22(id:194025), An-chan(id:14590), Chobot(id:20846), Shiny green(id:79276), Aska27(id:9690), 赤鉛筆(id:2434), ざざむし(id:9415), Namazu-tron(id:135120), りょほう(id:334), マイタケ(id:106207), Bankokuya(id:91191), Izayohi(id:13095), 加藤義隆(id:177363), Goobee(id:287188), G(id:21), Hsst(id:63189), 江口磐世☆(id:168037), 欅(id:170341), Yanahan(id:2437), かば(id:162310), Carkuni(id:79281), 合意(id:183310), 水天堂(id:87261), Yuyu6212(id:70230), Miya(id:1881), Mochi(id:9489), Rislimric(id:54531), Fromm(id:71291), Tokorozawa22(id:111065), Baba(id:2635), 663highland(id:18755), YOSHI438(id:174755), Spica2001(id:293072), 編集仁王(id:208160), Miya.m(id:4662), 大石典子(id:108130), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_04951b871afca54ff273383516236c3c
+      translationID: tr_cc5b9e030078288f543717bb3dc06f48
 - sentence: "あなたが何を言ったとしても、私の気は変わらない。"
   translations:
     en: "No matter what you may say, I won't change my mind."

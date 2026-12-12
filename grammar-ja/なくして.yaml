@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1281
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 但し塔の内部には許可なくしては立ち入れない。
+  translations:
+    en: However, one cannot enter the tower without permission.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01517
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '294'
+      url: https://ja.wikipedia.org/w/index.php?curid=773294
+      publishedText: 但し塔の内部には許可なくしては立ち入れない。
+      publishedTextSHA256: 98dc4fe167bea10685a5fa9702eb1dc7285bbf94d19bc8fd8b6616dcd1017433
+    translation:
+      language: en
+      sentenceID: '294'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, one cannot enter the tower without permission.
+      publishedTextSHA256: 8d4ad42685dcd4741fba9a19f016c9183b4fcee8a74b0e3fb9096d0535f92696
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01517.xml
+      sha256: 1642a4f4ce03e1d988f11816784f0274bf07fac31be82eb5359e46144e7dc170
+      title: 義和団の乱
+      pageID: '773294'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RK_4723
+      copyright: copyright (c) 2010 Locust-of-abaddon(id:221039), Hatabon(id:146971), JAnDbot(id:66507), Straysheep(id:42448), てら1971(id:131768), Kawai(id:5634), SPz(id:90404), CommonsDelinker(id:84593), Udon-ya(id:48431), Dobata2008(id:253774), ベム・ウーゴ(id:198047), HqB774PW0(id:311341), Greenland4(id:114494), OKBot(id:143139), Nakaoka7675(id:39645), Uraios(id:72687), WP(id:128638), 氷鷺(id:73707), AlnoktaBOT(id:135808), Gakuinryou(id:9665), 曾禰越後守(id:183605), Prism11 VYB05736(id:171949), Dokutou(id:14850), IwaimBot(id:190695), 競馬王(id:94444), Miyazakimango(id:259972), Loveless(id:129239), Kanoe(id:17203), Onverwacht(id:97976), Point136(id:211299), Nopira(id:29335), Heiligesreich(id:130967), Izayohi(id:13095), FANSTARbot(id:86806), いろはにほへと(id:89648), Sweeper tamonten(id:183520), YonaBot(id:125006), Chi-Ham(id:143515), Tears for Asia(id:61412), 水野白楓(id:22811), STBot(id:137943), Areare(id:119960), Cave cattum(id:41235), BOT-Superzerocool(id:65015), Aboshi(id:9318), Kiyok(id:76023), かぼ(id:79147), Yonoemon(id:55450), Kaba(id:17904), Reishiki-sen(id:131710), VolkovBot(id:105371), Chlewbot(id:33904), 蔭人(id:80171), Machine gun(id:16921), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=773294&action=history
+    attribution: 'copyright (c) 2010 Locust-of-abaddon(id:221039), Hatabon(id:146971), JAnDbot(id:66507), Straysheep(id:42448), てら1971(id:131768), Kawai(id:5634), SPz(id:90404), CommonsDelinker(id:84593), Udon-ya(id:48431), Dobata2008(id:253774), ベム・ウーゴ(id:198047), HqB774PW0(id:311341), Greenland4(id:114494), OKBot(id:143139), Nakaoka7675(id:39645), Uraios(id:72687), WP(id:128638), 氷鷺(id:73707), AlnoktaBOT(id:135808), Gakuinryou(id:9665), 曾禰越後守(id:183605), Prism11 VYB05736(id:171949), Dokutou(id:14850), IwaimBot(id:190695), 競馬王(id:94444), Miyazakimango(id:259972), Loveless(id:129239), Kanoe(id:17203), Onverwacht(id:97976), Point136(id:211299), Nopira(id:29335), Heiligesreich(id:130967), Izayohi(id:13095), FANSTARbot(id:86806), いろはにほへと(id:89648), Sweeper tamonten(id:183520), YonaBot(id:125006), Chi-Ham(id:143515), Tears for Asia(id:61412), 水野白楓(id:22811), STBot(id:137943), Areare(id:119960), Cave cattum(id:41235), BOT-Superzerocool(id:65015), Aboshi(id:9318), Kiyok(id:76023), かぼ(id:79147), Yonoemon(id:55450), Kaba(id:17904), Reishiki-sen(id:131710), VolkovBot(id:105371), Chlewbot(id:33904), 蔭人(id:80171), Machine gun(id:16921), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a594f7935668da7720c75a8d5e3f1bf4
+      translationID: tr_fb974defcec2f0509a7ed4ce4dd343b7
 - sentence: "いまだかつて偉大なもので熱烈な精神なくして成し遂げられたものは何もない。"
   translations:
     en: "Nothing great was ever achieved without enthusiasm."
