@@ -38,13 +38,19 @@ function checkAnnotation(key, link, origin, targets) {
     }
 }
 
+export function validCommentLink(link, origin) {
+    return typeof link?.credits === 'string' && !!link.credits.trim() &&
+        Number.isSafeInteger(link.commentPosition) && link.commentPosition >= 0 &&
+        Number.isSafeInteger(link.position) && link.position >= 0 &&
+        typeof link.targetPageURL === 'string' && jgramPage.test(link.targetPageURL) &&
+        new URL(link.targetPageURL).searchParams.get('tagE') === link.targetLabel &&
+        link.targetLabel !== origin.label && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]/.test(link.targetLabel + link.credits);
+}
+
 function checkComment(key, link, origin, targets) {
-    if (!link.credits?.trim() || !Number.isSafeInteger(link.commentPosition) || link.commentPosition < 0 ||
-        !Number.isSafeInteger(link.position) || link.position < 0 ||
+    if (!validCommentLink(link, origin) ||
         key !== [link.originReferenceID, link.kind, link.commentPosition, link.position].join('/') ||
-        !jgramPage.test(link.targetPageURL) || new URL(link.targetPageURL).searchParams.get('tagE') !== link.targetLabel ||
-        link.targetLabel === origin.label || targets.length > 1 ||
-        !validDestination(link, origin, targets)) {
+        targets.length > 1 || !validDestination(link, origin, targets)) {
         throw new Error('Invalid JGram discussion reference: ' + key);
     }
 }

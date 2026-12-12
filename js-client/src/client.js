@@ -1,3 +1,4 @@
+import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
 export { ManabiJmdictLexiconClient } from './lexicon.js';
@@ -275,12 +276,20 @@ export class ManabiGrammarDbClient {
             const direct = matches(capture.currentBinding);
             const relationships = capture.relationships.filter(link => matches(link.targetBinding));
             const noteLinks = capture.noteLinks.filter(link => matches(link.targetBinding));
-            if (direct || relationships.length || noteLinks.length) {
+            const comments = capture.commentLinks;
+            if (comments !== undefined && (!Array.isArray(comments) ||
+                comments.some(link => !validCommentLink(link, capture)))) {
+                throw new Error('Invalid JGram discussion reference');
+            }
+            const commentLinks = comments?.filter(link => matches(link.targetBinding));
+            if (direct || relationships.length || noteLinks.length || commentLinks?.length) {
                 if ((direct && capture.sourceEntryID !== capture.currentBinding.entryID) ||
                     capture.notes.some(note => !note.credits?.trim() || !note.text?.trim())) {
                     throw new Error('Uncredited or mismatched JGram capture');
                 }
-                result.push({ source, capture, direct, relationships, noteLinks });
+                const hit = { source, capture, direct, relationships, noteLinks };
+                if (commentLinks) hit.commentLinks = commentLinks;
+                result.push(hit);
             }
         }
         return result;

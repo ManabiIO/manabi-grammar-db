@@ -68,6 +68,23 @@ describe('directed JGram relationship graph', () => {
         expect(hit.direct).toBe(false);
         expect(hit.relationships).toEqual([capture.relationships[0]]);
         expect(hit.noteLinks).toHaveLength(2);
+        expect(hit).not.toHaveProperty('commentLinks');
+        const mention = {
+            commentPosition: 3, position: 2, targetBinding: binding, targetLabel: 'two words',
+            targetPageURL: 'http://jgram.org/pages/viewOne.php?tagE=two+words', credits: 'contributor',
+        };
+        const discussion = { ...capture, label: 'group', relationships: [], noteLinks: [],
+            commentLinks: [mention, { ...mention, position: 3, targetBinding: null }] };
+        const read = () => client.getJGramHistory(ruleID, { ...catalog, captures: [discussion] });
+        expect(read()).toEqual([{ source, capture: discussion, direct: false,
+            relationships: [], noteLinks: [], commentLinks: [mention] }]);
+        for (const value of [null, {}, [{ ...mention, credits: '' }], [{ ...mention, targetLabel: 'other' }],
+            [{ ...mention, commentPosition: -1 }], [{ ...mention, targetPageURL: 'https://example.org' }]]) {
+            discussion.commentLinks = value;
+            expect(read).toThrow(/discussion reference/);
+        }
+        discussion.commentLinks = [{ ...mention, targetBinding: { ...binding, ruleVersion: 0 } }];
+        expect(read).toThrow(/Stale/);
         expect(hit.source).toEqual(source);
         expect(client.getJGramHistory('missing', catalog)).toEqual([]);
         const dated = {

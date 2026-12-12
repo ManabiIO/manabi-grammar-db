@@ -424,10 +424,12 @@ def build_history(path, root=ROOT, *, include_comment_links=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
+    parser.add_argument("--include-comment-links", action="store_true",
+                        help="include credited cross-page mentions without the discussion text")
     parser.add_argument("--output", type=Path, required=True, help="new JSON output path")
     args = parser.parse_args()
     try:
-        write_catalog(args.output, build_history(args.archive))
+        write_catalog(args.output, build_history(args.archive, include_comment_links=args.include_comment_links))
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.error(str(error))
 

@@ -64,6 +64,30 @@ for (const entry of ninjal.entries) {
     }
 }
 
+const withComments = history.captures.some(c => c.commentLinks !== undefined);
+const historyFields = ['relationships', 'noteLinks'];
+if (withComments) historyFields.push('commentLinks');
+const expectedHistory = new Map([...rules.keys()].map(id => [id, new Map()]));
+for (const capture of history.captures) {
+    function hit(binding) {
+        const hits = expectedHistory.get(binding.ruleID);
+        assert.ok(hits, 'Unknown historical lesson ' + binding.ruleID);
+        if (!hits.has(capture)) hits.set(capture, Object.fromEntries(historyFields.map(field => [field, []])));
+        return hits.get(capture);
+    }
+    if (capture.currentBinding) hit(capture.currentBinding);
+    for (const field of historyFields) {
+        assert.ok(Array.isArray(capture[field]), 'Missing historical ' + field);
+        for (const link of capture[field]) {
+            if (link.targetBinding) hit(link.targetBinding)[field].push(link);
+        }
+    }
+}
+if (withComments) {
+    counts.commentMentions = history.captures.reduce((sum, c) => sum + c.commentLinks.length, 0);
+    counts.incomingCommentMentions = 0;
+}
+
 if (graph !== undefined) {
     assert.equal(Object.keys(graph.rules).length, rules.size, 'Unexpected graph size');
     assert.deepEqual(graph.sources.ninjal, ninjal.source, 'Graph NINJAL release');
@@ -80,6 +104,14 @@ if (graph !== undefined) {
             }
         }
     }
+    for (const link of jgram.relatedEntries) {
+        const key = [link.originReferenceID, 'related', link.position].join('/');
+        assert.deepEqual(graph.positions[key], {
+            sourceID: 'takoboto', originReferenceID: link.originReferenceID,
+            kind: 'related', position: link.position, targetReferenceIDs: [link.targetReferenceID],
+        }, key);
+    }
+    let expectedPositions = counts.comparisons + jgram.relatedEntries.length;
     // Reconstruct both indexes, including repeated positions but only one
     // incoming entry per lesson when several senses land on that lesson.
     const indexes = new Map([...rules.keys()].map(id => [id, { incoming: [], outgoing: [] }]));
@@ -112,7 +144,28 @@ if (graph !== undefined) {
             for (const field of ['sourceURL', 'archiveURL', 'credits', 'collection', 'bindingEvidence']) {
                 assert.deepEqual(reference[field], capture[field], origin + ' ' + field);
             }
+            for (const field of ['omittedNoteLinkCount', 'omittedCommentLinkCount', 'samePageCommentLinkCount']) {
+                assert.equal(reference[field], capture[field], origin + ' ' + field + ' (match history and graph options)');
+            }
+            for (const [field, kind, scope] of [
+                ['noteLinks', 'note-link', 'notePosition'], ['commentLinks', 'comment-link', 'commentPosition'],
+            ]) {
+                for (const link of capture[field] ?? []) {
+                    const key = [origin, kind, link[scope], link.position].join('/');
+                    const expected = {
+                        sourceID: archive.id, originReferenceID: origin, kind, position: link.position,
+                        targetLabel: link.targetLabel, targetCaptureKey: link.targetCaptureKey, credits: link.credits,
+                        targetReferenceIDs: link.targetCaptureKey ? ['jgram-wayback:' + link.targetCaptureKey] :
+                            link.targetBinding ? [link.targetBinding.referenceID] : [],
+                        [scope]: link[scope],
+                    };
+                    if (kind === 'comment-link') expected.targetPageURL = link.targetPageURL;
+                    assert.deepEqual(graph.positions[key], expected, key);
+                    expectedPositions++;
+                }
+            }
             for (const link of capture.relationships) {
+                expectedPositions++;
                 const key = origin + '/archived-related/' + link.position;
                 const position = graph.positions[key];
                 const ids = selected[capture.captureKey + '/' + link.position];
@@ -129,6 +182,7 @@ if (graph !== undefined) {
     } else {
         assert.equal(counts.annotationPositions, 0, 'Historical annotations without archive');
     }
+    assert.equal(counts.graphPositions, expectedPositions, 'Unexpected graph positions');
 }
 
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
@@ -188,7 +242,18 @@ try {
             }[source.id === 'jawiktionary' ? 'wiktionary' : source.id];
             for (const key of fields) assert.deepEqual(entry[key], ref[key], entry.referenceID + ' ' + key);
         }
-        counts.directCaptures += client.getJGramHistory(ruleID, history).filter(h => h.direct).length;
+        const hits = client.getJGramHistory(ruleID, history);
+        const expectedHits = expectedHistory.get(ruleID);
+        assert.deepEqual(hits.map(h => h.capture.captureKey), [...expectedHits.keys()].map(c => c.captureKey), ruleID);
+        for (const hit of hits) {
+            assert.equal(hit.source, history.source);
+            assert.equal(hit.direct, hit.capture.currentBinding?.ruleID === ruleID);
+            for (const field of historyFields) {
+                assert.deepEqual(hit[field], expectedHits.get(hit.capture)[field], ruleID + ' ' + field);
+            }
+            if (withComments) counts.incomingCommentMentions += hit.commentLinks.length;
+            if (hit.direct) counts.directCaptures++;
+        }
         counts.placements += results.length;
         counts.rules++;
     }
