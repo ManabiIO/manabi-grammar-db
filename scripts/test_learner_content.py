@@ -138,6 +138,16 @@ class LearnerContentTests(unittest.TestCase):
         self.assertEqual(summary["relationshipPositions"], 2)
         self.assertEqual([(p["variant"], p["outgoingTargets"]) for p in points], [(1, 1), (2, 0)])
 
+    def test_reviewed_variant_slot_requires_both_literals_in_one_expression(self):
+        from content import illustrates_form
+        form = "甲〜乙"
+        self.assertTrue(illustrates_form("甲あ乙", form))
+        self.assertTrue(illustrates_form("甲片々乙", form))
+        for text in ("甲乙", "乙あ甲", "甲あ。乙", "甲 あ乙", "甲〜乙", "甲あ", "あ乙"):
+            self.assertFalse(illustrates_form(text, form))
+        for bad in ("〜乙", "甲〜", "甲〜〜乙", ".〜乙"):
+            self.assertFalse(illustrates_form("甲あ乙", bad))
+
     def test_variant_examples_need_literal_form_and_guides_from_the_same_rule(self):
         row = next(r for r in collect_public_rows() if r[3]["ruleID"] == "grammar.ja.source.takoboto.1792")
         summary, points = coverage([row], [])

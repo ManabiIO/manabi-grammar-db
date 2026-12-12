@@ -431,6 +431,17 @@ def collect_rows(root=ROOT, registry=None):
     return rows
 
 
+def illustrates_form(sentence, form):
+    """Check reviewed surface evidence, including one internal slot in a Japanese construction."""
+    if "〜" not in form:
+        return form in sentence
+    left, _, right = form.partition("〜")
+    if not left or not right or "〜" in right:
+        return False
+    # A slot must stay inside one Japanese expression, never across punctuation or a space.
+    return re.search(re.escape(left) + r"[ぁ-ゖァ-ヺー一-鿿々]+" + re.escape(right), sentence) is not None
+
+
 def validate_source_content(rows):
     """Apply the publishing policy separately from the historical interchange schema."""
     for _, _, _, data in rows:
@@ -453,7 +464,7 @@ def validate_source_content(rows):
             if variant is not None:
                 form = variant["form"]
                 guides = {g["url"] for section in data["info"].values() for g in section.get("Guides", ())}
-                if (form not in data.get("alternativeForms", ()) or form not in example["sentence"]
+                if (form not in data.get("alternativeForms", ()) or not illustrates_form(example["sentence"], form)
                         or not variant["guideURLs"] or not set(variant["guideURLs"]) <= guides):
                     raise ValueError(f"{prefix}: expected a documented alternative form in this example and its guides")
             provenance = example.get("provenance", {})
