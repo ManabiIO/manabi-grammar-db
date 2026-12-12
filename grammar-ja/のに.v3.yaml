@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1593
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "君も一緒に来ればよかったのに。"
+  translations:
+    en: "I wish you could have come with me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "176803"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/176803
+      publishedText: "君も一緒に来ればよかったのに。"
+      publishedTextSHA256: 5dfc0e8858ed67650ab7f13929f177b0f8f51bcbee627ac0c51a47f86a818acd
+    translation:
+      language: en
+      sentenceID: "237658"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/237658
+      publishedText: "I wish you could have come with me."
+      publishedTextSHA256: 3e5ad558fc9d58d43b1f9ca7774ac6e5ba51e5db01199537c3f66a6d33b7f13b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000181.jsonl"
+      line: 43
+      occurrenceID: sent_a0a5aaec2cbee6e29987000ea22900e8
+      translationID: tr_ccc9969cf65654c6781e8569789cbfc3

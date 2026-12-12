@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1259
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "この映画は小説をもとにしている。"
+  translations:
+    en: "This film is an adaptation of a novel."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "222913"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/222913
+      publishedText: "この映画は小説をもとにしている。"
+      publishedTextSHA256: 7b6d60f09810208136843ac7d91e0ed711f8b2c4c49619ba5298ae7807710cfb
+    translation:
+      language: en
+      sentenceID: "60243"
+      currentOwner: "Shiawase"
+      url: https://tatoeba.org/en/sentences/show/60243
+      publishedText: "This film is an adaptation of a novel."
+      publishedTextSHA256: b4789df809a63e76007454071e1534bf6ac7b531a742b86ce07cc20ae443b987
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000267.jsonl"
+      line: 460
+      occurrenceID: sent_eccea0912a45f162aec224497f62ce80
+      translationID: tr_32ecd2047a877e2cfd85f76fa7bbb71a

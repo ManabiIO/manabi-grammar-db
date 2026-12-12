@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.994
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "どうもおなかの具合がよくない。"
+  translations:
+    en: "Something seems to be wrong with my stomach."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201198"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/201198
+      publishedText: "どうもおなかの具合がよくない。"
+      publishedTextSHA256: 1a544dffa6e2c121adce66fe976f504b41df0b33b72372a0a7f2428520029f74
+    translation:
+      language: en
+      sentenceID: "38406"
+      currentOwner: "zumley"
+      url: https://tatoeba.org/en/sentences/show/38406
+      publishedText: "Something seems to be wrong with my stomach."
+      publishedTextSHA256: 81d21dd462656f77775bf2e5f575480552c2beb3583d78ecac651faf8b3c6b47
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 155
+      occurrenceID: sent_96e48dfb18fb01c60553ea93b5cdd6a9
+      translationID: tr_f888d2fa7f29583e6c96381cf64fb2a5

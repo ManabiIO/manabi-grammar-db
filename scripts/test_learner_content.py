@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from content import collect_rows, collect_public_rows, parse_markdown_sections, validate_source_content
+from content import example_digest, collect_rows, collect_public_rows, parse_markdown_sections, validate_source_content
 from create_stub_entry import build_markdown_stub
 
 
@@ -97,10 +97,25 @@ class LearnerContentTests(unittest.TestCase):
             self.assertEqual(pair["provenance"]["translation"]["sentenceID"], en_id)
             self.assertEqual(pair["translations"]["en"], pair["provenance"]["translation"]["publishedText"])
 
+    def test_verified_example_digest_tracks_writing_credits_and_sense(self):
+        row = next(row for row in collect_public_rows() if row[3].get("exampleSentences"))
+        before = example_digest([row])
+        for change in (
+            lambda d: d.update(ruleVersion=9999),
+            lambda d: d["exampleSentences"][0]["translations"].update(en="changed"),
+            lambda d: d["exampleSentences"][0]["provenance"]["original"].update(currentOwner="other"),
+        ):
+            item = copy.deepcopy(row)
+            change(item[3])
+            self.assertNotEqual(example_digest([item]), before)
+
     def test_source_policy_applies_even_when_an_inline_claim_has_a_citation(self):
         row = next(r for r in collect_public_rows() if r[3]["ruleID"] == "grammar.ja.ga.subject")
         for change, message in [
             (lambda d: d["info"].update({"ja": {"Meaning": "[text](https://example.org/)"}}), "inline Meaning"),
+            (lambda d: d["info"]["en"]["Guides"][0].update(description="added gloss"), "description"),
+            (lambda d: d["info"].update({"fr": {}}), "English or Japanese"),
+            (lambda d: d.update(levelLabel="N2"), "attributed levels"),
             (lambda d: d.update(examples=["https://example.org/#text=foo"]), "legacy"),
             (lambda d: d["exampleSentences"][0].pop("provenance"), "Sentence DB"),
             (lambda d: d["exampleSentences"][0].pop("translationOrigin"), "translationOrigin"),

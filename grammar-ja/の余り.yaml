@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1369
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "その映画を見て彼女は感動のあまり涙を流した。"
+  translations:
+    en: "The movie moved her to tears."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "212229"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/212229
+      publishedText: "その映画を見て彼女は感動のあまり涙を流した。"
+      publishedTextSHA256: 8abd5d32e8dcec4801546ad818b0bcdaee1d8971dec024537e5d7a0fd19c12cc
+    translation:
+      language: en
+      sentenceID: "49509"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/49509
+      publishedText: "The movie moved her to tears."
+      publishedTextSHA256: 4ed1af7b3f61c77755bcc7d329f277b6d52032e1bb2a89ceb459143823af63d9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000246.jsonl"
+      line: 471
+      occurrenceID: sent_0c0aa008844aa222c8f9ccf70abbe010
+      translationID: tr_881fee92003c18161a83686fdf73ad7e
+- sentence: "私は空腹のあまり口もきけなかった。"
+  translations:
+    en: "I was too hungry to speak."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "157525"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/157525
+      publishedText: "私は空腹のあまり口もきけなかった。"
+      publishedTextSHA256: 9bf4ec8751c718025f892b79bdf9c579d58506d40b0114be71e444250ccc4e96
+    translation:
+      language: en
+      sentenceID: "257006"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/257006
+      publishedText: "I was too hungry to speak."
+      publishedTextSHA256: 76233e8b8e37ac4bc1213216d1213347466f56c712f62d109ed2e57e49f9e9fd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000143.jsonl"
+      line: 283
+      occurrenceID: sent_b1a31ebacfc0ab6011d3df78d452c742
+      translationID: tr_7a87d35b1f1d0a2aa9a00a98ca4ff5f2

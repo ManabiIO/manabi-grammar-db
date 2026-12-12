@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.721
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "人をだましてはいけないけど、自分をだましてはもっといけないのです。"
+  translations:
+    en: "It's wrong to deceive people, but worse to deceive yourself."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "465082"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/465082
+      publishedText: "人をだましてはいけないけど、自分をだましてはもっといけないのです。"
+      publishedTextSHA256: ca82274207def80199da90784cca0308a43e0cb9b6437a943e479c3d7bbbd4c3
+    translation:
+      language: en
+      sentenceID: "465084"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/465084
+      publishedText: "It's wrong to deceive people, but worse to deceive yourself."
+      publishedTextSHA256: a30743670a767d3dee0ffebcf303017a2bfb833b0da1554c4bd162e4f81b1db6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000298.jsonl"
+      line: 470
+      occurrenceID: sent_73506ab0002e7f17c80c7f927d15977a
+      translationID: tr_d4b2a725d3c740bcf1b2596a0646e9bc

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1320
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "迷信というのは、偶然はただの偶然なのだと、人間が理解できないことから生じる。"
+  translations:
+    en: "Superstitions derive from the inability of men to acknowledge that coincidences are merely coincidences."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "935417"
+      currentOwner: "thyc244"
+      url: https://tatoeba.org/en/sentences/show/935417
+      publishedText: "迷信というのは、偶然はただの偶然なのだと、人間が理解できないことから生じる。"
+      publishedTextSHA256: 6e7b91835a6490a7996c92ea5e76e60cdd5a5667130a7ed0d801150b2e27c63e
+    translation:
+      language: en
+      sentenceID: "714931"
+      currentOwner: "Scott"
+      url: https://tatoeba.org/en/sentences/show/714931
+      publishedText: "Superstitions derive from the inability of men to acknowledge that coincidences are merely coincidences."
+      publishedTextSHA256: 76faf41a01142c4022c91353db72c3d6f252b8f4da98168960ca2d96871b35d6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000305.jsonl"
+      line: 359
+      occurrenceID: sent_9716b1f4f3579d17a577211c5b1c206f
+      translationID: tr_92789f2318a65fe1df268e845928475d

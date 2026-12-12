@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1771
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "彼の言う事なら何でも信じるよ。"
+  translations:
+    en: "I believe whatever he says."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "153944"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/153944
+      publishedText: "彼の言う事なら何でも信じるよ。"
+      publishedTextSHA256: e58cc11808e6139339bbd1335a47fbcc515c92ae322d53270dde333c2447d320
+    translation:
+      language: en
+      sentenceID: "260599"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/260599
+      publishedText: "I believe whatever he says."
+      publishedTextSHA256: d46d1156191be34daa3ece6e5e5e5a91234405cde1bc47360af66f63bf2c813c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000136.jsonl"
+      line: 291
+      occurrenceID: sent_169e9ec9b5c8f12a4e130e47205d1a85
+      translationID: tr_d0e92100e981960abf454c2e5c2f5407

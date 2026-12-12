@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.778
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "彼は商用でよく外国へ出かける。"
+  translations:
+    en: "He often goes abroad on business."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "104180"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/104180
+      publishedText: "彼は商用でよく外国へ出かける。"
+      publishedTextSHA256: c25b19868ff88b8a3d267b2241ac2a53b73494d6bb23af5285413a424798e48b
+    translation:
+      language: en
+      sentenceID: "299511"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/299511
+      publishedText: "He often goes abroad on business."
+      publishedTextSHA256: 9010298cedca86089fe18f7fe4f1251b0a7ac6129507209227bcd4fc7ab49353
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000060.jsonl"
+      line: 278
+      occurrenceID: sent_b16cf2916d0ccc93282ef4803bec484e
+      translationID: tr_7c5c19c28ff828b472d1df5552e36432

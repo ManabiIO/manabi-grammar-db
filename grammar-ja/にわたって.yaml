@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.518
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "インドは長年にわたって英国に支配されていた。"
+  translations:
+    en: "India was governed by Great Britain for many years."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "228366"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/228366
+      publishedText: "インドは長年にわたって英国に支配されていた。"
+      publishedTextSHA256: 5fdc00bfe3b48baa75730e462d1dd96006f1fda433955e577ca00297ad196bc7
+    translation:
+      language: en
+      sentenceID: "65722"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/65722
+      publishedText: "India was governed by Great Britain for many years."
+      publishedTextSHA256: 63e7b4d1c6658957b81bc370db33de49bfe79b9d74578f8031c11ca5aea304cc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000278.jsonl"
+      line: 280
+      occurrenceID: sent_e7784b4123bc5e4cf5ae03e47ff2d367
+      translationID: tr_02c47c4e355d900597d7d7a982b2940c

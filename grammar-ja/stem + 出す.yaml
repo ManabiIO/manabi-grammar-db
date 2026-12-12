@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1662
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "雨がぱらぱら降り出しました。"
+  translations:
+    en: "It began to sprinkle."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "189839"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/189839
+      publishedText: "雨がぱらぱら降り出しました。"
+      publishedTextSHA256: 616efee14423288154c4acd0b4e45c533ce32092bc12681b39ea16e41693aeee
+    translation:
+      language: en
+      sentenceID: "26995"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/26995
+      publishedText: "It began to sprinkle."
+      publishedTextSHA256: d89a20b9693de8cd7eb6eb85119962ff66bed264455f8290412d0a4582045027
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000203.jsonl"
+      line: 93
+      occurrenceID: sent_deb99e633deb6ad0c7b89581dc6c3db5
+      translationID: tr_60f08e2c835cde6ac906eaf113d02f4b

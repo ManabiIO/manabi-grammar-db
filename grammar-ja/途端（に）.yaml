@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.543
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "家に着いたとたん嵐になった。"
+  translations:
+    en: "I had barely got home when the storm broke."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "187075"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/187075
+      publishedText: "家に着いたとたん嵐になった。"
+      publishedTextSHA256: ba0f4cc290da3fe2a5882863e85bb9c6bca15faad5a0ccd9f0c0fd3254b09a92
+    translation:
+      language: en
+      sentenceID: "24212"
+      currentOwner: "AMIKEMA"
+      url: https://tatoeba.org/en/sentences/show/24212
+      publishedText: "I had barely got home when the storm broke."
+      publishedTextSHA256: a5b78ed9ab3be06fb869bad868e87224e25962cda48c851f25d9f587bd0d3349
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000197.jsonl"
+      line: 393
+      occurrenceID: sent_60ce6615b8979196153754d46476e1ba
+      translationID: tr_a98b0ffd5298571d3fb027fb701d6c01
+- sentence: "家を出たとたんに大雨が降り出した。"
+  translations:
+    en: "I had hardly left home when it began to rain heavily."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "186986"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/186986
+      publishedText: "家を出たとたんに大雨が降り出した。"
+      publishedTextSHA256: 492589fcfddc1b61b0a6cab28a4bf45e476d92bf91ffe41d9408bebe5d7943b6
+    translation:
+      language: en
+      sentenceID: "24123"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/24123
+      publishedText: "I had hardly left home when it began to rain heavily."
+      publishedTextSHA256: 711d776ad4d3f2cd3407808e9da12c28849ecd7eac68e793ac7f8049cf8a8a0a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000197.jsonl"
+      line: 308
+      occurrenceID: sent_8a35908cabd451a2b4d58d6f4781ffb0
+      translationID: tr_56daa1f33ea48c3dc9ad559b1ee12174

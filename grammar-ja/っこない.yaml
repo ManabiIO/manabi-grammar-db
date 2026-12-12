@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.681
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "将来何が起こるかなんて、誰にもわかりっこないんだ。"
+  translations:
+    en: "What will happen in the future, no one can tell."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "147064"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/147064
+      publishedText: "将来何が起こるかなんて、誰にもわかりっこないんだ。"
+      publishedTextSHA256: a3e24ebe92b2a1f789ddaa14992e84ea8cd2b8e1000f49213e67b8b2dc57a16f
+    translation:
+      language: en
+      sentenceID: "267497"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/267497
+      publishedText: "What will happen in the future, no one can tell."
+      publishedTextSHA256: 65191f1da077963f1604da97631f671f23cbe9fb356e2f06b0b14d6c9544f57f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000123.jsonl"
+      line: 85
+      occurrenceID: sent_7e4d8f210fd0a503582a32f8d566abb8
+      translationID: tr_5bce6ab4ad45c909204ad6e2efa3d147

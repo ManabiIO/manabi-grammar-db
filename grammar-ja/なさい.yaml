@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.658
 ruleVersion: 10
 examples: []
+exampleSentences:
+- sentence: "座りなさい。"
+  translations:
+    en: "Sit down."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "6935603"
+      currentOwner: "D0UG"
+      url: https://tatoeba.org/en/sentences/show/6935603
+      publishedText: "座りなさい。"
+      publishedTextSHA256: fc7dafca6cce7310626d6d38d5471b75ff5a192f398a6c670eea21b6d5734472
+    translation:
+      language: en
+      sentenceID: "1553397"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1553397
+      publishedText: "Sit down."
+      publishedTextSHA256: f011e43d7ebd7bc09e4c87af0ed830061f661889d34b75935e618319fa9d573a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000365.jsonl"
+      line: 63
+      occurrenceID: sent_83c7e4d9863599dc7eb948cfa7978e6b
+      translationID: tr_cadc97194cf0b08b40fccc97d5944f3d

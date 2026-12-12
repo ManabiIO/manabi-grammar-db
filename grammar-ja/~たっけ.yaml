@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1710
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "最後に会ったのはいつだったっけ？"
+  translations:
+    en: "When was the last time we met?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "894631"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/894631
+      publishedText: "最後に会ったのはいつだったっけ？"
+      publishedTextSHA256: bf0d23e4b9f8c54556857bafac06beb261bd7e9aab623b9df3eedb97c0a4cba9
+    translation:
+      language: en
+      sentenceID: "895128"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/895128
+      publishedText: "When was the last time we met?"
+      publishedTextSHA256: 5ab7983233c741b34c08bd4d5001bdc1fd9e37b7f1f2bc9705fcab7d28c17462
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000304.jsonl"
+      line: 496
+      occurrenceID: sent_671341d6af31d9b5ef054528af778759
+      translationID: tr_5ce005856af5106109389612fe9a46fc

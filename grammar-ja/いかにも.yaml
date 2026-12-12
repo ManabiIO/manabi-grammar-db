@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1092
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "遅れてやってくるのは、いかにも彼のやりそうなことだった。"
+  translations:
+    en: "It was typical of him to arrive late."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "126708"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/126708
+      publishedText: "遅れてやってくるのは、いかにも彼のやりそうなことだった。"
+      publishedTextSHA256: 0bd42a922192ae1fbac9cb829c902075a6a22041752af2d898db9cf096588d28
+    translation:
+      language: en
+      sentenceID: "277382"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/277382
+      publishedText: "It was typical of him to arrive late."
+      publishedTextSHA256: 2ab31294fa2d3bec588d65a5d96a291f3ed37f37e773dd5b0361c7d79f053c7c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000103.jsonl"
+      line: 368
+      occurrenceID: sent_38c7c7f2351366a7600f56e0f88ba5c7
+      translationID: tr_f1fdcfe1d4c78aa0352a6668497f7c3c

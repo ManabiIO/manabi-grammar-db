@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1537
 ruleVersion: 16
 examples: []
+exampleSentences:
+- sentence: "このイスは私には低すぎる。"
+  translations:
+    en: "This chair is too low for me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "223992"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/223992
+      publishedText: "このイスは私には低すぎる。"
+      publishedTextSHA256: aa851adfb8907a651d5af4435eb77e7069867b028102da94c08be27c3f6a0595
+    translation:
+      language: en
+      sentenceID: "61327"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/61327
+      publishedText: "This chair is too low for me."
+      publishedTextSHA256: e90eca1c55157f55b017fd2b8ab5d802f51554cb48dfe36bbdc8b000aa23627c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000270.jsonl"
+      line: 24
+      occurrenceID: sent_5d466554c7f22d4e2f4b4e9b4aaadaee
+      translationID: tr_f42d13e747f04360b61266b5eaa6aa65

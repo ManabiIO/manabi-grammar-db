@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1248
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "今日は日曜日なので学校は休みだ。"
+  translations:
+    en: "It being Sunday today, we have no school."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "171523"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/171523
+      publishedText: "今日は日曜日なので学校は休みだ。"
+      publishedTextSHA256: 6639c8b6e74e8c2800fd95ee13818356fb3d1b63df1e1a61c42f0d0aade76687
+    translation:
+      language: en
+      sentenceID: "242953"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/242953
+      publishedText: "It being Sunday today, we have no school."
+      publishedTextSHA256: ca06f0a30eabe2e23ca778659fda0b2f082e6e0e47c94474983001be82db2a70
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000170.jsonl"
+      line: 374
+      occurrenceID: sent_eb06b0a7428f1c69ec591c29c3cf86d6
+      translationID: tr_c8a53b0627ce52e127a7f4b7bfaf3aca

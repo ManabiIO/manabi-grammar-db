@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1502
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "私は引っ越してきたばかりです。"
+  translations:
+    en: "I just moved."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "158409"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/158409
+      publishedText: "私は引っ越してきたばかりです。"
+      publishedTextSHA256: 95fa21381bfc0c0a410e75958ebc4159836fc8d1e419c754f5142c9e4495bc8c
+    translation:
+      language: en
+      sentenceID: "256121"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/256121
+      publishedText: "I just moved."
+      publishedTextSHA256: d5078ef62a8b7ccd1c683e97ea865964cfc1b8a2814cca32be3569551cc6ff83
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000145.jsonl"
+      line: 141
+      occurrenceID: sent_7ef3060376dd0abe374bf0e1858d0cc9
+      translationID: tr_784fc2f50053ac95969d0811b522a8ba
+- sentence: "私はたった今帰ったばかりです。"
+  translations:
+    en: "I've only just come back."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "159565"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/159565
+      publishedText: "私はたった今帰ったばかりです。"
+      publishedTextSHA256: fedf5eea2e92528a2eb94be4298adc122a6dd85d2139f3d6b65ff2bc5710195d
+    translation:
+      language: en
+      sentenceID: "254958"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/254958
+      publishedText: "I've only just come back."
+      publishedTextSHA256: 36435dd3c46bf688e924692f4b1e02ef06296feb352287acf913ca8055d32c0b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000147.jsonl"
+      line: 271
+      occurrenceID: sent_3fa035d4ecb995fe4877565ac937496e
+      translationID: tr_3f824262d6c9bd7a25b6cd3fb3307775

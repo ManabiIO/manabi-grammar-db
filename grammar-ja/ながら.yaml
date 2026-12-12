@@ -1,3 +1,34 @@
 ruleID: grammar.ja.nagara.link
 ruleVersion: 17
 examples: []
+exampleSentences:
+- sentence: "私達は歩きながら歌を歌った。"
+  translations:
+    en: "We sang as we walked."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "151284"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/151284
+      publishedText: "私達は歩きながら歌を歌った。"
+      publishedTextSHA256: 57de5e068f4b14af2c1157dee1a73531452495856a9dbe52274d295a0f680e4a
+    translation:
+      language: en
+      sentenceID: "263272"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/263272
+      publishedText: "We sang as we walked."
+      publishedTextSHA256: 160a589ab4c777e4bab5159bb60510153d4239a4420b3db840e3437b819c0474
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000131.jsonl"
+      line: 199
+      occurrenceID: sent_6260866739626c8cbb480433768778fa
+      translationID: tr_cfe801ddedac043a51f694879f154558

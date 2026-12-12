@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.624
 ruleVersion: 13
 examples: []
+exampleSentences:
+- sentence: "名前を大文字で書いてください。"
+  translations:
+    en: "Write your name in capitals."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "80763"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/80763
+      publishedText: "名前を大文字で書いてください。"
+      publishedTextSHA256: 885fd8791cc8b33e64f0734ce21120ae4215384284a754bfffd56584a042f42b
+    translation:
+      language: en
+      sentenceID: "16886"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/16886
+      publishedText: "Write your name in capitals."
+      publishedTextSHA256: a94dca39183013a017347d101c7bc245f5bba2337cc0fd04707e7109e9002225
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000014.jsonl"
+      line: 270
+      occurrenceID: sent_4084f498771dd34b6d2a4422575d4ed5
+      translationID: tr_648e2960aecb657fd06f700be62d7203

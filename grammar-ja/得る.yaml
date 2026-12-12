@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.478
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "この建物に入るには当局の許可を得る必要がある。"
+  translations:
+    en: "It is necessary to obtain the sanction of the authorities to enter this building."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "222123"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/222123
+      publishedText: "この建物に入るには当局の許可を得る必要がある。"
+      publishedTextSHA256: e1205321f89c1fc3bbb85abc34f90d3d65eaac4faf4c27c6f15a2d9451ad7c88
+    translation:
+      language: en
+      sentenceID: "59448"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/59448
+      publishedText: "It is necessary to obtain the sanction of the authorities to enter this building."
+      publishedTextSHA256: 3330e71b1f90f9a18fc288079cd6c56e273fba038a63a31aafe361224dd100ee
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000266.jsonl"
+      line: 176
+      occurrenceID: sent_6f061786a59c30b7b19984f11c84e0a0
+      translationID: tr_4131782f6cfacfa9ed309aa7f23c4d1b

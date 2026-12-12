@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.516
 ruleVersion: 15
 examples: []
+exampleSentences:
+- sentence: "偉大な学者が必ずしも良い先生であるとは限らない。"
+  translations:
+    en: "A great scholar is not necessarily a good teacher."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "191134"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/191134
+      publishedText: "偉大な学者が必ずしも良い先生であるとは限らない。"
+      publishedTextSHA256: 68354d4d15460fa01fd48a39acdec513891c7f8110450acee8650025ea7b955f
+    translation:
+      language: en
+      sentenceID: "28294"
+      currentOwner: "orcrist"
+      url: https://tatoeba.org/en/sentences/show/28294
+      publishedText: "A great scholar is not necessarily a good teacher."
+      publishedTextSHA256: fb4afa7a48a161ac8a961e0439032f2694a6aa57b72b7c0e7c96b4e8a2f7f2c2
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000205.jsonl"
+      line: 359
+      occurrenceID: sent_2f48b60d4e9a9cbbe90a54d3c0194c21
+      translationID: tr_d3fa63cbf85d5075f80f4060608c51f5

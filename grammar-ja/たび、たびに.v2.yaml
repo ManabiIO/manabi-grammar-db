@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1777
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "この本は読むたびに発見がある。"
+  translations:
+    en: "Every time I read this book, I discover something new."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1113305"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/1113305
+      publishedText: "この本は読むたびに発見がある。"
+      publishedTextSHA256: 404857542868067f4bcad2f6fc1ace0ba50cf0a0e73fc1686803cb822109c59b
+    translation:
+      language: en
+      sentenceID: "5715821"
+      currentOwner: "CardinalRed"
+      url: https://tatoeba.org/en/sentences/show/5715821
+      publishedText: "Every time I read this book, I discover something new."
+      publishedTextSHA256: 782a605fdc826593dc3a04e524e51a05684b1268dfde9b8d44d6badda39b609a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000311.jsonl"
+      line: 200
+      occurrenceID: sent_79f47b4916f054f2f35121cd2f68ddd6
+      translationID: tr_df171d276885a5aa6498e05fe6bae469

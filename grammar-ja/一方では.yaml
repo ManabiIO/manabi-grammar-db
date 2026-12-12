@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.419
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "またその一方ではその経験から学んだものも大きかった。"
+  translations:
+    en: "On the other hand we learned a great deal from the experience."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "195495"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/195495
+      publishedText: "またその一方ではその経験から学んだものも大きかった。"
+      publishedTextSHA256: 0fc09e8e45f3659d6748d6d04f9738f92d3e8c9237d43fc44eedce2094ef61bf
+    translation:
+      language: en
+      sentenceID: "32669"
+      currentOwner: "fekundulo"
+      url: https://tatoeba.org/en/sentences/show/32669
+      publishedText: "On the other hand we learned a great deal from the experience."
+      publishedTextSHA256: 640841e87aebc5506ae98cdde5c95a4298a7d5042a9329db926071f8641efb4f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000214.jsonl"
+      line: 84
+      occurrenceID: sent_bbeaad363b6fa7ae7d4b2a1b34eaf838
+      translationID: tr_4726ea6c31986f67890a344b773ac658

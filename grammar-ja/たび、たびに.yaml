@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.644
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "彼は会うたびに車の自慢をする。"
+  translations:
+    en: "Every time he meets me, he brags about his car."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "109097"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/109097
+      publishedText: "彼は会うたびに車の自慢をする。"
+      publishedTextSHA256: 0838606b8cd74b5fdcb31b8efb7428cbc8b44d671d4e5d6b19594d282bfe43b4
+    translation:
+      language: en
+      sentenceID: "294593"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/294593
+      publishedText: "Every time he meets me, he brags about his car."
+      publishedTextSHA256: 3e248521b9bbdc7e0889054b5ae4eb79307779e43acefd3097837d1bd0c34999
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000070.jsonl"
+      line: 105
+      occurrenceID: sent_f44341d0d5fe637514a366a7a6ce3e92
+      translationID: tr_f01b187b14195060e58899c42c4fc3b1

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1774
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "どちらの道が一番近いかしら。"
+  translations:
+    en: "I wonder which way is the shortest."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "200751"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/200751
+      publishedText: "どちらの道が一番近いかしら。"
+      publishedTextSHA256: ab0b30080520a4cfa181feb55bc3352b02975ceb5558fe6fe405c9d2dfe7e7e9
+    translation:
+      language: en
+      sentenceID: "37953"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/37953
+      publishedText: "I wonder which way is the shortest."
+      publishedTextSHA256: 62cd81db1aeb10de587263c7c37cdf33a8b9c9d1977950c8faebef9351193c79
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000224.jsonl"
+      line: 221
+      occurrenceID: sent_62772395b773d1b9f468ad764e18891b
+      translationID: tr_b42e15160a71413aa4fff9267cabb1bb

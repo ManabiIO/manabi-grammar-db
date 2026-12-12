@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.533
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "どんな手を使ってでも勝ちとってみせる。"
+  translations:
+    en: "I'll win no matter what it takes."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "199417"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/199417
+      publishedText: "どんな手を使ってでも勝ちとってみせる。"
+      publishedTextSHA256: 618624da1363d23b1a4edb57443ab374d18e48dfa68e84c23dfe182d2b7dc25e
+    translation:
+      language: en
+      sentenceID: "36618"
+      currentOwner: "mailohilohi"
+      url: https://tatoeba.org/en/sentences/show/36618
+      publishedText: "I'll win no matter what it takes."
+      publishedTextSHA256: 6cbe0f6687b82564c4fa2dae0e9252de736d95aa83df848b0a78fe5c77b89f1a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000221.jsonl"
+      line: 415
+      occurrenceID: sent_07e09d31db107f4420c11f0e473aa9d2
+      translationID: tr_ae53a107f03d3eaacf2c1483d54fa491

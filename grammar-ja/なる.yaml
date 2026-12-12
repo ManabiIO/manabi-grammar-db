@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.640
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "私はそれは単なる偶然だと思う。"
+  translations:
+    en: "I think it is a mere coincidence."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "159747"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/159747
+      publishedText: "私はそれは単なる偶然だと思う。"
+      publishedTextSHA256: ac08b1af5bd94dec9dfc51eb34559de3c8ebd2a97f13cb35119d3bc07fd786b3
+    translation:
+      language: en
+      sentenceID: "42234"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/42234
+      publishedText: "I think it is a mere coincidence."
+      publishedTextSHA256: 4b9fb3a8184f8cb00b8ff83ec7362c15cc2250f6d068da46394f2a2e857f5a0e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000147.jsonl"
+      line: 445
+      occurrenceID: sent_e86c8dd29719409c3a90f2bf77a8ef47
+      translationID: tr_8e6cab33d58767748b41f83bdf3445db

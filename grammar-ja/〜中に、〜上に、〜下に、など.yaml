@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1517
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "私のノートは机の中にあります。"
+  translations:
+    en: "My notebook is in the desk."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "164139"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/164139
+      publishedText: "私のノートは机の中にあります。"
+      publishedTextSHA256: 3a6dd9164b6a8536e2a64592f1c6b964e7f8f409c8dd5688497e20aac30740fb
+    translation:
+      language: en
+      sentenceID: "250371"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/250371
+      publishedText: "My notebook is in the desk."
+      publishedTextSHA256: 7335b55b9109a8a5bb5576260f7ffc906d3acb0e4447c1500ce73a1ed4310ac3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000156.jsonl"
+      line: 209
+      occurrenceID: sent_41a77b8a94f61d59b05a0b4230f3d490
+      translationID: tr_acfd72f4a72ed44b85b19ad0bc0c0f05

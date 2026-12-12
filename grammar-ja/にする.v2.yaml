@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.649
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "これにします。"
+  translations:
+    en: "I'll take this one."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2265662"
+      currentOwner: "Ianagisacos"
+      url: https://tatoeba.org/en/sentences/show/2265662
+      publishedText: "これにします。"
+      publishedTextSHA256: 83ed43da7f931370489297bc92bd6535ccac7d98b51c5cfb2d6a46af1846a54d
+    translation:
+      language: en
+      sentenceID: "54982"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/54982
+      publishedText: "I'll take this one."
+      publishedTextSHA256: f1b6d60ddb6573c8512b9f5918bdbd10b9684c2ebe392603c9b96e78c20c0939
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000334.jsonl"
+      line: 104
+      occurrenceID: sent_a003b46498a860bd6a4bbc47e00c3ea9
+      translationID: tr_56e05bb730d6a4c07e23e222f3ea9ec6

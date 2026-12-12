@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.563
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "僅かな不注意が大惨事に繋がる恐れがある。"
+  translations:
+    en: "Slight inattention can cause a great disaster."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "179996"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/179996
+      publishedText: "僅かな不注意が大惨事に繋がる恐れがある。"
+      publishedTextSHA256: 46b7199ad11207b7ca6c66c1421e49c121e8c77d6b59d385171ce002ab8dc492
+    translation:
+      language: en
+      sentenceID: "18856"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18856
+      publishedText: "Slight inattention can cause a great disaster."
+      publishedTextSHA256: 9d5f5ab3f8a5d4e38793e340a5a5d4e2c89804f529c892fc01affbd275b8f8d1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000187.jsonl"
+      line: 78
+      occurrenceID: sent_865cde5675e41f761bb68dc0aa7d3429
+      translationID: tr_7ea7f3f4aeada755f2edd2c44472aec0

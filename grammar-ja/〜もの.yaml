@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1562
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "年は上品に取りたいものですね。"
+  translations:
+    en: "I want to age gracefully."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "121845"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/121845
+      publishedText: "年は上品に取りたいものですね。"
+      publishedTextSHA256: 6201faafb64ae76d50d5c7254ea0247b16b6cc128cae7d230d7aac89c48ce1fa
+    translation:
+      language: en
+      sentenceID: "282159"
+      currentOwner: "Luornu"
+      url: https://tatoeba.org/en/sentences/show/282159
+      publishedText: "I want to age gracefully."
+      publishedTextSHA256: 948b2b74af5137b5dc5ebd2b8c1db94000e0e4b748018a246697362c0522e2ff
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000094.jsonl"
+      line: 209
+      occurrenceID: sent_5cbfb6b4aca6a9fbf331fd82fe025278
+      translationID: tr_644ef0a44d6a670e6d0edabdf793b713

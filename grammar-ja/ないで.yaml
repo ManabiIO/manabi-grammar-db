@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1619
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "彼はテニスをしないで魚釣りに行った。"
+  translations:
+    en: "He went fishing instead of playing tennis."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "111805"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/111805
+      publishedText: "彼はテニスをしないで魚釣りに行った。"
+      publishedTextSHA256: 22dd230c0e0f77c57b6dd1a9f9ccfe6b75939788a3533304ff9d149f7938699a
+    translation:
+      language: en
+      sentenceID: "291873"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/291873
+      publishedText: "He went fishing instead of playing tennis."
+      publishedTextSHA256: 5d74bcf3a8b9032eb50a9af34b53981d4561e2ec24e71a33e3e287f0f2c2ca40
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000075.jsonl"
+      line: 263
+      occurrenceID: sent_279f3d625d000d1cf8536d297a6a1757
+      translationID: tr_33b2e8d65d82427588d9b891654d5b06

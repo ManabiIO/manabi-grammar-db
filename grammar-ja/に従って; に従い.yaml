@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.972
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "看護婦の指示に従ってください。"
+  translations:
+    en: "Please follow the nurse's directions."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "183856"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/183856
+      publishedText: "看護婦の指示に従ってください。"
+      publishedTextSHA256: 3906a6117eeb6cdc9315b118d75c8dd6a12a689803286bd34c91c87c2c73411d
+    translation:
+      language: en
+      sentenceID: "20980"
+      currentOwner: "Zifre"
+      url: https://tatoeba.org/en/sentences/show/20980
+      publishedText: "Please follow the nurse's directions."
+      publishedTextSHA256: e4709d403da0afffe8e1d82be57a482613ee1d81eef85ab2258ceaaaa9fc7516
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000191.jsonl"
+      line: 256
+      occurrenceID: sent_c851b92c88b3dd160d0b8ade26a460c1
+      translationID: tr_898d95118eb6c09eecdaf550a316ab38
+- sentence: "私は指示に従っているだけです。"
+  translations:
+    en: "I'm just following orders."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2904879"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/2904879
+      publishedText: "私は指示に従っているだけです。"
+      publishedTextSHA256: a2eada61711dfa7f5c4c27cfe5bf365ea79136163b945c2a82ab248538302dab
+    translation:
+      language: en
+      sentenceID: "2544742"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/2544742
+      publishedText: "I'm just following orders."
+      publishedTextSHA256: 3b3be33297910f5cb6580f017ea2b001b7510423ce65caf2eea231f2fc411ab0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000343.jsonl"
+      line: 240
+      occurrenceID: sent_17027a96ad10abfb5026115f6e565d2e
+      translationID: tr_78b46444260e3a3f12f2038bfec7ab2a

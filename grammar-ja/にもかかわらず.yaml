@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.113
 ruleVersion: 23
 examples: []
+exampleSentences:
+- sentence: "晴天にもかかわらず、空気は冷え冷えとしていた。"
+  translations:
+    en: "In spite of the sunny weather, the air was rather chilly."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "142993"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/142993
+      publishedText: "晴天にもかかわらず、空気は冷え冷えとしていた。"
+      publishedTextSHA256: 63a3657a8626c524bf2d31511c2a5c8c2a4f3da51fb3d32a3637d33d5a06cd0b
+    translation:
+      language: en
+      sentenceID: "271575"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/271575
+      publishedText: "In spite of the sunny weather, the air was rather chilly."
+      publishedTextSHA256: 55f1d446cdcdc612f062fa745350b79e7e52f16b8bd407365732ac08b123f388
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000115.jsonl"
+      line: 124
+      occurrenceID: sent_8cb3ec9d3769e36695f3c1fc723e8295
+      translationID: tr_cc42de204f7170ada56bcb313c3d51e8

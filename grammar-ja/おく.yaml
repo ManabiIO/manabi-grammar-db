@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1350
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "２本も飲めなかったから、１本はあなたに残しておきました。"
+  translations:
+    en: "I couldn't drink both bottles, so I left one for you."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "235392"
+      currentOwner: "e4zh1nmcz"
+      url: https://tatoeba.org/en/sentences/show/235392
+      publishedText: "２本も飲めなかったから、１本はあなたに残しておきました。"
+      publishedTextSHA256: 8259d16db9f934141405daae8d226cc7ccfef44055c2bcde270f6064b356cd96
+    translation:
+      language: en
+      sentenceID: "72770"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/72770
+      publishedText: "I couldn't drink both bottles, so I left one for you."
+      publishedTextSHA256: 227a34d209c2de2ca7f2e0fbbc0837124b222a937e2f8b177de008be9803aabd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000292.jsonl"
+      line: 66
+      occurrenceID: sent_4c5d18b255c83010afeb76d97f8c3ff9
+      translationID: tr_9504b692eadb3d61d482d735ac23b320

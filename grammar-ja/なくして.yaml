@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1281
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "いまだかつて偉大なもので熱烈な精神なくして成し遂げられたものは何もない。"
+  translations:
+    en: "Nothing great was ever achieved without enthusiasm."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "228545"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/228545
+      publishedText: "いまだかつて偉大なもので熱烈な精神なくして成し遂げられたものは何もない。"
+      publishedTextSHA256: 78a0ff73b091ae36399f40aa49544f5daae17699bb657494a96e2eb7b51abe77
+    translation:
+      language: en
+      sentenceID: "65903"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/65903
+      publishedText: "Nothing great was ever achieved without enthusiasm."
+      publishedTextSHA256: 5625fc1a7b4c781aebf538c59bcd52191f11b81c320b4f42a3d2803e95b94a96
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000278.jsonl"
+      line: 454
+      occurrenceID: sent_2efe82358cfeb730dacfb291ef7cd208
+      translationID: tr_c90621656b38bd8b5faf3a038b296897

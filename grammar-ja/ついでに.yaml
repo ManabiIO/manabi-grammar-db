@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.917
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "ついでに、私にもコーヒーを淹れてください。"
+  translations:
+    en: "While you are about it, please make some coffee for me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "202687"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/202687
+      publishedText: "ついでに、私にもコーヒーを淹れてください。"
+      publishedTextSHA256: 7c70f70542e11201476e8e038e535d823bcf83d44e152989b4dcc48dbd3eab35
+    translation:
+      language: en
+      sentenceID: "39921"
+      currentOwner: "Shiawase"
+      url: https://tatoeba.org/en/sentences/show/39921
+      publishedText: "While you are about it, please make some coffee for me."
+      publishedTextSHA256: d502e81e144db07609ac61bbdf26ee177dc2eb9fdcd5a8b13c935b302466acfc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000228.jsonl"
+      line: 98
+      occurrenceID: sent_53fba53a9280f973b1508a0db27cc341
+      translationID: tr_c2e49bbb37610fbf2809b7a348429870

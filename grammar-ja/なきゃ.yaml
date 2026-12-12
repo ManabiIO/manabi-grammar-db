@@ -1,3 +1,34 @@
 ruleID: grammar.ja.nakya.negative-conditional
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "追試を受けなきゃならないんだ。"
+  translations:
+    en: "I've got to take a make-up test."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "125698"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/125698
+      publishedText: "追試を受けなきゃならないんだ。"
+      publishedTextSHA256: 7fcb3e4419079afa45e6975fa152e67b49724e60cd1e9ee7df26180499821be5
+    translation:
+      language: en
+      sentenceID: "278294"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/278294
+      publishedText: "I've got to take a make-up test."
+      publishedTextSHA256: d00f9898ba3304bd8502139375ce0fb05d8802ca9ffc1b10a2c913c179d508ad
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000101.jsonl"
+      line: 483
+      occurrenceID: sent_fe60bfbd9d936a584a300379e88afcd7
+      translationID: tr_8262b11ee65bca3147ba6634bd3c3e69

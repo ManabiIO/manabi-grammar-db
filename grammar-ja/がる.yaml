@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1170
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼は犬を非常に怖がっています。"
+  translations:
+    en: "He is especially frightened of dogs."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2137337"
+      currentOwner: "Blanka_Meduzo"
+      url: https://tatoeba.org/en/sentences/show/2137337
+      publishedText: "彼は犬を非常に怖がっています。"
+      publishedTextSHA256: 1d1cd35f71825ee27dd819977a75c5ade68425668519e81bd87816ca5872c5b8
+    translation:
+      language: en
+      sentenceID: "5147377"
+      currentOwner: "kemushi69"
+      url: https://tatoeba.org/en/sentences/show/5147377
+      publishedText: "He is especially frightened of dogs."
+      publishedTextSHA256: 153940f928d6f95f40a171c3af0eaa4fcd90c43aeeb0483bd9564b782298e2a0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000330.jsonl"
+      line: 457
+      occurrenceID: sent_ab1b9c91a47df44879510e0f07c9efa0
+      translationID: tr_4501c491741fca400aacb49322833442

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1627
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "今はあまり話したい気がしない。"
+  translations:
+    en: "I don't feel much like talking right now."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "172681"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/172681
+      publishedText: "今はあまり話したい気がしない。"
+      publishedTextSHA256: a45896b79b793a2c2b32822363d2ebba3d0746e6d5ee552da7666a9a5a82a8fc
+    translation:
+      language: en
+      sentenceID: "241794"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/241794
+      publishedText: "I don't feel much like talking right now."
+      publishedTextSHA256: b45d65a60b53457aa3100c235bb9cb0ea2daea5933d48e72fbfa360911f80b26
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000172.jsonl"
+      line: 499
+      occurrenceID: sent_c48844520f3af7172aa6968bb5e12b5c
+      translationID: tr_847707d8620ed0b421a0ed62598bdc5a

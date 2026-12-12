@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.580
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "それは私にとっていい知らせだ。"
+  translations:
+    en: "That's good news to me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "205151"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/205151
+      publishedText: "それは私にとっていい知らせだ。"
+      publishedTextSHA256: 3de651f0d346353a624e7b41110516b36769506b383127909dbaf95672233e88
+    translation:
+      language: en
+      sentenceID: "42393"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/42393
+      publishedText: "That's good news to me."
+      publishedTextSHA256: 249642cb26f6811a2bd7bcbc3c6b7d7cf11e93d7f8f6ad8d1d5f527fcea2420e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000232.jsonl"
+      line: 486
+      occurrenceID: sent_655f3b0628b3cddb23d5e897a2042acf
+      translationID: tr_1226a564062f6284561c9266ac61e714

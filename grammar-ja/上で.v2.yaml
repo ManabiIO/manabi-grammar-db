@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.675
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "私は地球上で一番幸せな男だ。"
+  translations:
+    en: "I am the happiest man on earth."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "155127"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/155127
+      publishedText: "私は地球上で一番幸せな男だ。"
+      publishedTextSHA256: f1f2c30e470b25218ae5b3664552aec2bf76f86e8632713dc41aa7758a73fa78
+    translation:
+      language: en
+      sentenceID: "259412"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/259412
+      publishedText: "I am the happiest man on earth."
+      publishedTextSHA256: 6138a9d94274eb32c87638186c27f3990a9803305bff8279c54d28ff31593ef8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000138.jsonl"
+      line: 444
+      occurrenceID: sent_23710428941176c656479016ac6a79c5
+      translationID: tr_959396ec336fe6ae0459dc2264383aac

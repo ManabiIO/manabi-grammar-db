@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.470
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "それは大いにありうることだ。"
+  translations:
+    en: "That is quite possible."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "205008"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/205008
+      publishedText: "それは大いにありうることだ。"
+      publishedTextSHA256: 78b4bbd0274dc38b28c82ebde23a2d105ca94aa33da23e2e0717dcac7075a2e9
+    translation:
+      language: en
+      sentenceID: "42249"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/42249
+      publishedText: "That is quite possible."
+      publishedTextSHA256: edcd467701492b5c611def7ed9d7918589357b736350679ce2b65884a9cc5845
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000232.jsonl"
+      line: 346
+      occurrenceID: sent_41f4d8bafc1f16b0e4ca57a1af0ba8b7
+      translationID: tr_3e5619e93c076c5283e473d3a86c11b5

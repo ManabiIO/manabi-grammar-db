@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1371
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "その国の経済は、農業に依存している。"
+  translations:
+    en: "The country's economy depends on agriculture."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "210638"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/210638
+      publishedText: "その国の経済は、農業に依存している。"
+      publishedTextSHA256: afabbb86596c0b6993147c029c11b54d3172e24d4afa7fddce278f99c8beaf32
+    translation:
+      language: en
+      sentenceID: "47908"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/47908
+      publishedText: "The country's economy depends on agriculture."
+      publishedTextSHA256: 5f8e88db2ad0d9c0f24a4efda480b22d96cf6006a7f009bedb1bd1bc98ff8bdd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000243.jsonl"
+      line: 402
+      occurrenceID: sent_fb86fde449ebfaa0c814a2857703263f
+      translationID: tr_0825d66eae3f6836bf45313a8b7e12bd
+- sentence: "日本は石油を外国に依存している。"
+  translations:
+    en: "Japan depends on foreign countries for oil."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "122439"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/122439
+      publishedText: "日本は石油を外国に依存している。"
+      publishedTextSHA256: 9e92ee4b7b5fe45303d6af0cc5bfc2fb2fe1c1784dde66a54a3aaa96bf71227b
+    translation:
+      language: en
+      sentenceID: "281564"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/281564
+      publishedText: "Japan depends on foreign countries for oil."
+      publishedTextSHA256: 07a8895e448153a91f9c4e29e9e54b9d47d1297460a50b429954c22dec153406
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000095.jsonl"
+      line: 289
+      occurrenceID: sent_727ce72acf3eff1b66fe2373673ee7b5
+      translationID: tr_9573e0c2732ce04af97014c968808417

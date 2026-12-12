@@ -1,3 +1,64 @@
 ruleID: grammar.ja.rerurareru.suffix
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "盗まれたのは彼の自転車だった。"
+  translations:
+    en: "It was his bicycle that was stolen."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "124146"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/124146
+      publishedText: "盗まれたのは彼の自転車だった。"
+      publishedTextSHA256: 7de0390ed2e918b57d4a2c0a9371e3b569f78e5acfbe87696899bb3190639a98
+    translation:
+      language: en
+      sentenceID: "279848"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/279848
+      publishedText: "It was his bicycle that was stolen."
+      publishedTextSHA256: f91d6c1861f39f555cd5f7ab5b19e5f2cebf444694241f45cd414483b3dccc73
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000098.jsonl"
+      line: 453
+      occurrenceID: sent_4671c7fa73f87f65bfc09259a8f345f8
+      translationID: tr_70b9184d8bb3872bb379b634b6bd0d88
+- sentence: "内ポケットから財布を盗まれた。"
+  translations:
+    en: "I had my wallet stolen from my inner pocket."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "123245"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/123245
+      publishedText: "内ポケットから財布を盗まれた。"
+      publishedTextSHA256: 0c420cf5a290e21b1d76e92a52ae04dd4b4d57be2e66d7cce42ed95099c77295
+    translation:
+      language: en
+      sentenceID: "280755"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/280755
+      publishedText: "I had my wallet stolen from my inner pocket."
+      publishedTextSHA256: 6c301356acc5a5b08ba93907fe1811e6267c97e73eac56064064614b0b08db8a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000097.jsonl"
+      line: 74
+      occurrenceID: sent_a90061b1788c5bf3fc1d57f1195e7e3d
+      translationID: tr_004a355f149a37935f5d54387109e770

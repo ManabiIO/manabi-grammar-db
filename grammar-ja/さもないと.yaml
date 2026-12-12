@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1706
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "放っておいてください、さもないと警察を呼びますよ。"
+  translations:
+    en: "Leave me alone or I'll call the police."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2107009"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/2107009
+      publishedText: "放っておいてください、さもないと警察を呼びますよ。"
+      publishedTextSHA256: 247b973f4e9b836157adfd781a2b07e763fdcd4297640debd498a37aa31093a0
+    translation:
+      language: en
+      sentenceID: "1860646"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1860646
+      publishedText: "Leave me alone or I'll call the police."
+      publishedTextSHA256: 282b268ea9f97d15bc1ebacd52e9014d714ae87a7c09cd9477029699c36bac22
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000329.jsonl"
+      line: 333
+      occurrenceID: sent_b3a0b7fda1ad12069de6489d12b6de57
+      translationID: tr_3863b9da7106d4311be51f221c75da14

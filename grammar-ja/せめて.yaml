@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.942
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "せめて日常会話ができるくらいになりたい。"
+  translations:
+    en: "At the very least, I'd like to be able to have everyday conversations."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "213995"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/213995
+      publishedText: "せめて日常会話ができるくらいになりたい。"
+      publishedTextSHA256: 43b23fd56a448c246f47489c96ed10e7ff73cc3331baff9a4900937ba76390bf
+    translation:
+      language: en
+      sentenceID: "51283"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/51283
+      publishedText: "At the very least, I'd like to be able to have everyday conversations."
+      publishedTextSHA256: d64c142992637c10e326ab24848ecbbb3cc12bc7b7b62103c97e2391fa60cef8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000250.jsonl"
+      line: 182
+      occurrenceID: sent_9c3266ee0dc9e7c67a8055facf17de1c
+      translationID: tr_06b409309f9fa73233902f1a32553921

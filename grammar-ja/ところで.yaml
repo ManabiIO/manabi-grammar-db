@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.868
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "ところで、予備の電池はあるの？"
+  translations:
+    en: "By the way, do you have any spare batteries?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "200849"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/200849
+      publishedText: "ところで、予備の電池はあるの？"
+      publishedTextSHA256: c39ac3a96acc63d959aaf91dcf0af825a284165aac8624f1396a57f400303561
+    translation:
+      language: en
+      sentenceID: "38051"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/38051
+      publishedText: "By the way, do you have any spare batteries?"
+      publishedTextSHA256: ff3358095c0a8f12effb368af09fd1ac521e36f502ced90db39411ca94713143
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000224.jsonl"
+      line: 317
+      occurrenceID: sent_19d5c491ec467a951a33d64656fa61e9
+      translationID: tr_265d052580decdef1e1c55d4b9a5685e

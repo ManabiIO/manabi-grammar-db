@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1526
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "入ってくるなり、彼は倒れた。"
+  translations:
+    en: "The instant he came in, he fell down."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "122105"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/122105
+      publishedText: "入ってくるなり、彼は倒れた。"
+      publishedTextSHA256: bf8c13a354b8fe5e8be0cf947c71bc7ae78845857105fc97d80e4bf42677530a
+    translation:
+      language: en
+      sentenceID: "281899"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/281899
+      publishedText: "The instant he came in, he fell down."
+      publishedTextSHA256: 93b4fdc88c7890d0d6ef794d4021c062cb77a31bb2ae942e49f5e8649aa746c4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000094.jsonl"
+      line: 460
+      occurrenceID: sent_59f0c4a2da8058d59f42932617153ae5
+      translationID: tr_b68f79d05f5b94373ba68250921c50f8

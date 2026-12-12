@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.127
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "ブラウン先生のもとで数学を学びました。"
+  translations:
+    en: "I studied mathematics under Dr. Brown."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "197050"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/197050
+      publishedText: "ブラウン先生のもとで数学を学びました。"
+      publishedTextSHA256: 53cc25d0f60afcaa604bce0971ed07e6cc7958e2856ba60df0c07c7d449da6af
+    translation:
+      language: en
+      sentenceID: "34229"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/34229
+      publishedText: "I studied mathematics under Dr. Brown."
+      publishedTextSHA256: e195e743afe4c58800ae294098fbd1fd6fa1237b8347558c7397950e001029ee
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000217.jsonl"
+      line: 112
+      occurrenceID: sent_93a217f575341e7cd7d4af3219d6f75a
+      translationID: tr_e2492e4390b5b84846d5e6a96d74e8d9

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.976
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "社会の習慣は国によって異なる。"
+  translations:
+    en: "Social customs vary from country to country."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "149217"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/149217
+      publishedText: "社会の習慣は国によって異なる。"
+      publishedTextSHA256: 9b41c8fad4bb5c07b829a9affbc669d4b860493cdf98e0ed0010b14d2025c61a
+    translation:
+      language: en
+      sentenceID: "265341"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/265341
+      publishedText: "Social customs vary from country to country."
+      publishedTextSHA256: 64fa33c109a0844fcdc95ed7fa9cff42cc2744957145e75534f800d7aa7d9df7
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000127.jsonl"
+      line: 188
+      occurrenceID: sent_8c98cf8c1aa506ae503b85c72c3902cd
+      translationID: tr_feae26400490edaa8c85f19c94bef2b4

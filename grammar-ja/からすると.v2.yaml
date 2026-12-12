@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.728
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "この空模様からすると、雨になりそうだ。"
+  translations:
+    en: "Judging from the look of the sky, it is likely to rain."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "222272"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/222272
+      publishedText: "この空模様からすると、雨になりそうだ。"
+      publishedTextSHA256: d11355cf9ccd974de5854e9089568d4d28145bde155fc9f2762b96c6540e4e38
+    translation:
+      language: en
+      sentenceID: "18150"
+      currentOwner: "mamat"
+      url: https://tatoeba.org/en/sentences/show/18150
+      publishedText: "Judging from the look of the sky, it is likely to rain."
+      publishedTextSHA256: 64ac75f9309e4f199ca4d1d8e4fc257d827206d927caecedf1be94bbfb5842ec
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000266.jsonl"
+      line: 324
+      occurrenceID: sent_725aed9e48d9f9bc51cd0a6e486f9dd6
+      translationID: tr_47f5d2f368979c268de5ecf03920293e

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1175
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "どうせやるなら上手にやれ。"
+  translations:
+    en: "If you do it at all, do it well."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201388"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/201388
+      publishedText: "どうせやるなら上手にやれ。"
+      publishedTextSHA256: c1dc9d695345334853b1eb44a07a5b633f9286d29933e1e2c04ead40c742d497
+    translation:
+      language: en
+      sentenceID: "30188"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/30188
+      publishedText: "If you do it at all, do it well."
+      publishedTextSHA256: bf95527b8841060300604ff4f7aea1baa46d78920cae54c322acdd6eb130f415
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 333
+      occurrenceID: sent_c5ed0f188d773d96d297ab5459c3565b
+      translationID: tr_9c3c2e43485ace05d1b6c8f431ebacc5

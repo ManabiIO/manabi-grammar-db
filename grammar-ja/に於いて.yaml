@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.527
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "古代において塩は希少で貴重な商品であった。"
+  translations:
+    en: "Salt was a rare and costly commodity in ancient times."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "174595"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/174595
+      publishedText: "古代において塩は希少で貴重な商品であった。"
+      publishedTextSHA256: b0375c3bdb355e7cfe71cf2cf26e694f986b128e0985c86b46d4229cb49e2ea3
+    translation:
+      language: en
+      sentenceID: "239874"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/239874
+      publishedText: "Salt was a rare and costly commodity in ancient times."
+      publishedTextSHA256: 6e60cb648fdf292d8e08a0e8ce83bf5bed5651b2a351b384e2b541e4531202d8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000176.jsonl"
+      line: 373
+      occurrenceID: sent_fbbd6ebacee5f764f238e356c95b5c49
+      translationID: tr_54dc4992f078ec031f0fd4ecc355a353

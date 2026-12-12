@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1127
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "ちょっとコンビニ行ってくるね。"
+  translations:
+    en: "I'm going to the convenience store."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3335510"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/3335510
+      publishedText: "ちょっとコンビニ行ってくるね。"
+      publishedTextSHA256: edc470fa6bfda24e8361d9842784fd3ac0079da36f08b836b153c0d23faff922
+    translation:
+      language: en
+      sentenceID: "3363746"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/3363746
+      publishedText: "I'm going to the convenience store."
+      publishedTextSHA256: 12755b0879bf7735398f5810baf755a274202c6bba24576dd69fc4cf038c329a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000348.jsonl"
+      line: 83
+      occurrenceID: sent_9c505b56c355ddf2f1a9c6cd37a979ff
+      translationID: tr_52da95297c3e5daffd8b3308334456e1

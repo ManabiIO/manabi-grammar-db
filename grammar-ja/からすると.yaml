@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.614
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "空模様からすると、今夜あたり雪になるかもしれない。"
+  translations:
+    en: "From the look of the sky, it may begin to snow tonight."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "179295"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/179295
+      publishedText: "空模様からすると、今夜あたり雪になるかもしれない。"
+      publishedTextSHA256: 48791ce0c3c06067c0ef98042fd487dfc487cd5999996934f04f4e12d5341dcf
+    translation:
+      language: en
+      sentenceID: "18152"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18152
+      publishedText: "From the look of the sky, it may begin to snow tonight."
+      publishedTextSHA256: 4f78f525600736f9969001986212db51097576dcb66064d3625e95ec98312d3d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000185.jsonl"
+      line: 400
+      occurrenceID: sent_04b33e14b1fd64980469a81cb177cf8f
+      translationID: tr_ce84650c56372febaac0f9aa5f371d24

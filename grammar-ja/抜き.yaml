@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.352
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "朝はいつも、朝食抜きですか？"
+  translations:
+    en: "Do you skip breakfast in the mornings?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "4208225"
+      currentOwner: "kamikun"
+      url: https://tatoeba.org/en/sentences/show/4208225
+      publishedText: "朝はいつも、朝食抜きですか？"
+      publishedTextSHA256: 7cc939bb23654865af7f4d17df74835faa08d40c3e4b8521dadebccf37a1178f
+    translation:
+      language: en
+      sentenceID: "4208224"
+      currentOwner: "kamikun"
+      url: https://tatoeba.org/en/sentences/show/4208224
+      publishedText: "Do you skip breakfast in the mornings?"
+      publishedTextSHA256: 993fcf85746e0dc8e9b664222754830d9bf08a4c6abd9fdc14411f00b0d31276
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000357.jsonl"
+      line: 194
+      occurrenceID: sent_bb44ab9e41e67d47ae5c0e04e0f31c3f
+      translationID: tr_378bce6cf426f1fb418e030d4d554951

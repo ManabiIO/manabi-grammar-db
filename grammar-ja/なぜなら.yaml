@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1623
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "なぜなら私は病気の人々を助けたいからです。"
+  translations:
+    en: "It's because I want to help sick people."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "199227"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/199227
+      publishedText: "なぜなら私は病気の人々を助けたいからです。"
+      publishedTextSHA256: e30133e658a7d467bc6dd5397e73e1d974ed8d5135330cea4151583139b7fa9d
+    translation:
+      language: en
+      sentenceID: "36428"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/36428
+      publishedText: "It's because I want to help sick people."
+      publishedTextSHA256: ea0f1498e45ba7f2521939ed30c07eca4cc936aeeecfefd2f7598e794ddd4b1a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000221.jsonl"
+      line: 234
+      occurrenceID: sent_18e9789c58fb6ef1ee7bf32c1022a535
+      translationID: tr_2a6f58628a77919a22eafa62f540ac90

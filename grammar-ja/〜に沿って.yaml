@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1347
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "私たちは湖の岸に沿って歩いた。"
+  translations:
+    en: "We walked along the shore of the lake."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "165857"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/165857
+      publishedText: "私たちは湖の岸に沿って歩いた。"
+      publishedTextSHA256: ea9d626b83bbd8afd1980e9fee96207b2d294e356f4dddbfb234527c84f264be
+    translation:
+      language: en
+      sentenceID: "248647"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/248647
+      publishedText: "We walked along the shore of the lake."
+      publishedTextSHA256: de9aba0584b1ff7a9c04f67e72e0d67bf65861e63aa9f8d8103035522e3babce
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000159.jsonl"
+      line: 360
+      occurrenceID: sent_4cbc441d232377d020d277bd4c5c450f
+      translationID: tr_0498d4f2258d04da81cc04a48b8bb191

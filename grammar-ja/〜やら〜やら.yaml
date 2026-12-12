@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1594
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "暑いやらむしむしするやらで彼はよく眠れなかった。"
+  translations:
+    en: "What with the heat and the humidity, he couldn't sleep well."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "394541"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/394541
+      publishedText: "暑いやらむしむしするやらで彼はよく眠れなかった。"
+      publishedTextSHA256: 7eeee4bd2a2dacb3b903eba59800f737a7731bd0c42ee81fcf870e55acd44ed1
+    translation:
+      language: en
+      sentenceID: "394543"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/394543
+      publishedText: "What with the heat and the humidity, he couldn't sleep well."
+      publishedTextSHA256: c3be599f35510f1f984c94a4885da7e44786e695899fc4d970f624901a72a5d1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000297.jsonl"
+      line: 159
+      occurrenceID: sent_37012b03ad7b461292612441113fe3f1
+      translationID: tr_eac4ebb3609e9855ce370cb1f1928e86

@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.522
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "彼はいつも友人に対して忠実だ。"
+  translations:
+    en: "He is always true to his friends."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "114441"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/114441
+      publishedText: "彼はいつも友人に対して忠実だ。"
+      publishedTextSHA256: 0185fee9fec9eb72c47108452feb968cf0c1957c763aa1a5c951166ec5d00d1c
+    translation:
+      language: en
+      sentenceID: "289230"
+      currentOwner: "Eldad"
+      url: https://tatoeba.org/en/sentences/show/289230
+      publishedText: "He is always true to his friends."
+      publishedTextSHA256: f9a1874fd59d85bdbaf36d4258f6242002171718663d0dbb07955ce83dff4380
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000080.jsonl"
+      line: 341
+      occurrenceID: sent_598f315f24302c4eccdb5317d9667220
+      translationID: tr_c8eee355de59547c6cfffe89301b40b4
+- sentence: "協力者に対しては賞金が出ます。"
+  translations:
+    en: "You'll get a reward for your cooperation."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "180573"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/180573
+      publishedText: "協力者に対しては賞金が出ます。"
+      publishedTextSHA256: 01bcb863a8b3bd9a460c12654dfdcd94e7793ae23601c9fed4e888d7dbfa6d1b
+    translation:
+      language: en
+      sentenceID: "19240"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/19240
+      publishedText: "You'll get a reward for your cooperation."
+      publishedTextSHA256: 7a28146747bb79e2d8ab21a0e0fa673644a76e1d9aca583a9fc9db6924c30424
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000187.jsonl"
+      line: 450
+      occurrenceID: sent_69acef84b8798e51473f059152b2d01c
+      translationID: tr_8d3c40f7cc5a50ac62f254ccc5d42f4c

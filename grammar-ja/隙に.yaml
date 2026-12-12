@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1611
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "犯人とその仲間は目を離した隙に逃げ出した。"
+  translations:
+    en: "The criminal and his companions ran away while we weren't looking."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "121210"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/121210
+      publishedText: "犯人とその仲間は目を離した隙に逃げ出した。"
+      publishedTextSHA256: 32bbcfac4bd077b4e5a64e6cbc8b279f0712b6872bf618ef69fb698095415e1e
+    translation:
+      language: en
+      sentenceID: "282796"
+      currentOwner: "pip"
+      url: https://tatoeba.org/en/sentences/show/282796
+      publishedText: "The criminal and his companions ran away while we weren't looking."
+      publishedTextSHA256: 99d1ecb4820c8933dd8f6d73182c35f146636bf00be1e9109f0a7973deef045c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000093.jsonl"
+      line: 87
+      occurrenceID: sent_694ee79e40ea5d77d740cf07e75e1921
+      translationID: tr_fc4334a7307dd4047aed0fe7ba995aa1

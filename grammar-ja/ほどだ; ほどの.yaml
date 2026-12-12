@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1620
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "彼女の美しさは言葉では表現できないほどだった。"
+  translations:
+    en: "Her beauty was beyond description."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "94037"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/94037
+      publishedText: "彼女の美しさは言葉では表現できないほどだった。"
+      publishedTextSHA256: 458e6b6e9308692dd9e4bf6bf155d58f0494d369d42fd4016f0a81d32ec3450b
+    translation:
+      language: en
+      sentenceID: "287368"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/287368
+      publishedText: "Her beauty was beyond description."
+      publishedTextSHA256: 834ced3aa3da75081722475426244bde0b4b5d17d8841ee9391b6234b0a1824f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000040.jsonl"
+      line: 282
+      occurrenceID: sent_fc3dbd649c8bbd9de6e90d29b5b6e465
+      translationID: tr_b7b1efa4c2054a9c4dad286ccf83db30

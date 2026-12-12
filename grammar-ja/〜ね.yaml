@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.628
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "突然寒くなったね！"
+  translations:
+    en: "It has suddenly got cold, hasn't it?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "123302"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/123302
+      publishedText: "突然寒くなったね！"
+      publishedTextSHA256: 686e427b0b4d1a17033223cb016b47ba7c97788b4c7fd8eee1d4c7fff2d38e18
+    translation:
+      language: en
+      sentenceID: "280695"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/280695
+      publishedText: "It has suddenly got cold, hasn't it?"
+      publishedTextSHA256: b263ac0399569faa7845458e4b8fd607af8119c9f1039d668c58dde6d0b52c4e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000097.jsonl"
+      line: 130
+      occurrenceID: sent_6ab639862db166abb3f3a5bed2d60f6e
+      translationID: tr_fd6da635a2b058dd9970bff1a8936392

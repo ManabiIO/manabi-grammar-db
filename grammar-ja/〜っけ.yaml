@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1276
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "何の話をしていたっけ？"
+  translations:
+    en: "What were we talking about?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "187697"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/187697
+      publishedText: "何の話をしていたっけ？"
+      publishedTextSHA256: 6aac809b0460016aa7817f2b024721d4ff771c19fe92f0d1ad47fc0e2a27009e
+    translation:
+      language: en
+      sentenceID: "24835"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/24835
+      publishedText: "What were we talking about?"
+      publishedTextSHA256: 3cc41932aab3d0b82184f0629d59b7eb57c69cb0c3484d1f3c51dfcdbbec65f2
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000198.jsonl"
+      line: 499
+      occurrenceID: sent_e80a2362c4a12013f39df478f1999bbd
+      translationID: tr_7b5b3ecfded6e61c0556bbb367cf2041

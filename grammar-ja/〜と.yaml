@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1368
 ruleVersion: 13
 examples: []
+exampleSentences:
+- sentence: "家を出るとすぐに雨が降り始めた。"
+  translations:
+    en: "As soon as I left home, it began to rain."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "186983"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/186983
+      publishedText: "家を出るとすぐに雨が降り始めた。"
+      publishedTextSHA256: 1c7b058a98bb846ddb26a376b591c17524a828437890c811a6470390372a2861
+    translation:
+      language: en
+      sentenceID: "24121"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/24121
+      publishedText: "As soon as I left home, it began to rain."
+      publishedTextSHA256: 7b6eb87e97e9bf3026a277b688eb2d92607729ccee71805181db300e22ee77bd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000197.jsonl"
+      line: 305
+      occurrenceID: sent_82d8b7a0fbeb82cff0775e935b3fd4ca
+      translationID: tr_1352e98103a1e0e665756d08c5082b11

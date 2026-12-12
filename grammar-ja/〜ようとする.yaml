@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1565
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "一度に２つのことをしようとするな。"
+  translations:
+    en: "Don't try to do two things at a time."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "190326"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/190326
+      publishedText: "一度に２つのことをしようとするな。"
+      publishedTextSHA256: be8563c0dc60ca7711bf4d475e5c601ed3f653d19f696dd7533efafb09e2ee61
+    translation:
+      language: en
+      sentenceID: "27470"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/27470
+      publishedText: "Don't try to do two things at a time."
+      publishedTextSHA256: 2c30e541d44e0047aec1469d1984795c240a73498e874ac16b86f4f942a02152
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000204.jsonl"
+      line: 71
+      occurrenceID: sent_6168616787f2529764eaa37ca867ba14
+      translationID: tr_5f3acae5ad3f9681d000ea753325ba65

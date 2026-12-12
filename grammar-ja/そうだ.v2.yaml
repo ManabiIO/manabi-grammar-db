@@ -33,3 +33,33 @@ exampleSentences:
       line: 127
       occurrenceID: sent_722c9e517c071402572064f10a7691c9
       translationID: tr_1e6bcc0f6a4cb547647ee7187f93b035
+- sentence: "その木は今にも倒れそうだった。"
+  translations:
+    en: "The tree was ready to fall down."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "206541"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/206541
+      publishedText: "その木は今にも倒れそうだった。"
+      publishedTextSHA256: 1e4981af64338a53e77630277d8646fbdd86d1ded750f6ef16a2726a1550876a
+    translation:
+      language: en
+      sentenceID: "43789"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/43789
+      publishedText: "The tree was ready to fall down."
+      publishedTextSHA256: af400093d37de45bea9b5196ee6779371bfe76d29b9c32ad3f0d76f64afe4b6c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000235.jsonl"
+      line: 356
+      occurrenceID: sent_793cf2369e32e2105fb27dc819cd64f5
+      translationID: tr_7b7ab6b14b3a68b33f25f13e8fbfa7a0

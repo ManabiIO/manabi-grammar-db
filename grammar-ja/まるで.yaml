@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1527
 ruleVersion: 10
 examples: []
+exampleSentences:
+- sentence: "この辞書はまるで使い物にならない。"
+  translations:
+    en: "This dictionary isn't useful at all."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2490746"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/2490746
+      publishedText: "この辞書はまるで使い物にならない。"
+      publishedTextSHA256: 171f24e7c552072c7feccd38e6123cf58dde6959136c48bdf8a19aec1ed62702
+    translation:
+      language: en
+      sentenceID: "7337688"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/7337688
+      publishedText: "This dictionary isn't useful at all."
+      publishedTextSHA256: 81cae4f8ed4060a4c31ac44ce77f59a1286cd4ad1e264d1e5f7ce5b10a585fb5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000337.jsonl"
+      line: 420
+      occurrenceID: sent_bef1b87124d5b5cd7b2a61ba56e3914d
+      translationID: tr_b0817fb7796268055ee8e03ae8a4626d

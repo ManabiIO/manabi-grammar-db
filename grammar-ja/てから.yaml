@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1269
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "昼食をとってから彼は出かけた。"
+  translations:
+    en: "He left after he had lunch."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236885"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/236885
+      publishedText: "昼食をとってから彼は出かけた。"
+      publishedTextSHA256: 6074abca452306ecdeb5389efb51eff26e07ac5e4123fc36fa29342a32cf136b
+    translation:
+      language: en
+      sentenceID: "277605"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/277605
+      publishedText: "He left after he had lunch."
+      publishedTextSHA256: 2902412367c87a8f8b96580fe1291c95e5a932bab4d06f609ab0e428a238d59e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000294.jsonl"
+      line: 350
+      occurrenceID: sent_d25c816fe9c9e5c15e50867ac2acae3e
+      translationID: tr_4d21c9ee9143160ce5c0e06ed3552927

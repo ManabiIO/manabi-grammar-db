@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1348
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "彼はその手紙を読むどころか、封も切らなかった。"
+  translations:
+    en: "Far from reading the letter, he did not even open it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "112687"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/112687
+      publishedText: "彼はその手紙を読むどころか、封も切らなかった。"
+      publishedTextSHA256: 3e98e44cfa7a4325b3a7c865c39142f9d3018ab63818ff5ad298801da5148c17
+    translation:
+      language: en
+      sentenceID: "290989"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/290989
+      publishedText: "Far from reading the letter, he did not even open it."
+      publishedTextSHA256: a17b4e63bf88de51c1d04601c976abea57c8680729ef46fb4f3718e4ac533b93
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000077.jsonl"
+      line: 118
+      occurrenceID: sent_e21962173af37d541d9829d8bd3fe972
+      translationID: tr_40741c7cf5b94c092fbb98dd5683994d

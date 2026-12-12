@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.538
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "あとになって初めて、それをやった理由を彼は説明した。"
+  translations:
+    en: "Only afterward did he explain why he did it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "234302"
+      currentOwner: "Sim5634"
+      url: https://tatoeba.org/en/sentences/show/234302
+      publishedText: "あとになって初めて、それをやった理由を彼は説明した。"
+      publishedTextSHA256: 76151d7dd4c80c4ccae5280b9e88505f2e24fe2b893d6103da5aa963c4066e05
+    translation:
+      language: en
+      sentenceID: "71677"
+      currentOwner: "gone2bacolod"
+      url: https://tatoeba.org/en/sentences/show/71677
+      publishedText: "Only afterward did he explain why he did it."
+      publishedTextSHA256: fc641e2d37ed0067c4e5f2337a106be530f57b3dcb6e0d81905c602d7aaa6a3a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000289.jsonl"
+      line: 494
+      occurrenceID: sent_f62b5e38b6acbb31713a97c156ad1ef1
+      translationID: tr_ab012ae80738fb1d86b3fd2df803847c

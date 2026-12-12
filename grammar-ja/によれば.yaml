@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1643
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "新聞によれば明日は雪だそうです。"
+  translations:
+    en: "According to the paper, it will snow tomorrow."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "145155"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/145155
+      publishedText: "新聞によれば明日は雪だそうです。"
+      publishedTextSHA256: e5fc8ec46ef7407bb1e22a4c44e44807a1fc9ae3efd4b607ee87bf93d7aaedf4
+    translation:
+      language: en
+      sentenceID: "269408"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/269408
+      publishedText: "According to the paper, it will snow tomorrow."
+      publishedTextSHA256: 392eae7066bd06cf5b0a161e3742248327ab5a76719b862cd297d55a087113b1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000119.jsonl"
+      line: 223
+      occurrenceID: sent_493781bb30a0dd3554511b85ee910bbf
+      translationID: tr_5e908a83dda0142a1374c1c782d7b314
+- sentence: "統計によれば世界の人口は増加している。"
+  translations:
+    en: "Statistics show that the population of the world is increasing."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "123918"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/123918
+      publishedText: "統計によれば世界の人口は増加している。"
+      publishedTextSHA256: 0f4c1371d56e236397910e70eea47464536f8ed502d858eb2c5e342ade62374b
+    translation:
+      language: en
+      sentenceID: "280077"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/280077
+      publishedText: "Statistics show that the population of the world is increasing."
+      publishedTextSHA256: 1682a9b852b196952fff66bb1d7a798c31fbaeca499861fb025869d28f9cf93b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000098.jsonl"
+      line: 235
+      occurrenceID: sent_de9680b7e8f59acab304f58f539c89b1
+      translationID: tr_00ff6a44a6a170edba92725015ce0a11

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.312
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "何とも言いようがないなあ。"
+  translations:
+    en: "I just don't know what to say."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "187759"
+      currentOwner: "verbum"
+      url: https://tatoeba.org/en/sentences/show/187759
+      publishedText: "何とも言いようがないなあ。"
+      publishedTextSHA256: ab72754855ae453b4ead4c04bf4e8c3717cd0ee91c38df2c8754db6008437651
+    translation:
+      language: en
+      sentenceID: "1288"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1288
+      publishedText: "I just don't know what to say."
+      publishedTextSHA256: 97a5ddea36536eb3e884e6daa90c6919b1067f9aa9a4edbada8d94d74dcd63fb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000199.jsonl"
+      line: 60
+      occurrenceID: sent_bc94708ca6340a27b469e1a5f41fb84c
+      translationID: tr_ce45a992398a6b23f9a447a111f07601

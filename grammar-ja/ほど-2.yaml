@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1760
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "彼は使いきれないほどの金を稼ぐ。"
+  translations:
+    en: "He earns more money than he can spend."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "106595"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/106595
+      publishedText: "彼は使いきれないほどの金を稼ぐ。"
+      publishedTextSHA256: 6bce5da2bff54664d53bd035e2e603e42d13896b6da82e3db77f6ac867e32b78
+    translation:
+      language: en
+      sentenceID: "297091"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/297091
+      publishedText: "He earns more money than he can spend."
+      publishedTextSHA256: 90c811ca045e733444606a43acded9f4635b8eb2117937724538ecc6351250c6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000065.jsonl"
+      line: 144
+      occurrenceID: sent_e7698d376a166425ee7fd06f207a11d0
+      translationID: tr_8364ef2d38c62a8a146ccd20a3f90f22

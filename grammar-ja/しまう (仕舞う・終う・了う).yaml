@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.718
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "甘い物にはつい手が出てしまう。"
+  translations:
+    en: "I can't resist sweet things."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "183881"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/183881
+      publishedText: "甘い物にはつい手が出てしまう。"
+      publishedTextSHA256: 716420cd9f9a2613046fe44b5f40ce2565c155588b2542987fbf8d39b5d00bfc
+    translation:
+      language: en
+      sentenceID: "21006"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/21006
+      publishedText: "I can't resist sweet things."
+      publishedTextSHA256: 1e88c1dd0839fd87fb8393aa7a047263f026d5ae30fb18f15531de60c54a00b6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000191.jsonl"
+      line: 281
+      occurrenceID: sent_2b1cd649331462b4a7f61851c84ac875
+      translationID: tr_943516ea8f6bf002ed51c6fedf597f60

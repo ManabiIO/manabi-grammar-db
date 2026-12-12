@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1514
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "ご飯の一粒たりとも無駄にするな！"
+  translations:
+    en: "Waste not a single grain of rice!"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "369279"
+      currentOwner: "xtofu80"
+      url: https://tatoeba.org/en/sentences/show/369279
+      publishedText: "ご飯の一粒たりとも無駄にするな！"
+      publishedTextSHA256: 332cc1d5e342eea91020adaffdd4534262e778e8d91d09e5bb27a4f8a79c0352
+    translation:
+      language: en
+      sentenceID: "534640"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/534640
+      publishedText: "Waste not a single grain of rice!"
+      publishedTextSHA256: 8cb380f081c28037cea170d8aa5c3b2223825139fc5e972ad65eee2ac4405bb7
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000296.jsonl"
+      line: 279
+      occurrenceID: sent_0a45ded9df6563f0ee6a4457eed7c653
+      translationID: tr_0db22b168cdce776349afc38bcb01dbf

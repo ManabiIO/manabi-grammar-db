@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1268
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "赤ん坊を起こさないように、彼女は静かに入ってきた。"
+  translations:
+    en: "She came in quietly so as not to wake the baby."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "142152"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/142152
+      publishedText: "赤ん坊を起こさないように、彼女は静かに入ってきた。"
+      publishedTextSHA256: a1c4c6c9c7ae5b7b520c38a9c17ec71418c97056d3aa60404ee99b47397ba2e8
+    translation:
+      language: en
+      sentenceID: "272418"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/272418
+      publishedText: "She came in quietly so as not to wake the baby."
+      publishedTextSHA256: 03762aaa04f53b9f0bff65fa16d54ad8379401a17035b4f68c8cc234ed61f266
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000113.jsonl"
+      line: 302
+      occurrenceID: sent_97d4aa936bd14ccb00482a5914992e33
+      translationID: tr_93f752506c8c5ffba2ae6207f32107b4

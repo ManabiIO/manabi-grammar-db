@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.619
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "もっと話せるようになったら、もっと友達が増えるんじゃないかと思うと頑張れるよ。"
+  translations:
+    en: "I'm doing my best to get better at speaking, since I think the better I get, the more friends I can make."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2984452"
+      currentOwner: "Fukuko"
+      url: https://tatoeba.org/en/sentences/show/2984452
+      publishedText: "もっと話せるようになったら、もっと友達が増えるんじゃないかと思うと頑張れるよ。"
+      publishedTextSHA256: 13bd4c862898cbb74553fdc1a62f594b48c6fbcdcfe00b35c0f7fae4aa18dfe2
+    translation:
+      language: en
+      sentenceID: "2987890"
+      currentOwner: "Chromatic"
+      url: https://tatoeba.org/en/sentences/show/2987890
+      publishedText: "I'm doing my best to get better at speaking, since I think the better I get, the more friends I can make."
+      publishedTextSHA256: 53449b2f64e9b4f8533be4c4af084e1d4965817c31850bbad0b78f6e67504f7f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000344.jsonl"
+      line: 438
+      occurrenceID: sent_c471c4893392b660cd0f9877e802afb1
+      translationID: tr_942c3f1b8988b5987df771ba3de9842f

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.310
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "その問題が解けるものなら解いてみろ。"
+  translations:
+    en: "I defy you to solve the problem."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "206521"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/206521
+      publishedText: "その問題が解けるものなら解いてみろ。"
+      publishedTextSHA256: eb5479127f60d16b8d48c2ff3b79306b0900ded8f75a3f64bba96894a7b13af0
+    translation:
+      language: en
+      sentenceID: "43769"
+      currentOwner: "orcrist"
+      url: https://tatoeba.org/en/sentences/show/43769
+      publishedText: "I defy you to solve the problem."
+      publishedTextSHA256: f423a8226d8b5c868f8351d65d4e319f708616d7b92f10311575848097eb9f95
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000235.jsonl"
+      line: 336
+      occurrenceID: sent_ec539155984b07d05926910bb26b82c7
+      translationID: tr_5c9e824249b185837a7015745dd0e5f8

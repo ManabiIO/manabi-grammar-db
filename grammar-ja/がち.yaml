@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1238
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "この手のミスは見過ごされがちだ。"
+  translations:
+    en: "This kind of mistake is easy to overlook."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2275604"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/2275604
+      publishedText: "この手のミスは見過ごされがちだ。"
+      publishedTextSHA256: fd34f6b7765903c901409990ee79f48b5dd3a1ba3df9a7ece4a69956fd2ea2d1
+    translation:
+      language: en
+      sentenceID: "2275445"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/2275445
+      publishedText: "This kind of mistake is easy to overlook."
+      publishedTextSHA256: 3e4efcbfbfbbf5931d9b8df6599ec970230c32d1a94a31a63b229cd6f1d94544
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000334.jsonl"
+      line: 206
+      occurrenceID: sent_8ae6684c774fa446a22e596b15706d48
+      translationID: tr_722bcc9ccc3e7b50437220d0ef9aaaba

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.temoiidesuka.permission
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "ここに座ってもいいですか？"
+  translations:
+    en: "Can I sit here?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3495546"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/3495546
+      publishedText: "ここに座ってもいいですか？"
+      publishedTextSHA256: 3132b7e1a57a069b922ff0dd7eee7987d596464390e2d5cf7a6df179fec4e369
+    translation:
+      language: en
+      sentenceID: "1537275"
+      currentOwner: "niceguydave"
+      url: https://tatoeba.org/en/sentences/show/1537275
+      publishedText: "Can I sit here?"
+      publishedTextSHA256: 137179c54cb0ed55d7a6b7e01e671e8c681b0dae045fabf0b6c86d44060dc524
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000352.jsonl"
+      line: 85
+      occurrenceID: sent_63e55a750e34606163c651b1e8d8e6cb
+      translationID: tr_16497fbe9c5b3f61788ebc5393eae002

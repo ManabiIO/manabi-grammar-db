@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1761
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "あまり待たないうちに彼が現れた。"
+  translations:
+    en: "I had not waited long before he appeared."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "230304"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/230304
+      publishedText: "あまり待たないうちに彼が現れた。"
+      publishedTextSHA256: c0f34164a0a5073161323f9cacd37f9cd712ab8fdd8871bb7b0c9db14f7004d3
+    translation:
+      language: en
+      sentenceID: "67669"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/67669
+      publishedText: "I had not waited long before he appeared."
+      publishedTextSHA256: 2aa3914f584f06d89edc97fbf711e601cbf91866cff76bcff0759e4f5574a9d6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000282.jsonl"
+      line: 188
+      occurrenceID: sent_3dc724cca0dd0df12a258240f6e26759
+      translationID: tr_e1fa87172000342d665d056362224c6b

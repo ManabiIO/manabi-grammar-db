@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.800
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "学び続けるのは成功の道を歩む人だ。"
+  translations:
+    en: "People who keep on learning are those who follow the path of success."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "772987"
+      currentOwner: "marloncori"
+      url: https://tatoeba.org/en/sentences/show/772987
+      publishedText: "学び続けるのは成功の道を歩む人だ。"
+      publishedTextSHA256: 50f1f46a9fa57739ef8f7c6a298b75d249b575a2620e4c90393203cdedcfcedb
+    translation:
+      language: en
+      sentenceID: "6387747"
+      currentOwner: "fjay69"
+      url: https://tatoeba.org/en/sentences/show/6387747
+      publishedText: "People who keep on learning are those who follow the path of success."
+      publishedTextSHA256: 14729dca5687d5a46ca93d37754cfc1d52f3da437b4177eb4d5471d8aacf78d4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000302.jsonl"
+      line: 243
+      occurrenceID: sent_ced16a32067e1dda2064ffd069becb79
+      translationID: tr_40ee8954bab86e699f3940417853f91e

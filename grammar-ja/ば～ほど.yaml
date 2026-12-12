@@ -1,3 +1,34 @@
 ruleID: grammar.ja.bahodo.repeated-verb
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "持てば持つほど、欲しくなるんだよ。"
+  translations:
+    en: "The more you have, the more you want."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "150708"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/150708
+      publishedText: "持てば持つほど、欲しくなるんだよ。"
+      publishedTextSHA256: 7752df4b9b63495eaab323cc7bf81c78a15d30d31ac736c236ff71744c843c5d
+    translation:
+      language: en
+      sentenceID: "40988"
+      currentOwner: "Swift"
+      url: https://tatoeba.org/en/sentences/show/40988
+      publishedText: "The more you have, the more you want."
+      publishedTextSHA256: 8aac2ecfcb64398264535a1a4b4c11af8d20a6bbfcb3b388102c6faf6cecb114
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000130.jsonl"
+      line: 132
+      occurrenceID: sent_857eb19a6444528561bf261a359c36c6
+      translationID: tr_b490102f5e0a3731f6c4f747e63498e0

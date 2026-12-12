@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.737
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "ＣＤをどれくらい持っているの。"
+  translations:
+    en: "How many CDs do you have?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "234863"
+      currentOwner: "e4zh1nmcz"
+      url: https://tatoeba.org/en/sentences/show/234863
+      publishedText: "ＣＤをどれくらい持っているの。"
+      publishedTextSHA256: 075b459326eac1273d4457c86eccfe8018ad94e65ada5456bbf4ccaffafa3770
+    translation:
+      language: en
+      sentenceID: "72239"
+      currentOwner: "Eldad"
+      url: https://tatoeba.org/en/sentences/show/72239
+      publishedText: "How many CDs do you have?"
+      publishedTextSHA256: 81d769917b00809e7254af3aa9270ca375e2881def775c6c287a1f15d8418d77
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000291.jsonl"
+      line: 47
+      occurrenceID: sent_fffcfcbcd73fc2cbe180abda93c98ac9
+      translationID: tr_cdfac3b2f5b302b4702f6df7544fdcdf

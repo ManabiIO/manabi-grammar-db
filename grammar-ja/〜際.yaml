@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.256
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "お礼を申し上げるのが遅くなりましたが、貴国訪問の際にはお世話になりました。"
+  translations:
+    en: "I regret the delay in writing to you to thank you for your hospitality on my visit to your country."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "226520"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/226520
+      publishedText: "お礼を申し上げるのが遅くなりましたが、貴国訪問の際にはお世話になりました。"
+      publishedTextSHA256: eb8b772189d2949714bdc942b0c537f21b64a43f91d60da917c9622f4988d15c
+    translation:
+      language: en
+      sentenceID: "63865"
+      currentOwner: "papabear"
+      url: https://tatoeba.org/en/sentences/show/63865
+      publishedText: "I regret the delay in writing to you to thank you for your hospitality on my visit to your country."
+      publishedTextSHA256: 684dd27a586356b1249a8b711a5f2b5dd532c9d90170deb85ca6bf6da8714dd0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000274.jsonl"
+      line: 492
+      occurrenceID: sent_b24f182d178353176650839b5716e46a
+      translationID: tr_a09f73da835bc5056c2bda596f9686eb

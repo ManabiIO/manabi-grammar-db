@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.703
 ruleVersion: 13
 examples: []
+exampleSentences:
+- sentence: "彼女は、どこか別のところにいたいと願いつつ、彼の隣に座った。"
+  translations:
+    en: "She sat next to him wishing she were somewhere else."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3402192"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/3402192
+      publishedText: "彼女は、どこか別のところにいたいと願いつつ、彼の隣に座った。"
+      publishedTextSHA256: 488be6b1888ede6d5c4b044e93887eff22c95c2e88341c00bf301832a70310af
+    translation:
+      language: en
+      sentenceID: "887362"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/887362
+      publishedText: "She sat next to him wishing she were somewhere else."
+      publishedTextSHA256: 11a818cb40ae4e3a8104f591b2fc679bb76fa5e0cbe741f25db281238361f791
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000349.jsonl"
+      line: 263
+      occurrenceID: sent_9b1cc08648befff577266d27947156a2
+      translationID: tr_245aca2e4e3cb346806ef78400da09b0

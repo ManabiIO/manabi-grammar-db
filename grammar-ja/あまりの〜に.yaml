@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1630
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "ひなたぼっこをしていると、あまりの気持ちよさに、ウトウトしてしまった。"
+  translations:
+    en: "I felt so good as I lazed in the sunshine that I drifted off to sleep."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "197461"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/197461
+      publishedText: "ひなたぼっこをしていると、あまりの気持ちよさに、ウトウトしてしまった。"
+      publishedTextSHA256: 5a7c14cfd41824ac95798e47af54ce71b113f666d6f5b60f45902d3736e23b83
+    translation:
+      language: en
+      sentenceID: "34647"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/34647
+      publishedText: "I felt so good as I lazed in the sunshine that I drifted off to sleep."
+      publishedTextSHA256: 73e7dafd94bb0bbad932514faf77ae7b730b4236c18135a0306903fe1a0ff6f6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000218.jsonl"
+      line: 14
+      occurrenceID: sent_2f213e15f9047d085506c34fce3eab56
+      translationID: tr_17bbc499245da2314b45db12bc34e081

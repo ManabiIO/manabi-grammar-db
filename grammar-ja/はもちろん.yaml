@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1261
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "彼は英語はもちろんのことドイツ語も話す。"
+  translations:
+    en: "He speaks German, not to mention English."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "109691"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/109691
+      publishedText: "彼は英語はもちろんのことドイツ語も話す。"
+      publishedTextSHA256: 272928c264c0617ba319e1b12d60c889d641058bc2bdf728064c4bb262d78abc
+    translation:
+      language: en
+      sentenceID: "26279"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/26279
+      publishedText: "He speaks German, not to mention English."
+      publishedTextSHA256: 2e26bebef4a6bed2081358fa37a887e2ebd1cec6417a8ff7c7e23c8471c5b767
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000071.jsonl"
+      line: 189
+      occurrenceID: sent_1f108db479fdc3fde47eccbfd2b100de
+      translationID: tr_4a98cb1086f1ad73ae19071a2db6f327

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.852
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "あーあ、せっかくお母さんには内緒にしてた計画なのに、もうばれちゃった。"
+  translations:
+    en: "Oh no... I tried so hard to keep the plan secret from my mom, but she already found out."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "957547"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/957547
+      publishedText: "あーあ、せっかくお母さんには内緒にしてた計画なのに、もうばれちゃった。"
+      publishedTextSHA256: 527051739ccbc8a31f8c3bbf8a3d25fdbdf14fbb46c83083fd705f7100c90bc7
+    translation:
+      language: en
+      sentenceID: "4978342"
+      currentOwner: "jea310"
+      url: https://tatoeba.org/en/sentences/show/4978342
+      publishedText: "Oh no... I tried so hard to keep the plan secret from my mom, but she already found out."
+      publishedTextSHA256: e4323e6341be09a796f853890b6f00225e19e937a19272b593c01118122b03fb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000306.jsonl"
+      line: 36
+      occurrenceID: sent_6bdee3c2fb357fda9078a0966226f297
+      translationID: tr_3a2f75fe9abfebe03ed712254d4af4e1

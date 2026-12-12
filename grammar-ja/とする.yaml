@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.541
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "このストーブは石油を燃料とする。"
+  translations:
+    en: "This stove burns oil."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "223626"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/223626
+      publishedText: "このストーブは石油を燃料とする。"
+      publishedTextSHA256: e95b7a50af1883f5bf38587b3faebec777cff4ebaf7aaf652ade5830a3a8625b
+    translation:
+      language: en
+      sentenceID: "60962"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/60962
+      publishedText: "This stove burns oil."
+      publishedTextSHA256: 4da25c8a434159b7d269ed7a9f39e9ffc823ebeb599dc906f2c3086e40ae33d3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000269.jsonl"
+      line: 164
+      occurrenceID: sent_d45e5385c31d34ef249158190522bc00
+      translationID: tr_49c898f1dd305a1eab2ee316020b4ed0

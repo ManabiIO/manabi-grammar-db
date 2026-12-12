@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.576
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "あなたも私たちと一緒にいらっしゃいませんか。"
+  translations:
+    en: "Wouldn't you like to come with us, too?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "231472"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/231472
+      publishedText: "あなたも私たちと一緒にいらっしゃいませんか。"
+      publishedTextSHA256: 801c1180ba1155cc2d177de315a724a1810a3db70abc85a6ffbe0bed08e76160
+    translation:
+      language: en
+      sentenceID: "68838"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/68838
+      publishedText: "Wouldn't you like to come with us, too?"
+      publishedTextSHA256: 2c5bffd603a1383de175e522775e3230d1779557b54ba3fd4e82bf659394e817
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000284.jsonl"
+      line: 342
+      occurrenceID: sent_dd6a909f249d539963720fc20d908ed9
+      translationID: tr_95dd630958b014fa37899e982f3d67d6

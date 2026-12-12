@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1360
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "時が経つにつれて、悲しみは薄らぐ。"
+  translations:
+    en: "As time goes on, grief fades away."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "150703"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/150703
+      publishedText: "時が経つにつれて、悲しみは薄らぐ。"
+      publishedTextSHA256: 3687085e06278001c029b3a97b1df1d96c47a8d853e96c3736d603b9c4e5f804
+    translation:
+      language: en
+      sentenceID: "263854"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/263854
+      publishedText: "As time goes on, grief fades away."
+      publishedTextSHA256: 29073d560ff46d309730b93eda6ecf83d64d94ffa5bb69f9e050c5be009cd24d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000130.jsonl"
+      line: 127
+      occurrenceID: sent_959e68dab456a15249acd81c98989c1b
+      translationID: tr_4158b48be8156ad5f370a3c8ecaa35aa

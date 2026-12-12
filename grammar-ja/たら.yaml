@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.729
 ruleVersion: 11
 examples: []
+exampleSentences:
+- sentence: "このにわか雨がやんだら、私たちは出かけるつもりです。"
+  translations:
+    en: "We'll go out when this shower is over."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "223409"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/223409
+      publishedText: "このにわか雨がやんだら、私たちは出かけるつもりです。"
+      publishedTextSHA256: 2288c7ad77d491353834cec28054c39722d51cd747a702f7fa399d243194da26
+    translation:
+      language: en
+      sentenceID: "60742"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/60742
+      publishedText: "We'll go out when this shower is over."
+      publishedTextSHA256: 3e5f74baf0e2fa111c147f8193354ae3c46f9d4c52259cd2c43e77e11c3bdb56
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000268.jsonl"
+      line: 450
+      occurrenceID: sent_a6068994f29336f4c763b600ea77d68d
+      translationID: tr_c43879a00329e046fdbe7a23e6b0540e

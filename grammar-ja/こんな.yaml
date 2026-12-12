@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.988
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "こんなおいしいスープを味わったことがありますか。"
+  translations:
+    en: "Have you ever tasted such a good soup?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "217492"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/217492
+      publishedText: "こんなおいしいスープを味わったことがありますか。"
+      publishedTextSHA256: b6d56419d45f53d31a1a8b191903bcd621bbd49b4d1a571281e9e2e1327ae911
+    translation:
+      language: en
+      sentenceID: "54801"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/54801
+      publishedText: "Have you ever tasted such a good soup?"
+      publishedTextSHA256: 58ca9fa18974fbfc3981b8e1fd08c947630f4e0ae7450626150aca489722d093
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000257.jsonl"
+      line: 114
+      occurrenceID: sent_ba90dbf7442d12403b2fd9fcad51f7a2
+      translationID: tr_c88984f5fcfba679e981fd7de3f023c4

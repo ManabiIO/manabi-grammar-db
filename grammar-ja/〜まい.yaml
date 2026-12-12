@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.424
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "もう言うまい。"
+  translations:
+    en: "I'll say no more."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "194215"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/194215
+      publishedText: "もう言うまい。"
+      publishedTextSHA256: 381d18de7c6b8f8da3d95afe4f6e8381254545aa13272683333fdf18de911c54
+    translation:
+      language: en
+      sentenceID: "31387"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/31387
+      publishedText: "I'll say no more."
+      publishedTextSHA256: 5ca7aac3c62490a9f71f64e0a3846ef0d0376b76e52de7aaeb62d624050a1ba1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000211.jsonl"
+      line: 330
+      occurrenceID: sent_067be9072faf2ea9be24a848a20cb5a3
+      translationID: tr_9dc81f699c05dc13a5f7954c83176c43

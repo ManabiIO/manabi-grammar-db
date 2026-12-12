@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1300
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "古い機種に比べてこちらのほうがずっと扱いやすい。"
+  translations:
+    en: "Compared with the old model, this is far easier to handle."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "174625"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/174625
+      publishedText: "古い機種に比べてこちらのほうがずっと扱いやすい。"
+      publishedTextSHA256: 020df796bd07ecbf6c8822db214b41cdcd052e5c6b54f9d39e13ea9bb3d7e749
+    translation:
+      language: en
+      sentenceID: "239844"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/239844
+      publishedText: "Compared with the old model, this is far easier to handle."
+      publishedTextSHA256: f9cf3da562ea8a6969978eaa4fad92ae50ad516d2a7e48e0e3a58096a6adf169
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000176.jsonl"
+      line: 403
+      occurrenceID: sent_6e5ef049a1fbe018a00b39baebc638c3
+      translationID: tr_c641c275ce3e420a2e70948408812b01

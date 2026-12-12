@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.112
 ruleVersion: 18
 examples: []
+exampleSentences:
+- sentence: "警官のくせに泥棒を怖がるなんて。"
+  translations:
+    en: "Even though he's a policeman, he's afraid of thieves."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "176375"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/176375
+      publishedText: "警官のくせに泥棒を怖がるなんて。"
+      publishedTextSHA256: bff6a1e7b4f3eb3163dc7fc1fe38427d96871fd37a3309d0a0bfbb671c168e94
+    translation:
+      language: en
+      sentenceID: "238088"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/238088
+      publishedText: "Even though he's a policeman, he's afraid of thieves."
+      publishedTextSHA256: f313028e6abc88a2ab2d3c27ce8e7a6136342f976d17132d3051894757fb8c12
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000180.jsonl"
+      line: 121
+      occurrenceID: sent_ac394c8bd316b7de4721c21845dd21ea
+      translationID: tr_21439253b747336a4cb0acaa80654fb7

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.308
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "これは若者向きの車です。"
+  translations:
+    en: "This is a car for young people."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "218276"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/218276
+      publishedText: "これは若者向きの車です。"
+      publishedTextSHA256: 47134b340af51785be9170875d9bdb31612caa3bcd73a9282422769b7714696a
+    translation:
+      language: en
+      sentenceID: "55588"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/55588
+      publishedText: "This is a car for young people."
+      publishedTextSHA256: 4e6c6ec73719e57bd24a560b69cdf2d126755b088d08024545f391cd4a3e7b20
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000258.jsonl"
+      line: 384
+      occurrenceID: sent_8cb3b9035a783fed36ebd2b1bb292f98
+      translationID: tr_34cbccb16b8370e15c47309cf422fe19

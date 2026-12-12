@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.413
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "ちょうど宿題を終えたところだ。"
+  translations:
+    en: "I have just finished my homework."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "159496"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/159496
+      publishedText: "ちょうど宿題を終えたところだ。"
+      publishedTextSHA256: eae8d7fe64d103ece17da1f96507f0dd9670e6ebe0ba1515aa0916536d61db06
+    translation:
+      language: en
+      sentenceID: "40141"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/40141
+      publishedText: "I have just finished my homework."
+      publishedTextSHA256: 3ca7889d6695aee845759778f9c19295674c2c9f46e9631acc888b2085aba3fd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000147.jsonl"
+      line: 202
+      occurrenceID: sent_9fff4d159f0e5cf753656650cb7b106e
+      translationID: tr_0f213ddfdf6ded7085cac4ed5f419129

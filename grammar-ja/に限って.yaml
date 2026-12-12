@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.143
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "その日に限って財布を家に忘れた。"
+  translations:
+    en: "I left my wallet at home on that particular day."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "207352"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/207352
+      publishedText: "その日に限って財布を家に忘れた。"
+      publishedTextSHA256: 9524b8d9c5717a7537a1bf57032ba680bbb6cb38df2f0c7fcc9fab87b10fb19a
+    translation:
+      language: en
+      sentenceID: "44604"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/44604
+      publishedText: "I left my wallet at home on that particular day."
+      publishedTextSHA256: 7010ee9ba732d8f2f4ad52965d4941909381d3628bb39fadfab733be9e19c73e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000237.jsonl"
+      line: 153
+      occurrenceID: sent_d53869db6e2f6f68b790806c4fc231b0
+      translationID: tr_0131486ee97a35adeed9d593fb54d57c
+- sentence: "急いでいる時に限ってバスが遅れる。"
+  translations:
+    en: "Our bus comes late, particularly when we are in a hurry."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "182594"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/182594
+      publishedText: "急いでいる時に限ってバスが遅れる。"
+      publishedTextSHA256: a8e37249f1a00503dd8bc7634fcde6e94d02c3d88eac484bf6164bb83eb40869
+    translation:
+      language: en
+      sentenceID: "19734"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/19734
+      publishedText: "Our bus comes late, particularly when we are in a hurry."
+      publishedTextSHA256: e5471ad7366ebe116cc3e9257c49062736f652f6de4218dc330a82d75412582e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000189.jsonl"
+      line: 41
+      occurrenceID: sent_a0126fef840192bd441bca21d476d574
+      translationID: tr_83cc09fa2faefa3a1ddc07bf412b3af6

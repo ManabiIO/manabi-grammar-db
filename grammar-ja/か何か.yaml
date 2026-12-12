@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1707
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "メモ用紙か何か貸してくれ。"
+  translations:
+    en: "Lend me a memo pad or something."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "412904"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/412904
+      publishedText: "メモ用紙か何か貸してくれ。"
+      publishedTextSHA256: dd136f621601efb99bea8f88038ef9bf9ef52e51ca86827545d03d6eb077dc36
+    translation:
+      language: en
+      sentenceID: "412912"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/412912
+      publishedText: "Lend me a memo pad or something."
+      publishedTextSHA256: 98b15c4ef0b6962d38b2a3a109933cc2adeae8518a855cc41b8d08dbd9d3af5f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000297.jsonl"
+      line: 500
+      occurrenceID: sent_afe31624525e9c147c9f131b019442cb
+      translationID: tr_84696cb7f2de2dbee69e54205e4f18c3

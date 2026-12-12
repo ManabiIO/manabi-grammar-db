@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1408
 ruleVersion: 15
 examples: []
+exampleSentences:
+- sentence: "このめずらしい切手は手にはいりにくいんだよ。"
+  translations:
+    en: "This rare stamp is hard to come by."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "223118"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/223118
+      publishedText: "このめずらしい切手は手にはいりにくいんだよ。"
+      publishedTextSHA256: 20336af21feb77c5f6bd5383d31d2bb3939c30f2eb8069faa625f3377eca6a31
+    translation:
+      language: en
+      sentenceID: "60448"
+      currentOwner: "al_ex_an_der"
+      url: https://tatoeba.org/en/sentences/show/60448
+      publishedText: "This rare stamp is hard to come by."
+      publishedTextSHA256: e944111ad69004ea3a54bc7fff459fd1cb9db0062be17fd66e70315d5c25acc1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000268.jsonl"
+      line: 162
+      occurrenceID: sent_2b9279c97771ab1c0bbd49e45dd061bb
+      translationID: tr_53b7cfba92b7ca7e65ca7c9699ff6ce9

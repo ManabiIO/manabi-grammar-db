@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.397
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "大雨で外出できなかったんです。"
+  translations:
+    en: "The heavy rain kept us from going out."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "137685"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/137685
+      publishedText: "大雨で外出できなかったんです。"
+      publishedTextSHA256: 6edd5ad370cebb3aecfe0bad66afe1e140b7dc0de2f17c33500e0dd00816115f
+    translation:
+      language: en
+      sentenceID: "275551"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/275551
+      publishedText: "The heavy rain kept us from going out."
+      publishedTextSHA256: 9d556436f690fdb8eee9bf94a449ef6f6cdd59b0c519ab135c0ef0168904f381
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000107.jsonl"
+      line: 168
+      occurrenceID: sent_3f0ea1d1ae95ab7508bc38db0cf43c34
+      translationID: tr_1a1c896bb25c9534f76e4360e8a754ca

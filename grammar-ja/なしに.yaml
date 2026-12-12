@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1319
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "十分な計画なしに攻撃は始められた。"
+  translations:
+    en: "The attack began without enough planning."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1643756"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/1643756
+      publishedText: "十分な計画なしに攻撃は始められた。"
+      publishedTextSHA256: ba0100866002da5cc6b4dd09969409955ed2a7d0cc405e88c05ac2724124b8de
+    translation:
+      language: en
+      sentenceID: "807424"
+      currentOwner: "Source_VOA"
+      url: https://tatoeba.org/en/sentences/show/807424
+      publishedText: "The attack began without enough planning."
+      publishedTextSHA256: 0796f608208c4cd859bb8b6077b77301ae5ebe56e8faeaa61dcfe870d1b727e3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000324.jsonl"
+      line: 7
+      occurrenceID: sent_9fb460833d0ad8e11593c493bd8072ec
+      translationID: tr_2b4596c7bc00fc6251088f4ee309896e

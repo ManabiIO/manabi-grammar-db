@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.946
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "奇抜な考えがふと心に浮かんだ。"
+  translations:
+    en: "A novel idea occurred to me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "183518"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/183518
+      publishedText: "奇抜な考えがふと心に浮かんだ。"
+      publishedTextSHA256: ae35384583d6c27daacf95465cad62a8f92847b4665b12e6a327b2368110ddec
+    translation:
+      language: en
+      sentenceID: "20640"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/20640
+      publishedText: "A novel idea occurred to me."
+      publishedTextSHA256: 3189467a3319da573bf57c081b7b12e1343efa7a176443c4cb6926c11215c13a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000190.jsonl"
+      line: 426
+      occurrenceID: sent_54ba858a492066c464aadaaa69571ced
+      translationID: tr_d5eb9e844dbcd3bb80ba4ccfd72b3087

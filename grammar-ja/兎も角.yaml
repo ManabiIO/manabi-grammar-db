@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1697
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "ともかく気にくわない。"
+  translations:
+    en: "Anyway, I don't like it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "199776"
+      currentOwner: "thuha0812"
+      url: https://tatoeba.org/en/sentences/show/199776
+      publishedText: "ともかく気にくわない。"
+      publishedTextSHA256: a0f90e46845d2f1c9ee0c5ae271bcb2b24137f68a220f2844127fb0b4957a5b6
+    translation:
+      language: en
+      sentenceID: "36979"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/36979
+      publishedText: "Anyway, I don't like it."
+      publishedTextSHA256: d24b1da4d482e1cd0b5a423a4a80747317094aa17505bacc4a4ee965b6c64ae5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000222.jsonl"
+      line: 266
+      occurrenceID: sent_8e6dcdc916c148ca0add62b4fa75dc50
+      translationID: tr_fcaea68567432617ecb7e15c52312252

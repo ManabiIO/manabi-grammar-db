@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1719
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "時間がたつのを忘れてしまった。"
+  translations:
+    en: "I lost track of time."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2041008"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/2041008
+      publishedText: "時間がたつのを忘れてしまった。"
+      publishedTextSHA256: a44e5c31435aa99bf095acf6664077672921fb98807e175256dd8a02d15a45ea
+    translation:
+      language: en
+      sentenceID: "1887546"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1887546
+      publishedText: "I lost track of time."
+      publishedTextSHA256: 384aa3e88e4ff14781f74e964464ae565385674454ec6965f1be115009bc26e9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000328.jsonl"
+      line: 132
+      occurrenceID: sent_6f8680588cf4f92cbc235e8ded62d893
+      translationID: tr_7882f71e94d5240ee8c7d4c658702b67

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1131
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "私は、若いうちに禿げたくない。"
+  translations:
+    en: "I don't want to go bald when I'm still young."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "162241"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/162241
+      publishedText: "私は、若いうちに禿げたくない。"
+      publishedTextSHA256: 6eef0575043a7c4b39f100f5c2e965913f9dd1998e95872658a712bea1efe78c
+    translation:
+      language: en
+      sentenceID: "252273"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/252273
+      publishedText: "I don't want to go bald when I'm still young."
+      publishedTextSHA256: 4a045b409690f65d0c4e9a029de6649832beed14957259298b610161709551b6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000152.jsonl"
+      line: 357
+      occurrenceID: sent_ab0aac9c05ebcf8dbe453deb42663d87
+      translationID: tr_d63ab7ed7ee0e1123339014824b0219e

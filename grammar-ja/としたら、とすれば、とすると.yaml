@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.297
 ruleVersion: 16
 examples: []
+exampleSentences:
+- sentence: "付き合うとしたらトムとジョンどっちがいい？"
+  translations:
+    en: "Who would you rather go out with, Tom or John?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3710325"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/3710325
+      publishedText: "付き合うとしたらトムとジョンどっちがいい？"
+      publishedTextSHA256: 48b19e566e6356cb901033e179ea4fe82b43ce9c7b24bbec988cdffa2871a523
+    translation:
+      language: en
+      sentenceID: "3739814"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/3739814
+      publishedText: "Who would you rather go out with, Tom or John?"
+      publishedTextSHA256: e47c8878228aadab6a822c241a9e73cf643a50cf6e7569fed6e51378d7f38dc1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000355.jsonl"
+      line: 455
+      occurrenceID: sent_1c55978ef693898daabf4fcd3b469a95
+      translationID: tr_6c716eb9a098f01b6d8348c072715411

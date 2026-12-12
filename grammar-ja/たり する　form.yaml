@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1100
 ruleVersion: 13
 examples: []
+exampleSentences:
+- sentence: "歌ったり踊ったりしましょう。"
+  translations:
+    en: "Let's sing and dance."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "186788"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/186788
+      publishedText: "歌ったり踊ったりしましょう。"
+      publishedTextSHA256: 4f574cef8eeccf53047d91eaf49596057bf5a73326257822005d7ef65c45807b
+    translation:
+      language: en
+      sentenceID: "23925"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/23925
+      publishedText: "Let's sing and dance."
+      publishedTextSHA256: 17f7c8ca64c024ed2f85d806de3f98d85b6dfe2af35e13b60a8df5a2c8945e28
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000197.jsonl"
+      line: 116
+      occurrenceID: sent_3d0f253a36bf997fbbffd45c20570e1a
+      translationID: tr_975de0f8e820280519fef53b13bc4a81

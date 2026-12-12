@@ -1,3 +1,34 @@
 ruleID: grammar.ja.nakerebanaranai.obligation
 ruleVersion: 12
 examples: []
+exampleSentences:
+- sentence: "買い物に行かなければならない。"
+  translations:
+    en: "I have to go shopping."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "121503"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/121503
+      publishedText: "買い物に行かなければならない。"
+      publishedTextSHA256: 94b014e28d50c5147e69f74fa37bb38d9aca08cf7a5b85fc710c1205e639c517
+    translation:
+      language: en
+      sentenceID: "282502"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/282502
+      publishedText: "I have to go shopping."
+      publishedTextSHA256: 58fe1e53762a9ed1e847eb79c5f9646ec3d6fe1cd474747feacec7da5d7adfce
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000093.jsonl"
+      line: 374
+      occurrenceID: sent_973b4e483203dc8bd2a6dfe6b003a286
+      translationID: tr_6613767e61291003cc905d3d6f98474a

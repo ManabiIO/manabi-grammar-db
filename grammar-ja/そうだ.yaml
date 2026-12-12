@@ -32,3 +32,33 @@ exampleSentences:
       line: 483
       occurrenceID: sent_e6f32fec649d4aff66f05f15e4363787
       translationID: tr_4d4f0d8549335513fd1a083cbf22190e
+- sentence: "彼は勤め口を探しているそうだ。"
+  translations:
+    en: "I hear he is looking for work."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "108286"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/108286
+      publishedText: "彼は勤め口を探しているそうだ。"
+      publishedTextSHA256: eed373e169980c9484d874a6300a1fc89ef9b4936f46ea3f10f2f5f63c72a74b
+    translation:
+      language: en
+      sentenceID: "295400"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/295400
+      publishedText: "I hear he is looking for work."
+      publishedTextSHA256: b0d0d588986cef088e14050167b5369e430a70a02ff4434af15a8dce44a00df3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000068.jsonl"
+      line: 312
+      occurrenceID: sent_196a8185c4c135ba195d03ed80981a7f
+      translationID: tr_b735d979c9bf7f09bdc18678211b6618

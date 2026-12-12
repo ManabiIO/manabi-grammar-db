@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.623
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "このＴシャツはいくらですか。"
+  translations:
+    en: "How much is this T-shirt?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "224043"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/224043
+      publishedText: "このＴシャツはいくらですか。"
+      publishedTextSHA256: 3bb5ef6cbe8a49f0eae134de1bad2a720227b897c14b1f39fa08fd6fd761830a
+    translation:
+      language: en
+      sentenceID: "61379"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/61379
+      publishedText: "How much is this T-shirt?"
+      publishedTextSHA256: c47d8f57eba726f4196f8ff91cf2ee9993dc296fbd4264af167dceb13eb8a045
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000270.jsonl"
+      line: 74
+      occurrenceID: sent_e98113feeda36172da3828197b5c7156
+      translationID: tr_5691aa3c7b855e4717563c4ccf3e032d

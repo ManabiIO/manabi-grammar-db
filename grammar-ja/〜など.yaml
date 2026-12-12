@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1313
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "私たちはサンドイッチやケーキなどを食べた。"
+  translations:
+    en: "We ate sandwiches, cakes, and so on."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "166510"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/166510
+      publishedText: "私たちはサンドイッチやケーキなどを食べた。"
+      publishedTextSHA256: 78693e2756446aec02da135480f74f8ab2b780c9c7ce95ef61de902d99c254b7
+    translation:
+      language: en
+      sentenceID: "247992"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/247992
+      publishedText: "We ate sandwiches, cakes, and so on."
+      publishedTextSHA256: 14c0064d4f74a75035f605d6e65eb3a0b0182fb07d9a8c458a3556a49f9bed4b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000160.jsonl"
+      line: 481
+      occurrenceID: sent_3c50328383a11dd21601ae319dbf854c
+      translationID: tr_7a098236b7503c9ca153eff9a938d4ae

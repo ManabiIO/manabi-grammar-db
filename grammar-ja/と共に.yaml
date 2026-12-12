@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.513
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "私と共に来てくれませんか。"
+  translations:
+    en: "Would you mind coming with me?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "164886"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/164886
+      publishedText: "私と共に来てくれませんか。"
+      publishedTextSHA256: 6372b2e510baba5f34882ea2db69726610b8642e3d60d167d05544c169d9b099
+    translation:
+      language: en
+      sentenceID: "249621"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/249621
+      publishedText: "Would you mind coming with me?"
+      publishedTextSHA256: 0bafd1c9c42857eb6700aa095a5d3c98be122ddc5db2de0b26d190fe1662d165
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000157.jsonl"
+      line: 427
+      occurrenceID: sent_a5aa9431218aec2687c75f3b6ad85f9c
+      translationID: tr_ea3a6ad8f1271d3b09210005e7cbd6b3

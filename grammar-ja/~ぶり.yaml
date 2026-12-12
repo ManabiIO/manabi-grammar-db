@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1686
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "１０年ぶりに、彼は家に戻った。"
+  translations:
+    en: "He returned home for the first time in ten years."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236014"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/236014
+      publishedText: "１０年ぶりに、彼は家に戻った。"
+      publishedTextSHA256: dd91465f94a81aceb4f9f5c08632aaf0d0756e9a0956948a1896e62097292d20
+    translation:
+      language: en
+      sentenceID: "73396"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/73396
+      publishedText: "He returned home for the first time in ten years."
+      publishedTextSHA256: 69f782e57e457137ccb78fbda3280416f47fb0d5a74ae58ceb5095503b85b394
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000293.jsonl"
+      line: 176
+      occurrenceID: sent_96b184d7a0df93222ccc2f9278b1abc8
+      translationID: tr_99b25ff7b56c457f053e19706ff8e3c1

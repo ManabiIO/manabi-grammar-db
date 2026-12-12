@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1207
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "お言葉に甘えてもう一杯頂きます。"
+  translations:
+    en: "If you insist, I'll have another drink."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "227181"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/227181
+      publishedText: "お言葉に甘えてもう一杯頂きます。"
+      publishedTextSHA256: 1f92e558d523499dbf3c779b77ba5b2ebc689200c8493d5f22039795867f2371
+    translation:
+      language: en
+      sentenceID: "64530"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/64530
+      publishedText: "If you insist, I'll have another drink."
+      publishedTextSHA256: 545e2216a6c8e53323f3f1ad1198002d8b78af4e86df111b5e983c63b3cb9928
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000276.jsonl"
+      line: 135
+      occurrenceID: sent_17f742db1b96c13420695525d5a2a24b
+      translationID: tr_0cb48ff878592dad47963d2818f2ffc8

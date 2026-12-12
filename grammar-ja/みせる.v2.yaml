@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.536
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "テッド叔父さんはパンダを見せるために、私たちを動物園へ連れて行った。"
+  translations:
+    en: "Uncle Ted took us to the zoo in order to show us the pandas."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "202218"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/202218
+      publishedText: "テッド叔父さんはパンダを見せるために、私たちを動物園へ連れて行った。"
+      publishedTextSHA256: b148d6806e858097932dcecbc9c59b49a3ef61b8d497cdc1d230383fa204509b
+    translation:
+      language: en
+      sentenceID: "39430"
+      currentOwner: "CN"
+      url: https://tatoeba.org/en/sentences/show/39430
+      publishedText: "Uncle Ted took us to the zoo in order to show us the pandas."
+      publishedTextSHA256: 11e137150560a4d946e022690dd7e5e7a7f98ea5848f3ee07bb65d83d680d8e8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000227.jsonl"
+      line: 138
+      occurrenceID: sent_2708d14356df5c737ecc25dce65b0fb3
+      translationID: tr_14ed67f8d0ffd5ddfbb9420452306da6

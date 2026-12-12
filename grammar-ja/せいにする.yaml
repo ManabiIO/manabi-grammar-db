@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1563
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "自分の失敗を人のせいにするな。"
+  translations:
+    en: "Don't blame others for your failure."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "149813"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/149813
+      publishedText: "自分の失敗を人のせいにするな。"
+      publishedTextSHA256: dcd7f8152b68c49e1b01cf66a7bedbe29b77635c02e640b3d4c42a5967c7282e
+    translation:
+      language: en
+      sentenceID: "264745"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/264745
+      publishedText: "Don't blame others for your failure."
+      publishedTextSHA256: d130c6a992f1b0588a864596bb05cd2091994691e866a183fb044381334fd895
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000128.jsonl"
+      line: 258
+      occurrenceID: sent_235f9599852455c5a6490affc17aceee
+      translationID: tr_b905404106acb678242f3bfb707611ef

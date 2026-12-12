@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1725
 ruleVersion: 11
 examples: []
+exampleSentences:
+- sentence: "ケーキを食べ過ぎないようにね。"
+  translations:
+    en: "Do not eat too much cake."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "225296"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/225296
+      publishedText: "ケーキを食べ過ぎないようにね。"
+      publishedTextSHA256: faf64d455f593c6cfb0f8526936de331bdacc845d7a0828b0a8362f173817754
+    translation:
+      language: en
+      sentenceID: "62633"
+      currentOwner: "CC"
+      url: https://tatoeba.org/en/sentences/show/62633
+      publishedText: "Do not eat too much cake."
+      publishedTextSHA256: 069afdf18f1594aea783317e7c4f7331c323fee6bde5bb392daff802fab73a01
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000272.jsonl"
+      line: 301
+      occurrenceID: sent_9610d3b3329e75c112fa46a3adea5c03
+      translationID: tr_05fac9e826940c895a8921e347342f6d

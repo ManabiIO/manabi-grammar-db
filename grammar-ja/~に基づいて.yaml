@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1688
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "その劇は実話に基づいていた。"
+  translations:
+    en: "The play was based on a true story."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "211159"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/211159
+      publishedText: "その劇は実話に基づいていた。"
+      publishedTextSHA256: 706b808c78426b0efb93451cc0fa472a6375dc1abb05370a3f358c599afb975b
+    translation:
+      language: en
+      sentenceID: "48433"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/48433
+      publishedText: "The play was based on a true story."
+      publishedTextSHA256: 5e590ada72ad549b3073a53416da563a8ff431ebc02679edc51f54582f679f4f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000244.jsonl"
+      line: 417
+      occurrenceID: sent_7b9a84b6b0fb10d67733f7513a68daba
+      translationID: tr_dc09cfa48bf68cea0bd7297c8185a69a

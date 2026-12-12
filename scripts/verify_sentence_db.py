@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from content import ROOT, collect_rows
+from content import ROOT, collect_rows, example_digest, validate_source_content
 
 
 CATALOG_SHA256 = "d2aa5f7ad7c8cfb8c9f4e44738a4cbae61418c60f9991c54adf75b142ae47c4e"
@@ -142,10 +142,10 @@ def verify_pair(document, example, snapshot_id, context):
     verify_credit(linked, linked.get("source_url"), translation, context, "English")
 
 
-def verify_sentence_db(build, root=ROOT):
+def verify_sentence_db(build, root=ROOT, *, rows=None):
     build = Path(build).resolve(strict=True)
     snapshot_id, shards = read_catalog(build)
-    pairs = cited_pairs(collect_rows(root), snapshot_id, shards)
+    pairs = cited_pairs(collect_rows(root) if rows is None else rows, snapshot_id, shards)
     for shard, citations in sorted(pairs.items()):
         spec = shards[shard]
         contents = verified_bytes(build, shard, spec["sha256"])
@@ -160,11 +160,16 @@ def verify_sentence_db(build, root=ROOT):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path, help="local Sentence DB build directory with the pinned catalog.json")
+    parser.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
     args = parser.parse_args()
     try:
-        result = verify_sentence_db(args.build)
+        rows = validate_source_content(collect_rows(ROOT))
+        result = verify_sentence_db(args.build, rows=rows)
     except (OSError, ValueError) as error:
         parser.error(str(error))
+    if args.print_lock:
+        print(example_digest(rows))
+        return
     print(f"Verified {result['pairs']} Tatoeba pairs across {result['shards']} shards in snapshot {result['snapshotID']}.")
 
 

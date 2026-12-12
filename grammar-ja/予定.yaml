@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1482
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "会議は東京で開かれる予定です。"
+  translations:
+    en: "The conference is to be held in Tokyo."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "185350"
+      currentOwner: "wat"
+      url: https://tatoeba.org/en/sentences/show/185350
+      publishedText: "会議は東京で開かれる予定です。"
+      publishedTextSHA256: 8155517da78944d6cd60f101fcac0bf1a25fbdfd3e2f94a5df86c5b52ebfe1c1
+    translation:
+      language: en
+      sentenceID: "22471"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/22471
+      publishedText: "The conference is to be held in Tokyo."
+      publishedTextSHA256: a9acf9a3604d84cd6b7c9e318fe6ca0e444fddd23290ecae59dbf54481b181d5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000194.jsonl"
+      line: 212
+      occurrenceID: sent_d325dfaa39e9814ec4dffc5bce949c33
+      translationID: tr_ce5cbf94e4f6c686848ae3dd8fdd6861

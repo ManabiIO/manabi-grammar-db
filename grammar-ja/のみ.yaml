@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1381
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "この種の植物は熱帯地方にのみ育ちます。"
+  translations:
+    en: "This kind of plant grows only in the tropical regions."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "221278"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/221278
+      publishedText: "この種の植物は熱帯地方にのみ育ちます。"
+      publishedTextSHA256: 1d6500585c015ee54d208dc616da2d2c8ee1604c1b5e941806af3ff202d98aff
+    translation:
+      language: en
+      sentenceID: "58601"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/58601
+      publishedText: "This kind of plant grows only in the tropical regions."
+      publishedTextSHA256: 79410b4cb0a66147a18f21c60d34150bac642c946504e6e67d3894879c58c657
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000264.jsonl"
+      line: 335
+      occurrenceID: sent_fe4c2abc3d7e1bda98f5d7db8bac6c1a
+      translationID: tr_428f40a00403511521691d356fa8d176
+- sentence: "知識は学習によってのみ習得することができる。"
+  translations:
+    en: "Knowledge can only be obtained by study."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "127048"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/127048
+      publishedText: "知識は学習によってのみ習得することができる。"
+      publishedTextSHA256: 41ab992138cd1466bf2f34930246f5e99b26b23f1edffbc7a6729386be891d49
+    translation:
+      language: en
+      sentenceID: "277042"
+      currentOwner: "U2FS"
+      url: https://tatoeba.org/en/sentences/show/277042
+      publishedText: "Knowledge can only be obtained by study."
+      publishedTextSHA256: 6299d924e2af0248cf12e318f3f7f33fd2c858862a2759dc454eb1f7e18a0706
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000104.jsonl"
+      line: 201
+      occurrenceID: sent_2043e09c563dec121f4c1aed7338bf30
+      translationID: tr_01c03c7a3c16c2a38bf93d4d8063b7b4

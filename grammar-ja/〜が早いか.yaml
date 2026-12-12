@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1366
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "授業の終わりのベルが鳴るが早いか、生徒達は教室を出て行った。"
+  translations:
+    en: "As soon as the school bell rang, the students left the classroom."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "6738930"
+      currentOwner: "andresangelini"
+      url: https://tatoeba.org/en/sentences/show/6738930
+      publishedText: "授業の終わりのベルが鳴るが早いか、生徒達は教室を出て行った。"
+      publishedTextSHA256: e2be4d4655d031e577151811fdefc4da02c393352eddb85ef4423db1708406a0
+    translation:
+      language: en
+      sentenceID: "6739001"
+      currentOwner: "andresangelini"
+      url: https://tatoeba.org/en/sentences/show/6739001
+      publishedText: "As soon as the school bell rang, the students left the classroom."
+      publishedTextSHA256: 3e714c6831c6cc043f1929eff9db27318cacb91330d571f23687d1faa4c1a54f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000364.jsonl"
+      line: 123
+      occurrenceID: sent_7afa2cb9cd356d04bfc7b9501df3f57a
+      translationID: tr_ff1bc6ea88f36f95413d2031701670c6

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.711
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "うちの庭は雑草だらけだった。"
+  translations:
+    en: "Our garden was full of weeds."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "228168"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/228168
+      publishedText: "うちの庭は雑草だらけだった。"
+      publishedTextSHA256: 906a1a40b0d1d1af5349c594002d3e250fe5bc3d870fd6d41f746542ded275d6
+    translation:
+      language: en
+      sentenceID: "65522"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/65522
+      publishedText: "Our garden was full of weeds."
+      publishedTextSHA256: 4d71ec7a8ed75777c6e4e4da9a2bab20dd0f5b6cbb7c35c2444dea472adf0b6c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000278.jsonl"
+      line: 85
+      occurrenceID: sent_13bc9571309d9703a63482e3414c1d16
+      translationID: tr_7e09e6b1d4b434572b651f374dbaadc9

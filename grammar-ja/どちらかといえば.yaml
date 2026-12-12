@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1477
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "どちらかといえば木造住宅に住みたい。"
+  translations:
+    en: "I'd rather live in a wooden house."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "200816"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/200816
+      publishedText: "どちらかといえば木造住宅に住みたい。"
+      publishedTextSHA256: 03b0b8512d0a0bd9cc94c7fc0ca939fe747880533bcfc6e6c2010c5a2349cd13
+    translation:
+      language: en
+      sentenceID: "38018"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38018
+      publishedText: "I'd rather live in a wooden house."
+      publishedTextSHA256: dd8e0abc4f2c61fd23ebe6910982408010527c2979580c36549b6f28266d011c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000224.jsonl"
+      line: 286
+      occurrenceID: sent_ab642d252eca74385af2f8e6e1d0c28c
+      translationID: tr_7851fffb67e38efec8bf791281fdd336

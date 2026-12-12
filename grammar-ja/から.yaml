@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1216
 ruleVersion: 14
 examples: []
+exampleSentences:
+- sentence: "時間があるから、やります。"
+  translations:
+    en: "I have time, so I'll do it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1430149"
+      currentOwner: "marcelostockle"
+      url: https://tatoeba.org/en/sentences/show/1430149
+      publishedText: "時間があるから、やります。"
+      publishedTextSHA256: f04aa879fc61fc864513e75a71dd1cb64df547769cfd9b6162c900b3304ff03a
+    translation:
+      language: en
+      sentenceID: "559403"
+      currentOwner: "Nm"
+      url: https://tatoeba.org/en/sentences/show/559403
+      publishedText: "I have time, so I'll do it."
+      publishedTextSHA256: d72bf541c6c498efeff201d65b96be1f19970553b675759581e5c4940503c62d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000319.jsonl"
+      line: 270
+      occurrenceID: sent_926130cd86f59a758bc3dd0a3661c467
+      translationID: tr_7514976ea2d4f8e3b78ba950e9a671fd

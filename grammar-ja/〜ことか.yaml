@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.244
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "これをどれだけ待っていたことか。"
+  translations:
+    en: "I can't tell you how long I've been waiting for this."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2150297"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/2150297
+      publishedText: "これをどれだけ待っていたことか。"
+      publishedTextSHA256: 73dfa356c9988162c0235d62e35b144bd484267ab903cef0868282b701dbbb7b
+    translation:
+      language: en
+      sentenceID: "1955015"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1955015
+      publishedText: "I can't tell you how long I've been waiting for this."
+      publishedTextSHA256: 8063c3d4e6817562f0af3d38b1d26e86280c800fc07dedf5b211c5cfc701b993
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000331.jsonl"
+      line: 225
+      occurrenceID: sent_e3d8c4600443e7b1945a56ff5b1f5dc3
+      translationID: tr_77b635c07fb4459efb2cd9ff26d6e42d

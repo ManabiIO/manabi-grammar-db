@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.249
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "出来るだけ早くお返事を下さい。"
+  translations:
+    en: "Please give us your answer as soon as possible."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "147681"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/147681
+      publishedText: "出来るだけ早くお返事を下さい。"
+      publishedTextSHA256: 101047bf16bca41f7f58e8e4d834d6163b13d5234e521210912cc11535d1b1c5
+    translation:
+      language: en
+      sentenceID: "266879"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/266879
+      publishedText: "Please give us your answer as soon as possible."
+      publishedTextSHA256: 4262d97e09cf63f940b617c6058998ffde2d0a7dba555b28f9356caa10358a5a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000124.jsonl"
+      line: 182
+      occurrenceID: sent_f90a1ac4bb81ea67c332e513a05b8d74
+      translationID: tr_9eec8ba34251517c6e48d6c4383b7865

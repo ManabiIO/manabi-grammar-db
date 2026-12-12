@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.652
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "もう少し記憶力がよければなあ。"
+  translations:
+    en: "I wish I had a better memory."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "194102"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/194102
+      publishedText: "もう少し記憶力がよければなあ。"
+      publishedTextSHA256: 7257ed9964be90504ad744d83a313cdd4ab29f31c1ad032847a96600f9799fd5
+    translation:
+      language: en
+      sentenceID: "31271"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/31271
+      publishedText: "I wish I had a better memory."
+      publishedTextSHA256: fa89a337c6032b87b452b7245ecd9d7c0b7763f8616926d4dbfae8aafd3a79e6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000211.jsonl"
+      line: 220
+      occurrenceID: sent_6b5bb19c137673086dc7f0a46e1e1dd4
+      translationID: tr_bf65aa1e4be909dd3b350a62b22754e3
+- sentence: "あした晴れてくれるといいなあ。"
+  translations:
+    en: "I hope the weather will clear up tomorrow."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "234462"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/234462
+      publishedText: "あした晴れてくれるといいなあ。"
+      publishedTextSHA256: 59872af133362e8dd320365731b906f48a1433ec427ea9511e66ded42dd4747f
+    translation:
+      language: en
+      sentenceID: "71838"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/71838
+      publishedText: "I hope the weather will clear up tomorrow."
+      publishedTextSHA256: 9c4c4929fb3910c03cf1839fc339f29b9eedcabcd7a3797848ffa9eed3324e62
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000290.jsonl"
+      line: 150
+      occurrenceID: sent_bf6ddea2ca93ed30b4c5213cadc0003e
+      translationID: tr_76e425b774509cfc0af475555dcb560b

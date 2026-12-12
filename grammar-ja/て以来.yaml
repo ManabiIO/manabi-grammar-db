@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.69
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "今世紀が始まって以来、多くの進歩があった。"
+  translations:
+    en: "Many improvements have been made since this century began."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "172333"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/172333
+      publishedText: "今世紀が始まって以来、多くの進歩があった。"
+      publishedTextSHA256: 16be4dc98192416a5c2438f5a64d584ab41b8d99c757a880708791003f1f6794
+    translation:
+      language: en
+      sentenceID: "242142"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/242142
+      publishedText: "Many improvements have been made since this century began."
+      publishedTextSHA256: 4b62c13bffa9c9759b929a0cf3037d971b337a321011198165c02b4f2bd5eaf0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000172.jsonl"
+      line: 159
+      occurrenceID: sent_640bc19c09eae8f497bf8de1acccc1e9
+      translationID: tr_a34c41a458a4b08c415904d0d51ad724

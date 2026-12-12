@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.418
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "一方で彼は私の報告書を賞賛したが、他方ではそれを批判した。"
+  translations:
+    en: "On one hand he praised my report, but on the other hand he criticized it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "190054"
+      currentOwner: "Blanka_Meduzo"
+      url: https://tatoeba.org/en/sentences/show/190054
+      publishedText: "一方で彼は私の報告書を賞賛したが、他方ではそれを批判した。"
+      publishedTextSHA256: 8f50ba5f1d16f7e1a67f968886f5c0e993cd1d61f633f0e198be7e2bb8ed22ed
+    translation:
+      language: en
+      sentenceID: "27210"
+      currentOwner: "garynw"
+      url: https://tatoeba.org/en/sentences/show/27210
+      publishedText: "On one hand he praised my report, but on the other hand he criticized it."
+      publishedTextSHA256: 58c36f316de8f9d5bedc11db182b0c0e5c7341057b0cb58dd4e548e420772c01
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000203.jsonl"
+      line: 302
+      occurrenceID: sent_635bc234f5e9af4d2d736c90b0804cec
+      translationID: tr_0444ae76d95f1b6e76fa6734da9b2677

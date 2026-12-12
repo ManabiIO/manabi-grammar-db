@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.766
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "私たちは狭い道を歩いていった。"
+  translations:
+    en: "We walked along a narrow path."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "165913"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/165913
+      publishedText: "私たちは狭い道を歩いていった。"
+      publishedTextSHA256: 6dcbde01b3037d0c20ff3177d6f6366a466c96919e0fbbf3aa2bf834e0d83840
+    translation:
+      language: en
+      sentenceID: "248591"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/248591
+      publishedText: "We walked along a narrow path."
+      publishedTextSHA256: 3e4a2c5fec98a28a9054f52d8a98111fa7ac59770e0ce46f004538f3bd750216
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000159.jsonl"
+      line: 407
+      occurrenceID: sent_3bc45aa7e032f733facb93c47e9c559e
+      translationID: tr_459ac72f121709ac680ddff4913a6cf8

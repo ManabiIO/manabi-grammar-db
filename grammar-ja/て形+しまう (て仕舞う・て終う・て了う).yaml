@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1400
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "２日後に食べ物がなくなってしまった。"
+  translations:
+    en: "After two days our food gave out."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "235414"
+      currentOwner: "e4zh1nmcz"
+      url: https://tatoeba.org/en/sentences/show/235414
+      publishedText: "２日後に食べ物がなくなってしまった。"
+      publishedTextSHA256: 6574b49d4f133f6f5c5c9b868b79d0deac76388953140674015cbe2896cbaf73
+    translation:
+      language: en
+      sentenceID: "72792"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/72792
+      publishedText: "After two days our food gave out."
+      publishedTextSHA256: 837d872a151aa8a2f14ae549d87b5e58905237cc54b0eca9ba879dca0a82b934
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000292.jsonl"
+      line: 88
+      occurrenceID: sent_deab8de881b89e36cef3dc422becd8de
+      translationID: tr_5bd29976aad02d3feaa248e065bf31d1

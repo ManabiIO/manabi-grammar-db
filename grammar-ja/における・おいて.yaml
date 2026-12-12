@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.970
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "音楽における好みは人によって異なる。"
+  translations:
+    en: "Tastes in music vary from person to person."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "188293"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/188293
+      publishedText: "音楽における好みは人によって異なる。"
+      publishedTextSHA256: 73cc283045ceecddba82dc75549e27b482041a259e216e82f0dbe24fe0ca337c
+    translation:
+      language: en
+      sentenceID: "25435"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/25435
+      publishedText: "Tastes in music vary from person to person."
+      publishedTextSHA256: 7d907c03d35bb56192834e76caf6d2d5d1377574a6c556764166a631cc4113e5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000200.jsonl"
+      line: 77
+      occurrenceID: sent_5925b3f5e85c948901b6822b847d23be
+      translationID: tr_a696716483ee4ed6c7cd23622ba53120

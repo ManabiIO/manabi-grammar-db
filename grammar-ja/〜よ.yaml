@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.752
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼は車が運転できる年齢ですよ。"
+  translations:
+    en: "He is old enough to drive a car."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "104673"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/104673
+      publishedText: "彼は車が運転できる年齢ですよ。"
+      publishedTextSHA256: 55436a8206f4ae2dbfd9ce4984448806cb8ce50abefb55389f8c5b9110356356
+    translation:
+      language: en
+      sentenceID: "288078"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/288078
+      publishedText: "He is old enough to drive a car."
+      publishedTextSHA256: 2fe1ca1733fdd49596fee472233eb38e88ab4711589f544c414fa0157bf5a042
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000061.jsonl"
+      line: 261
+      occurrenceID: sent_289f4ef8785dd8faa05c7a78df1c0f9a
+      translationID: tr_ff83d7dde614fb52f73f35b08915d554

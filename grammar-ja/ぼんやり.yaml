@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1666
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "遠くにぼんやりした明かりが見えた。"
+  translations:
+    en: "We saw a dim light in the distance."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "188692"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/188692
+      publishedText: "遠くにぼんやりした明かりが見えた。"
+      publishedTextSHA256: 1fb4f007ef60e04a97626f2b1264cf182673b141bbd31fa0a289df3c8d76e3c7
+    translation:
+      language: en
+      sentenceID: "25838"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/25838
+      publishedText: "We saw a dim light in the distance."
+      publishedTextSHA256: e9a3fd5a6717cfae9c146134a56e1f43db2272245ca069572c5de3f52a33443f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000200.jsonl"
+      line: 466
+      occurrenceID: sent_e64165df0c83f657d837692dcbe8f7f5
+      translationID: tr_b35873b9ba5ae4ea14f5416a75f01906

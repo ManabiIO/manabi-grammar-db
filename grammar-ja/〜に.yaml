@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.626
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "テレビのリモコンがソファーの下にある。"
+  translations:
+    en: "There is a TV remote control under the couch."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "237511"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/237511
+      publishedText: "テレビのリモコンがソファーの下にある。"
+      publishedTextSHA256: 513ace8c80783794f4cda722e6da77af42aeb9546f4855ce1c35658681f61117
+    translation:
+      language: en
+      sentenceID: "39223"
+      currentOwner: "Swift"
+      url: https://tatoeba.org/en/sentences/show/39223
+      publishedText: "There is a TV remote control under the couch."
+      publishedTextSHA256: 389bfa2f65011de6e51f8b5f5923cd3e5ccd291479aa48cd44a979bfbdeaa5d0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000295.jsonl"
+      line: 243
+      occurrenceID: sent_d237911e20ff875e7f4ca9d1407dc39e
+      translationID: tr_951484892f184f146858d47385d9808f

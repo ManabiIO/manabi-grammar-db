@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1095
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "私はどんな困難にも耐えてみせる。"
+  translations:
+    en: "I'm sure I can overcome any difficulty."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "159219"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/159219
+      publishedText: "私はどんな困難にも耐えてみせる。"
+      publishedTextSHA256: e4cb950e00f9461ed37ac36650c913db6e25777756e76fca05b60720edf4492e
+    translation:
+      language: en
+      sentenceID: "255305"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/255305
+      publishedText: "I'm sure I can overcome any difficulty."
+      publishedTextSHA256: 80a5f2c4eee542f43078aad7e6bdf78a600d46349ccc5168e733ee09a1256555
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000146.jsonl"
+      line: 429
+      occurrenceID: sent_f6b220b730ba4e6ab30b0a963e1a93f8
+      translationID: tr_ccce0e27436c851f0261cf12f46bb63e

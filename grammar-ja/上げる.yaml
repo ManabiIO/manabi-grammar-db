@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1312
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "おいしい夕食をつくってあげるね。"
+  translations:
+    en: "I'm going to cook you a nice dinner."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "227832"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/227832
+      publishedText: "おいしい夕食をつくってあげるね。"
+      publishedTextSHA256: e0629a315e7748cd3f031a26d096a8f3c4f466047f17a7176b1527e8bdadef1c
+    translation:
+      language: en
+      sentenceID: "65185"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/65185
+      publishedText: "I'm going to cook you a nice dinner."
+      publishedTextSHA256: fff40fad0fe7ae0dc581ce2381d29359743ea8b0e83039d57634042cfbd7f0a9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000277.jsonl"
+      line: 257
+      occurrenceID: sent_383e334cbfba432732abf7f112cae5c0
+      translationID: tr_c2f4e1e73a8ab4f0ebc72f74ea3d47ab

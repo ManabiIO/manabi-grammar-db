@@ -32,3 +32,33 @@ exampleSentences:
       line: 408
       occurrenceID: sent_cc137be0d8953027bbaae7f9354d83dc
       translationID: tr_709aae3725ab27120497ea7db9bc909b
+- sentence: "彼女はいつもにこにこしている。"
+  translations:
+    en: "She is always smiling."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "93315"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/93315
+      publishedText: "彼女はいつもにこにこしている。"
+      publishedTextSHA256: 24bc55731922917d48b4420b81d25922755d83f1827661e135a799ef31b091df
+    translation:
+      language: en
+      sentenceID: "68338"
+      currentOwner: "CC"
+      url: https://tatoeba.org/en/sentences/show/68338
+      publishedText: "She is always smiling."
+      publishedTextSHA256: 259a5ed7511847eb787a3300784033021d7c9f5d836786e2c0729f48db3af4a5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000039.jsonl"
+      line: 82
+      occurrenceID: sent_930352c540928f2f89a8946c2961a6eb
+      translationID: tr_a40ae4e279117e4e0e561a666b87104d

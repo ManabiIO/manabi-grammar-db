@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.696
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "あの子は少々恥ずかしがり屋でしてね。"
+  translations:
+    en: "She's a bit shy."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "3626375"
+      currentOwner: "arnab"
+      url: https://tatoeba.org/en/sentences/show/3626375
+      publishedText: "あの子は少々恥ずかしがり屋でしてね。"
+      publishedTextSHA256: 11bd9ef30399f4aba7817c54824500ecdaf61f67424771b909d9a3fcbc1eec75
+    translation:
+      language: en
+      sentenceID: "1894255"
+      currentOwner: "Spamster"
+      url: https://tatoeba.org/en/sentences/show/1894255
+      publishedText: "She's a bit shy."
+      publishedTextSHA256: a1a827fdcd3bf201927742651c3296f0caf0069639c43f6bedb9ddf57d0535cc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000355.jsonl"
+      line: 133
+      occurrenceID: sent_a41b70ccf45eb38ac5fb5edd76588381
+      translationID: tr_5670d72d30da75509693c9491edb5927

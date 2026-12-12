@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1279
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "すべての人は生まれながらに平等である。"
+  translations:
+    en: "All men are created equal."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "214432"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/214432
+      publishedText: "すべての人は生まれながらに平等である。"
+      publishedTextSHA256: f95296789b1b6a7594eebe78b453e423573af03de7d383f64d4a4ddc74797b4c
+    translation:
+      language: en
+      sentenceID: "51724"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/51724
+      publishedText: "All men are created equal."
+      publishedTextSHA256: 6b94661b3b98bff7a31034ad837a87a60241eda9de4f4453d7f656cdaa99d313
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000251.jsonl"
+      line: 108
+      occurrenceID: sent_fdffec4e9db41f15ff01191b4c8fd268
+      translationID: tr_342fa023f0cbffa57410402ba08277fc

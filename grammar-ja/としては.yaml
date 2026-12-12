@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1213
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "１０歳の少年としては彼は利口だ。"
+  translations:
+    en: "He is very clever for a boy of ten."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236057"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/236057
+      publishedText: "１０歳の少年としては彼は利口だ。"
+      publishedTextSHA256: f7ec1c6a3d4c459fc5e5ea608e2851a68c3d8f1a4ec197d27f52ca1baabeb1a6
+    translation:
+      language: en
+      sentenceID: "73438"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/73438
+      publishedText: "He is very clever for a boy of ten."
+      publishedTextSHA256: 478ec2728da50461baac3adde097390382ee9256ccce2f75d033b8b33ba3d8ce
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000293.jsonl"
+      line: 217
+      occurrenceID: sent_fc6abe985422ed22a2cd9d0dfdf6018b
+      translationID: tr_db6df8d51f1e82c55438e2448a29eb8e

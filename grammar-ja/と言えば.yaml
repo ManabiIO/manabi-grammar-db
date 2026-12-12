@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1712
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "メアリーと言えば、しばらく会ってないな。"
+  translations:
+    en: "Speaking of Mary, I have not seen her for a long time."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "194861"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/194861
+      publishedText: "メアリーと言えば、しばらく会ってないな。"
+      publishedTextSHA256: 69e57e2c93c1083c19c19d3072f5dbcbc10281649c2200d962b996b9bdf3ed12
+    translation:
+      language: en
+      sentenceID: "32035"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/32035
+      publishedText: "Speaking of Mary, I have not seen her for a long time."
+      publishedTextSHA256: 038b343dd08f37032749af60c9fdcc3412b37a9959ec544844d58fe222db3d97
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000212.jsonl"
+      line: 463
+      occurrenceID: sent_e3baaf3d960671dde427c882f66c2968
+      translationID: tr_608b299a41fcd33e11436b4c5e2c79f1

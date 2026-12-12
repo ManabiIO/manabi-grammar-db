@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.1552
 ruleVersion: 14
 examples: []
+exampleSentences:
+- sentence: "これは本物のダイヤに違いない。"
+  translations:
+    en: "This must be a real diamond."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "218080"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/218080
+      publishedText: "これは本物のダイヤに違いない。"
+      publishedTextSHA256: a0b98cfa1efcf83ef2e24baebe84a83a4ae86356ee5e7e1817acdeb87220208d
+    translation:
+      language: en
+      sentenceID: "55391"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/55391
+      publishedText: "This must be a real diamond."
+      publishedTextSHA256: 388f7a0e3ecfcd218707cb3d577eb9333d1b9b23dc123538804d9acceded4e8b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000258.jsonl"
+      line: 194
+      occurrenceID: sent_87ced4512c274aa6cd263598f1bc888e
+      translationID: tr_be6f40dea1142de81ba76ce4756f55f4
+- sentence: "今頃ロンドンは寒いに違いない。"
+  translations:
+    en: "London must be cold now."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "172413"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/172413
+      publishedText: "今頃ロンドンは寒いに違いない。"
+      publishedTextSHA256: 853e76e00169bc4f26e14ad6128046de22a182fdba5bcb95473103f2dff4572e
+    translation:
+      language: en
+      sentenceID: "242062"
+      currentOwner: "CN"
+      url: https://tatoeba.org/en/sentences/show/242062
+      publishedText: "London must be cold now."
+      publishedTextSHA256: 8e23269864ac5cd69b66fadedda21a2e0a28952f76c335af9392c96efdc0c629
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000172.jsonl"
+      line: 236
+      occurrenceID: sent_6a2d08a03df9dee8ef8b3a8f72983c25
+      translationID: tr_6c9619d232ca08fe3c25104df1a52a0c

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1652
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "あっと言う間の出来事でした。"
+  translations:
+    en: "It happened in a flash."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "234331"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/234331
+      publishedText: "あっと言う間の出来事でした。"
+      publishedTextSHA256: d2c31b2fdda8f1b7962134ec8d986d1055d62fe9f03804d190476a424d635769
+    translation:
+      language: en
+      sentenceID: "71706"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/71706
+      publishedText: "It happened in a flash."
+      publishedTextSHA256: be667fd6c5a99741c30726ad94cf5f1cda237a8ab63e9c5a0b1496dd841fa6f7
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000290.jsonl"
+      line: 22
+      occurrenceID: sent_8454e841c75079634669edc167d9e944
+      translationID: tr_f6425e96f0d04e7d6d2d5bf50321094b

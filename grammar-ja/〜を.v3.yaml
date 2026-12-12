@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.767
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "あなたは朝何時に家を出ますか。"
+  translations:
+    en: "What time do you leave home in the morning?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "231726"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/231726
+      publishedText: "あなたは朝何時に家を出ますか。"
+      publishedTextSHA256: dd24371ec0ce194cc896bf17f1f1820dd9889d1269207b9c8e861f6db92fa0b0
+    translation:
+      language: en
+      sentenceID: "69093"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/69093
+      publishedText: "What time do you leave home in the morning?"
+      publishedTextSHA256: 37b2f98f9b69e6caf2ef5283b6b2d5157a57f66f9595e01965ed03b28ff2e152
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000285.jsonl"
+      line: 81
+      occurrenceID: sent_3d09cf1098595556dc07559e3a4d8b54
+      translationID: tr_866658c44a66ec0215320ceef748465d

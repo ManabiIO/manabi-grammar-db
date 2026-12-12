@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1639
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "今ちょっと気になる噂を耳にした。"
+  translations:
+    en: "I've just heard a disturbing rumor."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "172796"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/172796
+      publishedText: "今ちょっと気になる噂を耳にした。"
+      publishedTextSHA256: cb71a17faff2b2646d268e4a80efbf6fdffc69407e247b4b67abe396fc080f89
+    translation:
+      language: en
+      sentenceID: "241677"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/241677
+      publishedText: "I've just heard a disturbing rumor."
+      publishedTextSHA256: 6baaae3d80df27db4b8ffd4f52b5fc14e2160b3da42b185db7cd0a701ef0bb84
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000173.jsonl"
+      line: 111
+      occurrenceID: sent_82d6ce202b0ee29da25597bc84442b6f
+      translationID: tr_a409452412c7fa26920f3cee5a8dc410

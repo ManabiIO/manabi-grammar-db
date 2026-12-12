@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1302
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "私は彼に戸を開けさせた。"
+  translations:
+    en: "I made him open the door."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "154153"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/154153
+      publishedText: "私は彼に戸を開けさせた。"
+      publishedTextSHA256: e65ba450b209aa24e3ae51f6b40d47fd86ac46a0e928ebc6d5d145e5e2d8bcb2
+    translation:
+      language: en
+      sentenceID: "260389"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/260389
+      publishedText: "I made him open the door."
+      publishedTextSHA256: facd22912a135df73dafb2496760e81223b14630f2e38a5b322f06f1131eb55a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000136.jsonl"
+      line: 497
+      occurrenceID: sent_7f74e59b9cc2ddaa2ca660d3ba1eca6c
+      translationID: tr_d25de6d828f3840e48d3521182f619d4

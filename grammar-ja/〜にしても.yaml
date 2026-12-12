@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.990
 ruleVersion: 14
 examples: []
+exampleSentences:
+- sentence: "どこへ行くにしても私は道に迷う。"
+  translations:
+    en: "No matter where I go, I get lost."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1075190"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/1075190
+      publishedText: "どこへ行くにしても私は道に迷う。"
+      publishedTextSHA256: b4f815404bad22be40e8a1e0f6ead38d655d0378bdb9d30bd525cd6356ba62a8
+    translation:
+      language: en
+      sentenceID: "1312868"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/1312868
+      publishedText: "No matter where I go, I get lost."
+      publishedTextSHA256: 0adb4c21600107d249b14845cc10bd53ded2f621d660d3eb86f7e7df516ba95e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000310.jsonl"
+      line: 17
+      occurrenceID: sent_63aac83c2840ad944aed14475c70cc77
+      translationID: tr_de3e2310368a480591c38a8a1c3f35c4

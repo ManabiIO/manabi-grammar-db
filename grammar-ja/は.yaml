@@ -34,3 +34,33 @@ exampleSentences:
       line: 488
       occurrenceID: sent_0332e9fa1b0c3a5262a410c5b94986d8
       translationID: tr_cdf7d114f95ce04d3715e5edc8f01acd
+- sentence: "私はアメリカ人です。"
+  translations:
+    en: "I am an American."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "161499"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/161499
+      publishedText: "私はアメリカ人です。"
+      publishedTextSHA256: d340da53de07fe1ee1b4a4abe55d6fcc65725f5e65c4fd36c5030dfccf0e6b32
+    translation:
+      language: en
+      sentenceID: "253017"
+      currentOwner: "CN"
+      url: https://tatoeba.org/en/sentences/show/253017
+      publishedText: "I am an American."
+      publishedTextSHA256: 15ccd00cb13c965a5245ee4d30f61f4b8fdd8a42cb4534b38c1df868d1507519
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000151.jsonl"
+      line: 151
+      occurrenceID: sent_6953a3bfeecf1b53e2b4a088e02ab0ce
+      translationID: tr_0183b0d3c4a4cb957f1cd907b0a776aa

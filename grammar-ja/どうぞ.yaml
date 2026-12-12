@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1717
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "どうぞ遠慮なく質問してください。"
+  translations:
+    en: "Please feel free to ask questions."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201297"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/201297
+      publishedText: "どうぞ遠慮なく質問してください。"
+      publishedTextSHA256: 604906127a4d548fac31c345de301d312d49db66961f680d50a96feae05928b5
+    translation:
+      language: en
+      sentenceID: "38505"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38505
+      publishedText: "Please feel free to ask questions."
+      publishedTextSHA256: 9f788338ff968dc5b2ce1f28382a6e3d3f0e49c8e53248d31d2e4fbf4c8f8cb4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 249
+      occurrenceID: sent_9e7db358f479d2346b63924192b8e3bb
+      translationID: tr_d7c13be3dd2066e3ba2af121efed34b8

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.100
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "予想に反して楽に勝てましたね。"
+  translations:
+    en: "Contrary to expectations, they won with ease."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "393792"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/393792
+      publishedText: "予想に反して楽に勝てましたね。"
+      publishedTextSHA256: 20f20af98d46b89b4c518084f8a3a2a261825eab46c60e0882aca6ee151b68dd
+    translation:
+      language: en
+      sentenceID: "393793"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/393793
+      publishedText: "Contrary to expectations, they won with ease."
+      publishedTextSHA256: 4ffb3f603aafed94a07fe2189e54a9a9198492bd05c3717d9f7bacb16be3ab64
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000297.jsonl"
+      line: 97
+      occurrenceID: sent_7f23d33acdfdbfa9a720180bb85e35e6
+      translationID: tr_a09171b1c9841162e6dc4b2d98f2149f

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.410
 ruleVersion: 11
 examples: []
+exampleSentences:
+- sentence: "あなたが何を言ったとしても、私の気は変わらない。"
+  translations:
+    en: "No matter what you may say, I won't change my mind."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "1889604"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/1889604
+      publishedText: "あなたが何を言ったとしても、私の気は変わらない。"
+      publishedTextSHA256: 5876136e5241ea90441b13ed309e9febe809cd1032a0c1977ee5e7fb695dfef6
+    translation:
+      language: en
+      sentenceID: "2349013"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/2349013
+      publishedText: "No matter what you may say, I won't change my mind."
+      publishedTextSHA256: 12c65ef33e949c3efe47f82a4418416e9fd4d375390970bdd5afb901adaae247
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000327.jsonl"
+      line: 266
+      occurrenceID: sent_42f7f0c97a44e3b5db6c12d79569b405
+      translationID: tr_1a05e72424179f3687a06ec382bcac94

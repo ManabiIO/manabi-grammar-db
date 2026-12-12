@@ -1,3 +1,64 @@
 ruleID: grammar.ja.source.takoboto.861
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼は少し疲れているようですね。"
+  translations:
+    en: "He looks a bit tired, doesn't he?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "104090"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/104090
+      publishedText: "彼は少し疲れているようですね。"
+      publishedTextSHA256: 8a29aa5af510e016988d32395aeae6c40277f5b2888e480a16f50013874875fa
+    translation:
+      language: en
+      sentenceID: "299602"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/299602
+      publishedText: "He looks a bit tired, doesn't he?"
+      publishedTextSHA256: 38cbd978efaf9690406e1b0049f7fe6647246d374423524969f87f2a12e9f2c6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000060.jsonl"
+      line: 189
+      occurrenceID: sent_835a86aa7cb8f8460e0b8585dff31d7f
+      translationID: tr_e3e2b435bbed2706702b93c9d34e5d3d
+- sentence: "誰もその真相を知らないようだ。"
+  translations:
+    en: "It seems that no one knows the truth."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "136503"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/136503
+      publishedText: "誰もその真相を知らないようだ。"
+      publishedTextSHA256: 0df847e57563b0abacf7de403dea113da6e4ac4c796673e9a53c7652bbc9b0de
+    translation:
+      language: en
+      sentenceID: "40359"
+      currentOwner: "sacredceltic"
+      url: https://tatoeba.org/en/sentences/show/40359
+      publishedText: "It seems that no one knows the truth."
+      publishedTextSHA256: 4f0e774487a44c3e5b383ecd8a42780a5be4e8871066a4d3714c8b8974d895d3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000105.jsonl"
+      line: 151
+      occurrenceID: sent_2546b110b0154245cb18fdb2e4af6b60
+      translationID: tr_dfa68b7be245afb9a86b5a7244aa8dd7

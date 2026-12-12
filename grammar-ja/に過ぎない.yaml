@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.144
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "我々の世界は宇宙のほんの小さな一部分に過ぎない。"
+  translations:
+    en: "Our world is only one small part of the universe."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "186243"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/186243
+      publishedText: "我々の世界は宇宙のほんの小さな一部分に過ぎない。"
+      publishedTextSHA256: f2b49d0d7e6c995a584844ca236c059134fdad5fc9ae64cb58c55961202808ad
+    translation:
+      language: en
+      sentenceID: "23378"
+      currentOwner: "Swift"
+      url: https://tatoeba.org/en/sentences/show/23378
+      publishedText: "Our world is only one small part of the universe."
+      publishedTextSHA256: 31d52574a7b81145eb1c9dd20e2b1f673e5e8ab1a425e1a1cfd920d15dd84885
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000196.jsonl"
+      line: 83
+      occurrenceID: sent_66fb7e967a6d78761afa39a04e7b9d31
+      translationID: tr_44370f938daa8bc5aed8cba2d5f60051

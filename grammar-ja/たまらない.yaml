@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1590
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "冷たいものを飲みたくてたまらない。"
+  translations:
+    en: "I'm dying for a cold drink."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "77669"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/77669
+      publishedText: "冷たいものを飲みたくてたまらない。"
+      publishedTextSHA256: fa2861629bb280a49a153ca623b934867c45bfb7ef746c07e8a14849d37a3ad5
+    translation:
+      language: en
+      sentenceID: "262251"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/262251
+      publishedText: "I'm dying for a cold drink."
+      publishedTextSHA256: 49ce47f73f127bf155d26e736c5288a58b4d0e2c586073faa1e84d298d17a50e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000008.jsonl"
+      line: 249
+      occurrenceID: sent_2bab6aeb8802e187802400044e23dfe1
+      translationID: tr_ccd8b79081d62670f764045d16753d4e

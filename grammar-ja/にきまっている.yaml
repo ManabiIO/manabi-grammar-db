@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.275
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "うちの母はノーと言うに決まっている。"
+  translations:
+    en: "My mother is certain to say no."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "228158"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/228158
+      publishedText: "うちの母はノーと言うに決まっている。"
+      publishedTextSHA256: 39801aa6a105f209b77870e4f02ce23dae5b2e6f95a16b402ea65ad07f1f272e
+    translation:
+      language: en
+      sentenceID: "65512"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/65512
+      publishedText: "My mother is certain to say no."
+      publishedTextSHA256: 6a8bd78dfeac50f10ca7075dd2624615b4302f85286cf0297112a841ecb2a2a2
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000278.jsonl"
+      line: 75
+      occurrenceID: sent_3292d31f23f03641127f968fcc88911e
+      translationID: tr_07c6b80f4c9485f1c92a7c3f051d9f79

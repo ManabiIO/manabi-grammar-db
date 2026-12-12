@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1731
 ruleVersion: 13
 examples: []
+exampleSentences:
+- sentence: "そういうわけで彼は怒ったのだ。"
+  translations:
+    en: "That is why he got angry."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "213938"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/213938
+      publishedText: "そういうわけで彼は怒ったのだ。"
+      publishedTextSHA256: 79cded3be1b8b5c4408504994c653a707fd1298f46d0a53df27dc623d68cf560
+    translation:
+      language: en
+      sentenceID: "51226"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/51226
+      publishedText: "That is why he got angry."
+      publishedTextSHA256: e8b251f3c2ab673f54a3ca15aa3e970776d164fc5b798163978f771fc5688ea8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000250.jsonl"
+      line: 125
+      occurrenceID: sent_863756eec62b879ea41e606b95f73129
+      translationID: tr_0908e95b799d49fba755aa1d4bceeb4f

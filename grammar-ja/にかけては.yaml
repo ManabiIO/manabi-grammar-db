@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1683
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "数学にかけては彼はクラスの誰にも引けを取らない。"
+  translations:
+    en: "When it comes to mathematics, he is second to none in his class."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "143569"
+      currentOwner: "wat"
+      url: https://tatoeba.org/en/sentences/show/143569
+      publishedText: "数学にかけては彼はクラスの誰にも引けを取らない。"
+      publishedTextSHA256: 5abc1fdb0e1b7d921c5ed1973a4e8c05151b7c0e00494b72ce09bd5ec1c61293
+    translation:
+      language: en
+      sentenceID: "270998"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/270998
+      publishedText: "When it comes to mathematics, he is second to none in his class."
+      publishedTextSHA256: 538d588029b4fd9971bdc13b6fe044b2d6ec50b0a6adbf10170b8649c43f5647
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000116.jsonl"
+      line: 184
+      occurrenceID: sent_582c36d9d995be2bd9899c6fa056b5ed
+      translationID: tr_6e5a0f57dad4b9ebda6b2972d7095914

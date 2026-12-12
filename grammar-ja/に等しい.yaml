@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1474
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "３角形のすべての角の和は１８０度に等しい。"
+  translations:
+    en: "The sum of all the angles in a triangle equals 180 degrees."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "235339"
+      currentOwner: "e4zh1nmcz"
+      url: https://tatoeba.org/en/sentences/show/235339
+      publishedText: "３角形のすべての角の和は１８０度に等しい。"
+      publishedTextSHA256: b15d8fe39d07647ac6434007adffcddeb01e3a2659ac9d0b518dfbb222e48368
+    translation:
+      language: en
+      sentenceID: "72717"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/72717
+      publishedText: "The sum of all the angles in a triangle equals 180 degrees."
+      publishedTextSHA256: f841a915fd211e28e1e04ee642ffe16d14ac66253d3051c39bd7b2bf6d5686d1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000292.jsonl"
+      line: 14
+      occurrenceID: sent_b46e205f2f50f8be384cc677bde2b751
+      translationID: tr_c4c810583dbe270eaf1986222589c50e

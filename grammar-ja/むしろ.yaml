@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.842
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "私はむしろ田舎に一人で住みたい。"
+  translations:
+    en: "I would rather live alone in the country."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "158823"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/158823
+      publishedText: "私はむしろ田舎に一人で住みたい。"
+      publishedTextSHA256: 16f206fc471c6c6a7e422fb73f35358be79ddbdf8c3c8d619a9878f74de0dc17
+    translation:
+      language: en
+      sentenceID: "255704"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/255704
+      publishedText: "I would rather live alone in the country."
+      publishedTextSHA256: b0ff6d08721dda8b26623d9b51d2ec03660bc899b7b0e93986d3fc203bd16932
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000146.jsonl"
+      line: 47
+      occurrenceID: sent_df860969735530685d02bb57bb64670e
+      translationID: tr_fdebefdf303d7ed32ae8a24f4eb93aae

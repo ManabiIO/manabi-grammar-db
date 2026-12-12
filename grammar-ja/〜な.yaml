@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.638
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼はなんて親切な少年でしょう。"
+  translations:
+    en: "What a kind boy he is!"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "111393"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/111393
+      publishedText: "彼はなんて親切な少年でしょう。"
+      publishedTextSHA256: 387bd555c8176215ae2dd456fc3f53c976b2324662d75cbf3cede60b3d33bb83
+    translation:
+      language: en
+      sentenceID: "292290"
+      currentOwner: "Dreamk33"
+      url: https://tatoeba.org/en/sentences/show/292290
+      publishedText: "What a kind boy he is!"
+      publishedTextSHA256: 43e9b76a909c4c7747faeeb54a2ea54b636db50835fb233fd7a4818f75f75e8b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000074.jsonl"
+      line: 358
+      occurrenceID: sent_fb56d704fda708096094fbdcbcbfbe14
+      translationID: tr_8917d1693ee2ca76373a83750b88ea53

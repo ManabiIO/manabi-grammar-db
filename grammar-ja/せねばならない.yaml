@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1519
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "これらの製品の新たなる販路を開拓せねばならない。"
+  translations:
+    en: "We have to find a new market for these products."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "217839"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/217839
+      publishedText: "これらの製品の新たなる販路を開拓せねばならない。"
+      publishedTextSHA256: c970fbcbae00ced1345437a0fcc237942dddb40116ab2a6c5ebb68574586adc9
+    translation:
+      language: en
+      sentenceID: "55149"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/55149
+      publishedText: "We have to find a new market for these products."
+      publishedTextSHA256: 24a6203a50a56a9b6a0055b88ccb2e633a6d98f014d59758963cf433f93ef6b9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000257.jsonl"
+      line: 456
+      occurrenceID: sent_8a81b74eaa08af07dab75378911cf946
+      translationID: tr_5976719671984eb13bc354f322679c5d

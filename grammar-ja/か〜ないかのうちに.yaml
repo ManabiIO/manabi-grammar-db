@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.985
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "おとぎ話が終わるか終わらないかのうちに子供が寝てしまった。"
+  translations:
+    en: "Just as the fairy tale finished, the child had already fallen asleep."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "4515946"
+      currentOwner: "Kiraness"
+      url: https://tatoeba.org/en/sentences/show/4515946
+      publishedText: "おとぎ話が終わるか終わらないかのうちに子供が寝てしまった。"
+      publishedTextSHA256: cfc75c87a985f6e65ad8c7569ab4b16a0fc26422a388f971e4287aa43b0964ef
+    translation:
+      language: en
+      sentenceID: "5377027"
+      currentOwner: "corbinjurgens"
+      url: https://tatoeba.org/en/sentences/show/5377027
+      publishedText: "Just as the fairy tale finished, the child had already fallen asleep."
+      publishedTextSHA256: 1cd24e73fd7a73c6c6403d335a69219390b0c9afced20de58d9c48de727cf34a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000358.jsonl"
+      line: 468
+      occurrenceID: sent_42c2082b455a18c0f0b68d93622c4e40
+      translationID: tr_19d18db5f99815bf867ac42a6b4a6a45

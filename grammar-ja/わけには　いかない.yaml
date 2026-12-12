@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1555
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "それをさせるわけにはいかない。"
+  translations:
+    en: "I can't allow you to do that."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "157461"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/157461
+      publishedText: "それをさせるわけにはいかない。"
+      publishedTextSHA256: 3907f69afd06f7b616f16de99f52ba27168e66842ec269213d065fd34fbb6f46
+    translation:
+      language: en
+      sentenceID: "18018"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18018
+      publishedText: "I can't allow you to do that."
+      publishedTextSHA256: 44134a4f12c26cdfed16f6e95ac280add239771509bdb24b690ce4f851b3aace
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000143.jsonl"
+      line: 220
+      occurrenceID: sent_c471b4a13db8ee006c5b80aca1ad821a
+      translationID: tr_388c08bfc65e49091dabeac12a19c972

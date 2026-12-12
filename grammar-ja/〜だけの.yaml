@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1244
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "彼に必要なだけのお金を貸してやりなさい。"
+  translations:
+    en: "Lend him as much money as he needs."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "118494"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/118494
+      publishedText: "彼に必要なだけのお金を貸してやりなさい。"
+      publishedTextSHA256: 64931620555de3d6c333d5ec903bbd6472fb966148c02fce894e9a3562b0e588
+    translation:
+      language: en
+      sentenceID: "285169"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/285169
+      publishedText: "Lend him as much money as he needs."
+      publishedTextSHA256: 9b5e05105427393711f6805c8c10cadaf6e23396329b8168645d0e8fe67801d4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000088.jsonl"
+      line: 289
+      occurrenceID: sent_458f81b9f167fbc87481db79bb80f100
+      translationID: tr_44dadd79b591ea40d7c91c46e043255f

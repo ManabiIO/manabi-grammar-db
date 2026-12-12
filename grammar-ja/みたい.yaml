@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.633
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "どうやら食べ過ぎたみたいだ。"
+  translations:
+    en: "I'm afraid I've eaten too much."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201130"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/201130
+      publishedText: "どうやら食べ過ぎたみたいだ。"
+      publishedTextSHA256: bb254e2553af13485088b5b3d19682858f7376becf487b9c845048a0cc241409
+    translation:
+      language: en
+      sentenceID: "38336"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38336
+      publishedText: "I'm afraid I've eaten too much."
+      publishedTextSHA256: dd3245f2c7a7e91f4723829458ed967e3e32757c2b23e0e1a57b0ac65dfcdc6b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 87
+      occurrenceID: sent_54cde94c58adae0c3928b4240584cbbe
+      translationID: tr_110e8728005b5b16c92168f0b17b12e2

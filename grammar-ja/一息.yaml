@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1644
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "あと一息だ。"
+  translations:
+    en: "We're almost there."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "234289"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/234289
+      publishedText: "あと一息だ。"
+      publishedTextSHA256: e32bcdcef747a82420da5484677d3c721076190a1df3a47b08c68f58265eae7f
+    translation:
+      language: en
+      sentenceID: "71664"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/71664
+      publishedText: "We're almost there."
+      publishedTextSHA256: 60a53eae9b87bf895527f45eb715876cd57affffac38637a1a040182ddbfe023
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000289.jsonl"
+      line: 481
+      occurrenceID: sent_b8bcc76850393fe0879ebfe1049a0e9c
+      translationID: tr_de36469d300d66f28d51f6f1db44ec87

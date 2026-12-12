@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.732
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "走ればすぐに彼に追いつくだろう。"
+  translations:
+    en: "You'll soon catch up with him if you run."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "140279"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/140279
+      publishedText: "走ればすぐに彼に追いつくだろう。"
+      publishedTextSHA256: 53be183aeae430543b641109fe6fffeebabe184e87e4436835a3fd938eaec5c8
+    translation:
+      language: en
+      sentenceID: "274294"
+      currentOwner: "sundown"
+      url: https://tatoeba.org/en/sentences/show/274294
+      publishedText: "You'll soon catch up with him if you run."
+      publishedTextSHA256: eb6a9e9dc540da5166c58c9f3a751ecbc470727cb6b3059f0af3b7ef07076862
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000109.jsonl"
+      line: 460
+      occurrenceID: sent_442f30b07e2bfa269e7f90f992bc1a09
+      translationID: tr_5741222db1b8a67ce2ded32e5befdb48

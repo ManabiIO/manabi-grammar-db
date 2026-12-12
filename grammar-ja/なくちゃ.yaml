@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1589
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "銀行でお金をおろさなくちゃ。"
+  translations:
+    en: "I have to withdraw some cash from the bank."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "179595"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/179595
+      publishedText: "銀行でお金をおろさなくちゃ。"
+      publishedTextSHA256: 6f63d2097a8d2dc65f02cae121841494f5fa610f0a4f4d6ed623f3e861d20f1b
+    translation:
+      language: en
+      sentenceID: "18453"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18453
+      publishedText: "I have to withdraw some cash from the bank."
+      publishedTextSHA256: 03f99f041a64ba3f7ffd9a8d3c8eb1abe1c8dade699b8cf968a65d8e627e76bd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000186.jsonl"
+      line: 186
+      occurrenceID: sent_a4fc9eae06b0ec2bd418683d0bd90f31
+      translationID: tr_a7f669f8788b6c1a954675bfc1d988e4

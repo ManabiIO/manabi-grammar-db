@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1626
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: "今日この手紙を出すつもりだよ。"
+  translations:
+    en: "I'll mail this letter today."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "172032"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/172032
+      publishedText: "今日この手紙を出すつもりだよ。"
+      publishedTextSHA256: 874b59b176916946b776f9a91d0515c088b6c44e79702f38884e74c44d3a84ab
+    translation:
+      language: en
+      sentenceID: "242443"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/242443
+      publishedText: "I'll mail this letter today."
+      publishedTextSHA256: ccd5e90470917753e19aa7549d5ced52ebef00116cdc9826f176b8b8d05e487a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000171.jsonl"
+      line: 371
+      occurrenceID: sent_080cf598ed246f7dbe61bd770c6c30a4
+      translationID: tr_05b41dcad44e5a3658971f9134da2f99

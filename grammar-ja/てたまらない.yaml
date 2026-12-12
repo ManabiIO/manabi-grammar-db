@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.832
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "私は外国へ行きたくてたまらない。"
+  translations:
+    en: "I am aching to go abroad."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "157909"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/157909
+      publishedText: "私は外国へ行きたくてたまらない。"
+      publishedTextSHA256: 4702024913b22a5e608a167eda68c53a10608f9a63276e59ed7ce41cb38cb3a5
+    translation:
+      language: en
+      sentenceID: "256621"
+      currentOwner: "Dejo"
+      url: https://tatoeba.org/en/sentences/show/256621
+      publishedText: "I am aching to go abroad."
+      publishedTextSHA256: 4713f4974142a41bec9129e0904db83ca02c0aaf8a34f2fd7737181e970218d0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000144.jsonl"
+      line: 159
+      occurrenceID: sent_f055a0a9b4fdc240833f0a2fac3d6b3b
+      translationID: tr_3e715aca2445a5f8dec09e197c104c2d

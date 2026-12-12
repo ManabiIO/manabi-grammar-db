@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1220
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "今日なし得る事を明日まで延ばすな。"
+  translations:
+    en: "Never put off to tomorrow what you can do today."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "370854"
+      currentOwner: "reiji"
+      url: https://tatoeba.org/en/sentences/show/370854
+      publishedText: "今日なし得る事を明日まで延ばすな。"
+      publishedTextSHA256: 057b25762b4aa80a49a0a167ceddbd12294277c7608bf946e4ee5f0f4d5996c3
+    translation:
+      language: en
+      sentenceID: "416871"
+      currentOwner: "blay_paul"
+      url: https://tatoeba.org/en/sentences/show/416871
+      publishedText: "Never put off to tomorrow what you can do today."
+      publishedTextSHA256: 91ecdc6cce364c94e7be25f104eff22e30646826cefc6ff2ff9a873a8373b9a8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000296.jsonl"
+      line: 324
+      occurrenceID: sent_f5558bb1836c81d6f09cae238a2e8b90
+      translationID: tr_bd0725c5a26d5059fb101499051c04aa

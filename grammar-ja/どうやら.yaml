@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.992
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "どうやら誤解があるようだ。"
+  translations:
+    en: "There appears to be a misunderstanding."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201131"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/201131
+      publishedText: "どうやら誤解があるようだ。"
+      publishedTextSHA256: e88d3f497cd4dfaa49590756397b8de2b498eef6cf07b14aca73b1343ec14165
+    translation:
+      language: en
+      sentenceID: "38337"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38337
+      publishedText: "There appears to be a misunderstanding."
+      publishedTextSHA256: 9f057dfec8a53831859421d784cc72439bb0ff96a1b1b19e1ff48a70d0cc8550
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 88
+      occurrenceID: sent_b3ebcf04c53fada5058b8a4d9bf01e11
+      translationID: tr_3bf722582748e54acf586965f2331934

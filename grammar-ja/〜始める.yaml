@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1301
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "お母さんが突然歌い始めた。"
+  translations:
+    en: "All of a sudden, my mother began to sing."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "226633"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/226633
+      publishedText: "お母さんが突然歌い始めた。"
+      publishedTextSHA256: 22e63ffa0532366ccc7e11b5d2337d1ef2332d57bfd0f3bf4fa1acec742c0741
+    translation:
+      language: en
+      sentenceID: "63977"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/63977
+      publishedText: "All of a sudden, my mother began to sing."
+      publishedTextSHA256: 3f741076682612a228f44cac9b9fffbfc9a62e019c48064bf18edbaf516cb638
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000275.jsonl"
+      line: 101
+      occurrenceID: sent_bed11a1f83692df2215e7230396bb124
+      translationID: tr_cc69a817a8f4fd7604fad4d19e28db22

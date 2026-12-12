@@ -1,3 +1,34 @@
 ruleID: grammar.ja.youninaru.change
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "トムはすぐに泳げるようになるよ。"
+  translations:
+    en: "Tom will be able to swim soon."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "200074"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/200074
+      publishedText: "トムはすぐに泳げるようになるよ。"
+      publishedTextSHA256: 07383c2666655fad6d24a1ab2aaef2b7e34bc84a2fce9936d59b234650a7de26
+    translation:
+      language: en
+      sentenceID: "37275"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/37275
+      publishedText: "Tom will be able to swim soon."
+      publishedTextSHA256: 622e074997be21c1be5651767ef22dfb098ce3eab8835ee25e152eee0cf9f348
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000223.jsonl"
+      line: 62
+      occurrenceID: sent_9b4fb432604a80bf75555d88833ca368
+      translationID: tr_fa9698624db9f917ae505b975a3396d4

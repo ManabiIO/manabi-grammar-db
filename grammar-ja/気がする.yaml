@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1117
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "うしろめたい気がする。"
+  translations:
+    en: "I feel guilty."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "228271"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/228271
+      publishedText: "うしろめたい気がする。"
+      publishedTextSHA256: 7a350df5139c89a09c737920c7ab9a9590a7a29087c9c29fcbe23704c4047b4b
+    translation:
+      language: en
+      sentenceID: "65627"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/65627
+      publishedText: "I feel guilty."
+      publishedTextSHA256: aa3f59c008b68a3911c28df0b34f44063eeb1cfcf2e7622dd4f90e45ed9f2c88
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000278.jsonl"
+      line: 185
+      occurrenceID: sent_3a2cb1db28990590b5fc97a2e9b70581
+      translationID: tr_907737f181795c94aeb4a5ce34c04113

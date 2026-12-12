@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.577
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "彼によろしくお伝えください。"
+  translations:
+    en: "Please say hello to him for me."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "118694"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/118694
+      publishedText: "彼によろしくお伝えください。"
+      publishedTextSHA256: bee0a934f90ba226943c5886393489e9ebf8a728fd019fcfa9a2168056b0c38f
+    translation:
+      language: en
+      sentenceID: "284969"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/284969
+      publishedText: "Please say hello to him for me."
+      publishedTextSHA256: 3fe1cc21d01deb8f06851a60f9ecb371f440c98db28ad61fcc3a6698e9a70569
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000088.jsonl"
+      line: 484
+      occurrenceID: sent_2bea7311bd3b5a8d9c998ac84fa97fba
+      translationID: tr_2450193b790244eb954f540f7763dc87

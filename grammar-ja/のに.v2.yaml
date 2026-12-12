@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.552
 ruleVersion: 20
 examples: []
+exampleSentences:
+- sentence: "日向に座っているのに、まだ寒気がした。"
+  translations:
+    en: "Even though I was sitting in the sun, I still felt chilly."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "122874"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/122874
+      publishedText: "日向に座っているのに、まだ寒気がした。"
+      publishedTextSHA256: 08881714d450e0b0df6b1c0c2d8090fa10701a54edff03b5f6258885eb14c628
+    translation:
+      language: en
+      sentenceID: "34649"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/34649
+      publishedText: "Even though I was sitting in the sun, I still felt chilly."
+      publishedTextSHA256: abdd24ade00b7c62c896047f18d4776c12545aa7d7fd02ccdfcb26eb6a6596ac
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000096.jsonl"
+      line: 214
+      occurrenceID: sent_d3f95fe6f49106fdbe9e3ac3742d4be0
+      translationID: tr_1f973749f0e0d71c64b3ccdbd24a7418

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.618
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "金持ちは必ずしも幸せではない。"
+  translations:
+    en: "The rich are not always happy."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236780"
+      currentOwner: "e4zh1nmcz"
+      url: https://tatoeba.org/en/sentences/show/236780
+      publishedText: "金持ちは必ずしも幸せではない。"
+      publishedTextSHA256: 4b6807762bec8b63d42127989d215d2fb88b727cae1726594492d299cf396e8a
+    translation:
+      language: en
+      sentenceID: "18514"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18514
+      publishedText: "The rich are not always happy."
+      publishedTextSHA256: 195081dcbc49e65b0c1e2a3cf4d7c27e4f311d534bb1dfd9a96588d0756dff09
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000294.jsonl"
+      line: 256
+      occurrenceID: sent_e24dcf3d7c565189cc53ae39b9815666
+      translationID: tr_208247d9070a0c1b0015ff7edc851674

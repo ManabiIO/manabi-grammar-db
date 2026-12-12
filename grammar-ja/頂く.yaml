@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1141
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "この本をいただいてもいいですか。"
+  translations:
+    en: "May I have this book?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "219526"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/219526
+      publishedText: "この本をいただいてもいいですか。"
+      publishedTextSHA256: 6fce66f161ddf03d11a8a0551b60c2b41234b041219e0bb89a3e7a36baa1e348
+    translation:
+      language: en
+      sentenceID: "56847"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/56847
+      publishedText: "May I have this book?"
+      publishedTextSHA256: ca8d8e215775d8784c852bd88bb985886a0ed4c56234359bbb1fa875f6bae725
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000261.jsonl"
+      line: 105
+      occurrenceID: sent_79ddcde49fa0b47ff3d399af3abaa20d
+      translationID: tr_021ac1ae52efd7d6f301cfbf34191653

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.659
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "老犬に新しい芸は教えられない。"
+  translations:
+    en: "You can't teach an old dog new tricks."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "77326"
+      currentOwner: "tigro1973"
+      url: https://tatoeba.org/en/sentences/show/77326
+      publishedText: "老犬に新しい芸は教えられない。"
+      publishedTextSHA256: 2db16f47201cffcee91c2da66480436f4044f33fb49c28ba74e6d0423aca73ae
+    translation:
+      language: en
+      sentenceID: "282199"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/282199
+      publishedText: "You can't teach an old dog new tricks."
+      publishedTextSHA256: dfefe7b175c2e7a3ea8cfd2f9f486bbd59dd55b47f25a87482864f6897dcfb52
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000007.jsonl"
+      line: 412
+      occurrenceID: sent_a038b05a72d49489de86b60268e3f8db
+      translationID: tr_7112b4b4ed274670346542b31b8152a7

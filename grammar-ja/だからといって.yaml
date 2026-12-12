@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1674
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "ネイティブスピーカーが書いた文だからといってそれがよい保証には全くならない。"
+  translations:
+    en: "In no way does the fact that a text was written by a native speaker guarantee that it is any good."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "2922474"
+      currentOwner: "odango_daisuki"
+      url: https://tatoeba.org/en/sentences/show/2922474
+      publishedText: "ネイティブスピーカーが書いた文だからといってそれがよい保証には全くならない。"
+      publishedTextSHA256: a2052c26b94155f080272b4c716b30434aa5b1be9f057521bac892e1ff26e106
+    translation:
+      language: en
+      sentenceID: "2921266"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/2921266
+      publishedText: "In no way does the fact that a text was written by a native speaker guarantee that it is any good."
+      publishedTextSHA256: 14522d4bfdd4195b26daaff8d131843d44ec2cd9bd742f525e7241ea88dcf3ef
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000343.jsonl"
+      line: 308
+      occurrenceID: sent_b0ad620a128d17942696b1b14c3be9cd
+      translationID: tr_5674eeebfbb609ce1793910925ea9da4

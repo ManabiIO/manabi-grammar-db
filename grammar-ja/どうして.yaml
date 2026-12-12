@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.694
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "どうして私の手を握っているの？"
+  translations:
+    en: "Why are you holding my hands?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "201449"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/201449
+      publishedText: "どうして私の手を握っているの？"
+      publishedTextSHA256: e570750d6b06f35c664567d319daba5c2a6f218811710a5c4559b4d2d6e8bbdc
+    translation:
+      language: en
+      sentenceID: "38659"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38659
+      publishedText: "Why are you holding my hands?"
+      publishedTextSHA256: 8e6a047430c9f4d361f8fa02b26d837e22f6cf37e0da06f88e8ea425b8f369f4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
+      line: 393
+      occurrenceID: sent_c10763feb75815941d9a74b9709bf07b
+      translationID: tr_e5e42b260064a98f0b1c99ab3281d205

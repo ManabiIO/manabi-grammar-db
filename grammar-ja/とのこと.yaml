@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1779
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "兄があなたによろしくとのことです。"
+  translations:
+    en: "My brother sends you his regards."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "176636"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/176636
+      publishedText: "兄があなたによろしくとのことです。"
+      publishedTextSHA256: 08bd2658e4d06a20e45147d0ad48d8eaf815667c9362bb04049a47ca25044b77
+    translation:
+      language: en
+      sentenceID: "237827"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/237827
+      publishedText: "My brother sends you his regards."
+      publishedTextSHA256: 8ae3b75ff4b9e9161d238495d120b467b2d740031499150a7c0bdbbebeee20f9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000180.jsonl"
+      line: 379
+      occurrenceID: sent_7ca67ad6c6045b1f9f845ef56e3a7f96
+      translationID: tr_030c5ce5f81905aec2a2019c31afabf7

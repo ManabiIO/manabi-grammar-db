@@ -1,3 +1,34 @@
 ruleID: grammar.ja.kotogaaru.occurrence-experience
 ruleVersion: 16
 examples: []
+exampleSentences:
+- sentence: "時々寂しくなることがあるんだ。"
+  translations:
+    en: "I get lonely at times."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "150441"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/150441
+      publishedText: "時々寂しくなることがあるんだ。"
+      publishedTextSHA256: 58f74e6b97761913a6edaeb8336f9a72eb51757f518bd962ccdcba7e01626b21
+    translation:
+      language: en
+      sentenceID: "264116"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/264116
+      publishedText: "I get lonely at times."
+      publishedTextSHA256: 4f991b93a8a1fcd7540bf6d04aff906e60d79938a8dc0ccdcbd9346439c41316
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000129.jsonl"
+      line: 372
+      occurrenceID: sent_334af6b7157b44fbb655a3d46d096b10
+      translationID: tr_6c9951a54bd2f4f527acfc2323a020d3

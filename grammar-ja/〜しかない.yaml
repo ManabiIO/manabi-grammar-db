@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.259
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "どちらか一方が出て行くしかないな。"
+  translations:
+    en: "One of us will have to go."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "200801"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/200801
+      publishedText: "どちらか一方が出て行くしかないな。"
+      publishedTextSHA256: 33d7d0ce9430665dd4c0c5e95f90e90651f61791658ee75ff2f796b0928cbcd9
+    translation:
+      language: en
+      sentenceID: "38003"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/38003
+      publishedText: "One of us will have to go."
+      publishedTextSHA256: 881c41672faea2d5182baf7aa0c7e9cd392551b65d63f865c57737023ddbf5f9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000224.jsonl"
+      line: 271
+      occurrenceID: sent_6939143db3ee1ffb1afd7814339b2485
+      translationID: tr_f0e3c87f4073e56f7349a710a353b934

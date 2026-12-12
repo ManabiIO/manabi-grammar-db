@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.838
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: "生きているかぎり彼女は彼の親切を忘れなかった。"
+  translations:
+    en: "She did not forget his kindness as long as she lived."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "142851"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/142851
+      publishedText: "生きているかぎり彼女は彼の親切を忘れなかった。"
+      publishedTextSHA256: a6825df44d9a1f4d660fc9c1e9aea25e5ff04fb31c8a2be582348870d44199f4
+    translation:
+      language: en
+      sentenceID: "271718"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/271718
+      publishedText: "She did not forget his kindness as long as she lived."
+      publishedTextSHA256: 7638aa4147056f2e416e9496d14ae714139b1dc823f138a62c65d397e5900634
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000114.jsonl"
+      line: 489
+      occurrenceID: sent_3902d1a896ab05261edb1f7ffb8ccfea
+      translationID: tr_eab60dc38a5cd37c74844b3ea0be6d06

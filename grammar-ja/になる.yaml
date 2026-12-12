@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.687
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "信号が青になるまで待ちなさい。"
+  translations:
+    en: "Wait until the light changes to green."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "145718"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/145718
+      publishedText: "信号が青になるまで待ちなさい。"
+      publishedTextSHA256: 7c4880c61156251115f295dc5b83968f67f696ad0d1f05cdd7f314cf272729b8
+    translation:
+      language: en
+      sentenceID: "268843"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/268843
+      publishedText: "Wait until the light changes to green."
+      publishedTextSHA256: 5f9aa0ce259bef243aec22f3f8d027820a823d4dc31a067a8133955541552fef
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000120.jsonl"
+      line: 267
+      occurrenceID: sent_7421f994cbc0d1827deb8d3e128dc5da
+      translationID: tr_226427194e88a4415be3755fda3a4274

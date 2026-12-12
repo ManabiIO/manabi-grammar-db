@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.719
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "銀行は何時まで開いていますか。"
+  translations:
+    en: "How late is the bank open?"
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "179570"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/179570
+      publishedText: "銀行は何時まで開いていますか。"
+      publishedTextSHA256: e53f0200195a858b8b8ffb54bb1e0407e8bda18cd9d0b6feff76ddeb546d4895
+    translation:
+      language: en
+      sentenceID: "18428"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/18428
+      publishedText: "How late is the bank open?"
+      publishedTextSHA256: cfd38f86138f7b84b2722086f7f48fb2dd93469853e0d0bd2eda7f8e630280c6
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000186.jsonl"
+      line: 161
+      occurrenceID: sent_2b92a54877758410950fc7de7beab199
+      translationID: tr_b4dc0ddeeb990aa618057f19fee2d41b

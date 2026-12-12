@@ -393,7 +393,14 @@ def validate_source_content(rows):
     """Apply the publishing policy separately from the historical interchange schema."""
     for _, _, _, data in rows:
         rule_id = data["ruleID"]
+        if "levelLabel" in data:
+            raise ValueError(f"{rule_id}: use the source catalog for attributed levels")
         for locale, sections in data["info"].items():
+            if locale not in {"en", "ja"}:
+                raise ValueError(f"{rule_id}/{locale}: only English or Japanese resources are supported")
+            groups = [sections.get("Guides", []), sections.get("Q&A", []), *sections.get("Related", {}).values()]
+            if any("description" in link for group in groups for link in group):
+                raise ValueError(f"{rule_id}/{locale}: use the source title without an inline description")
             if "Meaning" in sections:
                 raise ValueError(f"{rule_id}/{locale}: use a pinned source or a Guide instead of inline Meaning")
         if data["examples"]:
@@ -418,8 +425,23 @@ def validate_source_content(rows):
     return rows
 
 
+def example_digest(rows):
+    """Tie the verified pairs and full credits to the grammar senses they illustrate."""
+    selections = sorted(
+        (data["ruleID"], data["ruleVersion"], data["exampleSentences"])
+        for _, _, _, data in rows if data.get("exampleSentences")
+    )
+    payload = json.dumps(selections, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
 def collect_public_rows(root=ROOT):
-    return validate_source_content(collect_rows(root))
+    rows = validate_source_content(collect_rows(root))
+    pin = root / "references/sentence-db.sha256"
+    if pin.exists() or any(data.get("exampleSentences") for *_, data in rows):
+        if not pin.is_file() or pin.read_text(encoding="ascii").strip() != example_digest(rows):
+            raise ValueError("Sentence DB selections changed. Reverify with scripts/verify_sentence_db.py --print-lock")
+    return rows
 
 
 if __name__ == "__main__":

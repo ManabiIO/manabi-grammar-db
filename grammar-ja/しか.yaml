@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1199
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "私は５００円しか持っていない。"
+  translations:
+    en: "I've got no more than five hundred yen."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "161932"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/161932
+      publishedText: "私は５００円しか持っていない。"
+      publishedTextSHA256: 4131031260400d667e0116a2887a78a3de548a55e5403c43dd995ea764d0b91d
+    translation:
+      language: en
+      sentenceID: "252584"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/252584
+      publishedText: "I've got no more than five hundred yen."
+      publishedTextSHA256: 75f911e9ad640334fd71dcd4d7f0c3f474834f3ce0e4fe07a57ff1aa8dc51a6e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000152.jsonl"
+      line: 56
+      occurrenceID: sent_3dc800bca0540b0a1eb5595d5951abbc
+      translationID: tr_ed97ae52741525e6dbce30061e3700b2
