@@ -11882,6 +11882,919 @@
       "bodySHA256": "ea0955cde8f557dfaaeef0e93d59bcf6ca322773752a05da1f0ea1b86447ea09",
       "selector": "firstParagraph",
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:a90ac7bf3bc284b9.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～あげく",
+      "member": "〜あげく.xml",
+      "memberSHA256": "a90ac7bf3bc284b9884445fb1adaec5645dfbed30c0053f317d2d8ddf145df65",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:d7a5af45147b8c51.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～あげくに",
+      "member": "〜あげくに.xml",
+      "memberSHA256": "d7a5af45147b8c517ab9a3bb414aa90afe65a6670a619455ca2205be9f350879",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:1038c4648d8bde8b.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～うが～まいが・～ようが～まいが",
+      "member": "〜うが〜まいが・〜ようが〜まいが.xml",
+      "memberSHA256": "1038c4648d8bde8bf7c7d6fd2f80c9f3fc1d36f6056667445ee5e7823af97438",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:11c7ef226609851f.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～うとする・～ようとする",
+      "member": "〜うとする・〜ようとする.xml",
+      "memberSHA256": "11c7ef226609851fe3b1569cb1c6a8bced3a670f9cddddc1670576be8aff7d50",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:0f10e9b032e9d210.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～うと～まいと・～ようと～まいと",
+      "member": "〜うと〜まいと・〜ようと〜まいと.xml",
+      "memberSHA256": "0f10e9b032e9d210a56771a13bc9fb537ef2fc0fbd45940245be0f74313f9ca4",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:efabdef4725cf829.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～うと思う・～ようと思う",
+      "member": "〜うと思う・〜ようと思う.xml",
+      "memberSHA256": "efabdef4725cf829e155b4f3b16a558e371081731caf24dc36cea4eecf54c4bd",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:49505fbd151298b8.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～うにも～ない・〜ようにも〜ない",
+      "member": "〜うにも〜ない・〜ようにも〜ない.xml",
+      "memberSHA256": "49505fbd151298b8d6a88c229c2465ac95e534d998e0b0fe551ee70d8389910f",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:66636740581f22c3.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～かける",
+      "member": "〜かける.xml",
+      "memberSHA256": "66636740581f22c3911e8855216eff85bca3287310a722c80d8800bbfdf58113",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:724f700cdce157ab.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～がちだ",
+      "member": "〜がちだ.xml",
+      "memberSHA256": "724f700cdce157ab8892666a74b963dfc2f6b1e2c35a0b632b9e5752316aef89",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:14f6f300ff7e98a3.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～かねる",
+      "member": "〜かねる.xml",
+      "memberSHA256": "14f6f300ff7e98a32035deb17f1e7146583302e204fbf991cde9c67e5d105b08",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:b0fb5458448a174d.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～がほしい",
+      "member": "〜がほしい.xml",
+      "memberSHA256": "b0fb5458448a174db87eda360bdf5e08c954ece8cd3aa5817433d515066945d2",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:973331a504805ab0.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ことなく",
+      "member": "〜ことなく.xml",
+      "memberSHA256": "973331a504805ab016eec44ce967cddc857ca68ff39e2f7c5213c105ac536f78",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:b440effe1c29053e.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜しか〜ない",
+      "member": "〜しか〜ない.xml",
+      "memberSHA256": "b440effe1c29053e23fa49a4b1fa4dd81718984c8fb87672e075b3ee13e7a13f",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:a7a8c423a517ba6b.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ずくめだ",
+      "member": "〜ずくめだ.xml",
+      "memberSHA256": "a7a8c423a517ba6b80143f8a6e656d3660064c95408051bcaa320cc722a729f3",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:686cd63dfc2a34ea.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～そばから",
+      "member": "〜そばから.xml",
+      "memberSHA256": "686cd63dfc2a34eae0751e4012578bfa7a3a2cbd4fabab5bf04248fda8def8e2",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:fdd2cf15c5c59f49.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～たび",
+      "member": "〜たび.xml",
+      "memberSHA256": "fdd2cf15c5c59f49c342446624a6f7746e5d5cc5c4feb988595b526dc95aa6c4",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:97ab65561056ed76.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～たびに",
+      "member": "〜たびに.xml",
+      "memberSHA256": "97ab65561056ed76fd9d821f9a6ee7c4925b14379d1833a5dc49f60ca06b7d11",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:085435963c99ab8a.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ため",
+      "member": "〜ため（原因・理由）.xml",
+      "memberSHA256": "085435963c99ab8a649405abf37fda2c7fdac5fc4dc08f0f13c42fe522a1e7f8",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:7d245bed38a4f76c.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ため",
+      "member": "〜ため（目的）.xml",
+      "memberSHA256": "7d245bed38a4f76cfeefd9fc937eaa0f109d2f8b541a5a345a0c7b23783d65a0",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:ece15546a3f92196.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～だらけだ",
+      "member": "〜だらけだ.xml",
+      "memberSHA256": "ece15546a3f9219651ac8ddbcb5629855c29c4d1b5df48f26f6c2c8051a3f1d7",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:4cde836f21b59ff2.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～たり～たり",
+      "member": "〜たり〜たり.xml",
+      "memberSHA256": "4cde836f21b59ff211ba8e49dd9b6cc346f5091caf383eb515be027a08c2a95d",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:319c106a04b73947.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～つもりだ",
+      "member": "〜つもりだ.xml",
+      "memberSHA256": "319c106a04b73947d4e0546630c6d069b57a4374d101000cfd636d9612fb8688",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:ab0a6581ed6bf872.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てある",
+      "member": "〜てある.xml",
+      "memberSHA256": "ab0a6581ed6bf87228356e1e22b2ee4aeb3810b917d6c6c28c7ec19f31bab508",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:88f0a4a0d34206fa.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ていただけませんか",
+      "member": "〜ていただけませんか.xml",
+      "memberSHA256": "88f0a4a0d34206fa99e89c6a9982c18295355b2b21cd2d381cd863d0c580187a",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:bf9a62a489e2f8dc.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ておく",
+      "member": "〜ておく.xml",
+      "memberSHA256": "bf9a62a489e2f8dc37137f2f6ee88dfe5d97bdf163a2720a959ae305a89fc459",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:a72adba904c3caaf.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てからでないと",
+      "member": "〜てからでないと.xml",
+      "memberSHA256": "a72adba904c3caaf953c7a5710f53b51d3fbb79b9aae517fd6ac3a04dfb2715c",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:2a5ce7d26aedc018.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てからでなければ",
+      "member": "〜てからでなければ.xml",
+      "memberSHA256": "2a5ce7d26aedc01815da5e2e727f27068e80e5eac202e9cda70882602c6cb673",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:72bf0f6886615842.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てください",
+      "member": "〜てください.xml",
+      "memberSHA256": "72bf0f6886615842516499362dc8cc382d5f7f19df5c05dea7d4a6aa837b8541",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:c0b4e747d5c8b94d.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てくださいませんか",
+      "member": "〜てくださいませんか.xml",
+      "memberSHA256": "c0b4e747d5c8b94dc2d15a53ba4430f2688b3082979dfd380da162ee9a49120b",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:d10cc24ca5777bc2.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てくる",
+      "member": "〜てくる（移動）.xml",
+      "memberSHA256": "d10cc24ca5777bc2e20bcc3cdd2c101b37b5aaa86d08bdd63211864e9af94bdb",
+      "sense": 2,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f54eb1a3c9d50ead.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てしまう",
+      "member": "〜てしまう.xml",
+      "memberSHA256": "f54eb1a3c9d50ead54e69ffb9641a150993354026eb698641646830422f5e149",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:1a2c30c657dabf71.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てはいられない",
+      "member": "〜てはいられない.xml",
+      "memberSHA256": "1a2c30c657dabf7196563017c5f0042cdd9f4fc4585301887afa3c1f4277ed4c",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:304473a8674af629.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てはじめて",
+      "member": "〜てはじめて.xml",
+      "memberSHA256": "304473a8674af6291a3e6fe5eb9a3d9865c1c3f5a2edecad241b233f52ae2b38",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9fb33a1f47145236.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てみる",
+      "member": "〜てみる.xml",
+      "memberSHA256": "9fb33a1f47145236c02186883f049966841b95f4d77e5cc11d0e61e68a1afb00",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:0d23c4f3b7c9a70b.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜としたって",
+      "member": "〜としたって.xml",
+      "memberSHA256": "0d23c4f3b7c9a70be2c64355900c2ec8214d201afe72c49de02e6fb53e20a3c4",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:972d4785c0ab44f0.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜としたら",
+      "member": "〜としたら.xml",
+      "memberSHA256": "972d4785c0ab44f08eb33fa3c04ccb15b26aaefb2231864fde868c97bbf20164",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:001f9de1690233da.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜とすると",
+      "member": "〜とすると.xml",
+      "memberSHA256": "001f9de1690233da1405ef1ae1ee15950968abc2a412af3d45a9e968a0138737",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:5f14c256c0c9cc9c.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜とすれば",
+      "member": "〜とすれば.xml",
+      "memberSHA256": "5f14c256c0c9cc9c203fb448c9244b461d3f3fecd7597c371fd29a9d6f519300",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:4ebaabae0d0cd1cf.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～とたん",
+      "member": "〜とたん.xml",
+      "memberSHA256": "4ebaabae0d0cd1cfa68ff7a177039c1e50457f7938a5baffc73c796d2643a417",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:e187fe08d37db5f2.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～とたんに",
+      "member": "〜とたんに.xml",
+      "memberSHA256": "e187fe08d37db5f224d0ed228643c5ddb6bcbd7b2867ee4b5e5ba8b4fd026eb5",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:27040cbb6f10a4e9.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～とともに",
+      "member": "〜とともに.xml",
+      "memberSHA256": "27040cbb6f10a4e9ea41b23946235bd0bb52e70593abbf806bbf7e9fb9bef4e0",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:746ec99074afabd8.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ともなく",
+      "member": "〜ともなく.xml",
+      "memberSHA256": "746ec99074afabd8973a2c017eab79863956db369e97e5686d68d8ae2542cd2e",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:c38b8a56b70452c4.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ともなしに",
+      "member": "〜ともなしに.xml",
+      "memberSHA256": "c38b8a56b70452c4573f2289885b5159adfc29425dc4902158d6234ed5c6b9ed",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:3eff2a486301dbf1.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にあたって",
+      "member": "〜にあたって.xml",
+      "memberSHA256": "3eff2a486301dbf1afacbeb55425fdbbd7ec671a9b5448ec06e4b7c8e3b7ade7",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:aeb81fd80e49c317.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にあたり",
+      "member": "〜にあたり.xml",
+      "memberSHA256": "aeb81fd80e49c3170f7a42536076d6e4e4e3a8c952d2987f00adafe5ff58adc9",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:05a252e831ccd29e.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜において",
+      "member": "〜において.xml",
+      "memberSHA256": "05a252e831ccd29e3e2c297401c2d636f0e14acc548d614e0d502729f0454802",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:e3f75251c522ab93.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜におけるN",
+      "member": "〜におけるN.xml",
+      "memberSHA256": "e3f75251c522ab93ef491b307c2fb45ee20eb8d1bc615d44a95fac34c36a1032",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:d5072bee36ed9de1.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にかかわらず",
+      "member": "〜にかかわらず.xml",
+      "memberSHA256": "d5072bee36ed9de19f38a7d36d081785fdbea64e3be539c56e30c350ba9a8658",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:afba09d5ae94c097.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜にかたくない",
+      "member": "〜にかたくない.xml",
+      "memberSHA256": "afba09d5ae94c0971d2e9146bc738466a5816c73fc3e393ae27ba361eefa87f1",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f7b756826682ec09.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にしたがい",
+      "member": "〜にしたがい.xml",
+      "memberSHA256": "f7b756826682ec097c80013a4890c913240d3c06a9905e4a58205148323d013a",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:ebff3f84abfb3d38.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にしたがって",
+      "member": "〜にしたがって.xml",
+      "memberSHA256": "ebff3f84abfb3d3864dd66f180e3c1d9eb46ddd05c27231071100975f0e0aaf1",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:d3c485abfbb5777c.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にすぎない",
+      "member": "〜にすぎない.xml",
+      "memberSHA256": "d3c485abfbb5777c641a9a99b2b4742407f7fdd6ac2a622aedfd3087dc94742c",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:c2c4ad610f6946bd.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～につれ",
+      "member": "〜につれ.xml",
+      "memberSHA256": "c2c4ad610f6946bd88c39ead8f07a18aff198e9c6f548e092314eddd4709c45b",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9ad790f2e34ff05d.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～にわたるN",
+      "member": "〜にわたるN.xml",
+      "memberSHA256": "9ad790f2e34ff05dc6987724d115d3dabe4d2573a6f858d45820b7cbb6b3f3a6",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f59d15f9eec04173.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に越したことはない",
+      "member": "〜に越したことはない.xml",
+      "memberSHA256": "f59d15f9eec041738e9d618072d12f8c36f9acf728dce3dd869ffa957c5063cf",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:4c99994577b933c8.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に応じたN",
+      "member": "〜に応じたN.xml",
+      "memberSHA256": "4c99994577b933c88950b22bc2934f68fe172b0da30a1679ed98f52629d6f362",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:ae4008e38dd581fb.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に応じて",
+      "member": "〜に応じて.xml",
+      "memberSHA256": "ae4008e38dd581fb868e296f73120e37c1f3d9a2905f13665a9a806b781a17bb",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:2debc353db92dbed.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に先立つN",
+      "member": "〜に先立つN.xml",
+      "memberSHA256": "2debc353db92dbed99ef64b4548738dd04ad5c7b0afaaec3be325c8024d4b0da",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9c7e2d49894be9aa.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に即して・～に則して",
+      "member": "〜に即して・〜に則して.xml",
+      "memberSHA256": "9c7e2d49894be9aa38adc4ec047cfe8ccf8657e1fa709827617baae927ed5b7e",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:7686197511e20093.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～に足るN",
+      "member": "〜に足るN.xml",
+      "memberSHA256": "7686197511e2009336406c41dd3bc5326a72ee5bcfba007858a9f94a1d291b96",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:a097cf2faeb64fbd.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜の極みだ",
+      "member": "〜の極みだ.xml",
+      "memberSHA256": "a097cf2faeb64fbd2a03490322d1e37952c1cb1bac33888185eab9fcbc977907",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:dd6a606b4ce1e017.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ばかりだ",
+      "member": "〜ばかりだ（直後）.xml",
+      "memberSHA256": "dd6a606b4ce1e017822be9ae0a11b5de698e6bf6bb04b03364fb6b5cea74b506",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:93eb0ccbe3917484.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～はずだ",
+      "member": "〜はずだ.xml",
+      "memberSHA256": "93eb0ccbe39174846feab17cf25a486c8d9141e9c0e146d004a3405452b6f6bc",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:43617600fdff12c6.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～べからざるN",
+      "member": "〜べからざるN.xml",
+      "memberSHA256": "43617600fdff12c6bc7f56e4e8550acfb75e2a189d4b4eb23d9a65c03ed8a7ab",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9d051a0143f19ab5.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～べきN",
+      "member": "〜べきN.xml",
+      "memberSHA256": "9d051a0143f19ab5d1d6e3ab7e8c9f6104f15535e9c7379c855ab640cbde1266",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:8d4aa333315fdbc9.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜まじきN",
+      "member": "〜まじきN.xml",
+      "memberSHA256": "8d4aa333315fdbc992910f2c9ce1872f1f2c82bb442a8bbdb0cb245de53ffd51",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:7e54a80dd0d5e4b9.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ようだ",
+      "member": "〜ようだ（推量）.xml",
+      "memberSHA256": "7e54a80dd0d5e4b96967b625c2f5bd2414773019f7364071315f486e1c24d9c2",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f474daee5912f968.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～わけにはいかない",
+      "member": "〜わけにはいかない.xml",
+      "memberSHA256": "f474daee5912f968ed03f1af9fa494e9bc5a1875c52e9dc180ac9b4f24575dc6",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f097cf8ed326c637.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～わりに",
+      "member": "〜わりに.xml",
+      "memberSHA256": "f097cf8ed326c637bbbca347c228afea893a9c3f60e1a645b6fa86888144c2e8",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:4b7ed998ad41ee1e.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～わりには",
+      "member": "〜わりには.xml",
+      "memberSHA256": "4b7ed998ad41ee1e6258057fbb02ba4c3239a9b8523411a6ec5b12fe008bf3e4",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:ae6f3797776621c0.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～以来",
+      "member": "〜以来.xml",
+      "memberSHA256": "ae6f3797776621c0cd988ba4b3328b1a1ac39f7f97a32d763ac00a82cbd448ed",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9ab1af69afad67f3.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～一方で",
+      "member": "〜一方で.xml",
+      "memberSHA256": "9ab1af69afad67f31cf74669e8f93915a6b9ddf0920c6b80ec4834fe79f52462",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:25d2b196dff0b2fb.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～気味だ",
+      "member": "〜気味だ.xml",
+      "memberSHA256": "25d2b196dff0b2fb7c781fe28db54c4bb238be48fafaf2dfa82b1a21d793d05f",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:16fb705ebd07afc0.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～極まりない",
+      "member": "〜極まりない.xml",
+      "memberSHA256": "16fb705ebd07afc0c82df305574f9a9a528c295bea9640a7e8985de662562690",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:59f8c982add060d6.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～向きだ",
+      "member": "〜向きだ.xml",
+      "memberSHA256": "59f8c982add060d648150e287177c209a5e8b792b8e3e55b36d3a5dc35c796df",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:131b79f3c088a0f4.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～抜きだ",
+      "member": "〜抜きだ.xml",
+      "memberSHA256": "131b79f3c088a0f4e9ea93849dd835151cd7af0b671f3fbc7f8cd1b691d30440",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:95107b1f930bc479.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～抜きに",
+      "member": "〜抜きに.xml",
+      "memberSHA256": "95107b1f930bc479c6696744973126e6c31b2ac3a42f294ec6d64d3ae73bc371",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f895d243628cb444.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～反面・～半面",
+      "member": "〜反面・〜半面.xml",
+      "memberSHA256": "f895d243628cb444a1cc37273bc2bb2da3062cdf36e577a56e0b9fc877c25f20",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:bf9a62a489e2f8dc.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ておく",
+      "member": "〜ておく.xml",
+      "memberSHA256": "bf9a62a489e2f8dc37137f2f6ee88dfe5d97bdf163a2720a959ae305a89fc459",
+      "sense": 2,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:319c106a04b73947.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～つもりだ",
+      "member": "〜つもりだ.xml",
+      "memberSHA256": "319c106a04b73947d4e0546630c6d069b57a4374d101000cfd636d9612fb8688",
+      "sense": 2,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:f54eb1a3c9d50ead.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～てしまう",
+      "member": "〜てしまう.xml",
+      "memberSHA256": "f54eb1a3c9d50ead54e69ffb9641a150993354026eb698641646830422f5e149",
+      "sense": 2,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:27040cbb6f10a4e9.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～とともに",
+      "member": "〜とともに.xml",
+      "memberSHA256": "27040cbb6f10a4e9ea41b23946235bd0bb52e70593abbf806bbf7e9fb9bef4e0",
+      "sense": 2,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:27040cbb6f10a4e9.3",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～とともに",
+      "member": "〜とともに.xml",
+      "memberSHA256": "27040cbb6f10a4e9ea41b23946235bd0bb52e70593abbf806bbf7e9fb9bef4e0",
+      "sense": 3,
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -11998,7 +12911,9 @@
       "references": [
         "takoboto:1130",
         "ninjal:e71b1d0e68730b7a.1",
-        "ninjal:8f186cd47fba2885.1"
+        "ninjal:8f186cd47fba2885.1",
+        "ninjal:085435963c99ab8a.1",
+        "ninjal:7d245bed38a4f76c.1"
       ]
     },
     {
@@ -12070,7 +12985,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:69"
+        "takoboto:69",
+        "ninjal:ae6f3797776621c0.1"
       ]
     },
     {
@@ -12148,7 +13064,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:144"
+        "takoboto:144",
+        "ninjal:d3c485abfbb5777c.1"
       ]
     },
     {
@@ -12242,7 +13159,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:247"
+        "takoboto:247",
+        "ninjal:973331a504805ab0.1"
       ]
     },
     {
@@ -12320,7 +13238,10 @@
       "ruleVersion": 16,
       "readerLanguage": "en",
       "references": [
-        "takoboto:297"
+        "takoboto:297",
+        "ninjal:972d4785c0ab44f0.1",
+        "ninjal:001f9de1690233da.1",
+        "ninjal:5f14c256c0c9cc9c.1"
       ]
     },
     {
@@ -12345,7 +13266,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:308"
+        "takoboto:308",
+        "ninjal:59f8c982add060d6.1"
       ]
     },
     {
@@ -12380,7 +13302,9 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:317"
+        "takoboto:317",
+        "ninjal:a72adba904c3caaf.1",
+        "ninjal:2a5ce7d26aedc018.1"
       ]
     },
     {
@@ -12431,7 +13355,9 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:352"
+        "takoboto:352",
+        "ninjal:131b79f3c088a0f4.1",
+        "ninjal:95107b1f930bc479.1"
       ]
     },
     {
@@ -12594,7 +13520,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:419"
+        "takoboto:419",
+        "ninjal:9ab1af69afad67f3.1"
       ]
     },
     {
@@ -12751,7 +13678,9 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:506"
+        "takoboto:506",
+        "ninjal:3eff2a486301dbf1.1",
+        "ninjal:aeb81fd80e49c317.1"
       ]
     },
     {
@@ -12776,7 +13705,10 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:513"
+        "takoboto:513",
+        "ninjal:27040cbb6f10a4e9.1",
+        "ninjal:27040cbb6f10a4e9.2",
+        "ninjal:27040cbb6f10a4e9.3"
       ]
     },
     {
@@ -12862,7 +13794,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:538"
+        "takoboto:538",
+        "ninjal:304473a8674af629.1"
       ]
     },
     {
@@ -12886,7 +13819,9 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:543"
+        "takoboto:543",
+        "ninjal:4ebaabae0d0cd1cf.1",
+        "ninjal:e187fe08d37db5f2.1"
       ]
     },
     {
@@ -12990,7 +13925,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:577"
+        "takoboto:577",
+        "ninjal:72bf0f6886615842.1"
       ]
     },
     {
@@ -13155,7 +14091,9 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:644"
+        "takoboto:644",
+        "ninjal:fdd2cf15c5c59f49.1",
+        "ninjal:97ab65561056ed76.1"
       ]
     },
     {
@@ -13233,7 +14171,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:670"
+        "takoboto:670",
+        "ninjal:25d2b196dff0b2fb.1"
       ]
     },
     {
@@ -13360,7 +14299,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:711"
+        "takoboto:711",
+        "ninjal:ece15546a3f92196.1"
       ]
     },
     {
@@ -13386,7 +14326,9 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:718"
+        "takoboto:718",
+        "ninjal:f54eb1a3c9d50ead.1",
+        "ninjal:f54eb1a3c9d50ead.2"
       ]
     },
     {
@@ -13543,7 +14485,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:756"
+        "takoboto:756",
+        "ninjal:b0fb5458448a174d.1"
       ]
     },
     {
@@ -13651,7 +14594,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:779"
+        "takoboto:779",
+        "ninjal:9d051a0143f19ab5.1"
       ]
     },
     {
@@ -13680,7 +14624,8 @@
       "references": [
         "takoboto:784",
         "wiktionary:ja-tearu-result-state",
-        "wiktionary:ja-aru-advance-preparation"
+        "wiktionary:ja-aru-advance-preparation",
+        "ninjal:ab0a6581ed6bf872.1"
       ]
     },
     {
@@ -13696,7 +14641,8 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:788"
+        "takoboto:788",
+        "ninjal:d86a6b47267213bd.1"
       ]
     },
     {
@@ -13866,7 +14812,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:861"
+        "takoboto:861",
+        "ninjal:7e54a80dd0d5e4b9.1"
       ]
     },
     {
@@ -14040,7 +14987,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:959"
+        "takoboto:959",
+        "ninjal:9c7e2d49894be9aa.1"
       ]
     },
     {
@@ -14082,7 +15030,9 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:970"
+        "takoboto:970",
+        "ninjal:05a252e831ccd29e.1",
+        "ninjal:e3f75251c522ab93.1"
       ]
     },
     {
@@ -14099,7 +15049,9 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:972"
+        "takoboto:972",
+        "ninjal:f7b756826682ec09.1",
+        "ninjal:ebff3f84abfb3d38.1"
       ]
     },
     {
@@ -14116,7 +15068,9 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:975"
+        "takoboto:975",
+        "ninjal:4c99994577b933c8.1",
+        "ninjal:ae4008e38dd581fb.1"
       ]
     },
     {
@@ -14133,7 +15087,9 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:978"
+        "takoboto:978",
+        "ninjal:a90ac7bf3bc284b9.1",
+        "ninjal:d7a5af45147b8c51.1"
       ]
     },
     {
@@ -14199,7 +15155,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:996"
+        "takoboto:996",
+        "ninjal:d5072bee36ed9de1.1"
       ]
     },
     {
@@ -14264,7 +15221,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1100",
-        "wiktionary:ja-tari-listing-actions"
+        "wiktionary:ja-tari-listing-actions",
+        "ninjal:4cde836f21b59ff2.1"
       ]
     },
     {
@@ -14322,7 +15280,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1127"
+        "takoboto:1127",
+        "ninjal:d10cc24ca5777bc2.2"
       ]
     },
     {
@@ -14370,7 +15329,8 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1154"
+        "takoboto:1154",
+        "ninjal:93eb0ccbe3917484.1"
       ]
     },
     {
@@ -14429,7 +15389,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1172"
+        "takoboto:1172",
+        "ninjal:05de5ca5c5dda5c2.1"
       ]
     },
     {
@@ -14463,7 +15424,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1199"
+        "takoboto:1199",
+        "ninjal:b440effe1c29053e.1"
       ]
     },
     {
@@ -14487,7 +15449,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1210"
+        "takoboto:1210",
+        "ninjal:66636740581f22c3.1"
       ]
     },
     {
@@ -14519,7 +15482,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1215"
+        "takoboto:1215",
+        "ninjal:16fb705ebd07afc0.1"
       ]
     },
     {
@@ -14572,7 +15536,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1238"
+        "takoboto:1238",
+        "ninjal:724f700cdce157ab.1"
       ]
     },
     {
@@ -14715,7 +15680,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1266"
+        "takoboto:1266",
+        "ninjal:14f6f300ff7e98a3.1"
       ]
     },
     {
@@ -15069,7 +16035,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1326"
+        "takoboto:1326",
+        "ninjal:afba09d5ae94c097.1"
       ]
     },
     {
@@ -15101,7 +16068,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1332"
+        "takoboto:1332",
+        "ninjal:7686197511e20093.1"
       ]
     },
     {
@@ -15159,7 +16127,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1343"
+        "takoboto:1343",
+        "ninjal:43617600fdff12c6.1"
       ]
     },
     {
@@ -15194,7 +16163,9 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1350"
+        "takoboto:1350",
+        "ninjal:bf9a62a489e2f8dc.1",
+        "ninjal:bf9a62a489e2f8dc.2"
       ]
     },
     {
@@ -15202,7 +16173,9 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1352"
+        "takoboto:1352",
+        "ninjal:2debc353db92dbed.1",
+        "ninjal:f654edbdfe6b5f1b.1"
       ]
     },
     {
@@ -15321,7 +16294,9 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1400"
+        "takoboto:1400",
+        "ninjal:f54eb1a3c9d50ead.1",
+        "ninjal:f54eb1a3c9d50ead.2"
       ]
     },
     {
@@ -15386,7 +16361,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1481"
+        "takoboto:1481",
+        "ninjal:f895d243628cb444.1"
       ]
     },
     {
@@ -15402,7 +16378,9 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1483"
+        "takoboto:1483",
+        "ninjal:319c106a04b73947.1",
+        "ninjal:319c106a04b73947.2"
       ]
     },
     {
@@ -15500,7 +16478,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1495"
+        "takoboto:1495",
+        "ninjal:a097cf2faeb64fbd.1"
       ]
     },
     {
@@ -15508,7 +16487,9 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1496"
+        "takoboto:1496",
+        "ninjal:746ec99074afabd8.1",
+        "ninjal:c38b8a56b70452c4.1"
       ]
     },
     {
@@ -15550,7 +16531,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1502"
+        "takoboto:1502",
+        "ninjal:dd6a606b4ce1e017.1"
       ]
     },
     {
@@ -15607,7 +16589,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1513"
+        "takoboto:1513",
+        "ninjal:a7a8c423a517ba6b.1"
       ]
     },
     {
@@ -15665,7 +16648,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1523"
+        "takoboto:1523",
+        "ninjal:efabdef4725cf829.1"
       ]
     },
     {
@@ -15844,7 +16828,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1555"
+        "takoboto:1555",
+        "ninjal:f474daee5912f968.1"
       ]
     },
     {
@@ -15876,7 +16861,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1559"
+        "takoboto:1559",
+        "ninjal:9fb33a1f47145236.1"
       ]
     },
     {
@@ -15884,7 +16870,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1560"
+        "takoboto:1560",
+        "ninjal:1a2c30c657dabf71.1"
       ]
     },
     {
@@ -15918,7 +16905,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1565"
+        "takoboto:1565",
+        "ninjal:11c7ef226609851f.1"
       ]
     },
     {
@@ -16052,7 +17040,8 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1598"
+        "takoboto:1598",
+        "ninjal:88f0a4a0d34206fa.1"
       ]
     },
     {
@@ -16159,7 +17148,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1618"
+        "takoboto:1618",
+        "ninjal:f59d15f9eec04173.1"
       ]
     },
     {
@@ -16300,7 +17290,9 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1640"
+        "takoboto:1640",
+        "ninjal:c2c4ad610f6946bd.1",
+        "ninjal:5f94ed5e94eec5cd.1"
       ]
     },
     {
@@ -16316,7 +17308,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1642"
+        "takoboto:1642",
+        "ninjal:4ebaabae0d0cd1cf.1"
       ]
     },
     {
@@ -16631,7 +17624,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1691"
+        "takoboto:1691",
+        "ninjal:686cd63dfc2a34ea.1"
       ]
     },
     {
@@ -16648,7 +17642,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1693"
+        "takoboto:1693",
+        "ninjal:0d23c4f3b7c9a70b.1"
       ]
     },
     {
@@ -16791,7 +17786,8 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1720"
+        "takoboto:1720",
+        "ninjal:c0b4e747d5c8b94d.1"
       ]
     },
     {
@@ -17025,7 +18021,9 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1753"
+        "takoboto:1753",
+        "ninjal:1038c4648d8bde8b.1",
+        "ninjal:0f10e9b032e9d210.1"
       ]
     },
     {
@@ -17033,7 +18031,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1754"
+        "takoboto:1754",
+        "ninjal:49505fbd151298b8.1"
       ]
     },
     {
@@ -17074,7 +18073,9 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1759"
+        "takoboto:1759",
+        "ninjal:9ad790f2e34ff05d.1",
+        "ninjal:31dafa02a4757108.1"
       ]
     },
     {
@@ -17114,7 +18115,9 @@
       "ruleVersion": 7,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1764"
+        "takoboto:1764",
+        "ninjal:f097cf8ed326c637.1",
+        "ninjal:4b7ed998ad41ee1e.1"
       ]
     },
     {
@@ -17122,7 +18125,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1766"
+        "takoboto:1766",
+        "ninjal:8d4aa333315fdbc9.1"
       ]
     },
     {
@@ -17198,7 +18202,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1777"
+        "takoboto:1777",
+        "ninjal:97ab65561056ed76.1"
       ]
     },
     {

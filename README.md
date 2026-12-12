@@ -69,7 +69,7 @@ mise exec -- python scripts/build_ninjal_catalog.py /path/to/nihongo_bunkei_data
 
 The offline builder checks the archive hash before reading XML. It exports 958 senses across 800 headwords and 1,988 formation records. It strips inline reading annotations and omits example sets. The original difficulty field is `sourceLevel`. Its scale is specific to NINJAL. Each reviewed selector identifies an exact filename, member hash and one-based sense number. The English reader binding can lead to Japanese text with `contentLanguage: ja`.
 
-Use `getNinjalSenses(ruleID, catalog)` for the 237 reviewed placements across 208 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. Follow `targetReferenceID` only when present. A label with multiple possible senses or no exact match stays unresolved. The builder treats the two wave dash characters as equivalent for that lookup.
+Use `getNinjalSenses(ruleID, catalog)` for the 329 reviewed placements across 275 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. Follow `targetReferenceID` only when present. A label with multiple possible senses or no exact match stays unresolved. The builder treats the two wave dash characters as equivalent for that lookup.
 
 ### Japanese Language Stack Exchange
 
