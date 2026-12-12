@@ -48,6 +48,13 @@ def render_definition(line):
     line = line.strip().rstrip("\u200b").strip()
     line = re.sub(r"^''\((after interrogatives)\)'' ", r"{{q|\1}} ", line)
     line = re.sub(r"\(''(someone does something)''\)$", r"(\1)", line)
+    # A Japanese mention with gloss, romanization and an italicized grammatical
+    # label. Consume the whole template before rejecting any other emphasis.
+    line = re.sub(
+        r"\{\{m\|ja\|([一-龯ぁ-ゖ]+)\|tr=([a-zōū]+)\|lit=([a-z ]+)"
+        r"\|pos=([A-Za-z ]+)''(-[a-z]+)'' ([a-z]+)\}\}",
+        r"\1 (\2, literally “\3”, \4\5 \6)", line,
+    )
     if re.search(r"[<>]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
     # Accept only section links with explicit display text. A target
@@ -67,6 +74,20 @@ def render_definition(line):
     line = re.sub(r" \{\{\+obj\|ja\|(verb in) \{\{ja-lg\|(ren'yōkei)\}\}\}\}$", r" (\1 \2)", line)
     line = re.sub(r"\{\{w\|([a-z]+(?: [a-z]+)*)\}\}", r"\1", line)
     line = re.sub(r"^(\{\{(?:lb|label)\|ja\|[^{}=]+)\|sort=[ぁ-ゖ]+(\}\} )", r"\1\2", line)
+    line = re.sub(r"\{\{lit\|nocap=1\|([a-z]+(?: [a-z]+| \([a-z ]+\))*)\}\}$",
+                  r"literally “\1”", line)
+    alternative = re.fullmatch(
+        r"(\{\{lb\|ja\|more\|_\|emphatic\}\} )?"
+        r"\{\{(?:alternative form of|alt of|alt form)\|ja\|([ぁ-ゖ一-龯]+)"
+        r"(?:\|tr=([a-zōū]+))?(?:\|t=([a-z]+(?: [a-z]+)*))?\}\}", line,
+    )
+    if alternative:
+        label, term, reading, gloss = alternative.groups()
+        line = (label or "") + "alternative form of " + term
+        if reading:
+            line += f" ({reading})"
+        if gloss:
+            line += f" (“{gloss}”)"
     if "=" in line:
         raise ValueError("Unsupported Wiktionary parameter")
 
@@ -89,7 +110,7 @@ def render_definition(line):
             "with transitive verb", "with intransitive verb", "women's speech", "dated",
             "temporal", "spatial", "negative polarity", "used with negative verbs",
             "after a plain verb", "after a verb in the past tense",
-            "suffix", "in a question", "final", "with units", "mild emphatic",
+            "suffix", "in a question", "final", "with units", "mild emphatic", "more emphatic",
             "in a conditional phrase in -ば or -たら", "male speech in modern Japanese",
             "added after the dictionary form of a verb", "added after the stem form of a verb",
         }

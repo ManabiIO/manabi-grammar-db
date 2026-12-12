@@ -19068,6 +19068,247 @@
       "memberSHA256": "4ed1e6863d7fbf93d5d539676725185218590d169840fdba41936283401ed1ca",
       "sense": 1,
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "wiktionary:ja-kagiri-degree",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "限り",
+      "aliases": [
+        "限り"
+      ],
+      "pageID": 4078795,
+      "pageTitle": "限り",
+      "revision": 92294401,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "49ef40e226430efbc81284d480813c841d425c895c588aa4171ff7a5b8c6693d",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Noun"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-doumo-impression",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "どうも",
+      "aliases": [
+        "どうも"
+      ],
+      "pageID": 1662045,
+      "pageTitle": "どうも",
+      "revision": 92197651,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "6e55eb04c2fed1048064792960aa06222978d33f2d50215709000284f07e4475",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tewa-conditional",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ては",
+      "aliases": [
+        "ては"
+      ],
+      "pageID": 7108443,
+      "pageTitle": "ては",
+      "revision": 95931074,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "2d7a55379d83765250cee32f26c24daf162c148ec080885baad36d90aea37c7f",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tameni-purpose",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ために",
+      "aliases": [
+        "ために"
+      ],
+      "pageID": 9439246,
+      "pageTitle": "ために",
+      "revision": 92275617,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "e85d0b4349a03c5aefcb29eb27f4a10ff06b002d002f3f56939e2beea16a94fa",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tameni-reason",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ために",
+      "aliases": [
+        "ために"
+      ],
+      "pageID": 9439246,
+      "pageTitle": "ために",
+      "revision": 92275617,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "e85d0b4349a03c5aefcb29eb27f4a10ff06b002d002f3f56939e2beea16a94fa",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-naidehairarenai",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ないではいられない",
+      "aliases": [
+        "ないではいられない"
+      ],
+      "pageID": 7739298,
+      "pageTitle": "ないではいられない",
+      "revision": 77925484,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "49f551bc1fc414d80c64b4f9d8794d97814ea99a7bd315f886a4c33ff7a83b3e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Phrase"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-na-adjectival",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "な",
+      "aliases": [
+        "な"
+      ],
+      "pageID": 44786,
+      "pageTitle": "な",
+      "revision": 92935930,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "fddcca4e2d1ed5bf9f1d9d22e4ca75d4a88c4e3866e4cfa49596e54b78c7fd67",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 3",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nazenara",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "なぜなら",
+      "aliases": [
+        "なぜなら"
+      ],
+      "pageID": 59791,
+      "pageTitle": "なぜなら",
+      "revision": 92197663,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "a1cd8e5b621fe2dec31002ca3583f2c534bbb68a58b070908cdee75d6db1cee3",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-mashiteya",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ましてや",
+      "aliases": [
+        "ましてや"
+      ],
+      "pageID": 7744501,
+      "pageTitle": "ましてや",
+      "revision": 92260088,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "7c096def5bc6b3fa6214d785374950565926df82360dbad19538a30ea56d63f7",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-madashimo",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "まだしも",
+      "aliases": [
+        "まだしも"
+      ],
+      "pageID": 8858058,
+      "pageTitle": "まだしも",
+      "revision": 92212831,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "8c52ad6b919920031c9dc4176ca2a177c014822820ab056b2b2fa9b7ee02172e",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
     }
   ],
   "bindings": [
@@ -19198,7 +19439,9 @@
         "ninjal:e71b1d0e68730b7a.1",
         "ninjal:8f186cd47fba2885.1",
         "ninjal:085435963c99ab8a.1",
-        "ninjal:7d245bed38a4f76c.1"
+        "ninjal:7d245bed38a4f76c.1",
+        "wiktionary:ja-tameni-purpose",
+        "wiktionary:ja-tameni-reason"
       ]
     },
     {
@@ -20112,7 +20355,9 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:535"
+        "takoboto:535",
+        "wiktionary:ja-naidehairarenai",
+        "wiktionary:ja-zuniirarenai"
       ]
     },
     {
@@ -20440,7 +20685,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:638"
+        "takoboto:638",
+        "wiktionary:ja-na-adjectival"
       ]
     },
     {
@@ -20742,7 +20988,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:721"
+        "takoboto:721",
+        "wiktionary:ja-tewa-conditional"
       ]
     },
     {
@@ -21618,7 +21865,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:994"
+        "takoboto:994",
+        "wiktionary:ja-doumo-impression"
       ]
     },
     {
@@ -23227,7 +23475,8 @@
       "ruleVersion": 2,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1520"
+        "takoboto:1520",
+        "wiktionary:ja-mashiteya"
       ]
     },
     {
@@ -23675,7 +23924,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1603"
+        "takoboto:1603",
+        "wiktionary:ja-madashimo"
       ]
     },
     {
@@ -23807,7 +24057,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1623"
+        "takoboto:1623",
+        "wiktionary:ja-nazenara"
       ]
     },
     {
@@ -24325,7 +24576,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1699"
+        "takoboto:1699",
+        "wiktionary:ja-kagiri-degree"
       ]
     },
     {
