@@ -17,7 +17,24 @@ const uniqueLinks = new Set();
 
 const resolve = indexNinjalComparisons(ninjal.entries);
 counts.resolutions = {};
+counts.displayableFormations = 0;
 for (const entry of ninjal.entries) {
+    assert.equal(entry.formationSegments.length, entry.formations.length, entry.referenceID);
+    for (const [index, parts] of entry.formationSegments.entries()) {
+        const raw = entry.formations[index];
+        if (parts === null) {
+            assert.equal(entry.referenceID, 'ninjal:9c77ce8f88e46c3d.1');
+            assert.equal(raw, 'Ｖ<s>ます</s/>＋ようがない');
+            continue;
+        }
+        const notation = parts.map(({ text, strikethrough }) => {
+            assert.equal(typeof strikethrough, 'boolean');
+            assert.ok(text && !/[<>]/.test(text), entry.referenceID);
+            return strikethrough ? '<s>' + text + '</s>' : text;
+        }).join('');
+        assert.equal(notation, raw.replaceAll('</s/>', '</s>'), entry.referenceID);
+        if (parts.length) counts.displayableFormations++;
+    }
     for (const link of entry.relationships) {
         resolve(entry, link);
         counts.resolutions[link.resolution] = (counts.resolutions[link.resolution] ?? 0) + 1;

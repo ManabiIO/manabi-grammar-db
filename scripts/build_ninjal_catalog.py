@@ -27,6 +27,22 @@ def field(parent, tag):
     return value
 
 
+def formation_segments(reference_id, text):
+    """Keep literal text and the publisher's strike spans separate for display."""
+    # This pinned ようもない record supplies the formation of ようがない.
+    # Preserve it in formations for review without suggesting a correction.
+    if reference_id == "ninjal:9c77ce8f88e46c3d.1" and text == "Ｖ<s>ます</s/>＋ようがない":
+        return None
+    segments = []
+    # Two records in this release end a strikethrough with </s/>.
+    for i, part in enumerate(re.split(r"<s>([^<>]+)</s/?>", text)):
+        if "<" in part or ">" in part:
+            raise ValueError(f"Unexpected NINJAL formation markup: {reference_id}")
+        if part:
+            segments.append({"text": part, "strikethrough": bool(i % 2)})
+    return segments
+
+
 def senses(member, body):
     entry = ET.fromstring(body)
     if entry.tag != "Entry" or not entry.findall("Sense"):
@@ -36,8 +52,10 @@ def senses(member, body):
         usage = field(sense, "Usage")
         if not usage:
             raise ValueError(f"Empty NINJAL usage: {member}/{number}")
+        reference_id = f"ninjal:{digest[:16]}.{number}"
+        formations = [field(c, "ConnectionType") for c in sense.findall("Connection")]
         yield {
-            "referenceID": f"ninjal:{digest[:16]}.{number}", "member": member,
+            "referenceID": reference_id, "member": member,
             "memberSHA256": digest, "sense": number, "contentLanguage": "ja",
             "title": field(entry, "SentencePattern"), "reading": field(entry, "Reading"),
             "generalExplanation": field(entry, "GeneralExplanation"),
@@ -45,7 +63,8 @@ def senses(member, body):
             "usage": usage, "usageNotes": field(sense, "UsageNotes"), "style": field(sense, "Style"),
             "commonWords": field(sense, "CommonlyUsedWordsTogether"),
             "orthography": field(sense, "Orthography"), "alternativeForm": field(sense, "AlternativeForm"),
-            "formations": [field(c, "ConnectionType") for c in sense.findall("Connection")],
+            "formations": formations,
+            "formationSegments": [formation_segments(reference_id, text) for text in formations],
             "relationships": [
                 {"kind": kind, "position": i, "label": label}
                 for tag, kind in RELATIONS.items()
