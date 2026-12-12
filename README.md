@@ -19,6 +19,12 @@ ORDER BY contentLocale, guideIndex;
 
 In the JS client, read `client.getByRuleID(ruleID)?.data.info.en?.Guides` for the English companion. Check the variant when linking by headword. A publisher can cover different senses on different pages or in different sections of the same article.
 
+### Checking publisher fragments
+
+Run `python scripts/audit_guide_fragments.py --fetch-missing /path/to/new-snapshots` to download the pages with anchors or text directives. The optional network check uses curl and waits one second between requests. Use a fresh directory outside the repository and keep the HTML private. To repeat offline, run `python scripts/audit_guide_fragments.py /path/to/new-snapshots`. You can supply several directories and add `--fetch-missing` with another new directory to fetch only missing pages.
+
+The audit groups links by page and stores each HTML snapshot under the SHA-256 of its UTF-8 URL without the fragment. It reports affected rule IDs and exits unsuccessfully for missing pages, anchors, exact snippets or unsupported directives. It checks static HTML. Review the destination in a browser when text occurs more than once, a site relies on scripts, or a lesson changes. Prefer a heading ID when the same heading also appears in a table of contents.
+
 ## Building licensed explanations
 
 Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.6.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.
