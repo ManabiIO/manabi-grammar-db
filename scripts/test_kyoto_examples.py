@@ -11,6 +11,7 @@ from unittest.mock import patch
 from audit_coverage import coverage
 from content import validate_example_provenance
 import kyoto_examples as ky
+from select_kyoto import check_admission
 
 
 class KyotoTests(unittest.TestCase):
@@ -72,6 +73,35 @@ class KyotoTests(unittest.TestCase):
         self.assertEqual(summary["distinctSourcePairs"], 2)
         self.assertEqual(summary["examplePlacements"], 3)
         self.assertEqual(summary["byTranslationOrigin"], {"human": 3})
+
+    def test_sentence_db_flags_and_machine_translations_are_not_admitted(self):
+        p = self.example["provenance"]
+        loc = p["sentenceDB"]
+        document = {
+            "source_id": "wikipedia-kyoto-ja", "snapshot_id": loc["snapshotID"],
+            "source_text_hash": self.article["sha256"], "native_id": self.key[0],
+            "revision": {"id": "2.01:" + self.article["dump"]}, "title": self.article["title"],
+            "tags": ["kyoto:primary-translator:AB_1"], "url": p["original"]["url"],
+            "attribution": {"text": p["attribution"], "url": p["historyURL"]}, "license": ky.LICENSE,
+        }
+        english = {
+            "id": loc["translationID"], "native_id": "1:check:1", "language": "en",
+            "generation": {"kind": "human", "agent": "NICT"}, "alignment": "human",
+            "license": ky.LICENSE, "text": "B",
+        }
+        occurrence = {
+            "native_id": "1", "id": loc["occurrenceID"], "text": "A",
+            "content_flags": [], "translations": [english],
+        }
+        check_admission(document, occurrence, self.example)
+        for change in (
+            {"content_flags": ["review"]}, {"text": "other"}, {"translations": []},
+            {"translations": [english, english]},
+            {"translations": [{**english, "native_id": "1:trans:2"}]},
+            {"translations": [{**english, "generation": {"kind": "machine"}}]},
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Kyoto"):
+                check_admission(document, {**occurrence, **change}, self.example)
 
     def test_tampered_credits_wording_and_alignment_rejected(self):
         for path in ("translationOrigin", "sentence", "translations.en", "translationEvidence",

@@ -44,7 +44,15 @@ mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapsh
 
 Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded.
 
-The verifier checks the Tatoeba catalog, manifest and used shards by SHA-256, then the occurrence, translation, wording, license, flags, reviewed tags and owners. It locates the sibling TALPCo snapshot automatically or accepts `--talpco-snapshot DIR`. It verifies the pinned manifest, both publisher files, aligned IDs and complete selected records. The second command emits one verified YAML example for a publisher ID. To update `references/sentence-db.sha256`, run `verify_sentence_db.py` with the same inputs and `--print-lock` and copy the resulting digest after successful verification. Review sense assignments and pin changes together. Offline lint and build compare the digest of each selection, including its rule version and attribution, without needing Sentence DB.
+To select another Kyoto example by its exact article and sentence ID, run the importer with the sibling Sentence DB environment. It checks both publisher records and Sentence DB’s current admission filters.
+
+```sh
+../manabi-sentence-db/.venv/bin/python scripts/select_kyoto.py /path/to/kyoto-snapshot CLT/CLT01308.xml:7
+```
+
+After reviewing the sense and both texts, add the YAML to the corresponding rule. Use `--print-kyoto-credits` with the verifier to regenerate `docs/kyoto.md` and confirm the resulting changes before updating the selection digest.
+
+The verifier checks the Tatoeba catalog, manifest and used shards by SHA-256, then the occurrence, translation, wording, license, flags, reviewed tags and owners. It locates the sibling TALPCo snapshot automatically or accepts `--talpco-snapshot DIR`. It verifies the pinned manifest, both publisher files, aligned IDs and complete selected records. The TALPCo command emits one verified YAML example for a publisher ID. To update `references/sentence-db.sha256`, run `verify_sentence_db.py` with the same inputs and `--print-lock` and copy the resulting digest after successful verification. Review sense assignments and pin changes together. Offline lint and build compare the digest of each selection, including its rule version and attribution, without needing Sentence DB.
 
 To audit every structured English example, run
 `mise exec python -- python scripts/audit_example_translations.py [REVISION]`.
