@@ -367,6 +367,10 @@ def load_registry(path):
         key = binding["ruleID"], binding["readerLanguage"]
         if key in bindings or any(ref not in references for ref in binding["references"]):
             raise ValueError(f"{path}: duplicate binding or unresolved reference for {key}")
+        for ref in binding["references"]:
+            for proof in references[ref].get("senseEvidence", ()):
+                if proof["senseReferenceID"] not in binding["references"]:
+                    raise ValueError(f"{path}: JGram evidence needs a NINJAL sense on the same rule: {ref}")
         bindings.add(key)
     return registry
 

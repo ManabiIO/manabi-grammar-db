@@ -130,6 +130,40 @@ class SourceCatalogTests(unittest.TestCase):
         for omitted in ("EXAMPLE", "<p>", "Private fixture prose", "shared alias", "other note"):
             self.assertNotIn(omitted, serialized)
 
+    def test_reviewed_sense_evidence_is_bound_to_the_rule_and_publisher_example(self):
+        registry = json.loads((Path(__file__).resolve().parents[1] / "references/registry.json").read_text())
+        source = next(s for s in registry["sources"] if s["id"] == "ninjal")
+        sense = next(r for r in registry["references"] if r["sourceID"] == "ninjal")
+        self.registry["sources"].append(source)
+        self.registry["references"].append(sense)
+        self.registry["bindings"][0]["references"].append(sense["id"])
+        proof = {"senseReferenceID": sense["id"], "exampleID": 123, "examplePosition": 4,
+                 "japaneseSHA256": hashlib.sha256(b"EXAMPLE").hexdigest()}
+        self.registry["references"][0]["senseEvidence"] = [proof]
+        with closing(sqlite3.connect(self.archive)) as database, database:
+            database.executescript("""
+                ALTER TABLE examples ADD COLUMN entry_id;
+                ALTER TABLE examples ADD COLUMN source_id;
+                ALTER TABLE examples ADD COLUMN position;
+                UPDATE examples SET entry_id=20, source_id=123, position=4;
+            """)
+        self.repin()
+        catalog = build_source_catalog(self.archive, self.root)
+        self.assertEqual(catalog["entries"][0]["senseEvidence"], [proof])
+        self.assertNotIn("EXAMPLE", json.dumps(catalog))
+        for field, bad in (("exampleID", 124), ("examplePosition", 3), ("japaneseSHA256", "0" * 64)):
+            original = proof[field]
+            proof[field] = bad
+            self.save_registry()
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "example evidence mismatch"):
+                build_source_catalog(self.archive, self.root)
+            proof[field] = original
+        self.registry["bindings"][0]["references"].remove(sense["id"])
+        self.registry["bindings"][1]["references"].append(sense["id"])
+        self.save_registry()
+        with self.assertRaisesRegex(ValueError, "same rule"):
+            build_source_catalog(self.archive, self.root)
+
     def test_graph_metadata_contains_only_the_pin_and_positioned_links(self):
         self.assertEqual(extract_graph_metadata(self.archive, self.root), {
             "schemaVersion": 1, "archiveSHA256": self.pin,

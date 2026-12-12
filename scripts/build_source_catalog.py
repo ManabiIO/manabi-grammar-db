@@ -127,6 +127,18 @@ def catalog_entries(archive, references, bindings):
             "sourceJLPTLevel": level,
             "credits": credits,
         }
+        # These pointers document a sense selection. The source example text
+        # remains in the pinned archive and never joins the learner examples.
+        if "senseEvidence" in reference:
+            for proof in reference["senseEvidence"]:
+                records = archive.execute(
+                    "SELECT japanese FROM examples WHERE entry_id=? AND source_id=? AND position=?",
+                    (entry_id, proof["exampleID"], proof["examplePosition"]),
+                ).fetchall()
+                if (len(records) != 1 or not records[0][0] or
+                        hashlib.sha256(records[0][0].encode("utf-8")).hexdigest() != proof["japaneseSHA256"]):
+                    raise ValueError(f"JGram example evidence mismatch for {reference_id}/{proof['exampleID']}")
+            entries[entry_id]["senseEvidence"] = reference["senseEvidence"]
     missing = sorted(reference["entryID"] for reference in references.values() if reference["entryID"] not in entries)
     if missing:
         raise ValueError(f"Takoboto registry references missing archive entries: {missing[:10]}")

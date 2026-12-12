@@ -270,8 +270,15 @@ try {
             coverage.placements++;
             const ref = refs.get(entry.referenceID);
             assert.equal(source.id, ref.sourceID, entry.referenceID);
+            if (source.id === 'takoboto' && entry.senseEvidence) {
+                for (const proof of entry.senseEvidence) {
+                    assert.ok(results.some(r => r.source.id === 'ninjal' &&
+                        r.entry.referenceID === proof.senseReferenceID), 'Unbound JGram evidence ' + entry.referenceID);
+                    counts.jgramEvidence = (counts.jgramEvidence ?? 0) + 1;
+                }
+            }
             const fields = {
-                takoboto: ['entryID', 'title', 'sourceURL'],
+                takoboto: ['entryID', 'title', 'sourceURL', 'senseEvidence'],
                 wiktionary: ['pageTitle', 'pageID', 'revision', 'wikitextSHA256', 'selector',
                     'title', 'reviewedAt', 'targetLanguage', 'contentLanguage'],
                 ninjal: ['member', 'memberSHA256', 'sense', 'title'],
