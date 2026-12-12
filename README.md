@@ -77,7 +77,7 @@ The offline builder checks the archive hash before reading XML. It exports 958 s
 
 For display, use `entry.formationSegments` from a freshly built catalog. Each position corresponds to the same index in `entry.formations`. Render each segment’s `text` as plain text, applying strikethrough when `strikethrough` is true. Skip empty lists (23 blank source fields) and `null` (the ようもない entry gives a ようがない formation). The original formation strings retain the publisher’s inline notation, including two irregular closing tags. Never insert them as HTML.
 
-Use `getNinjalSenses(ruleID, catalog)` for the 393 reviewed placements across 313 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
+Use `getNinjalSenses(ruleID, catalog)` for the 471 reviewed placements across 318 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
 Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link, matching candidates and a nullable target. The builder retains the publisher’s label and records how it matched the destination in `link.resolution`. Only follow a resolved `target`.
 
