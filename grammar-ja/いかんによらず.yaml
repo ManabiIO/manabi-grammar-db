@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1226
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 天候のいかんにかかわらず駅へ迎えに参ります。
+  translations:
+    en: Rain or shine, I will come to meet you at the station.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '125054'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/125054
+      publishedText: 天候のいかんにかかわらず駅へ迎えに参ります。
+      publishedTextSHA256: 38275e7d095f76e3620ff2e8c3ea095f6c271cbec6b8c80f266b91cd4e4c983b
+    translation:
+      language: en
+      sentenceID: '278939'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/278939
+      publishedText: Rain or shine, I will come to meet you at the station.
+      publishedTextSHA256: f94902de874449e6c2a3eaa92525842cb5ff4ea6b40f464743d1470acad19c67
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000100.jsonl
+      line: 348
+      occurrenceID: sent_938a9e2363bb18f1911024b87ca8fb9a
+      translationID: tr_013a55b95e155099becde8cb1c3ec8a9
