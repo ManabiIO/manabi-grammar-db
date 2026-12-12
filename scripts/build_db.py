@@ -119,7 +119,8 @@ def create_database(
                    json_extract(example.value, '$.sentence') AS sentence,
                    translation.key AS contentLocale, translation.value AS translation,
                    json_extract(example.value, '$.translationOrigin') AS translationOrigin,
-                   json_extract(example.value, '$.provenance') AS provenance
+                   json_extract(example.value, '$.provenance') AS provenance,
+                   json_extract(example.value, '$.translationEvidence') AS translationEvidence
             FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example,
                  json_each(example.value, '$.translations') AS translation""")
         connection.execute("""CREATE VIEW grammar_reference_bindings AS

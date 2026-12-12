@@ -20,15 +20,19 @@ The optional offline step exports 643 English glosses, 150 Japanese notes, 360 f
 
 ## Examples and translations
 
-The Japanese and English wording is credited to Tatoeba contributors under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. We select directly linked records in Manabi Sentence DB, checking the Japanese sense and translation together. We do not generate Japanese examples.
+We use existing Japanese examples from Manabi Sentence DB. Check each sentence and its English translation against the intended sense. When both providers supply a suitable example, the human translation comes first.
 
-`translationOrigin: source-unknown` means the source supplies the translation without certifying how it was written. The schema also distinguishes `human` and `human-reviewed` with `translationEvidence`, and `ai` with an explicitly alternative translation. The current import verifier accepts direct pairs with unknown method only. A direct link alone cannot establish human authorship. The SQLite `grammar_example_translations` view exposes the origin and provenance.
+- [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
+- [Tatoeba](https://tatoeba.org/) contributors supply directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
+
+The SQLite `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence` and `provenance`. The interchange schema also reserves `human-reviewed` and `ai`. Neither is imported by the two current adapters.
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current
+mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
 
-This checks the catalog, manifest and used shards by SHA-256, then looks up each credited occurrence, translation, wording, license, flags and owner. To update `references/sentence-db.sha256`, run the same command with `--print-lock` and copy the resulting digest after successful verification. Review sense assignments and pin changes together. Offline lint and build compare the digest of each selection, including its rule version and attribution, without needing Sentence DB.
+The verifier checks the Tatoeba catalog, manifest and used shards by SHA-256, then the occurrence, translation, wording, license, flags, reviewed tags and owners. It locates the sibling TALPCo snapshot automatically or accepts `--talpco-snapshot DIR`. It verifies the pinned manifest, both publisher files, aligned IDs and complete selected records. The second command emits one verified YAML example for a publisher ID. To update `references/sentence-db.sha256`, run the same command with `--print-lock` and copy the resulting digest after successful verification. Review sense assignments and pin changes together. Offline lint and build compare the digest of each selection, including its rule version and attribution, without needing Sentence DB.
 
 To audit every structured English example, run
 `mise exec python -- python scripts/audit_example_translations.py [REVISION]`.

@@ -163,6 +163,16 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/tatoebaProvenance"
+        },
+        {
+          "$ref": "#/$defs/talpcoProvenance"
+        }
+      ]
+    },
+    "tatoebaProvenance": {
       "type": "object",
       "required": [
         "provider",
@@ -225,6 +235,95 @@
         }
       },
       "additionalProperties": false
+    },
+    "talpcoProvenance": {
+      "type": "object",
+      "required": [
+        "provider",
+        "original",
+        "translation",
+        "translationRelation",
+        "license",
+        "attribution",
+        "modifications",
+        "sentenceDB"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "TALPCo"
+        },
+        "original": {
+          "$ref": "#/$defs/talpcoSentence"
+        },
+        "translation": {
+          "$ref": "#/$defs/talpcoSentence"
+        },
+        "translationRelation": {
+          "const": "direct"
+        },
+        "license": {
+          "$ref": "#/$defs/exampleLicense"
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modifications": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sentenceDB": {
+          "type": "object",
+          "required": [
+            "snapshotID",
+            "line"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1372
+            }
+          }
+        }
+      }
+    },
+    "talpcoSentence": {
+      "type": "object",
+      "required": [
+        "language",
+        "sentenceID",
+        "url",
+        "publishedText",
+        "publishedTextSHA256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "ja",
+            "en"
+          ]
+        },
+        "sentenceID": {
+          "$ref": "#/$defs/attributedSentence/properties/sentenceID"
+        },
+        "url": {
+          "$ref": "#/$defs/attributedSentence/properties/url"
+        },
+        "publishedText": {
+          "$ref": "#/$defs/attributedSentence/properties/publishedText"
+        },
+        "publishedTextSHA256": {
+          "$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"
+        }
+      }
     },
     "attributedSentence": {
       "type": "object",

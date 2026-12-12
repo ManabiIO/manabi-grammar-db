@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
 from schema_contract import ROOT, row_schema
+from talpco_examples import validate_talpco
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -162,6 +163,9 @@ def validate_example_provenance(data, target_language, source):
         if provenance is None:
             continue
         prefix = f"{source}: exampleSentences[{index}].provenance"
+        if provenance.get("provider") == "TALPCo":
+            validate_talpco(example, target_language, prefix)
+            continue
         original = provenance["original"]
         translation = provenance["translation"]
         errors = validate_tatoeba_record(original, target_language, f"{prefix}.original")
@@ -408,6 +412,9 @@ def validate_source_content(rows):
         for index, example in enumerate(data.get("exampleSentences", [])):
             prefix = f"{rule_id}: exampleSentences[{index}]"
             provenance = example.get("provenance", {})
+            if provenance.get("provider") == "TALPCo":
+                validate_talpco(example, data["targetLanguage"], prefix)
+                continue
             if provenance.get("provider") != "Tatoeba" or "sentenceDB" not in provenance:
                 raise ValueError(f"{prefix}: a verified Sentence DB source is required")
             if provenance["license"] != {"id": "CC BY 2.0 FR", "url": "https://creativecommons.org/licenses/by/2.0/fr/"}:

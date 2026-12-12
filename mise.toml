@@ -43,5 +43,5 @@ description = "Build a separate licensed JGram JSON catalog from the pinned SQLi
 run = "python scripts/build_source_catalog.py"
 
 [tasks.verify-sentence-db]
-description = "Check the selected Tatoeba pairs against a pinned local Sentence DB build"
+description = "Check Tatoeba and TALPCo pairs against pinned local Sentence DB data"
 run = "python scripts/verify_sentence_db.py"

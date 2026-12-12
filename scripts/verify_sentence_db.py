@@ -1,4 +1,4 @@
-"""Verify cited Japanese–English Tatoeba examples against the pinned local Sentence DB build."""
+"""Check Tatoeba and TALPCo examples against pinned local Sentence DB inputs."""
 
 import argparse
 from collections import defaultdict
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from talpco_examples import verify_talpco
 from content import ROOT, collect_rows, example_digest, validate_source_content
 
 
@@ -173,16 +174,21 @@ def verify_sentence_db(build, root=ROOT, *, rows=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path, help="local Sentence DB build directory with the pinned catalog.json")
+    parser.add_argument("--talpco-snapshot", type=Path, default=None,
+                        help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
     args = parser.parse_args()
     try:
         rows = validate_source_content(collect_rows(ROOT))
         result = verify_sentence_db(args.build, rows=rows)
+        snapshot = args.talpco_snapshot or args.build.resolve().parent.parent / "snapshots/talpco-eb474624-20261031"
+        talpco_count = verify_talpco(rows, snapshot)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     if args.print_lock:
         print(example_digest(rows))
         return
+    print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
     print(f"Verified {result['pairs']} Tatoeba pairs across {result['shards']} shards in snapshot {result['snapshotID']}.")
 
 
