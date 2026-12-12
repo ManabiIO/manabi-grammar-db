@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { lookupRelationshipGraph } from '../dist/index.js';
+import { indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
 function fixture() {
     const source = {
@@ -44,6 +44,26 @@ it('keeps publisher order, repeated positions, credits and unresolved labels in 
     expect(uncertain.references['ninjal:2']).toEqual(graph.references['ninjal:2']);
     expect(Object.keys(uncertain.positions)).toEqual(['ambiguous']);
     expect(lookupRelationshipGraph(graph, 'b', 'comment-link').sources).toEqual({});
+});
+
+it('indexes unbound references, repeated positions and self-links without promoting candidates', () => {
+    const graph = fixture();
+    const query = indexReferenceGraph(graph);
+    const unbound = query('ninjal:4');
+    expect(unbound.incoming).toEqual(['unbound']);
+    expect(unbound.references['ninjal:4'].bindings).toEqual([]);
+    expect(query('ninjal:2').incoming).toEqual(['group', 'again']);
+    expect(query('ninjal:1').incoming).toEqual(['self']);
+    const contrast = query('ninjal:1', 'contrasting');
+    expect(contrast.outgoing).toEqual(['ambiguous']);
+    expect(contrast.references['ninjal:2']).toEqual(graph.references['ninjal:2']);
+    const empty = query('ninjal:4', 'contrasting');
+    expect(empty.sources).toEqual(graph.sources);
+    expect(empty.positions).toEqual({});
+    expect(() => query('absent')).toThrow(/Missing/);
+    expect(() => query('ninjal:1', 'unknown')).toThrow(/Unsupported/);
+    graph.sources.ninjal.attribution = '';
+    expect(() => indexReferenceGraph(graph)('ninjal:4')).toThrow(/Invalid/);
 });
 
 it('rejects unsupported queries, missing source credits and inconsistent bindings', () => {

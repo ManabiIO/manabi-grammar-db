@@ -1,4 +1,4 @@
-"""Look up the credited relationships of a lesson in a built graph."""
+"""Look up the credited relationships of a lesson or a source reference in a built graph."""
 import argparse
 import json
 from pathlib import Path
@@ -49,6 +49,44 @@ def lookup(graph, rule_id, kind=None):
     return result
 
 
+def index_references(graph):
+    """Index actual endpoints, including sources with no current lesson."""
+    if graph.get("schemaVersion") != 1:
+        raise ValueError("Expected a version 1 relationship graph")
+    index = {ref: {"outgoing": [], "incoming": []} for ref in graph["references"]}
+    for key, link in graph["positions"].items():
+        index[link["originReferenceID"]]["outgoing"].append(key)
+        for target in dict.fromkeys(link["targetReferenceIDs"]):
+            index[target]["incoming"].append(key)
+
+    def query(reference_id, kind=None):
+        if reference_id not in index:
+            raise ValueError(f"Unknown graph reference: {reference_id}")
+        result = {"referenceID": reference_id, "sources": {}, "positions": {}, "references": {}}
+
+        def include(ref):
+            record = graph["references"][ref]
+            result["references"][ref] = record
+            source = record["sourceID"]
+            result["sources"][source] = graph["sources"][source]
+
+        include(reference_id)
+        for direction, keys in index[reference_id].items():
+            result[direction] = []
+            for key in keys:
+                link = graph["positions"][key]
+                if kind and link["kind"] != kind:
+                    continue
+                result[direction].append(key)
+                result["positions"][key] = link
+                include(link["originReferenceID"])
+                for ref in [*link["targetReferenceIDs"], *link.get("candidateReferenceIDs", [])]:
+                    include(ref)
+        return result
+
+    return query
+
+
 def summarize(graph, kind=None):
     """Count publisher positions separately from navigable lesson pairs."""
     if graph.get("schemaVersion") != 1:
@@ -86,12 +124,18 @@ def main():
     parser.add_argument("graph", type=Path, help="JSON from build_relationship_graph.py")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("rule_id", nargs="?", help="stable lesson ID")
+    mode.add_argument("--reference", help="source reference ID, including an unbound sense or capture")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
     parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())
-        result = summarize(graph, args.kind) if args.summary else lookup(graph, args.rule_id, args.kind)
+        if args.reference is not None:
+            result = index_references(graph)(args.reference, args.kind)
+        elif args.summary:
+            result = summarize(graph, args.kind)
+        else:
+            result = lookup(graph, args.rule_id, args.kind)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2))

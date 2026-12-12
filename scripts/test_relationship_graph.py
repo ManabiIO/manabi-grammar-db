@@ -1,7 +1,7 @@
 import unittest
 
 from build_relationship_graph import build_graph, index_graph
-from query_relationship_graph import lookup, summarize
+from query_relationship_graph import index_references, lookup, summarize
 
 
 class RelationshipGraphTests(unittest.TestCase):
@@ -85,6 +85,19 @@ class RelationshipGraphTests(unittest.TestCase):
         self.assertEqual(set(contrast["references"]), {"A", "B", "C"})
         self.assertEqual(list(contrast["positions"]), ["A/contrasting/0"])
         self.assertFalse(contrast["outgoing"]["neighbors"])
+
+    def test_reference_lookup_includes_unbound_senses_but_not_candidate_backlinks(self):
+        graph = self.graph()
+        query = index_references(graph)
+        self.assertEqual(query("D")["incoming"], ["A/similar/1"])
+        self.assertEqual(query("B")["incoming"], ["A/similar/0"])
+        self.assertEqual(query("D", "contrasting")["references"], {"D": graph["references"]["D"]})
+        self.assertEqual(query("D", "contrasting")["sources"], {"ninjal": graph["sources"]["ninjal"]})
+        result = query("A", "contrasting")
+        self.assertEqual(result["outgoing"], ["A/contrasting/0"])
+        self.assertEqual(set(result["references"]), {"A", "B", "C"})
+        with self.assertRaisesRegex(ValueError, "Unknown graph reference"):
+            query("absent")
 
     def test_lookup_keeps_incoming_direction_and_self_positions(self):
         self.entries[1]["bindings"].append({"ruleID": "a", "ruleVersion": 1})

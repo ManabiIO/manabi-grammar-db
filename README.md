@@ -168,6 +168,14 @@ for (const neighbor of Object.values(view.outgoing.neighbors)) {
 }
 ```
 
+To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 404 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
+
+```sh
+mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json --reference ninjal:3dc308caa55c4c2e.2 --kind similar
+```
+
+In JavaScript, import `indexReferenceGraph` and call `const query = indexReferenceGraph(graph)` once for each immutable graph. Then call `query('ninjal:3dc308caa55c4c2e.2', 'similar')`. Both tools return ordered arrays of position keys under `outgoing` and `incoming`, plus the corresponding `positions`, `references` and `sources`. Even an isolated reference retains its source credit. Only confirmed targets have incoming positions. A self-link appears in both directions.
+
 Use `python scripts/query_relationship_graph.py /path/to/graph.json --summary` to count distinct directed lesson pairs and list lessons with no incoming or outgoing neighbor. Add `--kind` to limit all counts to one relationship kind. The `unresolvedPositions` count covers source labels with no confirmed destination. A resolved position can still lack a lesson neighbor when either endpoint has no binding or both refer to the same lesson. A group can reach multiple lessons from one position.
 
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.

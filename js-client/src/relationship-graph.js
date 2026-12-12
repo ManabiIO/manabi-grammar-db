@@ -55,17 +55,11 @@ function checkComment(key, link, origin, targets) {
     }
 }
 
-export function lookupRelationshipGraph(graph, ruleID, kind = null) {
+function graphView(graph, kind) {
     if (graph?.schemaVersion !== 1 || (kind !== null && !kinds.has(kind))) {
         throw new Error('Unsupported relationship graph version or kind');
     }
-    const rule = requireRecord(graph.rules, ruleID);
     const sources = new Map(), positions = new Map(), references = new Map();
-
-    function lesson(id) {
-        const { ruleVersion, targetLanguage, headword, variant } = requireRecord(graph.rules, id);
-        return { ruleVersion, targetLanguage, headword, variant };
-    }
 
     function reference(id) {
         if (references.has(id)) return references.get(id);
@@ -90,26 +84,75 @@ export function lookupRelationshipGraph(graph, ruleID, kind = null) {
         return ref;
     }
 
+    function position(key) {
+        const link = requireRecord(graph.positions, key);
+        if (kind !== null && link.kind !== kind) return null;
+        const origin = reference(link.originReferenceID);
+        const targets = link.targetReferenceIDs.map(reference);
+        const candidates = (link.candidateReferenceIDs ?? []).map(reference);
+        if (!kinds.has(link.kind) || kinds.get(link.kind) !== link.sourceID || origin.sourceID !== link.sourceID ||
+            candidates.some(r => r.sourceID !== link.sourceID) ||
+            targets.some(r => r.sourceID !== link.sourceID &&
+                !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto'))) {
+            throw new Error('Invalid relationship position: ' + key);
+        }
+        checkAnnotation(key, link, origin, targets);
+        if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
+        positions.set(key, link);
+        return { origin, targets };
+    }
+
+    function records() {
+        return { sources: Object.fromEntries(sources), positions: Object.fromEntries(positions),
+            references: Object.fromEntries(references) };
+    }
+    return { reference, position, records };
+}
+
+// Build once for an immutable, trusted graph. Candidate labels are evidence
+// only, so they cannot put a position in a reference's incoming index.
+export function indexReferenceGraph(graph) {
+    if (graph?.schemaVersion !== 1) throw new Error('Unsupported relationship graph version');
+    const index = new Map(Object.keys(graph.references).map(id => [id, { outgoing: [], incoming: [] }]));
+    function endpoint(id) {
+        if (!index.has(id)) throw new Error('Missing relationship graph reference: ' + id);
+        return index.get(id);
+    }
+    for (const [key, link] of Object.entries(graph.positions)) {
+        endpoint(link.originReferenceID).outgoing.push(key);
+        for (const id of new Set(link.targetReferenceIDs)) endpoint(id).incoming.push(key);
+    }
+    return (referenceID, kind = null) => {
+        const view = graphView(graph, kind);
+        view.reference(referenceID);
+        const { outgoing, incoming } = endpoint(referenceID);
+        const select = key => view.position(key) !== null;
+        return { referenceID, outgoing: outgoing.filter(select), incoming: incoming.filter(select), ...view.records() };
+    };
+}
+
+export function lookupRelationshipGraph(graph, ruleID, kind = null) {
+    const view = graphView(graph, kind);
+    const rule = requireRecord(graph.rules, ruleID);
+
+    function lesson(id) {
+        const { ruleVersion, targetLanguage, headword, variant } = requireRecord(graph.rules, id);
+        return { ruleVersion, targetLanguage, headword, variant };
+    }
+
     function direction(name) {
         const incoming = name === 'incoming';
         const neighbors = new Map(), withoutNeighbor = [];
         const seen = new Set();
         for (const key of rule[name]) {
-            const link = requireRecord(graph.positions, key);
-            if (kind !== null && link.kind !== kind) continue;
-            const origin = reference(link.originReferenceID);
-            const targets = link.targetReferenceIDs.map(reference);
-            for (const id of link.candidateReferenceIDs ?? []) reference(id);
+            const hit = view.position(key);
+            if (!hit) continue;
+            const { origin, targets } = hit;
             const local = incoming ? targets : [origin];
-            if (seen.has(key) || !kinds.has(link.kind) || kinds.get(link.kind) !== link.sourceID ||
-                origin.sourceID !== link.sourceID ||
-                !local.some(ref => ref.bindings.some(b => b.ruleID === ruleID))) {
+            if (seen.has(key) || !local.some(ref => ref.bindings.some(b => b.ruleID === ruleID))) {
                 throw new Error('Invalid relationship position: ' + key);
             }
-            checkAnnotation(key, link, origin, targets);
-            if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
             seen.add(key);
-            positions.set(key, link);
             // Candidates remain available as evidence but cannot supply a neighbor.
             const found = new Set();
             for (const ref of incoming ? [origin] : targets) {
@@ -126,6 +169,5 @@ export function lookupRelationshipGraph(graph, ruleID, kind = null) {
     }
 
     const outgoing = direction('outgoing'), incoming = direction('incoming');
-    return { ruleID, lesson: lesson(ruleID), sources: Object.fromEntries(sources),
-        positions: Object.fromEntries(positions), references: Object.fromEntries(references), outgoing, incoming };
+    return { ruleID, lesson: lesson(ruleID), ...view.records(), outgoing, incoming };
 }

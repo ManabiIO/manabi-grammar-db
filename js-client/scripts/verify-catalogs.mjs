@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexReferenceGraph, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
@@ -173,7 +173,24 @@ if (graph !== undefined) {
             assert.deepEqual(graph.rules[id][direction], index[direction], id + ' ' + direction);
         }
     }
+    const queryReference = indexReferenceGraph(graph);
+    const reached = new Set();
+    counts.graphReferences = 0;
+    for (const [id, ref] of Object.entries(graph.references)) {
+        const view = queryReference(id);
+        assert.deepEqual(view.references[id], ref);
+        assert.deepEqual(view.sources[ref.sourceID], graph.sources[ref.sourceID]);
+        for (const key of view.outgoing) {
+            assert.equal(view.positions[key].originReferenceID, id);
+            reached.add(key);
+        }
+        for (const key of view.incoming) assert.ok(view.positions[key].targetReferenceIDs.includes(id));
+        counts.graphReferences++;
+    }
     counts.graphPositions = Object.keys(graph.positions).length;
+    assert.equal(reached.size, counts.graphPositions);
+    counts.positionsOutsideLessons = Object.values(graph.positions).filter(p =>
+        [p.originReferenceID, ...p.targetReferenceIDs].every(id => !graph.references[id].bindings.length)).length;
     counts.annotationPositions = Object.values(graph.positions).filter(p => p.annotation !== undefined).length;
     const archive = graph.sources['jgram-wayback'];
     if (archive) {
