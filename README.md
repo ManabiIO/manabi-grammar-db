@@ -43,13 +43,14 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 - [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for English. The original authorship language of the Japanese article is unknown.
 - [Tatoeba](https://tatoeba.org/) contributors supply Japanese originals and directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
+- [Yahoo VFD](docs/vfd.md) provides crowdwritten Japanese dialogue under CC BY 4.0. Only complete verbal responses pass through this selector. Manabi adds visibly labeled English AI translations.
 - [RealPersonaChat](docs/realpersonachat.md) provides original human Japanese dialogue under CC BY-SA 4.0. Manabi adds English translations with `translationOrigin: ai` and a visible `AI translation: ` prefix for readers that display only the text. Keep the label when displaying the translation. The publisher credit covers Japanese only.
 
 The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed`.
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
-  --kyoto-snapshot /path/to/kyoto-snapshot
+  --kyoto-snapshot /path/to/kyoto-snapshot --vfd-snapshot /path/to/vfd-snapshot
 mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
 
@@ -67,6 +68,12 @@ Use the human conversation build for RealPersonaChat. The selector exports Japan
 ```sh
 mise exec -- python scripts/realpersonachat.py ../manabi-sentence-db/data/builds/qualified-expanded-20261023 \
   jsonl/ja/realpersonachat-ja/000010.jsonl:70:sent_d42a633a3636f92f444254ade27013e4
+```
+
+For VFD, run `sentence-db snapshot --source yahoo-vfd-ja --mode full --output /path/to/vfd-snapshot` in the Sentence DB checkout. Select one-based publisher row numbers with its Python environment. The importer checks the pinned archive and Sentence DB admission. The verifier checks the snapshot identity, publisher ZIP digest, column, line, response wording, occurrence ID and credits. Keep the visible AI label and `translationOrigin: ai` with local English.
+
+```sh
+../manabi-sentence-db/.venv/bin/python scripts/vfd_examples.py /path/to/vfd-snapshot 151290 73772 226570
 ```
 
 Create the Kyoto input from the Sentence DB checkout with `sentence-db snapshot --source wikipedia-kyoto-ja --mode full --output /path/to/kyoto-snapshot`. The verifier checks the snapshot identity and archive SHA-256, then reads only the selected XML files and the publisher index. It checks the entire attribution and the English `check` version 1 row. Primary and intermediate translations are excluded.

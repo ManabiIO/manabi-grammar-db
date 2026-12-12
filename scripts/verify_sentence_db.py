@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 
 import realpersonachat as chat
+import vfd_examples as vfd
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
 from kyoto_examples import credits, verify_kyoto
@@ -185,6 +186,7 @@ def main():
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
+    parser.add_argument("--vfd-snapshot", type=Path, help="full Yahoo VFD Sentence DB snapshot")
     parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--print-chat-credits", action="store_true", help="emit the verified dialogue attribution page")
@@ -198,6 +200,7 @@ def main():
         talpco_count = verify_talpco(rows, snapshot)
         kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"
         kyoto_count = verify_kyoto(rows, kyoto)
+        vfd_count = vfd.verify(rows, args.vfd_snapshot or args.build.resolve().parent.parent / "snapshots/yahoo-vfd-ja")
         chat_count = chat.verify(rows, args.chat_build or args.build.resolve().parent / "qualified-expanded-20261023")
     except (OSError, ValueError) as error:
         parser.error(str(error))
@@ -210,6 +213,7 @@ def main():
     if args.print_lock:
         print(example_digest(rows))
         return
+    print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")

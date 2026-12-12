@@ -143,7 +143,30 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
-      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}]
+      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}]
+    },
+    "vfdProvenance": {
+      "type": "object",
+      "required": ["provider", "original", "license", "attribution", "modifications", "sentenceDB"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"const": "Yahoo VFD"},
+        "original": {"$ref": "#/$defs/corpusSentence"},
+        "license": {"const": {"id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}},
+        "attribution": {"type": "string", "minLength": 1},
+        "modifications": {"type": "string", "minLength": 1},
+        "sentenceDB": {
+          "type": "object",
+          "required": ["snapshotID", "line", "field", "occurrenceID"],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "line": {"type": "integer", "minimum": 2},
+            "field": {"const": "verbal_response"},
+            "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"}
+          }
+        }
+      }
     },
     "realPersonaChatProvenance": {
       "type": "object",
