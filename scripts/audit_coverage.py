@@ -30,7 +30,8 @@ def coverage(rows, relationships):
         for example in examples:
             provenance = example["provenance"]
             credits[provenance["provider"]] += 1
-            if not example.get("translations"):
+            # The validated origin also survives metadata-only projections.
+            if "translationOrigin" not in example:
                 untranslated_count += 1
                 untranslated.add((provenance["provider"], provenance["original"]["sentenceID"]))
                 continue
