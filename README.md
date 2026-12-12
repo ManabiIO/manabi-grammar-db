@@ -1,6 +1,6 @@
 # Manabi Grammar DB
 
-The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each variant links to a focused external guide in English or Japanese. Of these entries, 644 also have pinned source bindings. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
+The 647 Japanese grammar entries retain their JGram headwords, variants and stable rule identities. Each variant links to a focused external guide in English or Japanese. Of these entries, 645 also have pinned source bindings. English and Japanese explanations come from credited publications. The public build rejects inline Meaning sections, resource descriptions, unverified example changes and locally assigned levels. A missing example means no sentence was selected for that sense.
 
 The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text-Archive) preserves the previous mixed-origin snapshot for historical review. Do not use it as a content source.
 
@@ -57,7 +57,7 @@ Use `getJGramHistory(ruleID, catalog)` for direct observations and incoming refe
 mise exec -- python scripts/build_wiktionary_catalog.py --cache .cache/wiktionary --output /path/to/wiktionary.json
 ```
 
-This separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains English definitions of Japanese forms. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
+This separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains English definitions of Japanese forms. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. The selector accepts plain definitions and a limited set of inline templates. It preserves usage labels, qualifiers and dates and rejects unsupported markup. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
 
 ## Examples and translations
 

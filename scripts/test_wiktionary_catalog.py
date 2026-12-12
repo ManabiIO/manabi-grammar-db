@@ -28,6 +28,27 @@ class WiktionaryCatalogTests(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 select_definition(body, self.selector)
 
+    def test_plain_glosses_keep_register_qualifiers_and_link_labels(self):
+        for line, expected in [
+            ("{{lb|ja|informal}} if one [[do]]esn't...", "(informal) If one doesn't..."),
+            ("{{lb|ja|familiar|men's speech}} {{n-g|a [[word]]}} {{defdate|from 1908}}",
+             "(familiar, men's speech) A word (from 1908)."),
+            ("[[again]]? {{gl|recall}}", "Again? (recall)."),
+            ("{{q|final}} {{ng|used to}} [[one|two]]", "(final) Used to two."),
+            ("plain gloss\u200b", "Plain gloss."),
+        ]:
+            with self.subTest(line=line):
+                body = self.body.replace("{{ng|[[token|label]]}}", line)
+                self.assertEqual(select_definition(body, self.selector), expected)
+
+    def test_unsupported_inline_syntax_is_not_silently_discarded(self):
+        for line in ("{{lb|en|informal}} word", "{{lb|ja|sort=x}} word", "{{lb|ja|unknown}} word",
+                     "{{ng|{{ng|nested}}}}", "{{gl|{{ng|nested}}}}", "{{ng|a|b}}", "[[x|y|z]]",
+                     "[[File:a|x]]", "[[a|<b>]]", "[[a|{{ng|b}}]]", "[https://example.org x]",
+                     "plain <ref>citation</ref>", "{{lb|ja|informal}} ", "unknown {{other|x}}"):
+            with self.subTest(line=line), self.assertRaises(ValueError):
+                select_definition(self.body.replace("{{ng|[[token|label]]}}", line), self.selector)
+
     @patch("build_wiktionary_catalog.urlopen")
     def test_download_checks_page_identity_before_caching_and_rechecks_bytes_offline(self, fetch):
         revision = {"revid": 456, "slots": {"main": {"*": self.body}}}

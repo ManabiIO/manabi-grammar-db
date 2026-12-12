@@ -40,13 +40,39 @@ def select_definition(wikitext, selector):
                 matches.append(item[2])
     if len(matches) != 1:
         raise ValueError("Wiktionary selector must identify exactly one definition")
-    template = re.fullmatch(r"\{\{(?:ng|non-gloss|n-g)\|([^{}]+)\}\}", matches[0])
-    if not template:
-        raise ValueError("Unsupported Wiktionary template")
-    text = re.sub(r"\[\[([^\[\]|]+)(?:\|([^\[\]|]+))?\]\]", lambda m: m[2] or m[1], template[1]).strip()
-    if not text or re.search(r"[{}\[\]<>|=]|''", text):
+    return render_definition(matches[0])
+
+
+def render_definition(line):
+    """Render only the small, reviewed subset of Wiktionary inline syntax."""
+    # Do not flatten nested templates or silently drop unsupported parameters.
+    line = line.strip().rstrip("\u200b").strip()
+    if re.search(r"[<>=]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
-    return text[0].upper() + text[1:] + ("" if text.endswith((".", "!", "?")) else ".")
+    link = r"\[\[([^\[\]{}|:#]+)(?:\|([^\[\]{}|]+))?\]\]"
+    line = re.sub(link, lambda m: m[2] or m[1], line)
+    if "[" in line or "]" in line:
+        raise ValueError("Unsupported Wiktionary link")
+
+    prefix = ""
+    label = re.match(r"\{\{lb\|ja\|([^{}]+)\}\} ", line)
+    if label:
+        labels = label[1].split("|")
+        supported = {"informal", "familiar", "men's speech", "colloquial", "idiomatic", "time"}
+        if not set(labels) <= supported:
+            raise ValueError("Unsupported Wiktionary label")
+        prefix = "(" + ", ".join(labels) + ") "
+        line = line[label.end():]
+    qualifier = re.match(r"\{\{q\|([^{}|]+)\}\} ", line)
+    if qualifier:
+        prefix += f"({qualifier[1]}) "
+        line = line[qualifier.end():]
+    line = re.sub(r" \{\{defdate\|(from [0-9]{4})\}\}$", r" (\1)", line)
+    line = re.sub(r" \{\{gl\|([^{}|]+)\}\}$", r" (\1)", line)
+    text = re.sub(r"\{\{(?:ng|non-gloss|n-g)\|([^{}|]+)\}\}", r"\1", line).strip()
+    if not text or re.search(r"[{}|]", text):
+        raise ValueError("Unsupported Wiktionary markup")
+    return prefix + text[0].upper() + text[1:] + ("" if text.endswith((".", "!", "?", "…")) else ".")
 
 
 def download(reference):
