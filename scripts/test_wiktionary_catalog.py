@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from build_wiktionary_catalog import build_catalog, read_revision, select_definition
-from content import ROOT
+from content import ROOT, load_registry
 
 
 class WiktionaryCatalogTests(unittest.TestCase):
@@ -28,7 +28,9 @@ class WiktionaryCatalogTests(unittest.TestCase):
             self.assertEqual(select_definition(text, selector, "ja"), "ことば、字。")
         classical = {**selector, "sectionPath": ["古典日本語", "助詞"]}
         self.assertEqual(select_definition(body, classical, "ja"), "古語")
-        for bad in ("{{タグ|ja}}", "[[w:語|語]]", "[[語#名詞]]", "[[字|語|言葉]]",
+        marked = body.replace("[[語|ことば]]、[[字]]。", "'''あ'''{{ふりがな|字|じ}}")
+        self.assertEqual(select_definition(marked, selector, "ja"), "あ字（じ）")
+        for bad in ("{{ふりがな|字|じ|語}}", "'''あ", "''あ''", "{{タグ|ja}}", "[[w:語|語]]", "[[語#名詞]]", "[[字|語|言葉]]",
                     "語<ref>出典</ref>", "[[語|[[字]]]]", "語&amp;", "https://example.org"):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 select_definition(body.replace("[[語|ことば]]、[[字]]。", bad), selector, "ja")
@@ -50,6 +52,24 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.assertEqual(read_revision(ref, self.root, True), self.body)
         with self.assertRaisesRegex(ValueError, "Missing pinned"):
             read_revision(self.ref, self.root, True)
+
+    def test_registry_distinguishes_editions_languages_and_licenses(self):
+        registry = json.loads((ROOT / "references/registry.json").read_text())
+        path = self.root / "registry.json"
+        for edition, other_language, foreign_root in (
+            ("wiktionary", "ja", "日本語"), ("jawiktionary", "en", "Japanese")
+        ):
+            source = next(s for s in registry["sources"] if s["id"] == edition)
+            ref = next(r for r in registry["references"] if r["sourceID"] == edition)
+            fixture = {"schemaVersion": 1, "sources": [source], "references": [ref], "bindings": []}
+            path.write_text(json.dumps(fixture))
+            self.assertEqual(load_registry(path), fixture)
+            for item, bad in ((source, {"licenseID": "CC-BY-4.0"}), (ref, {"contentLanguage": other_language}),
+                              (ref["selector"], {"sectionPath": [foreign_root, "助詞"]})):
+                with self.subTest(edition=edition, bad=bad), patch.dict(item, bad):
+                    path.write_text(json.dumps(fixture))
+                    with self.assertRaises(ValueError):
+                        load_registry(path)
 
     def test_only_one_exact_sense_can_be_selected(self):
         self.assertEqual(select_definition(self.body, self.selector), "Label.")

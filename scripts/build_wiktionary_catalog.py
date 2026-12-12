@@ -16,6 +16,8 @@ JA_HEADINGS = {
     "{{ja}}": "日本語", "{{L|ja}}": "日本語", "{{ojp}}": "古典日本語", "{{L|ojp}}": "古典日本語",
     "{{adverb}}": "副詞", "{{parti}}": "助詞", "{{suffix}}": "接尾辞", "{{conj}}": "接続詞",
     "{{noun}}": "名詞", "{{verb}}": "動詞", "{{verb}}：掛ける": "動詞：掛ける",
+    "{{auxverb}}": "助動詞", "{{adv}}": "副詞", "{{noun}}・事": "名詞・事",
+    "{{verb}}:為る・成る": "動詞:為る・成る",
 }
 
 
@@ -27,9 +29,11 @@ def wiki_base(reference):
 
 
 def render_japanese(line):
-    """Preserve Japanese punctuation and wording, allowing only simple term links."""
+    """Preserve Japanese punctuation and wording, including simple links, emphasis and readings."""
     term = r"[ぁ-ゖァ-ヺ一-龯ー々]+"
     link = rf"\[\[({term})(?:\|({term}))?\]\]"
+    line = re.sub(r"'''([ぁ-ゖ]+)'''", r"\1", line)
+    line = re.sub(r"\{\{ふりがな\|([一-龯]+)\|([ぁ-ゖ]+)\}\}", r"\1（\2）", line)
     text = re.sub(link, lambda m: m[2] or m[1], line.strip())
     if not re.search(term, text) or re.search(r"[\[\]{}|<>=&#':\x00-\x1f\u200b]", text):
         raise ValueError("Unsupported Japanese Wiktionary markup")
