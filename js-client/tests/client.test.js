@@ -189,6 +189,28 @@ describe('ManabiGrammarDbClient', () => {
     }
   });
 
+  it('keeps Japanese Wiktionary citations separate from the English edition', () => {
+    const ruleID = 'grammar.ja.ha.topic';
+    const { data } = client.getByRuleID(ruleID);
+    const source = {
+      id: 'jawiktionary', attribution: 'Japanese Wiktionary contributors', modifications: 'Markup removed',
+      licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/'
+    };
+    const base = 'https://ja.wiktionary.org/w/index.php?title=' + encodeURIComponent('は');
+    const entry = {
+      ruleID, ruleVersion: data.ruleVersion, referenceID: 'jawiktionary:785.1', excerpt: '語',
+      targetLanguage: 'ja', contentLanguage: 'ja', pageTitle: 'は', revision: 123,
+      sourceURL: base + '&oldid=123', historyURL: base + '&action=history', wikitextSHA256: 'a'.repeat(64)
+    };
+    const lookup = changes => client.getWiktionaryDefinitions(ruleID,
+      { schemaVersion: 1, source, entries: [{ ...entry, ...changes }] });
+    expect(lookup({})).toEqual([{ source, entry }]);
+    for (const changes of [{ contentLanguage: 'en' }, { sourceURL: entry.sourceURL.replace('//ja.', '//en.') },
+        { historyURL: entry.historyURL.replace('//ja.', '//en.') }, { referenceID: 'wiktionary:ja-ha-topic' }]) {
+      expect(() => lookup(changes)).toThrow('binding');
+    }
+  });
+
   it('search filters results', () => {
     const onlyGa = client.search((row) => row.headword === 'が');
     expect(onlyGa).toHaveLength(1);

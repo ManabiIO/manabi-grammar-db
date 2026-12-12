@@ -19,6 +19,38 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.ref = {"pageID": 123, "pageTitle": "が", "revision": 456,
                     "wikitextSHA256": hashlib.sha256(self.body.encode()).hexdigest()}
 
+    def test_japanese_headings_nested_senses_and_quotations(self):
+        selector = {"sectionPath": ["日本語", "助詞"], "definitionPath": [2, 1]}
+        body = ("=={{ja}}==\n==={{parti}}===\n#甲\n#*引用\n# 乙\n##:用例\n##*引用\n"
+                "##[[語|ことば]]、[[字]]。\n=={{ojp}}==\n===助詞===\n#丙\n#丁\n##古語")
+        for header in ["日本語", "{{ja}}", "{{L|ja}}"]:
+            text = body.replace("{{ja}}", header)
+            self.assertEqual(select_definition(text, selector, "ja"), "ことば、字。")
+        classical = {**selector, "sectionPath": ["古典日本語", "助詞"]}
+        self.assertEqual(select_definition(body, classical, "ja"), "古語")
+        for bad in ("{{タグ|ja}}", "[[w:語|語]]", "[[語#名詞]]", "[[字|語|言葉]]",
+                    "語<ref>出典</ref>", "[[語|[[字]]]]", "語&amp;", "https://example.org"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                select_definition(body.replace("[[語|ことば]]、[[字]]。", bad), selector, "ja")
+        with self.assertRaises(ValueError):
+            select_definition(body, selector)
+        with self.assertRaises(ValueError):
+            select_definition(body + "\n" + body, selector, "ja")
+        with self.assertRaises(ValueError):
+            select_definition(body, self.selector, "ja")
+
+    @patch("build_wiktionary_catalog.urlopen")
+    def test_japanese_download_has_separate_origin_and_cache(self, fetch):
+        page = {"pageid": 123, "title": "が", "revisions": [
+            {"revid": 456, "slots": {"main": {"*": self.body}}}]}
+        ref = {**self.ref, "sourceID": "jawiktionary"}
+        fetch.return_value = BytesIO(json.dumps({"query": {"pages": {"123": page}}}).encode())
+        self.assertEqual(read_revision(ref, self.root, False), self.body)
+        self.assertEqual(fetch.call_args.args[0].host, "ja.wiktionary.org")
+        self.assertEqual(read_revision(ref, self.root, True), self.body)
+        with self.assertRaisesRegex(ValueError, "Missing pinned"):
+            read_revision(self.ref, self.root, True)
+
     def test_only_one_exact_sense_can_be_selected(self):
         self.assertEqual(select_definition(self.body, self.selector), "Label.")
         self.assertEqual(select_definition(self.body, {**self.selector, "definitionPath": [1, 2]}), "Last!")

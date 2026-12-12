@@ -6,17 +6,17 @@ import { indexNinjalComparisons } from '../src/ninjal.js';
 import { lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
-assert.ok(paths.length === 5 || paths.length === 6,
-    'Expected JGram, history, Wiktionary, NINJAL, Stack Exchange and optionally a relationship graph');
+assert.ok(paths.length === 6 || paths.length === 7,
+    'Expected JGram, history, English Wiktionary, NINJAL, Stack Exchange, Japanese Wiktionary and optionally a relationship graph');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const [jgram, history, wiki, ninjal, answers, graph] = paths.map(read);
+const [jgram, history, wiki, ninjal, answers, jaWiki, graph] = paths.map(read);
 const registry = read(new URL('../../dist/reference-registry.json', import.meta.url));
 const refs = new Map(registry.references.map(r => [r.id, r]));
 const rules = Map.groupBy(registry.bindings, b => b.ruleID);
 const counts = { rules: 0, guides: 0, placements: 0, directCaptures: 0, comparisons: 0 };
 const uniqueLinks = new Set();
 const bySource = new Map();
-for (const { source } of [jgram, wiki, ninjal, answers]) {
+for (const { source } of [jgram, wiki, ninjal, answers, jaWiki]) {
     const pinned = registry.sources.find(s => s.id === source.id);
     assert.ok(pinned && !bySource.has(source.id), 'Unexpected source ' + source.id);
     for (const [key, value] of Object.entries(pinned)) {
@@ -165,6 +165,7 @@ try {
         const results = [
             client.getSourceEntry(ruleID, jgram),
             ...client.getWiktionaryDefinitions(ruleID, wiki),
+            ...client.getWiktionaryDefinitions(ruleID, jaWiki),
             ...client.getNinjalSenses(ruleID, ninjal),
             ...client.getStackExchangeAnswers(ruleID, answers),
         ].filter(Boolean);
@@ -184,7 +185,7 @@ try {
                 ninjal: ['member', 'memberSHA256', 'sense', 'title'],
                 jlse: ['answerID', 'revisionNumber', 'revisionGUID', 'bodySHA256', 'author', 'authorID', 'selector',
                     'reviewedAt', 'targetLanguage', 'contentLanguage'],
-            }[source.id];
+            }[source.id === 'jawiktionary' ? 'wiktionary' : source.id];
             for (const key of fields) assert.deepEqual(entry[key], ref[key], entry.referenceID + ' ' + key);
         }
         counts.directCaptures += client.getJGramHistory(ruleID, history).filter(h => h.direct).length;
@@ -192,7 +193,7 @@ try {
         counts.rules++;
     }
     assert.equal(counts.rules, rules.size, 'Unresolved registry rules');
-    assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + answers.entries.length +
+    assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + jaWiki.entries.length + answers.entries.length +
         ninjal.entries.reduce((n, e) => n + e.bindings.length, 0), 'Unexpected unbound placements');
     assert.equal(counts.directCaptures, history.captures.filter(c => c.currentBinding).length, 'Unresolved JGram captures');
     counts.bySource = Object.fromEntries(Array.from(bySource, ([id, { rules, references, placements }]) =>

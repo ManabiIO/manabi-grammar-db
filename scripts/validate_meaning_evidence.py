@@ -80,9 +80,10 @@ def citation_error(
 
 
 def registered_url(reference: dict) -> str | None:
-    if reference.get("sourceID") == "wiktionary":
+    if reference.get("sourceID") in ("wiktionary", "jawiktionary"):
+        edition = "ja" if reference["sourceID"] == "jawiktionary" else "en"
         return (
-            "https://en.wiktionary.org/w/index.php?title="
+            f"https://{edition}.wiktionary.org/w/index.php?title="
             + reference["pageTitle"].replace(" ", "_")
             + "&oldid="
             + str(reference["revision"])

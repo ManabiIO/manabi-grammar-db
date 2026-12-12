@@ -61,13 +61,16 @@ Use `getJGramHistory(ruleID, catalog)` for direct observations and incoming refe
 
 Each `targetCaptureKey` resolves within its collection only. Multiple entries on the same page retain their `pageEntryPosition` and ambiguous destinations remain unresolved. Keep `relationships` separate from links in notes. Neither implies synonymy or a reverse link. Render source strings as plain text and keep historical material separate from verified Sentence DB selections.
 
-### English Wiktionary definitions
+### English and Japanese Wiktionary definitions
 
 ```sh
 mise exec -- python scripts/build_wiktionary_catalog.py --cache .cache/wiktionary --output /path/to/wiktionary.json
+mise exec -- python scripts/build_wiktionary_catalog.py --edition ja --cache .cache/wiktionary --output /path/to/jawiktionary.json
 ```
 
-This separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains 231 English definitions from 181 Japanese entries on English Wiktionary. Its 249 placements cover 214 grammar variants. Use `getWiktionaryDefinitions(ruleID, catalog)` to retrieve all cited senses in order. Preserve the usage labels, since the same spelling can serve different grammatical roles. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. The selector accepts plain definitions and a limited set of inline templates. It preserves usage labels, qualifiers and dates and rejects unsupported markup. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
+The English [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) catalog contains 231 English definitions from 181 Japanese entries on English Wiktionary. Its 249 placements cover 214 grammar variants. The Japanese edition contributes 58 Japanese definitions from 29 pages, with 67 placements across 58 variants. These revisions date from 2021 or earlier. For instance, the [まい entry](https://ja.wiktionary.org/w/index.php?title=まい&oldid=1540985) gives separate senses for two lessons.
+
+Call `getWiktionaryDefinitions(ruleID, catalog)` once per edition to retrieve the cited senses in order. Show the edition, headword and section path with the definition, including the 古典日本語 heading for historical forms. The Japanese adapter normalizes recognized heading templates and displays simple term links as text. It keeps the original Japanese punctuation. Preserve the usage labels, since the same spelling can serve different grammatical roles. The builder downloads only the pinned revisions, checks page identities and SHA-256 hashes, and extracts the reviewed section and sense. The selector accepts plain definitions and a limited set of inline templates. It preserves usage labels, qualifiers and dates and rejects unsupported markup. Add `--offline` to require an existing cache. Each excerpt includes the revision URL and contributor history. Keep both links with the source attribution, license and modification notice. No quotations, example sentences or full pages are included in the output.
 
 ### NINJAL Japanese usage and comparisons
 
@@ -159,13 +162,13 @@ The builder uses the Stack Exchange API and supports `--offline` after the first
 
 ### Cross-checking the client and source catalogs
 
-After building the JS client, SQLite database and five external catalogs from the same checkout, run the following command from the repository root.
+After building the JS client, SQLite database and six external catalogs from the same checkout, run the following command from the repository root.
 
 ```sh
-node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json
+node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json /path/to/jawiktionary.json
 ```
 
-Append a relationship graph JSON path as a sixth argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence and declared destinations. If annotations are present it checks the selection, dates and exact wording against the historical catalog.
+Append a relationship graph JSON path as a seventh argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence and declared destinations. If annotations are present it checks the selection, dates and exact wording against the historical catalog.
 
 This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It compares credits, licenses, modification notices and revision metadata, checks each variant for a guide outside Takoboto and rejects dangling NINJAL comparison targets. The report counts direct historical captures and shows distinct rules, cited references and placements per source. `multiSourceRules` counts variants with at least two distinct catalog sources. Multiple definitions from one publisher count as one source. It does not test live HTTP availability.
 
@@ -293,9 +296,9 @@ Lint and build use the same strict loader (`scripts/content.py`). It rejects dup
 The build projects those bindings into each SQLite row's `referenceBindings`, which typed native Swift and WASM consumers retain. The registry ships with the DB release. External source bodies remain in separately generated, ignored summary/detail snapshots; the web resolver fetches verified pinned sources and renders them inline on existing grammar pages. Other hosts can resolve the same foreign keys or consume those portable artifacts. Alias/title discovery never selects a rule sense or creates a grammar match.
 
 The adapters support Japanese entries with English or Japanese explanations.
-Takoboto/JGram uses CC-BY-SA-2.0, English Wiktionary and the selected Stack Exchange answers use CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.
+Takoboto/JGram uses CC-BY-SA-2.0, both Wiktionary editions and the selected Stack Exchange answers use CC-BY-SA-4.0 and NINJAL uses CC-BY-4.0.
 The registry rejects contradictory language and license metadata. Wiktionary
-selectors must start in the Japanese section. Takoboto titles and aliases are
+selectors must start in the Japanese or classical Japanese section of the correct edition. Takoboto titles and aliases are
 checked against the pinned release, so metadata changes cannot silently disappear
 during projection. Adding another source language requires an adapter update.
 Reader-language bindings can differ from the source explanation language.

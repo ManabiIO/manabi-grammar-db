@@ -31,6 +31,7 @@
             "enum": [
               "takoboto",
               "wiktionary",
+              "jawiktionary",
               "ninjal",
               "jlse"
             ]
@@ -160,6 +161,7 @@
                 "id": {
                   "enum": [
                     "wiktionary",
+                    "jawiktionary",
                     "jlse"
                   ]
                 }
@@ -237,7 +239,10 @@
                 "pattern": "^[a-z0-9._-]+:[a-z0-9._-]+$"
               },
               "sourceID": {
-                "const": "wiktionary"
+                "enum": [
+                  "wiktionary",
+                  "jawiktionary"
+                ]
               },
               "targetLanguage": {
                 "type": "string",
@@ -245,9 +250,10 @@
                 "const": "ja"
               },
               "contentLanguage": {
-                "type": "string",
-                "pattern": "^[a-z]{2,3}$",
-                "const": "en"
+                "enum": [
+                  "en",
+                  "ja"
+                ]
               },
               "title": {
                 "type": "string",
@@ -300,12 +306,7 @@
                       "type": "string",
                       "minLength": 1,
                       "pattern": "\\S"
-                    },
-                    "prefixItems": [
-                      {
-                        "const": "Japanese"
-                      }
-                    ]
+                    }
                   },
                   "definitionPath": {
                     "type": "array",
@@ -319,7 +320,56 @@
                 "additionalProperties": false
               }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "if": {
+              "properties": {
+                "sourceID": {
+                  "const": "jawiktionary"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "contentLanguage": {
+                  "const": "ja"
+                },
+                "selector": {
+                  "properties": {
+                    "sectionPath": {
+                      "prefixItems": [
+                        {
+                          "enum": [
+                            "日本語",
+                            "古典日本語"
+                          ]
+                        }
+                      ],
+                      "minItems": 2
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "contentLanguage": {
+                  "const": "en"
+                },
+                "selector": {
+                  "properties": {
+                    "sectionPath": {
+                      "prefixItems": [
+                        {
+                          "enum": [
+                            "Japanese"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
           },
           {
             "type": "object",

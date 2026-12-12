@@ -1,4 +1,4 @@
-"""Resolve reviewed Japanese senses from pinned English Wiktionary revisions."""
+"""Resolve reviewed Japanese senses from pinned English or Japanese Wiktionary revisions."""
 import argparse
 import hashlib
 import json
@@ -11,24 +11,54 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 LIMIT = 2 * 1024 * 1024
-BASE = "https://en.wiktionary.org/w/"
+EDITIONS = {"en": "wiktionary", "ja": "jawiktionary"}
+JA_HEADINGS = {
+    "{{ja}}": "日本語", "{{L|ja}}": "日本語", "{{ojp}}": "古典日本語", "{{L|ojp}}": "古典日本語",
+    "{{adverb}}": "副詞", "{{parti}}": "助詞", "{{suffix}}": "接尾辞", "{{conj}}": "接続詞",
+    "{{noun}}": "名詞", "{{verb}}": "動詞", "{{verb}}：掛ける": "動詞：掛ける",
+}
 
 
-def select_definition(wikitext, selector):
+def wiki_base(reference):
+    source = reference.get("sourceID", "wiktionary")
+    if source not in EDITIONS.values():
+        raise ValueError("Unknown Wiktionary edition")
+    return "https://ja.wiktionary.org/w/" if source == "jawiktionary" else "https://en.wiktionary.org/w/"
+
+
+def render_japanese(line):
+    """Preserve Japanese punctuation and wording, allowing only simple term links."""
+    term = r"[ぁ-ゖァ-ヺ一-龯ー々]+"
+    link = rf"\[\[({term})(?:\|({term}))?\]\]"
+    text = re.sub(link, lambda m: m[2] or m[1], line.strip())
+    if not re.search(term, text) or re.search(r"[\[\]{}|<>=&#':\x00-\x1f\u200b]", text):
+        raise ValueError("Unsupported Japanese Wiktionary markup")
+    return text
+
+
+def select_definition(wikitext, selector, edition="en"):
     """Count definitions within the exact section, skipping quotations and examples."""
     path = selector["sectionPath"]
     wanted = selector["definitionPath"]
-    if not path or path[0] != "Japanese" or not wanted or any(type(i) != int or i < 1 for i in wanted):
+    if edition not in EDITIONS:
+        raise ValueError("Unknown Wiktionary edition")
+    japanese = edition == "ja"
+    roots = ("日本語", "古典日本語") if japanese else ("Japanese",)
+    if not path or path[0] not in roots or not wanted or any(type(i) != int or i < 1 for i in wanted):
         raise ValueError("Expected a Japanese section and positive definition indices")
+    # A Japanese definition may immediately follow its number marker. Never
+    # count #*, #: or deeper quotations as definitions, even after backtracking.
+    definition = re.compile(r"(#+)(?![#*:;])(.+)" if japanese else r"(#+) (.+)")
     sections, numbers, matches = [], [], []
     for line in wikitext.splitlines():
         heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1", line)
         if heading:
             depth = len(heading[1])
             sections = [(n, s) for n, s in sections if n < depth]
-            sections.append((depth, heading[2]))
+            name = JA_HEADINGS.get(heading[2], heading[2]) if japanese else heading[2]
+            sections.append((depth, name))
             numbers.clear()
-        elif [name for _, name in sections] == path and (item := re.fullmatch(r"(#+) (.+)", line)):
+        elif [name for _, name in sections] == path and (item := definition.fullmatch(line)):
             depth = len(item[1])
             if depth > len(numbers) + 1:
                 raise ValueError("Skipped Wiktionary definition depth")
@@ -40,7 +70,7 @@ def select_definition(wikitext, selector):
                 matches.append(item[2])
     if len(matches) != 1:
         raise ValueError("Wiktionary selector must identify exactly one definition")
-    return render_definition(matches[0])
+    return render_japanese(matches[0]) if japanese else render_definition(matches[0])
 
 
 def render_definition(line):
@@ -134,7 +164,7 @@ def download(reference):
     revision = reference["revision"]
     query = urlencode({"action": "query", "revids": revision, "prop": "revisions",
                        "rvprop": "ids|content", "rvslots": "main", "format": "json"})
-    request = Request(BASE + "api.php?" + query, headers={
+    request = Request(wiki_base(reference) + "api.php?" + query, headers={
         "User-Agent": "ManabiGrammarReferenceBuild/1.0 (+https://manabi.io)"
     })
     with urlopen(request, timeout=30) as response:
@@ -156,6 +186,8 @@ def download(reference):
 
 def read_revision(reference, cache, offline):
     revision, sha = reference["revision"], reference["wikitextSHA256"]
+    if reference.get("sourceID") == "jawiktionary":
+        cache = cache / "ja"
     path = cache / f"{revision}-{sha}.wikitext"
     if path.resolve() != path:
         raise ValueError(f"Unexpected cache path: {path}")
@@ -177,14 +209,15 @@ def read_revision(reference, cache, offline):
     return text
 
 
-def build_catalog(cache, offline=False, root=ROOT):
+def build_catalog(cache, offline=False, root=ROOT, edition="en"):
+    source_id = EDITIONS[edition]
     registry = load_registry(root / "references/registry.json")
-    source = next((s for s in registry["sources"] if s["id"] == "wiktionary"), None)
+    source = next((s for s in registry["sources"] if s["id"] == source_id), None)
     if (not source or source["licenseID"] != "CC-BY-SA-4.0"
             or source["licenseURL"] != "https://creativecommons.org/licenses/by-sa/4.0/"
             or not source["attribution"].strip() or not source["modifications"].strip()):
-        raise ValueError("Expected English Wiktionary attribution and CC BY-SA 4.0")
-    references = {r["id"]: r for r in registry["references"] if r["sourceID"] == "wiktionary"}
+        raise ValueError("Expected Wiktionary attribution and CC BY-SA 4.0")
+    references = {r["id"]: r for r in registry["references"] if r["sourceID"] == source_id}
     entries, used, identities = [], set(), {}
     for language, _, _, data in collect_rows(root, registry=registry):
         for binding in data.get("referenceBindings", []):
@@ -192,21 +225,22 @@ def build_catalog(cache, offline=False, root=ROOT):
                 if key not in references:
                     continue
                 ref = references[key]
-                if (language, binding["readerLanguage"], ref["contentLanguage"]) != ("ja", "en", "en"):
+                if (language, binding["readerLanguage"], ref["contentLanguage"]) != ("ja", "en", edition):
                     raise ValueError(f"Unsupported Wiktionary language binding: {key}")
                 revision = ref["revision"]
                 identity = (ref["pageID"], ref["pageTitle"], ref["wikitextSHA256"])
                 if identities.setdefault(revision, identity) != identity:
                     raise ValueError(f"Conflicting Wiktionary page identities for revision {revision}")
                 text = read_revision(ref, cache.absolute(), offline)
-                base = BASE + "index.php?title=" + quote(ref["pageTitle"], safe="")
+                base = wiki_base(ref) + "index.php?title=" + quote(ref["pageTitle"], safe="")
+                fragment = "#Japanese" if edition == "en" else ""
                 entries.append({
                     "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "referenceID": key,
                     "title": ref["title"], "pageID": ref["pageID"], "pageTitle": ref["pageTitle"],
                     "revision": revision, "wikitextSHA256": ref["wikitextSHA256"], "selector": ref["selector"],
-                    "reviewedAt": ref["reviewedAt"], "contentLanguage": "en", "targetLanguage": "ja",
-                    "excerpt": select_definition(text, ref["selector"]),
-                    "sourceURL": f"{base}&oldid={revision}#Japanese", "historyURL": base + "&action=history",
+                    "reviewedAt": ref["reviewedAt"], "contentLanguage": edition, "targetLanguage": "ja",
+                    "excerpt": select_definition(text, ref["selector"], edition),
+                    "sourceURL": f"{base}&oldid={revision}{fragment}", "historyURL": base + "&action=history",
                 })
                 used.add(key)
     if not entries or used != references.keys():
@@ -216,12 +250,13 @@ def build_catalog(cache, offline=False, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--edition", choices=EDITIONS, default="en", help="Wiktionary language edition")
     parser.add_argument("--cache", required=True, type=Path, help="directory for SHA-pinned .wikitext files")
     parser.add_argument("--offline", action="store_true", help="require all revisions in the cache")
     parser.add_argument("--output", required=True, type=Path, help="new JSON file")
     args = parser.parse_args()
     try:
-        write_catalog(args.output, build_catalog(args.cache, args.offline))
+        write_catalog(args.output, build_catalog(args.cache, args.offline, edition=args.edition))
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

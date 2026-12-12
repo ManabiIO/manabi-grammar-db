@@ -119,15 +119,18 @@ export class ManabiGrammarDbClient {
         const row = this.getByRuleID(ruleID);
         if (!row) return [];
         const source = catalog?.source;
+        const japanese = source?.id === 'jawiktionary';
+        const edition = japanese ? 'ja' : 'en';
+        const fragment = japanese ? '' : '#Japanese';
         if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.entries) ||
-            source?.id !== 'wiktionary' || source.licenseID !== 'CC-BY-SA-4.0' ||
+            (!japanese && source?.id !== 'wiktionary') || source.licenseID !== 'CC-BY-SA-4.0' ||
             source.licenseURL !== 'https://creativecommons.org/licenses/by-sa/4.0/' ||
             !source.attribution?.trim() || !source.modifications?.trim()) {
             throw new Error('Invalid or unattributed Wiktionary catalog');
         }
         const references = (row.data.referenceBindings ?? [])
             .filter(b => b.readerLanguage === 'en' && b.ruleVersion === row.data.ruleVersion)
-            .flatMap(b => b.references.filter(id => id.startsWith('wiktionary:')));
+            .flatMap(b => b.references.filter(id => id.startsWith(source.id + ':')));
         const matches = catalog.entries.filter(entry => entry.ruleID === ruleID);
         const byID = new Map(matches.map(entry => [entry.referenceID, entry]));
         if (matches.length !== references.length || byID.size !== matches.length) {
@@ -135,13 +138,13 @@ export class ManabiGrammarDbClient {
         }
         return references.map(id => {
             const entry = byID.get(id);
-            const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(entry?.pageTitle);
+            const base = 'https://' + edition + '.wiktionary.org/w/index.php?title=' + encodeURIComponent(entry?.pageTitle);
             if (!entry || entry.ruleVersion !== row.data.ruleVersion ||
-                entry.contentLanguage !== 'en' || entry.targetLanguage !== row.targetLanguage ||
+                entry.contentLanguage !== edition || entry.targetLanguage !== row.targetLanguage ||
                 !entry.pageTitle || !entry.excerpt?.trim() ||
                 !Number.isSafeInteger(entry.revision) || entry.revision < 1 ||
                 !/^[0-9a-f]{64}$/.test(entry.wikitextSHA256) ||
-                entry.sourceURL !== base + '&oldid=' + entry.revision + '#Japanese' ||
+                entry.sourceURL !== base + '&oldid=' + entry.revision + fragment ||
                 entry.historyURL !== base + '&action=history') {
                 throw new Error('Stale or invalid Wiktionary binding');
             }
