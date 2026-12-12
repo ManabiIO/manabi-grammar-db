@@ -4,7 +4,7 @@ examples: []
 exampleSentences:
 - sentence: カレーひとつ取っても料理って奥深そう。
   translations:
-    en: 'AI translation: Even just looking at curry, you can tell there''s a lot to cooking.'
+    en: 'AI translation: Take curry alone. Cooking seems to have a lot of depth.'
   translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-09470
   provenance:

@@ -4,7 +4,7 @@ examples: []
 exampleSentences:
 - sentence: 食べたいときに食べるのも、メンタル面からいうと大切ですよね。
   translations:
-    en: 'AI translation: Eating when you feel like it is important for your mental well-being too, isn''t it?'
+    en: 'AI translation: From a mental health standpoint, it''s also important to eat when you feel like it, isn''t it?'
   translationOrigin: ai
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md#dialogue-10689
   provenance:

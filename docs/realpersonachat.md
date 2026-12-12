@@ -71,12 +71,6 @@ Each ID starts with the dialogue number and zero-based utterance index. Optional
 
 - `10864:8`
 
-## Dialogue 11002
-
-[Original dialogue](https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/11002.json)
-
-- `11002:20:segment:5:39`
-
 ## Dialogue 11276
 
 [Original dialogue](https://github.com/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/real_persona_chat/dialogues/11276.json)
