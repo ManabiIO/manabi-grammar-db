@@ -24,7 +24,7 @@ class Page(HTMLParser):
         super().__init__()
         self.anchors = set()
         self.parts = []
-        self.skip = None
+        self.skip = []
         # Aozora Bunko declares Shift_JIS, including Windows extensions.
         charset = "cp932" if re.search(rb'charset\s*=\s*["\']?shift[-_]jis', raw[:4096], re.I) else "utf-8-sig"
         self.feed(raw.decode(charset))
@@ -32,10 +32,10 @@ class Page(HTMLParser):
         self.text = normalize("".join(self.parts))
 
     def handle_starttag(self, tag, attrs):
-        if self.skip:
-            return
         if tag in ("head", "script", "style", "template", "noscript"):
-            self.skip = tag
+            self.skip.append(tag)
+            return
+        if self.skip:
             return
         for key, value in attrs:
             if value and (key == "id" or (key == "name" and tag == "a")):
@@ -44,14 +44,17 @@ class Page(HTMLParser):
             self.parts.append(" ")
 
     def handle_endtag(self, tag):
-        if tag == self.skip:
-            self.skip = None
+        if self.skip and tag == self.skip[-1]:
+            self.skip.pop()
 
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
 
     def check(self, fragment):
+        if re.search(r"%(?![a-fA-F0-9]{2})", fragment):
+            yield "invalid percent escape"
+            return
         anchor, marker, directives = fragment.partition(":~:")
         if anchor and unquote(anchor, errors="strict") not in self.anchors:
             yield "missing anchor"
@@ -64,8 +67,12 @@ class Page(HTMLParser):
                     yield "unsupported directive"
                     continue
                 snippet = normalize(unquote(value, errors="strict"))
-                if not snippet or snippet not in self.text:
+                first = self.text.find(snippet)
+                if not snippet or first < 0:
                     yield "missing text"
+                elif self.text.find(snippet, first + 1) >= 0:
+                    # A fallback anchor does not scope a browser's text search.
+                    yield "ambiguous text"
 
 
 def targets(rows):

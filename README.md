@@ -23,7 +23,7 @@ In the JS client, read `client.getByRuleID(ruleID)?.data.info.en?.Guides` for th
 
 Run `python scripts/audit_guide_fragments.py --fetch-missing /path/to/new-snapshots` to download the pages with anchors or text directives. The optional network check uses curl and waits one second between requests. Use a fresh directory outside the repository and keep the HTML private. To repeat offline, run `python scripts/audit_guide_fragments.py /path/to/new-snapshots`. You can supply several directories and add `--fetch-missing` with another new directory to fetch only missing pages.
 
-The audit groups links by page and stores each HTML snapshot under the SHA-256 of its UTF-8 URL without the fragment. It reports affected rule IDs and exits unsuccessfully for missing pages, anchors, exact snippets or unsupported directives. It checks static HTML. Review the destination in a browser when text occurs more than once, a site relies on scripts, or a lesson changes. Prefer a heading ID when the same heading also appears in a table of contents.
+The audit groups links by page and stores each HTML snapshot under the SHA-256 of its UTF-8 URL without the fragment. It reports affected rule IDs and fails for missing pages or anchors, malformed escapes, unsupported directives and exact snippets with zero or multiple matches. Each snippet must be unique across the static page, even when the URL includes a fallback anchor. Choose a longer passage or a focused heading ID for repeated text. Review the destination in a browser when a site relies on scripts or a lesson changes.
 
 ## Building licensed explanations
 

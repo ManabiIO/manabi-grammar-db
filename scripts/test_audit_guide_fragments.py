@@ -18,6 +18,19 @@ class GuideFragmentTests(unittest.TestCase):
         self.assertEqual(list(page.check(":~:text=")), ["missing text"])
         self.assertEqual(list(page.check(":~:text=a+b")), ["missing text"])
 
+    def test_rejects_ambiguous_snippets_even_with_an_anchor_or_other_unique_directives(self):
+        page = Page(b'<p>One Two</p><p id="target">one  TWO three</p><p>aaaa</p>')
+        self.assertEqual(list(page.check("target:~:text=ONE%20TWO&text=three")), ["ambiguous text"])
+        self.assertEqual(list(page.check("target:~:text=one%20two%20three")), [])
+        self.assertEqual(list(page.check(":~:text=aaa")), ["ambiguous text"])
+        self.assertEqual(list(page.check(":~:text=one%2")), ["invalid percent escape"])
+        self.assertEqual(list(page.check("target%XY")), ["invalid percent escape"])
+
+    def test_nested_templates_cannot_supply_or_duplicate_a_target(self):
+        page = Page(b'<template><template>one</template><p id="hidden">two</p>one</template><p>one</p>')
+        self.assertEqual(list(page.check(":~:text=one")), [])
+        self.assertEqual(list(page.check("hidden:~:text=two")), ["missing anchor", "missing text"])
+
     def test_excludes_non_document_text_and_supports_aozora_encoding(self):
         page = Page(('<head><meta charset="Shift_JIS"><title>隠</title></head>'
                      '<script>隠</script><noscript>隠</noscript><template id="x">隠</template>'
