@@ -383,6 +383,75 @@ def historical_entries(archive, current, selected, *, include_comment_links=Fals
     return list(captures.values())
 
 
+# Reviewed changes to the destination label of one relationship in the 2015
+# backup. Key by origin and archived position, never by Japanese spelling alone.
+# Each row names the old label, the parallel capture's label and the current ID.
+DESTINATION_REVIEWS = {
+    (679, 0): ("べき", "beki", 779),
+    (681, 0): ("はず", "hazu", 1154),
+    (684, 1): ("だろう", "darou", 856),
+    (775, 1): ("〜だい", "dai", 714),
+    (786, 1): ("べき", "beki", 779),
+    (835, 2): ("ばかり", "bakari-2", 1485),
+    (846, 2): ("あげる", "ageru", 1312),
+    (854, 3): ("だろう", "darou", 856),
+    (861, 2): ("だろう", "darou", 856),
+    (1141, 2): ("あげる", "ageru", 1312),
+    (1342, 0): ("べき", "beki", 779),
+    (1483, 0): ("よてい", "yotei", 1482),
+    (1501, 0): ("だろう", "darou", 856),
+}
+
+
+def resolve_reviewed_destinations(archive, captures, reviews):
+    """Corroborate an unresolved declaration without implying a 2015 destination capture."""
+    origins = defaultdict(list)
+    for capture in captures:
+        if capture["currentBinding"] and capture["pageEntryPosition"] == 0:
+            origins[capture["collection"], capture["sourceEntryID"]].append(capture)
+    for (entry_id, position), (label, replacement, target_id) in reviews.items():
+        backup = origins["archivebot-2015-02", entry_id]
+        if len(backup) != 1:
+            raise ValueError(f"Missing or ambiguous historical origin: {entry_id}")
+        old = backup[0]
+        peers = [item for item in origins["latest-indexed", entry_id]
+                 if item["label"] == old["label"] and item["currentBinding"] == old["currentBinding"]]
+        if len(peers) != 1:
+            raise ValueError(f"Missing or ambiguous corroborating capture: {entry_id}")
+        peer = peers[0]
+        before = {link["position"]: link for link in old["relationships"]}
+        after = {link["position"]: link for link in peer["relationships"]}
+        # Order, credits and all other destinations must agree across captures.
+        if (position not in before or list(before) != list(after)
+                or any(a["credits"] != after[n]["credits"] or
+                       (n != position and a["targetLabel"] != after[n]["targetLabel"])
+                       for n, a in before.items())):
+            raise ValueError(f"Historical declaration list changed: {entry_id}")
+        link, witness = before[position], after[position]
+        binding = witness["targetBinding"]
+        if (link["targetLabel"] != label or link["targetCaptureKey"] or link["targetBinding"]
+                or not link["credits"] or not link["credits"].strip() or damaged(link["credits"])
+                or witness["targetLabel"] != replacement or not witness["targetCaptureKey"]
+                or not binding or binding["entryID"] != target_id):
+            raise ValueError(f"Historical destination review mismatch: {entry_id}/{position}")
+        # Current JGram can reorder the relationships. Verify the exact title
+        # or a publisher-supplied reading, and retain the current position.
+        rows = archive.execute(
+            "SELECT r.position FROM related_entries r JOIN entries e ON e.id=r.target_id "
+            "WHERE r.entry_id=? AND r.target_id=? AND e.romanized_label=? AND "
+            "(e.title=? OR EXISTS (SELECT 1 FROM entry_forms f WHERE f.entry_id=e.id AND f.text=?))",
+            (entry_id, target_id, replacement, label, label),
+        ).fetchall()
+        if len(rows) != 1:
+            raise ValueError(f"Missing or ambiguous current relationship: {entry_id}/{target_id}")
+        link["targetBinding"] = binding
+        link["targetBindingEvidence"] = {
+            "via": "parallel-declaration", "reviewedAt": "2026-12-12",
+            "captureKey": peer["captureKey"], "archiveURL": peer["archiveURL"], "sourceURL": peer["sourceURL"],
+            "targetLabel": replacement, "position": position, "currentPosition": rows[0][0],
+        }
+
+
 def build_history(path, root=ROOT, *, include_comment_links=False):
     registry = load_registry(root / "references/registry.json")
     source = takoboto_source(registry)
@@ -413,6 +482,10 @@ def build_history(path, root=ROOT, *, include_comment_links=False):
             raise ValueError("Wrong historical JGram rename release")
         captures = historical_entries(archive, index, NOTES, include_comment_links=include_comment_links,
                                       renames=renames)
+        resolve_reviewed_destinations(archive, captures, DESTINATION_REVIEWS)
+        header["modifications"] += (
+            " Matched selected unresolved destination labels against parallel declarations and current JGram links."
+        )
         if include_comment_links:
             header["modifications"] += (
                 " Included credited links to other pages in contributor comments. Omitted comment bodies,"

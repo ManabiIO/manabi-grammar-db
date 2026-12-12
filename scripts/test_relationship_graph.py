@@ -193,6 +193,27 @@ class RelationshipGraphTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid reviewed"):
                 self.graph(history, annotations=review)
 
+    def test_parallel_declaration_keeps_its_original_label_and_current_destination(self):
+        history = self.history()
+        a, b = history["captures"]
+        proof = {"via": "parallel-declaration", "reviewedAt": "2026-12-12", "captureKey": "one",
+                 "archiveURL": a["archiveURL"], "sourceURL": a["sourceURL"], "targetLabel": "two",
+                 "position": 0, "currentPosition": 5}
+        old = dict(a["relationships"][0], targetLabel="乙", targetCaptureKey=None, targetBindingEvidence=proof)
+        history["captures"].append(dict(a, captureKey="backup", collection="archivebot-2015-02",
+                                        relationships=[old], noteLinks=[]))
+        graph = self.graph(history)
+        view = lookup(graph, "b", "archived-related")
+        key = "jgram-wayback:backup/archived-related/0"
+        self.assertEqual(view["positions"][key]["targetReferenceIDs"], ["takoboto:2"])
+        self.assertEqual(view["positions"][key]["targetLabel"], "乙")
+        self.assertEqual(view["positions"][key]["targetBindingEvidence"], proof)
+        for changes in [dict(captureKey="missing"), dict(archiveURL="other"), dict(position=7),
+                        dict(targetLabel="other"), dict(currentPosition=4)]:
+            old["targetBindingEvidence"] = dict(proof, **changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.graph(history)
+
     def test_rename_evidence_travels_with_archived_references(self):
         history = self.history()
         proof = {"via": "shared-example", "exampleID": 7, "reviewedAt": "2026-12-12"}

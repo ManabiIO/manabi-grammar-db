@@ -3,7 +3,7 @@ import json
 import sqlite3
 import unittest
 
-from build_jgram_history import current_index, historical_entries
+from build_jgram_history import current_index, historical_entries, resolve_reviewed_destinations
 
 
 class JGramHistoryTests(unittest.TestCase):
@@ -96,6 +96,46 @@ class JGramHistoryTests(unittest.TestCase):
         self.db.execute("UPDATE archive_comments SET position=-1")
         with self.assertRaisesRegex(ValueError, "origin"):
             project()
+
+    def test_parallel_declarations_require_both_captures_and_a_matching_current_edge(self):
+        self.db.executescript("""
+            ALTER TABLE entries ADD COLUMN title;
+            CREATE TABLE entry_forms (entry_id, text);
+            INSERT INTO entry_forms VALUES (20, '乙');
+            CREATE TABLE related_entries (entry_id, target_id, position);
+            INSERT INTO related_entries VALUES (10, 20, 8);
+        """)
+        url = "http://jgram.org/pages/viewOne.php?tagE="
+        self.insert_capture("c" * 64, 10, "one", url + "one&date=2015-2-24", snapshot="archivebot-2015-02")
+        self.insert_capture("d" * 64, 20, "two", url + "two")
+        self.db.execute("INSERT INTO archive_relationships SELECT ?,position,target_label,label,annotation_text,"
+                        "credits_raw FROM archive_relationships WHERE entry_key=?", ("c" * 64, self.a))
+        self.db.execute("UPDATE archive_relationships SET target_label='乙' WHERE entry_key=? AND position=2",
+                        ("c" * 64,))
+        reviews = {(10, 2): ("乙", "two", 20)}
+        captures = self.project()
+        resolve_reviewed_destinations(self.db, captures, reviews)
+        backup = next(c for c in captures if c["captureKey"] == "c" * 64)
+        link = backup["relationships"][1]
+        self.assertEqual(link["targetLabel"], "乙")
+        self.assertIsNone(link["targetCaptureKey"])
+        self.assertEqual(link["targetBinding"], self.entries[20])
+        proof = link["targetBindingEvidence"]
+        self.assertEqual((proof["captureKey"], proof["position"], proof["currentPosition"]), (self.a, 2, 8))
+        for statement in [
+            "UPDATE archive_relationships SET credits_raw='changed' WHERE entry_key=? AND position=2",
+            "UPDATE archive_relationships SET target_label='other' WHERE entry_key=? AND position=1",
+            "UPDATE archive_relationships SET target_label='other' WHERE entry_key=? AND position=2",
+            "DELETE FROM archive_relationships WHERE entry_key=? AND position=3",
+            "DELETE FROM related_entries", "DELETE FROM entry_forms",
+        ]:
+            with self.subTest(statement=statement):
+                self.db.execute("SAVEPOINT mismatch")
+                self.db.execute(statement, (self.a,) if "?" in statement else ())
+                with self.assertRaises(ValueError):
+                    resolve_reviewed_destinations(self.db, self.project(), reviews)
+                self.db.execute("ROLLBACK TO mismatch")
+                self.db.execute("RELEASE mismatch")
 
     def test_backup_cannot_replace_latest_notes_or_redirect_links_to_another_collection(self):
         url = "http://jgram.org/pages/viewOne.php?tagE=group+A&date=2015-2-24"

@@ -64,6 +64,39 @@ for (const entry of ninjal.entries) {
     }
 }
 
+const captures = new Map(history.captures.map(c => [c.captureKey, c]));
+const currentLinks = new Map(jgram.relatedEntries.map(link => [
+    [link.originEntryID, link.position].join('/'), link,
+]));
+counts.parallelDeclarations = 0;
+function checkParallelDeclaration(capture, link) {
+    const proof = link.targetBindingEvidence;
+    assert.equal(proof.via, 'parallel-declaration');
+    assert.match(proof.reviewedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(capture.collection, 'archivebot-2015-02');
+    assert.equal(link.targetCaptureKey, null);
+    const peer = captures.get(proof.captureKey);
+    assert.equal(peer.collection, 'latest-indexed');
+    assert.equal(proof.archiveURL, peer.archiveURL);
+    assert.equal(proof.sourceURL, peer.sourceURL);
+    assert.equal(peer.label, capture.label);
+    assert.deepEqual(peer.currentBinding, capture.currentBinding);
+    assert.equal(proof.position, link.position);
+    const declarations = c => c.relationships.map(l => [
+        l.position, l.credits, l === link ? proof.targetLabel : l.targetLabel,
+    ]);
+    assert.deepEqual(declarations(capture), declarations(peer));
+    const witness = peer.relationships.find(l => l.position === link.position);
+    const target = captures.get(witness.targetCaptureKey);
+    assert.equal(target.label, proof.targetLabel);
+    assert.equal(target.collection, peer.collection);
+    assert.deepEqual(witness.targetBinding, link.targetBinding);
+    assert.deepEqual(target.currentBinding, link.targetBinding);
+    const current = currentLinks.get([capture.currentBinding.entryID, proof.currentPosition].join('/'));
+    assert.equal(current.targetReferenceID, link.targetBinding.referenceID);
+    counts.parallelDeclarations++;
+}
+
 const withComments = history.captures.some(c => c.commentLinks !== undefined);
 const historyFields = ['relationships', 'noteLinks'];
 if (withComments) historyFields.push('commentLinks');
@@ -79,6 +112,10 @@ for (const capture of history.captures) {
     for (const field of historyFields) {
         assert.ok(Array.isArray(capture[field]), 'Missing historical ' + field);
         for (const link of capture[field]) {
+            if (link.targetBindingEvidence !== undefined) {
+                assert.equal(field, 'relationships');
+                checkParallelDeclaration(capture, link);
+            }
             if (link.targetBinding) hit(link.targetBinding)[field].push(link);
         }
     }
@@ -172,6 +209,7 @@ if (graph !== undefined) {
                 assert.equal(position.credits, link.credits, key);
                 assert.equal(position.targetLabel, link.targetLabel, key);
                 assert.equal(position.targetCaptureKey, link.targetCaptureKey, key);
+                assert.deepEqual(position.targetBindingEvidence, link.targetBindingEvidence, key);
                 assert.deepEqual(position.targetReferenceIDs, link.targetCaptureKey ?
                     ['jgram-wayback:' + link.targetCaptureKey] : link.targetBinding ? [link.targetBinding.referenceID] : [], key);
                 assert.equal(position.annotation, ids ? link.annotation : undefined, key);

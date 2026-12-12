@@ -134,6 +134,7 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
                 metadata["label"] = None
             register(historical_ref(item["captureKey"]), source, checked_binding(item["currentBinding"]), metadata)
 
+        captures = {item["captureKey"]: item for item in history["captures"]}
         for item in history["captures"]:
             origin = historical_ref(item["captureKey"])
             for field, kind in (("relationships", "archived-related"), ("noteLinks", "note-link"),
@@ -156,6 +157,26 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
                         # A label may identify a current lesson even without a replay in this collection.
                         targets.append(binding["referenceID"])
                     evidence = {k: link[k] for k in ("targetLabel", "targetCaptureKey", "credits")}
+                    if "targetBindingEvidence" in link:
+                        proof = link["targetBindingEvidence"]
+                        peer = captures.get(proof["captureKey"])
+                        current = item["currentBinding"]
+                        if (kind != "archived-related" or capture is not None or not binding or not current
+                                or proof["via"] != "parallel-declaration" or proof["position"] != link["position"]
+                                or item["collection"] != "archivebot-2015-02" or not peer
+                                or peer["collection"] != "latest-indexed" or peer["label"] != item["label"]
+                                or peer["archiveURL"] != proof["archiveURL"] or peer["sourceURL"] != proof["sourceURL"]
+                                or peer["currentBinding"] != current
+                                or not any(other["position"] == proof["position"]
+                                           and other["targetLabel"] == proof["targetLabel"]
+                                           and other["credits"] == link["credits"]
+                                           and other["targetCaptureKey"] and other["targetBinding"] == binding
+                                           for other in peer["relationships"])):
+                            raise ValueError(f"Invalid parallel declaration: {origin}")
+                        present = positions.get(f"{current['referenceID']}/related/{proof['currentPosition']}")
+                        if not present or present["targetReferenceIDs"] != targets:
+                            raise ValueError(f"Missing corroborating current relationship: {origin}")
+                        evidence["targetBindingEvidence"] = proof
                     locator = f"{item['captureKey']}/{link['position']}"
                     if kind == "archived-related" and locator in pending:
                         raw = link["annotation"]
