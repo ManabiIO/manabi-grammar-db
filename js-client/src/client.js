@@ -185,7 +185,7 @@ export class ManabiGrammarDbClient {
         for (const capture of catalog.captures) {
             if (!/^[a-f0-9]{64}$/.test(capture.captureKey) || seen.has(capture.captureKey) ||
                 !/^\d{14}$/.test(capture.archiveTimestamp) ||
-                !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+$/.test(capture.sourceURL) ||
+                !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/.test(capture.sourceURL) ||
                 capture.archiveURL !== 'https://web.archive.org/web/' + capture.archiveTimestamp + 'id_/' + capture.sourceURL ||
                 !Array.isArray(capture.notes) || !Array.isArray(capture.relationships) || !Array.isArray(capture.noteLinks)) {
                 throw new Error('Invalid or duplicate JGram capture');

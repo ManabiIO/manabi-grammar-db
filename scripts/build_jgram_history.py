@@ -1,5 +1,7 @@
 """Build a separate catalog of JGram captures, selected notes and annotated links."""
 import argparse
+from collections import defaultdict
+import json
 import re
 import sqlite3
 from html.parser import HTMLParser
@@ -16,7 +18,9 @@ from pinned_takoboto import open_pinned_takoboto, takoboto_source
 NOTES = {
     "-hajimeru": [0],
     "ageku": [0, 3, 4],
+    "at-the-time-group": [0, 1],
     "evaluation-group": [0],
+    "looks/seems/heard-group": [0, 1],
     "kanete": [0],
     "kawaru-group": [0],
     "kotoni-group": [0],
@@ -27,7 +31,7 @@ NOTES = {
 }
 
 
-JGRAM_PAGE = re.compile(r"http://(?:www\.)?jgram\.org(?::80)?/pages/viewOne\.php\?tagE=([^&#\s]+)")
+JGRAM_PAGE = re.compile(r"http://(?:www\.)?jgram\.org(?::80)?/pages/viewOne\.php\?tagE=([^&#\s]+)(?:&date=2015-2-24)?")
 
 
 class NoteLinks(HTMLParser):
@@ -38,8 +42,17 @@ class NoteLinks(HTMLParser):
         self.targets = []
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a" and (match := JGRAM_PAGE.fullmatch(dict(attrs).get("href") or "")):
-            self.targets.append(unquote_plus(match[1]))
+        if tag != "a":
+            return
+        # A missing or damaged fragment need not invalidate the page label.
+        page = (dict(attrs).get("href") or "").partition("#")[0]
+        if match := JGRAM_PAGE.fullmatch(page):
+            label = unquote_plus(match[1])
+            self.targets.append(None if damaged(label) else label)
+
+
+def damaged(text):
+    return bool(re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]", text))
 
 
 def current_index(archive, entries):
@@ -52,28 +65,70 @@ def current_index(archive, entries):
     return by_label
 
 
+def observation(record, identifier, label, url, replay, stamp):
+    """Keep the archive's recovered revision, latest crawl and backup distinct."""
+    if (record["source"] != "jgram-wayback" or record["id"] != identifier or record["label"] != label
+            or (record["source_url"], record["archive_url"], record["archive_timestamp"]) != (url, replay, stamp)
+            or record["license"] != {"id": "CC-BY-SA-2.0", "url": "https://creativecommons.org/licenses/by-sa/2.0/"}):
+        raise ValueError(f"JGram capture identity or license mismatch: {label}")
+    snapshot, kind = record.get("snapshot"), record.get("observation_kind")
+    if (snapshot, kind) == ("archivebot-2015-02", None):
+        collection = snapshot
+    elif (snapshot, kind) == (None, "earlier-indexed-revision"):
+        collection = kind
+    elif (snapshot, kind) == (None, None):
+        collection = "latest-indexed"
+    else:
+        raise ValueError(f"Unknown JGram collection: {label}")
+    omitted = [section["section"] for section in record.get("omitted_sections", [])]
+    complete = record.get("source_sections_complete", True)
+    if type(complete) is not bool or complete == bool(omitted) or set(omitted) - {"Tutorial"}:
+        raise ValueError(f"Unexpected JGram omissions: {label}")
+    return {"collection": collection, "pageEntryPosition": record.get("page_entry_position", 0),
+            "sourceSectionsComplete": not omitted, "omittedSections": omitted}
+
+
 def historical_entries(archive, current, selected):
     captures = {}
-    by_label = {}
-    for key, identifier, label, title, category, url, replay, stamp, credit in archive.execute(
-        "SELECT key, source_id, label, title, category, source_url, archive_url, archive_timestamp, credits_raw "
-        "FROM archive_entries ORDER BY label, key"
+    by_label = defaultdict(list)
+    positions = set()
+    for key, identifier, label, title, category, url, replay, stamp, credit, raw in archive.execute(
+        "SELECT key, source_id, label, title, category, source_url, archive_url, archive_timestamp, "
+        "credits_raw, record_json FROM archive_entries ORDER BY label, archive_timestamp DESC, source_id, key"
     ):
-        if (not label or label in by_label or key in captures or not re.fullmatch(r"[a-f0-9]{64}", key)
-                or not re.fullmatch(r"\d{14}", stamp)
-                or not JGRAM_PAGE.fullmatch(url)
-                or unquote_plus(url.split("tagE=")[1]) != label
+        page = JGRAM_PAGE.fullmatch(url)
+        if (not label or key in captures or not re.fullmatch(r"[a-f0-9]{64}", key)
+                or not re.fullmatch(r"\d{14}", stamp) or not page or unquote_plus(page[1]) != label
                 or replay != f"https://web.archive.org/web/{stamp}id_/{url}"):
             raise ValueError(f"Invalid or ambiguous JGram capture: {label}")
-        by_label[label] = key
+        details = observation(json.loads(raw), identifier, label, url, replay, stamp)
+        position = details["pageEntryPosition"]
+        locator = (details["collection"], label, position)
+        if type(position) is not int or position < 0 or locator in positions:
+            raise ValueError(f"Duplicate or invalid historical position: {label}/{position}")
+        positions.add(locator)
+        by_label[details["collection"], label].append(key)
         match = current.get(label)
+        # ID 663 was recovered under its original label. Its title and sense are
+        # unchanged. The separate sou entry (684) describes appearance.
+        if (identifier, label, title, details["collection"]) == (663, "sou-2", "そう", "earlier-indexed-revision"):
+            match = current.get("そう")
         if match and match["entryID"] != identifier:
-            raise ValueError(f"JGram capture ID disagrees with current label: {label}")
+            if position == 0:
+                raise ValueError(f"JGram capture ID disagrees with current label: {label}")
+            match = None
         captures[key] = {
             "captureKey": key, "sourceEntryID": identifier, "label": label, "title": title, "category": category,
-            "sourceURL": url, "archiveURL": replay, "archiveTimestamp": stamp, "credits": credit,
+            "sourceURL": url, "archiveURL": replay, "archiveTimestamp": stamp, "credits": credit, **details,
             "currentBinding": match, "notes": [], "relationships": [], "noteLinks": [],
+            "omittedNoteLinkCount": 0, "damagedTitle": damaged(title), "damagedLabel": damaged(label),
         }
+
+    def destination(item, target):
+        keys = by_label.get((item["collection"], target), ())
+        if len(keys) > 1:
+            return {"targetCaptureKey": None, "targetBinding": None}
+        return {"targetCaptureKey": keys[0] if keys else None, "targetBinding": current.get(target)}
 
     wanted = {(label, position) for label, positions in selected.items() for position in positions}
     found = set()
@@ -87,14 +142,17 @@ def historical_entries(archive, current, selected):
         parser.feed(html)
         parser.close()
         for index, target in enumerate(parser.targets):
+            if target is None:
+                item["omittedNoteLinkCount"] += 1
+                continue
             item["noteLinks"].append({
                 "notePosition": position, "position": index, "targetLabel": target, "credits": credit,
-                "targetCaptureKey": by_label.get(target), "targetBinding": current.get(target),
+                **destination(item, target),
             })
         locator = item["label"], position
-        if locator not in wanted:
+        if item["collection"] != "latest-indexed" or locator not in wanted:
             continue
-        if locator in found or not credit or not text.strip() or re.search(r"<[/!a-zA-Z]", text):
+        if locator in found or not credit or not text.strip() or damaged(text) or re.search(r"<[/!a-zA-Z]", text):
             raise ValueError(f"Invalid or duplicate historical note: {locator}")
         found.add(locator)
         item["notes"].append({"position": position, "text": text, "credits": credit})
@@ -107,13 +165,14 @@ def historical_entries(archive, current, selected):
     ):
         if key not in captures or not target or not annotation or "<" in annotation:
             raise ValueError(f"Invalid historical relationship: {key}/{position}")
-        links = captures[key]["relationships"]
+        item = captures[key]
+        links = item["relationships"]
         if type(position) is not int or position < 0 or (links and links[-1]["position"] >= position):
             raise ValueError(f"Invalid historical relationship position: {key}/{position}")
         # Preserve unresolved labels. A historical target and a current rule can both exist.
         links.append({
-            "position": position, "targetLabel": target, "label": label, "annotation": annotation,
-            "credits": credit, "targetCaptureKey": by_label.get(target), "targetBinding": current.get(target),
+            "position": position, "targetLabel": target, "label": label, "annotation": None if damaged(annotation) else annotation,
+            "annotationOmitted": damaged(annotation), "credits": credit, **destination(item, target),
         })
     return list(captures.values())
 
@@ -130,10 +189,13 @@ def build_history(path, root=ROOT):
         if not record or record[2:] != (header["licenseID"], header["licenseURL"]):
             raise ValueError("Missing or inconsistent JGram Wayback license")
         header.update(
-            id="jgram-wayback", name=record[0], attribution=record[1] + ". Archive by Alex Ehlke.",
-            modifications="Selected historical JGram captures, whole notes, internal note links and annotated links from the "
-                          "archive. Added exact label lookups into the current catalog. Capture dates identify "
-                          "archived copies. Keep the original source, replay links and displayed credits.",
+            id="jgram-wayback", name=record[0], attribution=record[1] + ". Preserved by Internet Archive and ArchiveTeam. Archive by Alex Ehlke.",
+            modifications=(
+                "Selected JGram captures, whole notes, page destinations and declared relationships. "
+                "Excluded damaged annotations and unreadable destinations. Preserved source omission markers. "
+                "Added reviewed links into the current catalog. Capture dates identify archived copies. "
+                "Keep the original source, replay links and displayed credits."
+            ),
         )
         bindings = exact_rule_bindings(registry, collect_rows(root, registry=registry), references)
         index = current_index(archive, catalog_entries(archive, references, bindings))

@@ -21,7 +21,7 @@ In the JS client, read `client.getByRuleID(ruleID)?.data.info.en?.Guides` for th
 
 ## Building licensed explanations
 
-Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.2.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.2.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.
+Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.6.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.
 
 ```sh
 mise exec -- python scripts/build_source_catalog.py /path/to/grammar.sqlite --output /path/to/grammar-sources.json
@@ -37,9 +37,19 @@ The optional offline step exports 643 English glosses, 150 Japanese notes, 360 f
 mise exec -- python scripts/build_jgram_history.py /path/to/grammar.sqlite --output /path/to/jgram-history.json
 ```
 
-This optional [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) catalog keeps 25 archived JGram pages separate from the current collection. It includes 14 selected whole notes, 45 annotated relationship positions and 100 internal links found in the original note markup. A link can occur more than once or come from a note whose body was omitted. The historical contributors' observations can differ from the current entries. A capture timestamp dates the archived copy.
+Use the same pinned [v0.6.0 SQLite release](https://github.com/aehlke/takoboto-grammar-db/releases/tag/v0.6.0) for both catalogs. The builders check the release identity, licenses and embedded attribution notices. Retain the [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) notice, original and replay URLs, contributor credits and modification statement with all excerpts.
 
-`relationships` preserves the source's declared links and annotations. `noteLinks` preserves each internal destination in reading order within its note. Neither implies a synonym or a reverse link. The builder matches current targets by exact unique source label and requires the numeric source ID as well for a captured page itself. Unresolved destinations keep their original label. Display the original and archive URLs, contributor credits, license and modifications with these excerpts. Treat the strings as plain text. Avoid mixing historical examples in the notes with the verified Sentence DB selections.
+The optional historical catalog preserves 1,661 entry observations. A capture timestamp dates the archived copy. Different collections can contain the same wording or disagree about an entry.
+
+| `collection` | Entry observations | Source |
+| --- | ---: | --- |
+| `latest-indexed` | 893 | 890 recovered JGram pages |
+| `archivebot-2015-02` | 767 | 766 pages from the ArchiveTeam backup |
+| `earlier-indexed-revision` | 1 | Earlier capture of `sou-2` for reported information |
+
+The builder includes 18 selected whole notes, 1,936 declared relationship positions and 607 readable internal note destinations. It preserves source positions even when the note body is omitted. A damaged annotation has `annotation: null` and `annotationOmitted: true` (70 positions). The 290 unreadable note destinations are counted in `omittedNoteLinkCount`. The 147 observations marked `sourceSectionsComplete: false` exclude separately copyrighted Tutorial sections. Check `damagedTitle` and `damagedLabel` before displaying archived identifiers.
+
+Use `getJGramHistory(ruleID, catalog)` for direct observations and incoming references. The builder matches 641 current JGram entries by label and numeric ID, including a reviewed label change for entry 663. Each `targetCaptureKey` resolves within its collection only. Multiple entries on the same page retain their `pageEntryPosition` and ambiguous destinations remain unresolved. Keep `relationships` separate from links in notes. Neither implies synonymy or a reverse link. Render source strings as plain text and keep historical material separate from verified Sentence DB selections.
 
 ### English Wiktionary definitions
 

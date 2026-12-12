@@ -1,6 +1,7 @@
 """Build a standalone grammar source catalog from the pinned Takoboto SQLite release."""
 
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -54,14 +55,16 @@ def source_header(archive, source):
         raise ValueError("Takoboto must carry the pinned CC BY-SA 2.0 license")
 
     metadata = dict(archive.execute("SELECT key, value FROM metadata"))
-    for key, value in {
-        "release_tag": release["tag"],
-        "source_commit": release["commit"],
-        "project_url": release["repository"],
-        "data_license_id": source["licenseID"],
-    }.items():
-        if metadata.get(key) != value:
+    manifest = json.loads(metadata.get("build_manifest", "{}"))
+    for key, value in {"release_tag": release["tag"], "source_commit": release["commit"]}.items():
+        if metadata.get(key) != value or manifest.get(key) != value:
             raise ValueError(f"Takoboto archive {key} disagrees with the pinned release")
+    if (manifest.get("repository") != release["repository"]
+            or manifest.get("data_license") != {"id": source["licenseID"], "url": source["licenseURL"]}):
+        raise ValueError("Takoboto manifest repository or license mismatch")
+    for name in ("ATTRIBUTION.md", "LICENSE", "LICENSE-DATA.md", "PERMISSION.md"):
+        if name not in metadata or hashlib.sha256(metadata[name].encode()).hexdigest() != release["assets"][name]:
+            raise ValueError(f"Takoboto notice disagrees with the pinned release: {name}")
 
     return {
         **source,

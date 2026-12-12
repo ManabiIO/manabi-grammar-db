@@ -77,10 +77,16 @@ class SourceCatalogTests(unittest.TestCase):
             """)
             database.execute("INSERT INTO sources VALUES (?, ?, ?)", (source["id"], source["licenseID"], source["licenseURL"]))
             release = source["release"]
+            manifest = {"release_tag": release["tag"], "source_commit": release["commit"],
+                        "repository": release["repository"],
+                        "data_license": {"id": source["licenseID"], "url": source["licenseURL"]}}
             database.executemany("INSERT INTO metadata VALUES (?, ?)", [
                 ("release_tag", release["tag"]), ("source_commit", release["commit"]),
-                ("project_url", release["repository"]), ("data_license_id", source["licenseID"]),
+                ("build_manifest", json.dumps(manifest)),
             ])
+            for name in ("ATTRIBUTION.md", "LICENSE", "LICENSE-DATA.md", "PERMISSION.md"):
+                database.execute("INSERT INTO metadata VALUES (?, ?)", (name, name))
+                release["assets"][name] = hashlib.sha256(name.encode()).hexdigest()
         self.repin()
 
     def save_registry(self):
@@ -132,6 +138,18 @@ class SourceCatalogTests(unittest.TestCase):
                 {"originEntryID": 20, "targetEntryID": 40, "position": 4},
             ],
         })
+
+    def test_embedded_notices_and_manifest_must_agree_with_release(self):
+        with closing(sqlite3.connect(self.archive)) as database, database:
+            database.execute("UPDATE metadata SET value='changed' WHERE key='ATTRIBUTION.md'")
+        self.repin()
+        with self.assertRaisesRegex(ValueError, "notice"):
+            build_source_catalog(self.archive, self.root)
+        with closing(sqlite3.connect(self.archive)) as database, database:
+            database.execute("UPDATE metadata SET value='{}' WHERE key='build_manifest'")
+        self.repin()
+        with self.assertRaisesRegex(ValueError, "release_tag"):
+            build_source_catalog(self.archive, self.root)
 
     def test_archive_is_immutable_and_changed_bytes_fail_the_pin(self):
         with open_pinned_takoboto(self.archive, self.pin) as database:

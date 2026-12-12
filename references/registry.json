@@ -9,16 +9,16 @@
       "attribution": "JGram — The Japanese Grammar database, its contributors, and Takoboto. Archive by Alex Ehlke.",
       "modifications": "Selected source text and examples; HTML formatting removed. Leading placeholder marks become explicit title lookup aliases. Content has not been editorially corrected.",
       "release": {
-        "tag": "v0.2.0",
-        "commit": "6b501ecbd270bd7a13835d4b2cbf622cbdea0389",
+        "tag": "v0.6.0",
+        "commit": "b0e874fc6a8fb0e662d158da39ad639de684f215",
         "repository": "https://github.com/aehlke/takoboto-grammar-db",
         "assets": {
-          "grammar.sqlite": "658ea0f8d47e835d2772fd11e454bd386bf3974ea363beede8dbf0d597d12342",
-          "release-manifest.json": "3a4fb52bf889a34ccd614318237943adc4a32d2503b39f699353a8053a052e9c",
-          "ATTRIBUTION.md": "b1a9be1a49b831b26b6ababffa8a1add96d1b329fdd5e8e4d10ce30b14cb2683",
+          "grammar.sqlite": "9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190",
+          "release-manifest.json": "223541440dda01cdf664989f5f68cea7a838f0fbfa0febe10037ac6b1c104231",
+          "ATTRIBUTION.md": "fdb54a7c4d6bb5217094059c89796c6da3c8a480f3b1fcffa286f24aa1e75ed5",
           "LICENSE": "c39f28b11c7fc4355c1c156e245139d9a0293b1d0bbce3fc0ef5744da0704a38",
           "LICENSE-DATA.md": "e9a2d0800db89790bc46a784e366db12235c299d46f3706e8415a1bbbeb3e8af",
-          "PERMISSION.md": "ef787cac4e8ab57e4d73ea5dd3c57b9e38e31990e0ec37e262efe30dd3cec832"
+          "PERMISSION.md": "da1b692461ad346d2b9832ff6af69734aac6549590d2babb25233846c4357468"
         }
       }
     },

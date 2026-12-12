@@ -13,16 +13,14 @@ class JGramHistoryTests(unittest.TestCase):
             CREATE TABLE entries (id, romanized_label);
             INSERT INTO entries VALUES (10, 'one'), (20, 'two');
             CREATE TABLE archive_entries (key, source_id, label, title, category, source_url, archive_url,
-                                          archive_timestamp, credits_raw);
+                                          archive_timestamp, credits_raw, record_json);
             CREATE TABLE archive_notes (entry_key, position, body_text, credits_raw, body_html);
             CREATE TABLE archive_relationships (entry_key, position, target_label, label, annotation_text, credits_raw);
         """)
         self.a, self.b = "a" * 64, "b" * 64
         for key, number, label in [(self.a, 10, "one"), (self.b, 30, "group A")]:
             url = "http://jgram.org:80/pages/viewOne.php?tagE=" + label.replace(" ", "+")
-            self.db.execute("INSERT INTO archive_entries VALUES (?,?,?,?,?,?,?,?,?)",
-                            (key, number, label, label, "grammar", url,
-                             "https://web.archive.org/web/20200101235959id_/" + url, "20200101235959", "entry credit"))
+            self.insert_capture(key, number, label, url)
         self.db.executemany("INSERT INTO archive_relationships VALUES (?,?,?,?,?,?)", [
             (self.a, 2, "two", "second", "source annotation", "link credit"),
             (self.a, 1, "group A", "group", "group annotation", None),
@@ -35,6 +33,16 @@ class JGramHistoryTests(unittest.TestCase):
         ])
         self.entries = {i: {"entryID": i, "ruleID": str(i), "ruleVersion": 3, "referenceID": f"takoboto:{i}"}
                         for i in [10, 20]}
+
+    def insert_capture(self, key, number, label, url, **fields):
+        stamp = "20150224235959" if "snapshot" in fields else "20200101235959"
+        replay = f"https://web.archive.org/web/{stamp}id_/{url}"
+        record = {"id": number, "source": "jgram-wayback", "label": label, "source_url": url,
+                  "archive_url": replay, "archive_timestamp": stamp,
+                  "license": {"id": "CC-BY-SA-2.0", "url": "https://creativecommons.org/licenses/by-sa/2.0/"},
+                  **fields}
+        self.db.execute("INSERT INTO archive_entries VALUES (?,?,?,?,?,?,?,?,?,?)",
+                        (key, number, label, label, "grammar", url, replay, stamp, "entry credit", json.dumps(record)))
 
     def project(self):
         return historical_entries(self.db, current_index(self.db, self.entries), {"group A": [2]})
@@ -57,8 +65,50 @@ class JGramHistoryTests(unittest.TestCase):
         self.assertIsNone(unresolved["targetBinding"])
         self.assertIsNone(unresolved["targetCaptureKey"])
 
+    def test_backup_cannot_replace_latest_notes_or_redirect_links_to_another_collection(self):
+        url = "http://jgram.org/pages/viewOne.php?tagE=group+A&date=2015-2-24"
+        self.insert_capture("c" * 64, 30, "group A", url, snapshot="archivebot-2015-02",
+                            source_sections_complete=False, omitted_sections=[{"section": "Tutorial"}])
+        self.db.execute("INSERT INTO archive_notes VALUES (?,?,?,?,?)",
+                        ("c" * 64, 2, "backup", "archived", "backup"))
+        latest, backup, origin = self.project()
+        self.assertEqual(backup["collection"], "archivebot-2015-02")
+        self.assertFalse(backup["sourceSectionsComplete"])
+        self.assertEqual(backup["omittedSections"], ["Tutorial"])
+        self.assertEqual(backup["notes"], [])
+        self.assertEqual(origin["relationships"][0]["targetCaptureKey"], latest["captureKey"])
+
+    def test_shared_label_does_not_invent_a_destination(self):
+        self.insert_capture("d" * 64, 40, "group A", "http://jgram.org/pages/viewOne.php?tagE=group+A",
+                            page_entry_position=1)
+        *_, origin = self.project()
+        self.assertIsNone(origin["relationships"][0]["targetCaptureKey"])
+        self.assertIsNone(origin["relationships"][0]["targetBinding"])
+
+    def test_damaged_text_is_withheld_but_positions_and_intact_destinations_survive(self):
+        html = "".join(f'<a href="http://jgram.org/pages/viewOne.php?tagE={label}">link</a>'
+                       for label in ["two#123", "\x01", "one#\x01", "%01"])
+        self.db.execute("UPDATE archive_notes SET body_html=? WHERE position=0", (html,))
+        self.db.execute("UPDATE archive_relationships SET annotation_text=? WHERE position=1", ("bad\x01",))
+        group, origin = self.project()
+        self.assertEqual(group["omittedNoteLinkCount"], 2)
+        self.assertEqual([(x["position"], x["targetLabel"]) for x in group["noteLinks"]], [(0, "two"), (2, "one")])
+        self.assertIsNone(origin["relationships"][0]["annotation"])
+        self.assertTrue(origin["relationships"][0]["annotationOmitted"])
+        self.assertEqual(origin["relationships"][0]["targetCaptureKey"], self.b)
+
+    def test_record_license_and_partial_capture_disclosures_are_required(self):
+        for path, value in [("$.license.id", "CC0"), ("$.snapshot", "other"), ("$.source_sections_complete", 0)]:
+            with self.subTest(path=path):
+                self.db.execute("SAVEPOINT original")
+                self.db.execute("UPDATE archive_entries SET record_json=json_set(record_json,?,?)", (path, value))
+                with self.assertRaises(ValueError):
+                    self.project()
+                self.db.execute("ROLLBACK TO original")
+                self.db.execute("RELEASE original")
+
     def test_rejects_reassigned_or_ambiguous_labels(self):
-        self.db.execute("UPDATE archive_entries SET source_id=99 WHERE label='one'")
+        self.db.execute("UPDATE archive_entries SET source_id=99, record_json=json_set(record_json,'$.id',99) WHERE label='one'")
         with self.assertRaisesRegex(ValueError, "disagrees"):
             self.project()
         self.db.execute("UPDATE entries SET romanized_label='one'")

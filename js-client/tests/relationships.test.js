@@ -37,11 +37,11 @@ describe('directed JGram relationship graph', () => {
             id: 'takoboto', name: 'JGram via Takoboto',
             licenseID: 'CC-BY-SA-2.0',
             licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
-            attributionURL: 'https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.2.0/ATTRIBUTION.md',
+            attributionURL: 'https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/ATTRIBUTION.md',
             archive: {
-                tag: 'v0.2.0', commit: '6b501ecbd270bd7a13835d4b2cbf622cbdea0389',
-                sha256: '658ea0f8d47e835d2772fd11e454bd386bf3974ea363beede8dbf0d597d12342',
-                url: 'https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.2.0/grammar.sqlite',
+                tag: 'v0.6.0', commit: 'b0e874fc6a8fb0e662d158da39ad639de684f215',
+                sha256: '9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190',
+                url: 'https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite',
             },
         });
         expect(graph.source.attribution).toContain('JGram');
@@ -70,6 +70,14 @@ describe('directed JGram relationship graph', () => {
         expect(hit.noteLinks).toHaveLength(2);
         expect(hit.source).toEqual(source);
         expect(client.getJGramHistory('missing', catalog)).toEqual([]);
+        const dated = {
+            ...capture, sourceURL: capture.sourceURL + '&date=2015-2-24',
+            archiveURL: capture.archiveURL + '&date=2015-2-24',
+        };
+        expect(client.getJGramHistory(ruleID, { ...catalog, captures: [dated] })).toHaveLength(1);
+        dated.sourceURL += '&other=1';
+        dated.archiveURL += '&other=1';
+        expect(() => client.getJGramHistory(ruleID, { ...catalog, captures: [dated] })).toThrow(/Invalid/);
         capture.currentBinding = binding;
         capture.sourceEntryID = 1309;
         expect(client.getJGramHistory(ruleID, catalog)[0].direct).toBe(true);
