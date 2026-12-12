@@ -7,7 +7,7 @@
       "licenseID": "CC-BY-SA-2.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
       "attribution": "JGram — The Japanese Grammar database, its contributors, and Takoboto. Archive by Alex Ehlke.",
-      "modifications": "Selected source text and examples; HTML formatting removed. Leading placeholder marks become explicit title lookup aliases. Content has not been editorially corrected.",
+      "modifications": "Selected plain-text grammar fields and declared related-entry links from the Takoboto archive. The archive removed HTML formatting. The catalog preserves the selected wording, omits example sets and adds Manabi rule IDs. The registry includes title lookup aliases without leading placeholder marks.",
       "release": {
         "tag": "v0.6.0",
         "commit": "b0e874fc6a8fb0e662d158da39ad639de684f215",

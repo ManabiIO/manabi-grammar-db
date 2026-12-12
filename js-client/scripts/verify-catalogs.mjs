@@ -14,6 +14,18 @@ const refs = new Map(registry.references.map(r => [r.id, r]));
 const rules = Map.groupBy(registry.bindings, b => b.ruleID);
 const counts = { rules: 0, guides: 0, placements: 0, directCaptures: 0, comparisons: 0 };
 const uniqueLinks = new Set();
+const bySource = new Map();
+for (const { source } of [jgram, wiki, ninjal, answers]) {
+    const pinned = registry.sources.find(s => s.id === source.id);
+    assert.ok(pinned && !bySource.has(source.id), 'Unexpected source ' + source.id);
+    for (const [key, value] of Object.entries(pinned)) {
+        assert.deepEqual(source[key], value, source.id + ' ' + key);
+    }
+    bySource.set(source.id, { rules: new Set(), references: new Set(), placements: 0 });
+}
+assert.equal(bySource.size, registry.sources.length);
+assert.deepEqual(history.source.release, jgram.source.release, 'Historical and current JGram archives differ');
+counts.multiSourceRules = 0;
 
 const resolve = indexNinjalComparisons(ninjal.entries);
 counts.resolutions = {};
@@ -73,14 +85,21 @@ try {
             ...client.getStackExchangeAnswers(ruleID, answers),
         ].filter(Boolean);
         assert.deepEqual(results.map(r => r.entry.referenceID).sort(), bindings.flatMap(b => b.references).sort(), ruleID);
+        if (new Set(results.map(r => r.source.id)).size > 1) counts.multiSourceRules++;
         for (const { source, entry } of results) {
+            const coverage = bySource.get(source.id);
+            coverage.rules.add(ruleID);
+            coverage.references.add(entry.referenceID);
+            coverage.placements++;
             const ref = refs.get(entry.referenceID);
             assert.equal(source.id, ref.sourceID, entry.referenceID);
             const fields = {
-                takoboto: ['entryID', 'title'],
-                wiktionary: ['pageTitle', 'pageID', 'revision', 'wikitextSHA256', 'selector'],
+                takoboto: ['entryID', 'title', 'sourceURL'],
+                wiktionary: ['pageTitle', 'pageID', 'revision', 'wikitextSHA256', 'selector',
+                    'title', 'reviewedAt', 'targetLanguage', 'contentLanguage'],
                 ninjal: ['member', 'memberSHA256', 'sense', 'title'],
-                jlse: ['answerID', 'revisionNumber', 'revisionGUID', 'bodySHA256', 'author', 'authorID', 'selector'],
+                jlse: ['answerID', 'revisionNumber', 'revisionGUID', 'bodySHA256', 'author', 'authorID', 'selector',
+                    'reviewedAt', 'targetLanguage', 'contentLanguage'],
             }[source.id];
             for (const key of fields) assert.deepEqual(entry[key], ref[key], entry.referenceID + ' ' + key);
         }
@@ -92,6 +111,8 @@ try {
     assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + answers.entries.length +
         ninjal.entries.reduce((n, e) => n + e.bindings.length, 0), 'Unexpected unbound placements');
     assert.equal(counts.directCaptures, history.captures.filter(c => c.currentBinding).length, 'Unresolved JGram captures');
+    counts.bySource = Object.fromEntries(Array.from(bySource, ([id, { rules, references, placements }]) =>
+        [id, { rules: rules.size, references: references.size, placements }]));
     console.log(JSON.stringify({ ...counts, uniqueGuideURLs: uniqueLinks.size }));
 } finally {
     client.close();

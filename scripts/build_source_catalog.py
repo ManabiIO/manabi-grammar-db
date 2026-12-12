@@ -69,10 +69,6 @@ def source_header(archive, source):
     return {
         **source,
         "attributionURL": f"{release['repository']}/releases/download/{release['tag']}/ATTRIBUTION.md",
-        "modifications": (
-            "Selected plain-text grammar fields and declared related-entry links from the Takoboto archive. "
-            "The archive removed HTML formatting. This catalog preserves the selected wording and adds Manabi rule IDs."
-        ),
     }
 
 

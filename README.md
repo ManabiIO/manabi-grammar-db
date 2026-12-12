@@ -109,7 +109,7 @@ After building the JS client, SQLite database and five external catalogs from th
 node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json
 ```
 
-This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It checks each variant for a guide outside Takoboto, counts direct historical captures and rejects dangling NINJAL comparison targets. It does not test live HTTP availability.
+This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It compares credits, licenses, modification notices and revision metadata, checks each variant for a guide outside Takoboto and rejects dangling NINJAL comparison targets. The report counts direct historical captures and shows distinct rules, cited references and placements per source. `multiSourceRules` counts variants with at least two distinct catalog sources. Multiple definitions from one publisher count as one source. It does not test live HTTP availability.
 
 ## Examples and translations
 

@@ -104,7 +104,7 @@ class SourceCatalogTests(unittest.TestCase):
         self.assertEqual(source["release"]["assets"]["grammar.sqlite"], self.pin)
         self.assertEqual(source["licenseID"], "CC-BY-SA-2.0")
         self.assertEqual(source["attribution"], "Synthetic contributors")
-        self.assertIn("HTML formatting", source["modifications"])
+        self.assertEqual(source["modifications"], self.registry["sources"][0]["modifications"])
         entry, target = catalog["entries"]
         self.assertEqual(entry, {
             "entryID": 20, "referenceID": "takoboto:20", "ruleID": "grammar.ja.one", "ruleVersion": 2,
