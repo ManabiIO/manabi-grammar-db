@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
+import { indexNinjalComparisons } from '../src/ninjal.js';
 import { ManabiGrammarDbClient } from '../dist/index.js';
 
 it('resolves the nominal だけでなく sense with attribution and rejects stale or duplicate records', async () => {
@@ -85,12 +86,12 @@ it('validates the reviewed がたい comparison against its exact source positio
     } finally { client.close(); }
 });
 
-it('keeps every destination of a reviewed NINJAL group and verifies label, order and membership', async () => {
-    const { indexNinjalComparisons } = await import('../src/ninjal.js');
-    const sense = (title, prefix) => ({
-        title, member: title + '.xml', memberSHA256: prefix.padEnd(64, '0'), sense: 1,
-        referenceID: 'ninjal:' + prefix + '.1', contentLanguage: 'ja', usage: 'fixture', relationships: [],
-    });
+const sense = (title, prefix) => ({
+    title, member: title + '.xml', memberSHA256: prefix.padEnd(64, '0'), sense: 1,
+    referenceID: 'ninjal:' + prefix + '.1', contentLanguage: 'ja', usage: 'fixture', relationships: [],
+});
+
+it('keeps every destination of a reviewed NINJAL group and verifies label, order and membership', () => {
     const a = sense('～すぎる', 'e65f64ae519d8230');
     const b = sense('～なすぎる', 'a07fabaf6332ce90'), c = sense('～なさすぎる', '433d914f888a002e');
     const ids = [b.referenceID, c.referenceID];
@@ -110,4 +111,37 @@ it('keeps every destination of a reviewed NINJAL group and verifies label, order
         targetReferenceID: null, candidateReferenceIDs: [] };
     expect(resolve(a, legacy).targets).toEqual([]);
     expect(() => resolve(a, { ...legacy, targetReferenceIDs: ids })).toThrow(/NINJAL/);
+});
+
+it('requires the figurative みたいだ sense and an independent reverse link to かのようだ', () => {
+    const a = { ...sense('～かのようだ', 'e4813dd2db05904b'), category: 'たとえ｜比喩' };
+    const back = { label: '〜かのようだ', kind: 'similar', targetReferenceID: a.referenceID, resolution: 'unique-label' };
+    const b = { ...sense('～みたいだ', 'b878899f484acd22'), category: a.category, relationships: [back] };
+    const c = { ...sense('～みたいだ', '92f8b6fb22a1f3a6'), category: '根拠に基づく判断｜推量' };
+    const link = { label: '～みたい', kind: 'similar', position: 0, targetReferenceID: b.referenceID,
+        candidateReferenceIDs: [b.referenceID], resolution: 'reviewed-form',
+        reviewedAt: '2026-12-12', reviewedVia: 'reciprocalTitle' };
+    const resolve = indexNinjalComparisons([a, b, c]);
+    expect(resolve(a, link).target).toBe(b);
+    expect(() => resolve(a, { ...link, targetReferenceID: c.referenceID })).toThrow(/NINJAL/);
+    for (const changes of [{ category: c.category }, { relationships: [] }, { title: '～みたいです' },
+        ...[{ kind: 'contrasting' }, { label: '～丁' }, { targetReferenceID: c.referenceID },
+            { resolution: 'reviewed-form' }].map(fields => ({ relationships: [{ ...back, ...fields }] }))]) {
+        expect(() => indexNinjalComparisons([a, { ...b, ...changes }, c])(a, link)).toThrow(/NINJAL/);
+    }
+    expect(resolve(a, { label: link.label, kind: link.kind, position: 0, targetReferenceID: null,
+        candidateReferenceIDs: [], resolution: 'unmatched' }).targets).toEqual([]);
+});
+
+it('requires the published formation for a comparison missing an internal placeholder', () => {
+    const a = sense('〜か〜ないかだ', '474a3ac26fce290a');
+    const b = { ...sense('～か～ないかのうちに', '60d74d71e8170593'),
+        formations: ['VるかVないかのうちに・VたかVないかのうちに'] };
+    const link = { label: '～かないかのうちに', kind: 'similar', position: 0, targetReferenceID: b.referenceID,
+        candidateReferenceIDs: [b.referenceID], resolution: 'reviewed-form',
+        reviewedAt: '2026-12-12', reviewedVia: 'formation' };
+    expect(indexNinjalComparisons([a, b])(a, link).target).toBe(b);
+    for (const formations of [[], undefined, ['VるかVないかのうちに'], b.formations[0]]) {
+        expect(() => indexNinjalComparisons([a, { ...b, formations }])(a, link)).toThrow(/NINJAL/);
+    }
 });

@@ -296,6 +296,49 @@
         "ninjal:5ce59cd925bca06b.1",
         "ninjal:3bdd3cfb70c88f85.1"
       ]
+    },
+    "ninjal:474a3ac26fce290a.1/similar/0": {
+      "label": "～かないかのうちに",
+      "via": "formation",
+      "title": "～か～ないかのうちに",
+      "formation": "VるかVないかのうちに・VたかVないかのうちに",
+      "targets": [
+        "ninjal:60d74d71e8170593.1"
+      ]
+    },
+    "ninjal:e4813dd2db05904b.1/similar/0": {
+      "label": "～みたい",
+      "via": "reciprocalTitle",
+      "title": "～みたいだ",
+      "targets": [
+        "ninjal:b878899f484acd22.1"
+      ]
+    },
+    "ninjal:cea6bf83f2aa4657.1/similar/4": {
+      "label": "～せてださいませんか・～させてくださいませんか",
+      "via": "reciprocalTitle",
+      "title": "～せてくださいませんか・～させてくださいませんか",
+      "formation": "Ｖ（使役の形）てくださいませんか",
+      "targets": [
+        "ninjal:982f463f23b7568e.1"
+      ]
+    },
+    "ninjal:e303f2aedcb0e630.1/similar/0": {
+      "label": "～たが最後",
+      "via": "reciprocalTitle",
+      "title": "～が最後",
+      "formation": "Vたが最後",
+      "targets": [
+        "ninjal:38c1159d483e2718.1"
+      ]
+    },
+    "ninjal:194b4054af29b14a.1/similar/2": {
+      "label": "～っていえば・～っていうと",
+      "via": "group",
+      "targets": [
+        "ninjal:05e2ba34dd6255b3.1",
+        "ninjal:281b70068fb2c5af.1"
+      ]
     }
   }
 }

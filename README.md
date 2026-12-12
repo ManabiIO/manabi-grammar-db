@@ -53,7 +53,7 @@ The optional historical catalog preserves 1,661 entry observations. A capture ti
 | `archivebot-2015-02` | 767 | 766 pages from the ArchiveTeam backup |
 | `earlier-indexed-revision` | 1 | Earlier capture of `sou-2` for reported information |
 
-The builder includes 76 selected whole notes, 1,936 declared relationship positions and 607 readable internal note destinations. It preserves source positions even when the note body is omitted. A damaged annotation has `annotation: null` and `annotationOmitted: true` (70 positions). The 290 unreadable note destinations are counted in `omittedNoteLinkCount`. The 147 observations marked `sourceSectionsComplete: false` exclude separately copyrighted Tutorial sections. Check `damagedTitle` and `damagedLabel` before displaying archived identifiers.
+The builder includes 95 selected whole notes, 1,936 declared relationship positions and 607 readable internal note destinations. It preserves source positions even when the note body is omitted. A damaged annotation has `annotation: null` and `annotationOmitted: true` (70 positions). The 290 unreadable note destinations are counted in `omittedNoteLinkCount`. The 147 observations marked `sourceSectionsComplete: false` exclude separately copyrighted Tutorial sections. Check `damagedTitle` and `damagedLabel` before displaying archived identifiers.
 
 Use `getJGramHistory(ruleID, catalog)` for direct observations and incoming references. The builder matches 641 current JGram entries by label and numeric ID, including a reviewed label change for entry 663. Each `targetCaptureKey` resolves within its collection only. Multiple entries on the same page retain their `pageEntryPosition` and ambiguous destinations remain unresolved. Keep `relationships` separate from links in notes. Neither implies synonymy or a reverse link. Render source strings as plain text and keep historical material separate from verified Sentence DB selections.
 
@@ -79,19 +79,19 @@ For display, use `entry.formationSegments` from a freshly built catalog. Each po
 
 Use `getNinjalSenses(ruleID, catalog)` for the 545 reviewed placements across 328 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
-Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,569 resolved positions with 1,577 destinations, counting repeats.
+Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,574 resolved positions with 1,583 destinations, counting repeats.
 
 | Resolution | Positions | Evidence |
 | --- | ---: | --- |
 | `unique-label` | 1,224 | One sense matches the title or XML filename. |
 | `reciprocal-category` | 205 | Both senses list each other under the same relationship kind. Each label selects exactly one sense within the shared NINJAL category. |
 | `reviewed-sense` | 116 | Review of the source usage and category identified one of the listed candidates. |
-| `reviewed-form` | 18 | A reviewed spelling, reading, listed alternative or filename identifies a single sense. |
-| `reviewed-group` | 6 | A single source position explicitly lists multiple expressions. Each has one matching sense. |
+| `reviewed-form` | 22 | A reviewed spelling, formation, reading, listed alternative or filename identifies a single sense. |
+| `reviewed-group` | 7 | A single source position explicitly lists multiple expressions. Each has one matching sense. |
 | `ambiguous` | 9 | Multiple senses match. The catalog keeps all matching IDs in `candidateReferenceIDs`. |
-| `unmatched` | 116 | No verified destination for this source label. |
+| `unmatched` | 111 | No verified destination for this source label. |
 
-The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The `targets` map selects existing exact-label candidates. The `forms` map additionally pins the verbatim label, evidence field (`reviewedVia`) and ordered target IDs. A listed alternative must also have a separate comparison to the expanded form. For the abbreviated potential suffix, the full filename and reciprocal comparison must agree. The builder and client check each group against the complete set of titles. Only reviewed positions can be split because a middle dot can also separate conjugations of a single headword. Earlier catalogs may still show these links as unresolved.
+The pinned `references/ninjal-comparisons.json` records each reviewed choice by origin sense ID, relationship kind and zero-based position within that kind. The `targets` map selects existing exact-label candidates. The `forms` map additionally pins the verbatim label, evidence field (`reviewedVia`) and ordered target IDs. A listed alternative must also have a separate comparison to the expanded form. For the abbreviated potential suffix, the full filename and reciprocal comparison must agree. A `formation` review requires the exact title and formation. A `reciprocalTitle` review also checks a shared category and a unique reverse link of the same kind, plus any pinned formation. For example, the comparison from ～かのようだ to ～みたい selects the figurative sense of ～みたいだ. The builder and client check each group against the complete set of titles. Only reviewed positions can be split because a middle dot can also separate conjugations of a single headword. Earlier catalogs may still show these links as unresolved.
 
 Resolution is a Manabi lookup decision. Only the labels, categories and relationship kinds come from the publication.
 

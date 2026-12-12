@@ -41,6 +41,21 @@ export function indexNinjalComparisons(entries) {
             return entries.filter(e => normalize(e.title).replace(/^〜/, '') === label.trim().replace(/^〜/, ''));
         case 'reading':
             return entries.filter(e => normalize(e.reading ?? '') === label);
+        case 'formation':
+        case 'reciprocalTitle': {
+            let hits = entries.filter(e => e.title === review.title);
+            if (review.via === 'formation' || review.formation !== undefined) {
+                hits = hits.filter(e => Array.isArray(e.formations) && e.formations.includes(review.formation));
+            }
+            if (review.via === 'reciprocalTitle') {
+                const origins = candidatesFor(entry.title);
+                if (!entry.category || origins.length !== 1 || origins[0] !== entry) return [];
+                hits = hits.filter(e => e.category === entry.category && e.relationships.some(back =>
+                    back.kind === link.kind && back.resolution === 'unique-label' &&
+                    normalize(back.label) === normalize(entry.title) && back.targetReferenceID === entry.referenceID));
+            }
+            return hits.length === 1 ? hits : [];
+        }
         case 'alternativeForm':
             if (!entry.relationships.some(other => other !== link && other.kind === link.kind &&
                 review.targets.includes(other.targetReferenceID))) return [];

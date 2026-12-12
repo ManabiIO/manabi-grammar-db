@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
-REVIEWS_SHA256 = "466436c7cd62c77576e8ddb18711d7d4debd7881188588d31fd2473e4074ecff"
+REVIEWS_SHA256 = "3393d37a7f4d1beb09f53f31e05cb34d0c73cfe0ab1e576b4003b0b84dffe0b6"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -134,6 +134,17 @@ def reviewed_candidates(entries, origin, link, review):
         return [e for e in entries if norm(e["title"]).removeprefix("〜") == label.strip().removeprefix("〜")]
     if via == "reading":
         return [e for e in entries if norm(e["reading"]) == label]
+    if via in ("formation", "reciprocalTitle"):
+        # The review pins the publisher's full title for this position only.
+        hits = [e for e in entries if e["title"] == review["title"]]
+        if via == "formation" or "formation" in review:
+            hits = [e for e in hits if review["formation"] in e["formations"]]
+        if via == "reciprocalTitle":
+            hits = [e for e in hits if origin["category"] and e["category"] == origin["category"] and any(
+                back["kind"] == link["kind"] and back["resolution"] == "unique-label"
+                and norm(back["label"]) == norm(origin["title"])
+                and back["targetReferenceID"] == origin["referenceID"] for back in e["relationships"])]
+        return hits if len(hits) == 1 else []
     if via == "alternativeForm":
         # The source also cites the expanded form at another position.
         if not any(other["kind"] == link["kind"] and other["targetReferenceID"] in review["targets"]

@@ -132,6 +132,30 @@ class NinjalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_reviews([e, b], reviews)
 
+    def test_pinned_title_requires_a_unique_supported_sense(self):
+        def check(*, via="reciprocalTitle", category="x", title="～が最後", formation="Vたが最後",
+                  back="～たら最後", kind="similar", duplicate=False):
+            a = dict(self.entry, title="～たら最後", category="x", relationships=[
+                dict(kind="similar", position=0, label="～たが最後")])
+            b = dict(self.entry, title=title, referenceID="b", category=category, formations=[formation],
+                     relationships=[dict(kind=kind, position=0, label=back)])
+            entries = [a, b]
+            if duplicate:
+                entries.append(dict(copy.deepcopy(b), referenceID="c"))
+            key = a["referenceID"] + "/similar/0"
+            review = dict(via=via, label="～たが最後", title="～が最後", formation="Vたが最後", targets=["b"])
+            resolve_links(entries)
+            apply_reviews(entries, dict(sourceID="ninjal", archiveSHA256=ARCHIVE, reviewedAt="2026-12-12",
+                                        targets={}, forms={key: review}))
+            return a["relationships"][0]
+
+        self.assertEqual(check()["targetReferenceID"], "b")
+        self.assertEqual(check(via="formation", back="〜丁")["targetReferenceID"], "b")
+        for changes in (dict(category="y"), dict(back="〜丁"), dict(kind="contrasting"), dict(title="〜丁"),
+                        dict(formation="Vる"), dict(duplicate=True), dict(via="formation", formation="Vる")):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                check(**changes)
+
     def test_member_sense_and_rule_have_to_agree(self):
         e = self.entry
         ref = {k: e[k] for k in ("title", "member", "memberSHA256", "sense")}
