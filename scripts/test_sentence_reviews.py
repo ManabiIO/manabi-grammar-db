@@ -1,0 +1,70 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+import audit_sentence_reviews as audit
+import kyoto_examples as ky
+
+
+class SentenceReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+
+    def test_source_and_pair_specific_review_holds(self):
+        src = "wikipedia-kyoto-ja"
+        holds = {(src, audit.sha("A"), "-"): "wiki-risk/1",
+                 (src, audit.sha("A"), audit.sha("B")): "pairs/2"}
+        example = {"sentence": "A", "translations": {"en": "B"}, "translationOrigin": "human",
+                   "provenance": {"provider": ky.PROVIDER, "translation": {}}}
+        examples = [example, {**example, "translations": {"en": "other"}},
+                    {**example, "provenance": {"provider": "Tatoeba", "translation": {}}},
+                    {**example, "translationOrigin": "ai"}, {**example, "provenance": {"provider": "Yahoo VFD"}}]
+        result = audit.review_matches([("ja", "A", 1, {"ruleID": "r", "exampleSentences": examples})], holds)
+        self.assertEqual(result["japanesePlacements"], 5)
+        self.assertEqual(result["publishedPairs"], 3)
+        self.assertEqual([(h["exampleIndex"], h["scope"]) for h in result["holds"]],
+                         [(0, "japanese"), (0, "pair"), (1, "japanese"), (3, "japanese")])
+
+    def test_pins_before_reading_evidence(self):
+        path = self.root / "bad"
+        path.write_bytes(b"unexpected")
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            audit.load_holds(path)
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            audit.verify_release([], path)
+
+    def test_normalized_kyoto_requires_same_occurrence_and_human_credit(self):
+        article = dict(member="CLT/CLT00001.xml", pageID="1", title="x", dump="y", sha256="b" * 64,
+                       copyright="Creative Commons Attribution-Share-Alike License 3.0", primaryTranslatorID="z")
+        example = ky.pair(article, "1", "A", "B")
+        rows = [("ja", "A", 1, {"ruleID": "r", "exampleSentences": [example, example]})]
+        p = example["provenance"]
+        loc = p["sentenceDB"]
+        work = dict(id="w", source_id="wikipedia-kyoto-ja", snapshot_id=ky.SNAPSHOT,
+                    source_text_hash=article["sha256"], native_id=article["member"], title="x",
+                    revision={"id": "2.01:y"}, license=ky.LICENSE, tags=["kyoto:primary-translator:z"],
+                    url=p["original"]["url"], attribution={"text": p["attribution"], "url": p["historyURL"]})
+        occurrence = dict(id=loc["occurrenceID"], work_id="w", sentence_id="s", native_id="1",
+                          tags=["translation:final-checked"], content_flags=[])
+        sentence = dict(id="s", text="A", language="ja", text_sha256=audit.sha("A"))
+        translation = dict(id=loc["translationID"], occurrence_id=occurrence["id"], sentence_id="s",
+                           native_id="1:check:1", text="B", language="en", text_sha256=audit.sha("B"),
+                           attribution={"text": ky.NOTICE, "url": ky.HOME}, source_url=ky.HOME,
+                           generation={"kind": "human", "agent": "NICT"}, alignment="human", license=ky.LICENSE)
+        for index, updates in enumerate([{}, {"occurrence_id": "wrong"}, {"sentence_id": "wrong"},
+                                         {"generation": {"kind": "machine"}}, {"attribution": {}}, {"id": "other"}]):
+            path = self.root / f"{index}.zip"
+            with ZipFile(path, "x") as archive:
+                for table, row in [("works", work), ("sentences", sentence), ("occurrences", occurrence),
+                                   ("translations", {**translation, **updates})]:
+                    archive.writestr(table + ".jsonl", json.dumps(row))
+            with patch.object(audit, "RELEASE_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()):
+                if updates:
+                    with self.assertRaisesRegex(ValueError, "Kyoto"):
+                        audit.verify_release(rows, path)
+                else:
+                    self.assertEqual(audit.verify_release(rows, path), 2)
