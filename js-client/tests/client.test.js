@@ -59,6 +59,27 @@ describe('ManabiGrammarDbClient', () => {
     expect(client.getByRuleID("grammar.ja.ga.subject' OR 1=1 --")).toBeNull();
   });
 
+  it('pairs the cited catalog entry with its source and checks the complete rule binding', () => {
+    const ruleID = 'grammar.ja.ga.subject';
+    const source = {
+      id: 'takoboto', attribution: 'JGram contributors', licenseID: 'CC-BY-SA-2.0',
+      licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
+      release: { assets: { 'grammar.sqlite': 'a'.repeat(64) } }
+    };
+    const entry = {
+      ruleID, ruleVersion: 5, entryID: 754, referenceID: 'takoboto:754',
+      sourceURL: 'https://takoboto.jp/bunpo/754/'
+    };
+    const catalog = { schemaVersion: 1, source, entries: [entry] };
+    expect(client.getSourceEntry(ruleID, catalog)).toEqual({ source, entry });
+    expect(client.getSourceEntry('grammar.ja.ha.topic', catalog)).toBeNull();
+    for (const entries of [[entry, entry], [{ ...entry, ruleVersion: 4 }],
+        [{ ...entry, entryID: 753, referenceID: 'takoboto:753' }]]) {
+      expect(() => client.getSourceEntry(ruleID, { ...catalog, entries })).toThrow('binding');
+    }
+    expect(() => client.getSourceEntry(ruleID, { ...catalog, source: {} })).toThrow('unattributed');
+  });
+
   it('search filters results', () => {
     const onlyGa = client.search((row) => row.headword === 'が');
     expect(onlyGa).toHaveLength(1);

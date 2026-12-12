@@ -91,6 +91,29 @@ export class ManabiGrammarDbClient {
         } finally { stmt.finalize(); }
     }
 
+    // A caller supplies the separately distributed catalog from a trusted build.
+    getSourceEntry(ruleID, catalog) {
+        const row = this.getByRuleID(ruleID);
+        if (!row) return null;
+        const source = catalog?.source;
+        if (catalog?.schemaVersion !== 1 || !Array.isArray(catalog.entries) ||
+            source?.id !== 'takoboto' || source.licenseID !== 'CC-BY-SA-2.0' ||
+            source.licenseURL !== 'https://creativecommons.org/licenses/by-sa/2.0/' ||
+            !source.attribution || !source.release?.assets?.['grammar.sqlite']) {
+            throw new Error('Invalid or unattributed grammar source catalog');
+        }
+        const matches = catalog.entries.filter(entry => entry.ruleID === ruleID);
+        if (!matches.length) return null;
+        const [entry] = matches;
+        const bound = row.data.referenceBindings?.some(binding =>
+            binding.ruleVersion === entry.ruleVersion && binding.references.includes(entry.referenceID));
+        if (matches.length !== 1 || entry.ruleVersion !== row.data.ruleVersion ||
+            entry.referenceID !== 'takoboto:' + entry.entryID || !bound || !entry.sourceURL) {
+            throw new Error('Ambiguous or stale grammar source binding');
+        }
+        return { source, entry };
+    }
+
     getRelatedEntries(ruleID) {
         if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
         let stmt;

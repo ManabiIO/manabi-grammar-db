@@ -34,6 +34,7 @@ If you already have the SQLite file loaded as a `Uint8Array`, call `ManabiGramma
 - `all(): Array<Row>` – return every grammar row. `Row` includes `targetLanguage`, `headword`, `variant`, and parsed JSON `data`.
 - `get(targetLanguage: string, headword: string, variant = 1): Row | null` – fetch a single row.
 - `getByRuleID(ruleID: string): Row | null` – resolve a grammar match's explanation by stable identity. Uses a bound indexed query; rejects ambiguous IDs in older catalogs. Use the same catalog snapshot as the matcher and verify `data.ruleVersion`.
+- `getSourceEntry(ruleID, catalog)` returns `{source, entry}` for a separately built JGram JSON catalog or `null` if absent. It rejects ambiguous or stale rule bindings and missing source credit. Supply a trusted build and verify file integrity before parsing it. Keep the source attribution, license, entry link, contributor credits and modification notice with any displayed text.
 - `getRelatedEntries(ruleID: string): RelationshipGraph | RelationshipTarget[]` – get the directed JGram targets for a rule. Targets are deduplicated by source reference ID and retain their original relationship positions. The result carries source attribution, license, entry link, archive tag, commit, and pinned archive SHA-256. Snapshots that predate the relationship table or have no targets return an empty array.
 - `search(predicate: (row) => boolean): Array<Row>` – filter rows using a callback.
 - `close(): void` – dispose of the connection and its WASM database buffer; repeated calls are safe. Queries after close throw.
