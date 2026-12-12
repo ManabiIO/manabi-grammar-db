@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 
 import { ManabiGrammarDbClient } from '../dist/index.js';
 import { readFile } from 'node:fs/promises';
+import { Buffer } from 'node:buffer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -104,11 +105,12 @@ describe('official SQLite WASM database lifecycle', () => {
         const padded = new Uint8Array(bytes.length + 32);
         padded.set(bytes, 16);
         const view = padded.subarray(16, 16 + bytes.length);
-        const snapshot = view.slice();
+        const snapshot = padded.slice();
         const db = await ManabiGrammarDbClient.fromUint8Array(view);
         try {
             expect(db.get('ja', 'が', 1)?.headword).toBe('が');
-            expect(view).toEqual(snapshot);
+            // Native byte comparison covers the database and both padding regions.
+            expect(Buffer.compare(padded, snapshot)).toBe(0);
             expect(db.get('ja', "が' OR 1=1 --", 1)).toBeNull();
             expect(db.get('ja', 'が', 99)).toBeNull();
         } finally {
