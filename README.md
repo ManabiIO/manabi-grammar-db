@@ -79,6 +79,16 @@ mise exec -- python scripts/build_jlse_catalog.py --cache .cache/jlse --output /
 
 The builder uses the Stack Exchange API and supports `--offline` after the first download. The reviewed [answer by naruto](https://japanese.stackexchange.com/a/103714) compares と見られる and と思われる. The builder verifies the answer, author, revision, license and complete HTML digest before selecting the first plain paragraph. Use `getStackExchangeAnswers(ruleID, catalog)` and display the author with profile, answer and revision links, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the source modification notice.
 
+### Cross-checking the client and source catalogs
+
+After building the JS client, SQLite database and five external catalogs from the same checkout, run the following command from the repository root.
+
+```sh
+node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json
+```
+
+This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It checks each variant for a guide outside Takoboto, counts direct historical captures and rejects dangling NINJAL comparison targets. It does not test live HTTP availability.
+
 ## Examples and translations
 
 We use existing Japanese examples from Manabi Sentence DB. Check each sentence and its English translation against the intended sense. When several providers supply a suitable example, the human translation comes first.

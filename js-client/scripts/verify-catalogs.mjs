@@ -1,0 +1,71 @@
+// Exercise the packaged API against real, separately generated source catalogs.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { ManabiGrammarDbClient } from '../dist/index.js';
+
+const paths = process.argv.slice(2);
+assert.equal(paths.length, 5, 'Expected JGram, history, Wiktionary, NINJAL and Stack Exchange JSON paths');
+const read = path => JSON.parse(readFileSync(path, 'utf8'));
+const [jgram, history, wiki, ninjal, answers] = paths.map(read);
+const registry = read(new URL('../../dist/reference-registry.json', import.meta.url));
+const refs = new Map(registry.references.map(r => [r.id, r]));
+const rules = Map.groupBy(registry.bindings, b => b.ruleID);
+const counts = { rules: 0, guides: 0, placements: 0, directCaptures: 0, comparisons: 0 };
+const uniqueLinks = new Set();
+
+const senses = new Map(ninjal.entries.map(e => [e.referenceID, e]));
+assert.equal(senses.size, ninjal.entries.length, 'Duplicate NINJAL sense');
+for (const entry of senses.values()) {
+    for (const link of entry.relationships) {
+        assert.ok(['similar', 'contrasting'].includes(link.kind) && link.label.trim(), entry.referenceID);
+        assert.ok(link.targetReferenceID === null || senses.has(link.targetReferenceID),
+            'Dangling NINJAL target for ' + entry.referenceID);
+        counts.comparisons++;
+    }
+}
+
+const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
+try {
+    for (const { data } of client.all()) {
+        const { ruleID, ruleVersion } = data;
+        const bindings = rules.get(ruleID);
+        assert.ok(bindings?.length && bindings.every(b => b.references.length && b.ruleVersion === ruleVersion),
+            'Missing or stale binding for ' + ruleID);
+        const expected = bindings.map(({ ruleID: _, ...binding }) => binding);
+        assert.deepEqual(data.referenceBindings, expected, 'Registry and database disagree for ' + ruleID);
+        const guides = Object.values(data.info).flatMap(info => info.Guides ?? []).map(g => new URL(g.url));
+        assert.ok(guides.some(u => u.protocol === 'https:' && !/(^|\.)takoboto\.jp$/.test(u.hostname)),
+            'Missing independent guide for ' + ruleID);
+        counts.guides += guides.length;
+        for (const url of guides) uniqueLinks.add(url.href);
+        const results = [
+            client.getSourceEntry(ruleID, jgram),
+            ...client.getWiktionaryDefinitions(ruleID, wiki),
+            ...client.getNinjalSenses(ruleID, ninjal),
+            ...client.getStackExchangeAnswers(ruleID, answers),
+        ].filter(Boolean);
+        assert.deepEqual(results.map(r => r.entry.referenceID).sort(), bindings.flatMap(b => b.references).sort(), ruleID);
+        for (const { source, entry } of results) {
+            const ref = refs.get(entry.referenceID);
+            assert.equal(source.id, ref.sourceID, entry.referenceID);
+            const fields = {
+                takoboto: ['entryID', 'title'],
+                wiktionary: ['pageTitle', 'pageID', 'revision', 'wikitextSHA256', 'selector'],
+                ninjal: ['member', 'memberSHA256', 'sense', 'title'],
+                jlse: ['answerID', 'revisionNumber', 'revisionGUID', 'bodySHA256', 'author', 'authorID', 'selector'],
+            }[source.id];
+            for (const key of fields) assert.deepEqual(entry[key], ref[key], entry.referenceID + ' ' + key);
+        }
+        counts.directCaptures += client.getJGramHistory(ruleID, history).filter(h => h.direct).length;
+        counts.placements += results.length;
+        counts.rules++;
+    }
+    assert.equal(counts.rules, rules.size, 'Unresolved registry rules');
+    assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + answers.entries.length +
+        ninjal.entries.reduce((n, e) => n + e.bindings.length, 0), 'Unexpected unbound placements');
+    assert.equal(counts.directCaptures, history.captures.filter(c => c.currentBinding).length, 'Unresolved JGram captures');
+    console.log(JSON.stringify({ ...counts, uniqueGuideURLs: uniqueLinks.size }));
+} finally {
+    client.close();
+}
