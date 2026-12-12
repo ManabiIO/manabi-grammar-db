@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
 from kyoto_examples import credits, verify_kyoto
 from content import ROOT, collect_rows, example_digest, validate_source_content
@@ -17,16 +18,6 @@ SOURCE_ID = "tatoeba-ja"
 LICENSE_ID = "CC-BY-2.0-FR"
 LICENSE_URL = "https://creativecommons.org/licenses/by/2.0/fr/"
 LICENSE = {"id": LICENSE_ID, "url": LICENSE_URL}
-
-
-def verified_bytes(build, member, expected_sha256):
-    path = (build / member).resolve(strict=True)
-    if not path.is_relative_to(build) or not path.is_file():
-        raise ValueError(f"{member}: expected a regular file inside the Sentence DB build")
-    data = path.read_bytes()
-    if hashlib.sha256(data).hexdigest() != expected_sha256:
-        raise ValueError(f"{member}: Sentence DB SHA-256 mismatch")
-    return data
 
 
 def read_catalog(build):
@@ -162,11 +153,7 @@ def verify_sentence_db(build, root=ROOT, *, rows=None):
     snapshot_id, shards = read_catalog(build)
     pairs = cited_pairs(collect_rows(root) if rows is None else rows, snapshot_id, shards)
     for shard, citations in sorted(pairs.items()):
-        spec = shards[shard]
-        contents = verified_bytes(build, shard, spec["sha256"])
-        lines = contents.removesuffix(b"\n").split(b"\n")
-        if len(lines) != spec["documents"]:
-            raise ValueError(f"{shard}: document count disagrees with the pinned catalog")
+        lines = document_lines(build, shard, shards[shard])
         for line, context, example in citations:
             verify_pair(json.loads(lines[line - 1]), example, snapshot_id, f"{context} ({shard}:{line})")
     return {"snapshotID": snapshot_id, "pairs": sum(map(len, pairs.values())), "shards": len(pairs)}

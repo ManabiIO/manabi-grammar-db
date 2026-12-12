@@ -7,7 +7,8 @@ import re
 
 import yaml
 
-from verify_sentence_db import LICENSE_URL, cited_pairs, read_catalog, verified_bytes, verify_pair
+from sentence_shards import document_lines
+from verify_sentence_db import LICENSE_URL, cited_pairs, read_catalog, verify_pair
 
 
 def citation(row, credit, language):
@@ -53,9 +54,7 @@ def select(build, keys):
         by_shard[shard].append(key)
     selected = {}
     for shard, requests in by_shard.items():
-        lines = verified_bytes(build, shard, shards[shard]["sha256"]).removesuffix(b"\n").split(b"\n")
-        if len(lines) != shards[shard]["documents"]:
-            raise ValueError(f"Incorrect document count for {shard}")
+        lines = document_lines(build, shard, shards[shard])
         for key in requests:
             _, line, ja, en = key
             document = json.loads(lines[line - 1])
