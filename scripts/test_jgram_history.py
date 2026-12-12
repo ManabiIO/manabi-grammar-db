@@ -234,7 +234,8 @@ class JGramHistoryTests(unittest.TestCase):
     def test_rejects_unrelated_replay_and_dropped_or_unsafe_notes(self):
         for statement in ["UPDATE archive_entries SET archive_url='https://example.org/'",
                           "DELETE FROM archive_notes", "UPDATE archive_notes SET body_text='<b>'",
-                          "UPDATE archive_notes SET credits_raw=NULL",
+                          "UPDATE archive_notes SET credits_raw=NULL", "UPDATE archive_notes SET credits_raw=' '",
+                          "UPDATE archive_notes SET credits_raw='bad�'",
                           "UPDATE archive_relationships SET position=1"]:
             with self.subTest(statement=statement):
                 self.db.execute("SAVEPOINT original")
