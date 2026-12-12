@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1636
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: 引退したとはいえ、政治的発言力は保っていた。
+  translations:
+    en: Although she retired, her political influence was still there.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03387
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '33'
+      url: https://ja.wikipedia.org/w/index.php?curid=454080
+      publishedText: 引退したとはいえ、政治的発言力は保っていた。
+      publishedTextSHA256: fff9864027771337a7fe02a969efb374e0064165a236820e63239a965b435522
+    translation:
+      language: en
+      sentenceID: '33'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Although she retired, her political influence was still there.
+      publishedTextSHA256: 176076c60850c65205571af8fdb6492d2105a7f7aac587133ec4f934101a122c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03387.xml
+      sha256: 3f23e4d16fd9fc763bf111286e1574ae5ddc05773ea5465c6af488039d28b419
+      title: 姉小路
+      pageID: '454080'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HL_1414
+      copyright: copyright (c) 2010 DCyokohama(id:26779), M-sho-gun(id:88956), Nnh(id:474), Bacchus and Amethyst(id:23716), Hat2867(id:67840), 松茸(id:27535), ContainPod(id:79876), Kotoito(id:21045), 飲んでも飲まれるな(id:120588), Sorrysorry(id:102591), Shelling ford 221b(id:35237), MDR-SK(id:192066), Charlotte1125(id:85323), ゐ(id:795), GURAX(id:107578), Ashtray(id:93661), こぶまき(id:38278), Y-take(id:132371), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=454080&action=history
+    attribution: 'copyright (c) 2010 DCyokohama(id:26779), M-sho-gun(id:88956), Nnh(id:474), Bacchus and Amethyst(id:23716), Hat2867(id:67840), 松茸(id:27535), ContainPod(id:79876), Kotoito(id:21045), 飲んでも飲まれるな(id:120588), Sorrysorry(id:102591), Shelling ford 221b(id:35237), MDR-SK(id:192066), Charlotte1125(id:85323), ゐ(id:795), GURAX(id:107578), Ashtray(id:93661), こぶまき(id:38278), Y-take(id:132371), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_cba47e38b40c506af66e0e2772ed1f15
+      translationID: tr_75fe86a895fe13643d9b02e2d1ce1746

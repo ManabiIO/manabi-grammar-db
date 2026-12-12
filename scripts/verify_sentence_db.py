@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from talpco_examples import verify_talpco
-from kyoto_examples import verify_kyoto
+from kyoto_examples import credits, verify_kyoto
 from content import ROOT, collect_rows, example_digest, validate_source_content
 
 
@@ -178,7 +178,9 @@ def main():
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
-    parser.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--print-kyoto-credits", action="store_true", help="emit the verified Kyoto attribution page")
+    output.add_argument("--print-lock", action="store_true", help="print just the verified example digest for offline builds")
     args = parser.parse_args()
     try:
         rows = validate_source_content(collect_rows(ROOT))
@@ -189,6 +191,9 @@ def main():
         kyoto_count = verify_kyoto(rows, kyoto)
     except (OSError, ValueError) as error:
         parser.error(str(error))
+    if args.print_kyoto_credits:
+        print(credits(rows), end="")
+        return
     if args.print_lock:
         print(example_digest(rows))
         return

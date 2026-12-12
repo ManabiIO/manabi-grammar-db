@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1613
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: さらに江戸時代後期に入ると、ただでさえ藩財政が厳しい中で文政13年（1830年）には火事により柳本屋敷が全焼する。
+  translations:
+    en: In the latter half of the Edo period, the Yanagimoto estate was burned down by fire in 1830, complicating the harsh financial situation further.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01275
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=311240
+      publishedText: さらに江戸時代後期に入ると、ただでさえ藩財政が厳しい中で文政13年（1830年）には火事により柳本屋敷が全焼する。
+      publishedTextSHA256: 1528e961d2f97aa419889c0c40ddea520de7ad9e624302c785d66d4e162282f5
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In the latter half of the Edo period, the Yanagimoto estate was burned down by fire in 1830, complicating the harsh financial situation further.
+      publishedTextSHA256: ad50bb3f6c487938c7bfa703f938235da968102f59f9660df11bb475c86af933
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01275.xml
+      sha256: c19bfeba76c8e0e49efb2911e6556369ead5c773e6ddf821f6240ec9ab4da222
+      title: 柳本藩
+      pageID: '311240'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NK_5718
+      copyright: copyright (c) 2010 Carkuni(id:79281), Monado(id:53906), Reggaeman(id:6214), Whiz(id:15769), 水野白楓(id:22811), Point136(id:211299), Muhammad jp(id:89111), Yas(id:739), Akimoto(id:6951), Roga246(id:53246), シェーラ(id:17988), 地理さん(id:106627), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=311240&action=history
+    attribution: 'copyright (c) 2010 Carkuni(id:79281), Monado(id:53906), Reggaeman(id:6214), Whiz(id:15769), 水野白楓(id:22811), Point136(id:211299), Muhammad jp(id:89111), Yas(id:739), Akimoto(id:6951), Roga246(id:53246), シェーラ(id:17988), 地理さん(id:106627), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_42a7fced65c8c2a59114ab907ac50fc1
+      translationID: tr_458c1bd667656ac5e05a5c9001fa33bd

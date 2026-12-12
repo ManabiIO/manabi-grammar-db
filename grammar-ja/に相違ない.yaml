@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.420
 ruleVersion: 11
 examples: []
+exampleSentences:
+- sentence: いずれにせよ、平家の落人といわれる人々が相当数存在したことは事実に相違ない。
+  translations:
+    en: At any rate, there is no doubt that there were a considerable number of Heike no Ochudo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00432
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=1183776
+      publishedText: いずれにせよ、平家の落人といわれる人々が相当数存在したことは事実に相違ない。
+      publishedTextSHA256: 09b890b9d0b622a8ca290763b57dee2c69363cdc53ffd7debca4d1b4ef81f7b4
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: At any rate, there is no doubt that there were a considerable number of Heike no Ochudo.
+      publishedTextSHA256: 8483e249cb4301c49ed08e3e7b619cb1e8a2747e033c09d0c724bb19b35e2121
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00432.xml
+      sha256: 886b083c60f4eef3353d890dd59ca53ac8a3f8e115d20aa25c190a781c86c8c6
+      title: 平家の落人
+      pageID: '1183776'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 クレパスしんちゃん(id:241543), Tomzo(id:16777), Horlicks(id:62133), こたつ狼(id:27622), Nnh(id:474), 宗純(id:232846), Myaataro(id:57164), Extrahitz(id:26245), Im224(id:57113), S2-333(id:208809), Su-no-G(id:52744), Jugger90(id:17088), 汲平(id:18186), スミス16号(id:189050), Ｋｓ(id:15319), Volfgang(id:98768), SK(id:64397), ととりん(id:31982), Tanabota(id:41684), 松茸(id:27535), Gakukann32(id:157717), 水野白楓(id:22811), Web.dweller(id:153933), Hrs885(id:104160), 龍伯(id:100705), Rusk(id:9895), 竃馬(id:102733), Gunboytaka(id:245263), Ikedat76(id:34218), 海衛士(id:19229), 廬舎那憂(id:168188), 伊勢志摩日和(id:248888), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1183776&action=history
+    attribution: 'copyright (c) 2010 クレパスしんちゃん(id:241543), Tomzo(id:16777), Horlicks(id:62133), こたつ狼(id:27622), Nnh(id:474), 宗純(id:232846), Myaataro(id:57164), Extrahitz(id:26245), Im224(id:57113), S2-333(id:208809), Su-no-G(id:52744), Jugger90(id:17088), 汲平(id:18186), スミス16号(id:189050), Ｋｓ(id:15319), Volfgang(id:98768), SK(id:64397), ととりん(id:31982), Tanabota(id:41684), 松茸(id:27535), Gakukann32(id:157717), 水野白楓(id:22811), Web.dweller(id:153933), Hrs885(id:104160), 龍伯(id:100705), Rusk(id:9895), 竃馬(id:102733), Gunboytaka(id:245263), Ikedat76(id:34218), 海衛士(id:19229), 廬舎那憂(id:168188), 伊勢志摩日和(id:248888), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_647c0b40b7ea39494d24b20e1bb42e9d
+      translationID: tr_cb76de2fabfc9d4f3d61b3d49e3eb8fa

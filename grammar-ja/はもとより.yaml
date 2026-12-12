@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.152
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: これらは子供はもとより、童心に帰った大人・青年らの関心も集める。
+  translations:
+    en: These stalls attract not only children but also adults and youths who feel like kids.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00303
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '38'
+      url: https://ja.wikipedia.org/w/index.php?curid=17637
+      publishedText: これらは子供はもとより、童心に帰った大人・青年らの関心も集める。
+      publishedTextSHA256: 19111703ee87abc8164be5548d77148bf89b8d36856f4f801d3370447105f489
+    translation:
+      language: en
+      sentenceID: '38'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: These stalls attract not only children but also adults and youths who feel like kids.
+      publishedTextSHA256: cc70b699ad6654c776085f491eadec1ced9774226a730534a01655fe6956b9c4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00303.xml
+      sha256: d3be384b83512264d6205ea23bb2a4dfc172eb85bacf29f3134445783e6e8823
+      title: 縁日
+      pageID: '17637'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 Takoradee(id:82103), ととりん(id:31982), Nnh(id:474), Hiyotada(id:50494), Kstigarbha(id:13376), Urania(id:7213), Ribbon(id:172), くっちゃめ(id:86793), Etorofu island(id:180956), Yas(id:739), Dusk00(id:48236), 宮本すぐる(id:40080), 銀太(id:293504), Zz2(id:30288), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=17637&action=history
+    attribution: 'copyright (c) 2010 Takoradee(id:82103), ととりん(id:31982), Nnh(id:474), Hiyotada(id:50494), Kstigarbha(id:13376), Urania(id:7213), Ribbon(id:172), くっちゃめ(id:86793), Etorofu island(id:180956), Yas(id:739), Dusk00(id:48236), 宮本すぐる(id:40080), 銀太(id:293504), Zz2(id:30288), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e86e46f6ec394add0bd987280dd94a44
+      translationID: tr_08e1ed480d0e9597e06f45fca0d42b9f

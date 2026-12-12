@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.502
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 名前からして、任那出身の女性と考えられる。
+  translations:
+    en: From her name, she was thought to have come from Mimana.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00750
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=1604782
+      publishedText: 名前からして、任那出身の女性と考えられる。
+      publishedTextSHA256: a2aee105af6212b30c416a317bbe3488833c3f78919d0ad0e661b5a9c618ccda
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: From her name, she was thought to have come from Mimana.
+      publishedTextSHA256: 881ad7160377d1501088d6c4f47e0e265e2a17c415de0e18e7c6403225150fa6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00750.xml
+      sha256: a9113386b1ddad9475e3a2c726dad5305a8ac930f8a196b215780821a8dd85ae
+      title: 御間城姫
+      pageID: '1604782'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TA_6414
+      copyright: copyright (c) 2010 Championship2006(id:38664), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1604782&action=history
+    attribution: 'copyright (c) 2010 Championship2006(id:38664), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b556dc60216a67448acab1579c8b2313
+      translationID: tr_97c8fc739ffb634798d9f9a4c7bf919c

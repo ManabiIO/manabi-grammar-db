@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.959
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: この官僚的合理主義に基づいた神社合祀政策は、必ずしも氏子崇敬者の意に即して行なわれなかった。
+  translations:
+    en: This shrine merger policy based on bureaucratic pragmatism did not necessarily reflect the will of shrine parishioners and worshippers.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00148
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '28'
+      url: https://ja.wikipedia.org/w/index.php?curid=196646
+      publishedText: この官僚的合理主義に基づいた神社合祀政策は、必ずしも氏子崇敬者の意に即して行なわれなかった。
+      publishedTextSHA256: 6fd15bd5ba3c7a1fb4cb659068fd6a47563db818ae2628a10c5c6442bb573340
+    translation:
+      language: en
+      sentenceID: '28'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This shrine merger policy based on bureaucratic pragmatism did not necessarily reflect the will of shrine parishioners and worshippers.
+      publishedTextSHA256: 3df7187f723524d30f5b854bb97d47c089f598a3c573f5fdbdbe3648161786d5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00148.xml
+      sha256: aadb2a19d0c94fa71158fc9a0444d95c756dd7c4c168884c2ae3ec1179940424
+      title: 神社合祀
+      pageID: '196646'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SK_2072
+      copyright: copyright (c) 2010 Shimoxx(id:9332), 月下薄氷(id:47743), Nnh(id:474), Kokokugoji(id:93628), ウミユスリカ(id:9504), 経済準学士(id:22656), Stanislaus(id:1806), Complex01(id:10454), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=196646&action=history
+    attribution: 'copyright (c) 2010 Shimoxx(id:9332), 月下薄氷(id:47743), Nnh(id:474), Kokokugoji(id:93628), ウミユスリカ(id:9504), 経済準学士(id:22656), Stanislaus(id:1806), Complex01(id:10454), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5c7719f2c37c3551bd4762796aa788af
+      translationID: tr_9d61308aaaa8d9d113ad2419f4f8c4cb

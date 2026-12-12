@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1703
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: そのため、辺境ともなるととてつもない遠い地への兵役となっていた。
+  translations:
+    en: Therefore, military service at the frontier meant having to go to a place that was extremely far away.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00647
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=55440
+      publishedText: そのため、辺境ともなるととてつもない遠い地への兵役となっていた。
+      publishedTextSHA256: 7ee89147da4f9af01f9a135015bf13466b9a6dbe12fde26ccecad5e35bbe60ff
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Therefore, military service at the frontier meant having to go to a place that was extremely far away.
+      publishedTextSHA256: 2f3e6319e5536636b7f9bc5c1b53624773c37344e5d3336ced7b37cd8f0d4968
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00647.xml
+      sha256: 36c4263df00a923d0955b633e08f8931809eecd6fa101cc11709b5d62c5810e4
+      title: 藩鎮
+      pageID: '55440'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 Kumoi(id:79799), AlleborgoBot(id:119729), Izayohi(id:13095), PANYNJ(id:38638), U3002(id:66126), Chi-Ham(id:143515), Kstigarbha(id:13376), 水野白楓(id:22811), Web.dweller(id:153933), 三圭(id:54383), Siyajkak(id:9402), Clarin(id:60278), LaaknorBot(id:220851), Uraios(id:72687), らりた(id:1327), VolkovBot(id:105371), SuisuiBot(id:10165), 海衛士(id:19229), R28Bot(id:177951), 伏儀(id:142093), Saaki(id:43602), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=55440&action=history
+    attribution: 'copyright (c) 2010 Kumoi(id:79799), AlleborgoBot(id:119729), Izayohi(id:13095), PANYNJ(id:38638), U3002(id:66126), Chi-Ham(id:143515), Kstigarbha(id:13376), 水野白楓(id:22811), Web.dweller(id:153933), 三圭(id:54383), Siyajkak(id:9402), Clarin(id:60278), LaaknorBot(id:220851), Uraios(id:72687), らりた(id:1327), VolkovBot(id:105371), SuisuiBot(id:10165), 海衛士(id:19229), R28Bot(id:177951), 伏儀(id:142093), Saaki(id:43602), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0320debb0f55218369c22ebf15eff023
+      translationID: tr_017185f929e36d17922882d6787cd6f6

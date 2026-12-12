@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1735
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 金閣寺を主人公の養賢は、はるか室町時代から続き永劫に続くと思われながらも、実はいつ破壊されるとも限らない完璧で永遠で儚い美として捉えていた。
+  translations:
+    en: The main character Yoken regarded the Kinkaku-ji Temple as a flawless, eternal and frail beauty, which, in fact, would not be surprising to see destroyed at any time, even though it had existed since the Muromachi period and seemed likely to last forever.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00490
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '34'
+      url: https://ja.wikipedia.org/w/index.php?curid=497043
+      publishedText: 金閣寺を主人公の養賢は、はるか室町時代から続き永劫に続くと思われながらも、実はいつ破壊されるとも限らない完璧で永遠で儚い美として捉えていた。
+      publishedTextSHA256: 8bdac4033027a774fc679e7fc988cb06a48bdb1ee168976f7bc4f4eb7774118c
+    translation:
+      language: en
+      sentenceID: '34'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The main character Yoken regarded the Kinkaku-ji Temple as a flawless, eternal and frail beauty, which, in fact, would not be surprising to see destroyed at any time, even though it had existed since the Muromachi period and seemed likely to last forever.
+      publishedTextSHA256: e68111df518eabb49af19ae0654ee7e3d137c616e2f1b1acad5ecea8de434b61
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00490.xml
+      sha256: ff0976577100c63ef8635eec123f483d53d55f5ecd86ee0335605c15debab50b
+      title: 金閣寺 (小説)
+      pageID: '497043'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 Viralport(id:202179), 興味津々ノ助(id:29699), Juqipedia(id:188816), にの(id:35986), Si-take.(id:91094), PANYNJ(id:38638), なめこ汁(id:128895), 経済準学士(id:22656), 30rKs56MaE(id:11801), DOERAX(id:25212), TORYO(id:154227), Tiyoringo(id:70026), よもすがら(id:212112), はるひ(id:59079), 伊勢佐木町メランコリー(id:304952), Mooko(id:36162), Pstupin(id:56922), Point136(id:211299), Yas(id:739), OwataFuzisan(id:140941), Bankokuya(id:91191), GENMEI(id:31879), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=497043&action=history
+    attribution: 'copyright (c) 2010 Viralport(id:202179), 興味津々ノ助(id:29699), Juqipedia(id:188816), にの(id:35986), Si-take.(id:91094), PANYNJ(id:38638), なめこ汁(id:128895), 経済準学士(id:22656), 30rKs56MaE(id:11801), DOERAX(id:25212), TORYO(id:154227), Tiyoringo(id:70026), よもすがら(id:212112), はるひ(id:59079), 伊勢佐木町メランコリー(id:304952), Mooko(id:36162), Pstupin(id:56922), Point136(id:211299), Yas(id:739), OwataFuzisan(id:140941), Bankokuya(id:91191), GENMEI(id:31879), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dd6720b88840e5b9589ae76dae452861
+      translationID: tr_baa7bcf2a782daa5f683d316a285d5ce

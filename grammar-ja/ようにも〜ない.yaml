@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1754
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: このため、公家の官位昇進が完全に停滞し仮に大臣を任命しようにもその要件を満たした公卿がいないという有様となっていった。
+  translations:
+    en: Consequently, advancement in official ranks among court nobles was hindered, and one could not find a court noble with a suitable official rank to serve as a minister when trying to appoint one.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00096
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '56'
+      url: https://ja.wikipedia.org/w/index.php?curid=783727
+      publishedText: このため、公家の官位昇進が完全に停滞し仮に大臣を任命しようにもその要件を満たした公卿がいないという有様となっていった。
+      publishedTextSHA256: a25b2269d4563e11793e3bbe91273d9b32373b6f25b59d67eddb48bf5799e419
+    translation:
+      language: en
+      sentenceID: '56'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Consequently, advancement in official ranks among court nobles was hindered, and one could not find a court noble with a suitable official rank to serve as a minister when trying to appoint one.
+      publishedTextSHA256: 38a765560f6491c288f78efd4a2a3dae44e98a86eccb29b956040b9f9a03c655
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00096.xml
+      sha256: 60ce211514e9b49cf3ad6ef1b5e3e39b6846f7b6c8f9543a5d1182a334bc5ef9
+      title: 関白相論
+      pageID: '783727'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 こぶまき(id:38278), わたあめひみつ(id:81640), 伏儀(id:142093), Kangoshiyouichi(id:100531), Law soma(id:45202), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=783727&action=history
+    attribution: 'copyright (c) 2010 こぶまき(id:38278), わたあめひみつ(id:81640), 伏儀(id:142093), Kangoshiyouichi(id:100531), Law soma(id:45202), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8ca4fd3b8b1a1d6c3617005da8da116b
+      translationID: tr_c8ff52c48842bbefc98c12d3f328fbd6

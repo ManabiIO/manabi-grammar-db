@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.508
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 製造に際しては、過程で真水に触れてはならない。
+  translations:
+    en: During manufacture, the roe must not come into contact with fresh water.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00297
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=16840
+      publishedText: 製造に際しては、過程で真水に触れてはならない。
+      publishedTextSHA256: 25e2d659b30ac19fae86b7574103251e45a3e4292a7219d49d4014bfccc7caee
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: During manufacture, the roe must not come into contact with fresh water.
+      publishedTextSHA256: d3b98be49e17b9af35229c9da60263067629c1765562c5492203077c0defac30
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00297.xml
+      sha256: ec363c3cc935722586faf6876dd1110c4ccd5b2e494c4386c25239918b28dfb5
+      title: イクラ
+      pageID: '16840'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: DO_4215
+      copyright: copyright (c) 2010 Takoradee(id:82103), Sheynhertz-Unbayg(id:15456), Nnh(id:474), Eno(id:18745), 30rKs56MaE(id:11801), Polyester(id:9559), 0null0(id:582), Cprobot(id:97843), 月夜野ほたる(id:7183), Doloop(id:68233), Roger(id:9883), Kumatora(id:16941), ПРУСАКИН(id:23195), Kotoito(id:21045), Hykw-a4(id:14184), Rc21(id:5187), Johncapistrano(id:969), Bandalgom(id:31841), Dr jimmy(id:111486), Triglav(id:97297), OAS(id:30639), テッド(id:55759), マクガイア(id:33346), Tmonzenet(id:92869), Tekken(id:546), Inukawa(id:842), Ishida(id:7805), Rislimric(id:54531), またーり(id:136950), やすとし(id:63220), Corwin(id:973), Remington(id:98835), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=16840&action=history
+    attribution: 'copyright (c) 2010 Takoradee(id:82103), Sheynhertz-Unbayg(id:15456), Nnh(id:474), Eno(id:18745), 30rKs56MaE(id:11801), Polyester(id:9559), 0null0(id:582), Cprobot(id:97843), 月夜野ほたる(id:7183), Doloop(id:68233), Roger(id:9883), Kumatora(id:16941), ПРУСАКИН(id:23195), Kotoito(id:21045), Hykw-a4(id:14184), Rc21(id:5187), Johncapistrano(id:969), Bandalgom(id:31841), Dr jimmy(id:111486), Triglav(id:97297), OAS(id:30639), テッド(id:55759), マクガイア(id:33346), Tmonzenet(id:92869), Tekken(id:546), Inukawa(id:842), Ishida(id:7805), Rislimric(id:54531), またーり(id:136950), やすとし(id:63220), Corwin(id:973), Remington(id:98835), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a4e4d5064f240d683292cde0013ad081
+      translationID: tr_75f5da29e20b937bf48c85eaa2b919d7

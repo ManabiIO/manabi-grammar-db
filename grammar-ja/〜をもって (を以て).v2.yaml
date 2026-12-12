@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1757
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 代々兵学をもって藩に仕えた。
+  translations:
+    en: His family served the domain in the field of military science for generations.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02340
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=1534999
+      publishedText: 代々兵学をもって藩に仕えた。
+      publishedTextSHA256: 85984bef68e53c1646993f09f902645bd83958615cd15ed3ae720ab12a7d3aea
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: His family served the domain in the field of military science for generations.
+      publishedTextSHA256: 52b7b8df94ed18e50f0ebb0494b48070a801af7d8855b8edc52d797e7dc94db0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02340.xml
+      sha256: d53909f8c72cac42c270b2272f400b2b7c9ada8481f333a23ad8bd3f96f1d43e
+      title: 山本覚馬
+      pageID: '1534999'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KH_5229
+      copyright: copyright (c) 2010 Chobot(id:20846), Akinoniji(id:56111), Straysheep(id:42448), Innuendo(id:46280), 曾禰越後守(id:183605), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1534999&action=history
+    attribution: 'copyright (c) 2010 Chobot(id:20846), Akinoniji(id:56111), Straysheep(id:42448), Innuendo(id:46280), 曾禰越後守(id:183605), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fdd9946859e54fce4d01e9029522def1
+      translationID: tr_323637a7d3268fe7b63601d2b492aa15

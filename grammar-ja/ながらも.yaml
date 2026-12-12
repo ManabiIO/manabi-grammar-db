@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1377
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 幼いながらも大姫は義高を慕うようになる。
+  translations:
+    en: Young as she was, Ohime became attached to Yoshitaka.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00066
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '63'
+      url: https://ja.wikipedia.org/w/index.php?curid=40573
+      publishedText: 幼いながらも大姫は義高を慕うようになる。
+      publishedTextSHA256: bdf57523d59fe8be991f020102a3cdad4d6006e8ddae1ba3a0c6e37a599f58b9
+    translation:
+      language: en
+      sentenceID: '63'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Young as she was, Ohime became attached to Yoshitaka.
+      publishedTextSHA256: 27f36f0c144ed4f2a2695d0a4d5d9f476d038ce57947b12c5bd2b68da9a29a8e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00066.xml
+      sha256: a109c1427f00c5cdf49522f58196dcee57d5e086a96510e1372f590b167e0e2d
+      title: 北条政子
+      pageID: '40573'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MW_147
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Izayohi(id:13095), AlleborgoBot(id:119729), Lombroso(id:20212), Nnh(id:474), 経済準学士(id:22656), MIsogi(id:20599), Race(id:131322), 水野白楓(id:22811), Cprobot(id:97843), 伏文字(id:200975), Doskoi 8(id:1070), Sat.K(id:3751), 武蔵野武蔵(id:7343), 味っ子(id:17086), Andee(id:20421), Kamakura(id:472), 小者(id:172526), 呆庵入道(id:74721), Hatsune(id:26654), MDR-SK(id:192066), Tanuki Z(id:612), A6M4(id:14155), Boca samba(id:137526), 代言人(id:33675), 663highland(id:18755), トホホ川(id:50502), Bankokuya(id:91191), 金沢文鎮(id:10856), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=40573&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Izayohi(id:13095), AlleborgoBot(id:119729), Lombroso(id:20212), Nnh(id:474), 経済準学士(id:22656), MIsogi(id:20599), Race(id:131322), 水野白楓(id:22811), Cprobot(id:97843), 伏文字(id:200975), Doskoi 8(id:1070), Sat.K(id:3751), 武蔵野武蔵(id:7343), 味っ子(id:17086), Andee(id:20421), Kamakura(id:472), 小者(id:172526), 呆庵入道(id:74721), Hatsune(id:26654), MDR-SK(id:192066), Tanuki Z(id:612), A6M4(id:14155), Boca samba(id:137526), 代言人(id:33675), 663highland(id:18755), トホホ川(id:50502), Bankokuya(id:91191), 金沢文鎮(id:10856), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fe69d300894dc19ecc7269dbcd04a760
+      translationID: tr_cac96b45a518ae718f40107a5d38e66c

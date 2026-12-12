@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.480
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: その後、日本側は何かにつけてアメリカ側に料理を食べに行ったとされる。
+  translations:
+    en: It is said that, afterwards, the Japanese officials frequently returned to dine with the Americans.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01396
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '113'
+      url: https://ja.wikipedia.org/w/index.php?curid=490343
+      publishedText: その後、日本側は何かにつけてアメリカ側に料理を食べに行ったとされる。
+      publishedTextSHA256: 076677e43ed77df634e8e0494968b26ce2c27b2f7df1fff5520d47809073544a
+    translation:
+      language: en
+      sentenceID: '113'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is said that, afterwards, the Japanese officials frequently returned to dine with the Americans.
+      publishedTextSHA256: ce4cb801756d737bed358ec570205bc9c4e16365d217cba4955d8b358ea33227
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01396.xml
+      sha256: 509a6076d9bb8261b03e3971f1398faeddfd2b8f78982059d2bb837a88667b2d
+      title: 黒船来航
+      pageID: '490343'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TF_6709
+      copyright: copyright (c) 2010 Juiceapple(id:74893), Tommy6-bot(id:171289), Straysheep(id:42448), Ibuki-dai(id:216652), Nnh(id:474), Yasumi(id:44933), とっち(id:70461), 経済準学士(id:22656), MIsogi(id:20599), 天然ガス(id:98149), Tast(id:29478), PATMAN(id:145791), ＲＪＡＮＫＡ(id:118019), Anexus6(id:190046), Naigai(id:288953), Phiror(id:10119), Mikello(id:252352), Kurz(id:1601), Jinshu(id:88538), でここ(id:9565), 橄欖岩(id:24996), Nevylax(id:38464), Goki(id:7107), IwaimBot(id:190695), Mackacka(id:28230), ５１６(id:45205), KASAGI(id:24405), Izayohi(id:13095), ZUIKAKU(id:228131), Komatta(id:52309), 酢溜まり氷(id:65987), はじれす(id:90988), 地理さん(id:106627), Diogenesis(id:13947), Newport8865(id:71168), Koon16000(id:43615), まぬ(id:15285), 10cm(id:147838), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=490343&action=history
+    attribution: 'copyright (c) 2010 Juiceapple(id:74893), Tommy6-bot(id:171289), Straysheep(id:42448), Ibuki-dai(id:216652), Nnh(id:474), Yasumi(id:44933), とっち(id:70461), 経済準学士(id:22656), MIsogi(id:20599), 天然ガス(id:98149), Tast(id:29478), PATMAN(id:145791), ＲＪＡＮＫＡ(id:118019), Anexus6(id:190046), Naigai(id:288953), Phiror(id:10119), Mikello(id:252352), Kurz(id:1601), Jinshu(id:88538), でここ(id:9565), 橄欖岩(id:24996), Nevylax(id:38464), Goki(id:7107), IwaimBot(id:190695), Mackacka(id:28230), ５１６(id:45205), KASAGI(id:24405), Izayohi(id:13095), ZUIKAKU(id:228131), Komatta(id:52309), 酢溜まり氷(id:65987), はじれす(id:90988), 地理さん(id:106627), Diogenesis(id:13947), Newport8865(id:71168), Koon16000(id:43615), まぬ(id:15285), 10cm(id:147838), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_93ed69e55d8a3a381591ec2553a98313
+      translationID: tr_868c161b8c2f74d64a0a21b174579af8

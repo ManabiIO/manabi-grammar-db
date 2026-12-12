@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1602
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: なお、様々なバージョンが存在し、これが正しいというものではない。
+  translations:
+    en: There are other variations of this song, none of which is considered as the correct version.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00862
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1309816
+      publishedText: なお、様々なバージョンが存在し、これが正しいというものではない。
+      publishedTextSHA256: 611ae49779b2e795ba4aded31e06135e400b5fc28fe13987da4869a9f2f2045e
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: There are other variations of this song, none of which is considered as the correct version.
+      publishedTextSHA256: b28a561eb23937681e095a5ae134f7519da2a2ad92bd46d577ec5865d0938791
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00862.xml
+      sha256: b3b6229431e760034c2c5e81ce1ba43176eabdc59ebb8e67333314b1333c0736
+      title: 手鞠歌
+      pageID: '1309816'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: FD_3775
+      copyright: copyright (c) 2010 Doorurban(id:132333), ぎゅうひ(id:9206), Mobnoboka(id:35218), いろはにほへと(id:89648), 磯キリン(id:64770), 松茸(id:27535), FUBUKI(id:181308), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1309816&action=history
+    attribution: 'copyright (c) 2010 Doorurban(id:132333), ぎゅうひ(id:9206), Mobnoboka(id:35218), いろはにほへと(id:89648), 磯キリン(id:64770), 松茸(id:27535), FUBUKI(id:181308), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2c2376eb1df5449e48e1dcdf6ee167d4
+      translationID: tr_3c671f30b7086e8c842ed838c9afc1d8

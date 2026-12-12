@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1609
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: しかしこれは当事者資料としてやむを得ないことかもしれない。
+  translations:
+    en: These faults may be unavoidable because the book was written by a person concerned.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00581
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=110436
+      publishedText: しかしこれは当事者資料としてやむを得ないことかもしれない。
+      publishedTextSHA256: 507a889532a4bc4c493bd75df663cd948d3ef96b6615ebec573fd58902b8085f
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: These faults may be unavoidable because the book was written by a person concerned.
+      publishedTextSHA256: 2ab66b0011f2ef2dd026e80ece6d4bd6b46ec4c2052778076e4ce9e5296b72f0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00581.xml
+      sha256: 7b01bad2ff2d01106dbc8a34cc4d15fe5ddbe74f92252e7582c12f5c82ccfd7b
+      title: 蘭学事始
+      pageID: '110436'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SK_2072
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Higashi(id:8842), Lumi(id:101666), Straysheep(id:42448), 0null0(id:582), APP(id:117473), Sloop25(id:35005), Yanahan(id:2437), Inukawa(id:842), Adan(id:9884), 敷島健一(id:270317), Tanuki Z(id:612), Dr jimmy(id:111486), MCHC(id:208548), Korokoro(id:42329), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=110436&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Higashi(id:8842), Lumi(id:101666), Straysheep(id:42448), 0null0(id:582), APP(id:117473), Sloop25(id:35005), Yanahan(id:2437), Inukawa(id:842), Adan(id:9884), 敷島健一(id:270317), Tanuki Z(id:612), Dr jimmy(id:111486), MCHC(id:208548), Korokoro(id:42329), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_91d04ba6830a2881055a34b826849367
+      translationID: tr_9017e1f31dc5caab810a8a0f366750f5

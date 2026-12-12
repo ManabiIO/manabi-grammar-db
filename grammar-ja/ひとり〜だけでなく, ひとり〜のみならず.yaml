@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1341
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: この句は多くの人の目にとまるようになるとともに、ひとり国立国会図書館のみならず図書館一般の原理として理解されるようになった。
+  translations:
+    en: This phrase has been seen by many people and has become known as a principle not only of the NDL but also of libraries in general.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00006
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '49'
+      url: https://ja.wikipedia.org/w/index.php?curid=10937
+      publishedText: この句は多くの人の目にとまるようになるとともに、ひとり国立国会図書館のみならず図書館一般の原理として理解されるようになった。
+      publishedTextSHA256: f01e6cb7d2d35946d3796901cc1c9ace2a78b94ccc6a7067f333ceb15d01b412
+    translation:
+      language: en
+      sentenceID: '49'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This phrase has been seen by many people and has become known as a principle not only of the NDL but also of libraries in general.
+      publishedTextSHA256: 9a3775fb33eb4e98b3acdf5bb39926f52787ae0324555caaee2dd95ac7740716
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00006.xml
+      sha256: 9ac2559b346d5339df8b062d721c010a08fcc948fecec77f5f03602ba18a06f9
+      title: 国立国会図書館
+      pageID: '10937'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: AN_5659
+      copyright: copyright (c) 2010 Okura(id:23087), 経済準学士(id:22656), 0null0(id:582), Ideal(id:236), CommonsDelinker(id:84593), Charles's Wain(id:41263), Opponent(id:720), Zekkezeke(id:24857), 釣本直紀(id:85142), 新芽(id:50924), Sanctuary-jp(id:166066), 誤字鳥(id:48736), Fukumitu(id:113236), あなん(id:6904), Yas(id:739), Component(id:146478), Sumaru(id:20609), Kouko0515(id:100370), Kuga(id:33569), 翰林硯士(id:99377), BoB774(id:148281), 目白梅(id:141468), Oxhop(id:2551), Albambot(id:195288), 貿易風(id:85487), たんじゅんそぼく(id:61057), Pruqsa(id:190960), L III (N)(id:72793), Hrs885(id:104160), Docile-jp(id:14825), Album(id:74976), Ef3(id:84901), Vantey(id:22521), Futy(id:195), McRash-F4(id:146046), Tietew(id:4054), R28Bot(id:177951), 上(id:14148), RedStar(id:18409), Sug(id:5245), Hareno(id:9960), Ligar(id:12623), KISS(id:28504), BOTarate(id:185620), 田無稲子(id:63575), Urania(id:7213), Charenji(id:7908), MelancholieBot(id:31942), Ttwo(id:82880), TXiKiBoT(id:107492), Charon(id:9162), Yoppi(id:21994), Johncapistrano(id:969), BBG(id:124711), 呉(id:90996), 竹麦魚(id:11012), あばさー(id:95106), Okc(id:17021), Amagase(id:108940), J o(id:26533), 西村崇(id:162006), 蒼海牧菜(id:78923), Transpassive(id:12204), G.miyanomori(id:9984), NORITO,S(id:30100), Carkuni(id:79281), 竃馬(id:102733), VolkovBot(id:105371), Miya(id:1881), Falcosapiens(id:221), Fievarsty(id:201483), Bossa(id:41241), Safkan(id:423), Chatama(id:16156), 「あなたには関係ない」(id:49400), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=10937&action=history
+    attribution: 'copyright (c) 2010 Okura(id:23087), 経済準学士(id:22656), 0null0(id:582), Ideal(id:236), CommonsDelinker(id:84593), Charles''s Wain(id:41263), Opponent(id:720), Zekkezeke(id:24857), 釣本直紀(id:85142), 新芽(id:50924), Sanctuary-jp(id:166066), 誤字鳥(id:48736), Fukumitu(id:113236), あなん(id:6904), Yas(id:739), Component(id:146478), Sumaru(id:20609), Kouko0515(id:100370), Kuga(id:33569), 翰林硯士(id:99377), BoB774(id:148281), 目白梅(id:141468), Oxhop(id:2551), Albambot(id:195288), 貿易風(id:85487), たんじゅんそぼく(id:61057), Pruqsa(id:190960), L III (N)(id:72793), Hrs885(id:104160), Docile-jp(id:14825), Album(id:74976), Ef3(id:84901), Vantey(id:22521), Futy(id:195), McRash-F4(id:146046), Tietew(id:4054), R28Bot(id:177951), 上(id:14148), RedStar(id:18409), Sug(id:5245), Hareno(id:9960), Ligar(id:12623), KISS(id:28504), BOTarate(id:185620), 田無稲子(id:63575), Urania(id:7213), Charenji(id:7908), MelancholieBot(id:31942), Ttwo(id:82880), TXiKiBoT(id:107492), Charon(id:9162), Yoppi(id:21994), Johncapistrano(id:969), BBG(id:124711), 呉(id:90996), 竹麦魚(id:11012), あばさー(id:95106), Okc(id:17021), Amagase(id:108940), J o(id:26533), 西村崇(id:162006), 蒼海牧菜(id:78923), Transpassive(id:12204), G.miyanomori(id:9984), NORITO,S(id:30100), Carkuni(id:79281), 竃馬(id:102733), VolkovBot(id:105371), Miya(id:1881), Falcosapiens(id:221), Fievarsty(id:201483), Bossa(id:41241), Safkan(id:423), Chatama(id:16156), 「あなたには関係ない」(id:49400), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ee6734919dc93ce49db8b5e225c61f06
+      translationID: tr_c41fc3802c9630173fbb25c346167bdb

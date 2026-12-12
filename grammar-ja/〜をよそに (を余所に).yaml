@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1525
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 一方でこのような騒ぎをよそに、施設の整備は進められていった。
+  translations:
+    en: On the other hand, regardless of these troubles, facilities had been steadily provided there.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#scl00023
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '179'
+      url: https://ja.wikipedia.org/w/index.php?curid=1362530
+      publishedText: 一方でこのような騒ぎをよそに、施設の整備は進められていった。
+      publishedTextSHA256: ee021d40fad5b00b9d549bc7658ac4b84a448d3ef6c4078d78666a984b2cdf98
+    translation:
+      language: en
+      sentenceID: '179'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: On the other hand, regardless of these troubles, facilities had been steadily provided there.
+      publishedTextSHA256: b58757feb7e18bf4cdf4811057d0bc99096ff010ddfae8d5e8b02b7c9c5e6160
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SCL/SCL00023.xml
+      sha256: 61109f453af8d47e627790340054a6d0ce680835bf4b911d9dd4b57e4fa6f8d9
+      title: 京都大学フィールド科学教育研究センター森林ステーション芦生研究林
+      pageID: '1362530'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Dr jimmy(id:111486), Okapia2(id:98589), Moss(id:46638), Qwert1234(id:169540), Ikedat76(id:34218), Complex01(id:10454), Akinoniji(id:56111), Muyo(id:14948), Im224(id:57113), Point136(id:211299), Ｋｓ(id:15319), 河川一等兵(id:41231), 彩雲館主人(id:72631), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1362530&action=history
+    attribution: 'copyright (c) 2010 Dr jimmy(id:111486), Okapia2(id:98589), Moss(id:46638), Qwert1234(id:169540), Ikedat76(id:34218), Complex01(id:10454), Akinoniji(id:56111), Muyo(id:14948), Im224(id:57113), Point136(id:211299), Ｋｓ(id:15319), 河川一等兵(id:41231), 彩雲館主人(id:72631), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c0bd6a59e224097b3a5d6f407e4878c9
+      translationID: tr_adf08232904143fcef91ca9d94836534

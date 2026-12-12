@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.317
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: また、四度加行中は斎戒沐浴を行い、修法中に便所に行って中座した場合は、直ちに水浴して身体を清浄にしてからでないと修法が行えないなど、厳格な規則がある。
+  translations:
+    en: In addition, a person during the Shidokegyo training must obey strict rules by performing purification bathing before training, as well as bathing with water for purification after trips to the toilet.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds01008
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '41'
+      url: https://ja.wikipedia.org/w/index.php?curid=645332
+      publishedText: また、四度加行中は斎戒沐浴を行い、修法中に便所に行って中座した場合は、直ちに水浴して身体を清浄にしてからでないと修法が行えないなど、厳格な規則がある。
+      publishedTextSHA256: abeec66325b015242c76e4258cf9ca5a7d3d0944f586aa94825f148c3029f5c9
+    translation:
+      language: en
+      sentenceID: '41'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In addition, a person during the Shidokegyo training must obey strict rules by performing purification bathing before training, as well as bathing with water for purification after trips to the toilet.
+      publishedTextSHA256: c1f9d3955603d3035ac7078022d316f7f32d0a912d07158d06e87d619481b95f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS01008.xml
+      sha256: 034698f77a5d883feabf5298adf72386865466cfc7dfb234f62a9bc1961a294e
+      title: 中院流
+      pageID: '645332'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NK_5718
+      copyright: copyright (c) 2010 Byebye(id:209672), Kstigarbha(id:13376), R28Bot(id:177951), Bbca(id:221345), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=645332&action=history
+    attribution: 'copyright (c) 2010 Byebye(id:209672), Kstigarbha(id:13376), R28Bot(id:177951), Bbca(id:221345), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_decd11e11f52a99aa038d443e201a53b
+      translationID: tr_defc922467c6b47626a9d6d78dbdfb59

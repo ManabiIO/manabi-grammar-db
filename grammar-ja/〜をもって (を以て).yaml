@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1492
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: この日をもって正月の行事は終了する。
+  translations:
+    en: All the New Year's events end on the day.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01000
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=40252
+      publishedText: この日をもって正月の行事は終了する。
+      publishedTextSHA256: 908b2e4d5b484c8822530b5d43813ffc21584d1d822c139c0bf30b42a9deb44f
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: All the New Year's events end on the day.
+      publishedTextSHA256: 2ffbdfb7d537dd011d51e41d7f6ff3ed0086b52c9fb541c45561024e00310344
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01000.xml
+      sha256: 6ea030f5374d9ea03c9ed04b7f70cd59b2d66d868ec59adeaa33cca12960a2ba
+      title: 二十日正月
+      pageID: '40252'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5460
+      copyright: copyright (c) 2010 Izayohi(id:13095), Yiuchan(id:28580), Nnh(id:474), 草薙(id:23262), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=40252&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Yiuchan(id:28580), Nnh(id:474), 草薙(id:23262), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5226d8f2ef5b7ab37ed7b8e2c2bf1547
+      translationID: tr_7e9f0e8ff6e0664a484b8c31ddb41775

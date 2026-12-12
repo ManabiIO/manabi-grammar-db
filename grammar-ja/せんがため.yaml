@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.490
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: そこで、真実の浄土は仏の住居する処であり、成仏せんがために精進する菩薩の国土である。
+  translations:
+    en: Hence, the legitimate Jodo is the place Buddha resides, and the land of Bosatsu (Bodhisattva) who is devoted to becoming a Buddha.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00554
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=11988
+      publishedText: そこで、真実の浄土は仏の住居する処であり、成仏せんがために精進する菩薩の国土である。
+      publishedTextSHA256: 63523150e5295355afddef6ad4b678818f19bf265a0ac0e113eabe4faaf46369
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Hence, the legitimate Jodo is the place Buddha resides, and the land of Bosatsu (Bodhisattva) who is devoted to becoming a Buddha.
+      publishedTextSHA256: 5f5fa5f63613967fa50cdd399970da5c8a1ddc24b1eb95b81873f3981185d393
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00554.xml
+      sha256: 78fb84379a7dab95da3d7c05a4b4e3890eca0cbda6cee8617749701a920bc917
+      title: 浄土
+      pageID: '11988'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YF_2373
+      copyright: copyright (c) 2010 Resto1578(id:168692), Izayohi(id:13095), Nallimbot(id:230812), Wei Yuan(id:13342), Barbaresque(id:201757), Mkill(id:22697), Anton21(id:158479), Kurz(id:1601), Iokseng(id:92490), Oddmake(id:29591), マイコン坊主(id:338), Loveless(id:129239), けんち(id:5147), Nopira(id:29335), Kzhr(id:131), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=11988&action=history
+    attribution: 'copyright (c) 2010 Resto1578(id:168692), Izayohi(id:13095), Nallimbot(id:230812), Wei Yuan(id:13342), Barbaresque(id:201757), Mkill(id:22697), Anton21(id:158479), Kurz(id:1601), Iokseng(id:92490), Oddmake(id:29591), マイコン坊主(id:338), Loveless(id:129239), けんち(id:5147), Nopira(id:29335), Kzhr(id:131), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_cda36694d319999288ea9ddc87d7989b
+      translationID: tr_5df66cfcab4d6f741a532986ea86b2d5

@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.411
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 国産といっても主要部品は輸入品であった。
+  translations:
+    en: It was domestically produced, but its major parts were imported.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01508
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '132'
+      url: https://ja.wikipedia.org/w/index.php?curid=752695
+      publishedText: 国産といっても主要部品は輸入品であった。
+      publishedTextSHA256: 7d909c8a9027e333838eb426f7b78b8ad52ffa76c3e2b153d9a0411d7d8361de
+    translation:
+      language: en
+      sentenceID: '132'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It was domestically produced, but its major parts were imported.
+      publishedTextSHA256: b405a76c0525d93380cf923cf70df9dea7f070fd7ad9c290b3c4fdef1c254c2c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01508.xml
+      sha256: 0bc968d1741e22c226b95e053427ff6cb5cc395c1e8157a6ed57694eea5dd92b
+      title: 日本の鉄道史 (明治)
+      pageID: '752695'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MY_6699
+      copyright: copyright (c) 2010 Mobnoboka(id:35218), Tam0031(id:165560), ZassouTori(id:136771), こうやま(id:74302), Ohta(id:74845), Sat.K(id:3751), CommonsDelinker(id:84593), Belial(id:19178), Shinkansen(id:13703), Rusk(id:9895), Kiyok(id:76023), Miya(id:1881), Prism11 VYB05736(id:171949), Kone(id:377), Point136(id:211299), Nopira(id:29335), Miya.m(id:4662), Tinecici(id:192914), Jade0416(id:104181), Quatro(id:114377), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=752695&action=history
+    attribution: 'copyright (c) 2010 Mobnoboka(id:35218), Tam0031(id:165560), ZassouTori(id:136771), こうやま(id:74302), Ohta(id:74845), Sat.K(id:3751), CommonsDelinker(id:84593), Belial(id:19178), Shinkansen(id:13703), Rusk(id:9895), Kiyok(id:76023), Miya(id:1881), Prism11 VYB05736(id:171949), Kone(id:377), Point136(id:211299), Nopira(id:29335), Miya.m(id:4662), Tinecici(id:192914), Jade0416(id:104181), Quatro(id:114377), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_048ffbb052271bece5df7236e79dcc74
+      translationID: tr_2754263a5d72ad6b7d5e4352466177e3

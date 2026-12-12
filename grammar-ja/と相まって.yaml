@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1746
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: そこでの過酷な経験や人間観察が、自身の屈折した生い立ちと相まって後の作風を形作ることとなった。
+  translations:
+    en: This harsh experience and observation of people in the detention camp combined with his adverse background had formed his style of filmmaking.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00906
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=81327
+      publishedText: そこでの過酷な経験や人間観察が、自身の屈折した生い立ちと相まって後の作風を形作ることとなった。
+      publishedTextSHA256: 2ed418c837addd24e7104eab54db86340bf2c1859e4b0c4a9d889d06ec970e0c
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This harsh experience and observation of people in the detention camp combined with his adverse background had formed his style of filmmaking.
+      publishedTextSHA256: b82a297b7832c6482fd56e9b5c53202f677f65b20c797eeca7d0e56ec99a1d9c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00906.xml
+      sha256: e374aee05973aaf33f181213993a0a5a5289ac62c064ddebb3f3f987520ee94f
+      title: 三隅研次
+      pageID: '81327'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 Okc(id:17021), 杉山真大(id:2297), けいとん(id:238188), 江口磐世☆(id:168037), Cprobot(id:97843), T.Ikeda(id:153953), DSisyphBot(id:262306), Point136(id:211299), Benjamin Pineau(id:96705), Cellec(id:207246), King-wise(id:19033), 松木完之(id:26818), こうのいち(id:1215), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=81327&action=history
+    attribution: 'copyright (c) 2010 Okc(id:17021), 杉山真大(id:2297), けいとん(id:238188), 江口磐世☆(id:168037), Cprobot(id:97843), T.Ikeda(id:153953), DSisyphBot(id:262306), Point136(id:211299), Benjamin Pineau(id:96705), Cellec(id:207246), King-wise(id:19033), 松木完之(id:26818), こうのいち(id:1215), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_793a56bdb409b625997b2de6c3997d70
+      translationID: tr_cae4522f6884608fad713c657e3b6205

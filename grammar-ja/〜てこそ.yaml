@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1680
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 古酒は密閉されてこそ酒質が保たれ、壺や甕はそのために工夫されて発達してきた醸造器であったが、樽では密閉が効かない。
+  translations:
+    en: Jars and earthenware pots were brewing containers devised and developed for well-cured sake whose quality could be kept only if hermetically sealed, but a barrel could not be sealed up.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00725
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '116'
+      url: https://ja.wikipedia.org/w/index.php?curid=630683
+      publishedText: 古酒は密閉されてこそ酒質が保たれ、壺や甕はそのために工夫されて発達してきた醸造器であったが、樽では密閉が効かない。
+      publishedTextSHA256: e6ad27de52c00e581ec846920eb91198fc40a7aecfa82b6fdb2a506b1fcb76aa
+    translation:
+      language: en
+      sentenceID: '116'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Jars and earthenware pots were brewing containers devised and developed for well-cured sake whose quality could be kept only if hermetically sealed, but a barrel could not be sealed up.
+      publishedTextSHA256: 8152911ecc1c25609cc55701aca5226348cf1b4318eedf76e2c916f6cb2be7a4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00725.xml
+      sha256: 3baf432e37e07969e76a9e3521e8729d1f13c5fbaf58636cf2754d0b981527be
+      title: 日本酒の歴史
+      pageID: '630683'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 พริกขี้หนู(id:131976), 森 康哲(id:145993), いろはにほへと(id:89648), ZassouTori(id:136771), 0null0(id:582), Tiyoringo(id:70026), Yanahan(id:2437), ブレイズマン(id:183852), Kamitani(id:30757), Samacat(id:133386), Call Tenderas(id:169753), Janus01(id:69663), Green(id:24154), A-Taul(id:41790), Kangoshiyouichi(id:100531), Amatellus(id:178152), 相央暇人(id:91014), Point136(id:211299), Mcem(id:126474), Ponsaku(id:31417), Iwai.masaharu(id:50663), YukkeBot2(id:251491), Hetareguma(id:102862), Yoyuuu!(id:18690), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=630683&action=history
+    attribution: 'copyright (c) 2010 พริกขี้หนู(id:131976), 森 康哲(id:145993), いろはにほへと(id:89648), ZassouTori(id:136771), 0null0(id:582), Tiyoringo(id:70026), Yanahan(id:2437), ブレイズマン(id:183852), Kamitani(id:30757), Samacat(id:133386), Call Tenderas(id:169753), Janus01(id:69663), Green(id:24154), A-Taul(id:41790), Kangoshiyouichi(id:100531), Amatellus(id:178152), 相央暇人(id:91014), Point136(id:211299), Mcem(id:126474), Ponsaku(id:31417), Iwai.masaharu(id:50663), YukkeBot2(id:251491), Hetareguma(id:102862), Yoyuuu!(id:18690), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0e7f63c7a285fe135ec794a718ddde66
+      translationID: tr_a9b31ceb3421fe945250a8b48acaae28

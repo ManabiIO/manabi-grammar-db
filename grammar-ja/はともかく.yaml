@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.971
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 真偽の程はともかく、高経が尊氏、道誉と仲が良くはなかった事を伝える逸話である。
+  translations:
+    en: Whether or not it is true, these are anecdotes to illustrate that Takatsune was on bad terms with Takauji and Doyo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02630
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '50'
+      url: https://ja.wikipedia.org/w/index.php?curid=100073
+      publishedText: 真偽の程はともかく、高経が尊氏、道誉と仲が良くはなかった事を伝える逸話である。
+      publishedTextSHA256: ee2e7b01165bfa060d3b486ee47967fdce7ec6258f84fcbb41bc2688b11dd80d
+    translation:
+      language: en
+      sentenceID: '50'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Whether or not it is true, these are anecdotes to illustrate that Takatsune was on bad terms with Takauji and Doyo.
+      publishedTextSHA256: 39e97dc3a28115bb72690f3309bc2f0c2a7d03d29f8cc63286e40cd66f69814f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02630.xml
+      sha256: cca85746c25ec4570c2f729fccd01637a64cd930799389d8dd03a7c8745dafc9
+      title: 斯波高経
+      pageID: '100073'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KH_6523
+      copyright: copyright (c) 2010 Oxhop(id:2551), Nnh(id:474), 水野白楓(id:22811), Cprobot(id:97843), ZZZ(id:9462), 武蔵野武蔵(id:7343), Tcyiswalk(id:7279), 前図書頭(id:134750), GAVVA(id:47103), 小者(id:172526), Mop(id:12061), でここ(id:9565), Kaba(id:17904), Azusayumi7(id:21082), 海衛士(id:19229), トホホ川(id:50502), U.S.S.Momotaro(id:646), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=100073&action=history
+    attribution: 'copyright (c) 2010 Oxhop(id:2551), Nnh(id:474), 水野白楓(id:22811), Cprobot(id:97843), ZZZ(id:9462), 武蔵野武蔵(id:7343), Tcyiswalk(id:7279), 前図書頭(id:134750), GAVVA(id:47103), 小者(id:172526), Mop(id:12061), でここ(id:9565), Kaba(id:17904), Azusayumi7(id:21082), 海衛士(id:19229), トホホ川(id:50502), U.S.S.Momotaro(id:646), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_eacd9bd0590a180cb7328e1e9902cac8
+      translationID: tr_23c3adcc9271d2338d8a89ac78d54866

@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.541
 ruleVersion: 6
 examples: []
+exampleSentences:
+- sentence: 盗賊を主人公とする。
+  translations:
+    en: Its protagonist is a thief.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01988
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '2'
+      url: https://ja.wikipedia.org/w/index.php?curid=1280229
+      publishedText: 盗賊を主人公とする。
+      publishedTextSHA256: 0a683a56abf33e5e2da24f443d7486340de173b0b5f50489444b5bd43491b7cc
+    translation:
+      language: en
+      sentenceID: '2'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Its protagonist is a thief.
+      publishedTextSHA256: 3e5912ab95c96aceb86cf90402ab10e33111a8cae9afebabedbaa231847b545c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01988.xml
+      sha256: 3249279a0c5c311876065879c86b0dcd4458bfe522840a363ac49b8f95cc7821
+      title: 白浪物
+      pageID: '1280229'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Rokiroki36(id:243673), Tak1701d(id:109054), 三三三(id:167641), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1280229&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Rokiroki36(id:243673), Tak1701d(id:109054), 三三三(id:167641), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_750819f913ae13c57bbb38893974747b
+      translationID: tr_35f310f1e423c93bd1ee542c211b70f4

@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1295
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 本項ではこちらを中心に記述する。
+  translations:
+    en: That is the main subject of this article.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ttl00001
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=56846
+      publishedText: 本項ではこちらを中心に記述する。
+      publishedTextSHA256: 7a5ddce59604bb4f47bd667aa1ddd8903783ae40c9c12c7d482f9341a4cd9df2
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: That is the main subject of this article.
+      publishedTextSHA256: e77c9c8f4867403b8428df3e7d3dc3355aba37b07f8fffe17b5e3ab3c0228e6c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: TTL/TTL00001.xml
+      sha256: bbfdbcd0d942149f379228f2733ecbbb91e7299c6a9ea05f70bcef710f0a0816
+      title: 京都所司代
+      pageID: '56846'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: WP_5283
+      copyright: copyright (c) 2010 R1846497(id:34654), Lonicera(id:20638), 玄史生(id:43670), OtaK(id:2769), 新アルパカ(id:65850), 福いたら里(id:33988), Reggaeman(id:6214), 水野白楓(id:22811), 味っ子(id:17086), 土方　誠(id:3651), BAKU(id:55205), Kzhr(id:131), 酢溜まり氷(id:65987), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=56846&action=history
+    attribution: 'copyright (c) 2010 R1846497(id:34654), Lonicera(id:20638), 玄史生(id:43670), OtaK(id:2769), 新アルパカ(id:65850), 福いたら里(id:33988), Reggaeman(id:6214), 水野白楓(id:22811), 味っ子(id:17086), 土方　誠(id:3651), BAKU(id:55205), Kzhr(id:131), 酢溜まり氷(id:65987), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_62bbd2a748c3d65c2a9a8517d50355af
+      translationID: tr_e540eeacfb607ebae62db17fefa36895

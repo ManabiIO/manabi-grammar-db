@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.835
 ruleVersion: 12
 examples: []
+exampleSentences:
+- sentence: だが、父・徳兵衛を引き合いに出したばかりに逆に与兵衛に暴力を振るわれてしまう。
+  translations:
+    en: But she is battered by Yohei when she mentions her father.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01932
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '60'
+      url: https://ja.wikipedia.org/w/index.php?curid=975339
+      publishedText: だが、父・徳兵衛を引き合いに出したばかりに逆に与兵衛に暴力を振るわれてしまう。
+      publishedTextSHA256: f99b54f3e7a383416826b755076fb77a9899cad4567ef92a7faff2f7f084e90c
+    translation:
+      language: en
+      sentenceID: '60'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: But she is battered by Yohei when she mentions her father.
+      publishedTextSHA256: fd892d36942dd9ecf2cedd72b3fd07850771b0c2bee24ac813920da979465bda
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01932.xml
+      sha256: 8ca70fd378dddeb1a263775f1b4b93a57fd0d928ec392982946ff0d3a35dd618
+      title: 女殺油地獄
+      pageID: '975339'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HM_4567
+      copyright: copyright (c) 2010 Hellomylife1007(id:181918), Point136(id:211299), こぶまき(id:38278), ととりん(id:31982), 松茸(id:27535), Bankokuya(id:91191), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=975339&action=history
+    attribution: 'copyright (c) 2010 Hellomylife1007(id:181918), Point136(id:211299), こぶまき(id:38278), ととりん(id:31982), 松茸(id:27535), Bankokuya(id:91191), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fd96952c3603946ca1f8cdc0c834a51e
+      translationID: tr_dc946acd780f9d01335f68ccb5309c77

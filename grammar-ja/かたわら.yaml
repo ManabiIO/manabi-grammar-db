@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1274
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 職務のかたわら辞書編纂を企画した。
+  translations:
+    en: He planned to edit a dictionary while working.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02034
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '16'
+      url: https://ja.wikipedia.org/w/index.php?curid=714647
+      publishedText: 職務のかたわら辞書編纂を企画した。
+      publishedTextSHA256: 865e55be78d2183b1d2e0581d67943b58a77b14bf19457cc40b0e612dc65e578
+    translation:
+      language: en
+      sentenceID: '16'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He planned to edit a dictionary while working.
+      publishedTextSHA256: c846ab2ffe450a4ce3885ece49636fbd1f369317ae312c0ec4078ec3e3731a17
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02034.xml
+      sha256: eda6c1f29fcd47299e6b98fff9271d2952de55774eb598636db47daaf5098d30
+      title: 物集高見
+      pageID: '714647'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MD_5813
+      copyright: copyright (c) 2010 Su-no-G(id:52744), Arpeggio(id:9385), Kafuka1964(id:105407), Rusk(id:9895), Cprobot(id:97843), 松茸(id:27535), Akoyano(id:56905), しようこ(id:89598), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=714647&action=history
+    attribution: 'copyright (c) 2010 Su-no-G(id:52744), Arpeggio(id:9385), Kafuka1964(id:105407), Rusk(id:9895), Cprobot(id:97843), 松茸(id:27535), Akoyano(id:56905), しようこ(id:89598), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_84a990b33d98afa1bb0178376d9fffac
+      translationID: tr_e30970603c08d25ebea1f80246b93064

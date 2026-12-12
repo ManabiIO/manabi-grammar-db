@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1162
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: ひとしきり舞ったところへ、主役の別雷神が登場。
+  translations:
+    en: After the tennyo dances a little while, Wakeikazuchi no kami appears.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01853
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '45'
+      url: https://ja.wikipedia.org/w/index.php?curid=616073
+      publishedText: ひとしきり舞ったところへ、主役の別雷神が登場。
+      publishedTextSHA256: 2863adabf0f19ba462873819e841ab0435b9deeee8d91391b160b8e58675e0db
+    translation:
+      language: en
+      sentenceID: '45'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After the tennyo dances a little while, Wakeikazuchi no kami appears.
+      publishedTextSHA256: 510b3c84720383cfd236000d4cfc466ed7b3d991db9a66ebf84e10b521e2d86a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01853.xml
+      sha256: d672d0db81510871f6d20bad69fcffb5d9840cbe6cba7b1e7341bfb5864146af
+      title: 賀茂 (能)
+      pageID: '616073'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_6061
+      copyright: copyright (c) 2010 ささがに(id:228586), Miya(id:1881), Toki-ho(id:10691), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=616073&action=history
+    attribution: 'copyright (c) 2010 ささがに(id:228586), Miya(id:1881), Toki-ho(id:10691), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8b185170c6b07160ebfbf7a870a1487f
+      translationID: tr_93548a53193e27191f74979861ca2d85

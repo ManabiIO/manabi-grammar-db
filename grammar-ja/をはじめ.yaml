@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.890
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 新撰組をはじめとする幕府軍が駐屯した。
+  translations:
+    en: The Shogunate forces including the Shinsengumi were stationed here.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00039
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=119061
+      publishedText: 新撰組をはじめとする幕府軍が駐屯した。
+      publishedTextSHA256: f24503fd54643b87448128428e17ea029734d8a2ea1319cffdaf706ab81e29b0
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Shogunate forces including the Shinsengumi were stationed here.
+      publishedTextSHA256: 44ee3dd73ea888ab3085d7cdd24f19ac1c9e6b77c5cf3e1bb00be5219516b30c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00039.xml
+      sha256: bddcf2f3ce0b946cbe558d68a5d75a1964b5197eb3a7fa0354369932f261503b
+      title: 鳥羽・伏見の戦い
+      pageID: '119061'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 六拾壱式(id:186942), Monaneko(id:28864), Kobayashi-otsu(id:22118), Bletchingly(id:21356), Reggaeman(id:6214), 水野白楓(id:22811), Ttwo(id:82880), Himazin(id:22034), Tekune(id:2690), Extrahitz(id:26245), H5ra9y(id:136130), Cave cattum(id:41235), 総州之毛豆(id:26880), Rusk(id:9895), Tanuki Z(id:612), Boa(id:20845), Kaba(id:17904), Auximines(id:35753), 下総大納言(id:43461), 代言人(id:33675), Unamu(id:14627), くっちゃめ(id:86793), 江戸ラー(id:30154), Maakun(id:16735), Junger(id:10282), KASAGI(id:24405), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=119061&action=history
+    attribution: 'copyright (c) 2010 六拾壱式(id:186942), Monaneko(id:28864), Kobayashi-otsu(id:22118), Bletchingly(id:21356), Reggaeman(id:6214), 水野白楓(id:22811), Ttwo(id:82880), Himazin(id:22034), Tekune(id:2690), Extrahitz(id:26245), H5ra9y(id:136130), Cave cattum(id:41235), 総州之毛豆(id:26880), Rusk(id:9895), Tanuki Z(id:612), Boa(id:20845), Kaba(id:17904), Auximines(id:35753), 下総大納言(id:43461), 代言人(id:33675), Unamu(id:14627), くっちゃめ(id:86793), 江戸ラー(id:30154), Maakun(id:16735), Junger(id:10282), KASAGI(id:24405), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_61d82b493ba073f7d7e154e0a9f24966
+      translationID: tr_64a4d2a0c74fe41a49fb7d61bb19f7c7

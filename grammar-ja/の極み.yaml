@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1495
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 明治維新を迎えるや、鷺流は混乱の極みに達した。
+  translations:
+    en: On facing the Meiji Restoration, the Sagi school was thrown into most serious confusion.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01016
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '156'
+      url: https://ja.wikipedia.org/w/index.php?curid=66385
+      publishedText: 明治維新を迎えるや、鷺流は混乱の極みに達した。
+      publishedTextSHA256: d2a97202c084690059146432fede2df45203cb268a5d36481cd563610c152ca9
+    translation:
+      language: en
+      sentenceID: '156'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: On facing the Meiji Restoration, the Sagi school was thrown into most serious confusion.
+      publishedTextSHA256: 6756dd64e3a5ec9ada140209b71972f1ba84b4f9aaa2162ad0e175070a17f783
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01016.xml
+      sha256: 3e62f15cc88475d8887f30208b0a24cc9409f909874cd2547c8f64f173c401a9
+      title: 狂言
+      pageID: '66385'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NM_5685
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), AlleborgoBot(id:119729), Idioma-bot(id:129667), Nnh(id:474), Urania(id:7213), Eskimbot(id:29676), D.h(id:79056), Lupinoid(id:68), Web comic(id:70956), もけけんぬ(id:150821), Sho1015(id:144753), 森造(id:48119), Butapy(id:5102), Tjan(id:17305), Abismo(id:54591), Dr jimmy(id:111486), Goki(id:7107), ヤンピン(id:232618), Cellec(id:207246), Nopira(id:29335), FlaBot(id:30804), ととりん(id:31982), しるふぃ(id:11247), なんざいせん(id:154906), 水野白楓(id:22811), Yanahan(id:2437), MH(id:1586), LaaknorBot(id:220851), Peachkiller(id:99202), Hatsune(id:26654), 独自路線組合(id:153732), 白拍子花子(id:244805), SuisuiBot(id:10165), Ponsaku(id:31417), Alexbot(id:157199), けんち(id:5147), NTFS(id:183654), 羊鶴(id:7557), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=66385&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), AlleborgoBot(id:119729), Idioma-bot(id:129667), Nnh(id:474), Urania(id:7213), Eskimbot(id:29676), D.h(id:79056), Lupinoid(id:68), Web comic(id:70956), もけけんぬ(id:150821), Sho1015(id:144753), 森造(id:48119), Butapy(id:5102), Tjan(id:17305), Abismo(id:54591), Dr jimmy(id:111486), Goki(id:7107), ヤンピン(id:232618), Cellec(id:207246), Nopira(id:29335), FlaBot(id:30804), ととりん(id:31982), しるふぃ(id:11247), なんざいせん(id:154906), 水野白楓(id:22811), Yanahan(id:2437), MH(id:1586), LaaknorBot(id:220851), Peachkiller(id:99202), Hatsune(id:26654), 独自路線組合(id:153732), 白拍子花子(id:244805), SuisuiBot(id:10165), Ponsaku(id:31417), Alexbot(id:157199), けんち(id:5147), NTFS(id:183654), 羊鶴(id:7557), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_cfb3cc16b225b2257618d6335186c973
+      translationID: tr_1af7176c02684b96ee81c5615adaf73f

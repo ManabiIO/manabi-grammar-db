@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1306
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 大内と細川は勘合符を巡って対立していった。
+  translations:
+    en: The Ouchi clan and the Hosokawa clan were opposed to one another over kangofu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00229
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=203777
+      publishedText: 大内と細川は勘合符を巡って対立していった。
+      publishedTextSHA256: a2d487cff6320744e148e2f40ffddb730a166b18d41cffaf629d40b73b8fbb8d
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Ouchi clan and the Hosokawa clan were opposed to one another over kangofu.
+      publishedTextSHA256: 785208654ef1c1ba5e146c333940afdc8d87eb4fa7266ad46e0e9282c33582f7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00229.xml
+      sha256: 561b65113f23acc32284a98807e83b3ff59ade46adaebe802832f000ee97d4eb
+      title: 寧波の乱
+      pageID: '203777'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AO_944
+      copyright: copyright (c) 2010 Taka 470(id:239005), Vina-iwbot(id:56449), でここ(id:9565), Rusk(id:9895), 武蔵野武蔵(id:7343), Straysheep(id:42448), Alexbot(id:157199), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=203777&action=history
+    attribution: 'copyright (c) 2010 Taka 470(id:239005), Vina-iwbot(id:56449), でここ(id:9565), Rusk(id:9895), 武蔵野武蔵(id:7343), Straysheep(id:42448), Alexbot(id:157199), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_971f5f93345a51832b23bb98ce5a188a
+      translationID: tr_ce13480f6c3727f3bb446003c64eabe5

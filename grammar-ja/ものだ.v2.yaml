@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.699
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: これが鎮守と呼ばれたものだ。
+  translations:
+    en: These guardian gods were called the gods of chinju.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00154
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=205107
+      publishedText: これが鎮守と呼ばれたものだ。
+      publishedTextSHA256: 0fb70f3f37763418e270f53b630452a7821a006014574921fee34619402e44c5
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: These guardian gods were called the gods of chinju.
+      publishedTextSHA256: 6e615a56aec9b934ebd373efaf152c8bc03ad03d557d543177f1f3c72ba6fd4b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00154.xml
+      sha256: 6c27e32148b7abadbcb431bb3dc11735e25816d15b0fd46ad5c5fca64d1edf74
+      title: 氏神
+      pageID: '205107'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 Ef3(id:84901), 赤井彗星(id:18381), Nnh(id:474), カイの迷宮(id:72682), Stanislaus(id:1806), 久太郎(id:188054), Woodport(id:26192), Tjan(id:17305), ウミユスリカ(id:9504), Zwobot(id:23873), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=205107&action=history
+    attribution: 'copyright (c) 2010 Ef3(id:84901), 赤井彗星(id:18381), Nnh(id:474), カイの迷宮(id:72682), Stanislaus(id:1806), 久太郎(id:188054), Woodport(id:26192), Tjan(id:17305), ウミユスリカ(id:9504), Zwobot(id:23873), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b4f99c43a05bf5f5437cff06e28cbe89
+      translationID: tr_4804e05da8d50a5d8c08918502269f70

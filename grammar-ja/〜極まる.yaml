@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1291
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: その結果、数多くの囚人が悲惨極まる強制労働にて死亡した。
+  translations:
+    en: As a result, many prisoners were forced to work in cruelly harsh conditions and died.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02758
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=175719
+      publishedText: その結果、数多くの囚人が悲惨極まる強制労働にて死亡した。
+      publishedTextSHA256: de4663be8e8d4240fe1574124475adc34a0c91eccd27caf5e555cbf7636b89cb
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As a result, many prisoners were forced to work in cruelly harsh conditions and died.
+      publishedTextSHA256: 0975c87be05416777e6bacfeb47f29599e5b0b631c1c875e39a87adeb94ce437
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02758.xml
+      sha256: c6b1bd14ffe6a13331c49cae81f8eefaf440b33489bece8503e7a46d89b8f30f
+      title: 金子堅太郎
+      pageID: '175719'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_4945
+      copyright: copyright (c) 2010 EKMK(id:244358), Wiki0825(id:34646), Nnh(id:474), Kawai(id:5634), Cprobot(id:97843), Spqr(id:28914), Qawben(id:205634), 78(id:10935), パの字(id:34188), 橄欖岩(id:24996), JYUMEI(id:248964), 上田隼人(id:23104), 代言人(id:33675), BBG(id:124711), R28Bot(id:177951), Lem(id:9112), ヌマジスト(id:1022), 猫中(id:15056), ブロム(id:214851), Point136(id:211299), Akinoniji(id:56111), コバルトブルーとターコイズブルー(id:290948), -1g(id:67660), もんもん(id:133692), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=175719&action=history
+    attribution: 'copyright (c) 2010 EKMK(id:244358), Wiki0825(id:34646), Nnh(id:474), Kawai(id:5634), Cprobot(id:97843), Spqr(id:28914), Qawben(id:205634), 78(id:10935), パの字(id:34188), 橄欖岩(id:24996), JYUMEI(id:248964), 上田隼人(id:23104), 代言人(id:33675), BBG(id:124711), R28Bot(id:177951), Lem(id:9112), ヌマジスト(id:1022), 猫中(id:15056), ブロム(id:214851), Point136(id:211299), Akinoniji(id:56111), コバルトブルーとターコイズブルー(id:290948), -1g(id:67660), もんもん(id:133692), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_17d539f4bdec93f08ef0768c3f8a0377
+      translationID: tr_a08f7c47e9a484bfa6f6e7c04af9912d

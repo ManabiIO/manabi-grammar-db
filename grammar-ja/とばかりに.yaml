@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1755
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: 伊達政宗は東軍勝利の知らせを聞くと、10月5日、好機到来とばかりに約2万の兵を率いて北目城から伊達郡・信夫郡へ出陣した。
+  translations:
+    en: Receiving the news that the Eastern army won the battle, Masamune DATE, as if not to miss the opportunity, led the troop of about 20,000 soldiers to Date District and Shinobu District from the Kitame-jo Castle on October 5.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01490
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '88'
+      url: https://ja.wikipedia.org/w/index.php?curid=685846
+      publishedText: 伊達政宗は東軍勝利の知らせを聞くと、10月5日、好機到来とばかりに約2万の兵を率いて北目城から伊達郡・信夫郡へ出陣した。
+      publishedTextSHA256: eaefb94dbda1ab96f7f4d41089fad9c3852ae4594766bea107b01dcb279c66a7
+    translation:
+      language: en
+      sentenceID: '88'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Receiving the news that the Eastern army won the battle, Masamune DATE, as if not to miss the opportunity, led the troop of about 20,000 soldiers to Date District and Shinobu District from the Kitame-jo Castle on October 5.
+      publishedTextSHA256: 2e6c1bfd8c164bbbc1ce4894e0f97d79369fbae967c2d5d7a59ea0acfb6d739a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01490.xml
+      sha256: 763e01143c8885d828ddabb9166b153bdc47521f0d895813562dc3f2e8b894dd
+      title: 松川の戦い
+      pageID: '685846'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EM_5696
+      copyright: copyright (c) 2010 Reonareona(id:244374), Rusk(id:9895), Mobnoboka(id:35218), Kangoshiyouichi(id:100531), Masabb(id:71275), Okztosh(id:27983), Nalc(id:139567), Mmm31(id:31467), Chujuki(id:243505), 東海林 俊夫(id:183583), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=685846&action=history
+    attribution: 'copyright (c) 2010 Reonareona(id:244374), Rusk(id:9895), Mobnoboka(id:35218), Kangoshiyouichi(id:100531), Masabb(id:71275), Okztosh(id:27983), Nalc(id:139567), Mmm31(id:31467), Chujuki(id:243505), 東海林 俊夫(id:183583), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_44c79283a42d7f1e4f71bd04700aa90d
+      translationID: tr_75694bdf9f3fdad0366cec85b210e9ce

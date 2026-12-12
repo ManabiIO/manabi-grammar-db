@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1352
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: 開隊に先立って、要員は空路で柳本に到着している。
+  translations:
+    en: Before the opening, the members had arrived at Yanagimoto by air.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01804
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '66'
+      url: https://ja.wikipedia.org/w/index.php?curid=1429345
+      publishedText: 開隊に先立って、要員は空路で柳本に到着している。
+      publishedTextSHA256: b6b784b3341f94e84bc5a4679ada71bcac42c224b44ed2dcd27c19ba4dd4fed0
+    translation:
+      language: en
+      sentenceID: '66'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Before the opening, the members had arrived at Yanagimoto by air.
+      publishedTextSHA256: 047f5fa7ae261473e767b0de6030e682abb5c836234f5cc867401a5e7e189a62
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01804.xml
+      sha256: 5e1c0b33756e64975b469e40ab8015e9a2bf36ce3a025be8ec83a7f36ccc1177
+      title: 美保海軍航空隊
+      pageID: '1429345'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RH_6689
+      copyright: copyright (c) 2010 Point136(id:211299), 水雷艇鷂(id:88343), 曾禰越後守(id:183605), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1429345&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), 水雷艇鷂(id:88343), 曾禰越後守(id:183605), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_037b528ce223a34d3e4764b8f301dc0f
+      translationID: tr_3028dd8946da40d7ef1d48a6a4cc08d3

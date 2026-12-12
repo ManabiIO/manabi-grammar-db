@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1742
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: 2度目とあって九尾の狐対策を十分に練ったため、討伐軍は次第に九尾の狐を追い込んでいった。
+  translations:
+    en: Because it was the second attack, the force had carefully planned the hunt and they slowly drove the nine-tailed fox into a corner.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00366
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=249693
+      publishedText: 2度目とあって九尾の狐対策を十分に練ったため、討伐軍は次第に九尾の狐を追い込んでいった。
+      publishedTextSHA256: c85fa2b69f2b381807c259ac4909c1a9b2541f9d7743cb21b56bd7fe45372dcf
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Because it was the second attack, the force had carefully planned the hunt and they slowly drove the nine-tailed fox into a corner.
+      publishedTextSHA256: 6abd3a90fe1e866296659d28eed953134ff1d20561a72eba59e43d3d7d00f6f5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00366.xml
+      sha256: 632f463e8be29649f8d99f324ad8ebe5365737288d1bb9eb978dc8aa6153ad1d
+      title: 玉藻前
+      pageID: '249693'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Mt.saki(id:34569), Hideyuki(id:9577), Nnh(id:474), 水野白楓(id:22811), PixelBot(id:166734), Tiyoringo(id:70026), 逃亡者(id:14864), MIO(id:31681), Shoiko(id:127739), Escarbot(id:59151), PipepBot(id:146181), Charm(id:164744), 日陰猫Joga(id:9749), 紗羅 憐霞(id:170382), Miya(id:1881), Kone(id:377), Loveless(id:129239), 佐目(id:65316), Suisui(id:69), 山葵(id:18283), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=249693&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Mt.saki(id:34569), Hideyuki(id:9577), Nnh(id:474), 水野白楓(id:22811), PixelBot(id:166734), Tiyoringo(id:70026), 逃亡者(id:14864), MIO(id:31681), Shoiko(id:127739), Escarbot(id:59151), PipepBot(id:146181), Charm(id:164744), 日陰猫Joga(id:9749), 紗羅 憐霞(id:170382), Miya(id:1881), Kone(id:377), Loveless(id:129239), 佐目(id:65316), Suisui(id:69), 山葵(id:18283), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9c3106ddadc8f591bccd529411c533b8
+      translationID: tr_482fac3812afdcecb6b5c84631edd6a5

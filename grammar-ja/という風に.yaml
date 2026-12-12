@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.830
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: その工程は、除殻、加塩、洗浄、整形、煮熟、焙乾、二度煮、乾燥というふうになる。
+  translations:
+    en: The process consists of shell removal, salting, washing, shaping, stewing, roasting and drying, a second stewing and finally drying.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01046
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=100801
+      publishedText: その工程は、除殻、加塩、洗浄、整形、煮熟、焙乾、二度煮、乾燥というふうになる。
+      publishedTextSHA256: ee52ebb42c27f11c3ec08e31d272c606f8029207fa2a9ea2f6c86928f4dc94d0
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The process consists of shell removal, salting, washing, shaping, stewing, roasting and drying, a second stewing and finally drying.
+      publishedTextSHA256: 2dd6d90ebcf28206638685ca2b1b02c2adbfdebf0321d2cb8beba4077c8066b4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01046.xml
+      sha256: 4d099665b94e4a6080f2437fbb3efc851b62b6a1a38b327c164f2b4a89442ba0
+      title: アワビ
+      pageID: '100801'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 千葉県民(id:24321), Ligar(id:12623), AlleborgoBot(id:119729), こたつ狼(id:27622), Ypacaraí(id:11031), KMT(id:1772), Hhaithait(id:37092), DragonBot(id:161936), Fooke(id:6585), Roger(id:9883), Kumatora(id:16941), XOP(id:42473), DrFO.Tn.Bot(id:219878), El bot de la dieta(id:181702), Zz2(id:30288), Johncapistrano(id:969), Hezzaremax(id:203185), 柚子胡椒(id:135403), Rei-bot(id:94097), 保昌(id:154365), Loveless(id:129239), Point136(id:211299), Nuoto(id:81952), あおもりくま(id:143606), Nipisiquit(id:62077), 白糸(id:47025), FlaBot(id:30804), 金沢文鎮(id:10856), Excavator(id:25917), Mamasaid(id:2903), DumZiBoT(id:230315), ととりん(id:31982), 江口磐世☆(id:168037), マクガイア(id:33346), MlolM(id:24777), Ikazuchi(id:92573), Mcomp(id:203161), Tekken(id:546), Pieria(id:48925), NKEISK(id:17523), BOT-Superzerocool(id:65015), Shinkansen(id:13703), 〆名霧檎(id:76435), Vina-iwbot(id:56449), RoboDick(id:34097), 竃馬(id:102733), Miketukunibito(id:9680), VolkovBot(id:105371), Miketsukunibito(id:10208), YurikBot(id:18605), SuisuiBot(id:10165), Rislimric(id:54531), N yotarou(id:60870), Mspte(id:115983), あるかえお(id:67058), Balmung0731-AWB(id:223943), Corwin(id:973), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=100801&action=history
+    attribution: 'copyright (c) 2010 千葉県民(id:24321), Ligar(id:12623), AlleborgoBot(id:119729), こたつ狼(id:27622), Ypacaraí(id:11031), KMT(id:1772), Hhaithait(id:37092), DragonBot(id:161936), Fooke(id:6585), Roger(id:9883), Kumatora(id:16941), XOP(id:42473), DrFO.Tn.Bot(id:219878), El bot de la dieta(id:181702), Zz2(id:30288), Johncapistrano(id:969), Hezzaremax(id:203185), 柚子胡椒(id:135403), Rei-bot(id:94097), 保昌(id:154365), Loveless(id:129239), Point136(id:211299), Nuoto(id:81952), あおもりくま(id:143606), Nipisiquit(id:62077), 白糸(id:47025), FlaBot(id:30804), 金沢文鎮(id:10856), Excavator(id:25917), Mamasaid(id:2903), DumZiBoT(id:230315), ととりん(id:31982), 江口磐世☆(id:168037), マクガイア(id:33346), MlolM(id:24777), Ikazuchi(id:92573), Mcomp(id:203161), Tekken(id:546), Pieria(id:48925), NKEISK(id:17523), BOT-Superzerocool(id:65015), Shinkansen(id:13703), 〆名霧檎(id:76435), Vina-iwbot(id:56449), RoboDick(id:34097), 竃馬(id:102733), Miketukunibito(id:9680), VolkovBot(id:105371), Miketsukunibito(id:10208), YurikBot(id:18605), SuisuiBot(id:10165), Rislimric(id:54531), N yotarou(id:60870), Mspte(id:115983), あるかえお(id:67058), Balmung0731-AWB(id:223943), Corwin(id:973), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3423dbdeb5deb29e773a34b1f43ccd72
+      translationID: tr_8333b95d4fdc4c669d09f7a8ada3d372

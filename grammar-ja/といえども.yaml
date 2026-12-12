@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1730
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: 貴族といえども減刑は許されず、恩赦の対象にもならなかった。
+  translations:
+    en: Even nobles were neither given reduction of the penalty nor granted amnesty.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01391
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=475508
+      publishedText: 貴族といえども減刑は許されず、恩赦の対象にもならなかった。
+      publishedTextSHA256: 22c82d313141ae100001239b90d94d597ebc6adf19ded2661527a89f3a99b98d
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even nobles were neither given reduction of the penalty nor granted amnesty.
+      publishedTextSHA256: 8497058138f2a04adbd0a2ac8adee20535252dfcc0f711a1027ec861803e441f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01391.xml
+      sha256: 9785c8f399329df5c44cc806308562e0c7390dfd01824b8214b95864788fbd41
+      title: 八虐
+      pageID: '475508'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YK_5384
+      copyright: copyright (c) 2010 BitBucket(id:30999), Bueller 007(id:30970), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=475508&action=history
+    attribution: 'copyright (c) 2010 BitBucket(id:30999), Bueller 007(id:30970), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9dc22fd414b6ebfd60a85ab07aa9c4cc
+      translationID: tr_5166753f11895c75ea0ddf53742893af

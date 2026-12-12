@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.674
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 事実上の宣戦布告である。
+  translations:
+    en: This was in reality a declaration of war.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00033
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '48'
+      url: https://ja.wikipedia.org/w/index.php?curid=95187
+      publishedText: 事実上の宣戦布告である。
+      publishedTextSHA256: b7f7b8d46824949f2a92b1eb672fd21a3ace4be026f8bb99fb66fd12a7e6a409
+    translation:
+      language: en
+      sentenceID: '48'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This was in reality a declaration of war.
+      publishedTextSHA256: faf79db323e8d0393024efcd46e5c5e853db9b6902653d17ed55ca590b566697
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00033.xml
+      sha256: b9924183168508144f25a1430d412046927ef1b8bee219c65235f76b514f1473
+      title: 応永の乱
+      pageID: '95187'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: SO_4228
+      copyright: copyright (c) 2010 Rusk(id:9895), Jugger90(id:17088), Nnh(id:474), Miketsukunibito(id:10208), 水野白楓(id:22811), Himazin(id:22034), 武蔵野武蔵(id:7343), 味っ子(id:17086), Yosemite(id:5808), Saaki(id:43602), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=95187&action=history
+    attribution: 'copyright (c) 2010 Rusk(id:9895), Jugger90(id:17088), Nnh(id:474), Miketsukunibito(id:10208), 水野白楓(id:22811), Himazin(id:22034), 武蔵野武蔵(id:7343), 味っ子(id:17086), Yosemite(id:5808), Saaki(id:43602), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3ba7b9712cf54b642c8d9a936691a833
+      translationID: tr_42a25e470c043205961c9d8dbc3f0cac

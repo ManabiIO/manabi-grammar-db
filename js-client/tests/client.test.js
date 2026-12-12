@@ -50,6 +50,20 @@ describe('ManabiGrammarDbClient', () => {
     expect(ga.data.info.en).not.toHaveProperty('Meaning');
   });
 
+  it('retains article-specific credits and the checked English translation on より', () => {
+    const pair = client.get('ja', 'より', 3).data.exampleSentences.find(e => e.provenance.provider === 'NICT Kyoto');
+    expect(pair.translationOrigin).toBe('human');
+    expect(pair.provenance).toMatchObject({
+      article: { member: 'CLT/CLT01308.xml', pageID: '760531' },
+      original: { sentenceID: '7', publishedText: pair.sentence },
+      translation: { sentenceID: '7', publishedText: pair.translations.en },
+      license: { id: 'CC-BY-SA-3.0' }
+    });
+    expect(pair.provenance.attribution).toContain(pair.provenance.article.copyright);
+    expect(pair.provenance.historyURL).toBe(pair.provenance.original.url + '&action=history');
+    expect(pair.sourceUrl).toMatch(/kyoto\.md#clt01308$/);
+  });
+
   it('gets a single headword', () => {
     const ha = client.get('ja', 'は', 1);
     expect(ha).not.toBeNull();

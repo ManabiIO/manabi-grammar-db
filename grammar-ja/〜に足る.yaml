@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1332
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: 定朝の風を襲ったいわゆる定朝様（-よう）の作例はやがて形式化に堕していったのに対し、この阿弥陀像は定朝の代表作として推奨するに足る優作である。
+  translations:
+    en: While examples of work in the Jocho style of sculpture came to be formalized, this Amida statue is a superb work which is highly acclaimed as a representative work of Jocho.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00052
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=77282
+      publishedText: 定朝の風を襲ったいわゆる定朝様（-よう）の作例はやがて形式化に堕していったのに対し、この阿弥陀像は定朝の代表作として推奨するに足る優作である。
+      publishedTextSHA256: 4a0991a3b3bc2f95a5ac77a2dad2503d9cc1f24dafbd306dff194738daefe7e5
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: While examples of work in the Jocho style of sculpture came to be formalized, this Amida statue is a superb work which is highly acclaimed as a representative work of Jocho.
+      publishedTextSHA256: 75de53f2fa13722957e1d847a09aef253915665be8e9981aad6e2cce44b3a6cb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00052.xml
+      sha256: 4c38aceb4aa5f09242a5eeaad5cdc5b86988f8f8dae2ba476cfad4ceec25fdcc
+      title: 定朝
+      pageID: '77282'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: DO_4215
+      copyright: copyright (c) 2010 Ligar(id:12623), 浩(id:70121), R28Bot(id:177951), 松茸(id:27535), Wei Yuan(id:13342), 663highland(id:18755), Andee(id:20421), Yas(id:739), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=77282&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), 浩(id:70121), R28Bot(id:177951), 松茸(id:27535), Wei Yuan(id:13342), 663highland(id:18755), Andee(id:20421), Yas(id:739), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_40c3d469e583fc3ddb6ff995e22ec0ad
+      translationID: tr_cded5e404a40a11af874a7a702055538

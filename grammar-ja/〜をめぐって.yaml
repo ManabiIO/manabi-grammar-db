@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1676
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: そして、この両派が互いに将軍継嗣をめぐって争う。
+  translations:
+    en: Each of the groups was in dispute over who would succeed the Shogun.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02515
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=44370
+      publishedText: そして、この両派が互いに将軍継嗣をめぐって争う。
+      publishedTextSHA256: 0d077f57a4cfdacf2293dd75e49f6f68c011c18706c23dee5b92dbd0550d7e19
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Each of the groups was in dispute over who would succeed the Shogun.
+      publishedTextSHA256: 6514b44132e2bd96770998109ef7f7771a1cfdaa15e717332b45d23b6e61af05
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02515.xml
+      sha256: 14bee690ca8d1104a03485b4a3c977935705e00675cd9c3d10e2305131083687
+      title: 徳川家定
+      pageID: '44370'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: OR_6541
+      copyright: copyright (c) 2010 Immergruen(id:53578), ドルチェット(id:46458), Moro99(id:13887), Nnh(id:474), Isorhiza(id:41806), Πrate(id:11329), 経済準学士(id:22656), Reggaeman(id:6214), PATMAN(id:145791), Kansai explorer(id:48975), Doskoi 8(id:1070), 武蔵野武蔵(id:7343), Rai koku(id:1661), Taachan(id:106191), 飲んでも飲まれるな(id:120588), Alex K(id:86829), Azusayumi7(id:21082), A-Taul(id:41790), Goki(id:7107), Loveless(id:129239), Chobot(id:20846), こぶまき(id:38278), 難民(id:4644), Yas(id:739), Maakun(id:16735), Kouko0515(id:100370), Kzhr(id:131), YOUJI(id:172173), Tosiho(id:73924), M-sho-gun(id:88956), Izayohi(id:13095), Zeiss(id:97453), うなずくん(id:133098), 目白梅(id:141468), やりたこ(id:113528), Carbuncle(id:346), ＮＡＮＡＮＮＡ(id:27430), Woyzzeck(id:8923), 松茸(id:27535), 古聞(id:110289), 三浦大輔(id:93377), Hazuki(id:37810), 右.翼団体幹部候補生(id:274325), Sorrysorry(id:102591), 小者(id:172526), Escarbot(id:59151), Sanmari(id:1707), MDR-SK(id:192066), Rusk(id:9895), 掃除屋ケンちゃん(id:101824), Carkuni(id:79281), VolkovBot(id:105371), Villeneuve1982(id:22620), 上田隼人(id:23104), Ykanada(id:53480), 完璧主義(id:24971), Suisui(id:69), Tossie(id:140239), きまま(id:183217), FelMen(id:126004), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=44370&action=history
+    attribution: 'copyright (c) 2010 Immergruen(id:53578), ドルチェット(id:46458), Moro99(id:13887), Nnh(id:474), Isorhiza(id:41806), Πrate(id:11329), 経済準学士(id:22656), Reggaeman(id:6214), PATMAN(id:145791), Kansai explorer(id:48975), Doskoi 8(id:1070), 武蔵野武蔵(id:7343), Rai koku(id:1661), Taachan(id:106191), 飲んでも飲まれるな(id:120588), Alex K(id:86829), Azusayumi7(id:21082), A-Taul(id:41790), Goki(id:7107), Loveless(id:129239), Chobot(id:20846), こぶまき(id:38278), 難民(id:4644), Yas(id:739), Maakun(id:16735), Kouko0515(id:100370), Kzhr(id:131), YOUJI(id:172173), Tosiho(id:73924), M-sho-gun(id:88956), Izayohi(id:13095), Zeiss(id:97453), うなずくん(id:133098), 目白梅(id:141468), やりたこ(id:113528), Carbuncle(id:346), ＮＡＮＡＮＮＡ(id:27430), Woyzzeck(id:8923), 松茸(id:27535), 古聞(id:110289), 三浦大輔(id:93377), Hazuki(id:37810), 右.翼団体幹部候補生(id:274325), Sorrysorry(id:102591), 小者(id:172526), Escarbot(id:59151), Sanmari(id:1707), MDR-SK(id:192066), Rusk(id:9895), 掃除屋ケンちゃん(id:101824), Carkuni(id:79281), VolkovBot(id:105371), Villeneuve1982(id:22620), 上田隼人(id:23104), Ykanada(id:53480), 完璧主義(id:24971), Suisui(id:69), Tossie(id:140239), きまま(id:183217), FelMen(id:126004), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_802a077d5b997b0d464d1aca922e9437
+      translationID: tr_6254d29df863945d82dda3484a5dc1de

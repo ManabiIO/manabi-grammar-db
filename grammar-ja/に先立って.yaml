@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1684
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 空海が高野山の開山に先立って大峯山で修行した。
+  translations:
+    en: Kukai (Kobo Daishi) practiced asceticism at Mt. Omine before founding a temple at Mt. Koya.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#sat00435
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=968271
+      publishedText: 空海が高野山の開山に先立って大峯山で修行した。
+      publishedTextSHA256: 1732e98f1fb64c97777c319242788dfd3231b187bdb51319fac2c393800f50dd
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kukai (Kobo Daishi) practiced asceticism at Mt. Omine before founding a temple at Mt. Koya.
+      publishedTextSHA256: aea3d57e9c03cca8f315d9b217da908fb0565d64c98af05f225ec9a4a93e9bf2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SAT/SAT00435.xml
+      sha256: a5480dd02ef85ecaa78242a192667884dac672f8f471cf6dff5c275cdea6b12c
+      title: 天河大弁財天社
+      pageID: '968271'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NM_5685
+      copyright: copyright (c) 2010 どんどん(id:172259), Nnh(id:474), Urania(id:7213), Kaboyose-DSD(id:123658), 663highland(id:18755), Kansai explorer(id:48975), Setu(id:88), Enamelpajama(id:69558), 三日月(id:19540), Aska-sacra(id:8180), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=968271&action=history
+    attribution: 'copyright (c) 2010 どんどん(id:172259), Nnh(id:474), Urania(id:7213), Kaboyose-DSD(id:123658), 663highland(id:18755), Kansai explorer(id:48975), Setu(id:88), Enamelpajama(id:69558), 三日月(id:19540), Aska-sacra(id:8180), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c6523b2c77b9176cb72ffef3d9a5ca10
+      translationID: tr_b1589998d3519eaaf7057c1a67b051a2

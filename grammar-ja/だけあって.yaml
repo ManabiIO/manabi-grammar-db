@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.965
 ruleVersion: 14
 examples: []
+exampleSentences:
+- sentence: 扱う範囲は総合学術誌を目指しただけあって広範であった。
+  translations:
+    en: Just as expected of a general academic bulletin, it dealt with wide issues.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01606
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '60'
+      url: https://ja.wikipedia.org/w/index.php?curid=1007758
+      publishedText: 扱う範囲は総合学術誌を目指しただけあって広範であった。
+      publishedTextSHA256: c4b806665d7c7f494d88d64fcd55b5ce7b33bc2068a5861c1049bed007f5bcf1
+    translation:
+      language: en
+      sentenceID: '60'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Just as expected of a general academic bulletin, it dealt with wide issues.
+      publishedTextSHA256: 236c3c3ce1ae0097cdb0c4a27c05aa2bad247a679bb4e3d525ac3b13e006e731
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01606.xml
+      sha256: a135110e8d2570de83bde98a82098728e7342c3a1ce4407ddb69562a11169ec7
+      title: 明六雑誌
+      pageID: '1007758'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 MDR-SK(id:192066), Straysheep(id:42448), 竃馬(id:102733), Hatenaboshi(id:190975), Dokutou(id:14850), Rambler(id:59491), Tears for Asia(id:61412), Shaorin(id:168139), Point136(id:211299), Fffkk(id:261100), Component(id:146478), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1007758&action=history
+    attribution: 'copyright (c) 2010 MDR-SK(id:192066), Straysheep(id:42448), 竃馬(id:102733), Hatenaboshi(id:190975), Dokutou(id:14850), Rambler(id:59491), Tears for Asia(id:61412), Shaorin(id:168139), Point136(id:211299), Fffkk(id:261100), Component(id:146478), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7b1cf82faa19325df55a66de85cc7bf8
+      translationID: tr_087529c42995d2cc31b44624da436b88

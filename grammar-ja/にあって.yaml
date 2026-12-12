@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1322
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 仏門にあっても肉食し酒をこよなく愛した。
+  translations:
+    en: Although being a priest, Tosai ate meat and had great love for sake.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00693
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '33'
+      url: https://ja.wikipedia.org/w/index.php?curid=846871
+      publishedText: 仏門にあっても肉食し酒をこよなく愛した。
+      publishedTextSHA256: 96330f0873a36d9be3feedb11f943f6a9add75f3af3ed81593f100d85368ef9a
+    translation:
+      language: en
+      sentenceID: '33'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Although being a priest, Tosai ate meat and had great love for sake.
+      publishedTextSHA256: 9bc169b2d6d4374bd57f4809f0b888bb5e8998e0e0f2bd1f1895c59066ca2025
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00693.xml
+      sha256: f201af76e739155d2b246084d2c57ea48b7efd154bba563f3f94b625603360b3
+      title: 趙陶斎
+      pageID: '846871'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 Oxhop(id:2551), ととりん(id:31982), ZassouTori(id:136771), Goki(id:7107), 松茸(id:27535), Point136(id:211299), 蔭人(id:80171), Kurihaya(id:132524), Kaznov17(id:68122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=846871&action=history
+    attribution: 'copyright (c) 2010 Oxhop(id:2551), ととりん(id:31982), ZassouTori(id:136771), Goki(id:7107), 松茸(id:27535), Point136(id:211299), 蔭人(id:80171), Kurihaya(id:132524), Kaznov17(id:68122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_636726e205a46acd6ff212bc8c37973f
+      translationID: tr_c1c27fe06f49128dc903830f936c0fa7

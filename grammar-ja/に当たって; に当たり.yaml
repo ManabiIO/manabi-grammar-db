@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.506
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 食べるに当たって柿の葉は剥がして食べる。
+  translations:
+    en: Persimmon leaves are peeled off when eating.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01803
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=492958
+      publishedText: 食べるに当たって柿の葉は剥がして食べる。
+      publishedTextSHA256: 1e2541dde32c870525eedcb6812a1eeb9284e0bf0086fd3cdbbe1fb53b1a2740
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Persimmon leaves are peeled off when eating.
+      publishedTextSHA256: b2569139afec1187bbc3d2b1d87919dd34e7eb5ab2812aca301e2391f26b853a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01803.xml
+      sha256: 3b23311896936175e5cb2958d4d9c42e1d6b86f59856c2c957d8ec927836a614
+      title: 柿の葉寿司
+      pageID: '492958'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TA_6414
+      copyright: copyright (c) 2010 パの字(id:34188), Opponent(id:720), 目白梅(id:141468), Kazoooo(id:129492), Bakkai(id:7233), Mutumi06(id:82739), Qaz(id:46297), Cho-ji(id:45537), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=492958&action=history
+    attribution: 'copyright (c) 2010 パの字(id:34188), Opponent(id:720), 目白梅(id:141468), Kazoooo(id:129492), Bakkai(id:7233), Mutumi06(id:82739), Qaz(id:46297), Cho-ji(id:45537), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fe14fa52e284c506eb30c438887d95e6
+      translationID: tr_23d2b719e18cd0d0bbeeb5fa33af7f87

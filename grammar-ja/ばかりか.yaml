@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.303
 ruleVersion: 17
 examples: []
+exampleSentences:
+- sentence: しかし、後には側近ばかりか大大名にもこれを強制した。
+  translations:
+    en: Later, he even forced not only his close advisors but also the more powerful daimyo to perform.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02494
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '122'
+      url: https://ja.wikipedia.org/w/index.php?curid=30624
+      publishedText: しかし、後には側近ばかりか大大名にもこれを強制した。
+      publishedTextSHA256: 8ccb7696bccf149aaf3de31175fc065a0e82adca384a487a785fe7ea965702c0
+    translation:
+      language: en
+      sentenceID: '122'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Later, he even forced not only his close advisors but also the more powerful daimyo to perform.
+      publishedTextSHA256: 5723bb4e801608a3289662eb572a5143e65716dfac7cb69be0012989c60f390f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02494.xml
+      sha256: f30cdecfe6da75244b67435e4720e19ba96672615763805204b38e3f3b723d45
+      title: 徳川綱吉
+      pageID: '30624'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_6416
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Sat666(id:127263), Bletchingly(id:21356), Nnh(id:474), Ojigiri(id:329), DragonBot(id:161936), Cprobot(id:97843), Lupinoid(id:68), 飲んでも飲まれるな(id:120588), Tribot(id:186681), Alex K(id:86829), でここ(id:9565), らりた(id:1327), 代言人(id:33675), IwaimBot(id:190695), Tamago915(id:11009), 百楽天(id:5266), 麦塚ほとり(id:54917), Maakun(id:16735), Kzhr(id:131), M-sho-gun(id:88956), Tosiho(id:73924), つね(id:123605), Carbuncle(id:346), たね(id:10372), Project(id:11782), 松茸(id:27535), Tomos(id:10), Seibuabina(id:37532), Viamedia(id:109883), 前図書頭(id:134750), YukkeBot(id:251107), Kagetudo(id:163875), はるひ(id:59079), 彩華1226(id:64711), Sanmari(id:1707), Xqbot(id:273540), Tietew(id:4054), 博物学博士(id:33603), Nekosuki600(id:21263), N7a-n7a(id:133436), Richknight(id:141069), Suisui(id:69), 立志堂(id:132177), 小太刀(id:18154), ちょーばみ(id:194335), Omaemona1982(id:298245), Reggaeman(id:6214), ブリキの太鼓叩き(id:3586), Charenji(id:7908), Doskoi 8(id:1070), TXiKiBoT(id:107492), Rai koku(id:1661), 武蔵野武蔵(id:7343), Johncapistrano(id:969), Hhst(id:13720), DNCAL(id:120593), Azusayumi7(id:21082), 下総大納言(id:43461), UMBRO(id:100484), Loveless(id:129239), Chobot(id:20846), こぶまき(id:38278), YOUJI(id:172173), LERK(id:4460), Izayohi(id:13095), やりたこ(id:113528), Aifjiofjioejafaewra(id:189619), 水野白楓(id:22811), Soulbot(id:72267), Carkuni(id:79281), 鉈上じゃ乱(id:193027), VolkovBot(id:105371), Touryuuuan(id:89696), Miya.m(id:4662), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=30624&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Sat666(id:127263), Bletchingly(id:21356), Nnh(id:474), Ojigiri(id:329), DragonBot(id:161936), Cprobot(id:97843), Lupinoid(id:68), 飲んでも飲まれるな(id:120588), Tribot(id:186681), Alex K(id:86829), でここ(id:9565), らりた(id:1327), 代言人(id:33675), IwaimBot(id:190695), Tamago915(id:11009), 百楽天(id:5266), 麦塚ほとり(id:54917), Maakun(id:16735), Kzhr(id:131), M-sho-gun(id:88956), Tosiho(id:73924), つね(id:123605), Carbuncle(id:346), たね(id:10372), Project(id:11782), 松茸(id:27535), Tomos(id:10), Seibuabina(id:37532), Viamedia(id:109883), 前図書頭(id:134750), YukkeBot(id:251107), Kagetudo(id:163875), はるひ(id:59079), 彩華1226(id:64711), Sanmari(id:1707), Xqbot(id:273540), Tietew(id:4054), 博物学博士(id:33603), Nekosuki600(id:21263), N7a-n7a(id:133436), Richknight(id:141069), Suisui(id:69), 立志堂(id:132177), 小太刀(id:18154), ちょーばみ(id:194335), Omaemona1982(id:298245), Reggaeman(id:6214), ブリキの太鼓叩き(id:3586), Charenji(id:7908), Doskoi 8(id:1070), TXiKiBoT(id:107492), Rai koku(id:1661), 武蔵野武蔵(id:7343), Johncapistrano(id:969), Hhst(id:13720), DNCAL(id:120593), Azusayumi7(id:21082), 下総大納言(id:43461), UMBRO(id:100484), Loveless(id:129239), Chobot(id:20846), こぶまき(id:38278), YOUJI(id:172173), LERK(id:4460), Izayohi(id:13095), やりたこ(id:113528), Aifjiofjioejafaewra(id:189619), 水野白楓(id:22811), Soulbot(id:72267), Carkuni(id:79281), 鉈上じゃ乱(id:193027), VolkovBot(id:105371), Touryuuuan(id:89696), Miya.m(id:4662), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5088056560f879c338c0af013d1b48ff
+      translationID: tr_5398598fa455227555c9082367bd9c0f

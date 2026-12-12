@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1299
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: スポーツの定義は曖昧であり、武道の定義はさらにも増して曖昧である。
+  translations:
+    en: The definition of the sport is ambiguous, but that of the budo is even more so.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00339
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=28729
+      publishedText: スポーツの定義は曖昧であり、武道の定義はさらにも増して曖昧である。
+      publishedTextSHA256: b983c8c475be510217e7655215eae2847bd96e4edabe6bf5e4b399e8f9a278c3
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The definition of the sport is ambiguous, but that of the budo is even more so.
+      publishedTextSHA256: d21a9bf9c579cc2d77829dd2d0b74dfa3bbe82e454031b57b369efbfdd35a65c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00339.xml
+      sha256: de2299231539a0a7d0a30126cbfd2151ce67ead78b89c94cf8719f5587a6dea3
+      title: 武道
+      pageID: '28729'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_5965
+      copyright: copyright (c) 2010 ポポロ(id:119934), AlleborgoBot(id:119729), Nnh(id:474), 五寸法師(id:30519), Cureless(id:85558), Eskimbot(id:29676), Tetuwotakenshi(id:60111), おはぐろ蜻蛉(id:8405), Koba-chan(id:860), Slayerd(id:285582), OKBot(id:143139), DorganBot(id:149946), Plume(id:28701), Miskij(id:13386), OSY(id:35563), Bandalgom(id:31841), さららゆら(id:12274), LionMask(id:15256), A-Taul(id:41790), ゴドー(id:171046), BotMultichill(id:132395), 夜天光(id:61243), Bit(id:2197), FlaBot(id:30804), Izayohi(id:13095), FANSTARbot(id:86806), しるふぃ(id:11247), Himazin(id:22034), MIO(id:31681), STBot(id:137943), やっぱこれでしょ(id:7798), Robbot(id:3063), LaaknorBot(id:220851), YukkeBot(id:251107), Zwobot(id:23873), Koba206(id:186409), Phew(id:74086), Kyube(id:9866), Shouta 2012(id:14345), FeZn(id:444), ＮｉＫｅ(id:7512), 海衛士(id:19229), 福太郎(id:132415), Fievarsty(id:201483), Corwin(id:973), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=28729&action=history
+    attribution: 'copyright (c) 2010 ポポロ(id:119934), AlleborgoBot(id:119729), Nnh(id:474), 五寸法師(id:30519), Cureless(id:85558), Eskimbot(id:29676), Tetuwotakenshi(id:60111), おはぐろ蜻蛉(id:8405), Koba-chan(id:860), Slayerd(id:285582), OKBot(id:143139), DorganBot(id:149946), Plume(id:28701), Miskij(id:13386), OSY(id:35563), Bandalgom(id:31841), さららゆら(id:12274), LionMask(id:15256), A-Taul(id:41790), ゴドー(id:171046), BotMultichill(id:132395), 夜天光(id:61243), Bit(id:2197), FlaBot(id:30804), Izayohi(id:13095), FANSTARbot(id:86806), しるふぃ(id:11247), Himazin(id:22034), MIO(id:31681), STBot(id:137943), やっぱこれでしょ(id:7798), Robbot(id:3063), LaaknorBot(id:220851), YukkeBot(id:251107), Zwobot(id:23873), Koba206(id:186409), Phew(id:74086), Kyube(id:9866), Shouta 2012(id:14345), FeZn(id:444), ＮｉＫｅ(id:7512), 海衛士(id:19229), 福太郎(id:132415), Fievarsty(id:201483), Corwin(id:973), Suisui(id:69), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8ad35ad51a6d553d2d3c49bc2eab901d
+      translationID: tr_d0425fe38b81a77351117d275246960d

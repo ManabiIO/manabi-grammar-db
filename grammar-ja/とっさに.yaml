@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1631
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: とっさに、深巣清国が間に割って入り、為朝はこれを射殺した。
+  translations:
+    en: FUKASU no Kiyokuni immediately jumped between them to separate them, but Tametomo shot him dead.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02664
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '61'
+      url: https://ja.wikipedia.org/w/index.php?curid=115668
+      publishedText: とっさに、深巣清国が間に割って入り、為朝はこれを射殺した。
+      publishedTextSHA256: 77afd750e1371864173b924741b68661a83bdf4f7f4306fa9f852b7e19db8c25
+    translation:
+      language: en
+      sentenceID: '61'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: FUKASU no Kiyokuni immediately jumped between them to separate them, but Tametomo shot him dead.
+      publishedTextSHA256: a88b81a28f2776159b08adfdea8f7a8f63404b7a10aed5255b9e37d95c0c872d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02664.xml
+      sha256: c15724c2e8bbff12a56b13e965e9c2c7aa1a8ee9af339de55a85cb5912afc056
+      title: 源為朝
+      pageID: '115668'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6370
+      copyright: copyright (c) 2010 五代雄介(id:67888), 釣ちごちゅが(id:22605), Nnh(id:474), カテゴリ整理専用(id:146185), MIsogi(id:20599), Cprobot(id:97843), Eskimbot(id:29676), Paranoid android(id:9248), 味っ子(id:17086), 武蔵野武蔵(id:7343), Andee(id:20421), Sutou(id:32), 沢田(id:40580), Masyu(id:31065), 赤井彗星(id:18381), Frei(id:12101), Loveless(id:129239), Renjyuman(id:247014), Avxz(id:123412), FlaBot(id:30804), Klesha(id:203751), Sumaru(id:20609), M-sho-gun(id:88956), Izayohi(id:13095), 蒼海牧菜(id:78923), いろはにほへと(id:89648), Carbuncle(id:346), Stanislaus(id:1806), Huemat(id:19503), Okinawan dayo(id:234794), 小者(id:172526), Shota(id:10854), Phew(id:74086), 海衛士(id:19229), R28Bot(id:177951), Nekosuki600(id:21263), のりまき(id:53470), Junger(id:10282), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=115668&action=history
+    attribution: 'copyright (c) 2010 五代雄介(id:67888), 釣ちごちゅが(id:22605), Nnh(id:474), カテゴリ整理専用(id:146185), MIsogi(id:20599), Cprobot(id:97843), Eskimbot(id:29676), Paranoid android(id:9248), 味っ子(id:17086), 武蔵野武蔵(id:7343), Andee(id:20421), Sutou(id:32), 沢田(id:40580), Masyu(id:31065), 赤井彗星(id:18381), Frei(id:12101), Loveless(id:129239), Renjyuman(id:247014), Avxz(id:123412), FlaBot(id:30804), Klesha(id:203751), Sumaru(id:20609), M-sho-gun(id:88956), Izayohi(id:13095), 蒼海牧菜(id:78923), いろはにほへと(id:89648), Carbuncle(id:346), Stanislaus(id:1806), Huemat(id:19503), Okinawan dayo(id:234794), 小者(id:172526), Shota(id:10854), Phew(id:74086), 海衛士(id:19229), R28Bot(id:177951), Nekosuki600(id:21263), のりまき(id:53470), Junger(id:10282), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9c591f030a37da1a48fe96654dee4cee
+      translationID: tr_1e08f28180fe497f60075766c89ff608

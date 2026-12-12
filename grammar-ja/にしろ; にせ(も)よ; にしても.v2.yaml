@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1628
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: 近代以前の作品の有り方は、和歌にせよ散文にせよそれ以前の作品を踏まえるのが前提であると考えられる。
+  translations:
+    en: Literary works, whether poetry or prose, before pre-modern times are assumed to have been based on earlier works.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00153
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '31'
+      url: https://ja.wikipedia.org/w/index.php?curid=83654
+      publishedText: 近代以前の作品の有り方は、和歌にせよ散文にせよそれ以前の作品を踏まえるのが前提であると考えられる。
+      publishedTextSHA256: 88a8fdd98e09a72ad01c829102621b481a69260146c868f5ccab2a4f7d9a0a37
+    translation:
+      language: en
+      sentenceID: '31'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Literary works, whether poetry or prose, before pre-modern times are assumed to have been based on earlier works.
+      publishedTextSHA256: a03f42730954d026b6c7cb8ae409615a7343bac71c12926c45ff7faabb657160
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00153.xml
+      sha256: 1692d433a5c4ae03084bfb45eff954e4813a8f2d48740bda273fe5d527261d59
+      title: 伊勢物語
+      pageID: '83654'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id:71152), Yukawaguchi(id:247744), Charon(id:9162), Jazzy(id:3202), Aiko17(id:28386), Kiev(id:13022), Sshima(id:27978), Masyu(id:31065), Janus01(id:69663), さららゆら(id:12274), 名無し(id:7386), Shimoxx(id:9332), Avxz(id:123412), FlaBot(id:30804), Tiger aki(id:29320), Izayohi(id:13095), SK(id:64397), Transpassive(id:12204), Aney(id:10520), STBot(id:137943), PixelBot(id:166734), しまながし(id:90740), Aphaia(id:3132), NekoJaNekoJa(id:23311), Peachkiller(id:99202), 榎(id:91458), Carkuni(id:79281), VolkovBot(id:105371), 頭痛(id:201680), Corwin(id:973), Alexbot(id:157199), Fir(id:10210), Terotako(id:11853), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=83654&action=history
+    attribution: 'copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id:71152), Yukawaguchi(id:247744), Charon(id:9162), Jazzy(id:3202), Aiko17(id:28386), Kiev(id:13022), Sshima(id:27978), Masyu(id:31065), Janus01(id:69663), さららゆら(id:12274), 名無し(id:7386), Shimoxx(id:9332), Avxz(id:123412), FlaBot(id:30804), Tiger aki(id:29320), Izayohi(id:13095), SK(id:64397), Transpassive(id:12204), Aney(id:10520), STBot(id:137943), PixelBot(id:166734), しまながし(id:90740), Aphaia(id:3132), NekoJaNekoJa(id:23311), Peachkiller(id:99202), 榎(id:91458), Carkuni(id:79281), VolkovBot(id:105371), 頭痛(id:201680), Corwin(id:973), Alexbot(id:157199), Fir(id:10210), Terotako(id:11853), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f988c5e0e3d0677f84982968196cb65f
+      translationID: tr_03e9ff5d6453584ec7c4b9f9c77dd759

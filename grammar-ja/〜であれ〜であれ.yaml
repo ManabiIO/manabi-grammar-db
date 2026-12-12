@@ -1,3 +1,45 @@
 ruleID: grammar.ja.source.takoboto.1750
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: とはいえ、いくら酒豪であってもビールであれ日本酒であれウイスキーであれ、それだけを飲み続けるというのは難しいものである。
+  translations:
+    en: Even a heavy drinker, however, finds it difficult to keep on drinking alcohol only, whether it be beer, sake (Japanese rice wine), or whiskey.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00675
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=500484
+      publishedText: とはいえ、いくら酒豪であってもビールであれ日本酒であれウイスキーであれ、それだけを飲み続けるというのは難しいものである。
+      publishedTextSHA256: 197f7954c6bad9e80eb3f8f11af77a11885149c3c24342fcc54503b322fe8c0e
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even a heavy drinker, however, finds it difficult to keep on drinking alcohol only, whether it be beer, sake (Japanese rice wine), or whiskey.
+      publishedTextSHA256: e09248d4e7efdec6c0adab4c57296d70acf364577487cc14f9006b6948f1447c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00675.xml
+      sha256: fc888b74f9879aacfd08c0d62d3c34beeeccaa3f5971707035176a8a37760406
+      title: 肴
+      pageID: '500484'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 DumZiBoT(id:230315), クモハモハ大王(id:185685), Hutsuki(id:35332), マクガイア(id:33346), Balmung0731(id:99201), 0null0(id:582), Kamuin(id:5241), 青空流(id:216386), Sudpex(id:49537), XOP(id:42473), Tmtm(id:14181), Janus01(id:69663), Doratea(id:37080), Tnm(id:58695), Rislimric(id:54531), A-Taul(id:41790), Point136(id:211299), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=500484&action=history
+    attribution: 'copyright (c) 2010 DumZiBoT(id:230315), クモハモハ大王(id:185685), Hutsuki(id:35332), マクガイア(id:33346), Balmung0731(id:99201), 0null0(id:582), Kamuin(id:5241), 青空流(id:216386), Sudpex(id:49537), XOP(id:42473), Tmtm(id:14181), Janus01(id:69663), Doratea(id:37080), Tnm(id:58695), Rislimric(id:54531), A-Taul(id:41790), Point136(id:211299), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_71f6c4a83e68601c38a83e9e3901165d
+      translationID: tr_b320c3ea058c7b6f1e351e872b54d759
