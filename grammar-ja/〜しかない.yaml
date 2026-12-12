@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.259
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 二人は、駆け落ちという道しかなかった。
+  translations:
+    en: The pair have no choice but to elope.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01747
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '47'
+      url: https://ja.wikipedia.org/w/index.php?curid=328287
+      publishedText: 二人は、駆け落ちという道しかなかった。
+      publishedTextSHA256: 132cb7435718fcfb4de6fdc9109e71b17ba5e8c748f56a1a95a8f61ca006d7b6
+    translation:
+      language: en
+      sentenceID: '47'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The pair have no choice but to elope.
+      publishedTextSHA256: 649bb32f841e4bd54b5203e5cee056c8e16c462022ab37c19f6257e85750b84c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01747.xml
+      sha256: 846e6918e43ecd5419a4db110e759597220c09713adf7d775de670b2f1b95347
+      title: 仮名手本忠臣蔵
+      pageID: '328287'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Serenity(id:65762), Tomzo(id:16777), 0null0(id:582), あずきもなか(id:125012), Charenji(id:7908), Herr Weißes(id:71029), 二八(id:10408), D.h(id:79056), Extrahitz(id:26245), 味っ子(id:17086), Ohura(id:5986), ShikiH(id:181574), Dream100(id:41924), Nyanya(id:55612), Yukichi99(id:29402), OSY(id:35563), Penpen(id:18815), 諸星団(id:72202), YukkeBot2(id:251491), Bankokuya(id:91191), Tak1701d(id:109054), ZERO(id:3727), Tratto(id:55188), Izayohi(id:13095), ととりん(id:31982), PANYNJ(id:38638), 超プロ住民(id:279825), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), Yassie(id:36011), MDR-SK(id:192066), 白拍子花子(id:244805), Kokada jnet(id:84730), 餡庵(id:80820), 海の家(id:26045), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=328287&action=history
+    attribution: 'copyright (c) 2010 Serenity(id:65762), Tomzo(id:16777), 0null0(id:582), あずきもなか(id:125012), Charenji(id:7908), Herr Weißes(id:71029), 二八(id:10408), D.h(id:79056), Extrahitz(id:26245), 味っ子(id:17086), Ohura(id:5986), ShikiH(id:181574), Dream100(id:41924), Nyanya(id:55612), Yukichi99(id:29402), OSY(id:35563), Penpen(id:18815), 諸星団(id:72202), YukkeBot2(id:251491), Bankokuya(id:91191), Tak1701d(id:109054), ZERO(id:3727), Tratto(id:55188), Izayohi(id:13095), ととりん(id:31982), PANYNJ(id:38638), 超プロ住民(id:279825), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), Yassie(id:36011), MDR-SK(id:192066), 白拍子花子(id:244805), Kokada jnet(id:84730), 餡庵(id:80820), 海の家(id:26045), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_13bff3714dd397915d0e075e110930d5
+      translationID: tr_1c5f44b2e66666da7a41b0b090cd37fe
 - sentence: "どちらか一方が出て行くしかないな。"
   translations:
     en: "One of us will have to go."

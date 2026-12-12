@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.703
 ruleVersion: 13
 examples: []
 exampleSentences:
+- sentence: 静はその場から泣きつつ立ち去る。
+  translations:
+    en: Shizuka leaves the scene in tears.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01735
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '29'
+      url: https://ja.wikipedia.org/w/index.php?curid=313647
+      publishedText: 静はその場から泣きつつ立ち去る。
+      publishedTextSHA256: d92ab6173260a4300b65a4175d049f65f0dc6640f24658c2477f296cf2941333
+    translation:
+      language: en
+      sentenceID: '29'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Shizuka leaves the scene in tears.
+      publishedTextSHA256: 9036d572087e78f5fd4345248b530a407b403dfdce13ab3ea52ad8def8d48737
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01735.xml
+      sha256: 1e67976e9c7a4871dded4c28ed8709014052cd943935bb75d89f486bed692e6d
+      title: 船弁慶
+      pageID: '313647'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KH_6523
+      copyright: copyright (c) 2010 柏木ゆげひ(id:121321), Izayohi(id:13095), Miya(id:1881), R28Bot(id:177951), ささがに(id:228586), R2c2(id:45847), YukkeBot(id:251107), Toki-ho(id:10691), はるひ(id:59079), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=313647&action=history
+    attribution: 'copyright (c) 2010 柏木ゆげひ(id:121321), Izayohi(id:13095), Miya(id:1881), R28Bot(id:177951), ささがに(id:228586), R2c2(id:45847), YukkeBot(id:251107), Toki-ho(id:10691), はるひ(id:59079), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_372c34546669596fb2ff35f1428eae6d
+      translationID: tr_7a11564e5fe8fcf21a72d24a2a76b7ef
 - sentence: "彼女は、どこか別のところにいたいと願いつつ、彼の隣に座った。"
   translations:
     en: "She sat next to him wishing she were somewhere else."

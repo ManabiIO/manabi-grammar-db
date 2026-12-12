@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1696
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: ただし、季節を問わずに三打ないし四打する禅堂もある。
+  translations:
+    en: However, some Zendo halls give three or four strikes regardless of the season.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00804
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=1158845
+      publishedText: ただし、季節を問わずに三打ないし四打する禅堂もある。
+      publishedTextSHA256: c2f8e8c8e9c6f763f10a5250f405036d211d6f0559356a79819314e0573e0857
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, some Zendo halls give three or four strikes regardless of the season.
+      publishedTextSHA256: d4a36fb611c0f469e6c8c7ecfcd6ae6b94a5d9481155675589713c24d5fda057
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00804.xml
+      sha256: 2dfe6bd267b2a8b74e8168ff3c7c1a0e364ed138d56869a70b3d85d1cca499d2
+      title: 警策
+      pageID: '1158845'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: ＮＨ_5810
+      copyright: copyright (c) 2010 Nekomarukun(id:186899), L26(id:119681), El bot de la dieta(id:181702), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1158845&action=history
+    attribution: 'copyright (c) 2010 Nekomarukun(id:186899), L26(id:119681), El bot de la dieta(id:181702), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e65f19f080e71fd7d79518bc949a71ff
+      translationID: tr_a9ad77d78a31bf7a37fbeb40620864b4
 - sentence: "試合は晴雨を問わず行われます。"
   translations:
     en: "The game will be held rain or shine."

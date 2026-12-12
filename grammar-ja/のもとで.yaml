@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.127
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 如浄のもとで大悟した。
+  translations:
+    en: He attained enlightenment under the guidance of Nyojo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00686
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=410177
+      publishedText: 如浄のもとで大悟した。
+      publishedTextSHA256: 0179cdf3fd8dd05946ec4e567f90ea538f77e8b542943d9b4156be7e1886b5e6
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He attained enlightenment under the guidance of Nyojo.
+      publishedTextSHA256: 1ef76d3548195d2aa9d6007c94a97593461180bed8dd35117aa80ffa8c4afd26
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00686.xml
+      sha256: 52653ac74eabbcb0fe49d4067288d398c4731f2fb5620325be4f7c997e6357f1
+      title: 道正
+      pageID: '410177'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HN_3422
+      copyright: copyright (c) 2010 Point136(id:211299), 水野白楓(id:22811), R28Bot(id:177951), Cprobot(id:97843), Nighthawks(id:36125), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=410177&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), 水野白楓(id:22811), R28Bot(id:177951), Cprobot(id:97843), Nighthawks(id:36125), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_56ac911d439d5e53834f121ec4eef686
+      translationID: tr_476a41a70d20d67c45af7fa54bc41d25
 - sentence: "ブラウン先生のもとで数学を学びました。"
   translations:
     en: "I studied mathematics under Dr. Brown."

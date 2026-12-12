@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.59
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 第4回衆議院議員総選挙最中に日清戦争が始まった。
+  translations:
+    en: It was in the middle of the fourth general election for the House of Representatives when the Sino-Japanese War broke out.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01719
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=1259902
+      publishedText: 第4回衆議院議員総選挙最中に日清戦争が始まった。
+      publishedTextSHA256: 2c868ea7652048206a1ad4521881ebd9cd13bde1e9eeb5b78cd64937ed0f086d
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It was in the middle of the fourth general election for the House of Representatives when the Sino-Japanese War broke out.
+      publishedTextSHA256: 89aa6569d3b2606da75acfc5b8ebde82bbe888b3f491c10f757b2d30d60442cc
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01719.xml
+      sha256: d34468eeffc7099df0d122e9f026ce5e35d186fdb6c2f935b72a71576801728e
+      title: 硬六派
+      pageID: '1259902'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NS_6757
+      copyright: copyright (c) 2010 Dr jimmy(id:111486), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1259902&action=history
+    attribution: 'copyright (c) 2010 Dr jimmy(id:111486), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_34d9b2b6a690c840371892064a42f453
+      translationID: tr_024f29679889a1a107598dce47457a3b
 - sentence: "彼は会話の最中に口を挟むことがよくある。"
   translations:
     en: "He often breaks into the middle of a conversation."

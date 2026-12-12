@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1530
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: そうしてできあがった茶葉は、色が黒っぽいものであった。
+  translations:
+    en: The tea leaves made with this process had a blackish color.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00717
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=599716
+      publishedText: そうしてできあがった茶葉は、色が黒っぽいものであった。
+      publishedTextSHA256: f0f7a0bffb019d93e7ec4827f364e7a19594639c56c199455c0597cbb947a26d
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The tea leaves made with this process had a blackish color.
+      publishedTextSHA256: 9233aa7508060bf1b7d3074681cb7dcf6f54b34162586129d72f5ae56173fa43
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00717.xml
+      sha256: 568adcdc2d7f7e96a5d6623e2bf9407ef4f30f2a3207223478bec102ed38c819
+      title: 青製煎茶製法
+      pageID: '599716'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RK_4723
+      copyright: copyright (c) 2010 Sizuru(id:52926), 細川右馬守(id:64654), Nevylax(id:38464), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=599716&action=history
+    attribution: 'copyright (c) 2010 Sizuru(id:52926), 細川右馬守(id:64654), Nevylax(id:38464), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4eb78abc215911f6e7400dd2ee66f52a
+      translationID: tr_a51185038716694ac75d60c941685278
 - sentence: "ここはすごくホコリっぽい。"
   translations:
     en: "It's very dusty in here."

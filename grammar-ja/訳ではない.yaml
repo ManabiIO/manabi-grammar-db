@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.544
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: もちろんこれが正当という訳ではない。
+  translations:
+    en: It does not mean that this term is proper.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01116
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '387'
+      url: https://ja.wikipedia.org/w/index.php?curid=265215
+      publishedText: もちろんこれが正当という訳ではない。
+      publishedTextSHA256: 72280fc49cdd27f66415bdf74c4f86f202998423360519550e121f60571f593a
+    translation:
+      language: en
+      sentenceID: '387'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It does not mean that this term is proper.
+      publishedTextSHA256: 0463de84b0373670571c2df299c83a190eac797ea019b67e47a6b46e377e19fc
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01116.xml
+      sha256: 157c8ec38621b7fce63c39ca4a98923350e04fdbf1557c538b243e4be28f8c6a
+      title: 蕎麦
+      pageID: '265215'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 Masuda jigorou(id:179026), Nnh(id:474), 謫士(id:162591), 0太郎(id:7375), شيوعية(id:206578), Mop(id:12061), Jnr bus(id:33651), Charles's Wain(id:41263), Fxcxt(id:21803), Tsk(id:1153), ぎゅうひ(id:9206), Z(id:734), カイの迷宮(id:72682), A-Taul(id:41790), GALWING(id:90499), Knua(id:66861), Point136(id:211299), HEAT(id:99743), Tomedam(id:285445), Kesikurikararin(id:57386), BoB774(id:148281), ロリ(id:613), Carbuncle(id:346), たね(id:10372), 織部(id:21104), Birdie(id:36320), 茶務(id:48052), Kobattt(id:4869), KoshiMAX(id:75762), ウェルワィ(id:15692), Simple-phrase(id:294736), Philocafe(id:137914), 樒(id:35770), Ibex(id:19412), Rusk(id:9895), Doratea(id:37080), 午後紅茶(id:14285), R28Bot(id:177951), 鏡水蒼月(id:142300), Hoihoihoi(id:199304), Totti(id:35433), Kuha455405(id:35818), やすとし(id:63220), Suisui(id:69), Dise(id:208498), Haguii(id:1313), Vapour(id:36031), Ziman-JAPAN(id:40303), Cureless(id:85558), Koba-chan(id:860), Robert De Smith(id:28533), Okia(id:73923), Masa310(id:20749), やきとり(id:126941), Johncapistrano(id:969), Snow steed(id:9428), Alt winmaerik(id:82264), Y-yuji(id:24048), An-chan(id:14590), くっちゃめ(id:86793), 竹麦魚(id:11012), Sjw(id:18831), Kurihaya(id:132524), ざざむし(id:9415), イマイキ31(id:72755), Peek-poke(id:68004), Bankokuya(id:91191), Arimotoyo(id:112663), Kentin(id:6768), Transpassive(id:12204), Gakukann32(id:157717), 水野白楓(id:22811), Sempron(id:199096), Tekken(id:546), お掃除大好き(id:99320), Naturemade(id:158071), 朗由喜チャイル(id:245772), 竃馬(id:102733), Yukichin(id:725), Keku(id:22528), Kropsoq(id:10072), りゅうげん(id:72707), アルエ(id:31892), Shinya(id:7356), K-kazumasa(id:9265), Corwin(id:973), Snowchild-152(id:265254), 1029man(id:93235), Kisitani(id:26556), Los688(id:12316), Ypacaraí(id:11031), Hhaithait(id:37092), Eskimbot(id:29676), 銅粉の湯(id:23501), Masserie(id:167210), Mishika(id:276), 丁寧(id:221653), Opponent(id:720), Yujiyosi(id:54807), Janus01(id:69663), Michey.M(id:906), Dr jimmy(id:111486), セプテンバー(id:198896), 永井こうじ(id:148220), Ane-mone-0905(id:51469), クリオネサラダ(id:112091), Tamago915(id:11009), Sprinkler(id:14399), 11ChamOK(id:100638), めるびす・おが(id:153862), マクガイア(id:33346), 砂場(id:27896), Yaky(id:22711), Kiku b(id:14507), Otoko2008(id:238382), Tietew(id:4054), Nnn(id:26535), ＮｉＫｅ(id:7512), あんも騎士(id:139357), Nekosuki600(id:21263), 桐(id:109206), Dokabakibokan(id:116062), ウミユスリカ(id:9504), くにゃこ(id:38684), Tossie(id:140239), HASIDATE(id:181052), Takoradee(id:82103), もぐら(id:44726), ルリ(id:130244), ミソージル(id:20227), Im224(id:57113), ShikiH(id:181574), Naru-W(id:17852), Ponta2(id:129030), Tomika(id:43050), Nopira(id:29335), Nipisiquit(id:62077), 目蒲東急之介(id:34741), Qurren(id:20140), Iiyaman(id:193472), Bsx(id:38434), Washisama(id:9333), Phonemonkey(id:84195), Ganzo(id:42997), ととりん(id:31982), クロウ(id:21337), 与左衛門(id:159462), Papakuro(id:21241), Sat.K(id:3751), MKT(id:6704), Shinkansen(id:13703), Fromm(id:71291), 663highland(id:18755), U.S.S.Momotaro(id:646), 港町奉行(id:178219), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=265215&action=history
+    attribution: 'copyright (c) 2010 Masuda jigorou(id:179026), Nnh(id:474), 謫士(id:162591), 0太郎(id:7375), شيوعية(id:206578), Mop(id:12061), Jnr bus(id:33651), Charles''s Wain(id:41263), Fxcxt(id:21803), Tsk(id:1153), ぎゅうひ(id:9206), Z(id:734), カイの迷宮(id:72682), A-Taul(id:41790), GALWING(id:90499), Knua(id:66861), Point136(id:211299), HEAT(id:99743), Tomedam(id:285445), Kesikurikararin(id:57386), BoB774(id:148281), ロリ(id:613), Carbuncle(id:346), たね(id:10372), 織部(id:21104), Birdie(id:36320), 茶務(id:48052), Kobattt(id:4869), KoshiMAX(id:75762), ウェルワィ(id:15692), Simple-phrase(id:294736), Philocafe(id:137914), 樒(id:35770), Ibex(id:19412), Rusk(id:9895), Doratea(id:37080), 午後紅茶(id:14285), R28Bot(id:177951), 鏡水蒼月(id:142300), Hoihoihoi(id:199304), Totti(id:35433), Kuha455405(id:35818), やすとし(id:63220), Suisui(id:69), Dise(id:208498), Haguii(id:1313), Vapour(id:36031), Ziman-JAPAN(id:40303), Cureless(id:85558), Koba-chan(id:860), Robert De Smith(id:28533), Okia(id:73923), Masa310(id:20749), やきとり(id:126941), Johncapistrano(id:969), Snow steed(id:9428), Alt winmaerik(id:82264), Y-yuji(id:24048), An-chan(id:14590), くっちゃめ(id:86793), 竹麦魚(id:11012), Sjw(id:18831), Kurihaya(id:132524), ざざむし(id:9415), イマイキ31(id:72755), Peek-poke(id:68004), Bankokuya(id:91191), Arimotoyo(id:112663), Kentin(id:6768), Transpassive(id:12204), Gakukann32(id:157717), 水野白楓(id:22811), Sempron(id:199096), Tekken(id:546), お掃除大好き(id:99320), Naturemade(id:158071), 朗由喜チャイル(id:245772), 竃馬(id:102733), Yukichin(id:725), Keku(id:22528), Kropsoq(id:10072), りゅうげん(id:72707), アルエ(id:31892), Shinya(id:7356), K-kazumasa(id:9265), Corwin(id:973), Snowchild-152(id:265254), 1029man(id:93235), Kisitani(id:26556), Los688(id:12316), Ypacaraí(id:11031), Hhaithait(id:37092), Eskimbot(id:29676), 銅粉の湯(id:23501), Masserie(id:167210), Mishika(id:276), 丁寧(id:221653), Opponent(id:720), Yujiyosi(id:54807), Janus01(id:69663), Michey.M(id:906), Dr jimmy(id:111486), セプテンバー(id:198896), 永井こうじ(id:148220), Ane-mone-0905(id:51469), クリオネサラダ(id:112091), Tamago915(id:11009), Sprinkler(id:14399), 11ChamOK(id:100638), めるびす・おが(id:153862), マクガイア(id:33346), 砂場(id:27896), Yaky(id:22711), Kiku b(id:14507), Otoko2008(id:238382), Tietew(id:4054), Nnn(id:26535), ＮｉＫｅ(id:7512), あんも騎士(id:139357), Nekosuki600(id:21263), 桐(id:109206), Dokabakibokan(id:116062), ウミユスリカ(id:9504), くにゃこ(id:38684), Tossie(id:140239), HASIDATE(id:181052), Takoradee(id:82103), もぐら(id:44726), ルリ(id:130244), ミソージル(id:20227), Im224(id:57113), ShikiH(id:181574), Naru-W(id:17852), Ponta2(id:129030), Tomika(id:43050), Nopira(id:29335), Nipisiquit(id:62077), 目蒲東急之介(id:34741), Qurren(id:20140), Iiyaman(id:193472), Bsx(id:38434), Washisama(id:9333), Phonemonkey(id:84195), Ganzo(id:42997), ととりん(id:31982), クロウ(id:21337), 与左衛門(id:159462), Papakuro(id:21241), Sat.K(id:3751), MKT(id:6704), Shinkansen(id:13703), Fromm(id:71291), 663highland(id:18755), U.S.S.Momotaro(id:646), 港町奉行(id:178219), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_db68434556d09032a40acc80bc09c7b4
+      translationID: tr_125d51e007c6affa5ea17c96bac7d45c
 - sentence: "あれは全く誤りというわけではない。"
   translations:
     en: "That is not altogether false."

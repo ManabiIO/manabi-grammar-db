@@ -2,6 +2,47 @@ ruleID: grammar.ja.youninaru.change
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 日本へ宛てる手紙も英文で書くようになる。
+  translations:
+    en: She began writing letters to Japan in English.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04003
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1236797
+      publishedText: 日本へ宛てる手紙も英文で書くようになる。
+      publishedTextSHA256: 3db21ede5ae3ab0a81c2b4dd372887c9c2a0832587dc12e0845d894f2a958c5c
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: She began writing letters to Japan in English.
+      publishedTextSHA256: aef81cae62d575985be536f1b052a70354f2fc2728345f5205e09b6ebc7c4d13
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04003.xml
+      sha256: baa5250704237ee8cb5b691e531fedff3bbf4a41ec04cca5078568b96f4a777c
+      title: 津田梅子
+      pageID: '1236797'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CS_6660
+      copyright: copyright (c) 2010 Uzkick(id:90478), Ld50(id:135763), 信濃(id:146186), 月と太陽(id:16140), Arufu(id:733), 花蝶風月雪月花警部(id:163674), PANYNJ(id:38638), Bigkoro(id:26478), Nnh(id:474), Woyzzeck(id:8923), Kalz(id:92749), Ttwo(id:82880), Wensitsh(id:80463), Fx(id:485), Hanabishi(id:34182), Aki4(id:229124), Hhst(id:13720), MDR-SK(id:192066), でここ(id:9565), Thijs!bot(id:69644), Pitan(id:171), Kanoe(id:17203), BotMultichill(id:132395), Point136(id:211299), こぶまき(id:38278), Omitugi(id:137808), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1236797&action=history
+    attribution: 'copyright (c) 2010 Uzkick(id:90478), Ld50(id:135763), 信濃(id:146186), 月と太陽(id:16140), Arufu(id:733), 花蝶風月雪月花警部(id:163674), PANYNJ(id:38638), Bigkoro(id:26478), Nnh(id:474), Woyzzeck(id:8923), Kalz(id:92749), Ttwo(id:82880), Wensitsh(id:80463), Fx(id:485), Hanabishi(id:34182), Aki4(id:229124), Hhst(id:13720), MDR-SK(id:192066), でここ(id:9565), Thijs!bot(id:69644), Pitan(id:171), Kanoe(id:17203), BotMultichill(id:132395), Point136(id:211299), こぶまき(id:38278), Omitugi(id:137808), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_59d751a685faee1e0dee1ad78aba8ceb
+      translationID: tr_1cb9d0050ecd4f973d2e33781e9a8382
 - sentence: "トムはすぐに泳げるようになるよ。"
   translations:
     en: "Tom will be able to swim soon."

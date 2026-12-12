@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1585
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: 今ではこの付近は閑静な住宅街となっている。
+  translations:
+    en: This neighborhood is now a quiet residential area.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#gnm00262
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '44'
+      url: https://ja.wikipedia.org/w/index.php?curid=21165
+      publishedText: 今ではこの付近は閑静な住宅街となっている。
+      publishedTextSHA256: 21badc0f5fa34d09488d24b882e6daade97c37ad71099ee153aad31fdb63e440
+    translation:
+      language: en
+      sentenceID: '44'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This neighborhood is now a quiet residential area.
+      publishedTextSHA256: 34a57324d8ca06a996766d43528d19ec41df551f2e5572afd91e9281c5201583
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: GNM/GNM00262.xml
+      sha256: 029c7608fe728b11da92d89f10d24304d881361141a9b99db918106538b7cea6
+      title: 鎌倉
+      pageID: '21165'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 Takchabo(id:22407), Los688(id:12316), Mobnoboka(id:35218), Usitaki(id:138893), Nnh(id:474), 森山弘一(id:28962), Urania(id:7213), おはぐろ蜻蛉(id:8405), Kamakura(id:472), Toto-tarou(id:16648), DNCAL(id:120593), でここ(id:9565), PeachLover(id:56909), Rv(id:62253), くっちゃめ(id:86793), Shimoxx(id:9332), Cbns(id:25295), 浩(id:70121), Lombroso(id:20212), クロウ(id:21337), T-T(id:55395), Cheebot(id:14114), ZZZ(id:9462), Happy B.(id:111020), Aphaia(id:3132), 小者(id:172526), Shinkansen(id:13703), Tahaken1993(id:40222), Daolonｇ(id:95285), Kafuka1964(id:105407), Yonoemon(id:55450), Yukichin(id:725), Taka-morikawa(id:300578), SuisuiBot(id:10165), Ikedat76(id:34218), アセルス(id:87426), 鎌淡生(id:137284), Amakoto(id:294745), Dump(id:26383), U.S.S.Momotaro(id:646), Mameneko(id:785), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=21165&action=history
+    attribution: 'copyright (c) 2010 Takchabo(id:22407), Los688(id:12316), Mobnoboka(id:35218), Usitaki(id:138893), Nnh(id:474), 森山弘一(id:28962), Urania(id:7213), おはぐろ蜻蛉(id:8405), Kamakura(id:472), Toto-tarou(id:16648), DNCAL(id:120593), でここ(id:9565), PeachLover(id:56909), Rv(id:62253), くっちゃめ(id:86793), Shimoxx(id:9332), Cbns(id:25295), 浩(id:70121), Lombroso(id:20212), クロウ(id:21337), T-T(id:55395), Cheebot(id:14114), ZZZ(id:9462), Happy B.(id:111020), Aphaia(id:3132), 小者(id:172526), Shinkansen(id:13703), Tahaken1993(id:40222), Daolonｇ(id:95285), Kafuka1964(id:105407), Yonoemon(id:55450), Yukichin(id:725), Taka-morikawa(id:300578), SuisuiBot(id:10165), Ikedat76(id:34218), アセルス(id:87426), 鎌淡生(id:137284), Amakoto(id:294745), Dump(id:26383), U.S.S.Momotaro(id:646), Mameneko(id:785), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ed89a53b9acd59868191fcb468c6cac2
+      translationID: tr_60da451af657bee0d9415afc0a73bcac
 - sentence: "その城は今では廃虚となっている。"
   translations:
     en: "The castle is now in ruins."

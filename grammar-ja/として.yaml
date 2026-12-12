@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.585
 ruleVersion: 10
 examples: []
 exampleSentences:
+- sentence: そして、医者として生きて行くこととなる。
+  translations:
+    en: And he came to live as a doctor.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00007
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '67'
+      url: https://ja.wikipedia.org/w/index.php?curid=46912
+      publishedText: そして、医者として生きて行くこととなる。
+      publishedTextSHA256: 1814a7063c108d60cc94c6fa6afb957c2c7a58cd8b267fb6614da761da5d1d6f
+    translation:
+      language: en
+      sentenceID: '67'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: And he came to live as a doctor.
+      publishedTextSHA256: f42e78983ac091f0891c5d9cb1f63e4c186591dc7b0e4fac0c7e89653b0a9ffb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00007.xml
+      sha256: 7d32b9864d211d8c0d48d7a6cfd8e0936d57ffd8e413c57a75a9165abaee814f
+      title: 雨月物語
+      pageID: '46912'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Jerkinhead(id:83360), 釣ちごちゅが(id:22605), Mobnoboka(id:35218), 鶯子(id:187860), 鹿両性証明(id:71252), Eskimbot(id:29676), Russ(id:35472), いたる(id:58536), Tantal(id:74335), Shikine(id:12962), Tomokazu(id:311), Yuming(id:17854), Hatsune(id:26654), 東トウ(id:21350), SilvonenBot(id:190970), ゐ(id:795), Ash(id:15625), 織原美津夫(id:106715), TY(id:1386), 本屋(id:125948), Loveless(id:129239), Hinonbey(id:56556), Yas(id:739), Kzhr(id:131), Louperibot(id:128971), 鈴木早智子(id:120713), Bankokuya(id:91191), Chuta(id:10457), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=46912&action=history
+    attribution: 'copyright (c) 2010 Jerkinhead(id:83360), 釣ちごちゅが(id:22605), Mobnoboka(id:35218), 鶯子(id:187860), 鹿両性証明(id:71252), Eskimbot(id:29676), Russ(id:35472), いたる(id:58536), Tantal(id:74335), Shikine(id:12962), Tomokazu(id:311), Yuming(id:17854), Hatsune(id:26654), 東トウ(id:21350), SilvonenBot(id:190970), ゐ(id:795), Ash(id:15625), 織原美津夫(id:106715), TY(id:1386), 本屋(id:125948), Loveless(id:129239), Hinonbey(id:56556), Yas(id:739), Kzhr(id:131), Louperibot(id:128971), 鈴木早智子(id:120713), Bankokuya(id:91191), Chuta(id:10457), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_95e59cbccd3a0a35931c48a586d6e350
+      translationID: tr_8ce2c1558546b3e4a5d3d5058d8fb110
 - sentence: "この部屋は物置として使っている。"
   translations:
     en: "I'm using this room as a storeroom."

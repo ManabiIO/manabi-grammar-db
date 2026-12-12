@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.346
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: このように2006年現在においては、観阿弥と楠木正成の関係は不明というほかない。
+  translations:
+    en: As of 2006, it can only be said that the relation between Kannami and Masashige KUSUNOKI is unknown.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00252
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '35'
+      url: https://ja.wikipedia.org/w/index.php?curid=132187
+      publishedText: このように2006年現在においては、観阿弥と楠木正成の関係は不明というほかない。
+      publishedTextSHA256: 9e4de3b444e561b991e557141615fba7ee1536744b34ab117190c58203cf324c
+    translation:
+      language: en
+      sentenceID: '35'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As of 2006, it can only be said that the relation between Kannami and Masashige KUSUNOKI is unknown.
+      publishedTextSHA256: 1fd2c9a06d5423360df14fae653622eaac3e51a094a4a87ccb8e94d3ded19bb5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00252.xml
+      sha256: 1978584ad191c91f729179b6a58abdd647d72613115431233d788feaaab2edf3
+      title: 観阿弥
+      pageID: '132187'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MW_147
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Sat666(id:127263), Nnh(id:474), Novo(id:87875), 松茸(id:27535), 二八(id:10408), 陽一(id:92099), Tcyiswalk(id:7279), NekoJaNekoJa(id:23311), Peachkiller(id:99202), Mishika(id:276), Yuming(id:17854), SuisuiBot(id:10165), U.S.S.Momotaro(id:646), Toki-ho(id:10691), 田牧(id:172560), Chuta(id:10457), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=132187&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Sat666(id:127263), Nnh(id:474), Novo(id:87875), 松茸(id:27535), 二八(id:10408), 陽一(id:92099), Tcyiswalk(id:7279), NekoJaNekoJa(id:23311), Peachkiller(id:99202), Mishika(id:276), Yuming(id:17854), SuisuiBot(id:10165), U.S.S.Momotaro(id:646), Toki-ho(id:10691), 田牧(id:172560), Chuta(id:10457), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2cf4149c465a98ebd19c524e117d212c
+      translationID: tr_5c2e8d92eee09c3478c6385c5d67e43f
 - sentence: "政府は他の歳入源を考え出すほかない。"
   translations:
     en: "The administration cannot but look for alternative sources of revenue."

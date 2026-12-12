@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1350
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: このタレはあらかじめ煮立ててとろみをつけておく。
+  translations:
+    en: Boil down the sauce in advance until it becomes thick.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00512
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=178857
+      publishedText: このタレはあらかじめ煮立ててとろみをつけておく。
+      publishedTextSHA256: 34ac75d1e57910d9b1795d7cf9e12c9bb7b1c1e9fefc9de3962cb72dc9526d3c
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Boil down the sauce in advance until it becomes thick.
+      publishedTextSHA256: 919606a4890bfd190b4c99e83606c18864075171c5fbb92ef7186cb086db4b17
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00512.xml
+      sha256: 5f6fbe2ae4633ae865186e249fd8f099fad59841cc8a2abdf986b80ae41a5d70
+      title: 照り焼き
+      pageID: '178857'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HY_6216
+      copyright: copyright (c) 2010 Ligar(id:12623), Mnd(id:15140), MystBot(id:224584), Fuji-77(id:22233), Takoradee(id:82103), Transpassive(id:12204), マクガイア(id:33346), TXiKiBoT(id:107492), Hachikou(id:10676), Tcyiswalk(id:7279), 555accele(id:85185), Escarbot(id:59151), Masgatotkaca(id:139285), Zwobot(id:23873), Johncapistrano(id:969), 竃馬(id:102733), 虎丸(id:136161), Thijs!bot(id:69644), Nippon.banzai(id:216445), Mochi(id:9489), Chlewbot(id:33904), Rei-bot(id:94097), Point136(id:211299), Alexbot(id:157199), Ayustar(id:62067), Amirobot(id:223904), Lebit(id:11805), SieBot(id:126695), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=178857&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Mnd(id:15140), MystBot(id:224584), Fuji-77(id:22233), Takoradee(id:82103), Transpassive(id:12204), マクガイア(id:33346), TXiKiBoT(id:107492), Hachikou(id:10676), Tcyiswalk(id:7279), 555accele(id:85185), Escarbot(id:59151), Masgatotkaca(id:139285), Zwobot(id:23873), Johncapistrano(id:969), 竃馬(id:102733), 虎丸(id:136161), Thijs!bot(id:69644), Nippon.banzai(id:216445), Mochi(id:9489), Chlewbot(id:33904), Rei-bot(id:94097), Point136(id:211299), Alexbot(id:157199), Ayustar(id:62067), Amirobot(id:223904), Lebit(id:11805), SieBot(id:126695), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c284dd0af936aba4007cde951d2ab9bd
+      translationID: tr_e9c6972ffda2f948997b0fc0d2cb3b05
 - sentence: "２本も飲めなかったから、１本はあなたに残しておきました。"
   translations:
     en: "I couldn't drink both bottles, so I left one for you."

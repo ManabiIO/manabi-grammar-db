@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.984
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 蓮悟は辛うじて自治都市である和泉国堺市に逃げ込む事が出来た。
+  translations:
+    en: Rengo was barely able to escape into Sakai City, Izumi Province, which was an autonomous city.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds01019
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=774230
+      publishedText: 蓮悟は辛うじて自治都市である和泉国堺市に逃げ込む事が出来た。
+      publishedTextSHA256: ea1fa9b1b94f76abf6c705a119eb38fd18ef541a50f8693886eafda8114cc3a4
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Rengo was barely able to escape into Sakai City, Izumi Province, which was an autonomous city.
+      publishedTextSHA256: 17bd5d947e7d1f5c30a383d6387a4e9aaf4c2d162c0c3bbdc7bf0679a782ba14
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS01019.xml
+      sha256: 73236618d494bd92627c1d7f8a4ad9766d72d823630d51b66ad3f93061afa0a3
+      title: 蓮悟
+      pageID: '774230'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: ＮＨ_5810
+      copyright: copyright (c) 2010 Point136(id:211299), ZassouTori(id:136771), Kangoshiyouichi(id:100531), R28Bot(id:177951), Cprobot(id:97843), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=774230&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), ZassouTori(id:136771), Kangoshiyouichi(id:100531), R28Bot(id:177951), Cprobot(id:97843), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_92bd8c71eca3954403df77fc1bb93764
+      translationID: tr_b800261c83a87d13e03f6cd90020c5e4
 - sentence: "１１時までにかろうじてなんとかその手紙を書いた。"
   translations:
     en: "I barely managed to finish the letter by eleven o'clock."

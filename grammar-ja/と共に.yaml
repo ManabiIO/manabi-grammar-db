@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.513
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 幼い息子六代君と共に、北嵯峨に潜伏している。
+  translations:
+    en: She is hiding in Kitasaga with her little son Rokudaigimi.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01868
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '60'
+      url: https://ja.wikipedia.org/w/index.php?curid=648616
+      publishedText: 幼い息子六代君と共に、北嵯峨に潜伏している。
+      publishedTextSHA256: d207cf9be33f6f7d9ef68e023cafd25732f60db456a7f80a836aa58031654649
+    translation:
+      language: en
+      sentenceID: '60'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: She is hiding in Kitasaga with her little son Rokudaigimi.
+      publishedTextSHA256: d208b25608fccc3fd09bc02757591c29004d81a1bd5f56fede8433ce79f6f17c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01868.xml
+      sha256: 8e7e4a1972b561bf917a79f5e0c9c11a0e968fc8995106b7f32e88b8d2f0effe
+      title: 義経千本桜
+      pageID: '648616'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MD_5813
+      copyright: copyright (c) 2010 少量法律助言者(id:105707), ととりん(id:31982), 釣本直紀(id:85142), IwaimBot(id:190695), D.h(id:79056), Masao(id:953), 河竹黙阿弥(id:216186), Yas(id:739), 絵鞠(id:56670), 雅楽頭(id:137022), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=648616&action=history
+    attribution: 'copyright (c) 2010 少量法律助言者(id:105707), ととりん(id:31982), 釣本直紀(id:85142), IwaimBot(id:190695), D.h(id:79056), Masao(id:953), 河竹黙阿弥(id:216186), Yas(id:739), 絵鞠(id:56670), 雅楽頭(id:137022), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b0f208d249a0e2168a1e59e4cc6f104e
+      translationID: tr_f3aca0dd3ee13ce1240d0dfe580ca66a
 - sentence: "私と共に来てくれませんか。"
   translations:
     en: "Would you mind coming with me?"

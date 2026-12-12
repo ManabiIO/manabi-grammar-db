@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1701
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 学生・教員向けに各キャンパス間の連絡バスが運行されている。
+  translations:
+    en: A shuttle bus for the students and teaching staff is available between the campuses.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#scl00001
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '915'
+      url: https://ja.wikipedia.org/w/index.php?curid=2471
+      publishedText: 学生・教員向けに各キャンパス間の連絡バスが運行されている。
+      publishedTextSHA256: 03ccc162afdd9647acb8dcd7cb24f3a618d4e284e1038942b473a2943621127d
+    translation:
+      language: en
+      sentenceID: '915'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: A shuttle bus for the students and teaching staff is available between the campuses.
+      publishedTextSHA256: 75545c92a5ecaec696579a31b82b602f9de0792908a20cbf968f7d9588bdcb2d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SCL/SCL00001.xml
+      sha256: 7f24d55be6a63ebe1c7c7a1ec3692593b211103759a5c4e139e7ea406854df31
+      title: 京都大学
+      pageID: '2471'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 Nnh(id:474), KMT(id:1772), Ysauda21(id:11318), Okome(id:98), 0null0(id:582), A-keita(id:10120), Lupinoid(id:68), Halfd(id:145364), 秋の虹(id:18259), Yanagi774(id:15206), 朝彦(id:9407), A-Taul(id:41790), Adonis(id:24011), Knua(id:66861), Akinoniji(id:56111), Habu(id:18076), One of a Bachelor(id:46241), Carbuncle(id:346), Bunio(id:178421), ぽえこ(id:88711), Baldanders(id:81163), はぐれメタル純情派(id:170492), 樒(id:35770), Ibex(id:19412), MDR-SK(id:192066), Rusk(id:9895), Matsukaze(id:51778), Miketsukunibito(id:10208), Chlewbot(id:33904), Oga(id:116), Klaus Tennstedt(id:25513), わたあめひみつ(id:81640), オオタチ(id:206387), 陸奥守(id:27058), エリック・ウィース(id:99599), Tokyo Watcher(id:95142), Yuukies(id:831), Poporonbomber(id:8192), Kimochu(id:22394), Uguisu794(id:24248), Icecafe(id:196339), H00y0281(id:48690), 夏の白雪姫(id:116822), 竹麦魚(id:11012), Ksi(id:45178), Dojima(id:104278), ５１６(id:45205), Fuji 3(id:52650), Kozawa(id:672), Prince of T(id:113677), Samuel(id:344), 水野白楓(id:22811), Dome2000(id:15142), Yukichin(id:725), Kyube(id:9866), Kirishima(id:27463), Miya(id:1881), Mmp(id:170412), 今井哲郎(id:127766), Kusunose(id:5719), Jin2(id:80196), K-kazumasa(id:9265), 春太郎(id:82487), Bravesnow(id:101165), Corruptresearcher(id:9264), Ideal(id:236), Eskimbot(id:29676), Wei Yuan(id:13342), 赤(id:11577), Maxima m(id:28947), KSSH7536(id:34372), Tarosan(id:330), Selbst(id:97222), Jazzy(id:3202), MT(id:104087), OKBot(id:143139), Gombe(id:27), Opponent(id:720), AlnoktaBOT(id:135808), Keiryou(id:136539), Lincoln Town Car(id:32492), Yas(id:739), Tfoi(id:31605), Kzhr(id:131), TRIBESMAN(id:4735), Shinbad(id:50287), Mnd(id:15140), もね～るmoner(id:28477), DDR(id:27381), Woyzzeck(id:8923), FancyMaster(id:74522), Setomanko(id:3051), 彩華1226(id:64711), Ka(id:10948), Kasumitanabiku(id:169799), Tietew(id:4054), 動く(id:110360), 三菱善次郎(id:21924), NIKE(id:16342), Ki4Utsu(id:88849), Alexbot(id:157199), おむこさん志望(id:37933), Straysheep(id:42448), 五寸法師(id:30519), Mibrarian(id:61425), YuTanaka(id:7689), 逍遥(id:32801), 下総大納言(id:43461), Bernstein(id:19506), Goki(id:7107), 捕澤(id:23785), デーモン博士(id:99293), しるふぃ(id:11247), HALPHA(id:51616), くしなだ(id:16095), MKT(id:6704), 今出川(id:136848), Xbeta(id:69259), Gakureking(id:29825), 彩雲館主人(id:72631), Gleam(id:4760), FOZ(id:44646), Eroro(id:18146), Tapio(id:632), Mochi(id:9489), Baba(id:2635), Honkou(id:93315), 663highland(id:18755), 学生野球ファン(id:61451), Geistlich(id:116583), A0032235(id:91634), Louperibot(id:128971), 6144(id:19613), Ayumi2000(id:47974), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=2471&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), KMT(id:1772), Ysauda21(id:11318), Okome(id:98), 0null0(id:582), A-keita(id:10120), Lupinoid(id:68), Halfd(id:145364), 秋の虹(id:18259), Yanagi774(id:15206), 朝彦(id:9407), A-Taul(id:41790), Adonis(id:24011), Knua(id:66861), Akinoniji(id:56111), Habu(id:18076), One of a Bachelor(id:46241), Carbuncle(id:346), Bunio(id:178421), ぽえこ(id:88711), Baldanders(id:81163), はぐれメタル純情派(id:170492), 樒(id:35770), Ibex(id:19412), MDR-SK(id:192066), Rusk(id:9895), Matsukaze(id:51778), Miketsukunibito(id:10208), Chlewbot(id:33904), Oga(id:116), Klaus Tennstedt(id:25513), わたあめひみつ(id:81640), オオタチ(id:206387), 陸奥守(id:27058), エリック・ウィース(id:99599), Tokyo Watcher(id:95142), Yuukies(id:831), Poporonbomber(id:8192), Kimochu(id:22394), Uguisu794(id:24248), Icecafe(id:196339), H00y0281(id:48690), 夏の白雪姫(id:116822), 竹麦魚(id:11012), Ksi(id:45178), Dojima(id:104278), ５１６(id:45205), Fuji 3(id:52650), Kozawa(id:672), Prince of T(id:113677), Samuel(id:344), 水野白楓(id:22811), Dome2000(id:15142), Yukichin(id:725), Kyube(id:9866), Kirishima(id:27463), Miya(id:1881), Mmp(id:170412), 今井哲郎(id:127766), Kusunose(id:5719), Jin2(id:80196), K-kazumasa(id:9265), 春太郎(id:82487), Bravesnow(id:101165), Corruptresearcher(id:9264), Ideal(id:236), Eskimbot(id:29676), Wei Yuan(id:13342), 赤(id:11577), Maxima m(id:28947), KSSH7536(id:34372), Tarosan(id:330), Selbst(id:97222), Jazzy(id:3202), MT(id:104087), OKBot(id:143139), Gombe(id:27), Opponent(id:720), AlnoktaBOT(id:135808), Keiryou(id:136539), Lincoln Town Car(id:32492), Yas(id:739), Tfoi(id:31605), Kzhr(id:131), TRIBESMAN(id:4735), Shinbad(id:50287), Mnd(id:15140), もね～るmoner(id:28477), DDR(id:27381), Woyzzeck(id:8923), FancyMaster(id:74522), Setomanko(id:3051), 彩華1226(id:64711), Ka(id:10948), Kasumitanabiku(id:169799), Tietew(id:4054), 動く(id:110360), 三菱善次郎(id:21924), NIKE(id:16342), Ki4Utsu(id:88849), Alexbot(id:157199), おむこさん志望(id:37933), Straysheep(id:42448), 五寸法師(id:30519), Mibrarian(id:61425), YuTanaka(id:7689), 逍遥(id:32801), 下総大納言(id:43461), Bernstein(id:19506), Goki(id:7107), 捕澤(id:23785), デーモン博士(id:99293), しるふぃ(id:11247), HALPHA(id:51616), くしなだ(id:16095), MKT(id:6704), 今出川(id:136848), Xbeta(id:69259), Gakureking(id:29825), 彩雲館主人(id:72631), Gleam(id:4760), FOZ(id:44646), Eroro(id:18146), Tapio(id:632), Mochi(id:9489), Baba(id:2635), Honkou(id:93315), 663highland(id:18755), 学生野球ファン(id:61451), Geistlich(id:116583), A0032235(id:91634), Louperibot(id:128971), 6144(id:19613), Ayumi2000(id:47974), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2f7c694ccee801c72cb3db8132312808
+      translationID: tr_cb6b76c78fc989ec37edb04145079e63
 - sentence: "この辞書は高校生向けにいい。"
   translations:
     en: "This is a good dictionary for high school students."

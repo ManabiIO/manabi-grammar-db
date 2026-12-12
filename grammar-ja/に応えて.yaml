@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1188
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 暖色の子鯉の増加はそういった需要に応えての事のようである。
+  translations:
+    en: The increase in kogoi depicted in warm colors is a response to such demand.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00422
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=78938
+      publishedText: 暖色の子鯉の増加はそういった需要に応えての事のようである。
+      publishedTextSHA256: 5bfd846e08148f14a649ef8618b24a57ecf9945cad22ef4269aaa140b69c8c88
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The increase in kogoi depicted in warm colors is a response to such demand.
+      publishedTextSHA256: deecf8b418e9db0679ec4fdb1d6587c0941cd4087f5b3d2b3f1573c74c580fda
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00422.xml
+      sha256: 12d49c365e324c67504ada211721250f5c3baa63724a64e11c8a2648d286cd7d
+      title: 鯉幟
+      pageID: '78938'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TM_5848
+      copyright: copyright (c) 2010 みょうじ(id:124419), Ligar(id:12623), AlleborgoBot(id:119729), Lumi(id:101666), JAnDbot(id:66507), Immanuel Giel(id:20517), Modeha(id:1276), MIsogi(id:20599), D.h(id:79056), 山本輝雄(id:19245), Yen80(id:6146), 春野秋葉(id:36725), Lupinoid(id:68), Greenland4(id:114494), 竹太郎(id:79053), Toto-tarou(id:16648), PipepBot(id:146181), Jnlin(id:125447), 桜井悠士(id:72420), Opponent(id:720), 菊地 英仁(id:139139), Skink(id:11281), Point136(id:211299), Babi Hijau(id:40709), 赤鉛筆(id:2434), Vivo(id:24436), Izayohi(id:13095), Starbacks(id:1018), いろはにほへと(id:89648), ととりん(id:31982), テンパわたる(id:36608), Areare(id:119960), Hiratake(id:36180), Soh32(id:37614), Shota(id:10854), Carkuni(id:79281), トトト(id:235842), Tsube(id:6279), Ribbon(id:172), 663highland(id:18755), Baffclan(id:499), けんち(id:5147), Hamasaki gion higashi(id:144985), Nerv4(id:38341), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=78938&action=history
+    attribution: 'copyright (c) 2010 みょうじ(id:124419), Ligar(id:12623), AlleborgoBot(id:119729), Lumi(id:101666), JAnDbot(id:66507), Immanuel Giel(id:20517), Modeha(id:1276), MIsogi(id:20599), D.h(id:79056), 山本輝雄(id:19245), Yen80(id:6146), 春野秋葉(id:36725), Lupinoid(id:68), Greenland4(id:114494), 竹太郎(id:79053), Toto-tarou(id:16648), PipepBot(id:146181), Jnlin(id:125447), 桜井悠士(id:72420), Opponent(id:720), 菊地 英仁(id:139139), Skink(id:11281), Point136(id:211299), Babi Hijau(id:40709), 赤鉛筆(id:2434), Vivo(id:24436), Izayohi(id:13095), Starbacks(id:1018), いろはにほへと(id:89648), ととりん(id:31982), テンパわたる(id:36608), Areare(id:119960), Hiratake(id:36180), Soh32(id:37614), Shota(id:10854), Carkuni(id:79281), トトト(id:235842), Tsube(id:6279), Ribbon(id:172), 663highland(id:18755), Baffclan(id:499), けんち(id:5147), Hamasaki gion higashi(id:144985), Nerv4(id:38341), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_feb5c92d0ff646a09b6168866aa82e77
+      translationID: tr_29ddc48536b1648f7d629b9bd0c34320
 - sentence: "そのピアニストはアンコールに応えて２曲弾いた。"
   translations:
     en: "The pianist played two encores."

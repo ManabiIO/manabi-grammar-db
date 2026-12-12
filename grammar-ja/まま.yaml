@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1621
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 何も知らないまま中納言は大君と結婚した。
+  translations:
+    en: Completely unaware, Chunagon married Okimi.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00312
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '30'
+      url: https://ja.wikipedia.org/w/index.php?curid=523308
+      publishedText: 何も知らないまま中納言は大君と結婚した。
+      publishedTextSHA256: 37610a5aaef3f34be0cb1e5eb84f30fb20719d487ce87cf6c31f078fbdd6f7ec
+    translation:
+      language: en
+      sentenceID: '30'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Completely unaware, Chunagon married Okimi.
+      publishedTextSHA256: 6626e3afba3c813e9d8017dca4cd7f330b0c46a6f5a88ece19a601aa83d02fdf
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00312.xml
+      sha256: 6d035a5d23b4f69bfb0b478d60e9c06c66fd26082b9ea3bea25c972e8acda8d3
+      title: 夜半の寝覚
+      pageID: '523308'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 ReijiYamashina(id:29567), Dr jimmy(id:111486), ショウ(id:69346), Papamaruchan22(id:71152), 頭痛(id:201680), R28Bot(id:177951), Point136(id:211299), Alexbot(id:157199), 45q2 qz7(id:148948), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=523308&action=history
+    attribution: 'copyright (c) 2010 ReijiYamashina(id:29567), Dr jimmy(id:111486), ショウ(id:69346), Papamaruchan22(id:71152), 頭痛(id:201680), R28Bot(id:177951), Point136(id:211299), Alexbot(id:157199), 45q2 qz7(id:148948), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_33f70e8d709a211b91aaad8a429ac795
+      translationID: tr_462105635bd215c54064ce4551bd3b54
 - sentence: "２つの問題が未解決のままであった。"
   translations:
     en: "Two problems remained unsolved."

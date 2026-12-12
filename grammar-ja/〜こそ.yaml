@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.253
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 若紫と呼ばれる彼女こそ、後の紫の上である。
+  translations:
+    en: It is this girl, Wakamurasaki, who will be known as Lady Murasaki later.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00050
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '35'
+      url: https://ja.wikipedia.org/w/index.php?curid=260594
+      publishedText: 若紫と呼ばれる彼女こそ、後の紫の上である。
+      publishedTextSHA256: 4baebf49985b2b6646a33f0e135c602f3dc74e6085cc10dc528942c4b517f1f4
+    translation:
+      language: en
+      sentenceID: '35'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is this girl, Wakamurasaki, who will be known as Lady Murasaki later.
+      publishedTextSHA256: 7f4b17c274840109f04e6e506ad924f544942a614e84d1c3d625fb25299ae05c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00050.xml
+      sha256: f3d8c4a6018eb3da798c3f30210b537334438c8971adf49188a5c0efe058ceec
+      title: 源氏物語各帖のあらすじ
+      pageID: '260594'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Camelia(id:112815), Spirituelle(id:654), 釣ちごちゅが(id:22605), Masyu(id:31065), Maxima m(id:28947), Aphaia(id:3132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=260594&action=history
+    attribution: 'copyright (c) 2010 Camelia(id:112815), Spirituelle(id:654), 釣ちごちゅが(id:22605), Masyu(id:31065), Maxima m(id:28947), Aphaia(id:3132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0e60d6b29063be3fd050091fd67f96b9
+      translationID: tr_2dd273cc76f9e038831810e2c8c60f59
 - sentence: "これこそ求めていたものですよ。"
   translations:
     en: "That's just what I wanted."

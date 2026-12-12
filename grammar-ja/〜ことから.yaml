@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1320
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 商いがうまくいかなかったことから鎌倉へ隠居した。
+  translations:
+    en: He retired in Kamakura as his business did not go well.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03223
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=390067
+      publishedText: 商いがうまくいかなかったことから鎌倉へ隠居した。
+      publishedTextSHA256: 7cfaf326fa43802a36c22dc5356c3b62b2c619135dfc015d889990014c7761f2
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He retired in Kamakura as his business did not go well.
+      publishedTextSHA256: 0186e219b45f45e6bda85a883caa263cbf0c9cb2f3d227789516a21e0ab2620d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03223.xml
+      sha256: 7b6c818c81842c17b383a61fcacf5ed845b1dd52a6966502b15e9fbd82ba1e93
+      title: 吉川惟足
+      pageID: '390067'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 Point136(id:211299), Yonoemon(id:55450), Cprobot(id:97843), IwaimBot(id:190695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=390067&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), Yonoemon(id:55450), Cprobot(id:97843), IwaimBot(id:190695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e24593c17972ff12bffeb2b15b93a21f
+      translationID: tr_cd15f64712f00ccef4e082c65001839c
 - sentence: "迷信というのは、偶然はただの偶然なのだと、人間が理解できないことから生じる。"
   translations:
     en: "Superstitions derive from the inability of men to acknowledge that coincidences are merely coincidences."

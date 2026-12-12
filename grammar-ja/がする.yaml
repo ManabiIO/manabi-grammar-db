@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.556
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 羅生門の上の樓へ入ると、人の気配がする。
+  translations:
+    en: When he went upstairs within the Rashomon, he felt someone's presence there.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00468
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=300546
+      publishedText: 羅生門の上の樓へ入ると、人の気配がする。
+      publishedTextSHA256: 91820d34d5affb804f4972edf6655ce5a2bdada885e53e19de09c6b371daee4e
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: When he went upstairs within the Rashomon, he felt someone's presence there.
+      publishedTextSHA256: 1609346437a6b4f0b11812d2616be673a93c7284ea8350d8c2b213d726210c8a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00468.xml
+      sha256: c6b215755cd2c2feb6e8a249b96f801eaa88f3d67a43d3858d2c4c2026ec577b
+      title: 羅生門 (小説)
+      pageID: '300546'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SK_2072
+      copyright: copyright (c) 2010 家合悠人(id:232828), 釣ちごちゅが(id:22605), 経済準学士(id:22656), MIO(id:31681), 修理屋(id:131526), 大君(id:183564), ROMROM(id:170025), 日向亜珠(id:152109), Arpeggio(id:9385), でここ(id:9565), Classictext(id:299748), メイジスライム(id:236959), K-Phil(id:53114), Iokseng(id:92490), FOMALHAUT(id:16135), Tamago915(id:11009), Loveless(id:129239), Point136(id:211299), Alexbot(id:157199), YukkeBot2(id:251491), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=300546&action=history
+    attribution: 'copyright (c) 2010 家合悠人(id:232828), 釣ちごちゅが(id:22605), 経済準学士(id:22656), MIO(id:31681), 修理屋(id:131526), 大君(id:183564), ROMROM(id:170025), 日向亜珠(id:152109), Arpeggio(id:9385), でここ(id:9565), Classictext(id:299748), メイジスライム(id:236959), K-Phil(id:53114), Iokseng(id:92490), FOMALHAUT(id:16135), Tamago915(id:11009), Loveless(id:129239), Point136(id:211299), Alexbot(id:157199), YukkeBot2(id:251491), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_36ce37055f486d04ba77a8b853b6a516
+      translationID: tr_ae10968696cfde03e68662ae8beb5d7f
 - sentence: "この牛乳、すっぱい味がするよ。"
   translations:
     en: "This milk tastes sour."

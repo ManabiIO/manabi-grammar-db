@@ -40,6 +40,14 @@ Primary translator ID TN_4975 · Source dump jawiki-20080607-pages-articles.xml
 
 copyright (c) 2010 ロリ(id:613), Suguri F(id:11127), Michey.M(id:906), 釣本直紀(id:85142), たね(id:10372), 草薙(id:23262), Kstigarbha(id:13376), Backflip(id:135197), Authority(id:10737), テオフィロ(id:18904), Revth(id:12179), Corwin(id:973), Taoka(id:106371), Pack372sd(id:191577), Gik-boz(id:21470), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## BDS00173
+
+秘仏 · [Article](https://ja.wikipedia.org/w/index.php?curid=378219) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=378219&action=history)
+
+Primary translator ID YT_3996 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Rusk(id:9895), Ｍ．Ｇ(id:27945), Nakadati(id:26815), Kouchiumi(id:19253), Kstigarbha(id:13376), Urania(id:7213), 人間学者(id:135122), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## BDS00554
 
 浄土 · [Article](https://ja.wikipedia.org/w/index.php?curid=11988) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=11988&action=history)
@@ -56,6 +64,22 @@ Primary translator ID KT_5527 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Authority(id:10737), マイコン坊主(id:338), Resto1578(id:168692), 無空(id:17049), けんち(id:5147), 江口磐世☆(id:168037), Kstigarbha(id:13376), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## BDS00686
+
+道正 · [Article](https://ja.wikipedia.org/w/index.php?curid=410177) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=410177&action=history)
+
+Primary translator ID HN_3422 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Point136(id:211299), 水野白楓(id:22811), R28Bot(id:177951), Cprobot(id:97843), Nighthawks(id:36125), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## BDS00804
+
+警策 · [Article](https://ja.wikipedia.org/w/index.php?curid=1158845) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1158845&action=history)
+
+Primary translator ID ＮＨ_5810 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Nekomarukun(id:186899), L26(id:119681), El bot de la dieta(id:181702), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## BDS01008
 
 中院流 · [Article](https://ja.wikipedia.org/w/index.php?curid=645332) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=645332&action=history)
@@ -71,6 +95,14 @@ copyright (c) 2010 Byebye(id:209672), Kstigarbha(id:13376), R28Bot(id:177951), B
 Primary translator ID KT_5524 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Kesikurikararin(id:57386), BoB774(id:148281), Si-take.(id:91094), FCTR2(id:213046), Kstigarbha(id:13376), R28Bot(id:177951), Urania(id:7213), OiOiO(id:94238), 踏蹟(id:51201), Stone Buddhas(id:89224), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## BDS01019
+
+蓮悟 · [Article](https://ja.wikipedia.org/w/index.php?curid=774230) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=774230&action=history)
+
+Primary translator ID ＮＨ_5810 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Point136(id:211299), ZassouTori(id:136771), Kangoshiyouichi(id:100531), R28Bot(id:177951), Cprobot(id:97843), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## BDS01036
 
@@ -96,6 +128,38 @@ Primary translator ID MT_1923 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 BoB774(id:148281), Kazov(id:9237), Fuji-77(id:22233), カテゴリ整理専用(id:146185), こおりやんま(id:108912), HI(id:72996), BitBucket(id:30999), ブレイズマン(id:183852), 柑橘類(id:112137), Greenland4(id:114494), ムカイ(id:72972), Jyo81(id:180101), 燈之守刹那(id:44249), Kyube(id:9866), うぃき野郎(id:53567), Qje(id:160294), Noveltyghost(id:219014), Miyakemasaru(id:236167), 弥(id:61590), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT00032
+
+扇子 · [Article](https://ja.wikipedia.org/w/index.php?curid=68224) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=68224&action=history)
+
+Primary translator ID IS_4939 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Suguri F(id:11127), Ypacaraí(id:11031), Nnh(id:474), MIsogi(id:20599), Kstigarbha(id:13376), Tgmsito(id:15714), おすぽん(id:16560), Sina(id:10021), Ftaka(id:141046), Charon(id:9162), Halfd(id:145364), Mishika(id:276), ムカイ(id:72972), Toto-tarou(id:16648), Fxcxt(id:21803), Tomomarusan(id:17060), NoriBeat(id:2074), Blad(id:104439), 日本一弱い男(id:92046), Bit(id:2197), 竹麦魚(id:11012), Aska27(id:9690), Nopira(id:29335), 白糸(id:47025), Kzhr(id:131), Toki-ho(id:10691), Sin-man(id:18399), GENMEI(id:31879), 拳王(id:22115), Zzzwik(id:144215), Ro-(id:36890), Soramine(id:15940), Miketsukunibito(id:10208), Crystaltear(id:72425), Chikumaya(id:26499), U.S.S.Momotaro(id:646), けんち(id:5147), Corwin(id:973), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00219
+
+礼服 (宮中) · [Article](https://ja.wikipedia.org/w/index.php?curid=943897) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=943897&action=history)
+
+Primary translator ID YN_5521 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Kafuka1964(id:105407), 桜井悠士(id:72420), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00279
+
+日本酒 · [Article](https://ja.wikipedia.org/w/index.php?curid=14383) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=14383&action=history)
+
+Primary translator ID TT_1182 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Papamaruchan22(id:71152), Ypacaraí(id:11031), Nnh(id:474), 固体物性(id:126677), 塩菜っ葉(id:34415), 0null0(id:582), Ojigiri(id:329), Sheiham3(id:133299), Eskimbot(id:29676), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), Ultratomio(id:1090), 亮松本(id:184718), Urban Wind(id:62309), ユプシロン(id:16575), Daddy t3(id:26516), Ygn kamiya(id:627), Di5ide(id:114540), Brown Hound(id:56241), 麓(id:77268), ぎゅうひ(id:9206), らりた(id:1327), Dr jimmy(id:111486), AlnoktaBOT(id:135808), 橄欖岩(id:24996), A-Taul(id:41790), 秀の介(id:490), IwaimBot(id:190695), Point136(id:211299), Iwai.masaharu(id:50663), FlaBot(id:30804), もね～るmoner(id:28477), Fk(id:33514), Kazov(id:9237), Starbacks(id:1018), Nyango(id:8484), YonaBot(id:125006), たね(id:10372), マクガイア(id:33346), Pataloha(id:172675), 酒粕(id:201316), ウェルワィ(id:15692), Zwobot(id:23873), Ibex(id:19412), Kamira(id:25997), Fryed-peach(id:63402), Dolfin(id:4331), Rusk(id:9895), Thijs!bot(id:69644), Neko2(id:21083), SilvonenBot(id:190970), I.H.Nishida(id:50415), Tietew(id:4054), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Yoxi(id:189349), Chlewbot(id:33904), 文月師走(id:174007), わたあめひみつ(id:81640), Bigben(id:1039), Ptbotgourou(id:229657), Suisui(id:69), JAnDbot(id:66507), Deewell(id:22093), Takoradee(id:82103), ましまる(id:99950), MIsogi(id:20599), ウィキピーディアン(id:38549), Cureless(id:85558), 春野秋葉(id:36725), Roger(id:9883), Immortal(id:16871), Hayabusa future(id:21110), 段(id:271554), Meug chun(id:131916), Sharksnow622(id:253903), やきとり(id:126941), Wangtang(id:192083), Goki(id:7107), SRIA(id:56609), 怪蘇(id:45514), Loveless(id:129239), Isourou(id:31617), ChibaRagi(id:68046), ざざむし(id:9415), Jizake(id:48733), ５１６(id:45205), 梅の里(id:15035), Nopira(id:29335), Hyo6dama(id:274796), Sanchaman(id:42033), 詠狸庵(id:41048), Mizumono(id:606), Yaizawa(id:17578), Kentin(id:6768), พริกขี้หนู(id:131976), Izayohi(id:13095), ヒロみちのく(id:173435), 矢部川(id:212222), 江口磐世☆(id:168037), 水野白楓(id:22811), Matsuwoux(id:104270), 中澤言う子(id:106677), Yanahan(id:2437), Tantal(id:74335), Arumakan(id:18779), Aphaia(id:3132), LaaknorBot(id:220851), Frozen-mikan(id:6130), VolkovBot(id:105371), Green(id:24154), Lightwriter(id:161755), FeZn(id:444), Minque(id:40595), Little tree(id:43251), 663highland(id:18755), Kaz-t(id:14372), K-kazumasa(id:9265), Ponsaku(id:31417), U.S.S.Momotaro(id:646), Louperibot(id:128971), LeonardoRob0t(id:25875), 10cm(id:147838), SieBot(id:126695), Ete(id:28565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00282
+
+お好み焼き · [Article](https://ja.wikipedia.org/w/index.php?curid=14576) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=14576&action=history)
+
+Primary translator ID YM_5965 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Avanzare(id:34657), Fuji-77(id:22233), Konamonodaisuki(id:191003), Akanemoto(id:32110), Ypacaraí(id:11031), Nnh(id:474), Suutaroka(id:174573), Hhaithait(id:37092), Ojigiri(id:329), Tbsmcd(id:164049), Jjok(id:55405), パクチー(id:30731), Tigers boy(id:15761), Halfd(id:145364), T-nissie(id:58226), -tomo-(id:30606), Ygn kamiya(id:627), Dabofish(id:239582), Nyanya(id:55612), Gombe(id:27), Ukyo(id:28757), Aquresia(id:219775), Tomomarusan(id:17060), Opponent(id:720), たぬき(id:27723), Dr jimmy(id:111486), Michey.M(id:906), A-Taul(id:41790), イマリ(id:157949), IwaimBot(id:190695), Iyami(id:124073), EF210(id:252074), Knua(id:66861), Point136(id:211299), Tonync(id:21547), Marzzuo(id:30364), Yas(id:739), ナビ(id:30087), 白糸(id:47025), Nn3(id:268877), V-ＳＳＫ(id:29127), もね～るmoner(id:28477), Kurayamizaka(id:7150), ロリ(id:613), マクガイア(id:33346), Japan Maik(id:254359), 正義の伝道師(id:96471), Seibuabina(id:37532), Komatta(id:52309), Mitti(id:89906), 俵信之(id:282350), Clearclean(id:176915), Himetv(id:21833), ネイ(id:169478), Petty(id:43013), Shimotsuke(id:19741), Otoko2008(id:238382), Neko2(id:21083), 魚包(id:220210), Sakanadaisuki(id:220946), SilvonenBot(id:190970), Miketsukunibito(id:10208), Boca samba(id:137526), 健ちゃん(id:60346), Beagle(id:45036), SuisuiBot(id:10165), 海衛士(id:19229), Muro Bot(id:217619), Alio(id:94400), Kiyokun(id:82330), Sp2006(id:69500), Bakkai(id:7233), Iflwlou(id:19754), Suguri F(id:11127), もぐら(id:44726), S.S.Exp.Hashimoto(id:4001), Roger(id:9883), Knife(id:10235), Mintleaf(id:2216), 寝屋川乱歩(id:136440), ShikiH(id:181574), やきとり(id:126941), 死郎(id:1683), Hiruandon(id:427), Khoriuchi(id:139877), Root253(id:196221), X4852(id:53769), くっちゃめ(id:86793), Loveless(id:129239), Yukisuke(id:267762), Ficbot(id:156903), Namisenjin(id:161447), Gyamgyamgyam(id:195855), Bankokuya(id:91191), Kozawa(id:672), Kentin(id:6768), Washisama(id:9333), M-ogino(id:65364), ととりん(id:31982), 来週もお楽しみに!!(id:65092), しるふぃ(id:11247), クレイトスⅣ世(id:57578), Taisyo(id:6896), Yanahan(id:2437), Arumakan(id:18779), Yamanamann(id:9761), Yuchy(id:32410), SpiceMan(id:23804), T-ohara(id:8145), Vina-iwbot(id:56449), 竃馬(id:102733), 池田賢一郎(id:73847), やんげ(id:149271), WhiteWing(id:135913), Chikara1983(id:59556), Fukashi akitsu(id:14875), 0056(id:22133), 1029man(id:93235), Ete(id:28565), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT00297
 
 イクラ · [Article](https://ja.wikipedia.org/w/index.php?curid=16840) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=16840&action=history)
@@ -104,6 +168,14 @@ Primary translator ID DO_4215 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Takoradee(id:82103), Sheynhertz-Unbayg(id:15456), Nnh(id:474), Eno(id:18745), 30rKs56MaE(id:11801), Polyester(id:9559), 0null0(id:582), Cprobot(id:97843), 月夜野ほたる(id:7183), Doloop(id:68233), Roger(id:9883), Kumatora(id:16941), ПРУСАКИН(id:23195), Kotoito(id:21045), Hykw-a4(id:14184), Rc21(id:5187), Johncapistrano(id:969), Bandalgom(id:31841), Dr jimmy(id:111486), Triglav(id:97297), OAS(id:30639), テッド(id:55759), マクガイア(id:33346), Tmonzenet(id:92869), Tekken(id:546), Inukawa(id:842), Ishida(id:7805), Rislimric(id:54531), またーり(id:136950), やすとし(id:63220), Corwin(id:973), Remington(id:98835), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT00298
+
+地歌 · [Article](https://ja.wikipedia.org/w/index.php?curid=16875) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=16875&action=history)
+
+Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 HASIDATE(id:181052), TS(id:481), Bellcricket(id:37640), Kumatora(id:16941), NekoJaNekoJa(id:23311), KAWASAKI Hiroyuki(id:1514), Yukichin(id:725), Sonido86(id:117353), Mymelo(id:122034), Mulukhiyya(id:710), Point136(id:211299), Yas(id:739), Seelee(id:149131), U.S.S.Momotaro(id:646), Hermes(id:21387), 詠狸庵(id:41048), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT00303
 
 縁日 · [Article](https://ja.wikipedia.org/w/index.php?curid=17637) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=17637&action=history)
@@ -111,6 +183,22 @@ copyright (c) 2010 Takoradee(id:82103), Sheynhertz-Unbayg(id:15456), Nnh(id:474)
 Primary translator ID EM_5376 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Takoradee(id:82103), ととりん(id:31982), Nnh(id:474), Hiyotada(id:50494), Kstigarbha(id:13376), Urania(id:7213), Ribbon(id:172), くっちゃめ(id:86793), Etorofu island(id:180956), Yas(id:739), Dusk00(id:48236), 宮本すぐる(id:40080), 銀太(id:293504), Zz2(id:30288), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00327
+
+カツ丼 · [Article](https://ja.wikipedia.org/w/index.php?curid=25732) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=25732&action=history)
+
+Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Haguii(id:1313), ☆ＴＡＣ★(id:56712), Nnh(id:474), 経済準学士(id:22656), Honeplus(id:35348), Hhaithait(id:37092), Eskimbot(id:29676), Siriusplot(id:64626), Roger(id:9883), Kumatora(id:16941), Kattin(id:184457), Rosemary org(id:71930), Hykw-a4(id:14184), やきとり(id:126941), でここ(id:9565), Opponent(id:720), TAC(id:46007), 磯多申紋(id:36455), Ponta2(id:129030), Welt(id:9900), Sevenseas(id:27322), Whiz(id:15769), 日本一弱い男(id:92046), スミス16号(id:189050), 竹麦魚(id:11012), ざざむし(id:9415), Ｋｓ(id:15319), 梅の里(id:15035), Calvero(id:38360), Ki-palm(id:28338), Hotei(id:7664), 沼田淳志(id:70084), Hiroakita(id:25946), Hokuhoku(id:144300), 江口磐世☆(id:168037), Doppo1127(id:169097), マクガイア(id:33346), Balmung0731(id:99201), Mywikipeid(id:129601), Jbot(id:181157), Tiyoringo(id:70026), VanishingDuck(id:125995), 555accele(id:85185), けいちゃ(id:88068), 逆Ｌの男(id:8978), Shinkansen(id:13703), Aboshi(id:9318), 竃馬(id:102733), トトト(id:235842), Kokada jnet(id:84730), VolkovBot(id:105371), Miketsukunibito(id:10208), 月下美人(id:116398), SuisuiBot(id:10165), Fromm(id:71291), Nekosuki600(id:21263), Iburi(id:48097), 20代独身雄(id:22966), Hoistsail(id:149433), Ariesmarine(id:70919), 1029man(id:93235), SA2B(id:149015), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00328
+
+豚カツ · [Article](https://ja.wikipedia.org/w/index.php?curid=25733) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=25733&action=history)
+
+Primary translator ID SH_2730 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 ☆ＴＡＣ★(id:56712), Ypacaraí(id:11031), Modeha(id:1276), Nnh(id:474), 遊翔(id:153881), Hhaithait(id:37092), Polyester(id:9559), 0null0(id:582), Eskimbot(id:29676), 二八(id:10408), Roger(id:9883), ＲＪＡＮＫＡ(id:118019), Kumatora(id:16941), やじ馬(id:9891), Halfd(id:145364), ふるさと(id:216167), Hykw-a4(id:14184), Ygn kamiya(id:627), Rurirura(id:9228), Gombe(id:27), Opponent(id:720), Michey.M(id:906), Loveless(id:129239), Point136(id:211299), 竹麦魚(id:11012), Peccafly(id:54812), 和泉飛鳥(id:208308), ５１６(id:45205), Bbcs(id:140588), Hotei(id:7664), Izayohi(id:13095), Carbuncle(id:346), マクガイア(id:33346), Openup(id:211756), Kyoku(id:2540), Pieria(id:48925), Duke-Sillywalker(id:108015), Arumakan(id:18779), 555accele(id:85185), Clarin(id:60278), Kiku-zou(id:65314), Himetv(id:21833), サーラ(id:20581), Rusk(id:9895), Otoko2008(id:238382), 竃馬(id:102733), Neko2(id:21083), エンチャンテッド・ボイセイ(id:153166), 月下美人(id:116398), Yoshiaki Takenaka(id:40607), Mochi(id:9489), Ribbon(id:172), Hyolee2(id:16439), 上(id:14148), Nekosuki600(id:21263), TTNN(id:99360), やすとし(id:63220), Bigben(id:1039), Corwin(id:973), まぬ(id:15285), If(id:10228), Manydoors(id:196294), 1029man(id:93235), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## CLT00339
 
@@ -128,6 +216,14 @@ Primary translator ID MK_5925 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Los688(id:12316), 経済準学士(id:22656), PATMAN(id:145791), Bellcricket(id:37640), Tuny(id:90002), いんぺ(id:209489), JINKY.ECLEO(id:141716), Yu-kisan(id:121590), Dream100(id:41924), Opponent(id:720), Spadaforte(id:154325), Dr jimmy(id:111486), 曾禰越後守(id:183605), IwaimBot(id:190695), 日本一弱い男(id:92046), Point136(id:211299), ASAMA501(id:91947), Tyuta0055(id:205797), Gateau(id:161523), 茶務(id:48052), Miita(id:30561), Hukuuchi(id:82116), はるひ(id:59079), Kokada jnet(id:84730), 月下美人(id:116398), KSKS(id:97637), 20代独身雄(id:22966), Dnssgh(id:118255), TT(id:46431), Takoradee(id:82103), Modeha(id:1276), S.S.Exp.Hashimoto(id:4001), Hachikou(id:10676), ShikiH(id:181574), 死郎(id:1683), Ponta2(id:129030), Iganin(id:80282), Otkoyg(id:49871), さーとる(id:96104), 梶ゆきみ(id:143395), Kentin(id:6768), Lonicera(id:20638), クロウ(id:21337), Tmonzenet(id:92869), Kuniyosu(id:199746), JB2(id:59960), 水野白楓(id:22811), Shoy(id:43510), インコマン(id:36992), お掃除大好き(id:99320), Eveningmist(id:28648), Kiyok(id:76023), 竃馬(id:102733), VolkovBot(id:105371), 寿司屋の湯のみ(id:156080), MS472(id:58603), しいしい(id:244971), Solla(id:198437), SAY(id:82607), 1029man(id:93235), Cpro(id:28341), 一騎当千(id:56448), Ssudo2002(id:22689), 港町奉行(id:178219), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT00422
+
+鯉幟 · [Article](https://ja.wikipedia.org/w/index.php?curid=78938) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=78938&action=history)
+
+Primary translator ID TM_5848 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 みょうじ(id:124419), Ligar(id:12623), AlleborgoBot(id:119729), Lumi(id:101666), JAnDbot(id:66507), Immanuel Giel(id:20517), Modeha(id:1276), MIsogi(id:20599), D.h(id:79056), 山本輝雄(id:19245), Yen80(id:6146), 春野秋葉(id:36725), Lupinoid(id:68), Greenland4(id:114494), 竹太郎(id:79053), Toto-tarou(id:16648), PipepBot(id:146181), Jnlin(id:125447), 桜井悠士(id:72420), Opponent(id:720), 菊地 英仁(id:139139), Skink(id:11281), Point136(id:211299), Babi Hijau(id:40709), 赤鉛筆(id:2434), Vivo(id:24436), Izayohi(id:13095), Starbacks(id:1018), いろはにほへと(id:89648), ととりん(id:31982), テンパわたる(id:36608), Areare(id:119960), Hiratake(id:36180), Soh32(id:37614), Shota(id:10854), Carkuni(id:79281), トトト(id:235842), Tsube(id:6279), Ribbon(id:172), 663highland(id:18755), Baffclan(id:499), けんち(id:5147), Hamasaki gion higashi(id:144985), Nerv4(id:38341), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT00433
 
 玄米茶 · [Article](https://ja.wikipedia.org/w/index.php?curid=82279) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=82279&action=history)
@@ -143,6 +239,22 @@ copyright (c) 2010 Mnd(id:15140), Izayohi(id:13095), マクガイア(id:33346), 
 Primary translator ID NT_4975 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Peka(id:15022), 銀色しっぽ(id:197919), Luxin(id:148976), 0null0(id:582), あずきもなか(id:125012), JINKY.ECLEO(id:141716), Mishika(id:276), Idea(id:35707), Kiku-zou(id:65314), 竹太郎(id:79053), Wind of tukishiro(id:10247), After 0(id:132693), Special rapid(id:96013), Afaz(id:64776), NORN(id:52924), Ribbon(id:172), Num(id:10832), 上(id:14148), Point136(id:211299), Etoa(id:20987), Toki-ho(id:10691), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00494
+
+金太郎飴 · [Article](https://ja.wikipedia.org/w/index.php?curid=158793) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=158793&action=history)
+
+Primary translator ID YC_2616 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 アレシンロ(id:170344), Fryed-peach(id:63402), Izayohi(id:13095), クロウ(id:21337), Locahunt(id:18828), Sweeper tamonten(id:183520), メメクラゲ(id:218485), K-Phil(id:53114), Mochi(id:9489), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT00512
+
+照り焼き · [Article](https://ja.wikipedia.org/w/index.php?curid=178857) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=178857&action=history)
+
+Primary translator ID HY_6216 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Ligar(id:12623), Mnd(id:15140), MystBot(id:224584), Fuji-77(id:22233), Takoradee(id:82103), Transpassive(id:12204), マクガイア(id:33346), TXiKiBoT(id:107492), Hachikou(id:10676), Tcyiswalk(id:7279), 555accele(id:85185), Escarbot(id:59151), Masgatotkaca(id:139285), Zwobot(id:23873), Johncapistrano(id:969), 竃馬(id:102733), 虎丸(id:136161), Thijs!bot(id:69644), Nippon.banzai(id:216445), Mochi(id:9489), Chlewbot(id:33904), Rei-bot(id:94097), Point136(id:211299), Alexbot(id:157199), Ayustar(id:62067), Amirobot(id:223904), Lebit(id:11805), SieBot(id:126695), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## CLT00524
 
@@ -168,6 +280,14 @@ Primary translator ID EM_5376 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 DumZiBoT(id:230315), クモハモハ大王(id:185685), Hutsuki(id:35332), マクガイア(id:33346), Balmung0731(id:99201), 0null0(id:582), Kamuin(id:5241), 青空流(id:216386), Sudpex(id:49537), XOP(id:42473), Tmtm(id:14181), Janus01(id:69663), Doratea(id:37080), Tnm(id:58695), Rislimric(id:54531), A-Taul(id:41790), Point136(id:211299), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT00717
+
+青製煎茶製法 · [Article](https://ja.wikipedia.org/w/index.php?curid=599716) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=599716&action=history)
+
+Primary translator ID RK_4723 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Sizuru(id:52926), 細川右馬守(id:64654), Nevylax(id:38464), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT00725
 
 日本酒の歴史 · [Article](https://ja.wikipedia.org/w/index.php?curid=630683) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=630683&action=history)
@@ -184,6 +304,14 @@ Primary translator ID FD_3775 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Doorurban(id:132333), ぎゅうひ(id:9206), Mobnoboka(id:35218), いろはにほへと(id:89648), 磯キリン(id:64770), 松茸(id:27535), FUBUKI(id:181308), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT00948
+
+日本料理 · [Article](https://ja.wikipedia.org/w/index.php?curid=5388) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=5388&action=history)
+
+Primary translator ID KO_1183 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Lusheeta(id:11139), Ypacaraí(id:11031), Nnh(id:474), Poppy(id:6431), Okome(id:98), 池澤康(id:307299), 0null0(id:582), Booboowambo(id:105940), Jjok(id:55405), Eskimbot(id:29676), PATMAN(id:145791), おはぐろ蜻蛉(id:8405), ＲＪＡＮＫＡ(id:118019), Bellcricket(id:37640), Mercurius(id:57130), Mishika(id:276), JRE(id:153879), Ygn kamiya(id:627), SnowBot(id:206320), るがこむ(id:181), 赤井彗星(id:18381), Commonsenses(id:11185), Michey.M(id:906), Nobue216bton(id:313430), Whiz(id:15769), Amagiri(id:101077), Adriano(id:12894), 日本一弱い男(id:92046), かぬま(id:73778), Point136(id:211299), 踏蹟(id:51201), Bit(id:2197), Meltbeen(id:160811), Yas(id:739), Youandme(id:210), Niboshi(id:46978), YukkeBot2(id:251491), Maemae(id:57895), Hotei(id:7664), MikeAz800o(id:58193), 光舟(id:207803), YOSHI0505(id:107383), Nallimbot(id:230812), Tomos(id:10), Takhis(id:881), Setomanko(id:3051), Synthetik(id:30), Nikai(id:1648), Shinohara(id:5884), Rusk(id:9895), SilvonenBot(id:190970), Yoriyori(id:67575), SuisuiBot(id:10165), 306E(id:132257), Alexbot(id:157199), If(id:10228), Riden(id:27573), Yugui(id:345), しーりん(id:176393), TT(id:46431), Ligar(id:12623), MD242(id:11277), ダブルで(id:158102), Koba-chan(id:860), Roger(id:9883), Im224(id:57113), Hachikou(id:10676), ShikiH(id:181574), Midtown(id:115860), こうのいち(id:1215), Loveless(id:129239), スミス16号(id:189050), にとら(id:118146), Mcem(id:126474), 赤鉛筆(id:2434), 梅の里(id:15035), Peek-poke(id:68004), Bankokuya(id:91191), Okc(id:17021), みづき(id:99205), Izayohi(id:13095), Lonicera(id:20638), G(id:21), ととりん(id:31982), 藤崎景子＠コナ研(id:89741), Hideki(id:269), 水野白楓(id:22811), Yosca(id:215), Yuriemon(id:315498), Junior high school girl lover(id:45195), R-pro(id:7329), Setu(id:88), Tekken(id:546), あすぺん(id:22344), Xinqua(id:1117), 555accele(id:85185), Hogué(id:18263), Endio(id:169843), Kiyok(id:76023), Krisgrotius(id:92154), VolkovBot(id:105371), きりやまこと(id:146528), ゐ(id:795), YurikBot(id:18605), TottyBot(id:101680), Fromm(id:71291), Chirunagg(id:192578), Afrobroccoli(id:1184), Baffclan(id:499), Ponsaku(id:31417), Corwin(id:973), Tokyosaka(id:139922), Trek011(id:7105), LeonardoRob0t(id:25875), Cpro(id:28341), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT00967
 
 落語家 · [Article](https://ja.wikipedia.org/w/index.php?curid=18873) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=18873&action=history)
@@ -199,6 +327,14 @@ copyright (c) 2010 Sat666(id:127263), Nnh(id:474), 0null0(id:582), Charenji(id:7
 Primary translator ID KT_5460 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Izayohi(id:13095), Yiuchan(id:28580), Nnh(id:474), 草薙(id:23262), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01014
+
+講談 · [Article](https://ja.wikipedia.org/w/index.php?curid=64753) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=64753&action=history)
+
+Primary translator ID HM_6372 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Mnd(id:15140), Transpassive(id:12204), たね(id:10372), Yukikosaito(id:261133), Aotake(id:34929), Kstigarbha(id:13376), Jbot(id:181157), BitBucket(id:30999), MH(id:1586), Maccyan(id:161841), Mishika(id:276), Ohura(id:5986), Kamitani(id:30757), Hatsune(id:26654), Wakadoshi(id:79609), Petty(id:43013), でここ(id:9565), Ajcxx(id:103602), まるゆ(id:4371), Honkou(id:93315), Kadzuwo(id:3701), 白鉢巻(id:250052), おうみや(id:41553), 竹麦魚(id:11012), けんち(id:5147), Corwin(id:973), Marihachi(id:165445), ちろのけたぼ(id:72760), Kzhr(id:131), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## CLT01016
 
@@ -224,6 +360,14 @@ Primary translator ID RS_5606 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 千葉県民(id:24321), Ligar(id:12623), AlleborgoBot(id:119729), こたつ狼(id:27622), Ypacaraí(id:11031), KMT(id:1772), Hhaithait(id:37092), DragonBot(id:161936), Fooke(id:6585), Roger(id:9883), Kumatora(id:16941), XOP(id:42473), DrFO.Tn.Bot(id:219878), El bot de la dieta(id:181702), Zz2(id:30288), Johncapistrano(id:969), Hezzaremax(id:203185), 柚子胡椒(id:135403), Rei-bot(id:94097), 保昌(id:154365), Loveless(id:129239), Point136(id:211299), Nuoto(id:81952), あおもりくま(id:143606), Nipisiquit(id:62077), 白糸(id:47025), FlaBot(id:30804), 金沢文鎮(id:10856), Excavator(id:25917), Mamasaid(id:2903), DumZiBoT(id:230315), ととりん(id:31982), 江口磐世☆(id:168037), マクガイア(id:33346), MlolM(id:24777), Ikazuchi(id:92573), Mcomp(id:203161), Tekken(id:546), Pieria(id:48925), NKEISK(id:17523), BOT-Superzerocool(id:65015), Shinkansen(id:13703), 〆名霧檎(id:76435), Vina-iwbot(id:56449), RoboDick(id:34097), 竃馬(id:102733), Miketukunibito(id:9680), VolkovBot(id:105371), Miketsukunibito(id:10208), YurikBot(id:18605), SuisuiBot(id:10165), Rislimric(id:54531), N yotarou(id:60870), Mspte(id:115983), あるかえお(id:67058), Balmung0731-AWB(id:223943), Corwin(id:973), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT01116
+
+蕎麦 · [Article](https://ja.wikipedia.org/w/index.php?curid=265215) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=265215&action=history)
+
+Primary translator ID YC_2616 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Masuda jigorou(id:179026), Nnh(id:474), 謫士(id:162591), 0太郎(id:7375), شيوعية(id:206578), Mop(id:12061), Jnr bus(id:33651), Charles&#x27;s Wain(id:41263), Fxcxt(id:21803), Tsk(id:1153), ぎゅうひ(id:9206), Z(id:734), カイの迷宮(id:72682), A-Taul(id:41790), GALWING(id:90499), Knua(id:66861), Point136(id:211299), HEAT(id:99743), Tomedam(id:285445), Kesikurikararin(id:57386), BoB774(id:148281), ロリ(id:613), Carbuncle(id:346), たね(id:10372), 織部(id:21104), Birdie(id:36320), 茶務(id:48052), Kobattt(id:4869), KoshiMAX(id:75762), ウェルワィ(id:15692), Simple-phrase(id:294736), Philocafe(id:137914), 樒(id:35770), Ibex(id:19412), Rusk(id:9895), Doratea(id:37080), 午後紅茶(id:14285), R28Bot(id:177951), 鏡水蒼月(id:142300), Hoihoihoi(id:199304), Totti(id:35433), Kuha455405(id:35818), やすとし(id:63220), Suisui(id:69), Dise(id:208498), Haguii(id:1313), Vapour(id:36031), Ziman-JAPAN(id:40303), Cureless(id:85558), Koba-chan(id:860), Robert De Smith(id:28533), Okia(id:73923), Masa310(id:20749), やきとり(id:126941), Johncapistrano(id:969), Snow steed(id:9428), Alt winmaerik(id:82264), Y-yuji(id:24048), An-chan(id:14590), くっちゃめ(id:86793), 竹麦魚(id:11012), Sjw(id:18831), Kurihaya(id:132524), ざざむし(id:9415), イマイキ31(id:72755), Peek-poke(id:68004), Bankokuya(id:91191), Arimotoyo(id:112663), Kentin(id:6768), Transpassive(id:12204), Gakukann32(id:157717), 水野白楓(id:22811), Sempron(id:199096), Tekken(id:546), お掃除大好き(id:99320), Naturemade(id:158071), 朗由喜チャイル(id:245772), 竃馬(id:102733), Yukichin(id:725), Keku(id:22528), Kropsoq(id:10072), りゅうげん(id:72707), アルエ(id:31892), Shinya(id:7356), K-kazumasa(id:9265), Corwin(id:973), Snowchild-152(id:265254), 1029man(id:93235), Kisitani(id:26556), Los688(id:12316), Ypacaraí(id:11031), Hhaithait(id:37092), Eskimbot(id:29676), 銅粉の湯(id:23501), Masserie(id:167210), Mishika(id:276), 丁寧(id:221653), Opponent(id:720), Yujiyosi(id:54807), Janus01(id:69663), Michey.M(id:906), Dr jimmy(id:111486), セプテンバー(id:198896), 永井こうじ(id:148220), Ane-mone-0905(id:51469), クリオネサラダ(id:112091), Tamago915(id:11009), Sprinkler(id:14399), 11ChamOK(id:100638), めるびす・おが(id:153862), マクガイア(id:33346), 砂場(id:27896), Yaky(id:22711), Kiku b(id:14507), Otoko2008(id:238382), Tietew(id:4054), Nnn(id:26535), ＮｉＫｅ(id:7512), あんも騎士(id:139357), Nekosuki600(id:21263), 桐(id:109206), Dokabakibokan(id:116062), ウミユスリカ(id:9504), くにゃこ(id:38684), Tossie(id:140239), HASIDATE(id:181052), Takoradee(id:82103), もぐら(id:44726), ルリ(id:130244), ミソージル(id:20227), Im224(id:57113), ShikiH(id:181574), Naru-W(id:17852), Ponta2(id:129030), Tomika(id:43050), Nopira(id:29335), Nipisiquit(id:62077), 目蒲東急之介(id:34741), Qurren(id:20140), Iiyaman(id:193472), Bsx(id:38434), Washisama(id:9333), Phonemonkey(id:84195), Ganzo(id:42997), ととりん(id:31982), クロウ(id:21337), 与左衛門(id:159462), Papakuro(id:21241), Sat.K(id:3751), MKT(id:6704), Shinkansen(id:13703), Fromm(id:71291), 663highland(id:18755), U.S.S.Momotaro(id:646), 港町奉行(id:178219), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT01164
 
 南方録 · [Article](https://ja.wikipedia.org/w/index.php?curid=374490) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=374490&action=history)
@@ -240,6 +384,14 @@ Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Kangoshiyouichi(id:100531), Mzaki(id:61977), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT01345
+
+石帯 · [Article](https://ja.wikipedia.org/w/index.php?curid=860991) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=860991&action=history)
+
+Primary translator ID HI_3530 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 桜井悠士(id:72420), Ikedat76(id:34218), Urania(id:7213), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT01535
 
 剣詩舞 · [Article](https://ja.wikipedia.org/w/index.php?curid=1494871) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1494871&action=history)
@@ -247,6 +399,14 @@ copyright (c) 2010 Kangoshiyouichi(id:100531), Mzaki(id:61977), 独立行政法�
 Primary translator ID TT_5545 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 臥迷天(id:169397), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01586
+
+板張り · [Article](https://ja.wikipedia.org/w/index.php?curid=1650611) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1650611&action=history)
+
+Primary translator ID KN_6421 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## CLT01593
 
@@ -287,6 +447,14 @@ copyright (c) 2010 Ligar(id:12623), Amot(id:54957), PANYNJ(id:38638), ととり�
 Primary translator ID KO_1183 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Honburg(id:147118), まんまん様(id:101681), Melan(id:28879), ととりん(id:31982), Ypacaraí(id:11031), RisaKanaya(id:85372), マクガイア(id:33346), 0null0(id:582), Hhaithait(id:37092), Zenzenmushimushikotatsumuri(id:250691), ウェルワィ(id:15692), Suzukitoyoki(id:258997), Fryed-peach(id:63402), 嫦娥(id:81469), Bandalgom(id:31841), Dr jimmy(id:111486), ハイゼン(id:21182), OpenCage(id:38143), ＮｉＫｅ(id:7512), IwaimBot(id:190695), Nekosuki600(id:21263), Nopira(id:29335), ウミユスリカ(id:9504), 博多商人コイツミ(id:63820), Snlf1(id:187217), Bsx(id:38434), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01735
+
+船弁慶 · [Article](https://ja.wikipedia.org/w/index.php?curid=313647) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=313647&action=history)
+
+Primary translator ID KH_6523 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 柏木ゆげひ(id:121321), Izayohi(id:13095), Miya(id:1881), R28Bot(id:177951), ささがに(id:228586), R2c2(id:45847), YukkeBot(id:251107), Toki-ho(id:10691), はるひ(id:59079), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## CLT01747
 
@@ -336,6 +504,30 @@ Primary translator ID TT_6061 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 ささがに(id:228586), Miya(id:1881), Toki-ho(id:10691), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT01866
+
+稚児髷 · [Article](https://ja.wikipedia.org/w/index.php?curid=646674) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=646674&action=history)
+
+Primary translator ID EY_5289 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Mois(id:30596), Mikomaid(id:56139), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01868
+
+義経千本桜 · [Article](https://ja.wikipedia.org/w/index.php?curid=648616) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=648616&action=history)
+
+Primary translator ID MD_5813 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 少量法律助言者(id:105707), ととりん(id:31982), 釣本直紀(id:85142), IwaimBot(id:190695), D.h(id:79056), Masao(id:953), 河竹黙阿弥(id:216186), Yas(id:739), 絵鞠(id:56670), 雅楽頭(id:137022), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01908
+
+盟三五大切 · [Article](https://ja.wikipedia.org/w/index.php?curid=829352) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=829352&action=history)
+
+Primary translator ID KO_1183 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 白拍子花子(id:244805), BoB774(id:148281), Hermes(id:21387), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT01932
 
 女殺油地獄 · [Article](https://ja.wikipedia.org/w/index.php?curid=975339) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=975339&action=history)
@@ -344,6 +536,22 @@ Primary translator ID HM_4567 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Hellomylife1007(id:181918), Point136(id:211299), こぶまき(id:38278), ととりん(id:31982), 松茸(id:27535), Bankokuya(id:91191), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## CLT01973
+
+楼門五三桐 · [Article](https://ja.wikipedia.org/w/index.php?curid=1192916) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1192916&action=history)
+
+Primary translator ID AT_6415 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 白拍子花子(id:244805), 河竹黙阿弥(id:216186), PANYNJ(id:38638), Tak1701d(id:109054), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## CLT01985
+
+極付幡随長兵衛 · [Article](https://ja.wikipedia.org/w/index.php?curid=1252431) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1252431&action=history)
+
+Primary translator ID SS_6374 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 白拍子花子(id:244805), ShikiH(id:181574), Tak1701d(id:109054), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## CLT01988
 
 白浪物 · [Article](https://ja.wikipedia.org/w/index.php?curid=1280229) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1280229&action=history)
@@ -351,6 +559,22 @@ copyright (c) 2010 Hellomylife1007(id:181918), Point136(id:211299), こぶまき
 Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 白拍子花子(id:244805), Rokiroki36(id:243673), Tak1701d(id:109054), 三三三(id:167641), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## EPR00488
+
+皇太子 · [Article](https://ja.wikipedia.org/w/index.php?curid=23918) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=23918&action=history)
+
+Primary translator ID HI_3530 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 JAnDbot(id:66507), Yes0song(id:40398), Okura(id:23087), 霧木諒二(id:9795), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), 0null0(id:582), Cprobot(id:97843), なにわはなっこ(id:94185), Charenji(id:7908), PATMAN(id:145791), Extrahitz(id:26245), Dewb(id:263014), 田中幹生(id:25312), Kamakura(id:472), Naigai(id:288953), 無言雀師(id:13124), OKBot(id:143139), Nakaoka7675(id:39645), Uraios(id:72687), AlnoktaBOT(id:135808), Michey.M(id:906), NoriBeat(id:2074), 宮廷(id:122317), ぎぼうし(id:139427), 埴○(id:40977), Peccafly(id:54812), Bow(id:16755), Flénu(id:159955), 井上経介(id:32753), 翰林硯士(id:99377), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), Auf(id:633), 松茸(id:27535), 水野白楓(id:22811), ラスト番長(id:188377), MIO(id:31681), YODAFON(id:161109), Sudpex(id:49537), LaaknorBot(id:220851), 伊集院聖(id:53199), Sh(id:2707), ぽえこ(id:88711), ぼったる(id:155519), Mikeneko(id:18205), L26(id:119681), Thijs!bot(id:69644), YurikBot(id:18605), SuisuiBot(id:10165), Sionnach(id:21673), 海衛士(id:19229), KSKS(id:97637), FOMALHAUT(id:16135), Bee(id:1189), Alexbot(id:157199), 伏儀(id:142093), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## EPR00512
+
+元明天皇 · [Article](https://ja.wikipedia.org/w/index.php?curid=86715) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=86715&action=history)
+
+Primary translator ID YT_6436 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Higashi(id:8842), Izayohi(id:13095), 講師(id:71860), 霧木諒二(id:9795), Nnh(id:474), China(id:10362), 松茸(id:27535), Cprobot(id:97843), Eskimbot(id:29676), TXiKiBoT(id:107492), Sh(id:2707), Kyhm(id:273668), 行動で挽回するしかない(id:31799), Zwobot(id:23873), MDR-SK(id:192066), Masyu(id:31065), Murasagi(id:79122), Thijs!bot(id:69644), VolkovBot(id:105371), Nidarin(id:6420), SuisuiBot(id:10165), YurikBot(id:18605), 代言人(id:33675), 名無し(id:7386), Gbr3(id:6539), 平惣衛門(id:99387), こぶまき(id:38278), Yas(id:739), Yuki80(id:163805), Louperibot(id:128971), Jade0416(id:104181), LERK(id:4460), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## EPR00556
 
@@ -368,6 +592,14 @@ Primary translator ID TA_6414 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Championship2006(id:38664), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## GNM00169
+
+青島 (京都府) · [Article](https://ja.wikipedia.org/w/index.php?curid=1134869) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1134869&action=history)
+
+Primary translator ID KO_1183 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 MikeAz800o(id:58193), Shimoxx(id:9332), Kim-wilson(id:34721), ぱむ(id:24323), Goncyan(id:92158), やしろん(id:149382), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## GNM00190
 
 洞ヶ峠 · [Article](https://ja.wikipedia.org/w/index.php?curid=338547) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=338547&action=history)
@@ -375,6 +607,14 @@ copyright (c) 2010 Championship2006(id:38664), 松茸(id:27535), 独立行政法
 Primary translator ID TH_ 5445 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Okapia2(id:98589), Pixan(id:24280), Kozagawa(id:195338), ラハール(id:72484), Kansai explorer(id:48975), Ikaxer(id:61759), 目蒲東急之介(id:34741), Ajax(id:11202), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## GNM00262
+
+鎌倉 · [Article](https://ja.wikipedia.org/w/index.php?curid=21165) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=21165&action=history)
+
+Primary translator ID KT_5640 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Takchabo(id:22407), Los688(id:12316), Mobnoboka(id:35218), Usitaki(id:138893), Nnh(id:474), 森山弘一(id:28962), Urania(id:7213), おはぐろ蜻蛉(id:8405), Kamakura(id:472), Toto-tarou(id:16648), DNCAL(id:120593), でここ(id:9565), PeachLover(id:56909), Rv(id:62253), くっちゃめ(id:86793), Shimoxx(id:9332), Cbns(id:25295), 浩(id:70121), Lombroso(id:20212), クロウ(id:21337), T-T(id:55395), Cheebot(id:14114), ZZZ(id:9462), Happy B.(id:111020), Aphaia(id:3132), 小者(id:172526), Shinkansen(id:13703), Tahaken1993(id:40222), Daolonｇ(id:95285), Kafuka1964(id:105407), Yonoemon(id:55450), Yukichin(id:725), Taka-morikawa(id:300578), SuisuiBot(id:10165), Ikedat76(id:34218), アセルス(id:87426), 鎌淡生(id:137284), Amakoto(id:294745), Dump(id:26383), U.S.S.Momotaro(id:646), Mameneko(id:785), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## HST00002
 
@@ -408,6 +648,14 @@ Primary translator ID EM_5376 · Source dump jawiki-20080607-pages-articles.xml
 
 copyright (c) 2010 こぶまき(id:38278), わたあめひみつ(id:81640), 伏儀(id:142093), Kangoshiyouichi(id:100531), Law soma(id:45202), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## HST00109
+
+以仁王の挙兵 · [Article](https://ja.wikipedia.org/w/index.php?curid=1014470) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1014470&action=history)
+
+Primary translator ID SO_4228 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 てら1971(id:131768), 地図帳(id:122587), 水野白楓(id:22811), PixelBot(id:166734), 味っ子(id:17086), Point136(id:211299), 越中掾(id:149423), 小者(id:172526), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## HST00229
 
 寧波の乱 · [Article](https://ja.wikipedia.org/w/index.php?curid=203777) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=203777&action=history)
@@ -431,6 +679,14 @@ copyright (c) 2010 クレパスしんちゃん(id:241543), Tomzo(id:16777), Horl
 Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Kumoi(id:79799), AlleborgoBot(id:119729), Izayohi(id:13095), PANYNJ(id:38638), U3002(id:66126), Chi-Ham(id:143515), Kstigarbha(id:13376), 水野白楓(id:22811), Web.dweller(id:153933), 三圭(id:54383), Siyajkak(id:9402), Clarin(id:60278), LaaknorBot(id:220851), Uraios(id:72687), らりた(id:1327), VolkovBot(id:105371), SuisuiBot(id:10165), 海衛士(id:19229), R28Bot(id:177951), 伏儀(id:142093), Saaki(id:43602), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## HST00753
+
+紀州征伐 · [Article](https://ja.wikipedia.org/w/index.php?curid=1031876) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1031876&action=history)
+
+Primary translator ID KT_5524 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 目白梅(id:141468), ZassouTori(id:136771), Ikedat76(id:34218), 曾禰越後守(id:183605), Kalz(id:92749), Arawodas(id:213174), 219.106の者(id:151047), ゆきまる(id:150402), ブレイズマン(id:183852), Exocet(id:86658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## HST01218
 
@@ -520,6 +776,14 @@ Primary translator ID YT_6656 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Tomo suzuki(id:11928), Straysheep(id:42448), クモハモハ大王(id:185685), Dokutou(id:14850), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## HST01719
+
+硬六派 · [Article](https://ja.wikipedia.org/w/index.php?curid=1259902) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1259902&action=history)
+
+Primary translator ID NS_6757 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Dr jimmy(id:111486), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## HST01740
 
 市中引き回し · [Article](https://ja.wikipedia.org/w/index.php?curid=1290103) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1290103&action=history)
@@ -544,6 +808,22 @@ Primary translator ID MY_6634 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218), クモハモハ大王(id:185685), ブレイズマン(id:183852), 江口磐世☆(id:168037), Lobbyonce(id:195963), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## LTT00007
+
+雨月物語 · [Article](https://ja.wikipedia.org/w/index.php?curid=46912) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=46912&action=history)
+
+Primary translator ID YN_5521 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Jerkinhead(id:83360), 釣ちごちゅが(id:22605), Mobnoboka(id:35218), 鶯子(id:187860), 鹿両性証明(id:71252), Eskimbot(id:29676), Russ(id:35472), いたる(id:58536), Tantal(id:74335), Shikine(id:12962), Tomokazu(id:311), Yuming(id:17854), Hatsune(id:26654), 東トウ(id:21350), SilvonenBot(id:190970), ゐ(id:795), Ash(id:15625), 織原美津夫(id:106715), TY(id:1386), 本屋(id:125948), Loveless(id:129239), Hinonbey(id:56556), Yas(id:739), Kzhr(id:131), Louperibot(id:128971), 鈴木早智子(id:120713), Bankokuya(id:91191), Chuta(id:10457), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00025
+
+保元物語 · [Article](https://ja.wikipedia.org/w/index.php?curid=121966) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=121966&action=history)
+
+Primary translator ID YN_5521 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Ktmchi(id:113301), Zerozeros(id:189962), NDR(id:5500), Kiev(id:13022), 白文鳥(id:103465), Yuming(id:17854), DorganBot(id:149946), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## LTT00028
 
 五山文学 · [Article](https://ja.wikipedia.org/w/index.php?curid=132199) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=132199&action=history)
@@ -551,6 +831,14 @@ copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218),
 Primary translator ID AS_5525 · Source dump jawiki-20080607-pages-articles.xml
 
 copyright (c) 2010 ねこぱんだ(id:35119), トホホ川(id:50502), Kstigarbha(id:13376), 遠藤(id:30275), D.h(id:79056), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00030
+
+吾妻鏡 · [Article](https://ja.wikipedia.org/w/index.php?curid=146782) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=146782&action=history)
+
+Primary translator ID YN_5521 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Izayohi(id:13095), ゴンボ(id:22207), 松茸(id:27535), CommonsDelinker(id:84593), 武蔵野武蔵(id:7343), 春秋君(id:174988), Andee(id:20421), Gokenin(id:215093), Ash Crow(id:26765), Robert De Smith(id:28533), 小者(id:172526), DorganBot(id:149946), らりた(id:1327), Miketsukunibito(id:10208), 玄史生(id:43670), ゐ(id:795), Charlotte1125(id:85323), Azusayumi7(id:21082), 怪蘇(id:45514), Ktmchi(id:113301), こぶまき(id:38278), Yas(id:739), 竹麦魚(id:11012), 蔭人(id:80171), NDR(id:5500), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## LTT00050
 
@@ -568,6 +856,14 @@ Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id:71152), Yukawaguchi(id:247744), Charon(id:9162), Jazzy(id:3202), Aiko17(id:28386), Kiev(id:13022), Sshima(id:27978), Masyu(id:31065), Janus01(id:69663), さららゆら(id:12274), 名無し(id:7386), Shimoxx(id:9332), Avxz(id:123412), FlaBot(id:30804), Tiger aki(id:29320), Izayohi(id:13095), SK(id:64397), Transpassive(id:12204), Aney(id:10520), STBot(id:137943), PixelBot(id:166734), しまながし(id:90740), Aphaia(id:3132), NekoJaNekoJa(id:23311), Peachkiller(id:99202), 榎(id:91458), Carkuni(id:79281), VolkovBot(id:105371), 頭痛(id:201680), Corwin(id:973), Alexbot(id:157199), Fir(id:10210), Terotako(id:11853), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## LTT00161
+
+梁塵秘抄 · [Article](https://ja.wikipedia.org/w/index.php?curid=116343) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=116343&action=history)
+
+Primary translator ID TM_5848 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Alexbot(id:157199), Kokada jnet(id:84730), ととりん(id:31982), Nnh(id:474), Greenland4(id:114494), Kiev(id:13022), Adan(id:9884), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## LTT00209
 
 俳句 · [Article](https://ja.wikipedia.org/w/index.php?curid=301255) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=301255&action=history)
@@ -575,6 +871,46 @@ copyright (c) 2010 月下薄氷(id:47743), Suguri F(id:11127), Papamaruchan22(id
 Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 杉田菜穂(id:106299), AlleborgoBot(id:119729), Los688(id:12316), JAnDbot(id:66507), Finnrind(id:221907), Bluesky07(id:121929), Green3558(id:59508), Nnh(id:474), 937(id:48634), DragonBot(id:161936), Cureless(id:85558), Eskimbot(id:29676), Takashi4678(id:19085), Ideal(id:236), Goldenv825(id:73603), Lupinoid(id:68), いけ(id:87659), L⇔R(id:16314), Audio Uncle(id:141106), S.Takebayashi(id:24747), 矢刺幹人(id:10639), Trois(id:225906), Nevylax(id:38464), Gekiyasu ryoma(id:73606), TY(id:1386), Chobot(id:20846), Yas(id:739), 竹麦魚(id:11012), Jun(id:136), TARBOT(id:73059), DumZiBoT(id:230315), Camelia(id:112815), Brave7(id:129379), Kurayamizaka(id:7150), Izayohi(id:13095), Deepimpact(id:129352), Carbuncle(id:346), YonaBot(id:125006), Weihnachtsbaum(id:195078), Shiorigusa(id:203404), Martin(id:6394), Zwobot(id:23873), Escarbot(id:59151), Kamitani(id:30757), Leonard(id:782), かなべえコバトン(id:15491), Vina-iwbot(id:56449), Mooko(id:36162), VolkovBot(id:105371), Nnn(id:26535), YurikBot(id:18605), TaBOT-zerem(id:257085), いけ2(id:94729), Sekibun(id:41695), Chlewbot(id:33904), Aladdin1938(id:53150), Tunabay(id:20), 運座(id:213056), Alexbot(id:157199), ウミユスリカ(id:9504), Louperibot(id:128971), SieBot(id:126695), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00312
+
+夜半の寝覚 · [Article](https://ja.wikipedia.org/w/index.php?curid=523308) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=523308&action=history)
+
+Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 ReijiYamashina(id:29567), Dr jimmy(id:111486), ショウ(id:69346), Papamaruchan22(id:71152), 頭痛(id:201680), R28Bot(id:177951), Point136(id:211299), Alexbot(id:157199), 45q2 qz7(id:148948), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00385
+
+松風 (源氏物語) · [Article](https://ja.wikipedia.org/w/index.php?curid=1390984) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1390984&action=history)
+
+Primary translator ID AS_5525 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Masyu(id:31065), VolkovBot(id:105371), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00432
+
+源氏物語の登場人物 · [Article](https://ja.wikipedia.org/w/index.php?curid=56451) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=56451&action=history)
+
+Primary translator ID AS_5525 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 釣ちごちゅが(id:22605), Nnh(id:474), Kstigarbha(id:13376), Kunipoo(id:35872), Aa akogareno waga akita(id:27813), Idea(id:35707), Mois(id:30596), Masyu(id:31065), Natunohi(id:6550), さららゆら(id:12274), Dr jimmy(id:111486), Goki(id:7107), 琴定(id:19212), 十月之交(id:586), Loveless(id:129239), Christina(id:18965), Mnd(id:15140), Izayohi(id:13095), Hanabi123(id:10476), Aphaia(id:3132), Sketch(id:102), Jimmy1970(id:143461), Rusk(id:9895), Eripon(id:16160), SuisuiBot(id:10165), Miya(id:1881), Shikai shaw(id:14306), ないです(id:68294), NDR(id:5500), きまま(id:183217), SieBot(id:126695), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00468
+
+羅生門 (小説) · [Article](https://ja.wikipedia.org/w/index.php?curid=300546) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=300546&action=history)
+
+Primary translator ID SK_2072 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 家合悠人(id:232828), 釣ちごちゅが(id:22605), 経済準学士(id:22656), MIO(id:31681), 修理屋(id:131526), 大君(id:183564), ROMROM(id:170025), 日向亜珠(id:152109), Arpeggio(id:9385), でここ(id:9565), Classictext(id:299748), メイジスライム(id:236959), K-Phil(id:53114), Iokseng(id:92490), FOMALHAUT(id:16135), Tamago915(id:11009), Loveless(id:129239), Point136(id:211299), Alexbot(id:157199), YukkeBot2(id:251491), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## LTT00473
+
+雲居の雁 · [Article](https://ja.wikipedia.org/w/index.php?curid=352195) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=352195&action=history)
+
+Primary translator ID TT_1182 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), Phoque(id:130788), Ons(id:21830), Shikai shaw(id:14306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## LTT00490
 
@@ -591,6 +927,22 @@ copyright (c) 2010 Viralport(id:202179), 興味津々ノ助(id:29699), Juqipedia
 Primary translator ID SK_2072 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 釣ちごちゅが(id:22605), Higashi(id:8842), Lumi(id:101666), Straysheep(id:42448), 0null0(id:582), APP(id:117473), Sloop25(id:35005), Yanahan(id:2437), Inukawa(id:842), Adan(id:9884), 敷島健一(id:270317), Tanuki Z(id:612), Dr jimmy(id:111486), MCHC(id:208548), Korokoro(id:42329), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM00021
+
+清河八郎 · [Article](https://ja.wikipedia.org/w/index.php?curid=56891) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=56891&action=history)
+
+Primary translator ID MS_5502 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Izayohi(id:13095), Mait(id:73947), Reggaeman(id:6214), Cprobot(id:97843), 野菜汁酢(id:70556), 土方　誠(id:3651), たとゥ(id:25557), よもすがら(id:212112), 沢田(id:40580), Greenland4(id:114494), Aboshi(id:9318), Eikiti(id:198553), Kadzuwo(id:3701), Knua(id:66861), Kanoe(id:17203), 江戸ラー(id:30154), Sprinkler(id:14399), Maakun(id:16735), Junger(id:10282), Kzhr(id:131), KASAGI(id:24405), 司書(id:118408), Calvero(id:38360), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM00049
+
+北大路魯山人 · [Article](https://ja.wikipedia.org/w/index.php?curid=36478) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=36478&action=history)
+
+Primary translator ID YF_2373 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 一粒(id:144649), M-sho-gun(id:88956), Yoshipie nofear1983(id:31609), 浩(id:70121), 竹富島(id:97808), Nnh(id:474), Kanrishatte(id:135793), 0null0(id:582), Cprobot(id:97843), ウィキウィ2(id:83093), 及川圭一(id:31678), Roger(id:9883), Extrahitz(id:26245), Friday007(id:32241), Mishika(id:276), Kaznov17(id:68122), Tamakon(id:45045), Shinkansen(id:13703), Cfour(id:30340), 杉山真大(id:2297), 竃馬(id:102733), Tanuki Z(id:612), Yukichin(id:725), Boca samba(id:137526), ゐ(id:795), 663highland(id:18755), けんじろう(id:31396), Corwin(id:973), ウミユスリカ(id:9504), Lemon(id:11234), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## PNM00051
 
@@ -623,6 +975,30 @@ copyright (c) 2010 Northdown(id:13275), ドルチェット(id:46458), Aotake(id:
 Primary translator ID YC_2616 · Source dump jawiki-20080607-pages-articles.xml
 
 copyright (c) 2010 MD242(id:11277), Bakkai(id:7233), ドルチェット(id:46458), Nnh(id:474), 0null0(id:582), Reggaeman(id:6214), ふんかさい(id:62417), Cprobot(id:97843), Lupinoid(id:68), 直正(id:13317), Sgi1962(id:80778), ムカイ(id:72972), 百人(id:16483), でここ(id:9565), 丁度氷(id:64000), Pontafon(id:33761), Azusayumi7(id:21082), A-Taul(id:41790), 怪蘇(id:45514), Bobmarley(id:51598), 絵鞠(id:56670), Kz(id:18320), ５１６(id:45205), Chao35(id:34986), 氏名不詳者(id:133523), Snakeeye(id:41100), ZERO(id:3727), M-sho-gun(id:88956), Carbuncle(id:346), DOERAX(id:25212), GoGoDoll(id:131511), FAT26(id:9460), 富樫仁(TOGASHI Jin)(id:53524), STBot(id:137943), 吾川一郎(id:208905), Ｈｉｒｏ２００６(id:59115), Aboshi(id:9318), Rusk(id:9895), Boca samba(id:137526), 高山右近(id:134881), YurikBot(id:18605), KSKS(id:97637), こいつぅ(id:2105), Kuma83(id:31177), 人造人間だみゃ～ん(id:119413), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM00178
+
+大内義興 · [Article](https://ja.wikipedia.org/w/index.php?curid=93521) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=93521&action=history)
+
+Primary translator ID RK_4723 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 M-sho-gun(id:88956), MD242(id:11277), AlleborgoBot(id:119729), 花蝶風月雪月花警部(id:163674), ドルチェット(id:46458), Nnh(id:474), 松茸(id:27535), Cprobot(id:97843), 麝香(id:89874), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Revth(id:12179), ブレイズマン(id:183852), 小者(id:172526), Mop(id:12061), Igum(id:176093), Azusayumi7(id:21082), YurikBot(id:18605), Kangoshiyouichi(id:100531), 代言人(id:33675), 海衛士(id:19229), Kusunose(id:5719), Kuma83(id:31177), 小川尚明(id:93076), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM00252
+
+観阿弥 · [Article](https://ja.wikipedia.org/w/index.php?curid=132187) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=132187&action=history)
+
+Primary translator ID MW_147 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Sat666(id:127263), Nnh(id:474), Novo(id:87875), 松茸(id:27535), 二八(id:10408), 陽一(id:92099), Tcyiswalk(id:7279), NekoJaNekoJa(id:23311), Peachkiller(id:99202), Mishika(id:276), Yuming(id:17854), SuisuiBot(id:10165), U.S.S.Momotaro(id:646), Toki-ho(id:10691), 田牧(id:172560), Chuta(id:10457), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM00255
+
+平清盛 · [Article](https://ja.wikipedia.org/w/index.php?curid=133865) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=133865&action=history)
+
+Primary translator ID MM_2332 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 釣ちごちゅが(id:22605), ZassouTori(id:136771), Πrate(id:11329), 経済準学士(id:22656), MIsogi(id:20599), Cprobot(id:97843), 陽一(id:92099), Greenleaf(id:126500), デュオ(id:40933), PATMAN(id:145791), 味っ子(id:17086), Andee(id:20421), Mintleaf(id:2216), Ash Crow(id:26765), Robert De Smith(id:28533), Mishika(id:276), パの字(id:34188), でここ(id:9565), ＋－(id:17104), らりた(id:1327), 橄欖岩(id:24996), AlnoktaBOT(id:135808), Enosi(id:19649), Ganman(id:96316), Azusayumi7(id:21082), 地図帳(id:122587), 男の教室(id:62924), 代言人(id:33675), 俊(id:14924), Rei-bot(id:94097), Point136(id:211299), Shimoxx(id:9332), 竹麦魚(id:11012), Maakun(id:16735), Kouko0515(id:100370), 諸星団(id:72202), シェーラ(id:17988), LERK(id:4460), Mnd(id:15140), Asura2007(id:78364), 水野白楓(id:22811), 三浦大輔(id:93377), Peachkiller(id:99202), 伊集院聖(id:53199), 小者(id:172526), Kamitani(id:30757), ゐ(id:795), Nnn(id:26535), Miya(id:1881), 藤原朝臣太政大臣忠宣公(id:48007), Yoshida90(id:143000), Ponsaku(id:31417), Corwin(id:973), U.S.S.Momotaro(id:646), Kusune(id:110977), Transition178(id:185544), Louperibot(id:128971), 羊鶴(id:7557), Zippin(id:9885), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## PNM00366
 
@@ -664,6 +1040,14 @@ Primary translator ID KT_5527 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Diogenesis(id:13947), Tietew(id:4054), Kzt007(id:25003), 江口磐世☆(id:168037), 仮面ドライバー(id:217314), Cprobot(id:97843), ねこぱんだ(id:35119), Point136(id:211299), Sgi1962(id:80778), Ha～Ha(id:36403), 伊集院聖(id:53199), 松木完之(id:26818), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM01558
+
+織田信長 · [Article](https://ja.wikipedia.org/w/index.php?curid=5697) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=5697&action=history)
+
+Primary translator ID KT_5524 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 模様砂漠(id:254067), Non-stop24(id:10471), Ittyon(id:1348), Okome(id:98), 紀州太政大臣(id:42479), 経済準学士(id:22656), Goldwin510(id:64857), PATMAN(id:145791), ＤＦ．Ｋｉｎｇ(id:48817), Gogoteastraight(id:73122), Hide-sp(id:145562), Dynamo Dresden(id:20579), Kamakura(id:472), Halfd(id:145364), 黒羽(id:30433), 繋留ドラゴン(id:97251), でここ(id:9565), Kokoron21(id:137897), Jugger90(id:17088), らりた(id:1327), 匙詫(id:98759), 青野麻衣(id:74944), Whiz(id:15769), 俊(id:14924), 秀の介(id:490), 裏言霊伝道師(id:131704), Knua(id:66861), 今門裕樹(id:107091), 5816K(id:102574), 勇者(id:28857), Aloha-vodka(id:22493), Maakun(id:16735), Sampo(id:1041), Kouko0515(id:100370), Momogoma(id:41136), Oxhop(id:2551), んどん(id:148105), 中出獅童(id:94736), ペリエル(id:50307), たね(id:10372), 松茸(id:27535), ふぉるて(id:85845), S kitahashi(id:10307), Rusk(id:9895), Miketsukunibito(id:10208), TakuyaMurata(id:156), DNSSKEN(id:89325), 藤原朝臣太政大臣忠宣公(id:48007), スプライト(id:125926), Ojjiy(id:66737), Trig(id:52084), JongGuk(id:26258), Totti(id:35433), Seragaki(id:49250), Junger(id:10282), King-wise(id:19033), Mameneko(id:785), 坂元のくまちゃん(id:112390), Hotsuregua(id:99069), Darkicebot(id:272877), パイク・ビショップ(id:114349), ノトス(id:42992), Kstigarbha(id:13376), 陽一(id:92099), Tom-spring(id:42457), S.S.F.W(id:196936), Doskoi 8(id:1070), Lilium auratum(id:13615), Zanyphenix(id:235130), 酒本のくまちゃん(id:112791), Basic(id:111812), くろすけ(id:88235), Fullcap(id:52665), Oliviosu(id:24287), 石原光秀(id:137932), クマー(id:114361), Michu(id:987), Vem(id:94157), Azusayumi7(id:21082), ミニリュウ2006(id:85296), くっちゃめ(id:86793), Chobot(id:20846), Loveless(id:129239), 端くれの錬金術師(id:23040), こぶまき(id:38278), 復活ドラゴン(id:97769), Yosemite(id:5808), LERK(id:4460), とんちゃん(id:28988), しまりす(id:157886), Lombroso(id:20212), 渓流ドラゴン(id:97091), Aiai0999(id:169584), Race(id:131322), 水野白楓(id:22811), Daranome(id:1429), TakiView(id:23722), Yanahan(id:2437), 黒砂糖(id:38164), 守羅(id:193155), Carkuni(id:79281), Miya(id:1881), FOREST(id:126717), RIK 2(id:12097), 梅桃桜(id:35850), 平惣衛門(id:99387), Kazusanosuke(id:65668), こいつぅ(id:2105), LeonardoRob0t(id:25875), 羊鶴(id:7557), SieBot(id:126695), AlleborgoBot(id:119729), Los688(id:12316), T@ka(id:12814), かがみ(id:137074), Eskimbot(id:29676), HI(id:72996), Yusasa(id:13562), かわはぎ(id:150392), Matsuima(id:235774), ヨッサン(id:212562), MURMUR4040(id:27173), Samanosuke(id:60695), Takeler(id:51437), AlnoktaBOT(id:135808), Blowback(id:173308), 代言人(id:33675), 曾禰越後守(id:183605), ECLIPSE(id:39342), Sabkakusikaku(id:277058), 麦塚ほとり(id:54917), Bow(id:16755), Calvero(id:38360), Mnd(id:15140), 松吉進美(id:201856), Asura2007(id:78364), 寮チョ(id:157004), Stanislaus(id:1806), DOERAX(id:25212), Nallimbot(id:230812), 皐月えいの(id:207889), Yaky(id:22711), かるふぁ(id:244022), 小者(id:172526), 雷(id:25583), Futy(id:195), Tietew(id:4054), 910MoLT(id:54041), ＮｉＫｅ(id:7512), ウッでやんす高橋(id:11540), Take7(id:84568), Ryoyoko0418(id:261890), Cyclops(id:210075), ラッツ(id:124773), Resto1578(id:168692), Straysheep(id:42448), Bunkichi(id:94956), RisaKanaya(id:85372), Reggaeman(id:6214), 凹凸(id:262207), Ziel(id:143645), Extrahitz(id:26245), 武蔵野武蔵(id:7343), 歴史人(id:177710), サリエル(id:212724), 赤いハンター(id:112264), Nukkie(id:18293), EULE(id:74209), Ponta2(id:129030), 玄史生(id:43670), Goki(id:7107), 怪蘇(id:45514), Izayohi(id:13095), Nihonsi(id:255350), Peece(id:113371), Law soma(id:45202), 富樫仁(TOGASHI Jin)(id:53524), 吾川一郎(id:208905), 蚯蚓(id:254651), Kuro-hato(id:34041), YurikBot(id:18605), 原子ロボットアルマ(id:159114), Kangoshiyouichi(id:100531), 上田隼人(id:23104), PrimeN(id:102297), 巴投(id:181114), Safkan(id:423), 210.(id:9838), 中二病の端くれ(id:137185), Darc0113(id:336), Saaki(id:43602), Nnh(id:474), 0null0(id:582), Saiyuki(id:52436), CommonsDelinker(id:84593), Lupinoid(id:68), Ultratomio(id:1090), Engine gory(id:33022), ブレイズマン(id:183852), Big-KANA(id:195421), 明智莞爾(id:106982), ＋－(id:17104), Mymelo(id:122034), MioUzaki(id:89034), Willow bow(id:33981), カイの迷宮(id:72682), A-Taul(id:41790), みらい(id:14772), 繋・留(id:70349), Kanoe(id:17203), Point136(id:211299), Shimoxx(id:9332), Komodo(id:45868), Houkun(id:95727), シェーラ(id:17988), Toki-ho(id:10691), K・リュウ(id:54747), Orihakat(id:99279), Carbuncle(id:346), SINOBU(id:28887), Youtetsu(id:7844), タイガ(id:39751), 茂雄(id:53805), Huemat(id:19503), 立つのかよ(id:111350), Areare(id:119960), Escarbot(id:59151), Kagetudo(id:163875), Sanmari(id:1707), MDR-SK(id:192066), 轟俊(id:150842), SuisuiBot(id:10165), 海衛士(id:19229), 月如(id:311425), Suisui(id:69), Jmho(id:10472), Harublue(id:167697), 藤原 維新(id:39288), Iosif(id:31044), ドルチェット(id:46458), 軽龍(id:85293), 檀(id:211389), 雨季雨季(id:89363), デュオ(id:40933), Sheepech(id:111676), Mintleaf(id:2216), 沢田(id:40580), HqB774PW0(id:311341), Hhst(id:13720), ひろっきー(id:87284), CasinoKat(id:43789), Kinori(id:443), ぎぼうし(id:139427), 竹麦魚(id:11012), KASAGI(id:24405), ZERO(id:3727), Lonicera(id:20638), Kalz(id:92749), Tcyiswalk(id:7279), 亀(id:57166), サテツ(id:4106), 総州之毛豆(id:26880), Nazki rhetorica(id:12137), Sric78(id:33769), Kamitani(id:30757), Kaeruh(id:68419), 竃馬(id:102733), Shouden(id:38327), K-kazumasa(id:9265), Corwin(id:973), 3年目の夏(id:224761), きまま(id:183217), Chiru9(id:160463), Northdown(id:13275), 水田(id:32389), ゴンボ(id:22207), Kurogawa(id:8302), Ideal(id:236), とみー(id:62791), KurmUmy(id:202680), 西村博之(id:100987), Marantz7(id:15267), 鞆(id:61733), Yogy(id:36183), 酒井貴広(id:52017), OKBot(id:143139), Dr jimmy(id:111486), Minasizu(id:27664), Yanoken(id:105073), ブライアン2世(id:202236), 3333(id:67285), 11ChamOK(id:100638), Kzhr(id:131), 氏名不詳者(id:133523), 県・竜(id:112793), Tosiho(id:73924), M-sho-gun(id:88956), 雪風(id:30818), ArthurBot(id:265089), Solid state(id:264787), Shinyafortune(id:42940), 毛がハエ叩程度(id:113374), 彩華1226(id:64711), Thijs!bot(id:69644), Gonzaresu(id:197856), ハクリュー2007(id:181194), 9999(id:67149), ひろくん(id:79638), Kanjy(id:36859), 海上.(id:170638), 上(id:14148), 三菱善次郎(id:21924), 無知の知(id:92468), Riden(id:27573), 三日月(id:19540), Alexsh(id:33130), JAnDbot(id:66507), Tomzo(id:16777), Bakkai(id:7233), Inoken(id:42070), Yard(id:59322), ジャンショーグン(id:57919), 麝香(id:89874), 鹿両性証明(id:71252), Sg61(id:57638), 百人(id:16483), Uraios(id:72687), Hiruandon(id:427), 嫦娥(id:81469), Jinnsg(id:43599), 桔梗store(id:64229), Gakuinryou(id:9665), ジャビ(id:88014), 暗黒尼僧イザベラ(id:1617), Frei(id:12101), UMBRO(id:100484), Rei-bot(id:94097), Onverwacht(id:97976), 越中掾(id:149423), TARBOT(id:73059), 水口舞(id:66669), G(id:21), 1687464(id:40784), 金蒔絵(id:277688), Ron(id:436), 逆Ｌの男(id:8978), ハカイダー(id:126915), 炎上! 着火りマン(id:196987), Nagoya(id:41319), ゐ(id:795), Mahoutsukai(id:69148), Saemonn(id:145541), Thijssie!bot(id:111619), Takayuki 1990(id:158207), U.S.S.Momotaro(id:646), 兵砂(id:58388), 一騎当千(id:56448), Tokugawa(id:61656), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM01776
 
 王仁 · [Article](https://ja.wikipedia.org/w/index.php?curid=237455) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=237455&action=history)
@@ -695,6 +1079,14 @@ copyright (c) 2010 Su-no-G(id:52744), Arpeggio(id:9385), Kafuka1964(id:105407), 
 Primary translator ID KH_5229 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Chobot(id:20846), Akinoniji(id:56111), Straysheep(id:42448), Innuendo(id:46280), 曾禰越後守(id:183605), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM02446
+
+徳川家光 · [Article](https://ja.wikipedia.org/w/index.php?curid=11182) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=11182&action=history)
+
+Primary translator ID HS_6540 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 いいすく(id:136753), AlleborgoBot(id:119729), Sat666(id:127263), Nnh(id:474), DragonBot(id:161936), Cprobot(id:97843), Ideal(id:236), PATMAN(id:145791), Lupinoid(id:68), Ho13(id:33287), ブレイズマン(id:183852), Big-KANA(id:195421), Alex K(id:86829), Gombe(id:27), でここ(id:9565), るがこむ(id:181), PeachLover(id:56909), ひげもじゃ(id:115057), らりた(id:1327), 赤井彗星(id:18381), Dr jimmy(id:111486), PPP(id:22924), A-Taul(id:41790), 代言人(id:33675), Pion(id:18787), Point136(id:211299), Maakun(id:16735), Kouko0515(id:100370), Kzhr(id:131), もんもん(id:133692), Lemon pie(id:66842), Enter5000(id:90443), ロリ(id:613), MystBot(id:224584), Carbuncle(id:346), 松茸(id:27535), YODAFON(id:161109), Sorrysorry(id:102591), Kagetudo(id:163875), MDR-SK(id:192066), SilvonenBot(id:190970), Chlewbot(id:33904), Homer(id:12084), Suisui(id:69), Pininfarina2003jp(id:161339), Jade0416(id:104181), 小太刀(id:18154), BOTarate(id:185620), ドルチェット(id:46458), 花蝶風月雪月花警部(id:163674), Reggaeman(id:6214), Kstigarbha(id:13376), Nico165(id:169846), Rai koku(id:1661), 武蔵野武蔵(id:7343), Robert De Smith(id:28533), Hhst(id:13720), Kurz(id:1601), Azusayumi7(id:21082), 玄史生(id:43670), マイコン坊主(id:338), Chobot(id:20846), Loveless(id:129239), 寂華(id:83725), こぶまき(id:38278), 竹麦魚(id:11012), YOUJI(id:172173), LERK(id:4460), Izayohi(id:13095), 三浦大輔(id:93377), Ginette(id:19507), 黒砂糖(id:38164), Tomokazu(id:311), Vina-iwbot(id:56449), Yonoemon(id:55450), Kyube(id:9866), Gamy-Gamy-Gamy(id:287400), Kangoshiyouichi(id:100531), PrimeN(id:102297), Safkan(id:423), 中二病の端くれ(id:137185), Louperibot(id:128971), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## PNM02458
 
@@ -728,6 +1120,14 @@ Primary translator ID SN_5119 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 いいすく(id:136753), Los688(id:12316), POPPE(id:36219), Dummyoscar(id:26399), T@ka(id:12814), Mutemode(id:15199), Nnh(id:474), 畳ゴリラ(id:147208), ブレイズマン(id:183852), Arpeggio(id:9385), MURMUR4040(id:27173), でここ(id:9565), らりた(id:1327), Midsky(id:98306), Michey.M(id:906), 紗羅 憐霞(id:170382), A-Taul(id:41790), Kanoe(id:17203), Point136(id:211299), Shimoxx(id:9332), Yasm(id:66127), Yas(id:739), Kiyoshinaka(id:105037), Maakun(id:16735), STB-1(id:8775), Kouko0515(id:100370), 辻博喜(id:100707), シェーラ(id:17988), 谷英樹(id:173520), Calvero(id:38360), V-ＳＳＫ(id:29127), Mnd(id:15140), Carbuncle(id:346), たね(id:10372), Azirosas(id:143367), 茂雄(id:53805), GoGoDoll(id:131511), Project(id:11782), 松茸(id:27535), Yumetop(id:206765), STBot(id:137943), ZZZ(id:9462), KOGARASI(id:201883), 小者(id:172526), 地理さん(id:106627), Kagetudo(id:163875), Miketsukunibito(id:10208), 海衛士(id:19229), KSKS(id:97637), Bigben(id:1039), Jmho(id:10472), 立志堂(id:132177), Tiu(id:9523), BOTarate(id:185620), キッシュ(id:78933), 檀(id:211389), Kstigarbha(id:13376), Tom-spring(id:42457), Sheepech(id:111676), Faso(id:11300), タロイモ(id:106582), 武蔵野武蔵(id:7343), Kumatora(id:16941), 味っ子(id:17086), マリアヤ(id:245178), Gnsin(id:12351), 百人(id:16483), Aizawa1(id:45968), シテヤバスター(id:118807), Ponta2(id:129030), Azusayumi7(id:21082), Sho-gun(id:74168), Chobot(id:20846), Loveless(id:129239), こぶまき(id:38278), 越中掾(id:149423), KASAGI(id:24405), 富樫仁(TOGASHI Jin)(id:53524), 三浦大輔(id:93377), YUu.yi(id:198043), 蚯蚓(id:254651), Aboshi(id:9318), Kamitani(id:30757), 新茶(id:157775), おっとー(id:73395), 鶴見元昭(id:15014), 竃馬(id:102733), 巴投(id:181114), Nalc(id:139567), Akimoto(id:6951), 中二病の端くれ(id:137185), Being123(id:152903), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM02559
+
+谷周平 · [Article](https://ja.wikipedia.org/w/index.php?curid=67034) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=67034&action=history)
+
+Primary translator ID MS_6256 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Oddmake(id:29591), Point136(id:211299), Yanahan(id:2437), Maakun(id:16735), Pagetasks(id:201617), 松茸(id:27535), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM02630
 
 斯波高経 · [Article](https://ja.wikipedia.org/w/index.php?curid=100073) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=100073&action=history)
@@ -735,6 +1135,14 @@ copyright (c) 2010 いいすく(id:136753), Los688(id:12316), POPPE(id:36219), D
 Primary translator ID KH_6523 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Oxhop(id:2551), Nnh(id:474), 水野白楓(id:22811), Cprobot(id:97843), ZZZ(id:9462), 武蔵野武蔵(id:7343), Tcyiswalk(id:7279), 前図書頭(id:134750), GAVVA(id:47103), 小者(id:172526), Mop(id:12061), でここ(id:9565), Kaba(id:17904), Azusayumi7(id:21082), 海衛士(id:19229), トホホ川(id:50502), U.S.S.Momotaro(id:646), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM02638
+
+安達泰盛 · [Article](https://ja.wikipedia.org/w/index.php?curid=106615) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=106615&action=history)
+
+Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 でここ(id:9565), Kurayamizaka(id:7150), Aotake(id:34929), 代言人(id:33675), Cprobot(id:97843), 水野白楓(id:22811), 海衛士(id:19229), ちちぶ(id:184715), 武蔵野武蔵(id:7343), 味っ子(id:17086), トホホ川(id:50502), NDR(id:5500), Junger(id:10282), 小者(id:172526), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## PNM02664
 
@@ -760,6 +1168,14 @@ Primary translator ID CS_6660 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 M-sho-gun(id:88956), Izayohi(id:13095), 赤井彗星(id:18381), Sat666(id:127263), Nnh(id:474), たね(id:10372), YurikBot(id:18605), 代言人(id:33675), Kansai explorer(id:48975), Himazin(id:22034), 663highland(id:18755), Itsmine(id:28894), 味っ子(id:17086), 廿粁(id:219234), Yas(id:739), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM03223
+
+吉川惟足 · [Article](https://ja.wikipedia.org/w/index.php?curid=390067) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=390067&action=history)
+
+Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Point136(id:211299), Yonoemon(id:55450), Cprobot(id:97843), IwaimBot(id:190695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM03366
 
 樟磐手 · [Article](https://ja.wikipedia.org/w/index.php?curid=437678) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=437678&action=history)
@@ -784,6 +1200,14 @@ Primary translator ID AT_6415 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Riden(id:27573), Kinori(id:443), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM03726
+
+平田東助 · [Article](https://ja.wikipedia.org/w/index.php?curid=814180) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=814180&action=history)
+
+Primary translator ID MM_2332 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 M-sho-gun(id:88956), たんじゅんそぼく(id:61057), 水野白楓(id:22811), Complex01(id:10454), Memosa(id:131221), 彩華1226(id:64711), 杉山真大(id:2297), Kurz(id:1601), Carkuni(id:79281), BBG(id:124711), Prism11 VYB05736(id:171949), 江戸ラー(id:30154), Point136(id:211299), トホホ川(id:50502), Maqon t(id:121841), Mulmulmulmul(id:208510), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM03730
 
 吉雄耕牛 · [Article](https://ja.wikipedia.org/w/index.php?curid=822941) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=822941&action=history)
@@ -791,6 +1215,22 @@ copyright (c) 2010 Riden(id:27573), Kinori(id:443), 独立行政法人情報通�
 Primary translator ID MK_6637 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Xqbot(id:273540), Straysheep(id:42448), トホホ川(id:50502), 0null0(id:582), くにひろ(id:198997), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM04003
+
+津田梅子 · [Article](https://ja.wikipedia.org/w/index.php?curid=1236797) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1236797&action=history)
+
+Primary translator ID CS_6660 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Uzkick(id:90478), Ld50(id:135763), 信濃(id:146186), 月と太陽(id:16140), Arufu(id:733), 花蝶風月雪月花警部(id:163674), PANYNJ(id:38638), Bigkoro(id:26478), Nnh(id:474), Woyzzeck(id:8923), Kalz(id:92749), Ttwo(id:82880), Wensitsh(id:80463), Fx(id:485), Hanabishi(id:34182), Aki4(id:229124), Hhst(id:13720), MDR-SK(id:192066), でここ(id:9565), Thijs!bot(id:69644), Pitan(id:171), Kanoe(id:17203), BotMultichill(id:132395), Point136(id:211299), こぶまき(id:38278), Omitugi(id:137808), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## PNM04029
+
+東坊城恭長 · [Article](https://ja.wikipedia.org/w/index.php?curid=1247914) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1247914&action=history)
+
+Primary translator ID JT_5917 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 大和屋敷(id:304043), Point136(id:211299), こぶまき(id:38278), Kmrt(id:101778), Y-take(id:132371), Rambler(id:59491), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## PNM04416
 
@@ -824,6 +1264,14 @@ Primary translator ID NT_4975 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 SPMilK(id:66047), Nnh(id:474), 天然ガス(id:98149), Lupinoid(id:68), Tamikiku(id:11462), Maxima m(id:28947), 名一(id:69248), Houteng(id:24770), Mop(id:12061), Rapit(id:37566), もんじゃ(id:180813), RailRider(id:239245), 準急三条(id:25072), 継之助(id:39352), 菊地 英仁(id:139139), Yuumi(id:16779), 新幹線(id:57409), Starbacks(id:1018), 超プロ住民(id:279825), ZZZ(id:9462), Laichuan Yinfu(id:152533), にこにこのり(id:152857), かわペディア681(id:226842), Utsuda(id:605), Ikaxer(id:61759), Faddishness(id:171575), Rusk(id:9895), SilvonenBot(id:190970), にゆうてい(id:24530), Tawashi2006(id:95112), Ribbon(id:172), Mutumi(id:42390), Oosakasi(id:198604), Mutumi06(id:82739), 三菱善次郎(id:21924), Alexbot(id:157199), NIKE(id:16342), Junger(id:10282), Rsa(id:38453), Si-take.(id:91094), Hisa-shi(id:33480), Penguin(id:728), Kansai explorer(id:48975), Shurey(id:79722), Jr223(id:102454), わだらん(id:84854), Uenokami(id:179211), Sunen(id:10700), Tekuno(id:144739), Goki(id:7107), JRjr(id:42104), Nimnim(id:110756), Chobot(id:20846), Kone(id:377), Hirotaro(id:1437), Ahya15(id:21711), 庄田昌弘(id:67925), 鈴木崇之(id:136514), Outside147(id:64766), ＳＴＫ(id:29099), W0746203-1(id:143726), MASA(id:2399), Makiharashouten(id:1021), Sat.K(id:3751), Mover(id:7146), Kaiba21(id:108650), 鈴原みさきち(id:168059), Shinkansen(id:13703), Akira e233(id:145360), Carkuni(id:79281), Kyube(id:9866), 210.(id:9838), オナガドリ(id:15179), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## SAT00005
+
+延暦寺 · [Article](https://ja.wikipedia.org/w/index.php?curid=30497) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=30497&action=history)
+
+Primary translator ID WP_5283 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Los688(id:12316), Nnh(id:474), Poppy(id:6431), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Kamakura(id:472), Halfd(id:145364), Jazzy(id:3202), ＋－(id:17104), ファービィ(id:129184), OSY(id:35563), Yas(id:739), あなん(id:6904), ウィキ豊(id:82961), ロリ(id:613), Bergmann(id:85282), たね(id:10372), КОЛЯ(id:59429), 松茸(id:27535), Shn(id:4425), Vrijbuiter(id:190856), Ｈｉｒｏ２００６(id:59115), Zwobot(id:23873), 公平(id:27915), Soudyui(id:213462), Thijs!bot(id:69644), スプライト(id:125926), 上(id:14148), AuBot(id:179501), ななみ(id:167248), Dnssgh(id:118255), トホホ川(id:50502), Junger(id:10282), こんにゃく(id:213491), Suisui(id:69), 机龍之介(id:61257), Zippin(id:9885), Modeha(id:1276), Kstigarbha(id:13376), Reggaeman(id:6214), Urania(id:7213), D.h(id:79056), 春野秋葉(id:36725), 武蔵野武蔵(id:7343), Kumatora(id:16941), Kurz(id:1601), ミッキーマウスのぬいぐるみ(id:80103), An-chan(id:14590), 大石寺信徒(id:59000), Loveless(id:129239), Chobot(id:20846), Comasyu(id:131941), Nopira(id:29335), 一休(id:17559), しるふぃ(id:11247), 水野白楓(id:22811), Tcyiswalk(id:7279), Oilstreet(id:31325), Aboshi(id:9318), Monado(id:53906), 663highland(id:18755), Dodon(id:187283), レジリデンス(id:57773), Chibang(id:19967), 商事品川(id:68669), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## SAT00435
 
 天河大弁財天社 · [Article](https://ja.wikipedia.org/w/index.php?curid=968271) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=968271&action=history)
@@ -832,6 +1280,22 @@ Primary translator ID NM_5685 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 どんどん(id:172259), Nnh(id:474), Urania(id:7213), Kaboyose-DSD(id:123658), 663highland(id:18755), Kansai explorer(id:48975), Setu(id:88), Enamelpajama(id:69558), 三日月(id:19540), Aska-sacra(id:8180), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## SCL00001
+
+京都大学 · [Article](https://ja.wikipedia.org/w/index.php?curid=2471) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=2471&action=history)
+
+Primary translator ID JK_5031 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 Nnh(id:474), KMT(id:1772), Ysauda21(id:11318), Okome(id:98), 0null0(id:582), A-keita(id:10120), Lupinoid(id:68), Halfd(id:145364), 秋の虹(id:18259), Yanagi774(id:15206), 朝彦(id:9407), A-Taul(id:41790), Adonis(id:24011), Knua(id:66861), Akinoniji(id:56111), Habu(id:18076), One of a Bachelor(id:46241), Carbuncle(id:346), Bunio(id:178421), ぽえこ(id:88711), Baldanders(id:81163), はぐれメタル純情派(id:170492), 樒(id:35770), Ibex(id:19412), MDR-SK(id:192066), Rusk(id:9895), Matsukaze(id:51778), Miketsukunibito(id:10208), Chlewbot(id:33904), Oga(id:116), Klaus Tennstedt(id:25513), わたあめひみつ(id:81640), オオタチ(id:206387), 陸奥守(id:27058), エリック・ウィース(id:99599), Tokyo Watcher(id:95142), Yuukies(id:831), Poporonbomber(id:8192), Kimochu(id:22394), Uguisu794(id:24248), Icecafe(id:196339), H00y0281(id:48690), 夏の白雪姫(id:116822), 竹麦魚(id:11012), Ksi(id:45178), Dojima(id:104278), ５１６(id:45205), Fuji 3(id:52650), Kozawa(id:672), Prince of T(id:113677), Samuel(id:344), 水野白楓(id:22811), Dome2000(id:15142), Yukichin(id:725), Kyube(id:9866), Kirishima(id:27463), Miya(id:1881), Mmp(id:170412), 今井哲郎(id:127766), Kusunose(id:5719), Jin2(id:80196), K-kazumasa(id:9265), 春太郎(id:82487), Bravesnow(id:101165), Corruptresearcher(id:9264), Ideal(id:236), Eskimbot(id:29676), Wei Yuan(id:13342), 赤(id:11577), Maxima m(id:28947), KSSH7536(id:34372), Tarosan(id:330), Selbst(id:97222), Jazzy(id:3202), MT(id:104087), OKBot(id:143139), Gombe(id:27), Opponent(id:720), AlnoktaBOT(id:135808), Keiryou(id:136539), Lincoln Town Car(id:32492), Yas(id:739), Tfoi(id:31605), Kzhr(id:131), TRIBESMAN(id:4735), Shinbad(id:50287), Mnd(id:15140), もね～るmoner(id:28477), DDR(id:27381), Woyzzeck(id:8923), FancyMaster(id:74522), Setomanko(id:3051), 彩華1226(id:64711), Ka(id:10948), Kasumitanabiku(id:169799), Tietew(id:4054), 動く(id:110360), 三菱善次郎(id:21924), NIKE(id:16342), Ki4Utsu(id:88849), Alexbot(id:157199), おむこさん志望(id:37933), Straysheep(id:42448), 五寸法師(id:30519), Mibrarian(id:61425), YuTanaka(id:7689), 逍遥(id:32801), 下総大納言(id:43461), Bernstein(id:19506), Goki(id:7107), 捕澤(id:23785), デーモン博士(id:99293), しるふぃ(id:11247), HALPHA(id:51616), くしなだ(id:16095), MKT(id:6704), 今出川(id:136848), Xbeta(id:69259), Gakureking(id:29825), 彩雲館主人(id:72631), Gleam(id:4760), FOZ(id:44646), Eroro(id:18146), Tapio(id:632), Mochi(id:9489), Baba(id:2635), Honkou(id:93315), 663highland(id:18755), 学生野球ファン(id:61451), Geistlich(id:116583), A0032235(id:91634), Louperibot(id:128971), 6144(id:19613), Ayumi2000(id:47974), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## SCL00017
+
+同志社大学 · [Article](https://ja.wikipedia.org/w/index.php?curid=255425) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=255425&action=history)
+
+Primary translator ID YN_5521 · Source dump jawiki-20080607-pages-articles.xml
+
+copyright (c) 2010 春太郎(id:82487), Los688(id:12316), Arufu(id:733), Lucipedia(id:105195), KMT(id:1772), たんたんちゃん(id:10783), ToyoMaster(id:91542), Yukke123(id:178302), Namaneko(id:19467), Kaityo(id:89922), KSSH7536(id:34372), Selbst(id:97222), 秋の虹(id:18259), Jazzy(id:3202), BeautifulLife(id:177299), Saltycat(id:101937), Soredewa(id:19771), A-Taul(id:41790), Hakosan1(id:10055), 九州少年(id:174356), Shipkin(id:141540), Tamago915(id:11009), Akinoniji(id:56111), Yas(id:739), Tinecici(id:192914), Blackstory(id:134467), Calvero(id:38360), Oi-ocha(id:40315), BoB774(id:148281), MikeAz800o(id:58193), Sizhao(id:29511), Hideyuki(id:9577), るーしあ(id:113139), Yukihisa(id:117749), TakuSKH(id:144810), S ysk126(id:115169), Setomanko(id:3051), Luna plena(id:23904), Nikai(id:1648), Mx-k(id:22681), Rusk(id:9895), Ichii-ya(id:48912), Miketsukunibito(id:10208), Inabajin(id:1352), トマ(id:42664), 三菱善次郎(id:21924), NIKE(id:16342), TATSUNORI(id:186675), Riden(id:27573), Jade0416(id:104181), Dojo(id:32472), 一粒(id:144649), エリック・ウィース(id:99599), 松浸史(id:78240), 七星(id:101090), Championship2006(id:38664), Charenji(id:7908), Urania(id:7213), TeRa(id:23194), Paraisogo(id:4372), Kazuhiro Watanabe(id:85247), Ohura(id:5986), Vaop(id:31026), コシ(id:111862), LAMS(id:131528), Chobot(id:20846), TERMINAL(id:107022), たびぞう君(id:103735), Collaborator(id:176483), Ficbot(id:156903), 毎月60万円(id:136235), Innuendo(id:46280), Yamabig(id:21134), Aðalstjórn(id:26381), Bankokuya(id:91191), Leva(id:53437), J o(id:26533), しるふぃ(id:11247), ポピュラーポプラ(id:157724), ラッキーオシム(id:185533), MKT(id:6704), サヴォイ(id:15873), 光陽県(id:129154), NORITO,S(id:30100), Gakureking(id:29825), Tak.G(id:152293), Tanuki Z(id:612), Zganndamu(id:21336), Kaori(id:3954), AEONseven&amp;i(id:89677), 663highland(id:18755), ＫＡＩＳＥＲ(id:27515), Geistlich(id:116583), Hakootoko(id:99294), Falcosapiens(id:221), 学生野球ファン(id:61451), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## SCL00023
 
 京都大学フィールド科学教育研究センター森林ステーション芦生研究林 · [Article](https://ja.wikipedia.org/w/index.php?curid=1362530) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1362530&action=history)
@@ -839,6 +1303,14 @@ copyright (c) 2010 どんどん(id:172259), Nnh(id:474), Urania(id:7213), Kaboyo
 Primary translator ID KO_1183 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Dr jimmy(id:111486), Okapia2(id:98589), Moss(id:46638), Qwert1234(id:169540), Ikedat76(id:34218), Complex01(id:10454), Akinoniji(id:56111), Muyo(id:14948), Im224(id:57113), Point136(id:211299), Ｋｓ(id:15319), 河川一等兵(id:41231), 彩雲館主人(id:72631), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## SCL00041
+
+鳴滝塾 · [Article](https://ja.wikipedia.org/w/index.php?curid=527091) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=527091&action=history)
+
+Primary translator ID YR_5548 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 ERGA(id:144575), Huugo(id:61491), Straysheep(id:42448), Nnh(id:474), 江口磐世☆(id:168037), КОЛЯ(id:59429), Sonic883(id:36201), 663highland(id:18755), 江戸ラー(id:30154), 黒砂糖(id:38164), Ffokoob(id:259570), Tatsujin28(id:9300), Atsasebo(id:95407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## SNT00148
 
@@ -855,6 +1327,14 @@ copyright (c) 2010 Shimoxx(id:9332), 月下薄氷(id:47743), Nnh(id:474), Kokoku
 Primary translator ID KY_6069 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Ef3(id:84901), 赤井彗星(id:18381), Nnh(id:474), カイの迷宮(id:72682), Stanislaus(id:1806), 久太郎(id:188054), Woodport(id:26192), Tjan(id:17305), ウミユスリカ(id:9504), Zwobot(id:23873), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+## SNT00352
+
+三種の神器 · [Article](https://ja.wikipedia.org/w/index.php?curid=19089) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=19089&action=history)
+
+Primary translator ID KT_5640 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 Los688(id:12316), BOTarate(id:185620), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), Charenji(id:7908), Eskimbot(id:29676), Faso(id:11300), Lupinoid(id:68), 武蔵野武蔵(id:7343), Sutou(id:32), Bue(id:237847), Gombe(id:27), EruS(id:164306), 暗黒な方(id:44101), 代言人(id:33675), Rekishi(id:13885), Kone(id:377), ASAMA501(id:91947), Nopira(id:29335), 翰林硯士(id:99377), Izumisawa(id:4148), Lonicera(id:20638), Izayohi(id:13095), Toroia(id:31889), Fujikko(id:62756), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), たんじゅんそぼく(id:61057), Ceridwen(id:36889), Stanislaus(id:1806), Sei(id:590), 水野白楓(id:22811), ZZZ(id:9462), Sat.K(id:3751), Himazin(id:22034), Tyanken(id:129245), Goncyan(id:92158), Vina-iwbot(id:56449), Ef3(id:84901), Michey.M-test(id:3537), Interregnum(id:25269), 伊勢山(id:188062), Murasagi(id:79122), Carkuni(id:79281), RoboDick(id:34097), Miketsukunibito(id:10208), YurikBot(id:18605), N yotarou(id:60870), ＮｉＫｅ(id:7512), Shikai shaw(id:14306), K-kazumasa(id:9265), Alexbot(id:157199), 小太刀(id:18154), Dojo(id:32472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
 ## TTL00001
 

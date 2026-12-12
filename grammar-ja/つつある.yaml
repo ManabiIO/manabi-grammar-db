@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.777
 ruleVersion: 11
 examples: []
 exampleSentences:
+- sentence: 大阪周辺では一般的なメニューになりつつある。
+  translations:
+    en: Oroshi katsudon is becoming a common dish around Osaka.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00327
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '105'
+      url: https://ja.wikipedia.org/w/index.php?curid=25732
+      publishedText: 大阪周辺では一般的なメニューになりつつある。
+      publishedTextSHA256: 2f8f3aeafc2983349080fd32a18265e996f8af2285ba204c0db947a83c982f21
+    translation:
+      language: en
+      sentenceID: '105'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Oroshi katsudon is becoming a common dish around Osaka.
+      publishedTextSHA256: 4dd888cf105db8b95cb4dc43f6624eaa7fab4c6361175a90690770562643fdbd
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00327.xml
+      sha256: 12b91dcc63767a8ca83d545a402b687c18d96f5ea7ca2d4f2550cd41a9798e8c
+      title: カツ丼
+      pageID: '25732'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 Haguii(id:1313), ☆ＴＡＣ★(id:56712), Nnh(id:474), 経済準学士(id:22656), Honeplus(id:35348), Hhaithait(id:37092), Eskimbot(id:29676), Siriusplot(id:64626), Roger(id:9883), Kumatora(id:16941), Kattin(id:184457), Rosemary org(id:71930), Hykw-a4(id:14184), やきとり(id:126941), でここ(id:9565), Opponent(id:720), TAC(id:46007), 磯多申紋(id:36455), Ponta2(id:129030), Welt(id:9900), Sevenseas(id:27322), Whiz(id:15769), 日本一弱い男(id:92046), スミス16号(id:189050), 竹麦魚(id:11012), ざざむし(id:9415), Ｋｓ(id:15319), 梅の里(id:15035), Calvero(id:38360), Ki-palm(id:28338), Hotei(id:7664), 沼田淳志(id:70084), Hiroakita(id:25946), Hokuhoku(id:144300), 江口磐世☆(id:168037), Doppo1127(id:169097), マクガイア(id:33346), Balmung0731(id:99201), Mywikipeid(id:129601), Jbot(id:181157), Tiyoringo(id:70026), VanishingDuck(id:125995), 555accele(id:85185), けいちゃ(id:88068), 逆Ｌの男(id:8978), Shinkansen(id:13703), Aboshi(id:9318), 竃馬(id:102733), トトト(id:235842), Kokada jnet(id:84730), VolkovBot(id:105371), Miketsukunibito(id:10208), 月下美人(id:116398), SuisuiBot(id:10165), Fromm(id:71291), Nekosuki600(id:21263), Iburi(id:48097), 20代独身雄(id:22966), Hoistsail(id:149433), Ariesmarine(id:70919), 1029man(id:93235), SA2B(id:149015), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=25732&action=history
+    attribution: 'copyright (c) 2010 Haguii(id:1313), ☆ＴＡＣ★(id:56712), Nnh(id:474), 経済準学士(id:22656), Honeplus(id:35348), Hhaithait(id:37092), Eskimbot(id:29676), Siriusplot(id:64626), Roger(id:9883), Kumatora(id:16941), Kattin(id:184457), Rosemary org(id:71930), Hykw-a4(id:14184), やきとり(id:126941), でここ(id:9565), Opponent(id:720), TAC(id:46007), 磯多申紋(id:36455), Ponta2(id:129030), Welt(id:9900), Sevenseas(id:27322), Whiz(id:15769), 日本一弱い男(id:92046), スミス16号(id:189050), 竹麦魚(id:11012), ざざむし(id:9415), Ｋｓ(id:15319), 梅の里(id:15035), Calvero(id:38360), Ki-palm(id:28338), Hotei(id:7664), 沼田淳志(id:70084), Hiroakita(id:25946), Hokuhoku(id:144300), 江口磐世☆(id:168037), Doppo1127(id:169097), マクガイア(id:33346), Balmung0731(id:99201), Mywikipeid(id:129601), Jbot(id:181157), Tiyoringo(id:70026), VanishingDuck(id:125995), 555accele(id:85185), けいちゃ(id:88068), 逆Ｌの男(id:8978), Shinkansen(id:13703), Aboshi(id:9318), 竃馬(id:102733), トトト(id:235842), Kokada jnet(id:84730), VolkovBot(id:105371), Miketsukunibito(id:10208), 月下美人(id:116398), SuisuiBot(id:10165), Fromm(id:71291), Nekosuki600(id:21263), Iburi(id:48097), 20代独身雄(id:22966), Hoistsail(id:149433), Ariesmarine(id:70919), 1029man(id:93235), SA2B(id:149015), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_361c5e153b2e3be2c6244297c8bdd0bc
+      translationID: tr_7c5d298993c81264a0a33d2bc03c35f1
 - sentence: "我々の計画は具体化しつつある。"
   translations:
     en: "Our plans are taking shape."

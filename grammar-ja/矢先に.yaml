@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1790
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: この攻勢は秀吉が小牧・長久手の戦いに出陣しようとした矢先に行われた。
+  translations:
+    en: This attack was done just before Hideyoshi was going to leave for the Battle of Komaki and Nagakute.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00753
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '182'
+      url: https://ja.wikipedia.org/w/index.php?curid=1031876
+      publishedText: この攻勢は秀吉が小牧・長久手の戦いに出陣しようとした矢先に行われた。
+      publishedTextSHA256: 8fe35cb9b5bf67bbb1f9ec4879a4b0f91b5ce831fe0816c379f400039c10e069
+    translation:
+      language: en
+      sentenceID: '182'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This attack was done just before Hideyoshi was going to leave for the Battle of Komaki and Nagakute.
+      publishedTextSHA256: b89b14188b0afaaeecd6f966117693ba0485e96fd45ab534290b8628c843a583
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00753.xml
+      sha256: c18c2872d08f94099368a9133a2c4cb9f96691094e062a217256417608fc3bc0
+      title: 紀州征伐
+      pageID: '1031876'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 目白梅(id:141468), ZassouTori(id:136771), Ikedat76(id:34218), 曾禰越後守(id:183605), Kalz(id:92749), Arawodas(id:213174), 219.106の者(id:151047), ゆきまる(id:150402), ブレイズマン(id:183852), Exocet(id:86658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1031876&action=history
+    attribution: 'copyright (c) 2010 目白梅(id:141468), ZassouTori(id:136771), Ikedat76(id:34218), 曾禰越後守(id:183605), Kalz(id:92749), Arawodas(id:213174), 219.106の者(id:151047), ゆきまる(id:150402), ブレイズマン(id:183852), Exocet(id:86658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_05e963c9db9ebc0170a570d1a4c12150
+      translationID: tr_b2a3c11648fbe9c3af2858dc54557721
 - sentence: "父が出かけようとした矢先に電話が鳴った。"
   translations:
     en: "My father was about to leave when the telephone rang."

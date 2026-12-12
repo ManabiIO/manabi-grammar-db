@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1302
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: そして、信西に命じて、義朝の意見を求めさせる。
+  translations:
+    en: He also orders Shinzei to ask for Yoshitomo's opinion.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00025
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '84'
+      url: https://ja.wikipedia.org/w/index.php?curid=121966
+      publishedText: そして、信西に命じて、義朝の意見を求めさせる。
+      publishedTextSHA256: a96a5dec49d34c6326c764c40d986122d32860687e18bea6745fcc0c33e199a8
+    translation:
+      language: en
+      sentenceID: '84'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He also orders Shinzei to ask for Yoshitomo's opinion.
+      publishedTextSHA256: 0efa286890bb6a8fcb60cb278d69d0a5c6afa5df897a330ba929dfb691d70667
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00025.xml
+      sha256: 53c10e54215f7f42143c60399592d30869346b71f8269e0feec03deb917c6f46
+      title: 保元物語
+      pageID: '121966'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Ktmchi(id:113301), Zerozeros(id:189962), NDR(id:5500), Kiev(id:13022), 白文鳥(id:103465), Yuming(id:17854), DorganBot(id:149946), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=121966&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Ktmchi(id:113301), Zerozeros(id:189962), NDR(id:5500), Kiev(id:13022), 白文鳥(id:103465), Yuming(id:17854), DorganBot(id:149946), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_837a687f1a3d429c37a11e394132137c
+      translationID: tr_79843950c3b0183d60c0cd3d912dd1b0
 - sentence: "私は彼に戸を開けさせた。"
   translations:
     en: "I made him open the door."

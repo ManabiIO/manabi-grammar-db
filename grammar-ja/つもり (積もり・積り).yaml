@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1483
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: 東の対には明石の御方を迎えるつもりだった。
+  translations:
+    en: He intended to have Lady Akashi live in the east wing.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00385
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=1390984
+      publishedText: 東の対には明石の御方を迎えるつもりだった。
+      publishedTextSHA256: 0e0d5c6be3f27b0e6540373212267a96749ae29d081cd6481b58b522e34365d0
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He intended to have Lady Akashi live in the east wing.
+      publishedTextSHA256: 41851d1d6b1bbd284862d871817fbd8917d3ed506e2d11e6fc840d5c2c73d1a9
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00385.xml
+      sha256: 31772652804585b2b170d91f2a1588e5c3640024f6b62a0acfeb552a0caec69d
+      title: 松風 (源氏物語)
+      pageID: '1390984'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 Masyu(id:31065), VolkovBot(id:105371), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1390984&action=history
+    attribution: 'copyright (c) 2010 Masyu(id:31065), VolkovBot(id:105371), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c52a18a10c966c115b673191820fed74
+      translationID: tr_e174db11c091115fa748a113f9ed24ed
 - sentence: "そんなつもりではなかったんだ。"
   translations:
     en: "I didn't mean to do that."

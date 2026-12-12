@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.918
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: この事件を契機に、清河塾に憂国の士が集まりだす。
+  translations:
+    en: After this incident, many patriots started to gather in Kiyokawa juku.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00021
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=56891
+      publishedText: この事件を契機に、清河塾に憂国の士が集まりだす。
+      publishedTextSHA256: d3d7f8d54a60e12e09053edceb109d2092fd806fbeaddd2a78854ba6ee2569af
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After this incident, many patriots started to gather in Kiyokawa juku.
+      publishedTextSHA256: 01b948e4f60022b4a8b7fb9c0c59cdff8d1b6a97ff1a7132af4df5341f73c0eb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00021.xml
+      sha256: c78a58d5948c587fc9553c6952721bff743f50af70ca2b63a085aa42ca31e1c3
+      title: 清河八郎
+      pageID: '56891'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MS_5502
+      copyright: copyright (c) 2010 Izayohi(id:13095), Mait(id:73947), Reggaeman(id:6214), Cprobot(id:97843), 野菜汁酢(id:70556), 土方　誠(id:3651), たとゥ(id:25557), よもすがら(id:212112), 沢田(id:40580), Greenland4(id:114494), Aboshi(id:9318), Eikiti(id:198553), Kadzuwo(id:3701), Knua(id:66861), Kanoe(id:17203), 江戸ラー(id:30154), Sprinkler(id:14399), Maakun(id:16735), Junger(id:10282), Kzhr(id:131), KASAGI(id:24405), 司書(id:118408), Calvero(id:38360), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=56891&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Mait(id:73947), Reggaeman(id:6214), Cprobot(id:97843), 野菜汁酢(id:70556), 土方　誠(id:3651), たとゥ(id:25557), よもすがら(id:212112), 沢田(id:40580), Greenland4(id:114494), Aboshi(id:9318), Eikiti(id:198553), Kadzuwo(id:3701), Knua(id:66861), Kanoe(id:17203), 江戸ラー(id:30154), Sprinkler(id:14399), Maakun(id:16735), Junger(id:10282), Kzhr(id:131), KASAGI(id:24405), 司書(id:118408), Calvero(id:38360), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f3e60e133879c20c03fdeb258637d9a9
+      translationID: tr_6ca9d2776a9f8716f55a5b18ebe951cc
 - sentence: "退職を契機に茶道を始めた。"
   translations:
     en: "I took the opportunity of retirement to begin studying the tea ceremony."

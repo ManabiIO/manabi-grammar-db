@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1674
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: ただし、だからといって軟弱な人物ではなく、その生涯を戦陣の中で過ごした英雄である。
+  translations:
+    en: However, this did not mean he was a weak person, as he was a hero who spent his life on the battlefield.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00178
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '40'
+      url: https://ja.wikipedia.org/w/index.php?curid=93521
+      publishedText: ただし、だからといって軟弱な人物ではなく、その生涯を戦陣の中で過ごした英雄である。
+      publishedTextSHA256: 08166afb0a52b258eb978870b7971849c8fde8a742e117bbff1c34c2a7912689
+    translation:
+      language: en
+      sentenceID: '40'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, this did not mean he was a weak person, as he was a hero who spent his life on the battlefield.
+      publishedTextSHA256: f0734d4751ef7c921308d7971539665c04b05ec06e5014745ad4803be86e237a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00178.xml
+      sha256: 17a0f4c66899518d257f8437d8a7bc2f82b440af367eb5f158af2d550f774971
+      title: 大内義興
+      pageID: '93521'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: RK_4723
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), MD242(id:11277), AlleborgoBot(id:119729), 花蝶風月雪月花警部(id:163674), ドルチェット(id:46458), Nnh(id:474), 松茸(id:27535), Cprobot(id:97843), 麝香(id:89874), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Revth(id:12179), ブレイズマン(id:183852), 小者(id:172526), Mop(id:12061), Igum(id:176093), Azusayumi7(id:21082), YurikBot(id:18605), Kangoshiyouichi(id:100531), 代言人(id:33675), 海衛士(id:19229), Kusunose(id:5719), Kuma83(id:31177), 小川尚明(id:93076), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=93521&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), MD242(id:11277), AlleborgoBot(id:119729), 花蝶風月雪月花警部(id:163674), ドルチェット(id:46458), Nnh(id:474), 松茸(id:27535), Cprobot(id:97843), 麝香(id:89874), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Revth(id:12179), ブレイズマン(id:183852), 小者(id:172526), Mop(id:12061), Igum(id:176093), Azusayumi7(id:21082), YurikBot(id:18605), Kangoshiyouichi(id:100531), 代言人(id:33675), 海衛士(id:19229), Kusunose(id:5719), Kuma83(id:31177), 小川尚明(id:93076), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ad0d730d803fd9355401ff6f39109751
+      translationID: tr_3b6009bc6f43a005eae0c95591e49b33
 - sentence: "ネイティブスピーカーが書いた文だからといってそれがよい保証には全くならない。"
   translations:
     en: "In no way does the fact that a text was written by a native speaker guarantee that it is any good."

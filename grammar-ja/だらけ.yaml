@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.711
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 資料によれば、周平の身体は古傷だらけだったと伝わる。
+  translations:
+    en: According to various records, Shuhei was covered head to foot with old scars.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02559
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '29'
+      url: https://ja.wikipedia.org/w/index.php?curid=67034
+      publishedText: 資料によれば、周平の身体は古傷だらけだったと伝わる。
+      publishedTextSHA256: f2a27e0bec30eaef8fc78ee1f4aff2d979f8b09896511859a4d5f27cf6c099f5
+    translation:
+      language: en
+      sentenceID: '29'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: According to various records, Shuhei was covered head to foot with old scars.
+      publishedTextSHA256: fdda0ba7af2d1e9d8ae7887c11e070f6fa80a0730e20e6635a4dee5fabadea2c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02559.xml
+      sha256: d5bc965625e7f9ed9308bcff5534403a77dec403b9a4a4cdc70b7480bb666e5f
+      title: 谷周平
+      pageID: '67034'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6256
+      copyright: copyright (c) 2010 Oddmake(id:29591), Point136(id:211299), Yanahan(id:2437), Maakun(id:16735), Pagetasks(id:201617), 松茸(id:27535), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=67034&action=history
+    attribution: 'copyright (c) 2010 Oddmake(id:29591), Point136(id:211299), Yanahan(id:2437), Maakun(id:16735), Pagetasks(id:201617), 松茸(id:27535), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2d676f9078e52430d88224a42accc2a1
+      translationID: tr_dd67ee727fc5392c209217afa078d1f8
 - sentence: "うちの庭は雑草だらけだった。"
   translations:
     en: "Our garden was full of weeds."

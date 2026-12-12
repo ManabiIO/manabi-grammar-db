@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1675
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: かなり長寸だが現在のベルトと同様の形状。
+  translations:
+    en: It is very long and is of a shape similar to current belts.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01345
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=860991
+      publishedText: かなり長寸だが現在のベルトと同様の形状。
+      publishedTextSHA256: c49c1403ce8277f9f947ec1cd269a4df7551eef37e571c6dfe9b11d1d3a34233
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is very long and is of a shape similar to current belts.
+      publishedTextSHA256: 672b7e925e89c9b6eabe21622eca00694d040940f108afbd852446318a60e183
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01345.xml
+      sha256: 6ebfeaca8dda4622d3254a6db1a21ebe44a708d902e7f28ab21c3d9048c1a586
+      title: 石帯
+      pageID: '860991'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HI_3530
+      copyright: copyright (c) 2010 桜井悠士(id:72420), Ikedat76(id:34218), Urania(id:7213), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=860991&action=history
+    attribution: 'copyright (c) 2010 桜井悠士(id:72420), Ikedat76(id:34218), Urania(id:7213), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_239c6e7c7ce781caebb8d35cb5504efb
+      translationID: tr_ef2b428929aa8d552e12aea22c75b404
 - sentence: "あなたと同様に彼も大変親切だ。"
   translations:
     en: "You and he are both very kind."

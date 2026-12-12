@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1301
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: そして、源五兵衛が持参した酒を飲み始める。
+  translations:
+    en: Then Yasuke starts drinking the sake Gengobe brought.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01908
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '115'
+      url: https://ja.wikipedia.org/w/index.php?curid=829352
+      publishedText: そして、源五兵衛が持参した酒を飲み始める。
+      publishedTextSHA256: 21faa34e1c88d28833a43ba217f5bdfcf719ebd9f7d0464aad4642a6de9ce2b0
+    translation:
+      language: en
+      sentenceID: '115'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Then Yasuke starts drinking the sake Gengobe brought.
+      publishedTextSHA256: c1bad201d1361d48545da1550010ded5991b35322d032a37a28773e5bbbf2351
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01908.xml
+      sha256: 8f2b689aec48d30338ab8ca91bc12e75408104331571d9bfd8a3771363d66eb1
+      title: 盟三五大切
+      pageID: '829352'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 白拍子花子(id:244805), BoB774(id:148281), Hermes(id:21387), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=829352&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), BoB774(id:148281), Hermes(id:21387), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_89b51653290fbf886a0a5e9a69a0e16c
+      translationID: tr_7e4d59d3658dd805b6df33940b92f478
 - sentence: "お母さんが突然歌い始めた。"
   translations:
     en: "All of a sudden, my mother began to sing."

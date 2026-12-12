@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1199
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: つまり、武士しか出てこない読み物がありうる。
+  translations:
+    en: In other words, some of the kodan reading materials feature no one except samurai.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01014
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '56'
+      url: https://ja.wikipedia.org/w/index.php?curid=64753
+      publishedText: つまり、武士しか出てこない読み物がありうる。
+      publishedTextSHA256: 9da823b6596b6a13050ac25f222551e2d67bdd0677d4a5a2d646406780dcba31
+    translation:
+      language: en
+      sentenceID: '56'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In other words, some of the kodan reading materials feature no one except samurai.
+      publishedTextSHA256: c7508dd36b8db8ab08e663f1f8b57cc7fee1ae7a161d01f5efcb336c621985f7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01014.xml
+      sha256: e993a2bf7640b41f5b34f0b2b479a39fcfe724821aeb74990c38a2682809af1e
+      title: 講談
+      pageID: '64753'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HM_6372
+      copyright: copyright (c) 2010 Mnd(id:15140), Transpassive(id:12204), たね(id:10372), Yukikosaito(id:261133), Aotake(id:34929), Kstigarbha(id:13376), Jbot(id:181157), BitBucket(id:30999), MH(id:1586), Maccyan(id:161841), Mishika(id:276), Ohura(id:5986), Kamitani(id:30757), Hatsune(id:26654), Wakadoshi(id:79609), Petty(id:43013), でここ(id:9565), Ajcxx(id:103602), まるゆ(id:4371), Honkou(id:93315), Kadzuwo(id:3701), 白鉢巻(id:250052), おうみや(id:41553), 竹麦魚(id:11012), けんち(id:5147), Corwin(id:973), Marihachi(id:165445), ちろのけたぼ(id:72760), Kzhr(id:131), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=64753&action=history
+    attribution: 'copyright (c) 2010 Mnd(id:15140), Transpassive(id:12204), たね(id:10372), Yukikosaito(id:261133), Aotake(id:34929), Kstigarbha(id:13376), Jbot(id:181157), BitBucket(id:30999), MH(id:1586), Maccyan(id:161841), Mishika(id:276), Ohura(id:5986), Kamitani(id:30757), Hatsune(id:26654), Wakadoshi(id:79609), Petty(id:43013), でここ(id:9565), Ajcxx(id:103602), まるゆ(id:4371), Honkou(id:93315), Kadzuwo(id:3701), 白鉢巻(id:250052), おうみや(id:41553), 竹麦魚(id:11012), けんち(id:5147), Corwin(id:973), Marihachi(id:165445), ちろのけたぼ(id:72760), Kzhr(id:131), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ccfc6cf5257c9e268e16efc6ead69bc1
+      translationID: tr_9b8772840605034497974c3414b17bf3
 - sentence: "私は５００円しか持っていない。"
   translations:
     en: "I've got no more than five hundred yen."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1667
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 泰盛は次第に政治的に孤立していく事になる。
+  translations:
+    en: Yasumori was gradually isolated in politics.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02638
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '53'
+      url: https://ja.wikipedia.org/w/index.php?curid=106615
+      publishedText: 泰盛は次第に政治的に孤立していく事になる。
+      publishedTextSHA256: 47e5829f93164eea4b3c588e72a1aff2aeddecc433ea13ca37dd58d8daa21559
+    translation:
+      language: en
+      sentenceID: '53'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Yasumori was gradually isolated in politics.
+      publishedTextSHA256: 1641b5fceb8c64f843e7aca88a69943539fbc006047a0e11ef42796cfeaaf8c8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02638.xml
+      sha256: 4bcd2b5b6dffdfa7e934a6b5d7eb681a49321fafb2698acd6c1e264033bb56d9
+      title: 安達泰盛
+      pageID: '106615'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 でここ(id:9565), Kurayamizaka(id:7150), Aotake(id:34929), 代言人(id:33675), Cprobot(id:97843), 水野白楓(id:22811), 海衛士(id:19229), ちちぶ(id:184715), 武蔵野武蔵(id:7343), 味っ子(id:17086), トホホ川(id:50502), NDR(id:5500), Junger(id:10282), 小者(id:172526), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=106615&action=history
+    attribution: 'copyright (c) 2010 でここ(id:9565), Kurayamizaka(id:7150), Aotake(id:34929), 代言人(id:33675), Cprobot(id:97843), 水野白楓(id:22811), 海衛士(id:19229), ちちぶ(id:184715), 武蔵野武蔵(id:7343), 味っ子(id:17086), トホホ川(id:50502), NDR(id:5500), Junger(id:10282), 小者(id:172526), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_79a65ac74a349ecb73eb53cac12735d1
+      translationID: tr_026c7a982ee577fe88e4315660dc8033
 - sentence: "空は次第に暗くなった。"
   translations:
     en: "The sky grew darker and darker."

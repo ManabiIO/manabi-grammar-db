@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.363
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: すべての工程は飴が熱く柔らかいうちに行われる。
+  translations:
+    en: All of the above processes are done while candy is hot and soft.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00494
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=158793
+      publishedText: すべての工程は飴が熱く柔らかいうちに行われる。
+      publishedTextSHA256: a0289378944447f39500f813d69d75cbecf2ef155fef1f49c335b441b1a72300
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: All of the above processes are done while candy is hot and soft.
+      publishedTextSHA256: dc28757a1218da6ad7c52dd501d5df3dd6bef8bce7238536de92209b456802fe
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00494.xml
+      sha256: ffcc4b2cf0d9098f2ffe4410722723763f071e2f4967ae15f4990a66c1650d8a
+      title: 金太郎飴
+      pageID: '158793'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 アレシンロ(id:170344), Fryed-peach(id:63402), Izayohi(id:13095), クロウ(id:21337), Locahunt(id:18828), Sweeper tamonten(id:183520), メメクラゲ(id:218485), K-Phil(id:53114), Mochi(id:9489), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=158793&action=history
+    attribution: 'copyright (c) 2010 アレシンロ(id:170344), Fryed-peach(id:63402), Izayohi(id:13095), クロウ(id:21337), Locahunt(id:18828), Sweeper tamonten(id:183520), メメクラゲ(id:218485), K-Phil(id:53114), Mochi(id:9489), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_42ca4c35fef8ad5a5f79f715a05148ff
+      translationID: tr_5bae469254f1e797562667e770d41b4f
 - sentence: "暑くならないうちに出かけよう。"
   translations:
     en: "Let's go out before it gets hot."

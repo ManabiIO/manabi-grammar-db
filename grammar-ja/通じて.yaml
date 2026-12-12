@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.386
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 大自然の中で釣りを通じて癒される場所である。
+  translations:
+    en: The island provides refreshment for people through fishing.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#gnm00169
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=1134869
+      publishedText: 大自然の中で釣りを通じて癒される場所である。
+      publishedTextSHA256: b60fa8752f097c4c358c81bad6a031b1fc4f2a81d14bd5e3a5b56738606cfb4d
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The island provides refreshment for people through fishing.
+      publishedTextSHA256: cbc420b0af100f372cdec3fc0bce528487ba1f1af0d320c773a1f37806deaa6b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: GNM/GNM00169.xml
+      sha256: 501ba6a1edbee0c4d1823ea996300e016722a220d6f05795a37394ecf759865e
+      title: 青島 (京都府)
+      pageID: '1134869'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 MikeAz800o(id:58193), Shimoxx(id:9332), Kim-wilson(id:34721), ぱむ(id:24323), Goncyan(id:92158), やしろん(id:149382), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1134869&action=history
+    attribution: 'copyright (c) 2010 MikeAz800o(id:58193), Shimoxx(id:9332), Kim-wilson(id:34721), ぱむ(id:24323), Goncyan(id:92158), やしろん(id:149382), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_da1305a82df7dd5572c39d8d97cff07e
+      translationID: tr_866a2cfa33db3a4004b406095a25c51e
 - sentence: "トムとマイクはお互いの友人を通じて知り合った。"
   translations:
     en: "Tom and Mike became acquainted through their mutual friends."

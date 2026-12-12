@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.527
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 現代に於いては稚児髷は、思ったほど多くは見られない。
+  translations:
+    en: Today chigomage is not to be seen very often.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01866
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=646674
+      publishedText: 現代に於いては稚児髷は、思ったほど多くは見られない。
+      publishedTextSHA256: 9dce32d028636a2ae87af0ce5ee616e32c59aaa5bb9723f926a8aa43bf45e7d0
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Today chigomage is not to be seen very often.
+      publishedTextSHA256: d23d658161721c33d4a9ca7f43c57206bda8b361956e302674ff65c0cff54494
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01866.xml
+      sha256: a1e16e1395b1838d60fe095853b354830af962795bb2a8ee69c666dd20581ce9
+      title: 稚児髷
+      pageID: '646674'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EY_5289
+      copyright: copyright (c) 2010 Mois(id:30596), Mikomaid(id:56139), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=646674&action=history
+    attribution: 'copyright (c) 2010 Mois(id:30596), Mikomaid(id:56139), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e4d51e985a6bfaa459f3af1ab74005d2
+      translationID: tr_79afe8053c9d8ad1efce750a550f80b9
 - sentence: "古代において塩は希少で貴重な商品であった。"
   translations:
     en: "Salt was a rare and costly commodity in ancient times."

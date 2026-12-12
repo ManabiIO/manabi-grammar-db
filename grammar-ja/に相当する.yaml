@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.983
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 日本の朝服は唐の常服に相当するものである。
+  translations:
+    en: Japanese chofuku was equivalent to the Chinese jofuku.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00219
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=943897
+      publishedText: 日本の朝服は唐の常服に相当するものである。
+      publishedTextSHA256: 4e07c994b8504b66fbeee783bfcb25fc71616e239b6c2257ecdba4f336590292
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Japanese chofuku was equivalent to the Chinese jofuku.
+      publishedTextSHA256: e8373c143617a375eaafff5a54db3265af0b59ed2dc8fd4caece9fee5d3d89aa
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00219.xml
+      sha256: eee6c46084569ab053ef0a0cc5c73382076a400499ed315122b39742a7282648
+      title: 礼服 (宮中)
+      pageID: '943897'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Kafuka1964(id:105407), 桜井悠士(id:72420), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=943897&action=history
+    attribution: 'copyright (c) 2010 Kafuka1964(id:105407), 桜井悠士(id:72420), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f5039c596266d3df212fc8fc0bd672ed
+      translationID: tr_d19e38de2a4782a5bf48692e726ddc35
 - sentence: "日本の「将棋」は、チェスに相当する。"
   translations:
     en: "Japanese shogi corresponds to chess."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1498
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 安徳天皇の母は言うまでもなく清盛の娘・徳子である。
+  translations:
+    en: The mother of Emperor Antoku was, needless to say, Kiyomori's daughter, Tokuko.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00255
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '80'
+      url: https://ja.wikipedia.org/w/index.php?curid=133865
+      publishedText: 安徳天皇の母は言うまでもなく清盛の娘・徳子である。
+      publishedTextSHA256: 30eac0e91215906320148501673f7c9d4727f3ca928dfd66a393979a874e0720
+    translation:
+      language: en
+      sentenceID: '80'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The mother of Emperor Antoku was, needless to say, Kiyomori's daughter, Tokuko.
+      publishedTextSHA256: ebcda0f06b7fbeb6b6ac677b80469bb1dd5a91c27d2d69d0c5f6bc18da5c40c3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00255.xml
+      sha256: cb05f1ea9c3190e99daf7adadc16636b5f7483bc45c86c5ed470f0f68eea2197
+      title: 平清盛
+      pageID: '133865'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), ZassouTori(id:136771), Πrate(id:11329), 経済準学士(id:22656), MIsogi(id:20599), Cprobot(id:97843), 陽一(id:92099), Greenleaf(id:126500), デュオ(id:40933), PATMAN(id:145791), 味っ子(id:17086), Andee(id:20421), Mintleaf(id:2216), Ash Crow(id:26765), Robert De Smith(id:28533), Mishika(id:276), パの字(id:34188), でここ(id:9565), ＋－(id:17104), らりた(id:1327), 橄欖岩(id:24996), AlnoktaBOT(id:135808), Enosi(id:19649), Ganman(id:96316), Azusayumi7(id:21082), 地図帳(id:122587), 男の教室(id:62924), 代言人(id:33675), 俊(id:14924), Rei-bot(id:94097), Point136(id:211299), Shimoxx(id:9332), 竹麦魚(id:11012), Maakun(id:16735), Kouko0515(id:100370), 諸星団(id:72202), シェーラ(id:17988), LERK(id:4460), Mnd(id:15140), Asura2007(id:78364), 水野白楓(id:22811), 三浦大輔(id:93377), Peachkiller(id:99202), 伊集院聖(id:53199), 小者(id:172526), Kamitani(id:30757), ゐ(id:795), Nnn(id:26535), Miya(id:1881), 藤原朝臣太政大臣忠宣公(id:48007), Yoshida90(id:143000), Ponsaku(id:31417), Corwin(id:973), U.S.S.Momotaro(id:646), Kusune(id:110977), Transition178(id:185544), Louperibot(id:128971), 羊鶴(id:7557), Zippin(id:9885), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=133865&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), ZassouTori(id:136771), Πrate(id:11329), 経済準学士(id:22656), MIsogi(id:20599), Cprobot(id:97843), 陽一(id:92099), Greenleaf(id:126500), デュオ(id:40933), PATMAN(id:145791), 味っ子(id:17086), Andee(id:20421), Mintleaf(id:2216), Ash Crow(id:26765), Robert De Smith(id:28533), Mishika(id:276), パの字(id:34188), でここ(id:9565), ＋－(id:17104), らりた(id:1327), 橄欖岩(id:24996), AlnoktaBOT(id:135808), Enosi(id:19649), Ganman(id:96316), Azusayumi7(id:21082), 地図帳(id:122587), 男の教室(id:62924), 代言人(id:33675), 俊(id:14924), Rei-bot(id:94097), Point136(id:211299), Shimoxx(id:9332), 竹麦魚(id:11012), Maakun(id:16735), Kouko0515(id:100370), 諸星団(id:72202), シェーラ(id:17988), LERK(id:4460), Mnd(id:15140), Asura2007(id:78364), 水野白楓(id:22811), 三浦大輔(id:93377), Peachkiller(id:99202), 伊集院聖(id:53199), 小者(id:172526), Kamitani(id:30757), ゐ(id:795), Nnn(id:26535), Miya(id:1881), 藤原朝臣太政大臣忠宣公(id:48007), Yoshida90(id:143000), Ponsaku(id:31417), Corwin(id:973), U.S.S.Momotaro(id:646), Kusune(id:110977), Transition178(id:185544), Louperibot(id:128971), 羊鶴(id:7557), Zippin(id:9885), 「あなたには関係ない」(id:49400), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e1fdd50699348b50bd09a7d66e2ae59d
+      translationID: tr_2c088ec363a49006771013925b98a47f
 - sentence: "彼は化学は言うまでもなく数学もほとんど知らない。"
   translations:
     en: "He knows little of mathematics, still less of chemistry."

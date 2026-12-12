@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1663
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 以仁王は興福寺と延暦寺にも協力を呼びかけた。
+  translations:
+    en: Prince Mochihito also called on Kofuku-ji and Enryaku-ji temples to support his cause.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00109
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '60'
+      url: https://ja.wikipedia.org/w/index.php?curid=1014470
+      publishedText: 以仁王は興福寺と延暦寺にも協力を呼びかけた。
+      publishedTextSHA256: 098afe2b652fda20e5203866c5e2439936fce0dca2929fa03d6fde3cf1288079
+    translation:
+      language: en
+      sentenceID: '60'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Prince Mochihito also called on Kofuku-ji and Enryaku-ji temples to support his cause.
+      publishedTextSHA256: cb6fecc19cc51e7545e53aee5b1c7af978f2e277541fa07916a75e11ee29fcf9
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00109.xml
+      sha256: 0ead07e74777825c54b93aa3e8e0bc879667656d534f7c694356ded35caee113
+      title: 以仁王の挙兵
+      pageID: '1014470'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: SO_4228
+      copyright: copyright (c) 2010 てら1971(id:131768), 地図帳(id:122587), 水野白楓(id:22811), PixelBot(id:166734), 味っ子(id:17086), Point136(id:211299), 越中掾(id:149423), 小者(id:172526), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1014470&action=history
+    attribution: 'copyright (c) 2010 てら1971(id:131768), 地図帳(id:122587), 水野白楓(id:22811), PixelBot(id:166734), 味っ子(id:17086), Point136(id:211299), 越中掾(id:149423), 小者(id:172526), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8a6a3ea55c20adbde874a27cd40c684b
+      translationID: tr_a783f79e4d57978aa2d75b424e0885c3
 - sentence: "彼は議長に話しかけた。"
   translations:
     en: "He talked to the chairperson."

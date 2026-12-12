@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1509
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 彼が玉鬘にあまりに嫌われたことが、玉鬘が京に戻るきっかけとなった。
+  translations:
+    en: Tamakazura's aversion to him triggered her return to the capital.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00432
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '196'
+      url: https://ja.wikipedia.org/w/index.php?curid=56451
+      publishedText: 彼が玉鬘にあまりに嫌われたことが、玉鬘が京に戻るきっかけとなった。
+      publishedTextSHA256: 308c6a14e05ce498130cc76d138e72a7207f68fc4e7e421acd2b980f72545279
+    translation:
+      language: en
+      sentenceID: '196'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Tamakazura's aversion to him triggered her return to the capital.
+      publishedTextSHA256: 427cc4efeef9919f5b24e1dbc89c90ee445fb5971ccada64e028b0f67a1a69e2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00432.xml
+      sha256: 6a69627e2178790793f37628536ae812c7fa1d99cfaa671a940b7111cbddf554
+      title: 源氏物語の登場人物
+      pageID: '56451'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Nnh(id:474), Kstigarbha(id:13376), Kunipoo(id:35872), Aa akogareno waga akita(id:27813), Idea(id:35707), Mois(id:30596), Masyu(id:31065), Natunohi(id:6550), さららゆら(id:12274), Dr jimmy(id:111486), Goki(id:7107), 琴定(id:19212), 十月之交(id:586), Loveless(id:129239), Christina(id:18965), Mnd(id:15140), Izayohi(id:13095), Hanabi123(id:10476), Aphaia(id:3132), Sketch(id:102), Jimmy1970(id:143461), Rusk(id:9895), Eripon(id:16160), SuisuiBot(id:10165), Miya(id:1881), Shikai shaw(id:14306), ないです(id:68294), NDR(id:5500), きまま(id:183217), SieBot(id:126695), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=56451&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Nnh(id:474), Kstigarbha(id:13376), Kunipoo(id:35872), Aa akogareno waga akita(id:27813), Idea(id:35707), Mois(id:30596), Masyu(id:31065), Natunohi(id:6550), さららゆら(id:12274), Dr jimmy(id:111486), Goki(id:7107), 琴定(id:19212), 十月之交(id:586), Loveless(id:129239), Christina(id:18965), Mnd(id:15140), Izayohi(id:13095), Hanabi123(id:10476), Aphaia(id:3132), Sketch(id:102), Jimmy1970(id:143461), Rusk(id:9895), Eripon(id:16160), SuisuiBot(id:10165), Miya(id:1881), Shikai shaw(id:14306), ないです(id:68294), NDR(id:5500), きまま(id:183217), SieBot(id:126695), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_91062d09718c55bbcbd61aff44d06589
+      translationID: tr_73a2e393a0a911cdd4d447a5bf52f0d1
 - sentence: "松川先生との出会いをきっかけに、私の人生は変わった。"
   translations:
     en: "My life changed, sparked by meeting Mr Matsukawa."

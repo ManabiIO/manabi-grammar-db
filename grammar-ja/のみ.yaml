@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1381
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: しかし現存するのはわずかな部分のみである。
+  translations:
+    en: However, only small parts are extant.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00161
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '19'
+      url: https://ja.wikipedia.org/w/index.php?curid=116343
+      publishedText: しかし現存するのはわずかな部分のみである。
+      publishedTextSHA256: 0593f7bcc88397239fe6cf0cc8e87be95e925515cbc622ceb9f53464ac353fde
+    translation:
+      language: en
+      sentenceID: '19'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, only small parts are extant.
+      publishedTextSHA256: b52f3cac811eab0ba7bc23e55880e80b462d3d5fce8b22ba26829ce4e6d8d876
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00161.xml
+      sha256: b0006affc3b5a6c06b5ecf124a53234842a0eb794e2a378f8d465e1dcdb12a31
+      title: 梁塵秘抄
+      pageID: '116343'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TM_5848
+      copyright: copyright (c) 2010 Alexbot(id:157199), Kokada jnet(id:84730), ととりん(id:31982), Nnh(id:474), Greenland4(id:114494), Kiev(id:13022), Adan(id:9884), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=116343&action=history
+    attribution: 'copyright (c) 2010 Alexbot(id:157199), Kokada jnet(id:84730), ととりん(id:31982), Nnh(id:474), Greenland4(id:114494), Kiev(id:13022), Adan(id:9884), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4b38fec454a5ca383c6ec5bdfb830cf7
+      translationID: tr_b8d54e64c5d50f8ca9bf1173b5509ccc
 - sentence: "この種の植物は熱帯地方にのみ育ちます。"
   translations:
     en: "This kind of plant grows only in the tropical regions."

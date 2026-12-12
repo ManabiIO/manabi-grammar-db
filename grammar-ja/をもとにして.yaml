@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1258
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 17世紀中期に実際に起こった事件をもとにしている。
+  translations:
+    en: This story originates in the real incident that happened in the middle of 17th century.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01985
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '49'
+      url: https://ja.wikipedia.org/w/index.php?curid=1252431
+      publishedText: 17世紀中期に実際に起こった事件をもとにしている。
+      publishedTextSHA256: a23d5652a3572e55291e1f824b3fcce2e280cac21e9812f1d0c66fece7f7ea12
+    translation:
+      language: en
+      sentenceID: '49'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This story originates in the real incident that happened in the middle of 17th century.
+      publishedTextSHA256: bc80ae97e5aab1050c8d7074a31409f1c68b3e324f1064113198dedbad955511
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01985.xml
+      sha256: 1069b89d0fcf194048cc6454ae34fc4c6934d5717eda53f6c34f528ff6b237d3
+      title: 極付幡随長兵衛
+      pageID: '1252431'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SS_6374
+      copyright: copyright (c) 2010 白拍子花子(id:244805), ShikiH(id:181574), Tak1701d(id:109054), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1252431&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), ShikiH(id:181574), Tak1701d(id:109054), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3efdd7c619d923ef9b19bd9cb0331353
+      translationID: tr_4398b64dc75a32773a0b5d0242a0f623
 - sentence: "この映画は小説をもとにしている。"
   translations:
     en: "This film is an adaptation of a novel."

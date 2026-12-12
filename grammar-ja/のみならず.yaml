@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.209
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 利用者は学生のみならず、一般の人も多い。
+  translations:
+    en: Not only students but also ordinary people use this place.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#scl00017
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '738'
+      url: https://ja.wikipedia.org/w/index.php?curid=255425
+      publishedText: 利用者は学生のみならず、一般の人も多い。
+      publishedTextSHA256: 930219ca94c94137e02682b027ff43985b8a83b1bf8990926d259d4315a6f434
+    translation:
+      language: en
+      sentenceID: '738'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Not only students but also ordinary people use this place.
+      publishedTextSHA256: ba4f3fb56af1f614772f6e1b1e0b021635a34d738d12b592cc884296847fb4f5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SCL/SCL00017.xml
+      sha256: 73e69a36ca2c5fbab4b6c4c01d9e1dbedc673193e0748ed709ac77345d83af64
+      title: 同志社大学
+      pageID: '255425'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 春太郎(id:82487), Los688(id:12316), Arufu(id:733), Lucipedia(id:105195), KMT(id:1772), たんたんちゃん(id:10783), ToyoMaster(id:91542), Yukke123(id:178302), Namaneko(id:19467), Kaityo(id:89922), KSSH7536(id:34372), Selbst(id:97222), 秋の虹(id:18259), Jazzy(id:3202), BeautifulLife(id:177299), Saltycat(id:101937), Soredewa(id:19771), A-Taul(id:41790), Hakosan1(id:10055), 九州少年(id:174356), Shipkin(id:141540), Tamago915(id:11009), Akinoniji(id:56111), Yas(id:739), Tinecici(id:192914), Blackstory(id:134467), Calvero(id:38360), Oi-ocha(id:40315), BoB774(id:148281), MikeAz800o(id:58193), Sizhao(id:29511), Hideyuki(id:9577), るーしあ(id:113139), Yukihisa(id:117749), TakuSKH(id:144810), S ysk126(id:115169), Setomanko(id:3051), Luna plena(id:23904), Nikai(id:1648), Mx-k(id:22681), Rusk(id:9895), Ichii-ya(id:48912), Miketsukunibito(id:10208), Inabajin(id:1352), トマ(id:42664), 三菱善次郎(id:21924), NIKE(id:16342), TATSUNORI(id:186675), Riden(id:27573), Jade0416(id:104181), Dojo(id:32472), 一粒(id:144649), エリック・ウィース(id:99599), 松浸史(id:78240), 七星(id:101090), Championship2006(id:38664), Charenji(id:7908), Urania(id:7213), TeRa(id:23194), Paraisogo(id:4372), Kazuhiro Watanabe(id:85247), Ohura(id:5986), Vaop(id:31026), コシ(id:111862), LAMS(id:131528), Chobot(id:20846), TERMINAL(id:107022), たびぞう君(id:103735), Collaborator(id:176483), Ficbot(id:156903), 毎月60万円(id:136235), Innuendo(id:46280), Yamabig(id:21134), Aðalstjórn(id:26381), Bankokuya(id:91191), Leva(id:53437), J o(id:26533), しるふぃ(id:11247), ポピュラーポプラ(id:157724), ラッキーオシム(id:185533), MKT(id:6704), サヴォイ(id:15873), 光陽県(id:129154), NORITO,S(id:30100), Gakureking(id:29825), Tak.G(id:152293), Tanuki Z(id:612), Zganndamu(id:21336), Kaori(id:3954), AEONseven&i(id:89677), 663highland(id:18755), ＫＡＩＳＥＲ(id:27515), Geistlich(id:116583), Hakootoko(id:99294), Falcosapiens(id:221), 学生野球ファン(id:61451), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=255425&action=history
+    attribution: 'copyright (c) 2010 春太郎(id:82487), Los688(id:12316), Arufu(id:733), Lucipedia(id:105195), KMT(id:1772), たんたんちゃん(id:10783), ToyoMaster(id:91542), Yukke123(id:178302), Namaneko(id:19467), Kaityo(id:89922), KSSH7536(id:34372), Selbst(id:97222), 秋の虹(id:18259), Jazzy(id:3202), BeautifulLife(id:177299), Saltycat(id:101937), Soredewa(id:19771), A-Taul(id:41790), Hakosan1(id:10055), 九州少年(id:174356), Shipkin(id:141540), Tamago915(id:11009), Akinoniji(id:56111), Yas(id:739), Tinecici(id:192914), Blackstory(id:134467), Calvero(id:38360), Oi-ocha(id:40315), BoB774(id:148281), MikeAz800o(id:58193), Sizhao(id:29511), Hideyuki(id:9577), るーしあ(id:113139), Yukihisa(id:117749), TakuSKH(id:144810), S ysk126(id:115169), Setomanko(id:3051), Luna plena(id:23904), Nikai(id:1648), Mx-k(id:22681), Rusk(id:9895), Ichii-ya(id:48912), Miketsukunibito(id:10208), Inabajin(id:1352), トマ(id:42664), 三菱善次郎(id:21924), NIKE(id:16342), TATSUNORI(id:186675), Riden(id:27573), Jade0416(id:104181), Dojo(id:32472), 一粒(id:144649), エリック・ウィース(id:99599), 松浸史(id:78240), 七星(id:101090), Championship2006(id:38664), Charenji(id:7908), Urania(id:7213), TeRa(id:23194), Paraisogo(id:4372), Kazuhiro Watanabe(id:85247), Ohura(id:5986), Vaop(id:31026), コシ(id:111862), LAMS(id:131528), Chobot(id:20846), TERMINAL(id:107022), たびぞう君(id:103735), Collaborator(id:176483), Ficbot(id:156903), 毎月60万円(id:136235), Innuendo(id:46280), Yamabig(id:21134), Aðalstjórn(id:26381), Bankokuya(id:91191), Leva(id:53437), J o(id:26533), しるふぃ(id:11247), ポピュラーポプラ(id:157724), ラッキーオシム(id:185533), MKT(id:6704), サヴォイ(id:15873), 光陽県(id:129154), NORITO,S(id:30100), Gakureking(id:29825), Tak.G(id:152293), Tanuki Z(id:612), Zganndamu(id:21336), Kaori(id:3954), AEONseven&i(id:89677), 663highland(id:18755), ＫＡＩＳＥＲ(id:27515), Geistlich(id:116583), Hakootoko(id:99294), Falcosapiens(id:221), 学生野球ファン(id:61451), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_79e7ad3b8af9907c69a85742288025ee
+      translationID: tr_7b7d8ecd93755cda3d38c5712fb3718f
 - sentence: "彼は英語のみならずフランス語も話すことができる。"
   translations:
     en: "He can speak not only English but also French."

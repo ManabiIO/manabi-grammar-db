@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.144
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: そうなんじゃないかという憶測に過ぎない。
+  translations:
+    en: It is mere conjecture.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00030
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '365'
+      url: https://ja.wikipedia.org/w/index.php?curid=146782
+      publishedText: そうなんじゃないかという憶測に過ぎない。
+      publishedTextSHA256: bdb904ee2e483f85a898d5433708d1d8d2583a8f6c6dc5306933332828f9c65a
+    translation:
+      language: en
+      sentenceID: '365'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is mere conjecture.
+      publishedTextSHA256: ac54704b768e7f26b94d66a03aebdb7224eb16f9bea1446dd1128dc739795e5f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00030.xml
+      sha256: d4edffbabc4e733c4a7de7dd7e9f339f1fae894987fc5691fe5abdae403d936b
+      title: 吾妻鏡
+      pageID: '146782'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Izayohi(id:13095), ゴンボ(id:22207), 松茸(id:27535), CommonsDelinker(id:84593), 武蔵野武蔵(id:7343), 春秋君(id:174988), Andee(id:20421), Gokenin(id:215093), Ash Crow(id:26765), Robert De Smith(id:28533), 小者(id:172526), DorganBot(id:149946), らりた(id:1327), Miketsukunibito(id:10208), 玄史生(id:43670), ゐ(id:795), Charlotte1125(id:85323), Azusayumi7(id:21082), 怪蘇(id:45514), Ktmchi(id:113301), こぶまき(id:38278), Yas(id:739), 竹麦魚(id:11012), 蔭人(id:80171), NDR(id:5500), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=146782&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), ゴンボ(id:22207), 松茸(id:27535), CommonsDelinker(id:84593), 武蔵野武蔵(id:7343), 春秋君(id:174988), Andee(id:20421), Gokenin(id:215093), Ash Crow(id:26765), Robert De Smith(id:28533), 小者(id:172526), DorganBot(id:149946), らりた(id:1327), Miketsukunibito(id:10208), 玄史生(id:43670), ゐ(id:795), Charlotte1125(id:85323), Azusayumi7(id:21082), 怪蘇(id:45514), Ktmchi(id:113301), こぶまき(id:38278), Yas(id:739), 竹麦魚(id:11012), 蔭人(id:80171), NDR(id:5500), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c25e291853178438bedde32769ab3914
+      translationID: tr_134f658866771a6100ca68212bb430bd
 - sentence: "我々の世界は宇宙のほんの小さな一部分に過ぎない。"
   translations:
     en: "Our world is only one small part of the universe."

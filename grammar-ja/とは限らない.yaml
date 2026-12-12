@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.516
 ruleVersion: 15
 examples: []
 exampleSentences:
+- sentence: 皇太子は、必ずしも今上天皇の長男を指すとは限らない。
+  translations:
+    en: Crown prince does not always refer to the first son of the present emperor.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00488
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=23918
+      publishedText: 皇太子は、必ずしも今上天皇の長男を指すとは限らない。
+      publishedTextSHA256: de8ac421d487ec7ce17b150be798be2fedcf9dd52eca815f48a5192aca6133cd
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Crown prince does not always refer to the first son of the present emperor.
+      publishedTextSHA256: 5543e2c4e7c5bc2140ba61a798ec5a77b93fb9de4f8554f16bd14b55dce15ddb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00488.xml
+      sha256: c8eb8ad4299d3260b4b0b994f201a40cd46ad006e5996ba447675fb3d84acb0d
+      title: 皇太子
+      pageID: '23918'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HI_3530
+      copyright: copyright (c) 2010 JAnDbot(id:66507), Yes0song(id:40398), Okura(id:23087), 霧木諒二(id:9795), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), 0null0(id:582), Cprobot(id:97843), なにわはなっこ(id:94185), Charenji(id:7908), PATMAN(id:145791), Extrahitz(id:26245), Dewb(id:263014), 田中幹生(id:25312), Kamakura(id:472), Naigai(id:288953), 無言雀師(id:13124), OKBot(id:143139), Nakaoka7675(id:39645), Uraios(id:72687), AlnoktaBOT(id:135808), Michey.M(id:906), NoriBeat(id:2074), 宮廷(id:122317), ぎぼうし(id:139427), 埴○(id:40977), Peccafly(id:54812), Bow(id:16755), Flénu(id:159955), 井上経介(id:32753), 翰林硯士(id:99377), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), Auf(id:633), 松茸(id:27535), 水野白楓(id:22811), ラスト番長(id:188377), MIO(id:31681), YODAFON(id:161109), Sudpex(id:49537), LaaknorBot(id:220851), 伊集院聖(id:53199), Sh(id:2707), ぽえこ(id:88711), ぼったる(id:155519), Mikeneko(id:18205), L26(id:119681), Thijs!bot(id:69644), YurikBot(id:18605), SuisuiBot(id:10165), Sionnach(id:21673), 海衛士(id:19229), KSKS(id:97637), FOMALHAUT(id:16135), Bee(id:1189), Alexbot(id:157199), 伏儀(id:142093), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=23918&action=history
+    attribution: 'copyright (c) 2010 JAnDbot(id:66507), Yes0song(id:40398), Okura(id:23087), 霧木諒二(id:9795), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), 0null0(id:582), Cprobot(id:97843), なにわはなっこ(id:94185), Charenji(id:7908), PATMAN(id:145791), Extrahitz(id:26245), Dewb(id:263014), 田中幹生(id:25312), Kamakura(id:472), Naigai(id:288953), 無言雀師(id:13124), OKBot(id:143139), Nakaoka7675(id:39645), Uraios(id:72687), AlnoktaBOT(id:135808), Michey.M(id:906), NoriBeat(id:2074), 宮廷(id:122317), ぎぼうし(id:139427), 埴○(id:40977), Peccafly(id:54812), Bow(id:16755), Flénu(id:159955), 井上経介(id:32753), 翰林硯士(id:99377), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), Auf(id:633), 松茸(id:27535), 水野白楓(id:22811), ラスト番長(id:188377), MIO(id:31681), YODAFON(id:161109), Sudpex(id:49537), LaaknorBot(id:220851), 伊集院聖(id:53199), Sh(id:2707), ぽえこ(id:88711), ぼったる(id:155519), Mikeneko(id:18205), L26(id:119681), Thijs!bot(id:69644), YurikBot(id:18605), SuisuiBot(id:10165), Sionnach(id:21673), 海衛士(id:19229), KSKS(id:97637), FOMALHAUT(id:16135), Bee(id:1189), Alexbot(id:157199), 伏儀(id:142093), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_871310c4251a34839d3ae43ad0c1ed07
+      translationID: tr_30bb7ebdbe8f824b3bda6669eb514edf
 - sentence: "偉大な学者が必ずしも良い先生であるとは限らない。"
   translations:
     en: "A great scholar is not necessarily a good teacher."

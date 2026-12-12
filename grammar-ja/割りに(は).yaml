@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1764
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 美食家として名を通した割りにフランス料理への評価は低かった。
+  translations:
+    en: Even though he was renowned as an epicure, his opinion of French cuisine was low.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00049
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=36478
+      publishedText: 美食家として名を通した割りにフランス料理への評価は低かった。
+      publishedTextSHA256: 8d9e4c0c1c2b222aac75f0bdab5159979f30d384c979d95c66732df3ecdf8b07
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even though he was renowned as an epicure, his opinion of French cuisine was low.
+      publishedTextSHA256: 8874b713aa61a83dd9a2e42f1922ca258ad92ce85c99276c7adb71f72cec1742
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00049.xml
+      sha256: 0c7362a965cc108fd85c2d9952eb9e8830abfb4749959256bbcef64ce7457846
+      title: 北大路魯山人
+      pageID: '36478'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YF_2373
+      copyright: copyright (c) 2010 一粒(id:144649), M-sho-gun(id:88956), Yoshipie nofear1983(id:31609), 浩(id:70121), 竹富島(id:97808), Nnh(id:474), Kanrishatte(id:135793), 0null0(id:582), Cprobot(id:97843), ウィキウィ2(id:83093), 及川圭一(id:31678), Roger(id:9883), Extrahitz(id:26245), Friday007(id:32241), Mishika(id:276), Kaznov17(id:68122), Tamakon(id:45045), Shinkansen(id:13703), Cfour(id:30340), 杉山真大(id:2297), 竃馬(id:102733), Tanuki Z(id:612), Yukichin(id:725), Boca samba(id:137526), ゐ(id:795), 663highland(id:18755), けんじろう(id:31396), Corwin(id:973), ウミユスリカ(id:9504), Lemon(id:11234), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=36478&action=history
+    attribution: 'copyright (c) 2010 一粒(id:144649), M-sho-gun(id:88956), Yoshipie nofear1983(id:31609), 浩(id:70121), 竹富島(id:97808), Nnh(id:474), Kanrishatte(id:135793), 0null0(id:582), Cprobot(id:97843), ウィキウィ2(id:83093), 及川圭一(id:31678), Roger(id:9883), Extrahitz(id:26245), Friday007(id:32241), Mishika(id:276), Kaznov17(id:68122), Tamakon(id:45045), Shinkansen(id:13703), Cfour(id:30340), 杉山真大(id:2297), 竃馬(id:102733), Tanuki Z(id:612), Yukichin(id:725), Boca samba(id:137526), ゐ(id:795), 663highland(id:18755), けんじろう(id:31396), Corwin(id:973), ウミユスリカ(id:9504), Lemon(id:11234), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6f681e3c9f90170f4b664b93e888f6a0
+      translationID: tr_8861a292c438b20bf0192b88e4da147d
 - sentence: "息子は年の割には小柄だ。"
   translations:
     en: "My son is small for his age."

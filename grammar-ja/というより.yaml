@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.960
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 当時の宗というのは、教団というよりは、仏教教理の学派という方が近い。
+  translations:
+    en: At that time, the sect was a school of Buddhist principles rather than a religious community.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01833
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '95'
+      url: https://ja.wikipedia.org/w/index.php?curid=1478408
+      publishedText: 当時の宗というのは、教団というよりは、仏教教理の学派という方が近い。
+      publishedTextSHA256: e7d232cd8cac6a49ac0b83c95175fd478d59b0deb718ab752f73492d0dff8ebd
+    translation:
+      language: en
+      sentenceID: '95'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: At that time, the sect was a school of Buddhist principles rather than a religious community.
+      publishedTextSHA256: 143561ea117e9ae72e54c37923282ff40d3805368ba5807f108dfd24734e26d6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01833.xml
+      sha256: a966170400f5736fffbf6b9ee9f0e7cdf2c95929b3dcb23808e732f23be7bc1e
+      title: 東大寺の歴史
+      pageID: '1478408'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MY_6634
+      copyright: copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218), クモハモハ大王(id:185685), ブレイズマン(id:183852), 江口磐世☆(id:168037), Lobbyonce(id:195963), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1478408&action=history
+    attribution: 'copyright (c) 2010 新茶(id:157775), Straysheep(id:42448), Mobnoboka(id:35218), クモハモハ大王(id:185685), ブレイズマン(id:183852), 江口磐世☆(id:168037), Lobbyonce(id:195963), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2617d81870a9edef7885663c5dedfd58
+      translationID: tr_482af88ab4cbc49121a3acef8e27b0ff
 - sentence: "彼は翻訳家というより詩人だ。"
   translations:
     en: "He is not so much a translator as a poet."

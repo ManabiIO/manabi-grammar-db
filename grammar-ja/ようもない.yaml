@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1553
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: このことからも、実物が現存しているかどうかは確かめようもない。
+  translations:
+    en: This means that there is no way of determining whether the real objects are present or not.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00352
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '89'
+      url: https://ja.wikipedia.org/w/index.php?curid=19089
+      publishedText: このことからも、実物が現存しているかどうかは確かめようもない。
+      publishedTextSHA256: bb3843f94e2da2f67a87dd8f1ff6418442415aadede1290186de08d7fe1b915d
+    translation:
+      language: en
+      sentenceID: '89'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This means that there is no way of determining whether the real objects are present or not.
+      publishedTextSHA256: ffe8b0f9c2590d58293639d542065fb5d316d7821d275642adb4cfc01b051a81
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00352.xml
+      sha256: 65bf682e17cfb68f866393bbddd03106115223c24583226f10b01fea0503c201
+      title: 三種の神器
+      pageID: '19089'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 Los688(id:12316), BOTarate(id:185620), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), Charenji(id:7908), Eskimbot(id:29676), Faso(id:11300), Lupinoid(id:68), 武蔵野武蔵(id:7343), Sutou(id:32), Bue(id:237847), Gombe(id:27), EruS(id:164306), 暗黒な方(id:44101), 代言人(id:33675), Rekishi(id:13885), Kone(id:377), ASAMA501(id:91947), Nopira(id:29335), 翰林硯士(id:99377), Izumisawa(id:4148), Lonicera(id:20638), Izayohi(id:13095), Toroia(id:31889), Fujikko(id:62756), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), たんじゅんそぼく(id:61057), Ceridwen(id:36889), Stanislaus(id:1806), Sei(id:590), 水野白楓(id:22811), ZZZ(id:9462), Sat.K(id:3751), Himazin(id:22034), Tyanken(id:129245), Goncyan(id:92158), Vina-iwbot(id:56449), Ef3(id:84901), Michey.M-test(id:3537), Interregnum(id:25269), 伊勢山(id:188062), Murasagi(id:79122), Carkuni(id:79281), RoboDick(id:34097), Miketsukunibito(id:10208), YurikBot(id:18605), N yotarou(id:60870), ＮｉＫｅ(id:7512), Shikai shaw(id:14306), K-kazumasa(id:9265), Alexbot(id:157199), 小太刀(id:18154), Dojo(id:32472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=19089&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), BOTarate(id:185620), Nnh(id:474), MIsogi(id:20599), 経済準学士(id:22656), Charenji(id:7908), Eskimbot(id:29676), Faso(id:11300), Lupinoid(id:68), 武蔵野武蔵(id:7343), Sutou(id:32), Bue(id:237847), Gombe(id:27), EruS(id:164306), 暗黒な方(id:44101), 代言人(id:33675), Rekishi(id:13885), Kone(id:377), ASAMA501(id:91947), Nopira(id:29335), 翰林硯士(id:99377), Izumisawa(id:4148), Lonicera(id:20638), Izayohi(id:13095), Toroia(id:31889), Fujikko(id:62756), Sakura-no-kuni(id:115977), Blue-comet(id:192801), いろはにほへと(id:89648), たんじゅんそぼく(id:61057), Ceridwen(id:36889), Stanislaus(id:1806), Sei(id:590), 水野白楓(id:22811), ZZZ(id:9462), Sat.K(id:3751), Himazin(id:22034), Tyanken(id:129245), Goncyan(id:92158), Vina-iwbot(id:56449), Ef3(id:84901), Michey.M-test(id:3537), Interregnum(id:25269), 伊勢山(id:188062), Murasagi(id:79122), Carkuni(id:79281), RoboDick(id:34097), Miketsukunibito(id:10208), YurikBot(id:18605), N yotarou(id:60870), ＮｉＫｅ(id:7512), Shikai shaw(id:14306), K-kazumasa(id:9265), Alexbot(id:157199), 小太刀(id:18154), Dojo(id:32472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2da84e3a4771fb8dff54a21dcf263388
+      translationID: tr_8d2f46ba66716bbee39c106a64383a93
 - sentence: "私としてはどうしようもない。"
   translations:
     en: "I can't help it."

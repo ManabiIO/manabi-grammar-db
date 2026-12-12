@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1547
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 五右衛門は演じる役者の技量もさることながら、役者の人間の大きさも必要な役どころといわれる。
+  translations:
+    en: The role of Goemon requires not only technique but also broad-mindedness of the actor himself.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01973
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=1192916
+      publishedText: 五右衛門は演じる役者の技量もさることながら、役者の人間の大きさも必要な役どころといわれる。
+      publishedTextSHA256: b53288a67ab38aff96382251612a54cc2e07acc66318669fbfec4585b5c00d4f
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The role of Goemon requires not only technique but also broad-mindedness of the actor himself.
+      publishedTextSHA256: d1814e03a3a14169cbd14e22d8faf3ca7039a836ccbd0700196c15652cd57ad0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01973.xml
+      sha256: 46263a51934b6802dcf205115d8617ffad728a9838e4538766875db3f686f5d7
+      title: 楼門五三桐
+      pageID: '1192916'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AT_6415
+      copyright: copyright (c) 2010 白拍子花子(id:244805), 河竹黙阿弥(id:216186), PANYNJ(id:38638), Tak1701d(id:109054), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1192916&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), 河竹黙阿弥(id:216186), PANYNJ(id:38638), Tak1701d(id:109054), Uraios(id:72687), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_49ef69f87d5c6eef0a73b7345bf3debd
+      translationID: tr_6972841bcba294701f9f687ec4217baa
 - sentence: "失業問題もさることながら、環境問題も大切だ。"
   translations:
     en: "Although the unemployment problem can't be ignored, the environment problem is also very important."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1482
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 当初はロシア帝国に留学する予定であった。
+  translations:
+    en: His original plan was to study in the Russian Empire.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03726
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=814180
+      publishedText: 当初はロシア帝国に留学する予定であった。
+      publishedTextSHA256: a793231badbde7ee45e944af53321fccdbb54d11c4d9dbffb6bd7c0e205edfea
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: His original plan was to study in the Russian Empire.
+      publishedTextSHA256: a45367efb04096ee1d5aa36cd4ccb7d910d4424ca3b447bc5ca5e638935a0dc1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03726.xml
+      sha256: 63ceb812d6c576cdfe9247b42c60c9285143f3e4958294909afec974e3b02a16
+      title: 平田東助
+      pageID: '814180'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_2332
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), たんじゅんそぼく(id:61057), 水野白楓(id:22811), Complex01(id:10454), Memosa(id:131221), 彩華1226(id:64711), 杉山真大(id:2297), Kurz(id:1601), Carkuni(id:79281), BBG(id:124711), Prism11 VYB05736(id:171949), 江戸ラー(id:30154), Point136(id:211299), トホホ川(id:50502), Maqon t(id:121841), Mulmulmulmul(id:208510), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=814180&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), たんじゅんそぼく(id:61057), 水野白楓(id:22811), Complex01(id:10454), Memosa(id:131221), 彩華1226(id:64711), 杉山真大(id:2297), Kurz(id:1601), Carkuni(id:79281), BBG(id:124711), Prism11 VYB05736(id:171949), 江戸ラー(id:30154), Point136(id:211299), トホホ川(id:50502), Maqon t(id:121841), Mulmulmulmul(id:208510), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2da926bd77945cf0ad10168a8559fc42
+      translationID: tr_ac981f2a79df1b97606cb8751af1b76e
 - sentence: "会議は東京で開かれる予定です。"
   translations:
     en: "The conference is to be held in Tokyo."

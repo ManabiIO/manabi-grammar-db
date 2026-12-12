@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.247
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 679年頃に甥である草壁皇子と結婚、草壁皇子は即位する事無く早世した。
+  translations:
+    en: Around 679, she got married to her nephew, Kusakabe no miko, but he died young before enthronement.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00512
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=86715
+      publishedText: 679年頃に甥である草壁皇子と結婚、草壁皇子は即位する事無く早世した。
+      publishedTextSHA256: 98e1f07c56de33237a59ac1e33fa5788ec8512e671fdb7a66962fd890c471c81
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Around 679, she got married to her nephew, Kusakabe no miko, but he died young before enthronement.
+      publishedTextSHA256: 8ddf4ba2a2b651f6481b94319f40e79dec8dae1c12473e3c5c8c55e9f97c2a04
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00512.xml
+      sha256: 810d7eaf05cfc9dec19fc61af7544afeb0c0c605eeff2b495e3b3cd1a73dd985
+      title: 元明天皇
+      pageID: '86715'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_6436
+      copyright: copyright (c) 2010 Higashi(id:8842), Izayohi(id:13095), 講師(id:71860), 霧木諒二(id:9795), Nnh(id:474), China(id:10362), 松茸(id:27535), Cprobot(id:97843), Eskimbot(id:29676), TXiKiBoT(id:107492), Sh(id:2707), Kyhm(id:273668), 行動で挽回するしかない(id:31799), Zwobot(id:23873), MDR-SK(id:192066), Masyu(id:31065), Murasagi(id:79122), Thijs!bot(id:69644), VolkovBot(id:105371), Nidarin(id:6420), SuisuiBot(id:10165), YurikBot(id:18605), 代言人(id:33675), 名無し(id:7386), Gbr3(id:6539), 平惣衛門(id:99387), こぶまき(id:38278), Yas(id:739), Yuki80(id:163805), Louperibot(id:128971), Jade0416(id:104181), LERK(id:4460), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=86715&action=history
+    attribution: 'copyright (c) 2010 Higashi(id:8842), Izayohi(id:13095), 講師(id:71860), 霧木諒二(id:9795), Nnh(id:474), China(id:10362), 松茸(id:27535), Cprobot(id:97843), Eskimbot(id:29676), TXiKiBoT(id:107492), Sh(id:2707), Kyhm(id:273668), 行動で挽回するしかない(id:31799), Zwobot(id:23873), MDR-SK(id:192066), Masyu(id:31065), Murasagi(id:79122), Thijs!bot(id:69644), VolkovBot(id:105371), Nidarin(id:6420), SuisuiBot(id:10165), YurikBot(id:18605), 代言人(id:33675), 名無し(id:7386), Gbr3(id:6539), 平惣衛門(id:99387), こぶまき(id:38278), Yas(id:739), Yuki80(id:163805), Louperibot(id:128971), Jade0416(id:104181), LERK(id:4460), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_003444463a7dd14bfe6c918fb581661c
+      translationID: tr_8c2275ccd6f0f5cb26ee86f0beae9487
 - sentence: "彼は彼女に気づくことなく走り過ぎた。"
   translations:
     en: "He ran past without noticing her."

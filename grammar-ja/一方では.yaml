@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.419
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: しかし一方では家光が単に外国嫌いだったとする説もある。
+  translations:
+    en: On the other hand, there is another theory that Iemitsu simply disliked foreigners.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02446
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '108'
+      url: https://ja.wikipedia.org/w/index.php?curid=11182
+      publishedText: しかし一方では家光が単に外国嫌いだったとする説もある。
+      publishedTextSHA256: 1482b75b5bad3bedcc717ba165a6e3f0364817e7a39773a9de4c185d31f8b929
+    translation:
+      language: en
+      sentenceID: '108'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: On the other hand, there is another theory that Iemitsu simply disliked foreigners.
+      publishedTextSHA256: 77061f775f2f39097d38b4f780aafe1f90d6f39bcf5754883eb59d20592d34ab
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02446.xml
+      sha256: 62ff868157e5f5911e0928209d6e43a1095128d6fc232e8985cc210f1a37ff91
+      title: 徳川家光
+      pageID: '11182'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HS_6540
+      copyright: copyright (c) 2010 いいすく(id:136753), AlleborgoBot(id:119729), Sat666(id:127263), Nnh(id:474), DragonBot(id:161936), Cprobot(id:97843), Ideal(id:236), PATMAN(id:145791), Lupinoid(id:68), Ho13(id:33287), ブレイズマン(id:183852), Big-KANA(id:195421), Alex K(id:86829), Gombe(id:27), でここ(id:9565), るがこむ(id:181), PeachLover(id:56909), ひげもじゃ(id:115057), らりた(id:1327), 赤井彗星(id:18381), Dr jimmy(id:111486), PPP(id:22924), A-Taul(id:41790), 代言人(id:33675), Pion(id:18787), Point136(id:211299), Maakun(id:16735), Kouko0515(id:100370), Kzhr(id:131), もんもん(id:133692), Lemon pie(id:66842), Enter5000(id:90443), ロリ(id:613), MystBot(id:224584), Carbuncle(id:346), 松茸(id:27535), YODAFON(id:161109), Sorrysorry(id:102591), Kagetudo(id:163875), MDR-SK(id:192066), SilvonenBot(id:190970), Chlewbot(id:33904), Homer(id:12084), Suisui(id:69), Pininfarina2003jp(id:161339), Jade0416(id:104181), 小太刀(id:18154), BOTarate(id:185620), ドルチェット(id:46458), 花蝶風月雪月花警部(id:163674), Reggaeman(id:6214), Kstigarbha(id:13376), Nico165(id:169846), Rai koku(id:1661), 武蔵野武蔵(id:7343), Robert De Smith(id:28533), Hhst(id:13720), Kurz(id:1601), Azusayumi7(id:21082), 玄史生(id:43670), マイコン坊主(id:338), Chobot(id:20846), Loveless(id:129239), 寂華(id:83725), こぶまき(id:38278), 竹麦魚(id:11012), YOUJI(id:172173), LERK(id:4460), Izayohi(id:13095), 三浦大輔(id:93377), Ginette(id:19507), 黒砂糖(id:38164), Tomokazu(id:311), Vina-iwbot(id:56449), Yonoemon(id:55450), Kyube(id:9866), Gamy-Gamy-Gamy(id:287400), Kangoshiyouichi(id:100531), PrimeN(id:102297), Safkan(id:423), 中二病の端くれ(id:137185), Louperibot(id:128971), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=11182&action=history
+    attribution: 'copyright (c) 2010 いいすく(id:136753), AlleborgoBot(id:119729), Sat666(id:127263), Nnh(id:474), DragonBot(id:161936), Cprobot(id:97843), Ideal(id:236), PATMAN(id:145791), Lupinoid(id:68), Ho13(id:33287), ブレイズマン(id:183852), Big-KANA(id:195421), Alex K(id:86829), Gombe(id:27), でここ(id:9565), るがこむ(id:181), PeachLover(id:56909), ひげもじゃ(id:115057), らりた(id:1327), 赤井彗星(id:18381), Dr jimmy(id:111486), PPP(id:22924), A-Taul(id:41790), 代言人(id:33675), Pion(id:18787), Point136(id:211299), Maakun(id:16735), Kouko0515(id:100370), Kzhr(id:131), もんもん(id:133692), Lemon pie(id:66842), Enter5000(id:90443), ロリ(id:613), MystBot(id:224584), Carbuncle(id:346), 松茸(id:27535), YODAFON(id:161109), Sorrysorry(id:102591), Kagetudo(id:163875), MDR-SK(id:192066), SilvonenBot(id:190970), Chlewbot(id:33904), Homer(id:12084), Suisui(id:69), Pininfarina2003jp(id:161339), Jade0416(id:104181), 小太刀(id:18154), BOTarate(id:185620), ドルチェット(id:46458), 花蝶風月雪月花警部(id:163674), Reggaeman(id:6214), Kstigarbha(id:13376), Nico165(id:169846), Rai koku(id:1661), 武蔵野武蔵(id:7343), Robert De Smith(id:28533), Hhst(id:13720), Kurz(id:1601), Azusayumi7(id:21082), 玄史生(id:43670), マイコン坊主(id:338), Chobot(id:20846), Loveless(id:129239), 寂華(id:83725), こぶまき(id:38278), 竹麦魚(id:11012), YOUJI(id:172173), LERK(id:4460), Izayohi(id:13095), 三浦大輔(id:93377), Ginette(id:19507), 黒砂糖(id:38164), Tomokazu(id:311), Vina-iwbot(id:56449), Yonoemon(id:55450), Kyube(id:9866), Gamy-Gamy-Gamy(id:287400), Kangoshiyouichi(id:100531), PrimeN(id:102297), Safkan(id:423), 中二病の端くれ(id:137185), Louperibot(id:128971), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8298189e4dfeb815f5d4ccaf957fe2f2
+      translationID: tr_c6c3d240f4545c80088f799a9a9844ec
 - sentence: "またその一方ではその経験から学んだものも大きかった。"
   translations:
     en: "On the other hand we learned a great deal from the experience."

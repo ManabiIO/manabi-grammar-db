@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.944
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: お好み焼きのソースに味噌を入れるのは、さすが名古屋と驚く人が多い。
+  translations:
+    en: Many people are impressed that miso is put in the okonomiyaki sauce as may be expected in Nagoya.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00282
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '333'
+      url: https://ja.wikipedia.org/w/index.php?curid=14576
+      publishedText: お好み焼きのソースに味噌を入れるのは、さすが名古屋と驚く人が多い。
+      publishedTextSHA256: 2537812485c21a425e27a3ee6c81e98742bbd34467edc5f9c11d8626cdc0da5f
+    translation:
+      language: en
+      sentenceID: '333'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Many people are impressed that miso is put in the okonomiyaki sauce as may be expected in Nagoya.
+      publishedTextSHA256: f09360f4375e276887e4975bc7ba517ad278d25f5efc96efb6f7372f8114d6b5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00282.xml
+      sha256: 05c70034e9afa928d59ac936f71a9c17c5647e47021840ac95f9c25b67af4ab2
+      title: お好み焼き
+      pageID: '14576'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_5965
+      copyright: copyright (c) 2010 Avanzare(id:34657), Fuji-77(id:22233), Konamonodaisuki(id:191003), Akanemoto(id:32110), Ypacaraí(id:11031), Nnh(id:474), Suutaroka(id:174573), Hhaithait(id:37092), Ojigiri(id:329), Tbsmcd(id:164049), Jjok(id:55405), パクチー(id:30731), Tigers boy(id:15761), Halfd(id:145364), T-nissie(id:58226), -tomo-(id:30606), Ygn kamiya(id:627), Dabofish(id:239582), Nyanya(id:55612), Gombe(id:27), Ukyo(id:28757), Aquresia(id:219775), Tomomarusan(id:17060), Opponent(id:720), たぬき(id:27723), Dr jimmy(id:111486), Michey.M(id:906), A-Taul(id:41790), イマリ(id:157949), IwaimBot(id:190695), Iyami(id:124073), EF210(id:252074), Knua(id:66861), Point136(id:211299), Tonync(id:21547), Marzzuo(id:30364), Yas(id:739), ナビ(id:30087), 白糸(id:47025), Nn3(id:268877), V-ＳＳＫ(id:29127), もね～るmoner(id:28477), Kurayamizaka(id:7150), ロリ(id:613), マクガイア(id:33346), Japan Maik(id:254359), 正義の伝道師(id:96471), Seibuabina(id:37532), Komatta(id:52309), Mitti(id:89906), 俵信之(id:282350), Clearclean(id:176915), Himetv(id:21833), ネイ(id:169478), Petty(id:43013), Shimotsuke(id:19741), Otoko2008(id:238382), Neko2(id:21083), 魚包(id:220210), Sakanadaisuki(id:220946), SilvonenBot(id:190970), Miketsukunibito(id:10208), Boca samba(id:137526), 健ちゃん(id:60346), Beagle(id:45036), SuisuiBot(id:10165), 海衛士(id:19229), Muro Bot(id:217619), Alio(id:94400), Kiyokun(id:82330), Sp2006(id:69500), Bakkai(id:7233), Iflwlou(id:19754), Suguri F(id:11127), もぐら(id:44726), S.S.Exp.Hashimoto(id:4001), Roger(id:9883), Knife(id:10235), Mintleaf(id:2216), 寝屋川乱歩(id:136440), ShikiH(id:181574), やきとり(id:126941), 死郎(id:1683), Hiruandon(id:427), Khoriuchi(id:139877), Root253(id:196221), X4852(id:53769), くっちゃめ(id:86793), Loveless(id:129239), Yukisuke(id:267762), Ficbot(id:156903), Namisenjin(id:161447), Gyamgyamgyam(id:195855), Bankokuya(id:91191), Kozawa(id:672), Kentin(id:6768), Washisama(id:9333), M-ogino(id:65364), ととりん(id:31982), 来週もお楽しみに!!(id:65092), しるふぃ(id:11247), クレイトスⅣ世(id:57578), Taisyo(id:6896), Yanahan(id:2437), Arumakan(id:18779), Yamanamann(id:9761), Yuchy(id:32410), SpiceMan(id:23804), T-ohara(id:8145), Vina-iwbot(id:56449), 竃馬(id:102733), 池田賢一郎(id:73847), やんげ(id:149271), WhiteWing(id:135913), Chikara1983(id:59556), Fukashi akitsu(id:14875), 0056(id:22133), 1029man(id:93235), Ete(id:28565), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=14576&action=history
+    attribution: 'copyright (c) 2010 Avanzare(id:34657), Fuji-77(id:22233), Konamonodaisuki(id:191003), Akanemoto(id:32110), Ypacaraí(id:11031), Nnh(id:474), Suutaroka(id:174573), Hhaithait(id:37092), Ojigiri(id:329), Tbsmcd(id:164049), Jjok(id:55405), パクチー(id:30731), Tigers boy(id:15761), Halfd(id:145364), T-nissie(id:58226), -tomo-(id:30606), Ygn kamiya(id:627), Dabofish(id:239582), Nyanya(id:55612), Gombe(id:27), Ukyo(id:28757), Aquresia(id:219775), Tomomarusan(id:17060), Opponent(id:720), たぬき(id:27723), Dr jimmy(id:111486), Michey.M(id:906), A-Taul(id:41790), イマリ(id:157949), IwaimBot(id:190695), Iyami(id:124073), EF210(id:252074), Knua(id:66861), Point136(id:211299), Tonync(id:21547), Marzzuo(id:30364), Yas(id:739), ナビ(id:30087), 白糸(id:47025), Nn3(id:268877), V-ＳＳＫ(id:29127), もね～るmoner(id:28477), Kurayamizaka(id:7150), ロリ(id:613), マクガイア(id:33346), Japan Maik(id:254359), 正義の伝道師(id:96471), Seibuabina(id:37532), Komatta(id:52309), Mitti(id:89906), 俵信之(id:282350), Clearclean(id:176915), Himetv(id:21833), ネイ(id:169478), Petty(id:43013), Shimotsuke(id:19741), Otoko2008(id:238382), Neko2(id:21083), 魚包(id:220210), Sakanadaisuki(id:220946), SilvonenBot(id:190970), Miketsukunibito(id:10208), Boca samba(id:137526), 健ちゃん(id:60346), Beagle(id:45036), SuisuiBot(id:10165), 海衛士(id:19229), Muro Bot(id:217619), Alio(id:94400), Kiyokun(id:82330), Sp2006(id:69500), Bakkai(id:7233), Iflwlou(id:19754), Suguri F(id:11127), もぐら(id:44726), S.S.Exp.Hashimoto(id:4001), Roger(id:9883), Knife(id:10235), Mintleaf(id:2216), 寝屋川乱歩(id:136440), ShikiH(id:181574), やきとり(id:126941), 死郎(id:1683), Hiruandon(id:427), Khoriuchi(id:139877), Root253(id:196221), X4852(id:53769), くっちゃめ(id:86793), Loveless(id:129239), Yukisuke(id:267762), Ficbot(id:156903), Namisenjin(id:161447), Gyamgyamgyam(id:195855), Bankokuya(id:91191), Kozawa(id:672), Kentin(id:6768), Washisama(id:9333), M-ogino(id:65364), ととりん(id:31982), 来週もお楽しみに!!(id:65092), しるふぃ(id:11247), クレイトスⅣ世(id:57578), Taisyo(id:6896), Yanahan(id:2437), Arumakan(id:18779), Yamanamann(id:9761), Yuchy(id:32410), SpiceMan(id:23804), T-ohara(id:8145), Vina-iwbot(id:56449), 竃馬(id:102733), 池田賢一郎(id:73847), やんげ(id:149271), WhiteWing(id:135913), Chikara1983(id:59556), Fukashi akitsu(id:14875), 0056(id:22133), 1029man(id:93235), Ete(id:28565), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6ad5df522016110b2da57a50326a76d7
+      translationID: tr_ff699a2a4a3fd4c9f46f40d747b55570
 - sentence: "さすが、彼は期待を裏切らないね。"
   translations:
     en: "That's just what one would expect of him."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.696
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: 娘時代はおっとりとして恥ずかしがり屋であった。
+  translations:
+    en: As a young girl, she was placid and shy.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00473
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=352195
+      publishedText: 娘時代はおっとりとして恥ずかしがり屋であった。
+      publishedTextSHA256: e847cbc3936b92ad956e2fa35df6b5f6b75bdc5e31ab02ad3ca318c801db7c00
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As a young girl, she was placid and shy.
+      publishedTextSHA256: 2f29349d8680dc52aaf58be671e509def545a39a1b9c5e89968f90b0109e2581
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00473.xml
+      sha256: cd3aeaf8a005a45866f8e08b4b9f6db5f7dd00041df5377ba7f0bf2ef98673cc
+      title: 雲居の雁
+      pageID: '352195'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), Phoque(id:130788), Ons(id:21830), Shikai shaw(id:14306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=352195&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), Phoque(id:130788), Ons(id:21830), Shikai shaw(id:14306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d60b296a0bad758d644b40993902dbc5
+      translationID: tr_aa212f7787e17d7b320e9574a25eca18
 - sentence: "あの子は少々恥ずかしがり屋でしてね。"
   translations:
     en: "She's a bit shy."

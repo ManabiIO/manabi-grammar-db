@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1355
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 診療所も兼ねていた。
+  translations:
+    en: It also served as a clinic.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#scl00041
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '2'
+      url: https://ja.wikipedia.org/w/index.php?curid=527091
+      publishedText: 診療所も兼ねていた。
+      publishedTextSHA256: d4d1659688e8811040b1650c51e8123ebfd4cd8dc904cae472b531e71d6c4563
+    translation:
+      language: en
+      sentenceID: '2'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It also served as a clinic.
+      publishedTextSHA256: 959da18b53449882f675d961790889518030df7100f27cf9f2e6be6048a7008f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SCL/SCL00041.xml
+      sha256: 8178764c760af5a60752bdd51c275a2d80e140f7ee45fce9f2c2e38b65280eca
+      title: 鳴滝塾
+      pageID: '527091'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 ERGA(id:144575), Huugo(id:61491), Straysheep(id:42448), Nnh(id:474), 江口磐世☆(id:168037), КОЛЯ(id:59429), Sonic883(id:36201), 663highland(id:18755), 江戸ラー(id:30154), 黒砂糖(id:38164), Ffokoob(id:259570), Tatsujin28(id:9300), Atsasebo(id:95407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=527091&action=history
+    attribution: 'copyright (c) 2010 ERGA(id:144575), Huugo(id:61491), Straysheep(id:42448), Nnh(id:474), 江口磐世☆(id:168037), КОЛЯ(id:59429), Sonic883(id:36201), 663highland(id:18755), 江戸ラー(id:30154), 黒砂糖(id:38164), Ffokoob(id:259570), Tatsujin28(id:9300), Atsasebo(id:95407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c76d3874cbcadf24c7427ad6c18cb7ac
+      translationID: tr_7feeb5910871708a4a26a3d86811846c
 - sentence: "今日は、ばーさんのお使いを兼ねて街で買い物。"
   translations:
     en: "Today I'm shopping in town as well as running an errand for my grandmother."
