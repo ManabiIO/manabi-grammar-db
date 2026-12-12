@@ -124,6 +124,76 @@ class JGramHistoryTests(unittest.TestCase):
         self.assertEqual(target["targetCaptureKey"], key)
         self.assertEqual(target["targetBinding"], binding)
 
+    def rename_fixture(self):
+        self.db.executescript("""
+            ALTER TABLE entries ADD COLUMN title;
+            ALTER TABLE entries ADD COLUMN meaning;
+            ALTER TABLE archive_entries ADD COLUMN meaning;
+            CREATE TABLE archive_examples (entry_key, source_id, japanese);
+            CREATE TABLE examples (entry_id, source_id, japanese);
+            UPDATE entries SET romanized_label='changed', title='one', meaning='first' WHERE id=10;
+            UPDATE archive_entries SET meaning='first';
+            UPDATE archive_relationships SET target_label='one' WHERE position=2;
+        """)
+        return {"reviewedAt": "2026-12-12", "captures": {
+            self.a: {"entryID": 10, "currentLabel": "changed", "via": "title-and-meaning"}}}
+
+    def with_renames(self, review):
+        return historical_entries(self.db, current_index(self.db, self.entries), {}, renames=review)
+
+    def test_only_reviewed_captures_and_their_incoming_links_gain_bindings(self):
+        review = self.rename_fixture()
+        self.assertIsNone(self.project()[1]["currentBinding"])
+        group, one = self.with_renames(review)
+        self.assertNotIn("bindingEvidence", group)
+        self.assertEqual(one["bindingEvidence"], {"via": "title-and-meaning", "reviewedAt": "2026-12-12"})
+        self.assertEqual(one["currentBinding"], self.entries[10])
+        self.assertEqual(one["relationships"][1]["targetBinding"], self.entries[10])
+        self.assertEqual(one["label"], "one")
+        for field, value in [("title", "other"), ("meaning", "other")]:
+            self.db.execute(f"UPDATE entries SET {field}=? WHERE id=10", (value,))
+            with self.assertRaisesRegex(ValueError, "evidence mismatch"):
+                self.with_renames(review)
+            self.db.execute("UPDATE entries SET title='one', meaning='first' WHERE id=10")
+        for value in ["", "　", "bad\ufffd"]:
+            self.db.execute("UPDATE entries SET meaning=?", (value,))
+            self.db.execute("UPDATE archive_entries SET meaning=?", (value,))
+            with self.assertRaisesRegex(ValueError, "evidence mismatch"):
+                self.with_renames(review)
+
+    def test_rejects_stale_or_reassigned_rename_reviews(self):
+        review = self.rename_fixture()
+        record = review["captures"][self.a]
+        for invalid in [dict(entryID=20), dict(currentLabel="two"), dict(currentLabel="missing"), dict(via="id")]:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.with_renames(dict(review, captures={self.a: dict(record, **invalid)}))
+        with self.assertRaisesRegex(ValueError, "Missing historical"):
+            self.with_renames(dict(review, captures={"c" * 64: record}))
+        self.db.execute("UPDATE entries SET romanized_label='one' WHERE id=10")
+        with self.assertRaisesRegex(ValueError, "Unexpected historical"):
+            self.with_renames(review)
+
+    def test_shared_example_requires_one_matching_id_and_intact_text_in_both_entries(self):
+        review = self.rename_fixture()
+        review["captures"][self.a].update(via="shared-example", exampleID=7)
+        self.db.execute("INSERT INTO archive_examples VALUES (?,7,'甲　乙')", (self.a,))
+        self.db.execute("INSERT INTO examples VALUES (10,7,'甲乙')")
+        one = self.with_renames(review)[1]
+        self.assertEqual(one["bindingEvidence"]["exampleID"], 7)
+        self.assertNotIn("甲", json.dumps(one, ensure_ascii=False))
+        for sql in ["UPDATE examples SET source_id=8", "UPDATE examples SET entry_id=20",
+                    "UPDATE examples SET japanese='乙甲'", "UPDATE archive_examples SET entry_key='other'",
+                    "INSERT INTO examples SELECT * FROM examples",
+                    "UPDATE examples SET japanese='�'; UPDATE archive_examples SET japanese='�'"]:
+            with self.subTest(sql=sql):
+                self.db.execute("SAVEPOINT original")
+                for statement in sql.split(";"):
+                    self.db.execute(statement)
+                with self.assertRaisesRegex(ValueError, "evidence mismatch"):
+                    self.with_renames(review)
+                self.db.execute("ROLLBACK TO original")
+                self.db.execute("RELEASE original")
+
     def test_shared_label_does_not_invent_a_destination(self):
         self.insert_capture("d" * 64, 40, "group A", "http://jgram.org/pages/viewOne.php?tagE=group+A",
                             page_entry_position=1)

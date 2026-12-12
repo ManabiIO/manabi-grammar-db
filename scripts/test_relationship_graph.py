@@ -164,6 +164,14 @@ class RelationshipGraphTests(unittest.TestCase):
         self.assertEqual(lookup(graph, "a", "archived-related")["outgoing"]["withoutNeighbor"],
                          ["jgram-wayback:one/archived-related/1"])
 
+    def test_rename_evidence_travels_with_archived_references(self):
+        history = self.history()
+        proof = {"via": "shared-example", "exampleID": 7, "reviewedAt": "2026-12-12"}
+        history["captures"][1]["bindingEvidence"] = proof
+        view = lookup(self.graph(history), "a", "archived-related")
+        self.assertEqual(view["references"]["jgram-wayback:two"]["bindingEvidence"], proof)
+        self.assertNotIn("bindingEvidence", view["references"]["jgram-wayback:one"])
+
     def test_discussion_links_preserve_comment_positions_and_do_not_replace_notes(self):
         with self.assertRaisesRegex(ValueError, "requires --jgram-archive"):
             build_graph(None, include_comment_links=True)

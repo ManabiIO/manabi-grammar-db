@@ -1,6 +1,7 @@
 """Build a separate catalog of JGram captures, selected notes and annotated links."""
 import argparse
 from collections import defaultdict
+import hashlib
 import json
 import re
 import sqlite3
@@ -163,7 +164,42 @@ def observation(record, identifier, label, url, replay, stamp):
             "sourceSectionsComplete": not omitted, "omittedSections": omitted}
 
 
-def historical_entries(archive, current, selected, *, include_comment_links=False):
+RENAMES_SHA256 = "5c00f4fd6663407418eb2683bb4ac36238a47733457f5edc045af5a6ffb046cf"
+
+
+def reviewed_rename(archive, current, key, identifier, review):
+    """Require corroboration for a pinned old label. Numeric IDs have been reused."""
+    target = current.get(review["currentLabel"])
+    if not target or target["entryID"] != identifier or review["entryID"] != identifier:
+        raise ValueError(f"Historical rename ID mismatch: {key}")
+    via = review["via"]
+    evidence = {"via": via}
+    if via == "title-and-meaning":
+        fields = archive.execute(
+            "SELECT a.title, a.meaning FROM archive_entries a JOIN entries e ON e.id=a.source_id "
+            "WHERE a.key=? AND e.id=? AND a.title=e.title AND a.meaning=e.meaning", (key, identifier)
+        ).fetchone()
+        valid = fields and all(s.strip() and not damaged(s) for s in fields)
+    elif via == "shared-example":
+        # Compare the two records within this release. No sentence text is exported.
+        evidence["exampleID"] = review["exampleID"]
+        pairs = archive.execute(
+            "SELECT a.japanese, e.japanese FROM archive_examples a JOIN examples e ON e.source_id=a.source_id "
+            "WHERE a.entry_key=? AND e.entry_id=? AND a.source_id=?", (key, identifier, review["exampleID"])
+        ).fetchall()
+        valid = False
+        if len(pairs) == 1:
+            old, new = ("".join((s or "").split()) for s in pairs[0])
+            valid = old and old == new and not damaged(old)
+    else:
+        raise ValueError(f"Unknown historical rename evidence: {key}")
+    if not valid:
+        raise ValueError(f"Historical rename evidence mismatch: {key}")
+    return target, evidence
+
+
+def historical_entries(archive, current, selected, *, include_comment_links=False, renames=None):
+    pending = dict(renames["captures"]) if renames else {}
     captures = {}
     by_label = defaultdict(list)
     positions = set()
@@ -192,12 +228,22 @@ def historical_entries(archive, current, selected, *, include_comment_links=Fals
             if position == 0:
                 raise ValueError(f"JGram capture ID disagrees with current label: {label}")
             match = None
+        evidence = None
+        if key in pending:
+            if match or position:
+                raise ValueError(f"Unexpected historical rename: {key}")
+            match, evidence = reviewed_rename(archive, current, key, identifier, pending.pop(key))
         captures[key] = {
             "captureKey": key, "sourceEntryID": identifier, "label": label, "title": title, "category": category,
             "sourceURL": url, "archiveURL": replay, "archiveTimestamp": stamp, "credits": credit, **details,
             "currentBinding": match, "notes": [], "relationships": [], "noteLinks": [],
             "omittedNoteLinkCount": 0, "damagedTitle": damaged(title), "damagedLabel": damaged(label),
         }
+
+        if evidence:
+            captures[key]["bindingEvidence"] = {**evidence, "reviewedAt": renames["reviewedAt"]}
+    if pending:
+        raise ValueError(f"Missing historical rename captures: {sorted(pending)}")
 
     def destination(item, target):
         keys = by_label.get((item["collection"], target), ())
@@ -297,13 +343,20 @@ def build_history(path, root=ROOT, *, include_comment_links=False):
             modifications=(
                 "Selected JGram captures, whole notes, page destinations and declared relationships. "
                 "Excluded damaged annotations and unreadable destinations. Preserved source omission markers. "
-                "Added reviewed links into the current catalog. Capture dates identify archived copies. "
+                "Linked reviewed old labels to current entries using shared records. Capture dates identify archived copies. "
                 "Keep the original source, replay links and displayed credits."
             ),
         )
         bindings = exact_rule_bindings(registry, collect_rows(root, registry=registry), references)
         index = current_index(archive, catalog_entries(archive, references, bindings))
-        captures = historical_entries(archive, index, NOTES, include_comment_links=include_comment_links)
+        raw = (root / "references/jgram-renames.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != RENAMES_SHA256:
+            raise ValueError("Historical JGram rename review SHA-256 mismatch")
+        renames = json.loads(raw)
+        if renames["sourceID"] != header["id"] or renames["archiveSHA256"] != source["release"]["assets"]["grammar.sqlite"]:
+            raise ValueError("Wrong historical JGram rename release")
+        captures = historical_entries(archive, index, NOTES, include_comment_links=include_comment_links,
+                                      renames=renames)
         if include_comment_links:
             header["modifications"] += (
                 " Included credited links to other pages in contributor comments. Omitted comment bodies,"

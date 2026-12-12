@@ -1,0 +1,329 @@
+{
+  "sourceID": "jgram-wayback",
+  "archiveSHA256": "9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190",
+  "reviewedAt": "2026-12-12",
+  "captures": {
+    "d1cf8277d6725f1f14761b66bc3e5b1d913fff1ace961a5dd411a82b4d57cbc7": {
+      "entryID": 376,
+      "currentLabel": "sae-ba",
+      "via": "shared-example",
+      "exampleID": 361
+    },
+    "fb5c420d68e0edaeea1ddd81da502f1d92ef7aae647a71497fb5c28866a91a9e": {
+      "entryID": 382,
+      "currentLabel": "kigatsuita",
+      "via": "shared-example",
+      "exampleID": 3120
+    },
+    "d46c305cf8affc958e43592dd6c17fe84cbb38b454773bc3f2237f3f95644866": {
+      "entryID": 414,
+      "currentLabel": "nikaketeha, nikaketemo",
+      "via": "shared-example",
+      "exampleID": 612
+    },
+    "569d1c60a87910958cebcf9c21760c824be0ac5769a2e636d58f454841bf6efa": {
+      "entryID": 556,
+      "currentLabel": "ga suru",
+      "via": "title-and-meaning"
+    },
+    "d80734eea8cd9b89c35eb17d64af4ce7b9f4a4c91c98902913f969c922f94a60": {
+      "entryID": 589,
+      "currentLabel": "~tokoro (da)",
+      "via": "shared-example",
+      "exampleID": 644
+    },
+    "3c425996d302584ca81975114a6e38aed4dee3b15f9d00f78adae1593eaf0aef": {
+      "entryID": 724,
+      "currentLabel": "keredomo",
+      "via": "title-and-meaning"
+    },
+    "30efdfb52ff67f80dab7cb89dcfe0eec8412966cfe58324993674b4616d6bd11": {
+      "entryID": 778,
+      "currentLabel": "he",
+      "via": "title-and-meaning"
+    },
+    "5ae55d76727fe71b862eede210336880b08fa71d7ccb970f2b3c82cae4313165": {
+      "entryID": 800,
+      "currentLabel": "tsuzukeru",
+      "via": "shared-example",
+      "exampleID": 925
+    },
+    "1b7ad65295aa45be229f2f15986c30830231c3565d60dd3432578fc551b7664b": {
+      "entryID": 868,
+      "currentLabel": "tokoro de",
+      "via": "title-and-meaning"
+    },
+    "d8710f019dd0ef263e9a950dd71b47415c6132ca3e863beb62157f54843947e9": {
+      "entryID": 977,
+      "currentLabel": "ba~hodo",
+      "via": "shared-example",
+      "exampleID": 232
+    },
+    "88453834b39ab9b748d88851d7d70ffe8348184ba4bbe8b6f5c898248f9feb22": {
+      "entryID": 1100,
+      "currentLabel": "tari suru form",
+      "via": "shared-example",
+      "exampleID": 3035
+    },
+    "922ddf9cb45879c292d8ee8402c0b66e2ab3bb04372ec1661494ce1b343b7b19": {
+      "entryID": 1110,
+      "currentLabel": "womonotomosezuni",
+      "via": "shared-example",
+      "exampleID": 3042
+    },
+    "3d2a4d09a3f7dd148feb7721d6c8ab3bb0c4fafa3efcb8b059565f87cd2586ae": {
+      "entryID": 1172,
+      "currentLabel": "zu, zuni",
+      "via": "title-and-meaning"
+    },
+    "83333948bf1563339cd4bb11d2b679260dc6b2db63a1224eb0b9f7db308c2ef8": {
+      "entryID": 1235,
+      "currentLabel": "nishiro,niseyo,nishitemo",
+      "via": "shared-example",
+      "exampleID": 351
+    },
+    "e944d1b7a4d3c5dfd1cbda7eb1472b2812bc8650a15b3bf7753f8f0f7429ef93": {
+      "entryID": 1241,
+      "currentLabel": "gasaigo",
+      "via": "shared-example",
+      "exampleID": 3309
+    },
+    "7062f3b64753f86b6c0507d84eac54254d85d2a38653c896024c9a3bb12e2579": {
+      "entryID": 1247,
+      "currentLabel": "dani",
+      "via": "title-and-meaning"
+    },
+    "8e5202705183bd3a20a29e224499b0f77a8273ee33cd93cca71043c57ad4bdfc": {
+      "entryID": 1276,
+      "currentLabel": "kke",
+      "via": "shared-example",
+      "exampleID": 672
+    },
+    "b74667f2069cafd3f79631f1142535191a6975e1d30e0f97e579ca3a42003233": {
+      "entryID": 1289,
+      "currentLabel": "nishiteha",
+      "via": "title-and-meaning"
+    },
+    "fc4ac4ad6fb5ec3d50ff6b35d6fdad6d10c87dd984a98f05229810d39a5abb91": {
+      "entryID": 1323,
+      "currentLabel": "ni ataranai",
+      "via": "shared-example",
+      "exampleID": 4045
+    },
+    "eea067a8a440f116f54a7a1711acf88ba90c3c78af210a045273ef36601f9406": {
+      "entryID": 1330,
+      "currentLabel": "nitaenai1",
+      "via": "title-and-meaning"
+    },
+    "345d590eedee5f8a3b467d5428af6cd182ed400a75746b62830a3ee7ef056a30": {
+      "entryID": 1341,
+      "currentLabel": "hitori-dakedenaku,hitori-nominarazu",
+      "via": "shared-example",
+      "exampleID": 5317
+    },
+    "132d27fa5b45d45df16a31dfed984e5292afc6b6a3c34d9b7176fc3e04331f63": {
+      "entryID": 1358,
+      "currentLabel": "wo kinjienai",
+      "via": "shared-example",
+      "exampleID": 4337
+    },
+    "9a2efa5860b15cd653c370b5fdfa6210f3b76f4a63b0508fd201edfa325cf93c": {
+      "entryID": 1371,
+      "currentLabel": "niizon, niison",
+      "via": "title-and-meaning"
+    },
+    "2470e035efad73c0cc11d24fe11b7070d69d237e9532b159dfa6e19cf6726bdd": {
+      "entryID": 1386,
+      "currentLabel": "jamasuru",
+      "via": "shared-example",
+      "exampleID": 6526
+    },
+    "59d56821fc962e0c262e504c25f333d4c2282390df99f5e671bde150d69287f4": {
+      "entryID": 1386,
+      "currentLabel": "jamasuru",
+      "via": "shared-example",
+      "exampleID": 6526
+    },
+    "fbb936b67c86390c0ff3d8a3bafd46de564680dfa6f0607994b64c05084c6d68": {
+      "entryID": 1488,
+      "currentLabel": "sorega",
+      "via": "shared-example",
+      "exampleID": 5041
+    },
+    "352d1d8b06225728d36957b2a2cc819d599e284a47a665c83121c80ee7ceb9d9": {
+      "entryID": 1491,
+      "currentLabel": "wo oite",
+      "via": "shared-example",
+      "exampleID": 5119
+    },
+    "8dfc835a490235eb36f9c48e85dc0b7f006223c8e428d22f19cff5d67565f026": {
+      "entryID": 1491,
+      "currentLabel": "wo oite",
+      "via": "shared-example",
+      "exampleID": 5119
+    },
+    "fedda54211e9986c624fdfdf6226f0f2c14267910ff6ddf6e355525c841ea6f1": {
+      "entryID": 1496,
+      "currentLabel": "tomonaku;tomonashini",
+      "via": "shared-example",
+      "exampleID": 5177
+    },
+    "459e33285f8d409136d3f1246ceda0394da659462cd52e473334d51797a3f64f": {
+      "entryID": 1502,
+      "currentLabel": "bakari",
+      "via": "shared-example",
+      "exampleID": 5333
+    },
+    "816324c814b4a93a536b07ef8c1838f763fd2f8924fb49b074c45325706c6516": {
+      "entryID": 1504,
+      "currentLabel": "youninaru",
+      "via": "shared-example",
+      "exampleID": 5397
+    },
+    "5a10c07d36e024e5aa8ad50b41f3cd0e45aef579e7e5f27bb2e957d2d99d0b78": {
+      "entryID": 1511,
+      "currentLabel": "gotoki,gotoku,gotoshi",
+      "via": "shared-example",
+      "exampleID": 5427
+    },
+    "15b61974b2707a7b3d4201385e0f01f4ff5eb1f17c5639d98788ee5add2025cd": {
+      "entryID": 1517,
+      "currentLabel": "naka, ue, shita, etc.",
+      "via": "shared-example",
+      "exampleID": 5902
+    },
+    "22b16bdab9b4328b7cc7c859c2f6faaf3b2e3a4c6e88aecb48c1679e6f009fc3": {
+      "entryID": 1548,
+      "currentLabel": "konasu",
+      "via": "title-and-meaning"
+    },
+    "b3de7360e8cbd2124dce19172a7f56896c0f4ebed425ef6f0011cea13ce57c02": {
+      "entryID": 1555,
+      "currentLabel": "wakeniha ikanai",
+      "via": "shared-example",
+      "exampleID": 5898
+    },
+    "6dfd75704f31b349e88e878566f6c6026cad539ceb1f4e39b046b5e26bd03d66": {
+      "entryID": 1558,
+      "currentLabel": "mashite ~ hazuganai",
+      "via": "title-and-meaning"
+    },
+    "8157e793ed5eed7f31a97fb00eb666946501ae02bee6a212768612868c438692": {
+      "entryID": 1565,
+      "currentLabel": "youtosuru",
+      "via": "shared-example",
+      "exampleID": 6739
+    },
+    "50860a6962bf2428dc9ffb722737486a89b196d972d2acef7523f51c2cfb18b8": {
+      "entryID": 1565,
+      "currentLabel": "youtosuru",
+      "via": "shared-example",
+      "exampleID": 6739
+    },
+    "61869efbad981a87e62db40dfc836c90aa9c643cb6cdd40ccbc189c3eccff9c9": {
+      "entryID": 1591,
+      "currentLabel": "wo/wa nuki ni shite",
+      "via": "shared-example",
+      "exampleID": 6070
+    },
+    "2bc9d3c5251887c9c5aa378c8e6017959a3dff920f99621c9ded66e132e784d5": {
+      "entryID": 1591,
+      "currentLabel": "wo/wa nuki ni shite",
+      "via": "shared-example",
+      "exampleID": 6070
+    },
+    "e762de63c191feab693cd117d4a55c55ba9a24d07adda485dea78321aa3f0f29": {
+      "entryID": 1591,
+      "currentLabel": "wo/wa nuki ni shite",
+      "via": "shared-example",
+      "exampleID": 6070
+    },
+    "63ab780721fddc26e19aa55d1c1765d0cd86ac43442201dda0623e4e6fd1696d": {
+      "entryID": 1593,
+      "currentLabel": "noni-3",
+      "via": "title-and-meaning"
+    },
+    "804ac8bda9a047568833882f313b4195fcfc37bc2ef0721c4965ffeed649a8e9": {
+      "entryID": 1594,
+      "currentLabel": "yara-yara",
+      "via": "shared-example",
+      "exampleID": 6459
+    },
+    "17c2eee1ae5c474d79d30f83208be90e08e46fcb06bef3a51f295a2538e0cbc5": {
+      "entryID": 1624,
+      "currentLabel": "imada",
+      "via": "shared-example",
+      "exampleID": 6487
+    },
+    "35153a1cf0c41d914bcf20e95b47fc2715fb266440f384d60f7bdaf8278d8fee": {
+      "entryID": 1624,
+      "currentLabel": "imada",
+      "via": "shared-example",
+      "exampleID": 6487
+    },
+    "e31b26eede4e88143dd67575e076f193cfa7ff311ae29604c714dd8f804d7d1e": {
+      "entryID": 1627,
+      "currentLabel": "amari-2",
+      "via": "title-and-meaning"
+    },
+    "f826e2af415dba0179bd1d5876aab1d597caaa2ae9ee5aa140ca3da1e36d4cab": {
+      "entryID": 1628,
+      "currentLabel": "nishiro,niseyo,nishitemo-2",
+      "via": "shared-example",
+      "exampleID": 6756
+    },
+    "1df84c25c9ef4d0082b57de0b4c1a86b15eefc58afe265f44fcfdb2763ebf961": {
+      "entryID": 1630,
+      "currentLabel": "amarino ~ ni",
+      "via": "shared-example",
+      "exampleID": 6544
+    },
+    "435e86412a907d963e81eebcb4b175782ba99eef08c6465a141b59dfb4a515e6": {
+      "entryID": 1645,
+      "currentLabel": "yasui",
+      "via": "shared-example",
+      "exampleID": 6601
+    },
+    "145de89359dd6cb81478804ec78642eade3850781856c02321ccac104e30bc7d": {
+      "entryID": 1648,
+      "currentLabel": "totemo ~ nai",
+      "via": "shared-example",
+      "exampleID": 6603
+    },
+    "6c84a1cf11e26f623d6a73b61f08ce872f9bb15f6a14b33986b4a809305215f6": {
+      "entryID": 1652,
+      "currentLabel": "attoiuma",
+      "via": "shared-example",
+      "exampleID": 6663
+    },
+    "d9c2353e84a018cbed52d160b6354824f1665ce32adcdfd8c04005ef92517899": {
+      "entryID": 1656,
+      "currentLabel": "Amari 2",
+      "via": "title-and-meaning"
+    },
+    "ecc095edb00a94e06d38e0653500f779bcf0aa5607ce4a33191ef9fc781acfba": {
+      "entryID": 1693,
+      "currentLabel": "toshitatokorode toshitatte nishitatokorode",
+      "via": "shared-example",
+      "exampleID": 7130
+    },
+    "12dc4c70dc94e0005562afd730b60a9065cbe3b3a6f465c42b14e8cb72bb716a": {
+      "entryID": 1716,
+      "currentLabel": "kata",
+      "via": "shared-example",
+      "exampleID": 7444
+    },
+    "79574b4a225e9b8d787451f9b14ca82bd5163bf69a4a87e3d31ce77678e54cb8": {
+      "entryID": 1728,
+      "currentLabel": "verb stem + dasu/dashita",
+      "via": "shared-example",
+      "exampleID": 7763
+    },
+    "29be9c0a38e628b67702135f01cbde8c5ad5dcb0e29d0c8e4c14bee5fac2ba3c": {
+      "entryID": 1758,
+      "currentLabel": "tekaratoiumono",
+      "via": "shared-example",
+      "exampleID": 8033
+    }
+  }
+}

@@ -105,6 +105,8 @@ def index_graph(rows, links, registry, ninjal, history=None):
                 "archiveURL", "archiveTimestamp", "sourceURL", "credits", "sourceSectionsComplete",
                 "omittedSections", "omittedNoteLinkCount", "damagedTitle", "damagedLabel",
             )}
+            if "bindingEvidence" in item:
+                metadata["bindingEvidence"] = item["bindingEvidence"]
             if "commentLinks" in item:
                 for field in ("omittedCommentLinkCount", "samePageCommentLinkCount"):
                     metadata[field] = item[field]
