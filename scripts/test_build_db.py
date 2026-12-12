@@ -107,6 +107,17 @@ class DatabasePublicationTests(unittest.TestCase):
             build_db.create_database(rows + [("ja", "犬", 1, {"ruleID": "grammar.ja.cat"})])
         self.assertEqual(self.database.read_bytes(), before)
 
+    def test_translation_view_exposes_credit_link_and_provider_license(self):
+        data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [{
+            "sentence": "A", "translations": {"en": "B"}, "sourceUrl": "https://example.org/credits",
+            "provenance": {"provider": "fixture", "license": {"id": "fixture-id", "url": "https://example.org/license"}},
+        }]}
+        build_db.create_database([("ja", "A", 1, data)])
+        with sqlite3.connect(self.database) as connection:
+            self.assertEqual(connection.execute(
+                "SELECT sourceUrl, provider, licenseID, licenseURL FROM grammar_example_translations"
+            ).fetchall(), [("https://example.org/credits", "fixture", "fixture-id", "https://example.org/license")])
+
     def test_multilingual_views_keep_one_grammar_identity_and_separate_actual_locales(self):
         data = {"ruleID": "grammar.ja.synthetic", "ruleVersion": 4,
             "info": {"en": {"Meaning": "Synthetic English explanation"}, "zh-Hant": {"Meaning": "合成說明"}, "ar": {"Meaning": "شرح تجريبي"}},

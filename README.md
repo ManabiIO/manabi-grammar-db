@@ -34,7 +34,7 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for English. The original authorship language of the Japanese article is unknown.
 - [Tatoeba](https://tatoeba.org/) contributors supply directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
 
-The SQLite `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence` and `provenance`. The interchange schema also reserves `human-reviewed` and `ai`. Neither is imported by the current adapters.
+The SQLite `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed` and `ai`. Neither is imported by the current adapters.
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
