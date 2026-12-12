@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.757
 ruleVersion: 11
 examples: []
-exampleSentences:
-- sentence: 本を読みたい。
-  translations:
-    en: I want to read a book.
-- sentence: 旅行に行きたかった。
-  translations:
-    en: I wanted to go on a trip.
-- sentence: 今日は食べたくない。
-  translations:
-    en: I don't feel like eating today.

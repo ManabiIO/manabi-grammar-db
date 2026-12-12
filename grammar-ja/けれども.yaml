@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.724
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 雨が降っていたけれども楽しかった。
-  translations:
-    en: We had fun even though it was raining.
-- sentence: 高いけれども買った。
-  translations:
-    en: It was expensive, but I bought it anyway.
-- sentence: 便利だけれども重い。
-  translations:
-    en: It's handy, but it's heavy.
-- sentence: 知らないけれど聞いてみる。
-  translations:
-    en: I don't know, but I'll ask.
-- sentence: 歩いたけれど疲れない。
-  translations:
-    en: I walked, but I don't feel tired.
-- sentence: 高い。けれども買った。
-  translations:
-    en: It's expensive. But I bought it.

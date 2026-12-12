@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.476
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: 平日はテレビをあまり見ません。
-  translations:
-    en: I don’t watch much TV on weekdays.
-- sentence: この道具はあまり使わない。
-- sentence: その色はあまり好きではない。

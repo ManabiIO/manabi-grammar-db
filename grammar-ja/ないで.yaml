@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1619
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 食べないで歩く。
-  translations:
-    en: I'll go for a walk without eating first.
-- sentence: 休まないで働く。
-  translations:
-    en: I work without taking a break.
-- sentence: 朝食を食べないで学校へ行った。
-  translations:
-    en: I went to school without eating breakfast.
-- sentence: 何も言わないで帰る。
-  translations:
-    en: I'll go home without saying a word.
-- sentence: 食べないでください。
-  translations:
-    en: Please don't eat it.
-- sentence: 食べないでくれ。
-  translations:
-    en: Don't eat it.

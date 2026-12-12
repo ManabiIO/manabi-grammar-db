@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.577
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 本をください。
-  translations:
-    en: Please give me a book.
-- sentence: 窓を開けてください。
-  translations:
-    en: Please open the window.
-- sentence: ここに入らないでください。
-  translations:
-    en: Please don't come in here.

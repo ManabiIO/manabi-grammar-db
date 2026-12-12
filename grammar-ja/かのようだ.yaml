@@ -1,19 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1316
 ruleVersion: 9
 examples: []
-exampleSentences:
-- sentence: すべて知っているかのようだ。
-  translations:
-    en: "It’s as if they know everything."
-- sentence: 雨が降ったかのようだった。
-  translations:
-    en: "It looked as if it had rained."
-- sentence: 生きているかのように動く。
-  translations:
-    en: "It moves as if it were alive."
-- sentence: 知っているかのような顔だ。
-  translations:
-    en: "They look as though they know."
-- sentence: 誰もいないかのようだ。
-  translations:
-    en: "It’s as if no one is there."

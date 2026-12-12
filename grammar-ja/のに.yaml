@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.551
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: 泳ぐのに水着が必要だ。
-  translations:
-    en: You need a swimsuit to go swimming.
-- sentence: 書くのにペンを使う。
-  translations:
-    en: I use a pen to write.
-- sentence: 駅へ行くのに一時間かかる。
-  translations:
-    en: It takes an hour to get to the station.
-- sentence: この作業をするのには道具が必要です。
-  translations:
-    en: You'll need tools to do this job.

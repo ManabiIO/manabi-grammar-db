@@ -4,32 +4,33 @@ examples: []
 alternativeForms:
 - が
 exampleSentences:
-- sentence: 太郎が学校に行く。
+- sentence: "雨が降っている。"
   translations:
-    en: Taro goes to school.
-- sentence: 雨が降っている。
-  translations:
-    en: It is raining.
+    en: "It is raining."
+  translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: '5212'
-      currentOwner: bunbuku
+      sentenceID: "5212"
+      currentOwner: "bunbuku"
       url: https://tatoeba.org/en/sentences/show/5212
-      publishedText: 雨が降っている。
+      publishedText: "雨が降っている。"
       publishedTextSHA256: c35d2f1d1945096c4f53bb444fa7f17006b94ec527c9dadfd48ec3d98e2441f2
     translation:
       language: en
-      sentenceID: '1862'
-      currentOwner: CK
+      sentenceID: "1862"
+      currentOwner: "CK"
       url: https://tatoeba.org/en/sentences/show/1862
-      publishedText: It is raining.
+      publishedText: "It is raining."
       publishedTextSHA256: 686e9dc0157a364f2fffba7c9e7001b8520f49eccdbb6313344de33918fbba3d
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
-- sentence: この箱には赤いボタンが二つ付いている。
-  translations:
-    en: There are two red buttons on this box.
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000000.jsonl"
+      line: 486
+      occurrenceID: sent_24c2410e9f3c23b749e12fb5bcc2cc7b
+      translationID: tr_6e59df47eccd14775a059c62341e1b54

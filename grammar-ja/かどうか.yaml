@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.893
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 彼が来るかどうか分からない。
-  translations:
-    en: I don’t know whether he’ll come.
-- sentence: その料理がおいしいかどうか試す。
-  translations:
-    en: I’ll try the dish to see if it’s good.
-- sentence: 明日が休みかどうか聞く。
-  translations:
-    en: I’ll ask if we have tomorrow off.
-- sentence: 彼が来なかったかどうか調べる。
-  translations:
-    en: I’ll check whether he failed to show up.

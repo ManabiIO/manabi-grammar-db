@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1527
 ruleVersion: 10
 examples: []
-exampleSentences:
-- sentence: まるで分からない。
-- sentence: まるで違う。
-- sentence: 霧が深くて標識がまるで見えない。
-  translations:
-    en: The fog is so thick I can’t see the sign at all.

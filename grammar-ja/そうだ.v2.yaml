@@ -1,37 +1,35 @@
 ruleID: grammar.ja.souda.appearance
 ruleVersion: 7
 examples: []
+variant: 2
 exampleSentences:
-- sentence: 雨が降りそうだ。
+- sentence: "雨が降りそうだ。"
   translations:
-    en: It looks like it will rain.
+    en: "It looks like it's going to rain."
+  translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: '875439'
-      currentOwner: thyc244
+      sentenceID: "875439"
+      currentOwner: "thyc244"
       url: https://tatoeba.org/en/sentences/show/875439
-      publishedText: 雨が降りそうだ。
+      publishedText: "雨が降りそうだ。"
       publishedTextSHA256: 84310f670ad08e5425fe9220eee9f5edae1931429ceba3d343bc96afaeb34aa9
     translation:
       language: en
-      sentenceID: '519332'
-      currentOwner: CM
+      sentenceID: "519332"
+      currentOwner: "CM"
       url: https://tatoeba.org/en/sentences/show/519332
-      publishedText: It looks like it's going to rain.
+      publishedText: "It looks like it's going to rain."
       publishedTextSHA256: c57c42bb172b30755d7f18c3e9a2b80b11becbf667ca094f7e1486e30507942e
-    translationRelation: alternative
+    translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
-- sentence: この料理はおいしそうです。
-  translations:
-    en: This dish looks delicious.
-- sentence: あの猫は元気そうだ。
-  translations:
-    en: That cat looks lively.
-- sentence: この案はよさそうだ。
-  translations:
-    en: This proposal looks good.
-variant: 2
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000304.jsonl"
+      line: 127
+      occurrenceID: sent_722c9e517c071402572064f10a7691c9
+      translationID: tr_1e6bcc0f6a4cb547647ee7187f93b035

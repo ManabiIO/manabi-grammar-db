@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 import sys
-from content import ROOT, parse_markdown_sections, collect_rows
+from content import ROOT, collect_public_rows
 from schema_contract import check_row_schema
 
 
 def main() -> int:
     try:
         check_row_schema()
-        rows = collect_rows(ROOT)
+        collect_public_rows(ROOT)
     except ValueError as error:
         print(f"::error::{error}")
         return 1

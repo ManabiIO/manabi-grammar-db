@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1731
 ruleVersion: 13
 examples: []
-exampleSentences:
-- sentence: 彼は来るのだ。
-  translations:
-    en: He is coming.
-- sentence: 彼は来たんです。
-  translations:
-    en: He did come.
-- sentence: 頭が痛いのです。
-  translations:
-    en: I have a headache, you see.
-- sentence: 学生なのだ。
-  translations:
-    en: You see, I'm a student.
-- sentence: 静かなんです。
-  translations:
-    en: It's quiet here, you see.
-- sentence: 彼は来ないんだ。
-  translations:
-    en: The thing is, he isn't coming.

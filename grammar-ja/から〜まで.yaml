@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.169
 ruleVersion: 6
 examples: []
-exampleSentences:
-- sentence: 東京から京都まで旅をする。
-  translations:
-    en: I'm going to travel from Tokyo to Kyoto.
-- sentence: 駅から美術館まで歩いた。
-  translations:
-    en: I walked from the station to the art museum.
-- sentence: 春から寒い冬まで滞在する。
-  translations:
-    en: I'll stay from spring until the cold months of winter.

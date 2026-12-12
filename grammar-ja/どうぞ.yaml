@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1717
 ruleVersion: 2
 examples: []
-exampleSentences:
-- sentence: 暑いでしょう。どうぞ中で涼んでください。
-  translations:
-    en: You must be hot. Come in and cool off.
-- sentence: さあ、どうぞ。
-- sentence: こちらへどうぞ。
-- sentence: お茶のお代わりもどうぞ。
-  translations:
-    en: Please help yourself to more tea.
-- sentence: どうぞ、ご自由に。
-- sentence: 順番をお譲りします。どうぞお先に。
-  translations:
-    en: You can take my turn. Go right ahead.

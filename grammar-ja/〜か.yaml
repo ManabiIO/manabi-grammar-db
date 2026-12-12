@@ -1,37 +1,3 @@
 ruleID: grammar.ja.source.takoboto.693
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 誰が来たか教えてください。
-  translations:
-    en: Please tell me who came.
-- sentence: 荷物がどの店に届いたか調べます。
-  translations:
-    en: I’ll check which store received the package.
-- sentence: どの本を買うか決めた。
-  translations:
-    en: I’ve decided which book to buy.
-- sentence: 彼が医者かどうか知りません。
-  translations:
-    en: I don’t know whether he’s a doctor.
-- sentence: この料理がおいしいか聞いた。
-  translations:
-    en: I asked if this dish was good.
-- sentence: 次の当番が誰か、掲示板で確認した。
-  translations:
-    en: I checked the noticeboard to see whose turn was next.
-- sentence: 彼が誰か知っています。
-  translations:
-    en: I know who he is.
-- sentence: どこで会うかについて話した。
-  translations:
-    en: We talked about where to meet.
-- sentence: どちらが安いかについて調べた。
-  translations:
-    en: I checked which one was cheaper.
-- sentence: 誰が来なかったかについて調べた。
-  translations:
-    en: I checked who hadn’t come.
-- sentence: 何を食べたいかについて相談した。
-  translations:
-    en: We discussed what we wanted to eat.

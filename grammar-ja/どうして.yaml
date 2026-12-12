@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.694
 ruleVersion: 2
 examples: []
-exampleSentences:
-- sentence: どうしてこの町に引っ越してきたんですか。
-  translations:
-    en: What brought you to this town?
-- sentence: どうして空が青いの。
-- sentence: どうして片方の靴だけ濡れているの？
-  translations:
-    en: Why is only one of your shoes wet?
-- sentence: どうして急に予定を変えたの？
-  translations:
-    en: Why did you change your plans so suddenly?
-- sentence: どうして彼が怒ったのか分からない。
-- sentence: どうしてなのか教えてください。

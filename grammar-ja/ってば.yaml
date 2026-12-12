@@ -1,14 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1516
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 行くってば。
-- sentence: そこはまだペンキが乾いてないってば。
-  translations:
-    en: I’m telling you, the paint there is still wet!
-- sentence: 待ってってば、靴ひもがほどけたの。
-  translations:
-    en: Wait up, I said! My shoelace came undone.
-- sentence: それでいいってば。
-- sentence: 知らないってば。
-- sentence: 本当だってば。

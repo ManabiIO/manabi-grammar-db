@@ -1,25 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1589
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 買わなくちゃ。
-  translations:
-    en: "I’ve got to buy it."
-- sentence: 行かなくちゃ。
-  translations:
-    en: "I’ve got to go."
-- sentence: 食べなくちゃ。
-  translations:
-    en: "I’ve got to eat."
-- sentence: 読まなくちゃ。
-  translations:
-    en: "I’ve got to read it."
-- sentence: しなくちゃ。
-  translations:
-    en: "I’ve got to do it."
-- sentence: 寒くなくちゃ困る。
-  translations:
-    en: "It’ll be a problem if it isn’t cold."
-- sentence: 安くなくちゃ買えない。
-  translations:
-    en: "I can’t buy it unless it’s cheap."

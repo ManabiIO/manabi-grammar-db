@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1645
 ruleVersion: 13
 examples: []
-exampleSentences:
-- sentence: このペンは書きやすい。
-  translations:
-    en: This pen is easy to write with.
-- sentence: この道は歩きやすかった。
-  translations:
-    en: This path was easy to walk along.
-- sentence: この本は読みやすい。
-  translations:
-    en: This book is easy to read.

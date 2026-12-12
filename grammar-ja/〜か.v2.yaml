@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.775
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 明日は休みですか。
-  translations:
-    en: Do we have tomorrow off?
-- sentence: お茶を飲みますか？
-  translations:
-    en: Would you like some tea?
-- sentence: もう出発しましたか。
-  translations:
-    en: Have you left yet?
-- sentence: ここで待ってもいいですか。
-  translations:
-    en: May I wait here?
-- sentence: 日本語が分かりますか。
-  translations:
-    en: Do you understand Japanese?
-- sentence: これは本ですか。
-  translations:
-    en: Is this a book?

@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1117
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 雨が降る気がする。
-- sentence: 彼は元気な気がした。
-- sentence: 夢のような気がします。
-- sentence: 彼は来ない気がする。
-- sentence: 彼に会ったような気がする。
-- sentence: 私は帰りたいような気がする。
-- sentence: この坂は昔より急になった気がする。
-  translations:
-    en: I get the feeling this slope is steeper than it used to be.

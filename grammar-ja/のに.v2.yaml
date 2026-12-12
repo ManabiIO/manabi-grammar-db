@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.552
 ruleVersion: 20
 examples: []
-exampleSentences:
-- sentence: 急いだのに間に合わない。
-  translations:
-    en: I hurried, but I'm still not going to make it in time.
-- sentence: 寒いのに、彼は泳ぐ。
-  translations:
-    en: He's going swimming even though it's cold.
-- sentence: 雨なのに出かけた。
-  translations:
-    en: I went out even though it was raining.
-- sentence: 彼は来なかったのに準備を続けた。
-  translations:
-    en: Even though he didn't come, we kept getting ready.

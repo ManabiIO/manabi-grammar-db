@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1342
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 展示品に触れるべからず。
-  translations:
-    en: Do not touch the exhibits.
-- sentence: 立ち入るべからず。
-- sentence: この水を飲むべからず。

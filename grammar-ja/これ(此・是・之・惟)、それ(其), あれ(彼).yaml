@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.580
 ruleVersion: 2
 examples: []
-exampleSentences:
-- sentence: これは私の本です。
-- sentence: それはりんごです。
-- sentence: あれは学校です。
-- sentence: これをください。
-- sentence: それが大切だ。
-- sentence: あれも欲しい。
-- sentence: それに触れる。
-- sentence: これはいくらですか。

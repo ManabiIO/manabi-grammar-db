@@ -2,80 +2,33 @@ ruleID: grammar.ja.teiru.aspect
 ruleVersion: 9
 examples: []
 exampleSentences:
-- sentence: 本を読んでいる。
+- sentence: "名札を付けてなかったよ。"
   translations:
-    en: I am reading a book.
-- sentence: 鳥が飛んでいます。
-  translations:
-    en: A bird is flying.
-- sentence: 窓が開いていた。
-  translations:
-    en: The window was open.
-- sentence: 今日は働いていない。
-  translations:
-    en: I am not working today.
-- sentence: 弟は食べてる。
-  translations:
-    en: My younger brother is eating.
-- sentence: 妹は歌ってた。
-  translations:
-    en: My younger sister was singing.
-- sentence: 今は走っていません。
-  translations:
-    en: I am not running now.
-- sentence: 本を読んでいなかった。
-  translations:
-    en: I was not reading a book.
-- sentence: 昨日は働いていませんでした。
-  translations:
-    en: I was not working yesterday.
-- sentence: 本を読んでた。
-  translations:
-    en: I was reading a book.
-- sentence: 本を読んで居る。
-  translations:
-    en: I am reading a book.
-- sentence: 本を読んで無かった。
-  translations:
-    en: I was not reading a book.
-- sentence: 本を読んでいたい。
-  translations:
-    en: I want to keep reading a book.
-- sentence: 想像していなかった。
-  translations:
-    en: I had not imagined it.
-- sentence: 説明されている。
-  translations:
-    en: It is being explained.
-- sentence: 子供に本を読ませている。
-  translations:
-    en: I am having the child read a book.
-- sentence: 毎日勉強させられている。
-  translations:
-    en: I am being made to study every day.
-- sentence: その本は広く読まれている。
-  translations:
-    en: That book is widely read.
-- sentence: 名札を付けてなかったよ。
-  translations:
-    en: I wasn't wearing a name tag.
+    en: "I wasn't wearing a name tag."
+  translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: '8652643'
-      currentOwner: small_snow
+      sentenceID: "8652643"
+      currentOwner: "small_snow"
       url: https://tatoeba.org/en/sentences/show/8652643
-      publishedText: 名札を付けてなかったよ。
+      publishedText: "名札を付けてなかったよ。"
       publishedTextSHA256: 56e8f30e337affb08268a78e09eedbacf8495d09d385584f930ceb20fe093b9a
     translation:
       language: en
-      sentenceID: '6264455'
-      currentOwner: CK
+      sentenceID: "6264455"
+      currentOwner: "CK"
       url: https://tatoeba.org/en/sentences/show/6264455
-      publishedText: I wasn't wearing a name tag.
+      publishedText: "I wasn't wearing a name tag."
       publishedTextSHA256: 80efb341d5d281ad9744c59c0239daf8b184d93807b79410158e4626ffabb101
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000375.jsonl"
+      line: 408
+      occurrenceID: sent_cc137be0d8953027bbaae7f9354d83dc
+      translationID: tr_709aae3725ab27120497ea7db9bc909b

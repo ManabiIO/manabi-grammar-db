@@ -1,28 +1,3 @@
 ruleID: grammar.ja.tomirareru.assessment
 ruleVersion: 8
 examples: []
-exampleSentences:
-- sentence: 渡り鳥の群れは北へ移動したとみられ、湖は静かになった。
-  translations:
-    en: The flock of migratory birds is thought to have flown north, and the lake has fallen quiet.
-- sentence: 原因は故障と見られ、調査が続いています。
-  translations:
-    en: "A malfunction is believed to be the cause, and the investigation is ongoing."
-- sentence: 明日は雨が降るとみられる。
-  translations:
-    en: "Rain is expected tomorrow."
-- sentence: 原因は故障だったと見られます。
-  translations:
-    en: "The cause is believed to have been a malfunction."
-- sentence: 強風のため、フェリーは今日は運航を再開しないとみられる。
-  translations:
-    en: Because of strong winds, ferry service is not expected to resume today.
-- sentence: 当初は工事の影響で水が濁ったと見られた。
-  translations:
-    en: At first, the cloudy water was thought to be a result of construction work.
-- sentence: 古い地図にも同じ橋が描かれていたと見られました。
-  translations:
-    en: The same bridge was thought to appear on an old map too.
-- sentence: 原因は故障とみられる。
-  translations:
-    en: "A malfunction is believed to be the cause."

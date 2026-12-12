@@ -1,10 +1,3 @@
 ruleID: grammar.ja.source.takoboto.886
 ruleVersion: 1
 examples: []
-exampleSentences:
-- sentence: 線香花火の儚い光が消えると、庭には虫の声だけが残った。
-  translations:
-    en: When the sparkler’s fleeting glow faded, all I could hear in the garden was the chirping of insects.
-- sentence: 二人で店を開こうという約束は、今では儚い夢のように思える。
-  translations:
-    en: Our promise to open a shop together feels like a fleeting dream now.

@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.961
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 果たして開演までに全員そろうだろうか。
-  translations:
-    en: Will everyone really be here by curtain time?
-- sentence: 果たして成功するだろうか。
-- sentence: 果たして彼は来るのか。

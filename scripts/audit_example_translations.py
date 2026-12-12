@@ -190,6 +190,7 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                     "sentence": example["sentence"],
                     "english": english,
                     "translationLanguage": locale,
+                    "translationOrigin": example.get("translationOrigin") if locale == "en" else None,
                     "projectPublication": {
                         "url": f"{PUBLIC_REPOSITORY}/blob/{commit}/{quote(path.as_posix())}#{anchor}",
                         "sentenceLines": sentence_lines,

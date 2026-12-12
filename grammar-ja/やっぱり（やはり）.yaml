@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1107
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: やっぱり鍵は上着のポケットにあった。
-  translations:
-    en: Sure enough, the key was in my jacket pocket.
-- sentence: やはり彼は正しかった。
-- sentence: やっぱり雨が降った。

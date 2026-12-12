@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.576
 ruleVersion: 9
 examples: []
-exampleSentences:
-- sentence: 妹も音楽が好きだ。
-  translations:
-    en: My younger sister likes music too.
-- sentence: お茶も飲みたい。
-  translations:
-    en: I’d like some tea as well.
-- sentence: この本も私のです。
-  translations:
-    en: This book is mine too.
-- sentence: 今日も雨が降った。
-  translations:
-    en: It rained again today.
-- sentence: 僕も行きません。
-  translations:
-    en: I’m not going either.
-- sentence: あの小さいのも欲しい。
-  translations:
-    en: I want that little one too.

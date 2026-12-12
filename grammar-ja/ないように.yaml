@@ -1,28 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1725
 ruleVersion: 11
 examples: []
-exampleSentences:
-- sentence: 音を立てないように歩く。
-  translations:
-    en: I walk quietly so I don't make a sound.
-- sentence: 忘れないようにメモする。
-  translations:
-    en: I'll make a note so I don't forget.
-- sentence: 音が出ないよう、静かに歩く。
-  translations:
-    en: I tread lightly so I won't make any noise.
-- sentence: 忘れないようにする。
-  translations:
-    en: I’ll make sure I don’t forget.
-- sentence: 忘れないようにノートに書く。
-  translations:
-    en: I'll write it in my notebook so I don't forget.
-- sentence: 滑らないように慎重に歩く。
-  translations:
-    en: I walk carefully so I won't slip.
-- sentence: 音が出ないよう、窓を閉める。
-  translations:
-    en: I'll close the window so no sound gets out.
-- sentence: 滑らないよう、お店の床から小石を取り除く。
-  translations:
-    en: I'll clear the pebbles off the shop floor so nobody slips.

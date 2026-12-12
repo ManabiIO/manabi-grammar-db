@@ -389,7 +389,40 @@ def collect_rows(root=ROOT, registry=None):
     return rows
 
 
+def validate_source_content(rows):
+    """Apply the publishing policy separately from the historical interchange schema."""
+    for _, _, _, data in rows:
+        rule_id = data["ruleID"]
+        for locale, sections in data["info"].items():
+            if "Meaning" in sections:
+                raise ValueError(f"{rule_id}/{locale}: use a pinned source or a Guide instead of inline Meaning")
+        if data["examples"]:
+            raise ValueError(f"{rule_id}: legacy example URLs lack sentence provenance")
+        for index, example in enumerate(data.get("exampleSentences", [])):
+            prefix = f"{rule_id}: exampleSentences[{index}]"
+            provenance = example.get("provenance", {})
+            if provenance.get("provider") != "Tatoeba" or "sentenceDB" not in provenance:
+                raise ValueError(f"{prefix}: a verified Sentence DB source is required")
+            if provenance["license"] != {"id": "CC BY 2.0 FR", "url": "https://creativecommons.org/licenses/by/2.0/fr/"}:
+                raise ValueError(f"{prefix}: incorrect Tatoeba license")
+            if set(example.get("translations", {})) != {"en"} or provenance["translation"]["language"] != "en":
+                raise ValueError(f"{prefix}: expected a single credited English translation")
+            origin = example.get("translationOrigin")
+            if origin in {"human", "human-reviewed"}:
+                if not web_url(example.get("translationEvidence", "")):
+                    raise ValueError(f"{prefix}: human translation claims require evidence")
+            elif origin not in {"source-unknown", "ai"} or "translationEvidence" in example:
+                raise ValueError(f"{prefix}: invalid or missing translationOrigin or evidence")
+            if (origin == "ai") != (provenance["translationRelation"] == "alternative"):
+                raise ValueError(f"{prefix}: distinguish AI wording from a direct source translation")
+    return rows
+
+
+def collect_public_rows(root=ROOT):
+    return validate_source_content(collect_rows(root))
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:] != ["--json"]: raise SystemExit("Usage: python scripts/content.py --json")
-    print(json.dumps(collect_rows(), ensure_ascii=False, separators=(",", ":")))
+    print(json.dumps(collect_public_rows(), ensure_ascii=False, separators=(",", ":")))

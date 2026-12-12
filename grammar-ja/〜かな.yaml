@@ -1,28 +1,3 @@
 ruleID: grammar.ja.source.takoboto.749
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: 彼は来るかな。
-  translations:
-    en: I wonder if he’ll come.
-- sentence: 間違えたかな？
-  translations:
-    en: Did I make a mistake, I wonder?
-- sentence: 誰か来ないかな。
-  translations:
-    en: I wish someone would come by.
-- sentence: 本当かな。
-  translations:
-    en: I wonder if that’s true.
-- sentence: 明日は暑いかな。
-  translations:
-    en: I wonder if it’ll be hot tomorrow.
-- sentence: 行こうかな。
-  translations:
-    en: Maybe I’ll go.
-- sentence: 行こうかなと考えている。
-  translations:
-    en: I’m thinking I might go.
-- sentence: 本当かなという疑問は残る。
-  translations:
-    en: I still wonder whether it’s true.

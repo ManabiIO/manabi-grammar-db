@@ -1,10 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1644
 ruleVersion: 1
 examples: []
-exampleSentences:
-- sentence: 雨がやむまで、駅前の喫茶店で一息つくことにした。
-  translations:
-    en: I decided to take a breather at a café by the station while I waited for the rain to stop.
-- sentence: あと一息で、セーターの袖が編み上がる。
-  translations:
-    en: Just a little more knitting and the sweater sleeve will be done.

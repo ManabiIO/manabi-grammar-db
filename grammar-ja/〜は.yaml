@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.660
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 姉は泳げるが、私は泳げない。
-  translations:
-    en: My older sister can swim, but I can’t.
-- sentence: 紅茶は好きだがコーヒーは嫌いだ。
-  translations:
-    en: I like black tea, but I hate coffee.
-- sentence: この店は昼は混むが、夜は静かだ。
-  translations:
-    en: This place gets busy at lunchtime, but it’s quiet at night.
-- sentence: 読んではいるが覚えていない。
-  translations:
-    en: I have read it, but I don’t remember it.
-- sentence: 安くはあるが、置く場所がない。
-  translations:
-    en: It certainly is cheap, but I have nowhere to put it.
-- sentence: 行きたくはない。
-  translations:
-    en: I don’t want to go, though.

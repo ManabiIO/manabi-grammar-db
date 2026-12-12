@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.244
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: なんときれいなことか。
-- sentence: どんなに嬉しいことか。
-- sentence: この橋の完成をどれほど待ち望んだことか。
-  translations:
-    en: How we longed for this bridge to be finished!
-- sentence: どれだけお金がかかることか。
-- sentence: 何年待ったことか。
-- sentence: なんと早いことか。

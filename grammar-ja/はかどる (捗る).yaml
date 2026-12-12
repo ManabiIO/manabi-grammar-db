@@ -1,10 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1262
 ruleVersion: 1
 examples: []
-exampleSentences:
-- sentence: 午前中に資料をそろえておいたおかげで、午後は原稿の修正がはかどった。
-  translations:
-    en: With the materials ready by noon, I made good progress revising the draft that afternoon.
-- sentence: 図書館は家より静かなので、試験勉強が捗る。
-  translations:
-    en: The library is quieter than home, so I get more studying done there.

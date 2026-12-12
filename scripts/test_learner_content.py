@@ -1,9 +1,10 @@
+import copy
 import json
 from pathlib import Path
 import tempfile
 import unittest
 
-from content import collect_rows, parse_markdown_sections
+from content import collect_rows, collect_public_rows, parse_markdown_sections, validate_source_content
 from create_stub_entry import build_markdown_stub
 
 
@@ -78,12 +79,37 @@ class LearnerContentTests(unittest.TestCase):
             {"grammar.ja.cat": examples, "grammar.ja.sleep": [original]},
         )
 
-    def test_all_public_rows_keep_their_identities_locales_and_real_explanations(self):
-        rows = collect_rows()
+    def test_catalog_has_a_source_for_each_point_and_only_credited_examples(self):
+        rows = collect_public_rows()
         self.assertEqual(len(rows), 647)
-        self.assertTrue(all("en" in data["info"] for _, _, _, data in rows))
+        for _, _, _, data in rows:
+            self.assertTrue(data.get("referenceBindings") or data["info"]["en"].get("Guides"), data["ruleID"])
+            self.assertFalse(any("Meaning" in section for section in data["info"].values()))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
-        self.assertNotIn("Meaning", by_rule["grammar.ja.source.takoboto.1667"]["info"]["en"])
-        self.assertIn("as if", by_rule["grammar.ja.source.takoboto.1316"]["info"]["en"]["Meaning"])
-        self.assertIn("Guides", by_rule["grammar.ja.ga.subject"]["info"]["en"])
-        self.assertIn("なけりゃ", by_rule["grammar.ja.nakya.negative-conditional"]["info"]["en"]["Meaning"])
+        for rule, ja_id, en_id in [
+            ("ga.subject", "5212", "1862"),
+            ("ha.topic", "11600418", "55842"),
+            ("souda.appearance", "875439", "519332"),
+        ]:
+            examples = by_rule["grammar.ja." + rule]["exampleSentences"]
+            pair = next(e for e in examples if e["provenance"]["original"]["sentenceID"] == ja_id)
+            self.assertEqual(pair["translationOrigin"], "source-unknown")
+            self.assertEqual(pair["provenance"]["translation"]["sentenceID"], en_id)
+            self.assertEqual(pair["translations"]["en"], pair["provenance"]["translation"]["publishedText"])
+
+    def test_source_policy_applies_even_when_an_inline_claim_has_a_citation(self):
+        row = next(r for r in collect_public_rows() if r[3]["ruleID"] == "grammar.ja.ga.subject")
+        for change, message in [
+            (lambda d: d["info"].update({"ja": {"Meaning": "[text](https://example.org/)"}}), "inline Meaning"),
+            (lambda d: d.update(examples=["https://example.org/#text=foo"]), "legacy"),
+            (lambda d: d["exampleSentences"][0].pop("provenance"), "Sentence DB"),
+            (lambda d: d["exampleSentences"][0].pop("translationOrigin"), "translationOrigin"),
+            (lambda d: d["exampleSentences"][0].update(translationOrigin="human"), "require evidence"),
+            (lambda d: d["exampleSentences"][0].update(translationOrigin="ai"), "AI wording"),
+            (lambda d: d["exampleSentences"][0]["provenance"]["license"].update(id="other"), "license"),
+            (lambda d: d["exampleSentences"][0]["translations"].update(fr="extra"), "single credited"),
+        ]:
+            item = copy.deepcopy(row)
+            change(item[3])
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                validate_source_content([item])

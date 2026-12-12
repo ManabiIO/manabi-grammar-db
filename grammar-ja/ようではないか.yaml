@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1267
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: さっきより風が弱まったようではないか。
-  translations:
-    en: Doesn’t the wind seem to have died down a bit?
-- sentence: 彼が知っているようではないか。
-- sentence: 進んでいないようではないか。
-- sentence: みんなで行こうではないか。
-- sentence: 環境を守ろうではないか。
-- sentence: 一緒に考えようではないか。

@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.249
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 彼だけが来た。
-  translations:
-    en: He was the only one who came.
-- sentence: 好きなだけ食べる。
-  translations:
-    en: I eat as much as I like.
-- sentence: 食べたいだけ食べる。
-  translations:
-    en: I eat as much as I want.
-- sentence: できるだけ急ぐ。
-  translations:
-    en: I'll be as quick as I can.
-- sentence: 本を読むだけだ。
-  translations:
-    en: I'll just read a book.
-- sentence: 一度だけ会った。
-  translations:
-    en: We met just once.

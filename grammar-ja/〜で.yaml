@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.624
 ruleVersion: 13
 examples: []
-exampleSentences:
-- sentence: 電車で港へ向かった。
-  translations:
-    en: I headed to the port by train.
-- sentence: 木のペンで手紙を書く。
-  translations:
-    en: I write letters with a wooden pen.
-- sentence: 森で鳥を観察した。
-  translations:
-    en: I watched birds in the forest.
-- sentence: 自分で朝食を作った。
-  translations:
-    en: I made breakfast myself.
-- sentence: 一週間で模型を完成させた。
-  translations:
-    en: I finished the model in a week.
-- sentence: 三千円で古い本を買った。
-  translations:
-    en: I bought an old book for three thousand yen.

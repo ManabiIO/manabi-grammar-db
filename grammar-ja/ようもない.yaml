@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1553
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 住所が分からず、招待状の送りようもない。
-  translations:
-    en: Without an address, I have no way to send the invitation.
-- sentence: 彼の居場所は知りようもない。
-- sentence: 壊れた機械は直しようもない。

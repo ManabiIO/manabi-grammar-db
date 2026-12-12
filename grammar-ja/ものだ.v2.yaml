@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.699
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: 子どもの好みはすぐに変わるものだ。
-  translations:
-    en: Children’s tastes tend to change quickly.
-- sentence: 旅の記憶は少しずつ薄れていくものだ。
-  translations:
-    en: Memories of a trip tend to fade little by little.
-- sentence: 人間は間違えるものだ。
-- sentence: 人は誰でも年を取るものだ。
-- sentence: 人生は難しいものだ。
-- sentence: 世の中は変わるものです。
-- sentence: 子供は成長するものだ。
-- sentence: 花はいつか枯れるものだ。

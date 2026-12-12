@@ -4,35 +4,33 @@ examples: []
 alternativeForms:
 - wa
 exampleSentences:
-- sentence: 寿司は美味しい。
+- sentence: "これはペンです。"
   translations:
-    en: Sushi is delicious.
-- sentence: これはペンです。
-  translations:
-    en: This is a pen.
+    en: "This is a pen."
+  translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: '11600418'
-      currentOwner: KK_kaku_
+      sentenceID: "11600418"
+      currentOwner: "KK_kaku_"
       url: https://tatoeba.org/en/sentences/show/11600418
-      publishedText: これはペンです。
+      publishedText: "これはペンです。"
       publishedTextSHA256: 63faef803534abe628eb5ff55849d1d3a180fb6550c963c1829796df2f0b35ca
     translation:
       language: en
-      sentenceID: '55842'
-      currentOwner: CK
+      sentenceID: "55842"
+      currentOwner: "CK"
       url: https://tatoeba.org/en/sentences/show/55842
-      publishedText: This is a pen.
+      publishedText: "This is a pen."
       publishedTextSHA256: 5a3737e180810ef8afea4b1125190febcb86980a2b3e8a99140e42b1ccf18efd
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
-- sentence: 港には船が到着した。
-  translations:
-    en: A ship arrived at the port.
-- sentence: この坂は雨の日によく滑る。
-  translations:
-    en: This slope gets slippery on rainy days.
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000465.jsonl"
+      line: 488
+      occurrenceID: sent_0332e9fa1b0c3a5262a410c5b94986d8
+      translationID: tr_cdf7d114f95ce04d3715e5edc8f01acd

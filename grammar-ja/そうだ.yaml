@@ -2,38 +2,33 @@ ruleID: grammar.ja.souda.hearsay
 ruleVersion: 8
 examples: []
 exampleSentences:
-- sentence: 明日は晴れるそうです。
+- sentence: "雨が降るそうだ。"
   translations:
-    en: I hear that it will be sunny tomorrow.
-- sentence: あの部屋は静かだそうだ。
-  translations:
-    en: I hear that the room is quiet.
-- sentence: 弟は来なかったそうだ。
-  translations:
-    en: I heard that my younger brother did not come.
-- sentence: このスープは熱いそうだ。
-  translations:
-    en: I hear that this soup is hot.
-- sentence: 雨が降るそうだ。
-  translations:
-    en: They say it will rain.
+    en: "They say it will rain."
+  translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: '189727'
-      currentOwner: mookeee
+      sentenceID: "189727"
+      currentOwner: "mookeee"
       url: https://tatoeba.org/en/sentences/show/189727
-      publishedText: 雨が降るそうだ。
+      publishedText: "雨が降るそうだ。"
       publishedTextSHA256: 497bfde46d3dc1b3d36741228486e61662675f2d71ec41da5038e69a2d1dfe63
     translation:
       language: en
-      sentenceID: '1103042'
-      currentOwner: mookeee
+      sentenceID: "1103042"
+      currentOwner: "mookeee"
       url: https://tatoeba.org/en/sentences/show/1103042
-      publishedText: They say it will rain.
+      publishedText: "They say it will rain."
       publishedTextSHA256: 778ebfcab6efad5b1921f20b9f537567b9542f8d65407d079f9576dfe7cca48b
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000202.jsonl"
+      line: 483
+      occurrenceID: sent_e6f32fec649d4aff66f05f15e4363787
+      translationID: tr_4d4f0d8549335513fd1a083cbf22190e

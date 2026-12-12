@@ -1,18 +1,3 @@
 ruleID: grammar.ja.source.takoboto.629
 ruleVersion: 2
 examples: []
-exampleSentences:
-- sentence: 誕生日の贈り物は何にしようか。
-  translations:
-    en: What should we get for the birthday present?
-- sentence: 屋上から何が見えますか。
-  translations:
-    en: What can you see from the roof?
-- sentence: これは何の種ですか。
-  translations:
-    en: What kind of seeds are these?
-- sentence: 何が欲しいの？
-- sentence: 何ですか。
-- sentence: なんですか。
-- sentence: 何を食べたか覚えている。
-- sentence: この花は何と言いますか。

@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.835
 ruleVersion: 12
 examples: []
-exampleSentences:
-- sentence: 安いばかりに壊れた。
-  translations:
-    en: It broke simply because it was cheap.
-- sentence: 嘘をついたばかりに怒られた。
-  translations:
-    en: I ended up getting told off for telling a lie.
-- sentence: 遅れたばかりに電車を逃した。
-  translations:
-    en: I missed the train simply because I was late.
-- sentence: 急いだばかりに転んだ。
-  translations:
-    en: I was in such a hurry that I fell.

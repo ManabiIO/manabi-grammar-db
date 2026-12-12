@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1114
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: よもや自分が司会を任されるとは思わなかった。
-  translations:
-    en: I never imagined I’d be put in charge of hosting the event.
-- sentence: よもや失敗するとは思わなかった。
-- sentence: よもや彼が来るとは思わない。

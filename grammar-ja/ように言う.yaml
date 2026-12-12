@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.759
 ruleVersion: 6
 examples: []
-exampleSentences:
-- sentence: 先生は本を読むように言った。
-  translations:
-    en: The teacher told us to read the book.
-- sentence: 忘れないように言う。
-  translations:
-    en: I'll tell them not to forget.
-- sentence: 名前を書くようにいう。
-  translations:
-    en: I'll tell them to write their names.
-- sentence: 本を読むように言われた。
-  translations:
-    en: I was told to read the book.

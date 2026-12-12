@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.719
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 夕方まで働く。
-  translations:
-    en: I'll work until evening.
-- sentence: 雨がやむまで待つ。
-  translations:
-    en: I'll wait until it stops raining.
-- sentence: 帰宅するまで待つ。
-  translations:
-    en: I'll wait until you get home.

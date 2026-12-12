@@ -1,0 +1,189 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from verify_sentence_db import verify_sentence_db
+
+
+LICENSE_URL = "https://creativecommons.org/licenses/by/2.0/fr/"
+SNAPSHOT_ID = "1" * 64
+SHARD = "jsonl/ja/tatoeba-ja/000001.jsonl"
+MANIFEST = "provenance/tatoeba-ja.snapshot.json"
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class VerifySentenceDBTests(unittest.TestCase):
+    def setUp(self):
+        self.build = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.occurrence_id = "sent_" + "8" * 32
+        self.translation_id = "tr_" + "9" * 32
+        license_record = {"id": "CC-BY-2.0-FR", "url": LICENSE_URL}
+
+        def records(native_id, language, text, owner):
+            url = f"https://tatoeba.org/en/sentences/show/{native_id}"
+            digest = sha256(text.encode("utf-8"))
+            citation = {
+                "language": language, "sentenceID": native_id, "currentOwner": owner,
+                "url": url, "publishedText": text, "publishedTextSHA256": digest,
+            }
+            row = {"native_id": native_id, "text": text, "text_sha256": digest}
+            attribution = {"text": f"Tatoeba contributors, sentence {native_id} (current owner: {owner})", "url": url}
+            return citation, row, attribution
+
+        original, occurrence, ja_attribution = records("5", "ja", "ねこがいる。", "ownerJa")
+        translation, english, en_attribution = records("9", "en", "There is a cat.", "Owner En")
+        self.linked = {
+            **english, "id": self.translation_id, "language": "en", "alignment": "direct-link",
+            "attribution": en_attribution, "source_url": translation["url"], "license": dict(license_record),
+        }
+        self.occurrence = {
+            **occurrence, "id": self.occurrence_id, "content_flags": [], "translations": [self.linked],
+        }
+        self.document = {
+            "kind": "document", "source_id": "tatoeba-ja", "language": "ja", "snapshot_id": SNAPSHOT_ID,
+            "native_id": original["sentenceID"], "url": original["url"], "license": dict(license_record),
+            "attribution": ja_attribution, "sentences": [self.occurrence],
+        }
+        self.locator = {
+            "snapshotID": SNAPSHOT_ID, "shard": SHARD, "line": 2,
+            "occurrenceID": self.occurrence_id, "translationID": self.translation_id,
+        }
+        self.provenance = {
+            "provider": "Tatoeba", "original": original, "translation": translation,
+            "translationRelation": "direct", "license": {"id": "CC BY 2.0 FR", "url": LICENSE_URL},
+            "sentenceDB": self.locator,
+        }
+        self.example = {
+            "sentence": original["publishedText"], "translations": {"en": translation["publishedText"]},
+            "provenance": self.provenance, "translationOrigin": "source-unknown",
+        }
+        self.manifest = {
+            "source_id": "tatoeba-ja", "mode": "full", "snapshot_id": SNAPSHOT_ID,
+            "source": {"id": "tatoeba-ja", "adapter": "tatoeba", "language": "ja", "license": license_record},
+        }
+        self.catalog = {
+            "schema_version": 1, "scope": "full",
+            "snapshots": [{"source_id": "tatoeba-ja", "snapshot_id": SNAPSHOT_ID, "mode": "full", "manifest": MANIFEST}],
+            "shards": [{"path": SHARD, "documents": 2, "source_id": "tatoeba-ja", "language": "ja"}],
+        }
+        self.fixture_rows = [("ja", "いる", 1, {"ruleID": "grammar.ja.iru", "exampleSentences": [
+            {"sentence": "Unrelated fixture entry."}, self.example,
+        ]})]
+        self.write_build()
+
+    def write_build(self):
+        shard = self.build / SHARD
+        shard.parent.mkdir(parents=True, exist_ok=True)
+        shard_bytes = ('{}\n' + json.dumps(self.document, ensure_ascii=False) + '\n').encode("utf-8")
+        shard.write_bytes(shard_bytes)
+        self.catalog["shards"][0]["sha256"] = sha256(shard_bytes)
+        manifest = self.build / MANIFEST
+        manifest.parent.mkdir(exist_ok=True)
+        manifest_bytes = json.dumps(self.manifest).encode("utf-8")
+        manifest.write_bytes(manifest_bytes)
+        self.catalog["snapshots"][0]["manifest_sha256"] = sha256(manifest_bytes)
+        catalog_bytes = json.dumps(self.catalog).encode("utf-8")
+        (self.build / "catalog.json").write_bytes(catalog_bytes)
+        self.pin = sha256(catalog_bytes)
+
+    def verify(self):
+        with patch("verify_sentence_db.CATALOG_SHA256", self.pin), patch(
+            "verify_sentence_db.collect_rows", return_value=self.fixture_rows
+        ) as collect:
+            result = verify_sentence_db(self.build, root=self.build)
+            collect.assert_called_once_with(self.build)
+            return result
+
+    def test_verified_pair_reports_the_pinned_snapshot(self):
+        self.assertEqual(self.verify(), {"snapshotID": SNAPSHOT_ID, "pairs": 1, "shards": 1})
+        self.example.pop("translationOrigin")
+        self.assertEqual(self.verify()["pairs"], 1)
+
+    def test_changes_to_catalog_manifest_or_used_shard_fail_the_hash_first(self):
+        for member in ("catalog.json", MANIFEST, SHARD):
+            with self.subTest(member=member):
+                self.write_build()
+                (self.build / member).write_bytes(b"not JSON")
+                with self.assertRaisesRegex(ValueError, rf"{member}: Sentence DB SHA-256 mismatch"):
+                    self.verify()
+
+    def test_locator_fields_are_required_and_match_the_exact_records(self):
+        self.provenance.pop("sentenceDB")
+        with self.assertRaisesRegex(ValueError, r"grammar\.ja\.iru example 2.*sentenceDB locator"):
+            self.verify()
+        self.provenance["sentenceDB"] = self.locator
+        for key, value, error in (
+            ("snapshotID", "2" * 64, "snapshotID"),
+            ("shard", "../outside.jsonl", "sentenceDB.shard"),
+            ("line", 0, "valid 1-based document line"),
+            ("line", 1, "expected Japanese source document"),
+            ("occurrenceID", "sent_" + "0" * 32, "sentenceDB.occurrenceID"),
+            ("translationID", "tr_" + "0" * 32, "sentenceDB.translationID"),
+        ):
+            with self.subTest(key=key, value=value), patch.dict(self.locator, {key: value}):
+                with self.assertRaisesRegex(ValueError, error):
+                    self.verify()
+
+    def test_pinned_document_still_has_to_belong_to_the_attested_source_and_snapshot(self):
+        for key, value in (("source_id", "some-other-source"), ("snapshot_id", "2" * 64)):
+            with self.subTest(key=key), patch.dict(self.document, {key: value}):
+                self.write_build()
+                with self.assertRaisesRegex(ValueError, "expected Japanese source document"):
+                    self.verify()
+
+    def test_requires_both_native_ids_texts_and_hashes(self):
+        for key, value, error in (
+            ("sentenceID", "6", "expected Japanese source document"),
+            ("publishedText", "改変。", "Japanese wording or SHA-256"),
+            ("publishedTextSHA256", "2" * 64, "Japanese wording or SHA-256"),
+        ):
+            with self.subTest(key=key), patch.dict(self.provenance["original"], {key: value}):
+                with self.assertRaisesRegex(ValueError, error):
+                    self.verify()
+        for key, value, error in (
+            ("sentenceID", "10", "English native sentence ID"),
+            ("publishedText", "A cat.", "English wording or SHA-256"),
+            ("publishedTextSHA256", "2" * 64, "English wording or SHA-256"),
+        ):
+            with self.subTest(key=key), patch.dict(self.provenance["translation"], {key: value}):
+                with self.assertRaisesRegex(ValueError, error):
+                    self.verify()
+
+    def test_direct_link_does_not_establish_translation_origin(self):
+        self.example["translationOrigin"] = "human"
+        with self.assertRaisesRegex(ValueError, "translationOrigin source-unknown"):
+            self.verify()
+        self.example["translationOrigin"] = "source-unknown"
+        self.linked["alignment"] = "inferred"
+        self.write_build()
+        with self.assertRaisesRegex(ValueError, "English direct-link"):
+            self.verify()
+
+    def test_rejects_occurrence_content_flags(self):
+        self.occurrence["content_flags"].append("profanity")
+        self.write_build()
+        with self.assertRaisesRegex(ValueError, "pair has content flags"):
+            self.verify()
+
+    def test_both_current_owner_attestations_are_exact(self):
+        for field, language in (("original", "Japanese"), ("translation", "English")):
+            with self.subTest(language=language), patch.dict(self.provenance[field], {"currentOwner": "other owner"}):
+                with self.assertRaisesRegex(ValueError, f"{language} current owner attestation"):
+                    self.verify()
+
+    def test_both_source_license_urls_are_required(self):
+        for row, language in ((self.document, "Japanese"), (self.linked, "English")):
+            with self.subTest(language=language), patch.dict(row["license"], {"url": "https://example.org/license"}):
+                self.write_build()
+                with self.assertRaisesRegex(ValueError, f"{language} source record must carry"):
+                    self.verify()
+
+
+if __name__ == "__main__":
+    unittest.main()

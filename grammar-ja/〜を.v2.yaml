@@ -1,28 +1,3 @@
 ruleID: grammar.ja.source.takoboto.766
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 朝市の帰りに川沿いの道を歩いた。
-  translations:
-    en: I walked along the river on my way back from the morning market.
-- sentence: 川を泳いで渡った。
-  translations:
-    en: I swam across the river.
-- sentence: 道路を走る。
-  translations:
-    en: I run along the road.
-- sentence: 空を飛んでいる。
-  translations:
-    en: It’s flying through the sky.
-- sentence: 橋を渡りました。
-  translations:
-    en: I crossed the bridge.
-- sentence: 廊下を歩いて来た。
-  translations:
-    en: I came walking down the hall.
-- sentence: 山道を登る。
-  translations:
-    en: I climb up the mountain trail.
-- sentence: 終バスが商店街をゆっくり走っていく。
-  translations:
-    en: The last bus makes its way slowly through the shopping district.

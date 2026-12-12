@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1408
 ruleVersion: 15
 examples: []
-exampleSentences:
-- sentence: この字は読みにくい。
-  translations:
-    en: This character is hard to read.
-- sentence: この道は歩きにくかった。
-  translations:
-    en: This path was hard to walk along.
-- sentence: 彼の話は分かりにくい。
-  translations:
-    en: It's hard to follow what he's saying.

@@ -1,25 +1,3 @@
 ruleID: grammar.ja.source.takoboto.562
 ruleVersion: 6
 examples: []
-exampleSentences:
-- sentence: 計画については説明する。
-  translations:
-    en: As for the plan, I'll explain it.
-- sentence: 日本語については詳しい。
-  translations:
-    en: As far as Japanese goes, I know quite a bit.
-- sentence: いつ帰るかについては相談した。
-  translations:
-    en: We did discuss when to go back.
-- sentence: 誰が担当だったかについては確認した。
-  translations:
-    en: I did check who had been in charge.
-- sentence: 何が必要かについては答えた。
-  translations:
-    en: I did answer the question about what we needed.
-- sentence: 計画については話した。
-  translations:
-    en: As for the plan, we did talk about it.
-- sentence: 猫については詳しい。
-  translations:
-    en: When it comes to cats, I know a lot.

@@ -1,28 +1,3 @@
 ruleID: grammar.ja.source.takoboto.974
 ruleVersion: 8
 examples: []
-exampleSentences:
-- sentence: 天気予報によると明日は雨だ。
-  translations:
-    en: According to the weather forecast, it'll rain tomorrow.
-- sentence: 報道によると会議は延期された。
-  translations:
-    en: News reports say the meeting was postponed.
-- sentence: 発表によりますと、道路が閉鎖されます。
-  translations:
-    en: According to the announcement, the road will be closed.
-- sentence: 警察によりますと、事故がありました。
-  translations:
-    en: Police say there was an accident.
-- sentence: 図書館によりますと、来月から開館時間が変わります。
-  translations:
-    en: According to the library, its opening hours will change next month.
-- sentence: 報道によりますと会議は延期されます。
-  translations:
-    en: According to news reports, the meeting will be postponed.
-- sentence: 主催者によりますと、当日券は完売したそうです。
-  translations:
-    en: The organizers say tickets at the door have sold out.
-- sentence: 田中さんによれば、会議は延期された。
-  translations:
-    en: According to Tanaka, the meeting was postponed.

@@ -1,25 +1,3 @@
 ruleID: grammar.ja.kotoninaru.arrangement-outcome
 ruleVersion: 11
 examples: []
-exampleSentences:
-- sentence: 来月ここで働くことになった。
-  translations:
-    en: It was arranged that I will work here next month.
-- sentence: 明日は出かけないことになった。
-  translations:
-    en: It was decided that we will not go out tomorrow.
-- sentence: 一人で作業することになります。
-  translations:
-    en: I will end up working alone.
-- sentence: 司会に加えて、開会の挨拶もすることになった。
-  translations:
-    en: Besides hosting the event, I’m now giving the opening remarks too.
-- sentence: 発表会は延期することになったが、次の日程はまだ決まっていない。
-  translations:
-    en: It’s been decided to postpone the recital, but we haven’t set a new date yet.
-- sentence: 毎日十ページ読めば、一か月で約三百ページ読むことになる。
-  translations:
-    en: At ten pages a day, I’ll end up reading about three hundred pages in a month.
-- sentence: 班を代表して感想を読むことになった。
-  translations:
-    en: I was chosen to read our comments on behalf of the group.

@@ -30,7 +30,9 @@ describe('ManabiGrammarDbClient', () => {
     expect(ga.data).toHaveProperty('examples');
     expect(ga.data.alternativeForms).toContain('が');
     expect(ga.data.exampleSentences[0]).toMatchObject({
-      sentence: '太郎が学校に行く。'
+      sentence: '雨が降っている。',
+      translationOrigin: 'source-unknown',
+      provenance: { provider: 'Tatoeba', original: { sentenceID: '5212' }, translation: { sentenceID: '1862' } }
     });
     for (const field of ['pattern', 'compiledPattern', 'authoringPattern', 'analysisStatus', 'analysisSuppression', 'testData']) {
       expect(ga.data).not.toHaveProperty(field);
@@ -39,7 +41,7 @@ describe('ManabiGrammarDbClient', () => {
       url: 'https://www.tofugu.com/japanese-grammar/particle-ga/',
       recommended: true
     });
-    expect(ga.data.info.en.Meaning).toContain('subject');
+    expect(ga.data.info.en).not.toHaveProperty('Meaning');
   });
 
   it('gets a single headword', () => {
@@ -52,7 +54,7 @@ describe('ManabiGrammarDbClient', () => {
   it('looks up explanations by stable rule identity without interpreting SQL input', () => {
     const entry = client.getByRuleID('grammar.ja.ga.subject');
     expect(entry.headword).toBe('が');
-    expect(entry.data.info.en.Meaning).toContain('subject');
+    expect(entry.data.referenceBindings[0].references).toContain('takoboto:754');
     expect(client.getByRuleID('grammar.ja.missing')).toBeNull();
     expect(client.getByRuleID("grammar.ja.ga.subject' OR 1=1 --")).toBeNull();
   });

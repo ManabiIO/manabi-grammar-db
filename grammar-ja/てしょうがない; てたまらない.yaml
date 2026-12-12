@@ -1,10 +1,3 @@
 ruleID: grammar.ja.source.takoboto.540
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 眠くてしょうがない。
-- sentence: 会いたくてしょうがない。
-- sentence: 心配でしょうがない。
-- sentence: 結末が気になってたまらない。
-  translations:
-    en: I’m dying to find out how it ends.

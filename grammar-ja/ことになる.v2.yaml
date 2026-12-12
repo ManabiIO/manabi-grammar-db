@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1732
 ruleVersion: 8
 examples: []
-exampleSentences:
-- sentence: 家に帰ることになった。
-- sentence: 春から京都の支店で働くことになりました。
-  translations:
-    en: I’m due to start work at the Kyoto branch this spring.
-- sentence: 明日は行かないことになった。
-- sentence: 読むことにもなった。
-- sentence: 行かないことにはなる。
-- sentence: 働くことにもなりました。

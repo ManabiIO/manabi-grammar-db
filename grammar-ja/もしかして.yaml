@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1722
 ruleVersion: 2
 examples: []
-exampleSentences:
-- sentence: もしかして彼が犯人ですか。
-- sentence: もしかして、この傘を探していましたか。
-  translations:
-    en: Were you looking for this umbrella by any chance?
-- sentence: もしかして雨が降るかもしれない。

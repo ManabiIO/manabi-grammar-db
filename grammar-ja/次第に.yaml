@@ -1,8 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1667
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 霧が晴れ、対岸の家々が次第に見えてきた。
-  translations:
-    en: As the fog lifted, the houses on the far bank gradually came into view.
-- sentence: 次第に寒くなる。

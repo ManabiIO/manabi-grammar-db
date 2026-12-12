@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.522
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 質問に対し、丁寧に答える。
-  translations:
-    en: I'll respond politely to the question.
-- sentence: 質問に対する回答を読む。
-  translations:
-    en: I'll read the answer to the question.
-- sentence: 質問に対して答える。
-  translations:
-    en: I'll respond to the question.
-- sentence: 質問にたいして答える。
-  translations:
-    en: I’ll respond to the question.
-- sentence: 会社の新人の職員に対して説明した。
-  translations:
-    en: I explained it to the company's new employees.
-- sentence: 県の警察の任意の調べに対し、説明した。
-  translations:
-    en: I gave an explanation during voluntary questioning by the prefectural police.

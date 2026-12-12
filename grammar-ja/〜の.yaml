@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.574
 ruleVersion: 19
 examples: []
-exampleSentences:
-- sentence: 私の本を読む。
-  translations:
-    en: I read my own book.
-- sentence: 東京の大学に通う。
-  translations:
-    en: I go to a university in Tokyo.
-- sentence: 日本の文化を学ぶ。
-  translations:
-    en: I study Japanese culture.
-- sentence: 彼の車が来た。
-  translations:
-    en: His car arrived.
-- sentence: 学生の生活は忙しい。
-  translations:
-    en: Student life is busy.
-- sentence: 私のです。
-  translations:
-    en: It’s mine.

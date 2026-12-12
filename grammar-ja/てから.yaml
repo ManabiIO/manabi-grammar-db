@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1269
 ruleVersion: 9
 examples: []
-exampleSentences:
-- sentence: 食べてから出かける。
-  translations:
-    en: I'll eat before I go out.
-- sentence: 読んでから寝る。
-  translations:
-    en: I'll go to bed after I've read it.
-- sentence: 勉強してから遊ぶ。
-  translations:
-    en: I'll study first and have fun afterward.
-- sentence: 帰ってから電話する。
-  translations:
-    en: I'll call once I get home.

@@ -1,11 +1,3 @@
 ruleID: grammar.ja.source.takoboto.541
 ruleVersion: 6
 examples: []
-exampleSentences:
-- sentence: 彼が来るとすれば準備が必要だ。
-- sentence: 参加者は全員初心者だとする。
-  translations:
-    en: Suppose all the participants are beginners.
-- sentence: 雨が降ったとすれば道は濡れる。
-- sentence: 値はゼロだとする。
-- sentence: 彼が来ないとすれば困る。

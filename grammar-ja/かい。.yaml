@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1773
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 君も行くかい？
-- sentence: もう宿題は済んだのかい。
-  translations:
-    en: Have you finished your homework already?
-- sentence: もう食べたかい？
-- sentence: 今日は寒いかい。
-- sentence: 本当かい
-- sentence: 君は来ないかい？

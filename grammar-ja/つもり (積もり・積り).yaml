@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1483
 ruleVersion: 9
 examples: []
-exampleSentences:
-- sentence: 来年留学するつもりです。
-  translations:
-    en: I'm planning to study abroad next year.
-- sentence: 今日は出かけないつもりだ。
-  translations:
-    en: I don't plan to go out today.
-- sentence: 明日は歩くつもりだ。
-  translations:
-    en: I'm planning to walk tomorrow.
-- sentence: 行くつもりで準備した。
-  translations:
-    en: I made preparations with the intention of going.

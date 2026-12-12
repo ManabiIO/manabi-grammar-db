@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1127
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 郵便局で切手を買ってくるね。
-  translations:
-    en: I’ll go get stamps at the post office and be right back.
-- sentence: 本を借りてきた。
-  translations:
-    en: I brought back a book I borrowed.
-- sentence: 書類を取ってきます。
-  translations:
-    en: I'll go get the documents and bring them back.

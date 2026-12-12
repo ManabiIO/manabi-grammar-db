@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1528
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 今から走ったところで、終電には間に合わない。
-  translations:
-    en: Even if we ran now, we’d miss the last train.
-- sentence: 今さら謝ったところで無駄だ。
-- sentence: 急いだところで間に合わない。

@@ -1,11 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1336
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 皆様の前で演奏できて、光栄の至りです。
-  translations:
-    en: It’s a great honor to perform for you all.
-- sentence: 光栄の至りです。
-- sentence: 感激の至りだ。
-- sentence: 恐縮の至りだ。
-- sentence: 光栄の至りだ。

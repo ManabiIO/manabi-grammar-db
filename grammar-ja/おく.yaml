@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1350
 ruleVersion: 8
 examples: []
-exampleSentences:
-- sentence: 窓を開けておく。
-  translations:
-    en: I'll leave the window open.
-- sentence: 水を飲んどく。
-  translations:
-    en: I'll drink some water now, just in case.
-- sentence: 名前を書いといた。
-  translations:
-    en: I wrote down the name ahead of time.

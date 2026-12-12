@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1268
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 間に合うように急いだ。
-  translations:
-    en: "I hurried so I’d make it in time."
-- sentence: 忘れないようにメモした。
-  translations:
-    en: "I made a note so I wouldn’t forget."
-- sentence: 風邪が治るように薬を飲んだ。
-  translations:
-    en: "I took some medicine to help me get over my cold."
-- sentence: 合格できるように勉強する。
-  translations:
-    en: "I’ll study so I can pass."
-- sentence: 後ろの人にも聞こえるように、大きな声で言った。
-  translations:
-    en: "I spoke loudly so the people in the back could hear me too."
-- sentence: 後ろの席にも聞こえるように言った。
-  translations:
-    en: "I made sure people in the back seats could hear what I said."

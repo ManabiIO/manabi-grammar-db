@@ -1,14 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1123
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 赤ちゃんくらいかわいいものはない。
-- sentence: 焼きたてのパンの香りくらい食欲をそそるものはない。
-  translations:
-    en: Nothing whets my appetite like the smell of freshly baked bread.
-- sentence: 彼くらい親切な人はいない。
-- sentence: 旅先で財布をなくすくらい心細いことはない。
-  translations:
-    en: Nothing makes you feel quite as helpless as losing your wallet on a trip.
-- sentence: 海で泳ぐくらい楽しいことはない。
-- sentence: 休みの日くらい嬉しいものはない。

@@ -1,22 +1,3 @@
 ruleID: grammar.ja.source.takoboto.752
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 切符の売り場は二階だよ。
-  translations:
-    en: The ticket counter is on the second floor.
-- sentence: 今日は寒いよ。
-  translations:
-    en: It’s cold out today, you know.
-- sentence: 彼は学生だよ。
-  translations:
-    en: He’s a student, you know.
-- sentence: もう帰りますよ。
-  translations:
-    en: I’m heading home now.
-- sentence: 彼は帰ったよ。
-  translations:
-    en: He’s already gone home.
-- sentence: 本当ですよ。
-  translations:
-    en: It really is true.

@@ -1,9 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1207
 ruleVersion: 6
 examples: []
-exampleSentences:
-- sentence: では、焼きたてのうちに頂きます。
-  translations:
-    en: Well then, I’ll have some while it’s fresh from the oven.
-- sentence: 紅茶を頂きます。
-- sentence: 手紙をいただきました。

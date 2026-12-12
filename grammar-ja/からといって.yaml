@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.348
 ruleVersion: 5
 examples: []
-exampleSentences:
-- sentence: 近いからといって、歩いて行けるとは限らない。
-  translations:
-    en: Just because it’s nearby doesn’t mean you can get there on foot.
-- sentence: 安いからといって買わない。
-- sentence: 勝ったからと言って油断しない。
-- sentence: 知っているからといって教えない。
-- sentence: 忙しいからと言って忘れてはいけない。
-- sentence: 高かったからといって良いとは限らない。
-- sentence: 参加しなかったからといって責めない。

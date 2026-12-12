@@ -1,12 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1796
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 料理にかけると誰にも負けない。
-- sentence: 数学にかけるとだれにも負けない。
-- sentence: 運転にかけると誰にも負けません。
-- sentence: 彼は将棋にかけると誰にも負けない。
-- sentence: 魚をさばくことにかけると、姉の右に出る者はいない。
-  translations:
-    en: When it comes to preparing fish, no one can beat my older sister.
-- sentence: 語学にかけると誰にも負けなかった。

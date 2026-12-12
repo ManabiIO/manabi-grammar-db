@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1593
 ruleVersion: 3
 examples: []
-exampleSentences:
-- sentence: 雨がやめばいいのに。
-  translations:
-    en: I wish it would stop raining.
-- sentence: もっと早く来たらよかったのに。
-  translations:
-    en: I wish you'd come sooner.
-- sentence: 今日が休日だったらよかったのに。
-  translations:
-    en: I wish today had been a day off.
-- sentence: 彼がここにいればいいのに。
-  translations:
-    en: I wish he were here.

@@ -1,13 +1,3 @@
 ruleID: grammar.ja.source.takoboto.784
 ruleVersion: 4
 examples: []
-exampleSentences:
-- sentence: 招待状には会場までの地図が印刷してある。
-  translations:
-    en: A map showing how to get to the venue is printed on the invitation.
-- sentence: 名前が書いてある。
-  translations:
-    en: There's a name written there.
-- sentence: 準備してあります。
-  translations:
-    en: Everything's been prepared.

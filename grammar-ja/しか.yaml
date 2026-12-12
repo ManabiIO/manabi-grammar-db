@@ -1,16 +1,3 @@
 ruleID: grammar.ja.source.takoboto.1199
 ruleVersion: 7
 examples: []
-exampleSentences:
-- sentence: 水しか飲まない。
-  translations:
-    en: I only drink water.
-- sentence: 彼しか来ません。
-  translations:
-    en: He's the only one coming.
-- sentence: 車でしか行けない。
-  translations:
-    en: You can only get there by car.
-- sentence: 冷蔵庫には卵が二つしかない。
-  translations:
-    en: There are only two eggs in the fridge.

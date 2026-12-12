@@ -68,6 +68,11 @@
             "format": "uri",
             "pattern": "^https?://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
           },
+          "translationOrigin": {
+            "enum": ["source-unknown", "human", "human-reviewed", "ai"],
+            "description": "Origin of the English translation. Source-unknown means a verbatim source pair whose translation method is unspecified."
+          },
+          "translationEvidence": { "$ref": "#/$defs/attributedSentence/properties/url" },
           "provenance": {
             "$ref": "#/$defs/exampleProvenance"
           }
@@ -145,7 +150,19 @@
         "original": {"$ref": "#/$defs/attributedSentence"},
         "translation": {"$ref": "#/$defs/attributedSentence"},
         "translationRelation": {"enum": ["direct", "alternative"]},
-        "license": {"$ref": "#/$defs/exampleLicense"}
+        "license": {"$ref": "#/$defs/exampleLicense"},
+        "sentenceDB": {
+          "type": "object",
+          "required": ["snapshotID", "shard", "line", "occurrenceID", "translationID"],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "shard": {"type": "string", "pattern": "^jsonl/ja/tatoeba-ja/[0-9]{6}[.]jsonl$"},
+            "line": {"type": "integer", "minimum": 1},
+            "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"},
+            "translationID": {"type": "string", "pattern": "^tr_[a-f0-9]{32}$"}
+          }
+        }
       },
       "additionalProperties": false
     },
