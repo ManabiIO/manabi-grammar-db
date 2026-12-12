@@ -36,7 +36,7 @@ describe('directed JGram relationship graph', () => {
         expect(graph.source).toMatchObject({
             id: 'takoboto', name: 'JGram via Takoboto',
             licenseID: 'CC-BY-SA-2.0',
-            licenseURL: 'https://creativecommons.org/licenses/by/2.0/',
+            licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
             attributionURL: 'https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.2.0/ATTRIBUTION.md',
             archive: {
                 tag: 'v0.2.0', commit: '6b501ecbd270bd7a13835d4b2cbf622cbdea0389',
