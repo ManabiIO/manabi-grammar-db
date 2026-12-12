@@ -1,3 +1,26 @@
 ruleID: grammar.ja.source.takoboto.1110
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 度重なる失敗をものともせず、宇宙開発計画が進められている。
+  translations:
+    en: 'AI translation: The space exploration program is moving forward despite repeated setbacks.'
+  translationOrigin: ai
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '2393060'
+      currentOwner: fenfang557
+      url: https://tatoeba.org/en/sentences/show/2393060
+      publishedText: 度重なる失敗をものともせず、宇宙開発計画が進められている。
+      publishedTextSHA256: b803b69cda6092b50303253a7dc953c96eb4e734694e23830a7963eebbe10618
+    translationRelation: original-only
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000336.jsonl
+      line: 101
+      occurrenceID: sent_45e8d6bf6e466237178c1d845182e1d7

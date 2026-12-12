@@ -1,3 +1,26 @@
 ruleID: grammar.ja.source.takoboto.1358
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: 星空の美しさに感嘆を禁じえない。
+  translations:
+    en: 'AI translation: I can''t help marveling at the beauty of the starry sky.'
+  translationOrigin: ai
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '7562273'
+      currentOwner: Sonata
+      url: https://tatoeba.org/en/sentences/show/7562273
+      publishedText: 星空の美しさに感嘆を禁じえない。
+      publishedTextSHA256: 5bcd4e5841473090e5a4f375319f8ce79e25f6a77d0f34eb1d21a611fa76c71b
+    translationRelation: original-only
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000366.jsonl
+      line: 266
+      occurrenceID: sent_024fe0a08454ff196569997a96bd937d

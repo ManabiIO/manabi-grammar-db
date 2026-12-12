@@ -1,3 +1,26 @@
 ruleID: grammar.ja.source.takoboto.1277
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 末筆ながら皆様方のご多幸とご発展をお祈り申し上げお礼かたがた御挨拶申し上げます。
+  translations:
+    en: 'AI translation: In closing, I wish you all happiness and continued success, and I send my greetings along with my thanks.'
+  translationOrigin: ai
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '774327'
+      currentOwner: marloncori
+      url: https://tatoeba.org/en/sentences/show/774327
+      publishedText: 末筆ながら皆様方のご多幸とご発展をお祈り申し上げお礼かたがた御挨拶申し上げます。
+      publishedTextSHA256: 8a3d182803094bc23a8e18698526c8986334958b03c92e5c49f3d96dd9831729
+    translationRelation: original-only
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000302.jsonl
+      line: 269
+      occurrenceID: sent_6e22a0767acd9da0d99aae09d90f2589

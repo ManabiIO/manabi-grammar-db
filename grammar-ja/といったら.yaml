@@ -1,3 +1,26 @@
 ruleID: grammar.ja.source.takoboto.1610
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: 朝起きて、食洗機が回ってない時の脱力感といったら、ありゃしない。
+  translations:
+    en: 'AI translation: There''s nothing quite like the sinking feeling of waking up to find the dishwasher hasn''t run.'
+  translationOrigin: ai
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '10680226'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10680226
+      publishedText: 朝起きて、食洗機が回ってない時の脱力感といったら、ありゃしない。
+      publishedTextSHA256: b37e87116c590d869248fb3535d0675ff47013e7e351df873fa1b24beb558921
+    translationRelation: original-only
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000431.jsonl
+      line: 429
+      occurrenceID: sent_de3cb6a494f4039f80614c603aaae67e
