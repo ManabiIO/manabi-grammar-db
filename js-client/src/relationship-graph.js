@@ -13,18 +13,38 @@ function requireRecord(records, id) {
     return records[id];
 }
 
-function checkComment(key, link, origin, targets) {
-    const page = /^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/;
-    const archived = link.targetCaptureKey !== null;
+const jgramPage = /^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/;
+
+function validDestination(link, origin, targets) {
     const target = targets[0];
+    if (link.targetCaptureKey === null) return !target || target.sourceID === 'takoboto';
+    return target?.sourceID === 'jgram-wayback' && target.captureKey === link.targetCaptureKey &&
+        target.label === link.targetLabel && target.collection === origin.collection;
+}
+
+function checkAnnotation(key, link, origin, targets) {
+    if (link.annotation === undefined && link.annotationReviewedAt === undefined) return;
+    if (link.kind !== 'archived-related' || targets.length !== 1 ||
+        !Number.isSafeInteger(link.position) || link.position < 0 ||
+        key !== [link.originReferenceID, link.kind, link.position].join('/') ||
+        typeof link.annotation !== 'string' || /[<\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]/.test(link.annotation) ||
+        !link.credits?.trim() || !link.annotation.endsWith(' [' + link.credits + ']') ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(link.annotationReviewedAt) ||
+        !/^\d{14}$/.test(origin.archiveTimestamp) ||
+        !validDestination(link, origin, targets) || !jgramPage.test(origin.sourceURL) ||
+        new URL(origin.sourceURL).searchParams.get('tagE') !== origin.label ||
+        origin.archiveURL !== 'https://web.archive.org/web/' + origin.archiveTimestamp + 'id_/' + origin.sourceURL) {
+        throw new Error('Invalid JGram relationship annotation: ' + key);
+    }
+}
+
+function checkComment(key, link, origin, targets) {
     if (!link.credits?.trim() || !Number.isSafeInteger(link.commentPosition) || link.commentPosition < 0 ||
         !Number.isSafeInteger(link.position) || link.position < 0 ||
         key !== [link.originReferenceID, link.kind, link.commentPosition, link.position].join('/') ||
-        !page.test(link.targetPageURL) || new URL(link.targetPageURL).searchParams.get('tagE') !== link.targetLabel ||
+        !jgramPage.test(link.targetPageURL) || new URL(link.targetPageURL).searchParams.get('tagE') !== link.targetLabel ||
         link.targetLabel === origin.label || targets.length > 1 ||
-        (archived ? !target || target.sourceID !== 'jgram-wayback' ||
-            target.captureKey !== link.targetCaptureKey || target.label !== link.targetLabel ||
-            target.collection !== origin.collection : target && target.sourceID !== 'takoboto')) {
+        !validDestination(link, origin, targets)) {
         throw new Error('Invalid JGram discussion reference: ' + key);
     }
 }
@@ -80,6 +100,7 @@ export function lookupRelationshipGraph(graph, ruleID, kind = null) {
                 !local.some(ref => ref.bindings.some(b => b.ruleID === ruleID))) {
                 throw new Error('Invalid relationship position: ' + key);
             }
+            checkAnnotation(key, link, origin, targets);
             if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
             seen.add(key);
             positions.set(key, link);

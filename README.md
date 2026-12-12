@@ -165,6 +165,8 @@ After building the JS client, SQLite database and five external catalogs from th
 node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/to/jgram-history.json /path/to/wiktionary.json /path/to/ninjal.json /path/to/jlse.json
 ```
 
+Append a relationship graph JSON path as a sixth argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence and declared destinations. If annotations are present it checks the selection, dates and exact wording against the historical catalog.
+
 This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It compares credits, licenses, modification notices and revision metadata, checks each variant for a guide outside Takoboto and rejects dangling NINJAL comparison targets. The report counts direct historical captures and shows distinct rules, cited references and placements per source. `multiSourceRules` counts variants with at least two distinct catalog sources. Multiple definitions from one publisher count as one source. It does not test live HTTP availability.
 
 ## Examples and translations

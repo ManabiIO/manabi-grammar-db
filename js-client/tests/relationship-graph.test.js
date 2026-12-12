@@ -62,6 +62,37 @@ it('rejects unsupported queries, missing source credits and inconsistent binding
     }
 });
 
+it('keeps contributor annotations attached to credited declarations and their original replay', () => {
+    const graph = fixture();
+    const id = 'jgram-wayback:one', key = id + '/archived-related/2';
+    const page = 'http://jgram.org/pages/viewOne.php?tagE=one';
+    const replay = 'https://web.archive.org/web/20200101000000id_/' + page;
+    graph.sources['jgram-wayback'] = { ...graph.sources.ninjal, id: 'jgram-wayback', licenseID: 'CC-BY-SA-2.0',
+        licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/' };
+    graph.rules.a.outgoing = [key];
+    graph.rules.a.incoming = [];
+    graph.rules.a.referenceIDs = [id];
+    graph.references[id] = { sourceID: 'jgram-wayback', archiveTimestamp: '20200101000000',
+        sourceURL: page, archiveURL: replay, label: 'one', collection: 'latest-indexed', bindings: [{ ruleID: 'a', ruleVersion: 1 }] };
+    graph.references['jgram-wayback:two'] = { sourceID: 'jgram-wayback', bindings: [],
+        captureKey: 'two', label: 'other', collection: 'latest-indexed' };
+    const link = { originReferenceID: id, kind: 'archived-related', sourceID: 'jgram-wayback',
+        position: 2, credits: 'author', annotation: 'two (甲) [author]', annotationReviewedAt: '2026-12-12',
+        targetReferenceIDs: ['jgram-wayback:two'], targetCaptureKey: 'two', targetLabel: 'other' };
+    graph.positions[key] = link;
+    const read = () => lookupRelationshipGraph(graph, 'a');
+    expect(read().positions[key].annotation).toBe(link.annotation);
+    for (const changes of [{ credits: null }, { credits: 'other' }, { annotation: '� [author]' },
+        { targetLabel: 'wrong' }, { targetCaptureKey: null },
+        { position: 3 }, { annotationReviewedAt: undefined }, { annotation: undefined }, { kind: 'note-link' }]) {
+        graph.positions[key] = { ...link, ...changes };
+        expect(read).toThrow(/annotation/);
+    }
+    graph.positions[key] = link;
+    graph.references[id].archiveURL = 'https://example.org/';
+    expect(read).toThrow(/annotation/);
+});
+
 it('requires attribution and the original destination for discussion mentions', () => {
     const graph = fixture();
     const id = 'jgram-wayback:one';

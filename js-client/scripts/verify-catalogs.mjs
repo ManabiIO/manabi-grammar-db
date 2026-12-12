@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { ManabiGrammarDbClient } from '../dist/index.js';
+import { lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
-assert.equal(paths.length, 5, 'Expected JGram, history, Wiktionary, NINJAL and Stack Exchange JSON paths');
+assert.ok(paths.length === 5 || paths.length === 6,
+    'Expected JGram, history, Wiktionary, NINJAL, Stack Exchange and optionally a relationship graph');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const [jgram, history, wiki, ninjal, answers] = paths.map(read);
+const [jgram, history, wiki, ninjal, answers, graph] = paths.map(read);
 const registry = read(new URL('../../dist/reference-registry.json', import.meta.url));
 const refs = new Map(registry.references.map(r => [r.id, r]));
 const rules = Map.groupBy(registry.bindings, b => b.ruleID);
@@ -63,11 +64,84 @@ for (const entry of ninjal.entries) {
     }
 }
 
+if (graph !== undefined) {
+    assert.equal(Object.keys(graph.rules).length, rules.size, 'Unexpected graph size');
+    assert.deepEqual(graph.sources.ninjal, ninjal.source, 'Graph NINJAL release');
+    assert.deepEqual(graph.sources.takoboto.release, jgram.source.release, 'Graph JGram release');
+    for (const entry of ninjal.entries) {
+        assert.deepEqual(graph.references[entry.referenceID].bindings, entry.bindings, entry.referenceID);
+        for (const link of entry.relationships) {
+            const id = [entry.referenceID, link.kind, link.position].join('/');
+            const position = graph.positions[id];
+            assert.deepEqual(position.targetReferenceIDs, link.targetReferenceIDs ??
+                (link.targetReferenceID ? [link.targetReferenceID] : []), id);
+            for (const field of ['candidateReferenceIDs', 'resolution', 'reviewedAt', 'reviewedVia', 'label']) {
+                assert.deepEqual(position[field], link[field], id + ' ' + field);
+            }
+        }
+    }
+    // Reconstruct both indexes, including repeated positions but only one
+    // incoming entry per lesson when several senses land on that lesson.
+    const indexes = new Map([...rules.keys()].map(id => [id, { incoming: [], outgoing: [] }]));
+    for (const [key, p] of Object.entries(graph.positions)) {
+        for (const b of graph.references[p.originReferenceID].bindings) indexes.get(b.ruleID).outgoing.push(key);
+        const ids = p.targetReferenceIDs.flatMap(id => graph.references[id].bindings.map(b => b.ruleID));
+        for (const id of new Set(ids)) indexes.get(id).incoming.push(key);
+    }
+    for (const [id, index] of indexes) {
+        for (const direction of ['outgoing', 'incoming']) {
+            assert.deepEqual(graph.rules[id][direction], index[direction], id + ' ' + direction);
+        }
+    }
+    counts.graphPositions = Object.keys(graph.positions).length;
+    counts.annotationPositions = Object.values(graph.positions).filter(p => p.annotation !== undefined).length;
+    const archive = graph.sources['jgram-wayback'];
+    if (archive) {
+        for (const field of ['release', 'attributionURL', 'licenseURL', 'licenseID', 'attribution']) {
+            assert.deepEqual(archive[field], history.source[field], 'Historical graph ' + field);
+        }
+        const review = read(new URL('../../references/jgram-annotations.json', import.meta.url));
+        assert.equal(review.archiveSHA256, archive.release.assets['grammar.sqlite']);
+        const selected = counts.annotationPositions ? review.positions : {};
+        assert.equal(counts.annotationPositions, Object.keys(selected).length, 'Missing or extra graph annotations');
+        for (const capture of history.captures) {
+            const origin = 'jgram-wayback:' + capture.captureKey;
+            const reference = graph.references[origin];
+            const b = capture.currentBinding;
+            assert.deepEqual(reference.bindings, b ? [{ ruleID: b.ruleID, ruleVersion: b.ruleVersion }] : [], origin);
+            for (const field of ['sourceURL', 'archiveURL', 'credits', 'collection', 'bindingEvidence']) {
+                assert.deepEqual(reference[field], capture[field], origin + ' ' + field);
+            }
+            for (const link of capture.relationships) {
+                const key = origin + '/archived-related/' + link.position;
+                const position = graph.positions[key];
+                const ids = selected[capture.captureKey + '/' + link.position];
+                assert.equal(position.credits, link.credits, key);
+                assert.equal(position.targetLabel, link.targetLabel, key);
+                assert.equal(position.targetCaptureKey, link.targetCaptureKey, key);
+                assert.deepEqual(position.targetReferenceIDs, link.targetCaptureKey ?
+                    ['jgram-wayback:' + link.targetCaptureKey] : link.targetBinding ? [link.targetBinding.referenceID] : [], key);
+                assert.equal(position.annotation, ids ? link.annotation : undefined, key);
+                assert.equal(position.annotationReviewedAt, ids ? review.reviewedAt : undefined, key);
+                if (ids) assert.deepEqual(ids, [capture.currentBinding.entryID, link.targetBinding.entryID], key);
+            }
+        }
+    } else {
+        assert.equal(counts.annotationPositions, 0, 'Historical annotations without archive');
+    }
+}
+
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
     for (const { data } of client.all()) {
         const { ruleID, ruleVersion } = data;
         const bindings = rules.get(ruleID);
+        if (graph !== undefined) {
+            const { lesson } = lookupRelationshipGraph(graph, ruleID);
+            for (const field of ['ruleVersion', 'targetLanguage', 'headword', 'variant']) {
+                assert.equal(lesson[field], data[field], ruleID + ' ' + field);
+            }
+        }
         assert.ok(bindings?.length && bindings.every(b => b.references.length && b.ruleVersion === ruleVersion),
             'Missing or stale binding for ' + ruleID);
         const expected = bindings.map(({ ruleID: _, ...binding }) => binding);
