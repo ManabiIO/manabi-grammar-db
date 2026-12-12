@@ -180,10 +180,12 @@
         "modifications": {"type": "string", "minLength": 1},
         "sentenceDB": {
           "type": "object",
-          "required": ["snapshotID", "release", "archive", "occurrenceID"],
+          "required": ["snapshotID", "archive", "occurrenceID"],
+          "oneOf": [{"required": ["release"]}, {"required": ["buildID"]}],
           "additionalProperties": false,
           "properties": {
             "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "buildID": {"enum": ["build_199b7f4c4ca2fc4d6f9ff37cca4ec741", "build_1de6decc951a63c7d41de25290870f29"]},
             "release": {"enum": ["corpus-wikipedia-further-2026-11-04", "corpus-wikipedia-expanded-2026-11-04"]},
             "archive": {"type": "string", "pattern": "^corpus-[0-9]{4}[.]normalized[.]zip$"},
             "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"}

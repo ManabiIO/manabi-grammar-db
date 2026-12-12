@@ -1,10 +1,11 @@
 import copy
 import io
+import json
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from content import validate_example_provenance, validate_source_content
+from content import YAML_SCHEMA, validate, validate_example_provenance, validate_source_content
 from local_translation import AI_PREFIX
 import wikipedia_examples as wiki
 
@@ -75,6 +76,32 @@ class WikipediaTests(unittest.TestCase):
             read.assert_called_once_with(Path.cwd(), "additions.json", wiki.INDEXES[wiki.EXPANDED])
         with patch.dict(self.item["provenance"]["sentenceDB"], release=wiki.EXPANDED), self.assertRaises(ValueError):
             validate_example_provenance(self.data, "ja", "fixture")
+
+    def test_research_indexes_cannot_be_relabelled_or_mixed_with_releases(self):
+        from pathlib import Path
+        index = {"build_id": wiki.MORE, "kind": "normalized-corpus-buckets", "schema_version": 1,
+                 "complete": True, "archives": [{"name": self.archive, "sha256": "abc"}]}
+        for changes in ({"build_id": wiki.SCALE}, {"complete": False}, {"schema_version": 2},
+                        {"kind": "release"}, {"archives": index["archives"] * 2}):
+            with self.subTest(changes=changes), patch.object(
+                wiki, "verified_bytes", return_value=json.dumps({**index, **changes}).encode()
+            ) as read, self.assertRaisesRegex(ValueError, "research build|Duplicate"):
+                wiki.select(Path.cwd(), wiki.MORE, [])
+            read.assert_called_once_with(Path.cwd(), "normalized-buckets.json", wiki.BUILDS[wiki.MORE][1])
+
+        oid = next(key for key, pin in wiki.REVIEWED.items() if pin[0] == wiki.MORE)
+        item = wiki.example(self.archive, oid, "12", "A B", "123", "C")
+        loc = item["provenance"]["sentenceDB"]
+        self.assertEqual(loc["buildID"], wiki.MORE)
+        self.assertNotIn("release", loc)
+        schema = YAML_SCHEMA["$defs"]["wikipediaProvenance"]["properties"]["sentenceDB"]
+        validate(loc, schema, "fixture")
+        for bad in ({**loc, "release": wiki.FURTHER}, {**loc, "buildID": "unknown"},
+                    {k: v for k, v in loc.items() if k != "buildID"}):
+            with self.assertRaises(ValueError):
+                validate(bad, schema, "fixture")
+        with patch.dict(loc, buildID=wiki.SCALE), self.assertRaises(ValueError):
+            wiki.validate(item, "ja", "fixture")
 
     def test_credits_and_ai_wording_are_separate(self):
         original = copy.deepcopy(self.item)

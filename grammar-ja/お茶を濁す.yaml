@@ -1,3 +1,62 @@
 ruleID: grammar.ja.source.takoboto.1604
 ruleVersion: 1
 examples: []
+exampleSentences:
+- sentence: ウェスラーの友人であるリチャード・ギアは本作への出演を許諾していたが、撮影については1年以上もの間に渡ってお茶を濁していた。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110314852
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_8cefd254a9e6f6850d218844f1f45196
+      url: https://ja.wikipedia.org/w/index.php?oldid=110314852
+      publishedText: ウェスラーの友人であるリチャード・ギアは本作への出演を許諾していたが、撮影については1年以上もの間に渡ってお茶を濁していた。
+      publishedTextSHA256: 169a913933ab4e29e241ac5be8e9e93f827ac16d0e04d8b9f4549a4e3bcbab5d
+    article:
+      title: ムービー43
+      pageID: '2829720'
+      revisionID: '110314852'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E3%83%A0%E3%83%BC%E3%83%93%E3%83%BC43&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=86582120
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: ムービー43 — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      buildID: build_1de6decc951a63c7d41de25290870f29
+      archive: corpus-0010.normalized.zip
+      occurrenceID: sent_8cefd254a9e6f6850d218844f1f45196
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Richard Gere, a friend of Wessler’s, had agreed to appear in the film, but for over a year he kept giving vague answers about when he would shoot his scenes.'
+- sentence: 責められていると感じたバルクはマイケルを救えなかったトラーを責めてお茶を濁したが、トラーは気候変動こそキリスト教徒が直視すべき問題ではないかと思うようになる。
+  sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=108643241
+  provenance:
+    provider: Japanese Wikipedia
+    original:
+      language: ja
+      sentenceID: sent_664fc4ec72f1e0cc835f98c7d4eba861
+      url: https://ja.wikipedia.org/w/index.php?oldid=108643241
+      publishedText: 責められていると感じたバルクはマイケルを救えなかったトラーを責めてお茶を濁したが、トラーは気候変動こそキリスト教徒が直視すべき問題ではないかと思うようになる。
+      publishedTextSHA256: 5b3d6b7e2e8e2eaed48e8140dd0876ce62bfc491a9414cd019ec8efe88eb88e9
+    article:
+      title: 魂のゆくえ (映画)
+      pageID: '3803094'
+      revisionID: '108643241'
+      historyURL: https://ja.wikipedia.org/w/index.php?title=%E9%AD%82%E3%81%AE%E3%82%86%E3%81%8F%E3%81%88+%28%E6%98%A0%E7%94%BB%29&action=history
+      earlierRevisionURL: https://ja.wikipedia.org/w/index.php?oldid=84766609
+    license:
+      id: CC-BY-SA-4.0
+      url: https://creativecommons.org/licenses/by-sa/4.0/
+    attribution: 魂のゆくえ (映画) — Japanese Wikipedia contributors; see revision history
+    modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
+    sentenceDB:
+      snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
+      buildID: build_199b7f4c4ca2fc4d6f9ff37cca4ec741
+      archive: corpus-0017.normalized.zip
+      occurrenceID: sent_664fc4ec72f1e0cc835f98c7d4eba861
+  translationOrigin: ai
+  translations:
+    en: 'AI translation: Feeling accused, Balq dodges the question by blaming Toller for failing to save Michael, but Toller begins to wonder whether climate change is precisely the issue Christians should be facing head-on.'

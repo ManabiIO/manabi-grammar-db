@@ -202,6 +202,7 @@ def main():
     parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
     parser.add_argument("--wikipedia-release", type=Path, help="Sentence DB Further Wikipedia prose release")
     parser.add_argument("--wikipedia-expanded-release", type=Path, help="Sentence DB Japanese Wikipedia expansion")
+    parser.add_argument("--wikipedia-research", type=Path, help="Sentence DB data/research directory")
     parser.add_argument("--check-wikipedia-history", action="store_true",
                         help="also check verbatim Japanese against the earlier revisions online")
     output = parser.add_mutually_exclusive_group()
@@ -221,7 +222,9 @@ def main():
         vfd_count = vfd.verify(rows, args.vfd_snapshot or args.build.resolve().parent.parent / "snapshots/yahoo-vfd-ja")
         chat_count = chat.verify(rows, args.chat_build or args.build.resolve().parent / "qualified-expanded-20261023")
         releases = args.build.resolve().parent.parent / "releases"
+        research = args.wikipedia_research or releases.parent / "research"
         wiki_count = wikipedia.verify(rows, {
+            **{key: research / name / "archives" for key, (name, _) in wikipedia.BUILDS.items()},
             wikipedia.FURTHER: args.wikipedia_release or releases / "wikipedia-further-20261104",
             wikipedia.EXPANDED: args.wikipedia_expanded_release or releases / "wikipedia-expanded-20261104",
         }, online=args.check_wikipedia_history)
@@ -236,7 +239,7 @@ def main():
     if args.print_lock:
         print(example_digest(rows))
         return
-    print(f"Verified {wiki_count} Japanese Wikipedia sentences against pinned Sentence DB releases.")
+    print(f"Verified {wiki_count} Japanese Wikipedia sentences against pinned Sentence DB releases and builds.")
     print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")

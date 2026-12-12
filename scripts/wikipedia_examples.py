@@ -15,6 +15,14 @@ PROVIDER = "Japanese Wikipedia"
 SNAPSHOT = "568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0"
 FURTHER = "corpus-wikipedia-further-2026-11-04"
 EXPANDED = "corpus-wikipedia-expanded-2026-11-04"
+# Local Sentence DB research builds have no public release tag. Pin the
+# normalized archive index and keep the upstream build identity in each row.
+SCALE = "build_199b7f4c4ca2fc4d6f9ff37cca4ec741"
+MORE = "build_1de6decc951a63c7d41de25290870f29"
+BUILDS = {
+    SCALE: ("wiki-scale-20261212-lQL7PT", "00b4a2b07f712887b5cfa22fc4b038981da247bedeba6eaa4ec86bc27de365a9"),
+    MORE: ("wiki-more-20261212-xECkEe", "d8e083f3030dd02f3604bfc14b83c19f8e9d3980703b305e6186e022c051ed64"),
+}
 INDEXES = {
     EXPANDED: "8f3be7926ed04966e0ebc66490d0512ed4805b7dbd552fe8ce6b5bb515b6b9da",
     FURTHER: "9cf9f8d5bf8741341db5f24516eb0a55a6c5a5a38f463470766f48cd880307b7",
@@ -44,6 +52,8 @@ REVIEWED = {
     "sent_e1ace3af60481d3df3cfc2fd9d8ff6ce": (EXPANDED, "87002604"),
     "sent_9ec933a5c8299550abd07ef58947d561": (EXPANDED, "83738178"),
     "sent_2a061b4d5a92b4d9e3bffd6de106c18c": (FURTHER, "85781532"),
+    "sent_8cefd254a9e6f6850d218844f1f45196": (MORE, "86582120"),
+    "sent_664fc4ec72f1e0cc835f98c7d4eba861": (SCALE, "84766609"),
 }
 
 
@@ -51,6 +61,7 @@ def example(archive, occurrence, page, title, revision, text):
     if occurrence not in REVIEWED or not text.strip() or not title.strip():
         raise ValueError("Expected a reviewed Wikipedia occurrence, title and sentence")
     tag, earlier = REVIEWED[occurrence]
+    origin = {"buildID": tag} if tag in BUILDS else {"release": tag}
     url = BASE + "index.php?oldid=" + revision
     return {
         "sentence": text, "sourceUrl": url,
@@ -64,7 +75,7 @@ def example(archive, occurrence, page, title, revision, text):
             "license": dict(LICENSE),
             "attribution": f"{title} — Japanese Wikipedia contributors; see revision history",
             "modifications": NOTICE,
-            "sentenceDB": {"snapshotID": SNAPSHOT, "release": tag, "archive": archive,
+            "sentenceDB": {"snapshotID": SNAPSHOT, **origin, "archive": archive,
                            "occurrenceID": occurrence},
         },
     }
@@ -115,10 +126,19 @@ def admitted(name, work, occurrence, sentence):
 
 def select(release, tag, keys):
     release = release.resolve(strict=True)
-    if tag not in INDEXES:
+    if tag in BUILDS:
+        index = json.loads(verified_bytes(release, "normalized-buckets.json", BUILDS[tag][1]))
+        if (index.get("build_id") != tag or index.get("kind") != "normalized-corpus-buckets"
+                or index.get("complete") is not True or index.get("schema_version") != 1):
+            raise ValueError("Unexpected Wikipedia research build")
+        files = index["archives"]
+    elif tag in INDEXES:
+        files = json.loads(verified_bytes(release, "additions.json", INDEXES[tag]))["assets"]
+    else:
         raise ValueError("Unknown Wikipedia release")
-    index = json.loads(verified_bytes(release, "additions.json", INDEXES[tag]))
-    assets = {a["name"]: a["sha256"] for a in index["assets"]}
+    assets = {a["name"]: a["sha256"] for a in files}
+    if len(assets) != len(files):
+        raise ValueError("Duplicate Wikipedia archive name")
     grouped = defaultdict(set)
     for name, occurrence in keys:
         if name not in assets or occurrence not in REVIEWED or REVIEWED[occurrence][0] != tag:
@@ -163,7 +183,8 @@ def verify(rows, releases, *, online=False):
              if e.get("provenance", {}).get("provider") == PROVIDER]
     grouped = defaultdict(list)
     for item in items:
-        grouped[item["provenance"]["sentenceDB"]["release"]].append(item)
+        loc = item["provenance"]["sentenceDB"]
+        grouped[loc.get("buildID") or loc.get("release")].append(item)
     for tag, group in grouped.items():
         if tag not in releases:
             raise ValueError(f"Missing Sentence DB release: {tag}")
