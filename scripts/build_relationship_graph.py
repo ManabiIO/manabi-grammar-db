@@ -2,9 +2,10 @@
 import argparse
 import sqlite3
 from pathlib import Path
+from urllib.parse import unquote_plus
 import xml.etree.ElementTree as ET
 
-from build_jgram_history import build_history
+from build_jgram_history import JGRAM_PAGE, build_history
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from content import ROOT, load_registry, public_catalog
@@ -46,8 +47,10 @@ def index_graph(rows, links, registry, ninjal, history=None):
                  {k: entry[k] for k in ("title", "member", "memberSHA256", "sense", "category")})
 
     def add(source, origin, kind, position, targets, **evidence):
-        # Link numbering restarts in each contributor note.
-        scope = f"/{evidence['notePosition']}" if kind == "note-link" else ""
+        # Link numbering restarts in each contributor note or comment.
+        scope = ""
+        if kind in ("note-link", "comment-link"):
+            scope = "/" + str(evidence["notePosition" if kind == "note-link" else "commentPosition"])
         key = f"{origin}/{kind}{scope}/{position}"
         if key in positions:
             raise ValueError(f"Duplicate graph position: {key}")
@@ -102,6 +105,9 @@ def index_graph(rows, links, registry, ninjal, history=None):
                 "archiveURL", "archiveTimestamp", "sourceURL", "credits", "sourceSectionsComplete",
                 "omittedSections", "omittedNoteLinkCount", "damagedTitle", "damagedLabel",
             )}
+            if "commentLinks" in item:
+                for field in ("omittedCommentLinkCount", "samePageCommentLinkCount"):
+                    metadata[field] = item[field]
             if item["damagedTitle"]:
                 metadata["title"] = None
             if item["damagedLabel"]:
@@ -110,7 +116,10 @@ def index_graph(rows, links, registry, ninjal, history=None):
 
         for item in history["captures"]:
             origin = historical_ref(item["captureKey"])
-            for field, kind in (("relationships", "archived-related"), ("noteLinks", "note-link")):
+            for field, kind in (("relationships", "archived-related"), ("noteLinks", "note-link"),
+                                ("commentLinks", "comment-link")):
+                if field == "commentLinks" and field not in item:
+                    continue
                 for link in item[field]:
                     capture = link["targetCaptureKey"]
                     binding = link["targetBinding"]
@@ -129,14 +138,26 @@ def index_graph(rows, links, registry, ninjal, history=None):
                     evidence = {k: link[k] for k in ("targetLabel", "targetCaptureKey", "credits")}
                     if kind == "note-link":
                         evidence["notePosition"] = link["notePosition"]
+                    elif kind == "comment-link":
+                        page = JGRAM_PAGE.fullmatch(link["targetPageURL"])
+                        if (not page or unquote_plus(page[1]) != link["targetLabel"] or not link["credits"]
+                                or not link["credits"].strip() or link["targetLabel"] == item["label"]
+                                or type(link["commentPosition"]) is not int or link["commentPosition"] < 0):
+                            raise ValueError(f"Invalid historical comment link: {origin}")
+                        evidence["commentPosition"] = link["commentPosition"]
+                        evidence["targetPageURL"] = link["targetPageURL"]
                     add(source, origin, kind, link["position"], targets, **evidence)
     return {"schemaVersion": 1, "sources": sources, "rules": rules, "references": references, "positions": positions}
 
 
-def build_graph(archive, root=ROOT, *, jgram_archive=None):
+def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False):
+    if include_comment_links and jgram_archive is None:
+        raise ValueError("--include-comment-links requires --jgram-archive")
     rows, links = public_catalog(root)
     registry = load_registry(root / "references/registry.json")
-    history = build_history(jgram_archive, root) if jgram_archive is not None else None
+    history = None
+    if jgram_archive is not None:
+        history = build_history(jgram_archive, root, include_comment_links=include_comment_links)
     return index_graph(rows, links, registry, build_catalog(archive, root), history)
 
 
@@ -144,10 +165,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="pinned NINJAL XML ZIP")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
+    parser.add_argument("--include-comment-links", action="store_true",
+                        help="include credited cross-page mentions in archived JGram discussions")
     parser.add_argument("--output", type=Path, required=True, help="new graph JSON path")
     args = parser.parse_args()
     try:
-        write_catalog(args.output, build_graph(args.archive, jgram_archive=args.jgram_archive))
+        graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
+                            include_comment_links=args.include_comment_links)
+        write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))
 

@@ -123,7 +123,7 @@ class NoteLinks(HTMLParser):
         page = (dict(attrs).get("href") or "").partition("#")[0]
         if match := JGRAM_PAGE.fullmatch(page):
             label = unquote_plus(match[1])
-            self.targets.append(None if damaged(label) else label)
+            self.targets.append((None if damaged(label) else label, page))
 
 
 def damaged(text):
@@ -163,7 +163,7 @@ def observation(record, identifier, label, url, replay, stamp):
             "sourceSectionsComplete": not omitted, "omittedSections": omitted}
 
 
-def historical_entries(archive, current, selected):
+def historical_entries(archive, current, selected, *, include_comment_links=False):
     captures = {}
     by_label = defaultdict(list)
     positions = set()
@@ -203,7 +203,36 @@ def historical_entries(archive, current, selected):
         keys = by_label.get((item["collection"], target), ())
         if len(keys) > 1:
             return {"targetCaptureKey": None, "targetBinding": None}
-        return {"targetCaptureKey": keys[0] if keys else None, "targetBinding": current.get(target)}
+        if keys:
+            return {"targetCaptureKey": keys[0], "targetBinding": captures[keys[0]]["currentBinding"]}
+        return {"targetCaptureKey": None, "targetBinding": current.get(target)}
+
+    if include_comment_links:
+        for item in captures.values():
+            item.update(commentLinks=[], omittedCommentLinkCount=0, samePageCommentLinkCount=0)
+        for key, position, credit, html in archive.execute(
+            "SELECT entry_key, position, credits_raw, body_html FROM archive_comments ORDER BY entry_key, position"
+        ):
+            if key not in captures or type(position) is not int or position < 0:
+                raise ValueError(f"Invalid historical comment origin: {key}/{position}")
+            item = captures[key]
+            parser = NoteLinks()
+            parser.feed(html)
+            parser.close()
+            for index, (target, page) in enumerate(parser.targets):
+                if target is None:
+                    item["omittedCommentLinkCount"] += 1
+                elif target == item["label"]:
+                    # Most are jumps to a numbered example on this same page.
+                    item["samePageCommentLinkCount"] += 1
+                else:
+                    if not credit or not credit.strip() or damaged(credit):
+                        raise ValueError(f"Missing historical comment credit: {key}/{position}")
+                    item["commentLinks"].append({
+                        "commentPosition": position, "position": index, "targetLabel": target,
+                        "targetPageURL": page, "credits": credit,
+                        **destination(item, target),
+                    })
 
     wanted = {(label, position) for label, positions in selected.items() for position in positions}
     found = set()
@@ -216,7 +245,7 @@ def historical_entries(archive, current, selected):
         parser = NoteLinks()
         parser.feed(html)
         parser.close()
-        for index, target in enumerate(parser.targets):
+        for index, (target, _) in enumerate(parser.targets):
             if target is None:
                 item["omittedNoteLinkCount"] += 1
                 continue
@@ -252,7 +281,7 @@ def historical_entries(archive, current, selected):
     return list(captures.values())
 
 
-def build_history(path, root=ROOT):
+def build_history(path, root=ROOT, *, include_comment_links=False):
     registry = load_registry(root / "references/registry.json")
     source = takoboto_source(registry)
     references = {r["id"]: r for r in registry["references"] if r["sourceID"] == "takoboto"}
@@ -274,7 +303,12 @@ def build_history(path, root=ROOT):
         )
         bindings = exact_rule_bindings(registry, collect_rows(root, registry=registry), references)
         index = current_index(archive, catalog_entries(archive, references, bindings))
-        captures = historical_entries(archive, index, NOTES)
+        captures = historical_entries(archive, index, NOTES, include_comment_links=include_comment_links)
+        if include_comment_links:
+            header["modifications"] += (
+                " Included credited links to other pages in contributor comments. Omitted comment bodies,"
+                " links to the same page and unreadable destinations."
+            )
     return {"schemaVersion": 1, "source": header, "captures": captures}
 
 

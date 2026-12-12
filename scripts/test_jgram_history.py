@@ -14,6 +14,7 @@ class JGramHistoryTests(unittest.TestCase):
             INSERT INTO entries VALUES (10, 'one'), (20, 'two');
             CREATE TABLE archive_entries (key, source_id, label, title, category, source_url, archive_url,
                                           archive_timestamp, credits_raw, record_json);
+            CREATE TABLE archive_comments (entry_key, position, body_text, credits_raw, body_html);
             CREATE TABLE archive_notes (entry_key, position, body_text, credits_raw, body_html);
             CREATE TABLE archive_relationships (entry_key, position, target_label, label, annotation_text, credits_raw);
         """)
@@ -65,6 +66,37 @@ class JGramHistoryTests(unittest.TestCase):
         self.assertIsNone(unresolved["targetBinding"])
         self.assertIsNone(unresolved["targetCaptureKey"])
 
+    def test_opt_in_discussion_extracts_credited_page_mentions_only(self):
+        html = "".join(f'<a href="http://jgram.org/pages/viewOne.php?tagE={label}">OMIT</a>'
+                       for label in ["one#456", "%01", "two", "group+A", "missing"])
+        html += '<a href="https://example.org/">outside</a>'
+        self.db.execute("INSERT INTO archive_comments VALUES (?,?,?,?,?)", (self.a, 9, "OMIT", "author", html))
+        self.assertNotIn("commentLinks", self.project()[1])
+
+        def project():
+            return historical_entries(self.db, current_index(self.db, self.entries), {}, include_comment_links=True)
+
+        group, one = project()
+        self.assertEqual(one["samePageCommentLinkCount"], 1)
+        self.assertEqual(one["omittedCommentLinkCount"], 1)
+        self.assertEqual([(x["commentPosition"], x["position"], x["targetLabel"], x["credits"])
+                          for x in one["commentLinks"]],
+                         [(9, 2, "two", "author"), (9, 3, "group A", "author"), (9, 4, "missing", "author")])
+        current, archived, unresolved = one["commentLinks"]
+        self.assertEqual(archived["targetPageURL"], "http://jgram.org/pages/viewOne.php?tagE=group+A")
+        self.assertEqual(current["targetBinding"], self.entries[20])
+        self.assertEqual(archived["targetCaptureKey"], self.b)
+        self.assertIsNone(unresolved["targetCaptureKey"])
+        self.assertIsNone(unresolved["targetBinding"])
+        self.assertEqual(group["commentLinks"], [])
+        self.assertNotIn("OMIT", json.dumps(one))
+        self.db.execute("UPDATE archive_comments SET credits_raw=' '")
+        with self.assertRaisesRegex(ValueError, "credit"):
+            project()
+        self.db.execute("UPDATE archive_comments SET position=-1")
+        with self.assertRaisesRegex(ValueError, "origin"):
+            project()
+
     def test_backup_cannot_replace_latest_notes_or_redirect_links_to_another_collection(self):
         url = "http://jgram.org/pages/viewOne.php?tagE=group+A&date=2015-2-24"
         self.insert_capture("c" * 64, 30, "group A", url, snapshot="archivebot-2015-02",
@@ -77,6 +109,20 @@ class JGramHistoryTests(unittest.TestCase):
         self.assertEqual(backup["omittedSections"], ["Tutorial"])
         self.assertEqual(backup["notes"], [])
         self.assertEqual(origin["relationships"][0]["targetCaptureKey"], latest["captureKey"])
+
+    def test_unique_capture_uses_its_verified_binding_even_after_rename(self):
+        self.db.execute("INSERT INTO entries VALUES (663, 'そう')")
+        binding = dict(entryID=663, ruleID="hearsay", ruleVersion=8, referenceID="takoboto:663")
+        self.entries[663] = binding
+        key = "c" * 64
+        self.insert_capture(key, 663, "sou-2", "http://jgram.org/pages/viewOne.php?tagE=sou-2",
+                            observation_kind="earlier-indexed-revision")
+        self.db.execute("UPDATE archive_entries SET title='そう' WHERE key=?", (key,))
+        self.db.execute("INSERT INTO archive_relationships VALUES (?,?,?,?,?,?)",
+                        (key, 0, "sou-2", "self", "annotation", "credit"))
+        target = next(c for c in self.project() if c["captureKey"] == key)["relationships"][0]
+        self.assertEqual(target["targetCaptureKey"], key)
+        self.assertEqual(target["targetBinding"], binding)
 
     def test_shared_label_does_not_invent_a_destination(self):
         self.insert_capture("d" * 64, 40, "group A", "http://jgram.org/pages/viewOne.php?tagE=group+A",

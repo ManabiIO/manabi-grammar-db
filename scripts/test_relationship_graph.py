@@ -1,6 +1,6 @@
 import unittest
 
-from build_relationship_graph import index_graph
+from build_relationship_graph import build_graph, index_graph
 from query_relationship_graph import lookup, summarize
 
 
@@ -163,6 +163,33 @@ class RelationshipGraphTests(unittest.TestCase):
                          ["jgram-wayback:one/archived-related/0"])
         self.assertEqual(lookup(graph, "a", "archived-related")["outgoing"]["withoutNeighbor"],
                          ["jgram-wayback:one/archived-related/1"])
+
+    def test_discussion_links_preserve_comment_positions_and_do_not_replace_notes(self):
+        with self.assertRaisesRegex(ValueError, "requires --jgram-archive"):
+            build_graph(None, include_comment_links=True)
+        h = self.history()
+        a, b = h["captures"]
+        a.update(commentLinks=[], omittedCommentLinkCount=1, samePageCommentLinkCount=2)
+        for n in [0, 1]:
+            a["commentLinks"].append(dict(commentPosition=n, position=0, targetLabel="two",
+                                          targetCaptureKey="two", targetBinding=b["currentBinding"],
+                                          targetPageURL="http://jgram.org/pages/viewOne.php?tagE=two",
+                                          credits="writer", body="EXCLUDED"))
+        graph = self.graph(h)
+        view = lookup(graph, "b", "comment-link")
+        keys = [f"jgram-wayback:one/comment-link/{n}/0" for n in (0, 1)]
+        self.assertEqual(view["incoming"]["neighbors"]["a"]["positions"], keys)
+        self.assertEqual(view["positions"][keys[1]]["credits"], "writer")
+        self.assertEqual(view["references"]["jgram-wayback:one"]["samePageCommentLinkCount"], 2)
+        self.assertEqual(summarize(graph, "note-link")["positions"], 2)
+        self.assertNotIn("EXCLUDED", str(graph))
+        for changes in (dict(credits=""), dict(targetLabel="one"), dict(commentPosition=-1),
+                        dict(commentPosition=1), dict(targetPageURL="https://example.org")):
+            original = a["commentLinks"][0]
+            a["commentLinks"][0] = {**original, **changes}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.graph(h)
+            a["commentLinks"][0] = original
 
     def test_current_binding_without_replay_keeps_both_credits(self):
         history = self.history()

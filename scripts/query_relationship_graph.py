@@ -87,7 +87,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("rule_id", nargs="?", help="stable lesson ID")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
-    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link"])
+    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())

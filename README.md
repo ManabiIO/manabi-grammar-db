@@ -128,6 +128,8 @@ mise exec -- python scripts/query_relationship_graph.py /path/to/with-history.js
 
 The expanded graph has 5,025 positions. It keeps 1,936 historical relationship declarations under `archived-related` and 607 internal links from contributor notes under `note-link`. A note link identifies a mention. It makes no claim of equivalence, contrast or recommendation. The link’s `position` is local to its `notePosition`. Separate captures can repeat the same observation. The graph omits note bodies and annotations.
 
+For discussion links, add `--include-comment-links` alongside `--jgram-archive`. This opt-in graph includes 306 cross-page mentions from archived JGram comments, separately queryable with `--kind comment-link`. A mention may be a question, a correction or an administrative suggestion. Display it as a discussion reference. The graph keeps the contributor credit, `commentPosition`, zero-based link position within the comment and original `targetPageURL`. Use the origin capture’s `archiveURL` to read the discussion. Comment text stays out of the graph. The per-capture counts `samePageCommentLinkCount` and `omittedCommentLinkCount` cover 1,743 same-page jumps and 266 unreadable destinations. These positions are skipped without renumbering later links.
+
 Keep the collection, original and replay URLs, entry and link credits, and source notices with historical results. A link may identify a current lesson even when no destination was captured in that collection. In this case `targetCaptureKey` is null and the lookup includes both the archive and current JGram credits. A label with neither a confirmed lesson nor a unique capture has an empty target list.
 
 ### Japanese Language Stack Exchange
