@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1791
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 天皇は馬子に限り許した。
+  translations:
+    en: The Emperor gave the permission only to Umako.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03050
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '16'
+      url: https://ja.wikipedia.org/w/index.php?curid=301026
+      publishedText: 天皇は馬子に限り許した。
+      publishedTextSHA256: 5f6aefd5e00da5ca289fc843a59ca00a789db40d8889ac5de9ac8a20142f8afa
+    translation:
+      language: en
+      sentenceID: '16'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Emperor gave the permission only to Umako.
+      publishedTextSHA256: 65d1eee445efac50ef78d8a1bc2e5ff20b787ecdb20ac7124eb3d3a3fb4da09d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03050.xml
+      sha256: 59879959d31e22f82ccbe197a00181b438bbdcf45746f5265343f4a831ba1857
+      title: 物部守屋
+      pageID: '301026'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CS_6660
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), Izayohi(id:13095), 赤井彗星(id:18381), Sat666(id:127263), Nnh(id:474), たね(id:10372), YurikBot(id:18605), 代言人(id:33675), Kansai explorer(id:48975), Himazin(id:22034), 663highland(id:18755), Itsmine(id:28894), 味っ子(id:17086), 廿粁(id:219234), Yas(id:739), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=301026&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), Izayohi(id:13095), 赤井彗星(id:18381), Sat666(id:127263), Nnh(id:474), たね(id:10372), YurikBot(id:18605), 代言人(id:33675), Kansai explorer(id:48975), Himazin(id:22034), 663highland(id:18755), Itsmine(id:28894), 味っ子(id:17086), 廿粁(id:219234), Yas(id:739), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_95e5f6128936ff5cbaac387d3e9e304b
+      translationID: tr_8416ef40e8fe531b5544ff3449a4a4b9
 - sentence: "学生に限り入場可。"
   translations:
     en: "Admission to students only."

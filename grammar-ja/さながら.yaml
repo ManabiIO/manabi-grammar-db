@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1529
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 市中引き回しは知名度の高い罪人が処される時にはさながらイベントと化した。
+  translations:
+    en: A shichu-hikimawashi parade involving a criminal who was a well known figure became quite like a major event.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01740
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=1290103
+      publishedText: 市中引き回しは知名度の高い罪人が処される時にはさながらイベントと化した。
+      publishedTextSHA256: c7c5e7488e82f92a5fd4b23b575ea75bf60b5ff3f3564cc40c0cbd9dd8496551
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: A shichu-hikimawashi parade involving a criminal who was a well known figure became quite like a major event.
+      publishedTextSHA256: 23d7987a3a2b2553f998c30cb73c85487556ab574868421bbb2cf682a04ac215
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01740.xml
+      sha256: 66a4155e0a2310639677b014fb3ea394ddc68730bc45f4f16cb5008133ebeef7
+      title: 市中引き回し
+      pageID: '1290103'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6256
+      copyright: copyright (c) 2010 クロウ(id:21337), 伏儀(id:142093), 矢側(id:120804), Balmung0731(id:99201), 401(id:87365), IwaimBot(id:190695), Onething(id:65263), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1290103&action=history
+    attribution: 'copyright (c) 2010 クロウ(id:21337), 伏儀(id:142093), 矢側(id:120804), Balmung0731(id:99201), 401(id:87365), IwaimBot(id:190695), Onething(id:65263), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bea0cef9b0f560080fd237df5618be37
+      translationID: tr_bb2bb8e4257cf7dc5b334da2723e24ac
 - sentence: "３人の少年はさながら猿のように木に登った。"
   translations:
     en: "Three boys climbed the trees like a bunch of monkeys."

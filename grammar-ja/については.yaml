@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.562
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 樟氏については不明。
+  translations:
+    en: Little is known about the Kusu clan.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03366
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=437678
+      publishedText: 樟氏については不明。
+      publishedTextSHA256: ad713dcb721a7f3f8285d9bc98b5afe9255acddbcc774198bb542c6c2f7dc217
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Little is known about the Kusu clan.
+      publishedTextSHA256: 10f3db71588851ebaab44239810992620e7ccb7abb95c3b0675bc3095944ed2e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03366.xml
+      sha256: 204fd3d3c8bdac0b72ec96d061b4f471f8b27e684f656e09ede72b56a6fd3111
+      title: 樟磐手
+      pageID: '437678'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TS_6664
+      copyright: copyright (c) 2010 Kinori(id:443), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=437678&action=history
+    attribution: 'copyright (c) 2010 Kinori(id:443), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_df2b92d04f1673ecc5aa60766536786b
+      translationID: tr_a1c4d6f29c6d60263f51ad78e222cb49
 - sentence: "これについてはとても不満です。"
   translations:
     en: "I'm very unhappy about this."

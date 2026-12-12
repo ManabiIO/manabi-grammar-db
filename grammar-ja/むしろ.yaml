@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.842
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 玄米茶の品質は茶葉よりもむしろ玄米の質に左右される。
+  translations:
+    en: The quality of genmaicha depends more on the quality of the brown rice than the tea leaves.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00433
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=82279
+      publishedText: 玄米茶の品質は茶葉よりもむしろ玄米の質に左右される。
+      publishedTextSHA256: e1dddcf6fc8ae079be74bbc0f4aff4ebf739d8384e396d80c50bb7bdc8852655
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The quality of genmaicha depends more on the quality of the brown rice than the tea leaves.
+      publishedTextSHA256: 2bace2a8b73b9e415e38e759592d284ef250bfd82c31e75cc10ffe3da317b2cb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00433.xml
+      sha256: d95579df5b3d7c85fd9a4b9ffb5a75617db7b5421c99c0b199c68623bdca1bff
+      title: 玄米茶
+      pageID: '82279'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TM_5848
+      copyright: copyright (c) 2010 Mnd(id:15140), Izayohi(id:13095), マクガイア(id:33346), Matsumatsumatsu(id:213718), TXiKiBoT(id:107492), Hachikou(id:10676), VVVBot(id:130101), Escarbot(id:59151), Carkuni(id:79281), Commonsenses(id:11185), VolkovBot(id:105371), SuisuiBot(id:10165), Edogawa(id:9879), 竹麦魚(id:11012), Alexbot(id:157199), Corwin(id:973), FlaBot(id:30804), Louperibot(id:128971), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=82279&action=history
+    attribution: 'copyright (c) 2010 Mnd(id:15140), Izayohi(id:13095), マクガイア(id:33346), Matsumatsumatsu(id:213718), TXiKiBoT(id:107492), Hachikou(id:10676), VVVBot(id:130101), Escarbot(id:59151), Carkuni(id:79281), Commonsenses(id:11185), VolkovBot(id:105371), SuisuiBot(id:10165), Edogawa(id:9879), 竹麦魚(id:11012), Alexbot(id:157199), Corwin(id:973), FlaBot(id:30804), Louperibot(id:128971), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fd38883e1571765d6d6076e925cc188f
+      translationID: tr_15fa8c8c0e09b6ccceb7739fda3e9785
 - sentence: "私はむしろ田舎に一人で住みたい。"
   translations:
     en: "I would rather live alone in the country."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.793
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 金額が足りない場合は鋼索線の八幡市駅で精算することになっている。
+  translations:
+    en: When the fare is insufficient, it is adjusted at Yawatashi Station of the Keihan Cable Line.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00028
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=19118
+      publishedText: 金額が足りない場合は鋼索線の八幡市駅で精算することになっている。
+      publishedTextSHA256: 7ee4e775ea2bea67637bb7b48133556f4a7ab04de929eefc820c9eb933413b9a
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: When the fare is insufficient, it is adjusted at Yawatashi Station of the Keihan Cable Line.
+      publishedTextSHA256: 9a389d35daa7c88cc787d6473441aac0716ac324b00bde10e5e88fface270621
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00028.xml
+      sha256: 5be2647d317dd0a0830827ca19e6d0c7002a773420562958db0de36b81499600
+      title: 京阪鋼索線
+      pageID: '19118'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: HL_1414
+      copyright: copyright (c) 2010 Rusk(id:9895), Bakkai(id:7233), 準急三条(id:25072), Nnh(id:474), Bergmann(id:85282), Nkensei(id:26989), Kzaral(id:66340), Kone(id:377), Mutumi06(id:82739), Mover(id:7146), 210.(id:9838), Utsuda(id:605), Maechan0360(id:40038), 目蒲東急之介(id:34741), Mop(id:12061), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=19118&action=history
+    attribution: 'copyright (c) 2010 Rusk(id:9895), Bakkai(id:7233), 準急三条(id:25072), Nnh(id:474), Bergmann(id:85282), Nkensei(id:26989), Kzaral(id:66340), Kone(id:377), Mutumi06(id:82739), Mover(id:7146), 210.(id:9838), Utsuda(id:605), Maechan0360(id:40038), 目蒲東急之介(id:34741), Mop(id:12061), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0091cabd6000c191223fd4279bf2c043
+      translationID: tr_a297c546ea01c31174df5a7b33d647ce
 - sentence: "入り口で靴を脱ぐことになっている。"
   translations:
     en: "We are supposed to take off our shoes at the entrance."

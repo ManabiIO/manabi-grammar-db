@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1271
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 外国から見ると、日本人が魚介類や卵を生で食べることは奇異に感じられることもある。
+  translations:
+    en: For foreign people, it sometimes seems strange that Japanese people eat seafood and eggs raw.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00524
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '229'
+      url: https://ja.wikipedia.org/w/index.php?curid=188753
+      publishedText: 外国から見ると、日本人が魚介類や卵を生で食べることは奇異に感じられることもある。
+      publishedTextSHA256: 7c22e40148f2865c62c849f9f1bef8e13e97bd8da58f8f7dadb57845435d4d4d
+    translation:
+      language: en
+      sentenceID: '229'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: For foreign people, it sometimes seems strange that Japanese people eat seafood and eggs raw.
+      publishedTextSHA256: 781ed59f3aaf34d515075e15f62bfd6badfea25dba37d5972179b275ec2ad6a2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00524.xml
+      sha256: 832c718ad09223794883a1b8228ca2dc80d2bc212ed8952f78c99309ab5c5cdd
+      title: 日本の文化
+      pageID: '188753'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_1759
+      copyright: copyright (c) 2010 1990+1997二世(id:133705), Tommy6-bot(id:171289), Ignis(id:28979), CommonsDelinker(id:84593), Lupinoid(id:68), Halfd(id:145364), Greenland4(id:114494), ＋－(id:17104), Towersmidland(id:87195), 海獺(id:153448), Point136(id:211299), Bit(id:2197), Shimoxx(id:9332), Number4(id:205983), Kyoww(id:126965), YukkeBot2(id:251491), 延喜(id:129300), Dongya(id:242548), Peka(id:15022), 圓福(id:175563), たね(id:10372), Open-box(id:17893), 松茸(id:27535), Kankachi1980Kan(id:201744), ウランボルグ(id:133757), Jyo81(id:180101), MDR-SK(id:192066), Bowhead(id:150177), Rusk(id:9895), Miketsukunibito(id:10208), 午後紅茶(id:14285), 伏儀(id:142093), Junger(id:10282), Suisui(id:69), Saniboh(id:10117), Flamelai(id:34490), Hary(id:95990), Ziman-JAPAN(id:40303), ホロ部(id:45183), TXiKiBoT(id:107492), やしろべえ(id:73200), Syrotyna(id:21563), Gnsin(id:12351), やきとり(id:126941), MCHC(id:208548), Real Madrid(id:27490), Ancotin(id:111878), Loveless(id:129239), USJaki(id:176741), Fugue(id:43540), ピーミン(id:243315), Apc(id:59286), Transpassive(id:12204), 水野白楓(id:22811), Juyukichi(id:16958), Aney(id:10520), Shikine(id:12962), お掃除大好き(id:99320), Yhiroyuki(id:84500), Hogué(id:18263), ＳＳＳＴ(id:84360), Otoshigo(id:80102), Asepter(id:156253), Simon Shek(id:107566), Ponsaku(id:31417), Corwin(id:973), Modoruseki(id:20630), 一文字猛(id:169827), LeonardoRob0t(id:25875), ホイップ(id:44812), SieBot(id:126695), Los688(id:12316), Ypacaraí(id:11031), Eskimbot(id:29676), Hamachidori(id:92646), Mishika(id:276), Smallers(id:74093), Tribot(id:186681), OKBot(id:143139), Nyanya(id:55612), Opponent(id:720), Tmtm(id:14181), AlnoktaBOT(id:135808), IwaimBot(id:190695), 白糸(id:47025), STB-1(id:8775), DumZiBoT(id:230315), CecilK(id:150817), マクガイア(id:33346), 月景(id:149878), BOT-Superzerocool(id:65015), Neko2(id:21083), SilvonenBot(id:190970), 廬舎那憂(id:168188), Me2hero(id:12313), Wakkubox(id:30396), 四畳半呑安処(id:43273), Grgcox(id:69375), Alexbot(id:157199), TT(id:46431), ハマグリ大好き(id:78322), Charenji(id:7908), ウィキピーディアン(id:38549), Urania(id:7213), KZ(id:86023), Hachikou(id:10676), 武蔵野武蔵(id:7343), Im224(id:57113), Belial(id:19178), Kam47625(id:64100), KAWASAKI Hiroyuki(id:1514), Textex(id:27452), 玄史生(id:43670), ふわふわ(id:36534), スミス16号(id:189050), Yamabig(id:21134), 目蒲東急之介(id:34741), Khhy(id:13490), Izayohi(id:13095), ととりん(id:31982), しるふぃ(id:11247), 江口磐世☆(id:168037), Law soma(id:45202), Mega(id:34550), Kiyok(id:76023), ΑΩ(id:197298), どんどん(id:172259), 663highland(id:18755), 草苺(id:116595), Uryah(id:17871), Louperibot(id:128971), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=188753&action=history
+    attribution: 'copyright (c) 2010 1990+1997二世(id:133705), Tommy6-bot(id:171289), Ignis(id:28979), CommonsDelinker(id:84593), Lupinoid(id:68), Halfd(id:145364), Greenland4(id:114494), ＋－(id:17104), Towersmidland(id:87195), 海獺(id:153448), Point136(id:211299), Bit(id:2197), Shimoxx(id:9332), Number4(id:205983), Kyoww(id:126965), YukkeBot2(id:251491), 延喜(id:129300), Dongya(id:242548), Peka(id:15022), 圓福(id:175563), たね(id:10372), Open-box(id:17893), 松茸(id:27535), Kankachi1980Kan(id:201744), ウランボルグ(id:133757), Jyo81(id:180101), MDR-SK(id:192066), Bowhead(id:150177), Rusk(id:9895), Miketsukunibito(id:10208), 午後紅茶(id:14285), 伏儀(id:142093), Junger(id:10282), Suisui(id:69), Saniboh(id:10117), Flamelai(id:34490), Hary(id:95990), Ziman-JAPAN(id:40303), ホロ部(id:45183), TXiKiBoT(id:107492), やしろべえ(id:73200), Syrotyna(id:21563), Gnsin(id:12351), やきとり(id:126941), MCHC(id:208548), Real Madrid(id:27490), Ancotin(id:111878), Loveless(id:129239), USJaki(id:176741), Fugue(id:43540), ピーミン(id:243315), Apc(id:59286), Transpassive(id:12204), 水野白楓(id:22811), Juyukichi(id:16958), Aney(id:10520), Shikine(id:12962), お掃除大好き(id:99320), Yhiroyuki(id:84500), Hogué(id:18263), ＳＳＳＴ(id:84360), Otoshigo(id:80102), Asepter(id:156253), Simon Shek(id:107566), Ponsaku(id:31417), Corwin(id:973), Modoruseki(id:20630), 一文字猛(id:169827), LeonardoRob0t(id:25875), ホイップ(id:44812), SieBot(id:126695), Los688(id:12316), Ypacaraí(id:11031), Eskimbot(id:29676), Hamachidori(id:92646), Mishika(id:276), Smallers(id:74093), Tribot(id:186681), OKBot(id:143139), Nyanya(id:55612), Opponent(id:720), Tmtm(id:14181), AlnoktaBOT(id:135808), IwaimBot(id:190695), 白糸(id:47025), STB-1(id:8775), DumZiBoT(id:230315), CecilK(id:150817), マクガイア(id:33346), 月景(id:149878), BOT-Superzerocool(id:65015), Neko2(id:21083), SilvonenBot(id:190970), 廬舎那憂(id:168188), Me2hero(id:12313), Wakkubox(id:30396), 四畳半呑安処(id:43273), Grgcox(id:69375), Alexbot(id:157199), TT(id:46431), ハマグリ大好き(id:78322), Charenji(id:7908), ウィキピーディアン(id:38549), Urania(id:7213), KZ(id:86023), Hachikou(id:10676), 武蔵野武蔵(id:7343), Im224(id:57113), Belial(id:19178), Kam47625(id:64100), KAWASAKI Hiroyuki(id:1514), Textex(id:27452), 玄史生(id:43670), ふわふわ(id:36534), スミス16号(id:189050), Yamabig(id:21134), 目蒲東急之介(id:34741), Khhy(id:13490), Izayohi(id:13095), ととりん(id:31982), しるふぃ(id:11247), 江口磐世☆(id:168037), Law soma(id:45202), Mega(id:34550), Kiyok(id:76023), ΑΩ(id:197298), どんどん(id:172259), 663highland(id:18755), 草苺(id:116595), Uryah(id:17871), Louperibot(id:128971), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a9ec3cf599b7f572dfe94f42dfcdf6c0
+      translationID: tr_a583f041fdb1b9e78ad787dcbdf4a2dc
 - sentence: "空から見ると川は巨大な蛇のように見えた。"
   translations:
     en: "Seen from the sky, the river looked like a huge snake."

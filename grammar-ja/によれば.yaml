@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1643
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 大槻玄沢によれば門人は600余を数えたという。
+  translations:
+    en: According to Gentaku OTSUKI, Yoshio had more than 600 students.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03730
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=822941
+      publishedText: 大槻玄沢によれば門人は600余を数えたという。
+      publishedTextSHA256: 48a52b1ddf218308c6fba621ca783831e87a7255a4e44c39f2b230d688800a1c
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: According to Gentaku OTSUKI, Yoshio had more than 600 students.
+      publishedTextSHA256: d0fa36e9a43d3959efe0e868781cf60defac557c08ea478af97589f2d218113c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03730.xml
+      sha256: cee24d2e9bb50f04987de821a5a68f1ba5b58121f5702d54b9c5ac286ebebd99
+      title: 吉雄耕牛
+      pageID: '822941'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MK_6637
+      copyright: copyright (c) 2010 Xqbot(id:273540), Straysheep(id:42448), トホホ川(id:50502), 0null0(id:582), くにひろ(id:198997), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=822941&action=history
+    attribution: 'copyright (c) 2010 Xqbot(id:273540), Straysheep(id:42448), トホホ川(id:50502), 0null0(id:582), くにひろ(id:198997), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3bd166a811777aa97f0b35028a9f68db
+      translationID: tr_c4fa2cc22f5a4c6bed5df95c33ec3019
 - sentence: "新聞によれば明日は雪だそうです。"
   translations:
     en: "According to the paper, it will snow tomorrow."

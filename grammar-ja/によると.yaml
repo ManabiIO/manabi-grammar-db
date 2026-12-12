@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.974
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 幼名は、後世史料によると千菊丸。
+  translations:
+    en: According to later historical documents, his childhood name was Sengikumaru.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00005
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=6079
+      publishedText: 幼名は、後世史料によると千菊丸。
+      publishedTextSHA256: c9849c93889c24914b55f59bdd35a727a59161d081bdd7a55f201ed7da77d8a2
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: According to later historical documents, his childhood name was Sengikumaru.
+      publishedTextSHA256: 124280db3b65419d9b03ffd1e2963dfa43b2b66227b60ca55019cc2f40537ba0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00005.xml
+      sha256: 159ad465e9e493eed3d40390ad7fc52494dd130a6889287c9b249844e779f5cc
+      title: 一休宗純
+      pageID: '6079'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: WP_5283
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Los688(id:12316), Papamaruchan22(id:71152), Nnh(id:474), Cprobot(id:97843), Eskimbot(id:29676), Wei Yuan(id:13342), さんずいこうた(id:101457), Bokemiann(id:10834), Mishika(id:276), るがこむ(id:181), でここ(id:9565), Swind(id:30993), OSY(id:35563), NoriBeat(id:2074), A-Taul(id:41790), Muttley(id:62511), Adonis(id:24011), Adriano(id:12894), Dignaaga(id:91287), 無空(id:17049), Matao(id:137859), Oxhop(id:2551), Carbuncle(id:346), K.F.(id:18171), Balmung0731(id:99201), Stanislaus(id:1806), PixelBot(id:166734), Authority(id:10737), Ｈｉｒｏ２００６(id:59115), 彩華1226(id:64711), SuisuiBot(id:10165), R28Bot(id:177951), KSKS(id:97637), Trig(id:52084), トホホ川(id:50502), 蔭人(id:80171), Resto1578(id:168692), Tomzo(id:16777), ノトス(id:42992), Kstigarbha(id:13376), 武蔵野武蔵(id:7343), Knife(id:10235), ML JIN(id:140817), ＩＤＳ(id:49634), X4852(id:53769), Ko-ken(id:49348), Loveless(id:129239), Taichi(id:20605), Izayohi(id:13095), 与左衛門(id:159462), 関口智弘(id:153542), Aphaia(id:3132), けいちゃ(id:88068), 逆Ｌの男(id:8978), Kamitani(id:30757), Azu(id:1328), Seseragi(id:150723), Miya(id:1881), シャルル(id:71662), 平惣衛門(id:99387), 岡部碩道(id:182846), Corwin(id:973), Louperibot(id:128971), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=6079&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Los688(id:12316), Papamaruchan22(id:71152), Nnh(id:474), Cprobot(id:97843), Eskimbot(id:29676), Wei Yuan(id:13342), さんずいこうた(id:101457), Bokemiann(id:10834), Mishika(id:276), るがこむ(id:181), でここ(id:9565), Swind(id:30993), OSY(id:35563), NoriBeat(id:2074), A-Taul(id:41790), Muttley(id:62511), Adonis(id:24011), Adriano(id:12894), Dignaaga(id:91287), 無空(id:17049), Matao(id:137859), Oxhop(id:2551), Carbuncle(id:346), K.F.(id:18171), Balmung0731(id:99201), Stanislaus(id:1806), PixelBot(id:166734), Authority(id:10737), Ｈｉｒｏ２００６(id:59115), 彩華1226(id:64711), SuisuiBot(id:10165), R28Bot(id:177951), KSKS(id:97637), Trig(id:52084), トホホ川(id:50502), 蔭人(id:80171), Resto1578(id:168692), Tomzo(id:16777), ノトス(id:42992), Kstigarbha(id:13376), 武蔵野武蔵(id:7343), Knife(id:10235), ML JIN(id:140817), ＩＤＳ(id:49634), X4852(id:53769), Ko-ken(id:49348), Loveless(id:129239), Taichi(id:20605), Izayohi(id:13095), 与左衛門(id:159462), 関口智弘(id:153542), Aphaia(id:3132), けいちゃ(id:88068), 逆Ｌの男(id:8978), Kamitani(id:30757), Azu(id:1328), Seseragi(id:150723), Miya(id:1881), シャルル(id:71662), 平惣衛門(id:99387), 岡部碩道(id:182846), Corwin(id:973), Louperibot(id:128971), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7a7e2f10d8c8338520ab9d9244b17859
+      translationID: tr_8400c1e1dbe98b7ab3b96e109a8078a8
 - sentence: "天気予報によると、明日は雨だそうだ。"
   translations:
     en: "According to the weather forecast, it will rain tomorrow."

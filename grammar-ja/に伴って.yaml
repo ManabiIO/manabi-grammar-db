@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.645
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: また、漢文学の盛行に伴って、木版出版も起こった。
+  translations:
+    en: Wood-block printing also emerged as literature in Chinese became popular.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00028
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=132199
+      publishedText: また、漢文学の盛行に伴って、木版出版も起こった。
+      publishedTextSHA256: 24f5c7057561f87b782e61c466bd71b4754739cfd941790eff64fa5b677e1cdc
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Wood-block printing also emerged as literature in Chinese became popular.
+      publishedTextSHA256: 52fcb3240a2fead6c2eb9af2d9309fa7ce51a4fc2a4de40c99d4ac50bd9d4e60
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00028.xml
+      sha256: 86b95f1c1c5c702ebd103f644f41fa055178f5afe20fa0279ae93c018ca7d0fb
+      title: 五山文学
+      pageID: '132199'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 ねこぱんだ(id:35119), トホホ川(id:50502), Kstigarbha(id:13376), 遠藤(id:30275), D.h(id:79056), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=132199&action=history
+    attribution: 'copyright (c) 2010 ねこぱんだ(id:35119), トホホ川(id:50502), Kstigarbha(id:13376), 遠藤(id:30275), D.h(id:79056), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5551bd1353f169f61632d2416f91256f
+      translationID: tr_3f376666be26ada5350bd5c7af40c2c9
 - sentence: "台風の接近に伴い交通機関に影響が出始めておりますが、本日のミーティングは予定通り行われますでしょうか？"
   translations:
     en: "The approaching typhoon has started affecting transportation, so is today's meeting still likely to proceed as scheduled?"

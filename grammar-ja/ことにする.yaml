@@ -2,6 +2,47 @@ ruleID: grammar.ja.kotonisuru.decision
 ruleVersion: 10
 examples: []
 exampleSentences:
+- sentence: 助六自身がうどんを買い取ることにする。
+  translations:
+    en: Sukeroku decides to buy the noodles by himself.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01709
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '260'
+      url: https://ja.wikipedia.org/w/index.php?curid=208417
+      publishedText: 助六自身がうどんを買い取ることにする。
+      publishedTextSHA256: 388956b11755572f5a61b34fae6c921fa804aafb92370f12dc7ca000c3a68dad
+    translation:
+      language: en
+      sentenceID: '260'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Sukeroku decides to buy the noodles by himself.
+      publishedTextSHA256: debc7f879aa02ecd2847a4a0597f238c5f77da2d291af563e673dcb121ef15e2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01709.xml
+      sha256: eecdb7b8744d7c45d877f3c71322daea6bd233862db1a375a255a368ac479e3f
+      title: 助六
+      pageID: '208417'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 Ligar(id:12623), Amot(id:54957), PANYNJ(id:38638), ととりん(id:31982), Makiri(id:148187), 江口磐世☆(id:168037), Charenji(id:7908), Nighthawks(id:36125), D.h(id:79056), Extrahitz(id:26245), Yanahan(id:2437), Tribot(id:186681), Yhiroyuki(id:84500), ShikiH(id:181574), 白拍子花子(id:244805), ＋－(id:17104), Upsa(id:126256), ΑΩ(id:197298), MB500SLC(id:73218), R28Bot(id:177951), Point136(id:211299), Number4(id:205983), TANUKI(id:28527), 白糸(id:47025), Toki-ho(id:10691), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=208417&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Amot(id:54957), PANYNJ(id:38638), ととりん(id:31982), Makiri(id:148187), 江口磐世☆(id:168037), Charenji(id:7908), Nighthawks(id:36125), D.h(id:79056), Extrahitz(id:26245), Yanahan(id:2437), Tribot(id:186681), Yhiroyuki(id:84500), ShikiH(id:181574), 白拍子花子(id:244805), ＋－(id:17104), Upsa(id:126256), ΑΩ(id:197298), MB500SLC(id:73218), R28Bot(id:177951), Point136(id:211299), Number4(id:205983), TANUKI(id:28527), 白糸(id:47025), Toki-ho(id:10691), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8639a9b07930a9a3db345ae2c21c8d24
+      translationID: tr_7c127d52c576e9202182876c70894bcd
 - sentence: "もし今日店が閉まっていたら、明日また行くことにするよ。"
   translations:
     en: "If the shop is closed today, I'll try again tomorrow."

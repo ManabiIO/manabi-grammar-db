@@ -2,6 +2,47 @@ ruleID: grammar.ja.kotogaaru.occurrence-experience
 ruleVersion: 16
 examples: []
 exampleSentences:
+- sentence: 薄く切って食用にすることがある。
+  translations:
+    en: The meat is sometimes sliced for eating.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01726
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '293'
+      url: https://ja.wikipedia.org/w/index.php?curid=287936
+      publishedText: 薄く切って食用にすることがある。
+      publishedTextSHA256: bfbaa30a75f31c69c9ba32aebf00afd2a4b2eace527fff392308cd220e016d6d
+    translation:
+      language: en
+      sentenceID: '293'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The meat is sometimes sliced for eating.
+      publishedTextSHA256: 43d4cba598550eff2188ff5c793c047f0078ead588ddd92e17e7e8b59688c013
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01726.xml
+      sha256: d1f6ffebb0ea4c739c469de75717d05cf4d8089bf1fd59faa4cb018838db21d7
+      title: 鯨肉
+      pageID: '287936'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Honburg(id:147118), まんまん様(id:101681), Melan(id:28879), ととりん(id:31982), Ypacaraí(id:11031), RisaKanaya(id:85372), マクガイア(id:33346), 0null0(id:582), Hhaithait(id:37092), Zenzenmushimushikotatsumuri(id:250691), ウェルワィ(id:15692), Suzukitoyoki(id:258997), Fryed-peach(id:63402), 嫦娥(id:81469), Bandalgom(id:31841), Dr jimmy(id:111486), ハイゼン(id:21182), OpenCage(id:38143), ＮｉＫｅ(id:7512), IwaimBot(id:190695), Nekosuki600(id:21263), Nopira(id:29335), ウミユスリカ(id:9504), 博多商人コイツミ(id:63820), Snlf1(id:187217), Bsx(id:38434), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=287936&action=history
+    attribution: 'copyright (c) 2010 Honburg(id:147118), まんまん様(id:101681), Melan(id:28879), ととりん(id:31982), Ypacaraí(id:11031), RisaKanaya(id:85372), マクガイア(id:33346), 0null0(id:582), Hhaithait(id:37092), Zenzenmushimushikotatsumuri(id:250691), ウェルワィ(id:15692), Suzukitoyoki(id:258997), Fryed-peach(id:63402), 嫦娥(id:81469), Bandalgom(id:31841), Dr jimmy(id:111486), ハイゼン(id:21182), OpenCage(id:38143), ＮｉＫｅ(id:7512), IwaimBot(id:190695), Nekosuki600(id:21263), Nopira(id:29335), ウミユスリカ(id:9504), 博多商人コイツミ(id:63820), Snlf1(id:187217), Bsx(id:38434), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_747e6d0bea93b2e180eb055ef9e4963b
+      translationID: tr_b7cf027ea083e486cec306048bfcd727
 - sentence: "時々寂しくなることがあるんだ。"
   translations:
     en: "I get lonely at times."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.996
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 本来慶弔にかかわらず正装の際には白足袋しか用いることはできない。
+  translations:
+    en: Primarily, regardless of celebratory or mourning occasions, only white tabi can be worn with formal attire.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01019
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '42'
+      url: https://ja.wikipedia.org/w/index.php?curid=73754
+      publishedText: 本来慶弔にかかわらず正装の際には白足袋しか用いることはできない。
+      publishedTextSHA256: 3d32dbb4cea071c995bcfd14535793b07a5f28552afb0126a8e5dee54eb2b108
+    translation:
+      language: en
+      sentenceID: '42'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Primarily, regardless of celebratory or mourning occasions, only white tabi can be worn with formal attire.
+      publishedTextSHA256: 3567a38905d76a5c09f821f22925fb5db46b8a49437d521c8e050ff3d2045cec
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01019.xml
+      sha256: 7062e20fcf9001514308f50e85ad4e1058c4efe5672b66089f773dc53c320def
+      title: 足袋
+      pageID: '73754'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Tmg(id:83240), JAnDbot(id:66507), Nyango(id:8484), ArthurBot(id:265089), Eskimbot(id:29676), Nighthawks(id:36125), Show-ichi(id:10061), CommonsDelinker(id:84593), Komatta(id:52309), Mintleaf(id:2216), DrFO.Tn.Bot(id:219878), JRE(id:153879), はるひ(id:59079), Nyanya(id:55612), Miketsukunibito(id:10208), 長野大輔(id:283125), 海獺(id:153448), Point136(id:211299), NDR(id:5500), FlaBot(id:30804), Suisui(id:69), Excavator(id:25917), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=73754&action=history
+    attribution: 'copyright (c) 2010 Tmg(id:83240), JAnDbot(id:66507), Nyango(id:8484), ArthurBot(id:265089), Eskimbot(id:29676), Nighthawks(id:36125), Show-ichi(id:10061), CommonsDelinker(id:84593), Komatta(id:52309), Mintleaf(id:2216), DrFO.Tn.Bot(id:219878), JRE(id:153879), はるひ(id:59079), Nyanya(id:55612), Miketsukunibito(id:10208), 長野大輔(id:283125), 海獺(id:153448), Point136(id:211299), NDR(id:5500), FlaBot(id:30804), Suisui(id:69), Excavator(id:25917), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_eecc535f700af0247a8f051db0e4c16b
+      translationID: tr_b35da97bf3adc9d3dec3006592a267b0
 - sentence: "年齢に関わらず、誰でも応募できます。"
   translations:
     en: "Regardless of age, anybody can apply for it."

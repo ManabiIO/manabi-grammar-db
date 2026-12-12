@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1275
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: はじめは米飯のかわりにパンが添えられていたが、不評により米飯に変更されたという。
+  translations:
+    en: Although bread, instead of rice, had been served with a sauce at first, bread was replaced with rice due to complaints.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00345
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '130'
+      url: https://ja.wikipedia.org/w/index.php?curid=29987
+      publishedText: はじめは米飯のかわりにパンが添えられていたが、不評により米飯に変更されたという。
+      publishedTextSHA256: 63f8a22b0e0ec5c768fc443b648fc93b0c136928c6d12d1441a9921b450e1420
+    translation:
+      language: en
+      sentenceID: '130'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Although bread, instead of rice, had been served with a sauce at first, bread was replaced with rice due to complaints.
+      publishedTextSHA256: a5574700b258046e24449a772c272229a3a83ec339cc7c3f8e7d6a9cd753d90a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00345.xml
+      sha256: 5dfd5044dff10b1fba1f683a13aa39415daa8131d2894ba5f0d1c684fb433bca
+      title: カレーライス
+      pageID: '29987'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MK_5925
+      copyright: copyright (c) 2010 Los688(id:12316), 経済準学士(id:22656), PATMAN(id:145791), Bellcricket(id:37640), Tuny(id:90002), いんぺ(id:209489), JINKY.ECLEO(id:141716), Yu-kisan(id:121590), Dream100(id:41924), Opponent(id:720), Spadaforte(id:154325), Dr jimmy(id:111486), 曾禰越後守(id:183605), IwaimBot(id:190695), 日本一弱い男(id:92046), Point136(id:211299), ASAMA501(id:91947), Tyuta0055(id:205797), Gateau(id:161523), 茶務(id:48052), Miita(id:30561), Hukuuchi(id:82116), はるひ(id:59079), Kokada jnet(id:84730), 月下美人(id:116398), KSKS(id:97637), 20代独身雄(id:22966), Dnssgh(id:118255), TT(id:46431), Takoradee(id:82103), Modeha(id:1276), S.S.Exp.Hashimoto(id:4001), Hachikou(id:10676), ShikiH(id:181574), 死郎(id:1683), Ponta2(id:129030), Iganin(id:80282), Otkoyg(id:49871), さーとる(id:96104), 梶ゆきみ(id:143395), Kentin(id:6768), Lonicera(id:20638), クロウ(id:21337), Tmonzenet(id:92869), Kuniyosu(id:199746), JB2(id:59960), 水野白楓(id:22811), Shoy(id:43510), インコマン(id:36992), お掃除大好き(id:99320), Eveningmist(id:28648), Kiyok(id:76023), 竃馬(id:102733), VolkovBot(id:105371), 寿司屋の湯のみ(id:156080), MS472(id:58603), しいしい(id:244971), Solla(id:198437), SAY(id:82607), 1029man(id:93235), Cpro(id:28341), 一騎当千(id:56448), Ssudo2002(id:22689), 港町奉行(id:178219), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=29987&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), 経済準学士(id:22656), PATMAN(id:145791), Bellcricket(id:37640), Tuny(id:90002), いんぺ(id:209489), JINKY.ECLEO(id:141716), Yu-kisan(id:121590), Dream100(id:41924), Opponent(id:720), Spadaforte(id:154325), Dr jimmy(id:111486), 曾禰越後守(id:183605), IwaimBot(id:190695), 日本一弱い男(id:92046), Point136(id:211299), ASAMA501(id:91947), Tyuta0055(id:205797), Gateau(id:161523), 茶務(id:48052), Miita(id:30561), Hukuuchi(id:82116), はるひ(id:59079), Kokada jnet(id:84730), 月下美人(id:116398), KSKS(id:97637), 20代独身雄(id:22966), Dnssgh(id:118255), TT(id:46431), Takoradee(id:82103), Modeha(id:1276), S.S.Exp.Hashimoto(id:4001), Hachikou(id:10676), ShikiH(id:181574), 死郎(id:1683), Ponta2(id:129030), Iganin(id:80282), Otkoyg(id:49871), さーとる(id:96104), 梶ゆきみ(id:143395), Kentin(id:6768), Lonicera(id:20638), クロウ(id:21337), Tmonzenet(id:92869), Kuniyosu(id:199746), JB2(id:59960), 水野白楓(id:22811), Shoy(id:43510), インコマン(id:36992), お掃除大好き(id:99320), Eveningmist(id:28648), Kiyok(id:76023), 竃馬(id:102733), VolkovBot(id:105371), 寿司屋の湯のみ(id:156080), MS472(id:58603), しいしい(id:244971), Solla(id:198437), SAY(id:82607), 1029man(id:93235), Cpro(id:28341), 一騎当千(id:56448), Ssudo2002(id:22689), 港町奉行(id:178219), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4a79bb8216684c3e4f781b12b2f725a8
+      translationID: tr_3e79c04e29efca9e7b1801e9b1b2d648
 - sentence: "我が家ではバターのかわりにマーガリンを使うんです。"
   translations:
     en: "We substitute margarine for butter."

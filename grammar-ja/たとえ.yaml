@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.715
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: たとえ暴風雨の日であっても怠ることなく毎日通ったという。
+  translations:
+    en: Even when there was a violent storm, he never failed to visit the Shrine to pray.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04416
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=1551246
+      publishedText: たとえ暴風雨の日であっても怠ることなく毎日通ったという。
+      publishedTextSHA256: 53bbdbfdda70bf2967817f24b38a3df5f10743245c106036f94dde840c4df1bf
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even when there was a violent storm, he never failed to visit the Shrine to pray.
+      publishedTextSHA256: a146f015362efa6d04d253f42888d41780a81a28007c264bff4ce2032c87cb93
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04416.xml
+      sha256: 84ad22939008a7d8b90e62d23afeaf651722b52a135b1b0381a02ce9f4d620d5
+      title: 今出川伊季
+      pageID: '1551246'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SS_6374
+      copyright: copyright (c) 2010 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1551246&action=history
+    attribution: 'copyright (c) 2010 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2e4046bdd8fc215efd07b8bef520aa9c
+      translationID: tr_16021e57fcb27beb6ea605c78e47d192
 - sentence: "たとえ彼女が来なくてもかまいません。"
   translations:
     en: "I don't mind even if she doesn't come."

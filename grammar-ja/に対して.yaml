@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.522
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 晩年は家臣に対して冷たく振舞ったとされる。
+  translations:
+    en: Kanbei was said to be cold towards his retainers.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00168
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '104'
+      url: https://ja.wikipedia.org/w/index.php?curid=84895
+      publishedText: 晩年は家臣に対して冷たく振舞ったとされる。
+      publishedTextSHA256: 5a27d4eb7f6e8936bb014168a97b0bdee88fb3c00efc6c84373565197b175fb2
+    translation:
+      language: en
+      sentenceID: '104'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kanbei was said to be cold towards his retainers.
+      publishedTextSHA256: cb5f337b6ea827341e27110965346a684bfd0475cb91e39eb3b618035e31395f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00168.xml
+      sha256: 039f017a0fba2e3632abb57274322f7a032505aa30febdf16892142d63dc884d
+      title: 黒田孝高
+      pageID: '84895'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 MD242(id:11277), Bakkai(id:7233), ドルチェット(id:46458), Nnh(id:474), 0null0(id:582), Reggaeman(id:6214), ふんかさい(id:62417), Cprobot(id:97843), Lupinoid(id:68), 直正(id:13317), Sgi1962(id:80778), ムカイ(id:72972), 百人(id:16483), でここ(id:9565), 丁度氷(id:64000), Pontafon(id:33761), Azusayumi7(id:21082), A-Taul(id:41790), 怪蘇(id:45514), Bobmarley(id:51598), 絵鞠(id:56670), Kz(id:18320), ５１６(id:45205), Chao35(id:34986), 氏名不詳者(id:133523), Snakeeye(id:41100), ZERO(id:3727), M-sho-gun(id:88956), Carbuncle(id:346), DOERAX(id:25212), GoGoDoll(id:131511), FAT26(id:9460), 富樫仁(TOGASHI Jin)(id:53524), STBot(id:137943), 吾川一郎(id:208905), Ｈｉｒｏ２００６(id:59115), Aboshi(id:9318), Rusk(id:9895), Boca samba(id:137526), 高山右近(id:134881), YurikBot(id:18605), KSKS(id:97637), こいつぅ(id:2105), Kuma83(id:31177), 人造人間だみゃ～ん(id:119413), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=84895&action=history
+    attribution: 'copyright (c) 2010 MD242(id:11277), Bakkai(id:7233), ドルチェット(id:46458), Nnh(id:474), 0null0(id:582), Reggaeman(id:6214), ふんかさい(id:62417), Cprobot(id:97843), Lupinoid(id:68), 直正(id:13317), Sgi1962(id:80778), ムカイ(id:72972), 百人(id:16483), でここ(id:9565), 丁度氷(id:64000), Pontafon(id:33761), Azusayumi7(id:21082), A-Taul(id:41790), 怪蘇(id:45514), Bobmarley(id:51598), 絵鞠(id:56670), Kz(id:18320), ５１６(id:45205), Chao35(id:34986), 氏名不詳者(id:133523), Snakeeye(id:41100), ZERO(id:3727), M-sho-gun(id:88956), Carbuncle(id:346), DOERAX(id:25212), GoGoDoll(id:131511), FAT26(id:9460), 富樫仁(TOGASHI Jin)(id:53524), STBot(id:137943), 吾川一郎(id:208905), Ｈｉｒｏ２００６(id:59115), Aboshi(id:9318), Rusk(id:9895), Boca samba(id:137526), 高山右近(id:134881), YurikBot(id:18605), KSKS(id:97637), こいつぅ(id:2105), Kuma83(id:31177), 人造人間だみゃ～ん(id:119413), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_62a8a8fd3ba6fa1509af09c9d0458ff6
+      translationID: tr_29afff92c9073630d435c117a24e1667
 - sentence: "彼はいつも友人に対して忠実だ。"
   translations:
     en: "He is always true to his friends."
