@@ -1,3 +1,43 @@
 ruleID: grammar.ja.source.takoboto.1792
 ruleVersion: 3
 examples: []
+alternativeForms:
+- といったらない
+- ったらない
+- ったらありゃしない
+exampleSentences:
+- sentence: ばつが悪いったらありゃしない。
+  translations:
+    en: How embarrassing!
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '3467044'
+      currentOwner: arnab
+      url: https://tatoeba.org/en/sentences/show/3467044
+      publishedText: ばつが悪いったらありゃしない。
+      publishedTextSHA256: 025538d9bbb3b10ab172673968034b3520d63887121f7d9a8d31d28f6d1b8a7f
+    translation:
+      language: en
+      sentenceID: '277273'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/277273
+      publishedText: How embarrassing!
+      publishedTextSHA256: 35efa412dc46fed3f953ad938afbb2f0e153c5904cdfbc2d15e5ed681ca44e99
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000351.jsonl
+      line: 54
+      occurrenceID: sent_3414b4b7ac4a602d06be4081e4acc81a
+      translationID: tr_be6a33f9e74b9390e1d0559c5abc96e0
+  illustratedVariant:
+    form: ったらありゃしない
+    guideURLs:
+    - https://www.edewakaru.com/archives/13430963.html
+    - https://ejje.weblio.jp/content/%E3%81%A3%E3%81%9F%E3%82%89%E3%81%82%E3%82%8A%E3%82%83%E3%81%97%E3%81%AA%E3%81%84

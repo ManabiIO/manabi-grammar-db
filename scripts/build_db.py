@@ -138,6 +138,14 @@ def create_database(
                    e.translationOrigin, e.provenance, e.translationEvidence, e.sourceUrl,
                    e.provider, e.licenseID, e.licenseURL
             FROM grammar_examples AS e, json_each(e.translations) AS translation""")
+        connection.execute("""CREATE VIEW grammar_example_variants AS
+            SELECT g.targetLanguage, g.headword, g.variant,
+                   json_extract(g.data, '$.ruleID') AS ruleID,
+                   CAST(example.key AS INTEGER) AS exampleIndex,
+                   json_extract(example.value, '$.illustratedVariant.form') AS form,
+                   json_extract(example.value, '$.illustratedVariant.guideURLs') AS guideURLs
+            FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example
+            WHERE json_type(example.value, '$.illustratedVariant') = 'object'""")
         connection.execute("""CREATE VIEW grammar_reference_bindings AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,

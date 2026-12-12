@@ -122,6 +122,8 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 - [Yahoo VFD](docs/vfd.md) provides crowdwritten Japanese dialogue under CC BY 4.0. Only complete verbal responses pass through this selector. Manabi adds visibly labeled English AI translations.
 - [RealPersonaChat](docs/realpersonachat.md) provides original human Japanese dialogue under CC BY-SA 4.0. Manabi adds English translations with `translationOrigin: ai` and a visible `AI translation: ` prefix for readers that display only the text. Keep the label when displaying the translation. The publisher credit covers Japanese only.
 
+Some examples illustrate a documented variant. When `example.illustratedVariant` is present, display its `form` beside the sentence and link its `guideURLs`. Each form must appear literally in the sentence and in the rule’s `alternativeForms`. Each evidence URL must occur in the same rule’s guides. The SQLite `grammar_example_variants` view exposes these annotations by `ruleID` and zero-based `exampleIndex`. The coverage audit reports `variantExamplePlacements` and lists `variantOnlyRules` separately. An absent annotation makes no claim about exact substring matching.
+
 The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed`.
 
 ```sh

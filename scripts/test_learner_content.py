@@ -138,6 +138,27 @@ class LearnerContentTests(unittest.TestCase):
         self.assertEqual(summary["relationshipPositions"], 2)
         self.assertEqual([(p["variant"], p["outgoingTargets"]) for p in points], [(1, 1), (2, 0)])
 
+    def test_variant_examples_need_literal_form_and_guides_from_the_same_rule(self):
+        row = next(r for r in collect_public_rows() if r[3]["ruleID"] == "grammar.ja.source.takoboto.1792")
+        summary, points = coverage([row], [])
+        self.assertEqual(summary["variantOnlyRules"], [row[3]["ruleID"]])
+        self.assertEqual(summary["variantExamplePlacements"], 1)
+        self.assertEqual(points[0]["variantExamples"], 1)
+        for case in ("unlisted", "absent", "other-guide", "no-guides"):
+            item = copy.deepcopy(row)
+            data = item[3]
+            variant = data["exampleSentences"][0]["illustratedVariant"]
+            if case == "unlisted":
+                data.pop("alternativeForms")
+            elif case == "absent":
+                variant["form"] = data["alternativeForms"][0]
+            else:
+                variant["guideURLs"] = [] if case == "no-guides" else ["https://example.org/"]
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, "documented alternative"):
+                validate_source_content([item])
+            if case != "unlisted":
+                self.assertNotEqual(example_digest([item]), example_digest([row]))
+
     def test_verified_example_digest_tracks_writing_credits_and_sense(self):
         row = next(row for row in collect_public_rows() if row[3].get("exampleSentences"))
         before = example_digest([row])

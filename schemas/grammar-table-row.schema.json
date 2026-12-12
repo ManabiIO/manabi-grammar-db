@@ -72,6 +72,28 @@
             "format": "uri",
             "pattern": "^https?://[^\\s/?#@]+(?:[/?#][^\\s]*)?$"
           },
+          "illustratedVariant": {
+            "type": "object",
+            "required": [
+              "form",
+              "guideURLs"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "form": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "guideURLs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/attributedSentence/properties/url"
+                }
+              }
+            }
+          },
           "translationOrigin": {
             "enum": [
               "source-unknown",

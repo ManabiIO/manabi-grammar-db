@@ -22,6 +22,18 @@ describe('ManabiGrammarDbClient', () => {
     client?.close();
   });
 
+  it('preserves evidence for alternate forms separately from the credited Japanese wording', () => {
+    for (const [id, form] of [[1796, 'にかけては'], [1792, 'ったらありゃしない']]) {
+      const { data } = client.getByRuleID('grammar.ja.source.takoboto.' + id);
+      const item = data.exampleSentences.find(e => e.illustratedVariant?.form === form);
+      expect(data.alternativeForms).toContain(form);
+      expect(item.sentence).toContain(form);
+      expect(item.sentence).toBe(item.provenance.original.publishedText);
+      expect(item.illustratedVariant.guideURLs.length).toBeGreaterThan(0);
+      for (const url of item.illustratedVariant.guideURLs) expect(data.info.en.Guides.map(g => g.url)).toContain(url);
+    }
+  });
+
   it('distinguishes AI translations from the source dialogue in text and metadata', () => {
     const item = client.get('ja', '今から思えば', 1).data.exampleSentences.find(
       e => e.provenance.provider === 'RealPersonaChat'

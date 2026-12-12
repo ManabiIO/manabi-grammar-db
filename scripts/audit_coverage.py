@@ -48,6 +48,7 @@ def coverage(rows, relationships):
             "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "targetLanguage": language,
             "headword": headword, "variant": variant, "references": references,
             "guides": len(guides), "examples": len(examples), "humanTranslations": human,
+            "variantExamples": sum("illustratedVariant" in e for e in examples),
             "outgoingTargets": len(targets.get(data["ruleID"], ())),
         })
     summary = {
@@ -55,6 +56,8 @@ def coverage(rows, relationships):
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
                           for field in ("references", "guides", "examples", "humanTranslations", "outgoingTargets")},
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
+        "variantExamplePlacements": sum(p["variantExamples"] for p in points),
+        "variantOnlyRules": [p["ruleID"] for p in points if p["examples"] and p["examples"] == p["variantExamples"]],
         "distinctAITranslatedOriginals": len(ai_originals),
         "untranslatedPlacements": untranslated_count, "distinctUntranslatedSentences": len(untranslated),
         "byProvider": dict(credits), "byTranslationOrigin": dict(methods),

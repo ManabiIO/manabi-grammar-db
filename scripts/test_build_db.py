@@ -126,6 +126,17 @@ class DatabasePublicationTests(unittest.TestCase):
             (2, "b", 4, "ja", 0, "B", second["url"], 0),
         ])
 
+    def test_variant_view_keeps_original_example_index_and_guide_order(self):
+        urls = ["https://example.org/2", "https://example.org/1"]
+        data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [
+            {"sentence": "A"}, {"sentence": "B", "illustratedVariant": {"form": "B", "guideURLs": urls}},
+        ]}
+        build_db.create_database([("ja", "A", 2, data)])
+        with sqlite3.connect(self.database) as connection:
+            self.assertEqual(connection.execute(
+                "SELECT ruleID, variant, exampleIndex, form, guideURLs FROM grammar_example_variants"
+            ).fetchall(), [("grammar.ja.fixture", 2, 1, "B", json.dumps(urls, separators=(",", ":")))])
+
     def test_untranslated_examples_remain_visible_without_a_translation_row(self):
         data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [
             {"sentence": "A", "provenance": {"provider": "fixture"}},

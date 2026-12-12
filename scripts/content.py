@@ -449,6 +449,13 @@ def validate_source_content(rows):
             raise ValueError(f"{rule_id}: legacy example URLs lack sentence provenance")
         for index, example in enumerate(data.get("exampleSentences", [])):
             prefix = f"{rule_id}: exampleSentences[{index}]"
+            variant = example.get("illustratedVariant")
+            if variant is not None:
+                form = variant["form"]
+                guides = {g["url"] for section in data["info"].values() for g in section.get("Guides", ())}
+                if (form not in data.get("alternativeForms", ()) or form not in example["sentence"]
+                        or not variant["guideURLs"] or not set(variant["guideURLs"]) <= guides):
+                    raise ValueError(f"{prefix}: expected a documented alternative form in this example and its guides")
             provenance = example.get("provenance", {})
             if check_original := ORIGINAL_VALIDATORS.get(provenance.get("provider")):
                 check_original(example, data["targetLanguage"], prefix)

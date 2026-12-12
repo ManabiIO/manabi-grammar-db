@@ -1,3 +1,41 @@
 ruleID: grammar.ja.source.takoboto.1796
 ruleVersion: 3
 examples: []
+alternativeForms:
+- にかけると
+- にかけては
+exampleSentences:
+- sentence: 料理にかけては、彼女は名人だ。
+  translations:
+    en: She is an expert when it comes to cooking.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '77937'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/77937
+      publishedText: 料理にかけては、彼女は名人だ。
+      publishedTextSHA256: 45fb073e1ccecebc7c2f08ac6734ee89ad54613269cf366c271856cc9aa58463
+    translation:
+      language: en
+      sentenceID: '325781'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/325781
+      publishedText: She is an expert when it comes to cooking.
+      publishedTextSHA256: 01e40d87034e8e3e36e73fb7a9a7e90800f6a1c39a72db6651a60f854fdfe2d1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000009.jsonl
+      line: 10
+      occurrenceID: sent_a967c5413a7154ee463cafc60f635a19
+      translationID: tr_2f9d339778d71a8d6592185be6391b1e
+  illustratedVariant:
+    form: にかけては
+    guideURLs:
+    - https://kotobank.jp/word/%E6%8E%9B%E3%81%91%E3%82%8B-461286#:~:text=%E3%80%8C%E2%80%A6%E3%81%AB%E3%81%8B%E3%81%91%E3%82%8B%E3%81%A8%E3%80%8D%E3%81%AE%E5%BD%A2%E3%81%A7%E7%94%A8%E3%81%84%E3%82%8B
