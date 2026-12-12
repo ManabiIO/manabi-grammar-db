@@ -26,14 +26,23 @@ def select_answer(payload, ref):
             or item.get("revision_guid") != ref["revisionGUID"]
             or item.get("revision_number") != ref["revisionNumber"]
             or item.get("content_license") != "CC BY-SA 4.0"
-            or author.get("user_id") != ref["authorID"] or author.get("display_name") != ref["author"]):
+            or author.get("user_id") != ref["authorID"] or not isinstance(author.get("display_name"), str)
+            or html.unescape(author["display_name"]) != ref["author"]):
         raise ValueError("Unexpected answer revision, author or license")
     body = item.get("body")
     if not isinstance(body, str) or hashlib.sha256(body.encode()).hexdigest() != ref["bodySHA256"]:
         raise ValueError("Answer body SHA-256 mismatch")
-    match = re.match(r"<p>([^<>]+)</p>", body)
-    if not match or not (excerpt := html.unescape(match[1]).strip()) or re.search("[<>]", excerpt):
-        raise ValueError("Expected a plain opening paragraph")
+    first, end, _ = body.partition("</p>")
+    if not end or not first.startswith("<p>"):
+        raise ValueError("Expected an opening paragraph")
+    # One pass over flat inline elements. Never discard arbitrary markup,
+    # nested tags, hyperlinks to other sites or the text of a citation.
+    inline = (r"<(strong|em|code)>([^<>]+)</\1>"
+              r'|<a href="(https://japanese\.stackexchange\.com/a/[1-9][0-9]*/[1-9][0-9]*)">([^<>]+)</a>')
+    text = re.sub(inline, lambda m: m[2] if m[1] else f"{m[4]} ({m[3]})", first[3:])
+    excerpt = html.unescape(text).strip()
+    if not excerpt or re.search(r"[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]", excerpt):
+        raise ValueError("Unsupported opening paragraph markup or damaged text")
     return excerpt
 
 

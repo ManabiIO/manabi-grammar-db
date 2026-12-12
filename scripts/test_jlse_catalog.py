@@ -30,8 +30,21 @@ class AnswerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 select_answer(json.dumps({"items": items}), self.ref)
 
-    def test_rejects_markup_and_nonparagraph_lead(self):
-        for body in ("<p><a>B</a></p>", "<p>&lt;b&gt;</p>", "<ul></ul><p>A</p>", "<p> </p>"):
+    def test_plain_text_keeps_inline_terms_internal_citations_and_displayed_credit(self):
+        url = "https://japanese.stackexchange.com/a/123/456"
+        body = (f'<p><strong>甲</strong> <code>&quot;</code> <em>乙</em> <a href="{url}">A &amp; B</a>.</p>'
+                '<p>EXCLUDED</p>')
+        item = dict(self.item, body=body, user={"user_id": 17, "display_name": "A &#38; B"})
+        ref = dict(self.ref, author="A & B", bodySHA256=hashlib.sha256(body.encode()).hexdigest())
+        self.assertEqual(select_answer(json.dumps({"items": [item]}), ref), f'甲 " 乙 A & B ({url}).')
+        with self.assertRaisesRegex(ValueError, "author"):
+            select_answer(json.dumps({"items": [item]}), self.ref)
+
+    def test_rejects_unsupported_markup_and_nonparagraph_lead(self):
+        for body in ("<p><a>B</a></p>", "<p>&lt;b&gt;</p>", "<ul></ul><p>A</p>", "<p> </p>",
+                     "<p><em>X</strong></p>", "<p><em><code>X</code></em></p>", "<p>&#xfffd;</p>",
+                     '<p><a href="https://example.org/a/1/2">X</a></p>', '<p><em lang="ja">X</em></p>',
+                     '<p><a href="https://japanese.stackexchange.com/a/1/2?x">X</a></p>'):
             ref = {**self.ref, "bodySHA256": hashlib.sha256(body.encode()).hexdigest()}
             with self.subTest(body=body), self.assertRaises(ValueError):
                 select_answer(json.dumps({"items": [{**self.item, "body": body}]}), ref)

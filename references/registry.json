@@ -45,7 +45,7 @@
       "licenseID": "CC-BY-SA-4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Japanese Language Stack Exchange contributors. Credit the named author with their profile, answer and revision links.",
-      "modifications": "Selected the opening paragraph of a pinned answer revision, removed paragraph markup and decoded HTML entities. Remaining paragraphs and links excluded."
+      "modifications": "Selected the opening paragraph of a pinned answer revision. Removed paragraph, emphasis and code markup, decoded HTML entities in text and credits, and rendered internal answer links as text with their URLs. Excluded the rest of the answer."
     }
   ],
   "references": [
@@ -19793,6 +19793,188 @@
           1
         ]
       }
+    },
+    {
+      "id": "jlse:64896.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 64896,
+      "revisionNumber": 1,
+      "revisionGUID": "7F814B4A-0DB4-4356-B2AB-1F59FF52CA8B",
+      "authorID": 32184,
+      "author": "nishishoro",
+      "bodySHA256": "33372191ebb42b05dc137a41952a04379550a29ff713761745d49d618857caed",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:96726.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 96726,
+      "revisionNumber": 1,
+      "revisionGUID": "855B29DA-AA99-460D-B6F9-4E06FFB7EAF5",
+      "authorID": 43676,
+      "author": "aguijonazo",
+      "bodySHA256": "ca0013411d6f35c413d95a321a613c58eab533845fa7786df9fedf909ac9cb26",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:77953.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 77953,
+      "revisionNumber": 2,
+      "revisionGUID": "386B8789-BA09-4902-B03E-B90CFAFED1F9",
+      "authorID": 33435,
+      "author": "henreetee",
+      "bodySHA256": "71dd5f807855f7c818e08b2b1a9ff6c22d62c36620fd6bcb69d03eb4d2d0cc97",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:95441.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 95441,
+      "revisionNumber": 1,
+      "revisionGUID": "744C57DA-3122-4D82-8E93-4798B2EB855B",
+      "authorID": 45489,
+      "author": "sundowner",
+      "bodySHA256": "c0f5fb900a8ad9c00a7d73b4e6bac9d93e571231332f3f68acdc1ba5a5b71f7e",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:83030.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 83030,
+      "revisionNumber": 1,
+      "revisionGUID": "92E47069-0FFB-43DF-8A0F-2DEEE2FA5C1B",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "95802626e6ff0d75055a2716e5db4550ddad22f573c6595c375f3521dbd502a7",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:61543.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 61543,
+      "revisionNumber": 1,
+      "revisionGUID": "9DC92B54-B059-427F-BA93-E7DC890AF1FE",
+      "authorID": 4092,
+      "author": "user4092",
+      "bodySHA256": "f4f990a5323a453d8f903ab4145d398034ff21f831a76f91fbf9cd870ff58b48",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:74391.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 74391,
+      "revisionNumber": 2,
+      "revisionGUID": "68B362C7-C162-4529-B53C-4A43C7B9BF46",
+      "authorID": 9831,
+      "author": "chocolate",
+      "bodySHA256": "a9fb31be17bb61f23aa5fd57d80cdd0678dc504b3f3544f0febfbdb746e43ab7",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:88723.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 88723,
+      "revisionNumber": 1,
+      "revisionGUID": "6546EBCE-7D0C-445E-BB97-705237D2FF9C",
+      "authorID": 36955,
+      "author": "Hirotaka Sato",
+      "bodySHA256": "a755b627a88cab0c99bc7ba0f7230fe4b39032774957b8dabfb522432366e71e",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:88956.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 88956,
+      "revisionNumber": 3,
+      "revisionGUID": "F356DDE7-A727-4006-8B74-9526E8DA79F5",
+      "authorID": 45489,
+      "author": "sundowner",
+      "bodySHA256": "fc9f79ef511bc952a883c8eea9a35f5b8a8b41f42083ade5e8d5d0795487f6f5",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:65891.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 65891,
+      "revisionNumber": 1,
+      "revisionGUID": "9849795B-0C98-4DAC-9238-5B76056B157A",
+      "authorID": 1628,
+      "author": "Earthliŋ",
+      "bodySHA256": "42b572fc80b07e46aea609458143a8b62284c512b231529d3a57d7db51683e74",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:66541.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 66541,
+      "revisionNumber": 3,
+      "revisionGUID": "BC73EE3C-1CDA-498A-A415-DAEDDA422D70",
+      "authorID": 5229,
+      "author": "Eiríkr Útlendi",
+      "bodySHA256": "f55bdfa741c265507a22da11cf438d4e959e7df783a0fd4f6391ea321b1e2806",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:62699.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 62699,
+      "revisionNumber": 1,
+      "revisionGUID": "A2D37AE2-6FA6-4A9F-B6B4-74B59BC8299E",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "df4f0054b3d6c60700f2f84704b9285ea292301e5037953e901c91b92644dbe7",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:64567.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 64567,
+      "revisionNumber": 1,
+      "revisionGUID": "7C95B007-4FFF-4B80-AE3E-8C3F0CBC0FD5",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "dada795bffb3da0c298b77c311ba36547d07307a236c888d464342256fa87f0d",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -19810,7 +19992,8 @@
       "ruleVersion": 6,
       "references": [
         "takoboto:753",
-        "wiktionary:ja-ha-topic"
+        "wiktionary:ja-ha-topic",
+        "jlse:77953.2"
       ],
       "readerLanguage": "en"
     },
@@ -19833,7 +20016,8 @@
         "ninjal:cf066fd4c209a51b.3",
         "ninjal:cf066fd4c209a51b.4",
         "ninjal:cf066fd4c209a51b.5",
-        "ninjal:cf066fd4c209a51b.6"
+        "ninjal:cf066fd4c209a51b.6",
+        "jlse:61543.1"
       ]
     },
     {
@@ -21024,7 +21208,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:577",
-        "ninjal:72bf0f6886615842.1"
+        "ninjal:72bf0f6886615842.1",
+        "jlse:74391.2"
       ]
     },
     {
@@ -21131,7 +21316,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:624",
-        "wiktionary:ja-de-location-duration"
+        "wiktionary:ja-de-location-duration",
+        "jlse:96726.1"
       ]
     },
     {
@@ -21188,7 +21374,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:638",
-        "wiktionary:ja-na-adjectival"
+        "wiktionary:ja-na-adjectival",
+        "jlse:66541.3"
       ]
     },
     {
@@ -21575,7 +21762,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:733",
-        "wiktionary:ja-dearu-copula"
+        "wiktionary:ja-dearu-copula",
+        "jlse:95441.1"
       ]
     },
     {
@@ -21696,7 +21884,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:766",
-        "wiktionary:ja-wo-route"
+        "wiktionary:ja-wo-route",
+        "jlse:64896.1"
       ]
     },
     {
@@ -21897,7 +22086,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:823",
-        "wiktionary:ja-zaruwoenai"
+        "wiktionary:ja-zaruwoenai",
+        "jlse:62699.1"
       ]
     },
     {
@@ -22030,7 +22220,8 @@
         "takoboto:879",
         "ninjal:00a0d632926a8b06.1",
         "ninjal:00a0d632926a8b06.2",
-        "jlse:69378.4"
+        "jlse:69378.4",
+        "jlse:65891.1"
       ]
     },
     {
@@ -23645,7 +23836,8 @@
       "references": [
         "takoboto:1408",
         "ninjal:997557b1dea2d7e6.1",
-        "ninjal:997557b1dea2d7e6.2"
+        "ninjal:997557b1dea2d7e6.2",
+        "jlse:88956.3"
       ]
     },
     {
@@ -23871,7 +24063,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1501"
+        "takoboto:1501",
+        "jlse:64567.1"
       ]
     },
     {
@@ -24310,7 +24503,8 @@
         "takoboto:1584",
         "ninjal:a2b87dab39b3fcbe.1",
         "ninjal:f74fc7f943cae707.1",
-        "ninjal:39ec891f99815a1c.1"
+        "ninjal:39ec891f99815a1c.1",
+        "jlse:83030.1"
       ]
     },
     {
@@ -25199,7 +25393,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1716",
-        "wiktionary:ja-kata-method"
+        "wiktionary:ja-kata-method",
+        "jlse:88723.1"
       ]
     },
     {
@@ -25303,7 +25498,8 @@
         "wiktionary:ja-noda-explanatory",
         "ninjal:7a5a089d7ffbdb63.1",
         "jlse:60789.6",
-        "ninjal:fec46aeb587ab46e.1"
+        "ninjal:fec46aeb587ab46e.1",
+        "jlse:66541.3"
       ]
     },
     {
