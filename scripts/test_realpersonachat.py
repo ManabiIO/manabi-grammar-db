@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from audit_coverage import coverage
 from content import validate_example_provenance
+from local_translation import AI_PREFIX
 import realpersonachat as chat
 
 
@@ -46,7 +47,7 @@ class DialogueTests(unittest.TestCase):
 
     def test_ai_english_is_labeled_and_never_counted_as_a_source_pair(self):
         original = dict(self.item)
-        self.item.update(translations={"en": chat.AI_PREFIX + "B"}, translationOrigin="ai")
+        self.item.update(translations={"en": AI_PREFIX + "B"}, translationOrigin="ai")
         validate_example_provenance(self.rows[0][-1], "ja", "fixture")
         with patch.object(chat, "select", return_value=[original]):
             self.assertEqual(chat.verify(self.rows, None), 1)
@@ -54,7 +55,7 @@ class DialogueTests(unittest.TestCase):
         self.assertEqual(summary["byTranslationOrigin"], {"ai": 1})
         self.assertEqual(summary["distinctSourcePairs"], 0)
         self.assertEqual(summary["distinctAITranslatedOriginals"], 1)
-        for changes in ({"translations": {"en": "B"}}, {"translations": {"en": chat.AI_PREFIX}},
+        for changes in ({"translations": {"en": "B"}}, {"translations": {"en": AI_PREFIX}},
                         {"translationOrigin": "source-unknown"}, {"translationOrigin": "human"},
                         {"translationEvidence": "https://example.org"}):
             with patch.dict(self.item, changes), self.assertRaises(ValueError):

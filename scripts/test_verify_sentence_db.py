@@ -121,6 +121,34 @@ class VerifySentenceDBTests(unittest.TestCase):
                 with patch("verify_sentence_db.CATALOG_SHA256", self.pin), self.assertRaisesRegex(ValueError, reason):
                     select(self.build, [(SHARD, 2, "5", "9")])
 
+    def test_original_only_requires_an_empty_link_set_and_verified_japanese(self):
+        keys = [(SHARD, 2, "5", None)]
+
+        def local():
+            with patch("verify_sentence_db.CATALOG_SHA256", self.pin):
+                return select(self.build, keys, ai_english="B")[0]
+
+        with self.assertRaisesRegex(ValueError, "without published translations"):
+            local()
+        self.occurrence["translations"] = []
+        self.write_build()
+        self.example.clear()
+        self.example.update(local())
+        self.assertEqual(self.example["translations"], {"en": "AI translation: B"})
+        self.assertNotIn("translation", self.example["provenance"])
+        self.assertEqual(self.verify()["originals"], 1)
+        self.assertEqual(self.verify()["pairs"], 0)
+        for row, changes in [(self.example, {"translationOrigin": "human"}),
+                             (self.example, {"translations": {"en": "B"}}),
+                             (self.example["provenance"]["sentenceDB"], {"translationID": self.translation_id}),
+                             (self.example["provenance"]["original"], {"currentOwner": "different"})]:
+            with patch.dict(row, changes), self.assertRaises(ValueError):
+                self.verify()
+        self.occurrence["tags"] = ["quote"]
+        self.write_build()
+        with self.assertRaisesRegex(ValueError, "unreviewed"):
+            local()
+
     def test_verified_pair_reports_the_pinned_snapshot(self):
         self.assertEqual(self.verify(), {"snapshotID": SNAPSHOT_ID, "pairs": 1, "shards": 1})
         self.example.pop("translationOrigin")

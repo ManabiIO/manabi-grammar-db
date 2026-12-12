@@ -194,6 +194,8 @@ def validate_record(
         if not provenance or provenance.get("provider") != "Tatoeba":
             continue
         for role in ("original", "translation"):
+            if role == "translation" and provenance.get("translationRelation") == "original-only":
+                continue
             source_record = provenance[role]
             provenance_records[(source_record["language"], source_record["sentenceID"])] = (
                 example,

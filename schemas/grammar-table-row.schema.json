@@ -168,6 +168,9 @@
           "$ref": "#/$defs/tatoebaProvenance"
         },
         {
+          "$ref": "#/$defs/tatoebaOriginal"
+        },
+        {
           "$ref": "#/$defs/talpcoProvenance"
         },
         {
@@ -324,6 +327,58 @@
             "translationID": {
               "type": "string",
               "pattern": "^tr_[a-f0-9]{32}$"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tatoebaOriginal": {
+      "type": "object",
+      "required": [
+        "provider",
+        "original",
+        "translationRelation",
+        "license"
+      ],
+      "properties": {
+        "provider": {
+          "const": "Tatoeba"
+        },
+        "original": {
+          "$ref": "#/$defs/attributedSentence"
+        },
+        "translationRelation": {
+          "const": "original-only"
+        },
+        "license": {
+          "$ref": "#/$defs/exampleLicense"
+        },
+        "sentenceDB": {
+          "type": "object",
+          "required": [
+            "snapshotID",
+            "shard",
+            "line",
+            "occurrenceID"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "shard": {
+              "type": "string",
+              "pattern": "^jsonl/ja/tatoeba-ja/[0-9]{6}[.]jsonl$"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "occurrenceID": {
+              "type": "string",
+              "pattern": "^sent_[a-f0-9]{32}$"
             }
           }
         }

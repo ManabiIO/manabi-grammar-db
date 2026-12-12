@@ -32,7 +32,7 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 
 - [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for English. The original authorship language of the Japanese article is unknown.
-- [Tatoeba](https://tatoeba.org/) contributors supply directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
+- [Tatoeba](https://tatoeba.org/) contributors supply Japanese originals and directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs and current owners, the license and any changes. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
 - [RealPersonaChat](docs/realpersonachat.md) provides original human Japanese dialogue under CC BY-SA 4.0. Manabi adds English translations with `translationOrigin: ai` and a visible `AI translation: ` prefix for readers that display only the text. Keep the label when displaying the translation. The publisher credit covers Japanese only.
 
 The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed`.
@@ -43,12 +43,14 @@ mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/bui
 mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
 
-For Tatoeba, pass the shard path, one-based document line, Japanese sentence ID and English sentence ID from the pinned build. The selector prints YAML after validating the direct link and both credits. Check that the usage and translation fit the intended grammar point before adding it.
+For a directly linked Tatoeba pair, pass the shard path, one-based document line, Japanese sentence ID and English sentence ID from the pinned build. The selector prints YAML after validating the direct link and both credits. Check that the usage and translation fit the intended grammar point before adding it.
 
 ```sh
 mise exec -- python scripts/select_tatoeba.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
   jsonl/ja/tatoeba-ja/000303.jsonl:454:869788:430020
 ```
+
+For a Tatoeba original with no translations in the pinned occurrence, use `scripts/select_tatoeba.py BUILD SHARD:LINE:JA_ID --ai-english TEXT`. Supply only the translation text. The selector adds the visible AI label and `translationOrigin: ai`. Its `original-only` relation credits only the Japanese record. The verifier rejects an English source ID or a nonempty translation list on this path. Do not use this path to bypass incomplete credits for a published pair.
 
 Use the human conversation build for RealPersonaChat. The selector exports Japanese only. Pass `--chat-build DIR` to the verifier if the build is outside the default sibling location. Use `--print-chat-credits` to regenerate `docs/realpersonachat.md`. The source check compares the Japanese text and credits with the conversation record. The selection digest also covers any local English wording and its label.
 
@@ -77,7 +79,7 @@ English locale. `projectPublication` points to the sentence and translation
 lines at the resolved commit. `exampleSourceUrl` preserves any example-level
 source link. `externalProvenance` reports a stored direct or alternative pair
 only for its credited locale, after checking the recorded wording and digest
-against the committed YAML. For locally translated dialogue, `originalProvenance` identifies the Japanese source and `externalProvenance` is null. The report runs offline. Use the external records
+against the committed YAML. For locally translated sentences, `originalProvenance` identifies the Japanese source and `externalProvenance` is null. The report runs offline. Use the external records
 to verify attribution and the publication links to trace the project's wording.
 
 ### Checking example overlap

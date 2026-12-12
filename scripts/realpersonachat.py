@@ -8,6 +8,7 @@ import re
 
 import yaml
 
+from local_translation import source_only
 from sentence_shards import document_lines, verified_bytes
 
 PROVIDER = "RealPersonaChat"
@@ -20,7 +21,6 @@ CREDIT = ("Sanae Yamashita, Koji Inoue, Ao Guo, Shota Mochizuki, Tatsuya Kawahar
           "and Ryuichiro Higashinaka. RealPersonaChat (2023).")
 LICENSE = {"id": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}
 NOTICE = "Selected Japanese dialogue excerpt. Sentence segmentation, NFC normalization and outer whitespace trimming."
-AI_PREFIX = "AI translation: "
 CREDIT_PAGE = "https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/realpersonachat.md"
 
 
@@ -44,19 +44,6 @@ def example(identifier, text, shard, line, occurrence):
             "sentenceDB": {"snapshotID": SNAPSHOT, "shard": shard, "line": line, "occurrenceID": occurrence},
         },
     }
-
-
-def source_only(item):
-    """Exclude only explicitly labeled local English from the publisher comparison."""
-    if "translations" not in item and "translationOrigin" not in item:
-        return item
-    translations = item.get("translations", {})
-    english = translations.get("en")
-    if (item.get("translationOrigin") != "ai" or set(translations) != {"en"}
-            or not isinstance(english, str) or not english.startswith(AI_PREFIX)
-            or not english.removeprefix(AI_PREFIX).strip()):
-        raise ValueError("RealPersonaChat English requires an explicit AI translation label and origin")
-    return {key: value for key, value in item.items() if key not in {"translations", "translationOrigin"}}
 
 
 def validate(example_row, target, context):

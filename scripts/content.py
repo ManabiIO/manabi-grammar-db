@@ -11,6 +11,7 @@ import yaml
 from jsonschema import Draft202012Validator, FormatChecker
 from markdown_it import MarkdownIt
 
+from local_translation import source_only
 from schema_contract import ROOT, row_schema
 from talpco_examples import validate_talpco
 import kyoto_examples as kyoto
@@ -159,6 +160,19 @@ def validate_tatoeba_record(record, expected_language, prefix):
     return errors
 
 
+def validate_tatoeba_original(example, target, context):
+    provenance = example["provenance"]
+    original = provenance["original"]
+    errors = validate_tatoeba_record(original, "ja", context)
+    if errors:
+        raise ValueError("; ".join(errors))
+    if (target != "ja" or provenance["provider"] != "Tatoeba" or "translation" in provenance
+            or provenance["license"] != {"id": "CC BY 2.0 FR", "url": "https://creativecommons.org/licenses/by/2.0/fr/"}
+            or source_only(example) != {"sentence": original["publishedText"], "provenance": provenance}
+            or example.get("translationOrigin") != "ai"):
+        raise ValueError(f"{context}: expected a Tatoeba original with labeled local English")
+
+
 def validate_example_provenance(data, target_language, source):
     for index, example in enumerate(data.get("exampleSentences", [])):
         provenance = example.get("provenance")
@@ -173,6 +187,9 @@ def validate_example_provenance(data, target_language, source):
             continue
         if provenance.get("provider") == "TALPCo":
             validate_talpco(example, target_language, prefix)
+            continue
+        if provenance.get("translationRelation") == "original-only":
+            validate_tatoeba_original(example, target_language, prefix)
             continue
         original = provenance["original"]
         translation = provenance["translation"]
@@ -431,6 +448,9 @@ def validate_source_content(rows):
                 continue
             if provenance.get("provider") != "Tatoeba" or "sentenceDB" not in provenance:
                 raise ValueError(f"{prefix}: a verified Sentence DB source is required")
+            if provenance.get("translationRelation") == "original-only":
+                validate_tatoeba_original(example, data["targetLanguage"], prefix)
+                continue
             if provenance["license"] != {"id": "CC BY 2.0 FR", "url": "https://creativecommons.org/licenses/by/2.0/fr/"}:
                 raise ValueError(f"{prefix}: incorrect Tatoeba license")
             if set(example.get("translations", {})) != {"en"} or provenance["translation"]["language"] != "en":

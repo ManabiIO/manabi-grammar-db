@@ -11,7 +11,7 @@ import realpersonachat as chat
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
 from kyoto_examples import credits, verify_kyoto
-from content import ROOT, collect_rows, example_digest, validate_source_content
+from content import ROOT, collect_rows, example_digest, validate_source_content, validate_tatoeba_original
 
 
 CATALOG_SHA256 = "d2aa5f7ad7c8cfb8c9f4e44738a4cbae61418c60f9991c54adf75b142ae47c4e"
@@ -65,6 +65,12 @@ def cited_pairs(rows, snapshot_id, shards):
             line = locator.get("line")
             if type(line) is not int or not 1 <= line <= shards[shard]["documents"]:
                 raise ValueError(f"{context}: sentenceDB.line must be a valid 1-based document line")
+            if provenance.get("translationRelation") == "original-only":
+                validate_tatoeba_original(example, language, context)
+                if "translationID" in locator or not re.fullmatch("sent_[0-9a-f]{32}", locator.get("occurrenceID", "")):
+                    raise ValueError(f"{context}: expected only the Japanese occurrence locator")
+                pairs[shard].append((line, context, example))
+                continue
             for field, prefix in (("occurrenceID", "sent_"), ("translationID", "tr_")):
                 if not re.fullmatch(f"{prefix}[0-9a-f]{{32}}", locator.get(field, "")):
                     raise ValueError(f"{context}: invalid sentenceDB.{field}")
@@ -124,7 +130,7 @@ REVIEWED_TAGS = frozenset({
 def verify_pair(document, example, snapshot_id, context):
     provenance = example["provenance"]
     locator = provenance["sentenceDB"]
-    original, translation = provenance["original"], provenance["translation"]
+    original = provenance["original"]
     if (
         document.get("kind") != "document" or document.get("source_id") != SOURCE_ID
         or document.get("language") != "ja" or document.get("snapshot_id") != snapshot_id
@@ -132,21 +138,29 @@ def verify_pair(document, example, snapshot_id, context):
     ):
         raise ValueError(f"{context}: cited line does not identify the expected Japanese source document")
     occurrence = select_record(document["sentences"], locator["occurrenceID"], context, "occurrenceID")
-    linked = select_record(occurrence["translations"], locator["translationID"], context, "translationID")
-    if linked.get("language") != "en" or linked.get("alignment") != "direct-link":
-        raise ValueError(f"{context}: cited translation must be an English direct-link on the Japanese occurrence")
-    if occurrence.get("content_flags") != [] or document.get("content_flags", []) != [] or linked.get("content_flags", []) != []:
+    records = [document, occurrence]
+    if provenance["translationRelation"] == "original-only":
+        if occurrence["translations"] != []:
+            raise ValueError(f"{context}: expected a Japanese occurrence without published translations")
+    else:
+        linked = select_record(occurrence["translations"], locator["translationID"], context, "translationID")
+        if linked.get("language") != "en" or linked.get("alignment") != "direct-link":
+            raise ValueError(f"{context}: cited translation must be an English direct-link on the Japanese occurrence")
+        records.append(linked)
+    if occurrence.get("content_flags") != [] or any(record.get("content_flags", []) != [] for record in records):
         raise ValueError(f"{context}: cited Sentence DB pair has content flags or lacks an occurrence flag record")
 
-    for record in (document, occurrence, linked):
+    for record in records:
         tags = record.get("tags", [])
         if not isinstance(tags, list) or any(not isinstance(tag, str) or tag not in REVIEWED_TAGS for tag in tags):
             raise ValueError(f"{context}: unreviewed Sentence DB tags {tags!r}")
 
     verify_wording(occurrence, original, example["sentence"], context, "Japanese")
-    verify_wording(linked, translation, example["translations"]["en"], context, "English")
     verify_credit(document, document.get("url"), original, context, "Japanese")
-    verify_credit(linked, linked.get("source_url"), translation, context, "English")
+    if provenance["translationRelation"] != "original-only":
+        translation = provenance["translation"]
+        verify_wording(linked, translation, example["translations"]["en"], context, "English")
+        verify_credit(linked, linked.get("source_url"), translation, context, "English")
 
 
 def verify_sentence_db(build, root=ROOT, *, rows=None):
@@ -157,7 +171,12 @@ def verify_sentence_db(build, root=ROOT, *, rows=None):
         lines = document_lines(build, shard, shards[shard])
         for line, context, example in citations:
             verify_pair(json.loads(lines[line - 1]), example, snapshot_id, f"{context} ({shard}:{line})")
-    return {"snapshotID": snapshot_id, "pairs": sum(map(len, pairs.values())), "shards": len(pairs)}
+    originals = sum(item["provenance"]["translationRelation"] == "original-only"
+                    for group in pairs.values() for _, _, item in group)
+    result = {"snapshotID": snapshot_id, "pairs": sum(map(len, pairs.values())) - originals, "shards": len(pairs)}
+    if originals:
+        result["originals"] = originals
+    return result
 
 
 def main():
@@ -194,7 +213,8 @@ def main():
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
-    print(f"Verified {result['pairs']} Tatoeba pairs across {result['shards']} shards in snapshot {result['snapshotID']}.")
+    print(f"Verified {result['pairs']} Tatoeba pairs and {result.get('originals', 0)} Japanese originals "
+          f"across {result['shards']} shards in snapshot {result['snapshotID']}.")
 
 
 if __name__ == "__main__":

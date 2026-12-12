@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from local_translation import AI_PREFIX
 import realpersonachat as chat
 from audit_example_translations import audit_example_translations
 from content import parse_markdown_sections
@@ -52,7 +53,7 @@ class ExampleTranslationAuditTests(unittest.TestCase):
 
     def test_ai_wording_keeps_only_the_japanese_publisher_credit(self):
         item = chat.example("00001:3", "A", "jsonl/ja/realpersonachat-ja/000000.jsonl", 1, "sent_" + "a" * 32)
-        item.update(translations={"en": chat.AI_PREFIX + "B"}, translationOrigin="ai")
+        item.update(translations={"en": AI_PREFIX + "B"}, translationOrigin="ai")
         path = self.repo / "grammar-ja" / "A.yaml"
         path.parent.mkdir()
         path.write_text(json.dumps({"ruleID": "grammar.ja.audit", "exampleSentences": [item]}))
