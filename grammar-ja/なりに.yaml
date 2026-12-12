@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.537
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "初心者なりによくやった。"
+  translations:
+    en: "He did well for a beginner."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "76023"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/76023
+      publishedText: "初心者なりによくやった。"
+      publishedTextSHA256: 27c5cdafac0f8df2124cbd0329ffb25e4af79b5b047b4ca4bb6c283274b29ec6
+    translation:
+      language: en
+      sentenceID: "327695"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/327695
+      publishedText: "He did well for a beginner."
+      publishedTextSHA256: f0825fa969e7b8797aea6f3ce5777eb9ebf9dea195654a34f101e00dfba9d7b2
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000005.jsonl"
+      line: 129
+      occurrenceID: sent_add7b4b8c864496f092362850ec6f175
+      translationID: tr_257cb2f7e05ac4e8e951dbe504860f79

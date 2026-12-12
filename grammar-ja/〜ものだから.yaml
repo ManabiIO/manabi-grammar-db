@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1163
 ruleVersion: 9
 examples: []
+exampleSentences:
+- sentence: "彼は彼女に車を運転させるつもりはなかったのだが、彼女があまりにせがむものだから、彼の方がとうとう折れた。"
+  translations:
+    en: "He didn't intend to let her drive but she pestered him so much that he finally gave in."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "75372"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/75372
+      publishedText: "彼は彼女に車を運転させるつもりはなかったのだが、彼女があまりにせがむものだから、彼の方がとうとう折れた。"
+      publishedTextSHA256: db3837a4119093bbedfcb022ede91a4e766ce66442f955cff8b32d01901b1d3d
+    translation:
+      language: en
+      sentenceID: "328347"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328347
+      publishedText: "He didn't intend to let her drive but she pestered him so much that he finally gave in."
+      publishedTextSHA256: f675c77f3b97b5d78ff8f9874e1c5fa9832a5d7bedbf4ec1fb254767398992b0
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000003.jsonl"
+      line: 488
+      occurrenceID: sent_d53a2ca79733ced094bce88189c901f2
+      translationID: tr_102a18732309ed9cb582f65a7a74f12d

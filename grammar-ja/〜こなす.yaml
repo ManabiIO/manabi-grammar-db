@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.1548
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "一日でこの仕事を全部こなすのは難しいと思います。"
+- sentence: "新しいデジカメを早く使いこなせるようになりたい。"
   translations:
-    en: "I find it difficult to do all this work in a day."
+    en: "I want to learn how to use my new digital camera right away."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "190279"
-      currentOwner: "KK_kaku_"
-      url: https://tatoeba.org/en/sentences/show/190279
-      publishedText: "一日でこの仕事を全部こなすのは難しいと思います。"
-      publishedTextSHA256: 7abebe7bf1817a3ff19a7ec8495c688a1d67e52387218e0086feec73e60345e6
+      sentenceID: "2432333"
+      currentOwner: "tommy_san"
+      url: https://tatoeba.org/en/sentences/show/2432333
+      publishedText: "新しいデジカメを早く使いこなせるようになりたい。"
+      publishedTextSHA256: 79378af9fe788ab37b41cc7a5151394b380b08a3af5448606414e649b5cbc913
     translation:
       language: en
-      sentenceID: "27437"
-      currentOwner: "Luornu"
-      url: https://tatoeba.org/en/sentences/show/27437
-      publishedText: "I find it difficult to do all this work in a day."
-      publishedTextSHA256: f6a8f3e7b321d7ba3364ef16741de56c4c19a13ca03d1c5814b483fbbe246f56
+      sentenceID: "2432335"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/2432335
+      publishedText: "I want to learn how to use my new digital camera right away."
+      publishedTextSHA256: a8931e9853e333525638386928141f88f9ed93ff9b5b46ebdf85333ba716e437
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000204.jsonl"
-      line: 25
-      occurrenceID: sent_cf998dc670bf0919bcc47bac56a382a1
-      translationID: tr_d0e69914cc0b8586ffdfb50029789096
+      shard: "jsonl/ja/tatoeba-ja/000336.jsonl"
+      line: 385
+      occurrenceID: sent_ff4d7744eb09f64cb6312f2dc8e89bab
+      translationID: tr_be1750fc1d30438ff23dfe1c8933ead6

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.415
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "私にとってこの本は、あなたにとっての聖書のような物だ。"
+  translations:
+    en: "This book is to me what the Bible is to you."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "164777"
+      currentOwner: "DozoDomo"
+      url: https://tatoeba.org/en/sentences/show/164777
+      publishedText: "私にとってこの本は、あなたにとっての聖書のような物だ。"
+      publishedTextSHA256: e0b14697013504a05a267d4ca506a2374d440c480bb27e7c4bfae4921756c067
+    translation:
+      language: en
+      sentenceID: "249730"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/249730
+      publishedText: "This book is to me what the Bible is to you."
+      publishedTextSHA256: 2b9a47afe3a71b462887eb84d6aca6a12273a4789677ce1c178df53f113ba4fe
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000157.jsonl"
+      line: 321
+      occurrenceID: sent_9359efbef9e9ac63f4cfe7acf300b254
+      translationID: tr_f5b0a0684191693184136ac35bd3729c

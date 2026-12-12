@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.856
 ruleVersion: 9
 examples: []
 exampleSentences:
-- sentence: "彼の身に何かあったのだろうか。"
+- sentence: "暗くなる前に東京につくだろう。"
   translations:
-    en: "I wonder if anything happened to him."
+    en: "We will reach Tokyo before dark."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "116802"
-      currentOwner: "Ianagisacos"
-      url: https://tatoeba.org/en/sentences/show/116802
-      publishedText: "彼の身に何かあったのだろうか。"
-      publishedTextSHA256: dd3b8871cf0d1b47031c97ac7e5bdb97f57b60f8f8153da254b1d02c841b885a
+      sentenceID: "166095"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/166095
+      publishedText: "暗くなる前に東京につくだろう。"
+      publishedTextSHA256: 8063a826b884e633105184a47721d6f5e4a94fad23ecb90efa61e70b5117efcb
     translation:
       language: en
-      sentenceID: "286866"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/286866
-      publishedText: "I wonder if anything happened to him."
-      publishedTextSHA256: 4e2df65f32acbbf44543cdee659097e5514ca9ccc0e3d676fe00e7f18e52b6d8
+      sentenceID: "248409"
+      currentOwner: "CN"
+      url: https://tatoeba.org/en/sentences/show/248409
+      publishedText: "We will reach Tokyo before dark."
+      publishedTextSHA256: c38a0bc8bdaa2b51a0ad1180a25c075165cb064a5d0780e2f5ba88ca5cfa78e3
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000085.jsonl"
-      line: 137
-      occurrenceID: sent_30f686a7525fbfb49a37b29ef17e8109
-      translationID: tr_4b743c569ab00dab6fb7f52e1186deec
+      shard: "jsonl/ja/tatoeba-ja/000160.jsonl"
+      line: 85
+      occurrenceID: sent_cc8ceb6669c4de7ab804f4a4014649a2
+      translationID: tr_41388d3860be0e633edf6997517d4ae8

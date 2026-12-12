@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.616
 ruleVersion: 11
 examples: []
 exampleSentences:
-- sentence: "問題は彼女が未熟であるということだ。"
+- sentence: "これらの数字が示すのは、大学１年生の５人中３人が政治に無関心だということだ。"
   translations:
-    en: "The problem is that she is inexperienced."
+    en: "These figures indicate three in five college first-year students are indifferent to politics."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "1050559"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/1050559
-      publishedText: "問題は彼女が未熟であるということだ。"
-      publishedTextSHA256: 31b82cf8815323be56f5876a9d240b40fc71e2d6f6dc8ec66b21e7ce60becd0d
+      sentenceID: "217844"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/217844
+      publishedText: "これらの数字が示すのは、大学１年生の５人中３人が政治に無関心だということだ。"
+      publishedTextSHA256: 65b05f0139fcdfa7bf0c22b804e3ec107b7f11913b87feb5dfb27ad59c02260e
     translation:
       language: en
-      sentenceID: "1164111"
-      currentOwner: "Chrikaru"
-      url: https://tatoeba.org/en/sentences/show/1164111
-      publishedText: "The problem is that she is inexperienced."
-      publishedTextSHA256: 0d4a31eccf05e4b7ff47ac83895458c4ad3afe7d3b810ee4fa561a5021a14c11
+      sentenceID: "55154"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/55154
+      publishedText: "These figures indicate three in five college first-year students are indifferent to politics."
+      publishedTextSHA256: 240dced5d009b6c35d97353ecb06881f4a98a6ed7859c09b1c6ae8049382064b
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000309.jsonl"
-      line: 163
-      occurrenceID: sent_2cfb4e1dc979de4dac9dc9493fe580cb
-      translationID: tr_97821df2ab270ae694bfd22351f27c12
+      shard: "jsonl/ja/tatoeba-ja/000257.jsonl"
+      line: 461
+      occurrenceID: sent_626155e214e71d707f328d8f9e2728d1
+      translationID: tr_f9090b2447a1d1682a13c619aff613fd

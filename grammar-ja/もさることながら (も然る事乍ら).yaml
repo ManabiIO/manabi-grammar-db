@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1547
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "失業問題もさることながら、環境問題も大切だ。"
+  translations:
+    en: "Although the unemployment problem can't be ignored, the environment problem is also very important."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "76053"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/76053
+      publishedText: "失業問題もさることながら、環境問題も大切だ。"
+      publishedTextSHA256: fab9049f8984627fb42261478ee1c1db4c5162d37de1c4b64cf8e7b558114ce6
+    translation:
+      language: en
+      sentenceID: "327665"
+      currentOwner: "Dejo"
+      url: https://tatoeba.org/en/sentences/show/327665
+      publishedText: "Although the unemployment problem can't be ignored, the environment problem is also very important."
+      publishedTextSHA256: 5913a48e74fdb8f4f8fddb67e43030846f734a97b01cc9bf4e2d85296926445b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000005.jsonl"
+      line: 159
+      occurrenceID: sent_23d8c0f4cab01ea088ac4c44822d226f
+      translationID: tr_28bc5b4be06736f67363a9f8c8f28433

@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.319
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "行けども行けども、やはり同じ場所をグルグル回っている気がしてならない。"
+  translations:
+    en: "The further I went the more irresistible became the feeling that I was going round and round in circles."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "75377"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/75377
+      publishedText: "行けども行けども、やはり同じ場所をグルグル回っている気がしてならない。"
+      publishedTextSHA256: 29233e7c17cc9ba316b2524f2d9e278e4e578e71ada089ac5158bbac83ca3797
+    translation:
+      language: en
+      sentenceID: "328342"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328342
+      publishedText: "The further I went the more irresistible became the feeling that I was going round and round in circles."
+      publishedTextSHA256: e58adada25f35d61d6281e166946867b1acd8189da0971732af38f6809d2ed1d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000003.jsonl"
+      line: 493
+      occurrenceID: sent_0eafd35a58fd394d0ff87aed9f9d929c
+      translationID: tr_c1ed8a668e8798d36fdd4eb95b9e93ad

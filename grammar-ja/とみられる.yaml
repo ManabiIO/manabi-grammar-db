@@ -1,3 +1,34 @@
 ruleID: grammar.ja.tomirareru.assessment
 ruleVersion: 8
 examples: []
+exampleSentences:
+- sentence: "上昇しすぎているとみられるときは、主要国の中央銀行が協力して介入に当たります。"
+  translations:
+    en: "When it is seen to have risen too far, the central banks of major countries cooperate to intervene."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "74413"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/74413
+      publishedText: "上昇しすぎているとみられるときは、主要国の中央銀行が協力して介入に当たります。"
+      publishedTextSHA256: 23bf253dc70d96ad671ae9b6942233b57cc3bf08671c41d1fa7841831745204b
+    translation:
+      language: en
+      sentenceID: "329307"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/329307
+      publishedText: "When it is seen to have risen too far, the central banks of major countries cooperate to intervene."
+      publishedTextSHA256: d68b0024f3c79e8f2717d437c8a85c257b6abd225048824b3715fef0a68a920b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000002.jsonl"
+      line: 36
+      occurrenceID: sent_a4660f01d47b49a2b4e73e7e4ce6f50c
+      translationID: tr_5d72079b969f907c715aac44e15571b3

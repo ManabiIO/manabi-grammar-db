@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.1486
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "それでだいぶ手間が省ける。"
+- sentence: "それで、私は彼をそのポストに推薦するのです。"
   translations:
-    en: "That will save me a lot of trouble."
+    en: "That's why I recommend him for the post."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "236740"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/236740
-      publishedText: "それでだいぶ手間が省ける。"
-      publishedTextSHA256: 1889a2d9a26a09115f67a7b8e81cdb08c894053d846782ec009452fc7639ca13
+      sentenceID: "205783"
+      currentOwner: "Fukuko"
+      url: https://tatoeba.org/en/sentences/show/205783
+      publishedText: "それで、私は彼をそのポストに推薦するのです。"
+      publishedTextSHA256: b9a1d302f984d31286d5302bfedf2aa69960daae10970e1e7446669ac66ddc36
     translation:
       language: en
-      sentenceID: "43018"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/43018
-      publishedText: "That will save me a lot of trouble."
-      publishedTextSHA256: 3a3fb4cc8572ec00c659941cced30b26f461025e1cfb39fca04f96e935dd77bb
+      sentenceID: "43028"
+      currentOwner: "Swift"
+      url: https://tatoeba.org/en/sentences/show/43028
+      publishedText: "That's why I recommend him for the post."
+      publishedTextSHA256: ffabd4b936cb01c0db8df8c357f59d86fbb4868d256c28e8daa4544e833ff4ce
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000294.jsonl"
-      line: 245
-      occurrenceID: sent_e4a4f902f10c06ea5f7b4dffd799eaa8
-      translationID: tr_cbe26b05cd5652d22257ad0d0a1e54d5
+      shard: "jsonl/ja/tatoeba-ja/000234.jsonl"
+      line: 112
+      occurrenceID: sent_a80abf5d813044734c6c5220e17af491
+      translationID: tr_6a423d1bdc2caa85bf607f80d940aecb

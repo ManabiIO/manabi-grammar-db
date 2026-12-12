@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.918
 ruleVersion: 4
 examples: []
+exampleSentences:
+- sentence: "退職を契機に茶道を始めた。"
+  translations:
+    en: "I took the opportunity of retirement to begin studying the tea ceremony."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "75903"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/75903
+      publishedText: "退職を契機に茶道を始めた。"
+      publishedTextSHA256: 4b78929e1f2f260559a33c9a9c58cb9c152130c7c34b445a0c6a5fe793747bca
+    translation:
+      language: en
+      sentenceID: "327815"
+      currentOwner: "AlanF_US"
+      url: https://tatoeba.org/en/sentences/show/327815
+      publishedText: "I took the opportunity of retirement to begin studying the tea ceremony."
+      publishedTextSHA256: 4e7aa8146ab9e39f4887dfc0d0cec61a886b3ead4d785181cfea4c4c135d5f04
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000005.jsonl"
+      line: 11
+      occurrenceID: sent_c17e498abb0795ec274441868710e244
+      translationID: tr_c04328fdfc5328a78e6409626d516e12

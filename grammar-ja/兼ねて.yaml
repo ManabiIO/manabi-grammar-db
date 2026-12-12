@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1355
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "今日は、ばーさんのお使いを兼ねて街で買い物。"
+  translations:
+    en: "Today I'm shopping in town as well as running an errand for my grandmother."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "74948"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/74948
+      publishedText: "今日は、ばーさんのお使いを兼ねて街で買い物。"
+      publishedTextSHA256: 90bf812b1062f44222860cee9695f089ab55b05fab272a99729daaddffcf1a0e
+    translation:
+      language: en
+      sentenceID: "328771"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328771
+      publishedText: "Today I'm shopping in town as well as running an errand for my grandmother."
+      publishedTextSHA256: ff02fe7b9046b532af93d00d63b0bb189f27a261d1b72e5d02f0f5950a42d3aa
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000003.jsonl"
+      line: 68
+      occurrenceID: sent_45f0f57401f7d13ab1fedbed67b3a397
+      translationID: tr_b44fc27632c703cfbaaab8e1578c0bcd

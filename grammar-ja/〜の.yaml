@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.574
 ruleVersion: 19
 examples: []
 exampleSentences:
-- sentence: "お前のせいだぞ。"
+- sentence: "これは私のお気に入りの靴です。"
   translations:
-    en: "This is your fault."
+    en: "This is my favorite pair of shoes."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "226960"
-      currentOwner: "small_snow"
-      url: https://tatoeba.org/en/sentences/show/226960
-      publishedText: "お前のせいだぞ。"
-      publishedTextSHA256: ce4573691f65fc19040ebd53bdd8e9ed6443ede682cb7836ad97ec1508df4d21
+      sentenceID: "5704282"
+      currentOwner: "saturo"
+      url: https://tatoeba.org/en/sentences/show/5704282
+      publishedText: "これは私のお気に入りの靴です。"
+      publishedTextSHA256: e4758cd2784f117e1d0b2e9a755e68f87790e2033be78b473df60efc114d4e72
     translation:
       language: en
-      sentenceID: "64308"
+      sentenceID: "5704260"
       currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/64308
-      publishedText: "This is your fault."
-      publishedTextSHA256: ee4b39c24ef73bd186239e7615c354226e0761b0f9a6f6efc16a3fd243076041
+      url: https://tatoeba.org/en/sentences/show/5704260
+      publishedText: "This is my favorite pair of shoes."
+      publishedTextSHA256: 4c287cdd35f9ff76ab8635590feb1ba2ae4e54382ac5d5594949bacca4e3535c
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000275.jsonl"
-      line: 420
-      occurrenceID: sent_0d7e590ba11fa9ad49033a187c0dd1f8
-      translationID: tr_4badb2320488892e1b0e8866d65bd160
+      shard: "jsonl/ja/tatoeba-ja/000362.jsonl"
+      line: 491
+      occurrenceID: sent_27485b4321d9ce00e28e579db8bf3284
+      translationID: tr_685c0d59c67aa85ad128f96d8ebddb2e

@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.760
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "５時にここに来るようにしていただけませんか。"
+- sentence: "彼にもう少しいるように頼んでごらん。"
   translations:
-    en: "Could you arrange to be here at five?"
+    en: "Ask him to stay a while."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "235141"
-      currentOwner: "e4zh1nmcz"
-      url: https://tatoeba.org/en/sentences/show/235141
-      publishedText: "５時にここに来るようにしていただけませんか。"
-      publishedTextSHA256: 727e00e2808752fbfaa12817506a6491f29c78f6e95f9832d285f1cc6e4aafc2
+      sentenceID: "118709"
+      currentOwner: "small_snow"
+      url: https://tatoeba.org/en/sentences/show/118709
+      publishedText: "彼にもう少しいるように頼んでごらん。"
+      publishedTextSHA256: 27c9864a1ad45b162450b8ca1513de7838cab63deca789d7831810c76247003f
     translation:
       language: en
-      sentenceID: "72518"
-      currentOwner: "CM"
-      url: https://tatoeba.org/en/sentences/show/72518
-      publishedText: "Could you arrange to be here at five?"
-      publishedTextSHA256: 2e97c8d464201b0f872eac596a541cf84b2ecbdcc45e823a9e6ee2feffb6b3ec
+      sentenceID: "284954"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/284954
+      publishedText: "Ask him to stay a while."
+      publishedTextSHA256: c9298cbc60e44f93ccf70ecd28e8b31cfbc93affb81bc54032f2969aa4feac03
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000291.jsonl"
-      line: 320
-      occurrenceID: sent_20b7a39927485f581e7f190f3d00eab1
-      translationID: tr_30488862c6627c051f954bfda08d4f3d
+      shard: "jsonl/ja/tatoeba-ja/000088.jsonl"
+      line: 498
+      occurrenceID: sent_910808feb7c0812babac0d5f8a2c4129
+      translationID: tr_8b26f73ca076f69593f6059460f35d62

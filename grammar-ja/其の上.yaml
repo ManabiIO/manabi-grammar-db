@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1711
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "彼は優れた科学者で、そのうえ偉大な詩人だった。"
+  translations:
+    en: "He was an excellent scientist, and what is more, was a great poet."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "99365"
+      currentOwner: "tommy__san"
+      url: https://tatoeba.org/en/sentences/show/99365
+      publishedText: "彼は優れた科学者で、そのうえ偉大な詩人だった。"
+      publishedTextSHA256: 5a052c4b8aa2e0e8f6456c6dd6a5bb8855e738d42d34f447956d8281c829fb40
+    translation:
+      language: en
+      sentenceID: "304333"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/304333
+      publishedText: "He was an excellent scientist, and what is more, was a great poet."
+      publishedTextSHA256: 36ead5c4f4e0a53133a419ba65a321454a31a479e2a2f266f3cfb7b4efbec859
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000051.jsonl"
+      line: 18
+      occurrenceID: sent_b556d8b100cf9895bc55b232c8b99670
+      translationID: tr_85dae5732380d6ce3f2f1f05640a4e60

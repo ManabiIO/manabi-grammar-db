@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.631
 ruleVersion: 12
 examples: []
+exampleSentences:
+- sentence: "「私の代わりにこれをしていただけませんか」「私は大変に忙しいものですから」"
+  translations:
+    en: "\"Could you do this instead of me?\" \"Sorry, I'm too busy.\""
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "236304"
+      currentOwner: "mookeee"
+      url: https://tatoeba.org/en/sentences/show/236304
+      publishedText: "「私の代わりにこれをしていただけませんか」「私は大変に忙しいものですから」"
+      publishedTextSHA256: 9fd996fb25241d14e1cd2e7d35ea84229a59517417277a4fb565448680a730cd
+    translation:
+      language: en
+      sentenceID: "73669"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/73669
+      publishedText: "\"Could you do this instead of me?\" \"Sorry, I'm too busy.\""
+      publishedTextSHA256: 46c2cf2e10ce32b59f595764d5b44f029d7a3531610c8e56011a7fe5eae3036f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000293.jsonl"
+      line: 437
+      occurrenceID: sent_77d5bbf72a1cc26ad919f187d3671172
+      translationID: tr_de4cb268d50f6fcf647d76257496ddfb

@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.996
 ruleVersion: 5
 examples: []
 exampleSentences:
-- sentence: "雨にもかかわらず、私は外出した。"
+- sentence: "年齢に関わらず、誰でも応募できます。"
   translations:
-    en: "In spite of the rain, I went out."
+    en: "Regardless of age, anybody can apply for it."
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "189625"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/189625
-      publishedText: "雨にもかかわらず、私は外出した。"
-      publishedTextSHA256: f8109b1f9d3f91b09e8865d63d6dced67f9597f8a2c1593414033a4b88296cf6
+      sentenceID: "121782"
+      currentOwner: "KK_kaku_"
+      url: https://tatoeba.org/en/sentences/show/121782
+      publishedText: "年齢に関わらず、誰でも応募できます。"
+      publishedTextSHA256: 133d71f3b4635f245f720fe6de1fbd6b47a6e9316093bed50377645f472b429f
     translation:
       language: en
-      sentenceID: "26778"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/26778
-      publishedText: "In spite of the rain, I went out."
-      publishedTextSHA256: aa3c0ebf10bc176a584cd05fec5fa05a0f6f61eb1381f08fa388da6312a00a05
+      sentenceID: "282223"
+      currentOwner: "Luornu"
+      url: https://tatoeba.org/en/sentences/show/282223
+      publishedText: "Regardless of age, anybody can apply for it."
+      publishedTextSHA256: ae3e44a9fdafb01210853cb40563985131bb2be2bdd79b74136a2c971f0eb822
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000202.jsonl"
-      line: 383
-      occurrenceID: sent_5e70b139e608c59812b0bc527ee2998d
-      translationID: tr_1c7f0562df2825253fedd1b377876c80
+      shard: "jsonl/ja/tatoeba-ja/000094.jsonl"
+      line: 149
+      occurrenceID: sent_dd20159b5a396d0d96e69fea9acb7592
+      translationID: tr_2dfa282aa752c5d35e62e9affc624a09

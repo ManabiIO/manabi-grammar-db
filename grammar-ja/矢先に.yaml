@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1790
 ruleVersion: 7
 examples: []
+exampleSentences:
+- sentence: "父が出かけようとした矢先に電話が鳴った。"
+  translations:
+    en: "My father was about to leave when the telephone rang."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "84855"
+      currentOwner: "bunbuku"
+      url: https://tatoeba.org/en/sentences/show/84855
+      publishedText: "父が出かけようとした矢先に電話が鳴った。"
+      publishedTextSHA256: 1431862a17cba5dc638c1ce0ea55384a34988d3c6d74b85a2a8a71a1ebd0bba4
+    translation:
+      language: en
+      sentenceID: "318859"
+      currentOwner: "CK"
+      url: https://tatoeba.org/en/sentences/show/318859
+      publishedText: "My father was about to leave when the telephone rang."
+      publishedTextSHA256: 2146e83a3f65c20cbb773b511b47af4ea4b0e10776a058ba2bcf5c101b332b97
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000022.jsonl"
+      line: 257
+      occurrenceID: sent_d176239acd135bd5bd0fd5839f21a7df
+      translationID: tr_4b686a1538558125da209f6dfa16fb63

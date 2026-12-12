@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1245
 ruleVersion: 3
 examples: []
+exampleSentences:
+- sentence: "どんな組織であれ、内部の融和と団結はその組織の成敗を決める重要な要素だ。"
+  translations:
+    en: "For any type of organisation, internal harmony and unity are important factors in deciding its success or failure."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "74742"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/74742
+      publishedText: "どんな組織であれ、内部の融和と団結はその組織の成敗を決める重要な要素だ。"
+      publishedTextSHA256: 72b3c04a476ae33ac0f177fcec7c87f1f5d4a2838666ff73c60e21f8e432308e
+    translation:
+      language: en
+      sentenceID: "328977"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328977
+      publishedText: "For any type of organisation, internal harmony and unity are important factors in deciding its success or failure."
+      publishedTextSHA256: 281d15912ca3897ca617f581722c523499ba8f0002d713f3f6356799f2abb36c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000002.jsonl"
+      line: 362
+      occurrenceID: sent_20223f42450114295664f3d0d1902812
+      translationID: tr_eb9001fba225f1ac7c88834cc922ba3e

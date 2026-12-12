@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1763
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "私は退屈でかなわない。"
+  translations:
+    en: "The boredom is unbearable."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "155232"
+      currentOwner: "lordfrikk"
+      url: https://tatoeba.org/en/sentences/show/155232
+      publishedText: "私は退屈でかなわない。"
+      publishedTextSHA256: f6d3c154208f3a6cd3c135b5dccc06f0fd3fcea1e0dc69b1ce1c6514ee9ab782
+    translation:
+      language: en
+      sentenceID: "10364058"
+      currentOwner: "lordfrikk"
+      url: https://tatoeba.org/en/sentences/show/10364058
+      publishedText: "The boredom is unbearable."
+      publishedTextSHA256: c74764b82d1aa1bc3207a85ce8c76758cfe66f8a8bf42f26f3bdb9f8d014038e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000139.jsonl"
+      line: 45
+      occurrenceID: sent_e3116ab70359109cb9b6a0810060f616
+      translationID: tr_3cd09629a3b57108d2f5999293ee96c3

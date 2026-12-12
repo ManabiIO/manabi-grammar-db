@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1520
 ruleVersion: 2
 examples: []
+exampleSentences:
+- sentence: "私は誰にもこの時計を貸すつもりはありません。ましてや手放すつもりなど毛頭ありません。"
+  translations:
+    en: "I have no intention of lending this watch to anyone, much less parting with it."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "155160"
+      currentOwner: "wat"
+      url: https://tatoeba.org/en/sentences/show/155160
+      publishedText: "私は誰にもこの時計を貸すつもりはありません。ましてや手放すつもりなど毛頭ありません。"
+      publishedTextSHA256: 7e662ebcadb4282a52cd1ce193f475e158e8cfef5be5430bed4e4e16790a5312
+    translation:
+      language: en
+      sentenceID: "259379"
+      currentOwner: "CM"
+      url: https://tatoeba.org/en/sentences/show/259379
+      publishedText: "I have no intention of lending this watch to anyone, much less parting with it."
+      publishedTextSHA256: d383147308229fd58c397257f4e160344c509991a5c2aaf190a1a707edd77135
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000138.jsonl"
+      line: 477
+      occurrenceID: sent_32950e8fd43ac9d3ecb094fe13a26ef3
+      translationID: tr_7eee65c2b83120bbac39094030058800

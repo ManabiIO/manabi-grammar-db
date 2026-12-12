@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.901
 ruleVersion: 5
 examples: []
+exampleSentences:
+- sentence: "松川先生との出会いをきっかけに、私の人生は変わった。"
+  translations:
+    en: "My life changed, sparked by meeting Mr Matsukawa."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "75275"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/75275
+      publishedText: "松川先生との出会いをきっかけに、私の人生は変わった。"
+      publishedTextSHA256: cc581d8773a93eb0d93c8f5aeeeb15564c3d856599b71e0da683f7ab9b869b14
+    translation:
+      language: en
+      sentenceID: "328444"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328444
+      publishedText: "My life changed, sparked by meeting Mr Matsukawa."
+      publishedTextSHA256: cbe3f8d385d9a57837902242263e11985beddbde63d539ceb2c9a17914ed2dd8
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000003.jsonl"
+      line: 392
+      occurrenceID: sent_b46db7f2b809d8c26265946a87506215
+      translationID: tr_972912cbfda8f9c48d6f42e08c701c5a

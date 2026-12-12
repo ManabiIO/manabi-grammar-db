@@ -1,3 +1,34 @@
 ruleID: grammar.ja.source.takoboto.1727
 ruleVersion: 12
 examples: []
+exampleSentences:
+- sentence: "これでこの一画は少なくとも２０匹ニジマスがいるわけだ。"
+  translations:
+    en: "So now there are at least 20 rainbow trout in this area."
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: "74983"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/74983
+      publishedText: "これでこの一画は少なくとも２０匹ニジマスがいるわけだ。"
+      publishedTextSHA256: ac46730f55f2cb4b102ed5df90fd546635184ef544af352c6d1582d4db266251
+    translation:
+      language: en
+      sentenceID: "328736"
+      currentOwner: "fcbond"
+      url: https://tatoeba.org/en/sentences/show/328736
+      publishedText: "So now there are at least 20 rainbow trout in this area."
+      publishedTextSHA256: fe55dc57717729ef8a5a4002d6b6aacd2ec1b39a714b73f772542960bca1a91e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: "jsonl/ja/tatoeba-ja/000003.jsonl"
+      line: 103
+      occurrenceID: sent_046d01d5645e3415946a11314903cc30
+      translationID: tr_e8534a7c5e94bf02a423aa6a73fbac7a
