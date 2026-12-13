@@ -204,6 +204,23 @@ Use `python scripts/query_relationship_graph.py /path/to/graph.json --summary` t
 
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.
 
+#### English Wiktionary comparisons
+
+Pass `--wiktionary-cache` to include 48 synonym and two antonym positions from 30 Japanese senses. Use the existing English Wiktionary catalog cache. The graph builder reads it offline and checks the source revision, definition path, immediately following list and full set of rendered terms against the [review record](references/wiktionary-relationships.json).
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip \
+  --wiktionary-cache /path/to/wiki-cache --output /path/to/with-wiktionary.json
+mise exec -- python scripts/query_relationship_graph.py /path/to/with-wiktionary.json \
+  --reference wiktionary:ja-dake-limit --kind synonym
+```
+
+Each `sourceLine` counts from one in the cited revision. The zero-based `position` follows the order in that line. Retain `label` and any `qualifier`, `register`, `reading`, `romanization` or `gloss`. Display the Wiktionary attribution, CC BY-SA 4.0 license, modification statement, revision link and contributor history with each result. Use the publisher’s relationship kind only for the cited sense. For example, だけ has separate lists for limitation and amount. Use the exact reference ID to tell them apart.
+
+Manabi matched 23 positions to specific dictionary senses. The remaining 27 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The graph adds no reverse links. This option combines with the JGram archive options below.
+
+#### Historical JGram comparisons
+
 To include the archived JGram material, supply the same pinned SQLite archive as the historical catalog. For example, this lookup shows the links from contributor notes on なら to 条件形, 〜と and たら.
 
 ```sh

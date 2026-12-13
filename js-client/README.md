@@ -14,6 +14,8 @@ bun add manabi-grammar-db-client
 
 The named export `lookupRelationshipGraph(graph, ruleID, kind)` queries the separate JSON output of `scripts/build_relationship_graph.py` without opening SQLite. Supply a trusted build and verify its integrity first. Omit `kind` for all recorded links. Use `incoming.neighbors` and `outgoing.neighbors` to navigate. Each neighbor lists the keys of its supporting `positions`. Keep the corresponding `references` and `sources` with their attribution and license notices. Show optional `comment-link` records as discussion mentions. Unknown lessons, stale bindings and uncredited sources throw.
 
+With a graph built using `--wiktionary-cache`, filter by `synonym` or `antonym`. Use `indexReferenceGraph(graph)('wiktionary:ja-dake-limit', 'synonym')` for a single sense. Preserve the term’s label, qualifiers and register, including on positions without a confirmed target. Display both the revision and contributor history URLs with the Wiktionary attribution, license and modification notice.
+
 ## Shared sources
 
 Use `indexSharedLessonSources(bundle, client.all(), registrySHA256)` with a verified export from `scripts/build_lesson_sources.py` and the digest of its reference registry. Call the returned function with a rule ID. Each result contains the credited `source`, the exact `entry` and the other lessons that cite it under `others`. A shared reference can reflect two uses discussed in one passage. Keep it separate from the publisher’s relationship declarations.

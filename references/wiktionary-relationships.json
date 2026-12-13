@@ -1,0 +1,309 @@
+{
+  "sourceID": "wiktionary",
+  "reviewedAt": "2026-12-12",
+  "senses": {
+    "wiktionary:ja-amari-negative": "141c1f077f99888a093eec95ca4a8a64d6b1c6532c40d4bbfb45189355a993f2",
+    "wiktionary:ja-are": "a35917b6d074c4a8770e1c060699fcd851ca122710df4d2c943b006cd1b6709a",
+    "wiktionary:ja-bakari-limit": "0134de74c682c212aff158c45f52ff65998c5db28cd6af58f2f10bb92461e489",
+    "wiktionary:ja-dake-amount": "23ed4fce7698f089d44cc7f2fb6045c824382c29b9cd3a63c2d2d488029b995f",
+    "wiktionary:ja-dake-limit": "f9fb739640e5dfe6e8096033e4bd6edc7a2a6b3cf0a52fe84b5ab6812c2d0d16",
+    "wiktionary:ja-dani": "e7d803aefc29e5f94eafd7694d33d0ef8c7df4a193fa9f2d1d1a53f6a4e44968",
+    "wiktionary:ja-dekirudake": "c712246010fc1ba4b7e9a53258878d0cfa775863331f78b0e72afa5c3941c4b5",
+    "wiktionary:ja-douse": "5385d2cbc178198bf3f971a49aff9a1c514f017d2dae4ea56466ae925d298141",
+    "wiktionary:ja-ga-but": "0da8678b1db36d3816c7c345763dbe0fca6c5c35f737fc59bf2b8f062351f659",
+    "wiktionary:ja-ha-topic": "da9a8b766a85c408d82e4e254d3a4e8cd7b3c2363e7296cce357964d6da41b6f",
+    "wiktionary:ja-he-direction": "351dd950c37027742d0ec5dba538438661aee97cef355bdefefff4a58c909777",
+    "wiktionary:ja-hodo-extent": "d15e1e08ac65756f17e104ea57b9f7fbabcc99628e7d96125be6494750d805aa",
+    "wiktionary:ja-ka-interrogative": "0d689925ccd6f7296d12ba65b94d4bc2fa60a85379c8df2a9139ccc6865183ba",
+    "wiktionary:ja-kara-reason": "1484af41ee2ca546f4aeb738741a9c779ead331994d9ac266bdceb161006da15",
+    "wiktionary:ja-kashira-question": "c8da7abcf5697a25323b24e3085a0a9cc19f6e71037a0d956b32aa16a0d6e58a",
+    "wiktionary:ja-keredomo-contrast": "6f46b2929ae9344b1467100eb4e151105e57713688fa5920a2edb1f4cf221d2f",
+    "wiktionary:ja-keredomo-however": "3a8c73bb4a84d8523e0fafe138b89343e1e36e0ec32fbb29c287c030034d2d46",
+    "wiktionary:ja-kigatsuku": "b5360ba7b85ad638c297d25c0b6815b1d7ea97cf8c1ec9806ab069c9fc91e2f9",
+    "wiktionary:ja-kore": "d29e05741a2353addcdac583bc0b6e70225b107021544307868f72aa9a702924",
+    "wiktionary:ja-marude-negative": "9ecb9f1c5e4f4ab288e2976294d81181cd342fc00a29715e007310a75eca3382",
+    "wiktionary:ja-mo-also": "2e04b8bdcc1bf93b2da107890a88693870947b3d15595cd847514784aa90d7ca",
+    "wiktionary:ja-mono-reason": "1896eccb9f4e8c4ee1877f58c0730d9cb7e4b21580129f701e0e7ab87137326c",
+    "wiktionary:ja-na-emphasis": "86ee167b99f0391e53542c0ed524b0a847d2ec51e3a98ac8754111010ac300d5",
+    "wiktionary:ja-naa-alternative": "2d5621a4f88b978521fb10cf50c31e58c16606c8816f03716ab2dec8c39c1d25",
+    "wiktionary:ja-ni-destination": "6acd584da3aa0b4e245919518548e0216b33bedf09252289f1ce68b480249bd6",
+    "wiktionary:ja-niyotte-agent": "43a3b8250d3fdf0f256644073133a8690c74dd28d4cf935a854e4eb20f3a0589",
+    "wiktionary:ja-node-reason": "ee3bbf4833de559b3cf243b96932d1193684f2a12534d1f0511b5fee395b082e",
+    "wiktionary:ja-nomi-only": "183028cf8578b9e6aa7848e5f24becf9439865d959be9456e10cb01928c94434",
+    "wiktionary:ja-osore-risk": "53d9b47cb8bc9d4690776a3962d3609d380f27ccc4c61f20b9eaa8566e5ce29a",
+    "wiktionary:ja-sae-emphatic": "8f1c16195242be685a13885fab7c61cc283c349d96390fefdbd8a7e7146c3ec2",
+    "wiktionary:ja-seizei-effort": "bfeb4320ebd467ecd41e2037c93f8394a411277ece5a7b4928c6292968809d40",
+    "wiktionary:ja-seizei-limit": "0100e1a377bcd01c93e99646900d41952211b3c8168e7dae29e53d154b2c566d",
+    "wiktionary:ja-shika-only": "bd2d20837fd6e393d8a8920d479f29daa24734ba1bab3217235311bbb76cd601",
+    "wiktionary:ja-sore": "644f9fd028a45669849473a7fd685c195d7bafba8972aadca28585f03c890475",
+    "wiktionary:ja-sukoshimo": "21ae82f039d475cbf4d530e73fb38a0e605e35b3f38f6d614b2ae85028ef655d",
+    "wiktionary:ja-sura-emphatic": "dd41f93eee1b23b6d67959d9d9422836f83a1e90b376cf98f28c88ec38385200",
+    "wiktionary:ja-takadaka": "2862eabb259605948a8aad4e3863a72d8b59f3958dfa12772b28eeabb482da19",
+    "wiktionary:ja-tara-if": "8b53b5ea14b93b9706732af03c7f243ae3f3d6c849a14d8861254856c11867a9",
+    "wiktionary:ja-tewa-conditional": "5fa7107b653c69ea6912aed15933379967e7c97c035f9af7f9209dad9a393ccc",
+    "wiktionary:ja-yamuwoenai": "79c671c91a064e99e48a58f710df5df683a76bf3b0a79d89f3be5c66e120c9c6",
+    "wiktionary:ja-zaruwoenai": "fa5654499f00e6cc4c59d8c8fd503ba82121b7b99d06696a37a8c7d6e8ce8a79"
+  },
+  "groups": {
+    "wiktionary:ja-amari-negative": {
+      "line": 61,
+      "kind": "antonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "413678e69c235381d2f75e80adb652a98d6e0a0ad61ff953133faf142d129f92"
+    },
+    "wiktionary:ja-are": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "07405a49512dfea17e3ae1ba2aab93f4433f18e2384baae2fc63b7d4fb9764bc"
+    },
+    "wiktionary:ja-bakari-limit": {
+      "line": 16,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-dake-limit",
+        "wiktionary:ja-nomi-only"
+      ],
+      "termsSHA256": "412e836f00ab9e5181fcf461b9ced084b6d685f1eeebc5c850389bcfb56ac45b"
+    },
+    "wiktionary:ja-dake-amount": {
+      "line": 21,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-hodo-extent",
+        null,
+        null
+      ],
+      "termsSHA256": "a1925c6a2311f3aa6fc84f56482bec7fe6edc441e1014eebdcbf2adf50c5b310"
+    },
+    "wiktionary:ja-dake-limit": {
+      "line": 16,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-bakari-limit",
+        "wiktionary:ja-nomi-only",
+        "wiktionary:ja-shika-only"
+      ],
+      "termsSHA256": "34e98fc2f94cd1899e7cee8363ebea43a777a781f64b4736542e4ce11b884e0f"
+    },
+    "wiktionary:ja-dani": {
+      "line": 10,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-sae-emphatic",
+        "wiktionary:ja-sura-emphatic"
+      ],
+      "termsSHA256": "139ad95e760db02428cbc0c16f075b7b5ed2bd72e58e5c5113ca5cb1a0980bad"
+    },
+    "wiktionary:ja-dekirudake": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "0658e46971e61d0cfbb91bc7527a580cd0a444bee55a63b58d99ca3d1c288436"
+    },
+    "wiktionary:ja-douse": {
+      "line": 13,
+      "kind": "synonym",
+      "targets": [
+        null,
+        null,
+        null
+      ],
+      "termsSHA256": "97e499854ee199f17773a9fbcc6b692713530154f351a48f66542e723b11a9f7"
+    },
+    "wiktionary:ja-ga-but": {
+      "line": 52,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-keredomo-contrast"
+      ],
+      "termsSHA256": "9f37b7b5ffb270903f872ef0df9f8f7c5f3f62a0ee939ea033c88a8f9ede638d"
+    },
+    "wiktionary:ja-ha-topic": {
+      "line": 45,
+      "kind": "antonym",
+      "targets": [
+        "wiktionary:ja-mo-also"
+      ],
+      "termsSHA256": "176b768ce7952ac3ed6c7fcaa26b3b66e4433cfb035ecc96359b2408d42f8d39"
+    },
+    "wiktionary:ja-he-direction": {
+      "line": 42,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-ni-destination"
+      ],
+      "termsSHA256": "0be8b16190ddd69c07d839ebad924f9c38594b271ebd8eaf3c4e47b204a38b7a"
+    },
+    "wiktionary:ja-kara-reason": {
+      "line": 37,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "3ee48ccbc057e4838a0c740345564817a872a8f7cae47ca34095dd95af799993"
+    },
+    "wiktionary:ja-kashira-question": {
+      "line": 16,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-ka-interrogative"
+      ],
+      "termsSHA256": "4667ea36e34dcf06d7219f8ad56dd4173641f9d8264dff6ab4762c17e0071046"
+    },
+    "wiktionary:ja-keredomo-contrast": {
+      "line": 32,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-ga-but"
+      ],
+      "termsSHA256": "a92c3a15ab6d751624530d75c76816c06e1bf0addfd5ef7fc856be95a0e26069"
+    },
+    "wiktionary:ja-keredomo-however": {
+      "line": 44,
+      "kind": "synonym",
+      "targets": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "termsSHA256": "c07ea37c7edb8841780c3b3b30429f0bbcbb08bee0c838b9d032b7435e068197"
+    },
+    "wiktionary:ja-kigatsuku": {
+      "line": 11,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "d21dd0596fd84823846656323d018cd8ca68191f5b46947e50d1beaa966d7e0a"
+    },
+    "wiktionary:ja-kore": {
+      "line": 17,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "0d059da3ea4c000b94bab6259a10f17d4d7b5f283df5fe055de8d8a4dabae62c"
+    },
+    "wiktionary:ja-marude-negative": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "184d4defd6b3574c8ec3631a251d4296fae7ce9e6b5eab37d9f8e77217db4079"
+    },
+    "wiktionary:ja-mono-reason": {
+      "line": 18,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-kara-reason",
+        "wiktionary:ja-node-reason"
+      ],
+      "termsSHA256": "72bc87b7cffc379b0c12da68f112d14d21c5d1340a4fe64a8e42feb563f8e20a"
+    },
+    "wiktionary:ja-na-emphasis": {
+      "line": 39,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-naa-alternative"
+      ],
+      "termsSHA256": "e645484aea3f56d5aca736e90815b34b313b63deafd89035bc2e4c81d33bbcfa"
+    },
+    "wiktionary:ja-ni-destination": {
+      "line": 36,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-he-direction"
+      ],
+      "termsSHA256": "4571372089351bd126e622403807e2175039fcfbee73cb1c76bcf17757351e06"
+    },
+    "wiktionary:ja-niyotte-agent": {
+      "line": 17,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "9ec8671a6149de7ef7975dfc3ff5c4c351787a4adae82cd2340038812b3f9d44"
+    },
+    "wiktionary:ja-nomi-only": {
+      "line": 15,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-shika-only",
+        "wiktionary:ja-dake-limit"
+      ],
+      "termsSHA256": "215fd67fc6e8de3c10b1d474f30de6651535813d75ec3d5090a742deb6ebe7e4"
+    },
+    "wiktionary:ja-osore-risk": {
+      "line": 16,
+      "kind": "synonym",
+      "targets": [
+        null,
+        null,
+        null
+      ],
+      "termsSHA256": "63db9860bd9a2df57ffbc6c7e0c23117860baff699a4ad580d130a4fe80f87b7"
+    },
+    "wiktionary:ja-seizei-effort": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null,
+        "wiktionary:ja-dekirudake"
+      ],
+      "termsSHA256": "fb6e2ca8867aef15c4e37d36fd9a4c633fcd33a83473a4e7285ac62cbceabd0e"
+    },
+    "wiktionary:ja-sore": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null
+      ],
+      "termsSHA256": "cb4a3e43d3e8035ccd32b6c796d7b897353073b4f12706309b9be354d421af88"
+    },
+    "wiktionary:ja-sukoshimo": {
+      "line": 14,
+      "kind": "synonym",
+      "targets": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "termsSHA256": "b059e520ebf9ffc3190b0f6c8426cf9bdb4947357955f85d71c01b5f68f7acea"
+    },
+    "wiktionary:ja-takadaka": {
+      "line": 13,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-seizei-limit"
+      ],
+      "termsSHA256": "a415be1375daecd65176dc776e246f6ed7bd779ae7809b9b1f08a3b9c90316b7"
+    },
+    "wiktionary:ja-tewa-conditional": {
+      "line": 15,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-tara-if"
+      ],
+      "termsSHA256": "b8bd5e330a3b7097a27a8b30a75d603acb52346000ece4ec643629d9b6b91010"
+    },
+    "wiktionary:ja-zaruwoenai": {
+      "line": 11,
+      "kind": "synonym",
+      "targets": [
+        "wiktionary:ja-yamuwoenai"
+      ],
+      "termsSHA256": "a66e92d16479b37528949fe085719a51534e0486e0bc77f594c2cfc45251d87c"
+    }
+  }
+}

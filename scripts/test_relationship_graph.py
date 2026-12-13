@@ -38,6 +38,25 @@ class RelationshipGraphTests(unittest.TestCase):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0"}, "entries": self.entries}
         return index_graph(self.rows, self.links, self.registry, catalog, history, **options)
 
+    def test_dictionary_terms_keep_shared_senses_and_unresolved_labels(self):
+        for binding in self.registry["bindings"]:
+            binding["references"].append("wiktionary:w")
+        self.registry["bindings"].append({"ruleID": "c", "ruleVersion": 3, "references": ["wiktionary:x"]})
+        records = {"wiktionary:w": {"title": "甲"}, "wiktionary:x": {"title": "乙"}}
+        links = [dict(origin="wiktionary:w", kind="synonym", position=i, label=label, sourceLine=8,
+                      reviewedAt="2026-12-12", targets=["wiktionary:x"] if i == 0 else [])
+                 for i, label in enumerate(["乙", "丙"])]
+        graph = self.graph(wiktionary=({"id": "wiktionary"}, records, links))
+        summary = summarize(graph, "synonym")
+        self.assertEqual(summary["directedPairs"], 2)
+        self.assertEqual(summary["unresolvedPositions"], 1)
+        self.assertEqual(set(lookup(graph, "c", "synonym")["incoming"]["neighbors"]), {"a", "b"})
+        self.assertEqual(lookup(graph, "a", "synonym")["outgoing"]["withoutNeighbor"], ["wiktionary:w/synonym/1"])
+        self.assertEqual(index_references(graph)("wiktionary:x")["incoming"], ["wiktionary:w/synonym/0"])
+        links[0]["targets"] = ["takoboto:1"]
+        with self.assertRaisesRegex(ValueError, "endpoint"):
+            self.graph(wiktionary=({"id": "wiktionary"}, records, links))
+
     def test_separate_credits_and_repeated_directed_positions(self):
         graph = self.graph()
         self.assertEqual(graph["sources"]["takoboto"]["attributionURL"], "credit")

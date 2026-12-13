@@ -66,6 +66,41 @@ it('indexes unbound references, repeated positions and self-links without promot
     expect(() => indexReferenceGraph(graph)('ninjal:4')).toThrow(/Invalid/);
 });
 
+it('requires attributed Wiktionary senses and retains unbound terms without guessing', () => {
+    const source = {
+        id: 'wiktionary', licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        attribution: 'contributors', modifications: 'selected terms', attributionURL: 'https://en.wiktionary.org/',
+    };
+    function ref(pageTitle) {
+        const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(pageTitle);
+        return { sourceID: source.id, bindings: [], pageTitle, title: pageTitle, pageID: 1, revision: 42,
+            selector: { sectionPath: ['Japanese', 'Particle'], definitionPath: [1] },
+            sourceURL: base + '&oldid=42#Japanese', historyURL: base + '&action=history', wikitextSHA256: 'a'.repeat(64) };
+    }
+    const a = 'wiktionary:a', b = 'wiktionary:b', key = a + '/synonym/0';
+    const link = { sourceID: source.id, originReferenceID: a, kind: 'synonym', position: 0,
+        label: '乙', sourceLine: 5, reviewedAt: '2026-12-12', targetReferenceIDs: [b] };
+    const graph = {
+        schemaVersion: 1, sources: { wiktionary: source }, references: { [a]: ref('甲'), [b]: ref('乙') },
+        positions: { [key]: link, [a + '/synonym/1']: { ...link, position: 1, label: '丙', qualifier: 'dialectal',
+            targetReferenceIDs: [] } },
+    };
+    const query = indexReferenceGraph(graph);
+    expect(query(a, 'synonym').positions[a + '/synonym/1'].qualifier).toBe('dialectal');
+    expect(query(b, 'synonym').incoming).toEqual([key]);
+    expect(query(a, 'antonym').outgoing).toEqual([]);
+    for (const mutate of [
+        g => { g.sources.wiktionary.licenseID = 'CC-BY-4.0'; },
+        g => { g.references[a].historyURL = ''; }, g => { g.references[b].revision++; },
+        g => { g.positions[key].label = '丁'; }, g => { g.positions[key].position = 3; },
+        g => { g.positions[key].sourceLine = 0; }, g => { g.positions[key].qualifier = '<invalid>'; },
+    ]) {
+        const copy = structuredClone(graph);
+        mutate(copy);
+        expect(() => indexReferenceGraph(copy)(a)).toThrow(/Invalid/);
+    }
+});
+
 it('rejects unsupported queries, missing source credits and inconsistent bindings', () => {
     const graph = fixture();
     expect(() => lookupRelationshipGraph(graph, 'a', 'unknown')).toThrow(/Unsupported/);

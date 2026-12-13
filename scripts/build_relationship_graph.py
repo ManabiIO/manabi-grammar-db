@@ -1,4 +1,4 @@
-"""Index directed JGram links and NINJAL comparisons by source sense and current lesson."""
+"""Index published JGram, NINJAL and Wiktionary relationships by sense and lesson."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from build_jgram_history import JGRAM_PAGE, build_history, damaged
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
+from wiktionary_relationships import reviewed_graph
 from content import ROOT, load_registry, public_catalog
 
 
@@ -28,7 +29,7 @@ def annotation_reviews(root, history):
     return review
 
 
-def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None):
+def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -95,6 +96,20 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
             evidence = {k: link[k] for k in ("label", "resolution", "candidateReferenceIDs", "reviewedAt",
                                              "reviewedVia") if k in link}
             add("ninjal", entry["referenceID"], link["kind"], link["position"], targets, **evidence)
+    if wiktionary is not None:
+        header, records, declarations = wiktionary
+        sources["wiktionary"] = header
+        bindings = {key: [] for key in records}
+        for binding in registry["bindings"]:
+            for key in binding["references"]:
+                if key in bindings:
+                    bindings[key].append({k: binding[k] for k in ("ruleID", "ruleVersion")})
+        for key, metadata in records.items():
+            if not bindings[key]:
+                raise ValueError(f"Unbound Wiktionary relationship sense: {key}")
+            register(key, "wiktionary", bindings[key], metadata)
+        for declaration in declarations:
+            add("wiktionary", **declaration)
     if history is not None:
         source = "jgram-wayback"
         header = history["source"]
@@ -205,7 +220,8 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
     return {"schemaVersion": 1, "sources": sources, "rules": rules, "references": references, "positions": positions}
 
 
-def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False):
+def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False,
+                wiktionary_cache=None):
     if include_annotations and jgram_archive is None:
         raise ValueError("--include-annotations requires --jgram-archive")
     if include_comment_links and jgram_archive is None:
@@ -216,12 +232,16 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
     if jgram_archive is not None:
         history = build_history(jgram_archive, root, include_comment_links=include_comment_links)
     annotations = annotation_reviews(root, history) if include_annotations else None
-    return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations)
+    wiki = reviewed_graph(registry, wiktionary_cache, root) if wiktionary_cache is not None else None
+    return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations,
+                       wiktionary=wiki)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="pinned NINJAL XML ZIP")
+    parser.add_argument("--wiktionary-cache", type=Path,
+                        help="include reviewed synonym and antonym lists from the offline English Wiktionary cache")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
     parser.add_argument("--include-annotations", action="store_true",
                         help="include selected credited JGram annotations on historical relationships")
@@ -231,7 +251,8 @@ def main():
     args = parser.parse_args()
     try:
         graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
-                            include_comment_links=args.include_comment_links, include_annotations=args.include_annotations)
+                            include_comment_links=args.include_comment_links, include_annotations=args.include_annotations,
+                            wiktionary_cache=args.wiktionary_cache)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))

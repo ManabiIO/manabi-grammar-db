@@ -1,6 +1,7 @@
 // Query a trusted, separately built relationship graph without opening SQLite.
 // Keep the result shape and ordering in sync with query_relationship_graph.py.
 const kinds = new Map([
+    ['synonym', 'wiktionary'], ['antonym', 'wiktionary'],
     ['related', 'takoboto'],
     ['similar', 'ninjal'], ['contrasting', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
@@ -55,6 +56,37 @@ function checkComment(key, link, origin, targets) {
     }
 }
 
+function checkWikiReference(id, ref, source) {
+    const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(ref.pageTitle);
+    const path = ref.selector?.definitionPath;
+    if (source.attributionURL !== 'https://en.wiktionary.org/' ||
+        !ref.pageTitle?.trim() || !ref.title?.trim() ||
+        ![ref.pageID, ref.revision].every(n => Number.isSafeInteger(n) && n > 0) ||
+        !/^[0-9a-f]{64}$/.test(ref.wikitextSHA256) || ref.selector?.sectionPath?.[0] !== 'Japanese' ||
+        !Array.isArray(path) || !path.length || !path.every(n => Number.isSafeInteger(n) && n > 0) ||
+        ref.sourceURL !== base + '&oldid=' + ref.revision + '#Japanese' ||
+        ref.historyURL !== base + '&action=history') {
+        throw new Error('Invalid Wiktionary relationship reference: ' + id);
+    }
+}
+
+function checkWikiPosition(key, link, targets) {
+    const [target] = targets;
+    const kana = link.targetReferenceIDs[0] === 'wiktionary:ja-seizei-limit' &&
+        target?.pageTitle === '精々' && link.label === 'せいぜい';
+    const fields = ['qualifier', 'reading', 'romanization', 'register', 'gloss'];
+    if (!Number.isSafeInteger(link.position) || link.position < 0 ||
+        !Number.isSafeInteger(link.sourceLine) || link.sourceLine < 2 ||
+        key !== [link.originReferenceID, link.kind, link.position].join('/') ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(link.reviewedAt) ||
+        typeof link.label !== 'string' || !/^[ぁ-ゖァ-ヺ一-龯々ー]+$/.test(link.label) ||
+        fields.some(k => k in link && (typeof link[k] !== 'string' ||
+            !link[k].trim() || /[<>{}\[\]|\x00-\x1f]/.test(link[k]))) ||
+        targets.length > 1 || (target && target.pageTitle !== link.label && !kana)) {
+        throw new Error('Invalid Wiktionary declaration: ' + key);
+    }
+}
+
 function graphView(graph, kind) {
     if (graph?.schemaVersion !== 1 || (kind !== null && !kinds.has(kind))) {
         throw new Error('Unsupported relationship graph version or kind');
@@ -65,14 +97,15 @@ function graphView(graph, kind) {
         if (references.has(id)) return references.get(id);
         const ref = requireRecord(graph.references, id);
         const source = requireRecord(graph.sources, ref.sourceID);
-        const ninjal = source.id === 'ninjal';
+        const ninjal = source.id === 'ninjal', wiki = source.id === 'wiktionary';
+        const path = wiki ? 'by-sa/4.0' : ninjal ? 'by/4.0' : 'by-sa/2.0';
         if (source.id !== ref.sourceID || !id.startsWith(source.id + ':') ||
-            source.licenseID !== (ninjal ? 'CC-BY-4.0' : 'CC-BY-SA-2.0') ||
-            source.licenseURL !== (ninjal ? 'https://creativecommons.org/licenses/by/4.0/' :
-                'https://creativecommons.org/licenses/by-sa/2.0/') ||
+            source.licenseID !== (wiki ? 'CC-BY-SA-4.0' : ninjal ? 'CC-BY-4.0' : 'CC-BY-SA-2.0') ||
+            source.licenseURL !== 'https://creativecommons.org/licenses/' + path + '/' ||
             !source.attribution?.trim() || !source.modifications?.trim() || !source.attributionURL) {
             throw new Error('Invalid relationship source: ' + id);
         }
+        if (wiki) checkWikiReference(id, ref, source);
         for (const binding of ref.bindings) {
             const bound = requireRecord(graph.rules, binding.ruleID);
             if (bound.ruleVersion !== binding.ruleVersion || !bound.referenceIDs.includes(id)) {
@@ -96,6 +129,7 @@ function graphView(graph, kind) {
                 !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto'))) {
             throw new Error('Invalid relationship position: ' + key);
         }
+        if (link.sourceID === 'wiktionary') checkWikiPosition(key, link, targets);
         checkAnnotation(key, link, origin, targets);
         if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
         positions.set(key, link);

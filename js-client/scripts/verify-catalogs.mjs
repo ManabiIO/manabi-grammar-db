@@ -160,6 +160,45 @@ if (graph !== undefined) {
         }, key);
     }
     let expectedPositions = counts.comparisons + jgram.relatedEntries.length;
+    if (graph.sources.wiktionary) {
+        const source = graph.sources.wiktionary;
+        for (const field of ['id', 'licenseID', 'licenseURL', 'attribution']) {
+            assert.equal(source[field], wiki.source[field], 'Wiktionary graph ' + field);
+        }
+        const review = read(new URL('../../references/wiktionary-relationships.json', import.meta.url));
+        const entries = Map.groupBy(wiki.entries, entry => entry.referenceID);
+        const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+        const ids = Object.keys(graph.references).filter(id => graph.references[id].sourceID === 'wiktionary');
+        assert.deepEqual(ids.sort(), Object.keys(review.senses).sort());
+        for (const [id, pin] of Object.entries(review.senses)) {
+            const ref = graph.references[id];
+            const placements = entries.get(id);
+            assert.deepEqual(ref.bindings.map(b => [b.ruleID, b.ruleVersion]).sort(),
+                placements.map(e => [e.ruleID, e.ruleVersion]).sort(), id);
+            for (const entry of placements) {
+                for (const field of ['revision', 'pageID', 'pageTitle', 'wikitextSHA256', 'selector', 'title',
+                    'sourceURL', 'historyURL']) assert.deepEqual(ref[field], entry[field], id + ' ' + field);
+            }
+            assert.equal(digest([ref.revision, ref.pageID, ref.pageTitle, ref.wikitextSHA256,
+                ref.selector.sectionPath, ref.selector.definitionPath]), pin, id);
+        }
+        counts.wiktionaryPositions = 0;
+        for (const [id, group] of Object.entries(review.groups)) {
+            const terms = [];
+            for (const [i, target] of group.targets.entries()) {
+                const key = [id, group.kind, i].join('/');
+                const link = graph.positions[key];
+                assert.equal(link.originReferenceID, id);
+                assert.equal(link.sourceLine, group.line, key);
+                assert.equal(link.reviewedAt, review.reviewedAt, key);
+                assert.deepEqual(link.targetReferenceIDs, target ? [target] : [], key);
+                terms.push(['label', 'reading', 'romanization', 'qualifier', 'register', 'gloss'].map(k => link[k] ?? null));
+                counts.wiktionaryPositions++;
+            }
+            assert.equal(digest(terms), group.termsSHA256, id + ' terms and qualifiers');
+        }
+        expectedPositions += counts.wiktionaryPositions;
+    }
     // Reconstruct both indexes, including repeated positions but only one
     // incoming entry per lesson when several senses land on that lesson.
     const indexes = new Map([...rules.keys()].map(id => [id, { incoming: [], outgoing: [] }]));

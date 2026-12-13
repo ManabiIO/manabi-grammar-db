@@ -126,7 +126,8 @@ def main():
     mode.add_argument("rule_id", nargs="?", help="stable lesson ID")
     mode.add_argument("--reference", help="source reference ID, including an unbound sense or capture")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
-    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link"])
+    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link",
+                                           "synonym", "antonym"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())
