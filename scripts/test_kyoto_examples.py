@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from audit_coverage import coverage
-from content import validate_example_provenance
+from content import validate_example_provenance, validate_source_content
 import kyoto_examples as ky
 from select_kyoto import check_admission
 
@@ -27,7 +27,7 @@ class KyotoTests(unittest.TestCase):
 
     def rows(self, *examples):
         return [("ja", "A", 1, {"ruleID": "grammar.ja.fixture", "ruleVersion": 1,
-                                "info": {}, "exampleSentences": examples})]
+                                "info": {}, "examples": [], "targetLanguage": "ja", "exampleSentences": examples})]
 
     def fixture(self, final):
         source = {"id": "wikipedia-kyoto-ja"}
@@ -78,6 +78,36 @@ class KyotoTests(unittest.TestCase):
             with patch.object(ky, "REPAIR_SHA256", hashlib.sha256(wrong).hexdigest()):
                 with self.assertRaisesRegex(ValueError, "repair input"):
                     ky.parse_article(ky.REPAIR_MEMBER, wrong)
+
+    def test_original_only_requires_review_and_never_credits_local_english_to_nict(self):
+        self.fixture('<e type="check" ver="1">B</e>')
+        published = ky.read_selected(self.root, {self.key})[self.key]
+        example = ky.example_record(published["provenance"]["article"], "1", "A")
+        example.update(translationOrigin="ai", translations={"en": "AI translation: C"})
+        rows = self.rows(example)
+        with self.assertRaisesRegex(ValueError, "no reviewed"):
+            validate_source_content(rows)
+        with patch.dict(ky.EXCLUSIONS, {self.key: (ky.text_hash("A"), ky.text_hash("B"), "scope")}):
+            validate_source_content(rows)
+            self.assertEqual(ky.verify_kyoto(rows, self.root), 1)
+            self.assertIn("AI translation by Manabi for sentence 1.", ky.credits(rows))
+            self.assertNotIn(ky.NOTICE, example["provenance"]["attribution"])
+            self.assertEqual(ky.review_matches(rows, ky.EXCLUSIONS), [])
+            with self.assertRaisesRegex(ValueError, "Excluded Kyoto"):
+                validate_source_content(self.rows(published))
+            with self.assertRaisesRegex(ValueError, "pinned publisher"):
+                ky.verify_kyoto(self.rows(published), self.root)
+            for updates in ({"translationOrigin": "human"}, {"translations": {"en": "C"}},
+                            {"translations": {"en": "AI translation: B"}}, {"translationEvidence": ky.EVIDENCE}):
+                with self.subTest(updates=updates), self.assertRaises(ValueError):
+                    validate_source_content(self.rows({**example, **updates}))
+            for path, field in [(example["provenance"], "translation"),
+                                (example["provenance"]["sentenceDB"], "translationID")]:
+                with patch.dict(path, {field: "extra"}), self.assertRaises(ValueError):
+                    validate_source_content(rows)
+            ky.EXCLUSIONS[self.key] = (ky.text_hash("A"), ky.text_hash("D"), "scope")
+            with self.assertRaisesRegex(ValueError, "exclusion text mismatch"):
+                ky.verify_kyoto(rows, self.root)
 
     def test_no_fallback_to_an_unchecked_translation(self):
         self.fixture('<e type="check" ver="2">B</e>')

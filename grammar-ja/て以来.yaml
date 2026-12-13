@@ -2,47 +2,47 @@ ruleID: grammar.ja.source.takoboto.69
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: 大正天皇が拝観して以来一般公開記録なし。
+- sentence: 嵯峨天皇時代に検非違使が創設されて以来、徐々に権限を奪われ有名無実化した。
   translations:
-    en: The statue has never been unveiled to the public since it was visited by Emperor Taisho.
+    en: Since the position of kebiishi (officials with judicial and police powers) was established during the era of Emperor Saga, danjodai was gradually shorn of its authority and became titular.
   translationOrigin: human
   translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
-  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00173
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01105
   provenance:
     provider: NICT Kyoto
     original:
       language: ja
-      sentenceID: '106'
-      url: https://ja.wikipedia.org/w/index.php?curid=378219
-      publishedText: 大正天皇が拝観して以来一般公開記録なし。
-      publishedTextSHA256: aad653966bd517d1793002c81d34149133f03e12b27a5c7cb42cc20c28a0e4f5
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=172759
+      publishedText: 嵯峨天皇時代に検非違使が創設されて以来、徐々に権限を奪われ有名無実化した。
+      publishedTextSHA256: e8da074e1f8aadf6edb6284a9ed35dfd89c5e3ee45b7b2ec452981fb8c858225
     translation:
       language: en
-      sentenceID: '106'
+      sentenceID: '15'
       url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
-      publishedText: The statue has never been unveiled to the public since it was visited by Emperor Taisho.
-      publishedTextSHA256: ed0f85f1a4633ab700d9d849809ce2f642427a37c38330c918492d6c5666fac8
+      publishedText: Since the position of kebiishi (officials with judicial and police powers) was established during the era of Emperor Saga, danjodai was gradually shorn of its authority and became titular.
+      publishedTextSHA256: 07a8b2c5759e6719523cda5b69bebc2aa267d04f3f3513af885212865756a610
     translationRelation: direct
     license:
       id: CC-BY-SA-3.0
       url: https://creativecommons.org/licenses/by-sa/3.0/
     article:
-      member: BDS/BDS00173.xml
-      sha256: 727a9c54cb99b1bd710f9ccb68c93f08a09d614bbaccfacc7cd5cccbdaf6bd3c
-      title: 秘仏
-      pageID: '378219'
-      dump: jawiki-20080607-pages-articles.xml
-      primaryTranslatorID: YT_3996
-      copyright: copyright (c) 2010 Rusk(id:9895), Ｍ．Ｇ(id:27945), Nakadati(id:26815), Kouchiumi(id:19253), Kstigarbha(id:13376), Urania(id:7213), 人間学者(id:135122), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
-    historyURL: https://ja.wikipedia.org/w/index.php?curid=378219&action=history
-    attribution: 'copyright (c) 2010 Rusk(id:9895), Ｍ．Ｇ(id:27945), Nakadati(id:26815), Kouchiumi(id:19253), Kstigarbha(id:13376), Urania(id:7213), 人間学者(id:135122), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+      member: HST/HST01105.xml
+      sha256: 5123d3c9943cc055b6bdff823bc799d21d9c7d22fbe52393de22d4bc1b7058ba
+      title: 弾正台
+      pageID: '172759'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_6061
+      copyright: copyright (c) 2010 Izayohi(id:13095), Straysheep(id:42448), Stanislaus(id:1806), 水野白楓(id:22811), Huemat(id:19503), 武道館か体育館(id:11227), Anton21(id:158479), Kamitani(id:30757), MDR-SK(id:192066), 新アルパカ(id:65850), PrimeN(id:102297), 怪蘇(id:45514), Chatamabot(id:304037), Shimoxx(id:9332), 李(id:10582), 伏儀(id:142093), Aloha-vodka(id:22493), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=172759&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Straysheep(id:42448), Stanislaus(id:1806), 水野白楓(id:22811), Huemat(id:19503), 武道館か体育館(id:11227), Anton21(id:158479), Kamitani(id:30757), MDR-SK(id:192066), 新アルパカ(id:65850), PrimeN(id:102297), 怪蘇(id:45514), Chatamabot(id:304037), Shimoxx(id:9332), 李(id:10582), 伏儀(id:142093), Aloha-vodka(id:22493), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
       The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
     modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
     sentenceDB:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
-      occurrenceID: sent_3e632225daec03b17f19371cc79dd9b8
-      translationID: tr_15df24bf11bfaa1df8246199ec296ae3
+      occurrenceID: sent_89065b45574be1a12a49b1c5407c87fd
+      translationID: tr_a52130b801e22c59e97e5d35b6ab7cc5
 - sentence: "今世紀が始まって以来、多くの進歩があった。"
   translations:
     en: "Many improvements have been made since this century began."

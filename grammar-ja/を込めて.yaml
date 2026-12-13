@@ -2,47 +2,47 @@ ruleID: grammar.ja.source.takoboto.771
 ruleVersion: 5
 examples: []
 exampleSentences:
-- sentence: 多くの絵画・道歌には、人間関係や社会に関する教訓が風刺を込めて表されている。
+- sentence: 今井は共産党員ながらもイデオロギーを尖鋭に推したてることはせず、戦争や差別や貧困など社会的テーマを掘り下げ、それに翻弄される弱者の姿を同情を込めて美しく描いた。
   translations:
-    en: In many paintings and didactic poems, human relationships and the teachings of society are expressed satirically.
+    en: Although he was a member of the Japanese Communist Party, Imai did not press its ideology; instead, he delved into social issues such as war, discrimination and poverty, and beautifully filmed the weak at the mercy of these conditions with compassion.
   translationOrigin: human
   translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
-  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00507
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00988
   provenance:
     provider: NICT Kyoto
     original:
       language: ja
-      sentenceID: '15'
-      url: https://ja.wikipedia.org/w/index.php?curid=677135
-      publishedText: 多くの絵画・道歌には、人間関係や社会に関する教訓が風刺を込めて表されている。
-      publishedTextSHA256: 519cb7ea8e4a8401f7bcb6ca5b8a5ef2eea54f14b9a5abb0b81dc325c8db2ca9
+      sentenceID: '37'
+      url: https://ja.wikipedia.org/w/index.php?curid=316934
+      publishedText: 今井は共産党員ながらもイデオロギーを尖鋭に推したてることはせず、戦争や差別や貧困など社会的テーマを掘り下げ、それに翻弄される弱者の姿を同情を込めて美しく描いた。
+      publishedTextSHA256: 1c811aec564b52cff56a40e251a2e6cb2affd2b799847b765c94cbca84b99822
     translation:
       language: en
-      sentenceID: '15'
+      sentenceID: '37'
       url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
-      publishedText: In many paintings and didactic poems, human relationships and the teachings of society are expressed satirically.
-      publishedTextSHA256: bd1cd868906c6d465d22a0dbe5c2edbf841e9bbd9f42c7b01e3684b14db1ed3c
+      publishedText: Although he was a member of the Japanese Communist Party, Imai did not press its ideology; instead, he delved into social issues such as war, discrimination and poverty, and beautifully filmed the weak at the mercy of these conditions with compassion.
+      publishedTextSHA256: 5298a0e34be800d32af9e13f436450b88834b12158c0e2fdd76132344ceb37be
     translationRelation: direct
     license:
       id: CC-BY-SA-3.0
       url: https://creativecommons.org/licenses/by-sa/3.0/
     article:
-      member: LTT/LTT00507.xml
-      sha256: 11a55f5a3998947a424ccce26d5949dd7204fa30a0deb322844bc9c064f5e21c
-      title: 大津絵
-      pageID: '677135'
+      member: PNM/PNM00988.xml
+      sha256: a6d78afb428db38dda270cd4cd3280f8fd5c422c42d45ca3e9cffe4f6d27d726
+      title: 今井正
+      pageID: '316934'
       dump: jawiki-20090527-pages-articles.xml
-      primaryTranslatorID: YN_5521
-      copyright: copyright (c) 2010 Cyclops(id:210075), 竃馬(id:102733), Bakkai(id:7233), Mooko(id:36162), ReijiYamashina(id:29567), Ajcxx(id:103602), 春野秋葉(id:36725), Nopira(id:29335), 目蒲東急之介(id:34741), Tarmi Iwaya(id:30194), Choms(id:206254), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
-    historyURL: https://ja.wikipedia.org/w/index.php?curid=677135&action=history
-    attribution: 'copyright (c) 2010 Cyclops(id:210075), 竃馬(id:102733), Bakkai(id:7233), Mooko(id:36162), ReijiYamashina(id:29567), Ajcxx(id:103602), 春野秋葉(id:36725), Nopira(id:29335), 目蒲東急之介(id:34741), Tarmi Iwaya(id:30194), Choms(id:206254), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 一粒(id:144649), 0null0(id:582), 松木完之(id:26818), Dream100(id:41924), Uraios(id:72687), Hatsune(id:26654), Arpeggio(id:9385), Yobi(id:133121), Alecs.bot(id:194707), YurikBot(id:18605), 代言人(id:33675), Azucar(id:20348), Unamu(id:14627), Sanojiro(id:155116), 野良人(id:58574), Mark-zero(id:48822), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=316934&action=history
+    attribution: 'copyright (c) 2010 一粒(id:144649), 0null0(id:582), 松木完之(id:26818), Dream100(id:41924), Uraios(id:72687), Hatsune(id:26654), Arpeggio(id:9385), Yobi(id:133121), Alecs.bot(id:194707), YurikBot(id:18605), 代言人(id:33675), Azucar(id:20348), Unamu(id:14627), Sanojiro(id:155116), 野良人(id:58574), Mark-zero(id:48822), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
       The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
     modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
     sentenceDB:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
-      occurrenceID: sent_c3b6b19847cad77553f8cc65e4f56f2a
-      translationID: tr_4ddb2036049c12323e3607472119fcee
+      occurrenceID: sent_e88eacd51374906805a4e52020509543
+      translationID: tr_5efce60417829c0f9c06e9532bc72f1c
 - sentence: "私は心を込めて話した。"
   translations:
     en: "I spoke from the heart."

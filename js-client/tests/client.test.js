@@ -129,6 +129,21 @@ describe('ManabiGrammarDbClient', () => {
     expect(ga.data.info.en).not.toHaveProperty('Meaning');
   });
 
+  it('distinguishes local English from the NICT source on こととて', () => {
+    const [item] = client.get('ja', 'こととて', 1).data.exampleSentences;
+    expect(item.translationOrigin).toBe('ai');
+    expect(item.translations.en).toMatch(/^AI translation: .+/);
+    expect(item).not.toHaveProperty('translationEvidence');
+    expect(item.provenance).toMatchObject({
+      provider: 'NICT Kyoto', translationRelation: 'original-only',
+      original: { sentenceID: '11', publishedText: item.sentence },
+      article: { member: 'HST/HST01218.xml' }, license: { id: 'CC-BY-SA-3.0' }
+    });
+    expect(item.provenance).not.toHaveProperty('translation');
+    expect(item.provenance.sentenceDB).not.toHaveProperty('translationID');
+    expect(item.provenance.attribution).toBe(item.provenance.article.copyright);
+  });
+
   it('retains article-specific credits and the checked English translation on より', () => {
     const pair = client.get('ja', 'より', 3).data.exampleSentences.find(e => e.provenance.provider === 'NICT Kyoto');
     expect(pair.translationOrigin).toBe('human');

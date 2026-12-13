@@ -791,7 +791,6 @@
       "required": [
         "provider",
         "original",
-        "translation",
         "translationRelation",
         "license",
         "article",
@@ -801,6 +800,41 @@
         "sentenceDB"
       ],
       "additionalProperties": false,
+      "if": {
+        "properties": {
+          "translationRelation": {
+            "const": "direct"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "translation"
+        ],
+        "properties": {
+          "sentenceDB": {
+            "required": [
+              "translationID"
+            ]
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "translation"
+          ]
+        },
+        "properties": {
+          "sentenceDB": {
+            "not": {
+              "required": [
+                "translationID"
+              ]
+            }
+          }
+        }
+      },
       "properties": {
         "provider": {
           "const": "NICT Kyoto"
@@ -812,7 +846,10 @@
           "$ref": "#/$defs/corpusSentence"
         },
         "translationRelation": {
-          "const": "direct"
+          "enum": [
+            "direct",
+            "original-only"
+          ]
         },
         "license": {
           "const": {
@@ -880,8 +917,7 @@
           "type": "object",
           "required": [
             "snapshotID",
-            "occurrenceID",
-            "translationID"
+            "occurrenceID"
           ],
           "additionalProperties": false,
           "properties": {

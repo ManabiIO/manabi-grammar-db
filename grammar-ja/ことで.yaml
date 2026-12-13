@@ -2,47 +2,47 @@ ruleID: grammar.ja.source.takoboto.1788
 ruleVersion: 6
 examples: []
 exampleSentences:
-- sentence: 折り畳むことでコンパクトに納めることができる。
+- sentence: これを入力することで簡単にバス停を見つけることができる。
   translations:
-    en: Sensu is compact in shape when folded.
+    en: By inputting this code, one can easily find the bus stop he/she is looking for.
   translationOrigin: human
   translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
-  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00032
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00205
   provenance:
     provider: NICT Kyoto
     original:
       language: ja
-      sentenceID: '3'
-      url: https://ja.wikipedia.org/w/index.php?curid=68224
-      publishedText: 折り畳むことでコンパクトに納めることができる。
-      publishedTextSHA256: 5d7414f058dfb5e511350c4ddd2f795c7eabe1853d87dc49c147c8fe933cbfa4
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=142184
+      publishedText: これを入力することで簡単にバス停を見つけることができる。
+      publishedTextSHA256: ded8f934cf23e2fe1dbfa7f0568074b979e138de1b5d3d9917e5f06dd402b399
     translation:
       language: en
-      sentenceID: '3'
+      sentenceID: '32'
       url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
-      publishedText: Sensu is compact in shape when folded.
-      publishedTextSHA256: 29d3ab337a030362873a3771ed6204794624c3036997d5088167739ffa3b8128
+      publishedText: By inputting this code, one can easily find the bus stop he/she is looking for.
+      publishedTextSHA256: 8cb6fcb76a0c239b39798e6e64cddd9e2dc6652651698d130017604f2837659f
     translationRelation: direct
     license:
       id: CC-BY-SA-3.0
       url: https://creativecommons.org/licenses/by-sa/3.0/
     article:
-      member: CLT/CLT00032.xml
-      sha256: 0027d16e1cb012893b4834a8aebef56572648db6c5dadf737f0a6efae650ec12
-      title: 扇子
-      pageID: '68224'
+      member: RLW/RLW00205.xml
+      sha256: 80f203ae7dc64edb29ec546b5c1f2f3180dc39d90824b506da7eab017654e7db
+      title: 京都市営バス
+      pageID: '142184'
       dump: jawiki-20080607-pages-articles.xml
-      primaryTranslatorID: IS_4939
-      copyright: copyright (c) 2010 Suguri F(id:11127), Ypacaraí(id:11031), Nnh(id:474), MIsogi(id:20599), Kstigarbha(id:13376), Tgmsito(id:15714), おすぽん(id:16560), Sina(id:10021), Ftaka(id:141046), Charon(id:9162), Halfd(id:145364), Mishika(id:276), ムカイ(id:72972), Toto-tarou(id:16648), Fxcxt(id:21803), Tomomarusan(id:17060), NoriBeat(id:2074), Blad(id:104439), 日本一弱い男(id:92046), Bit(id:2197), 竹麦魚(id:11012), Aska27(id:9690), Nopira(id:29335), 白糸(id:47025), Kzhr(id:131), Toki-ho(id:10691), Sin-man(id:18399), GENMEI(id:31879), 拳王(id:22115), Zzzwik(id:144215), Ro-(id:36890), Soramine(id:15940), Miketsukunibito(id:10208), Crystaltear(id:72425), Chikumaya(id:26499), U.S.S.Momotaro(id:646), けんち(id:5147), Corwin(id:973), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
-    historyURL: https://ja.wikipedia.org/w/index.php?curid=68224&action=history
-    attribution: 'copyright (c) 2010 Suguri F(id:11127), Ypacaraí(id:11031), Nnh(id:474), MIsogi(id:20599), Kstigarbha(id:13376), Tgmsito(id:15714), おすぽん(id:16560), Sina(id:10021), Ftaka(id:141046), Charon(id:9162), Halfd(id:145364), Mishika(id:276), ムカイ(id:72972), Toto-tarou(id:16648), Fxcxt(id:21803), Tomomarusan(id:17060), NoriBeat(id:2074), Blad(id:104439), 日本一弱い男(id:92046), Bit(id:2197), 竹麦魚(id:11012), Aska27(id:9690), Nopira(id:29335), 白糸(id:47025), Kzhr(id:131), Toki-ho(id:10691), Sin-man(id:18399), GENMEI(id:31879), 拳王(id:22115), Zzzwik(id:144215), Ro-(id:36890), Soramine(id:15940), Miketsukunibito(id:10208), Crystaltear(id:72425), Chikumaya(id:26499), U.S.S.Momotaro(id:646), けんち(id:5147), Corwin(id:973), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 東京特許許可局(id:7229), Yamato-i(id:12357), JKT(id:80762), V-TWIN POWER(id:49244), 春野秋葉(id:36725), Hakkouda(id:58958), Mkb(id:11233), 横浜大塚(id:107010), Yamachin(id:29983), Awata(id:67957), Xiaoyeze(id:41563), ＋－(id:17104), Sunen(id:10700), Banzan(id:32567), A-Taul(id:41790), Blackbus(id:37164), Kurihaya(id:132524), よしくろ(id:133817), 目蒲東急之介(id:34741), Bitland(id:14506), Bankokuya(id:91191), Taka1981(id:62489), Kumoha590(id:47430), J o(id:26533), Hideyuki(id:9577), SUCCESS(id:15934), Nsk415(id:69842), MASA(id:2399), Seibuabina(id:37532), Rusk(id:9895), Hiro m79(id:152919), Ktr(id:30468), 金山銀山銅山(id:163855), Mochi(id:9489), Unamu(id:14627), KING0024(id:74902), Mutumi06(id:82739), 210.(id:9838), Comyu(id:58135), ホイップ(id:44812), Jade0416(id:104181), Remington(id:98835), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=142184&action=history
+    attribution: 'copyright (c) 2010 東京特許許可局(id:7229), Yamato-i(id:12357), JKT(id:80762), V-TWIN POWER(id:49244), 春野秋葉(id:36725), Hakkouda(id:58958), Mkb(id:11233), 横浜大塚(id:107010), Yamachin(id:29983), Awata(id:67957), Xiaoyeze(id:41563), ＋－(id:17104), Sunen(id:10700), Banzan(id:32567), A-Taul(id:41790), Blackbus(id:37164), Kurihaya(id:132524), よしくろ(id:133817), 目蒲東急之介(id:34741), Bitland(id:14506), Bankokuya(id:91191), Taka1981(id:62489), Kumoha590(id:47430), J o(id:26533), Hideyuki(id:9577), SUCCESS(id:15934), Nsk415(id:69842), MASA(id:2399), Seibuabina(id:37532), Rusk(id:9895), Hiro m79(id:152919), Ktr(id:30468), 金山銀山銅山(id:163855), Mochi(id:9489), Unamu(id:14627), KING0024(id:74902), Mutumi06(id:82739), 210.(id:9838), Comyu(id:58135), ホイップ(id:44812), Jade0416(id:104181), Remington(id:98835), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
       The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
     modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
     sentenceDB:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
-      occurrenceID: sent_db8400923f28ea930d54333e53d46760
-      translationID: tr_acb43c260d1ab05a9ac682c8ff91903e
+      occurrenceID: sent_30ed9266911bf1aff3333cc76818447b
+      translationID: tr_784d57d4d6b16bd9d7360e2227c522ba
 - sentence: "アルバイトをすることで、学生は自力で学費を捻出することが可能になります。"
   translations:
     en: "Students, by working part time, are able to scrape up tuition fees by themselves."

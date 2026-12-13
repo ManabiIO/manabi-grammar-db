@@ -72,21 +72,23 @@ def read_rows(archive, table, ids):
 
 
 def verify_release(rows, path):
-    """Require an admitted Japanese occurrence and its exact final human translation."""
+    """Check each occurrence and the final translation, including any excluded rendering."""
     examples = [example for _, _, example in kyoto.selections(rows)]
     locations = [e["provenance"]["sentenceDB"] for e in examples]
+    ids = [kyoto.translation_id(loc["occurrenceID"], e["provenance"]["original"]["sentenceID"])
+           for e, loc in zip(examples, locations)]
     with path.open("rb") as stream:
         if hashlib.file_digest(stream, "sha256").hexdigest() != RELEASE_SHA256:
             raise ValueError("Unexpected normalized Kyoto archive SHA-256")
         stream.seek(0)
         with ZipFile(stream) as archive:
             occurrences = read_rows(archive, "occurrences", {loc["occurrenceID"] for loc in locations})
-            translations = read_rows(archive, "translations", {loc["translationID"] for loc in locations})
+            translations = read_rows(archive, "translations", set(ids))
             works = read_rows(archive, "works", {o["work_id"] for o in occurrences.values()})
             sentences = read_rows(archive, "sentences", {o["sentence_id"] for o in occurrences.values()})
-    for example, loc in zip(examples, locations):
+    for example, loc, translation_id in zip(examples, locations, ids):
         occurrence = occurrences[loc["occurrenceID"]]
-        translation = translations[loc["translationID"]]
+        translation = translations[translation_id]
         work = works[occurrence["work_id"]]
         sentence = sentences[occurrence["sentence_id"]]
         if (translation["occurrence_id"] != occurrence["id"] or translation["sentence_id"] != sentence["id"]
@@ -95,6 +97,13 @@ def verify_release(rows, path):
                 or translation["attribution"] != {"text": kyoto.NOTICE, "url": kyoto.HOME}
                 or translation["source_url"] != kyoto.HOME or occurrence["tags"] != ["translation:final-checked"]):
             raise ValueError(f"Invalid Kyoto translation link: {occurrence['id']}")
+        p = example["provenance"]
+        key = p["article"]["member"], p["original"]["sentenceID"]
+        if key in kyoto.EXCLUSIONS or p["translationRelation"] == "original-only":
+            published = kyoto.pair(p["article"], key[1], p["original"]["publishedText"], translation["text"])
+            if not kyoto.check_selection(key, published, example):
+                raise ValueError(f"Invalid Kyoto exclusion: {key}")
+            example = published
         check_admission(work, {**occurrence, "text": sentence["text"], "translations": [translation]}, example)
     return len(examples)
 

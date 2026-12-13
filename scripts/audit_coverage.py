@@ -42,7 +42,8 @@ def coverage(rows, relationships):
             human += origin in {"human", "human-reviewed"}
             originals += origin == "human-original"
             if origin == "ai":
-                ai_originals.add((provenance["provider"], provenance["original"]["sentenceID"]))
+                ai_originals.add((provenance["provider"], provenance.get("article", {}).get("member"),
+                                  provenance["original"]["sentenceID"]))
                 continue
             distinct_pairs.add((provenance["provider"], provenance.get("article", {}).get("member"),
                                 provenance.get("sentenceDB", {}).get("meetingID"), provenance["original"]["sentenceID"],

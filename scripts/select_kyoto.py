@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-from kyoto_examples import read_selected
+from kyoto_examples import EXCLUSIONS, read_selected
 
 
 def check_admission(document, occurrence, pair):
@@ -45,6 +45,8 @@ def select(snapshot, keys):
     from manabi_sentence_db.kyoto_wikipedia import iter_documents
     from manabi_sentence_db.snapshot import verify_snapshot
 
+    if blocked := set(keys).intersection(EXCLUSIONS):
+        raise ValueError(f"Excluded Kyoto translations: {sorted(blocked)}")
     manifest = verify_snapshot(snapshot / "manifest.json")
     pairs = read_selected(snapshot, keys)
     wanted = {name for name, _ in keys}

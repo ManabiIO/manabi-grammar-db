@@ -93,3 +93,11 @@ class SentenceReviewTests(unittest.TestCase):
                         audit.verify_release(rows, path)
                 else:
                     self.assertEqual(audit.verify_release(rows, path), 2)
+                    local = ky.example_record(article, "1", "A")
+                    local.update(translationOrigin="ai", translations={"en": "AI translation: C"})
+                    local_rows = [("ja", "A", 1, {"ruleID": "r", "exampleSentences": [local]})]
+                    key = article["member"], "1"
+                    with patch.dict(ky.EXCLUSIONS, {key: (audit.sha("A"), audit.sha("B"), "sense")}):
+                        self.assertEqual(audit.verify_release(local_rows, path), 1)
+                        with self.assertRaisesRegex(ValueError, "exclusion"):
+                            audit.verify_release(rows, path)

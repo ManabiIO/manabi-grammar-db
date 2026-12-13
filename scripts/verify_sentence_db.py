@@ -252,7 +252,7 @@ def main():
     print(f"Verified {wiki_count} Japanese Wikipedia sentences against pinned Sentence DB releases and builds.")
     print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
-    print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
+    print(f"Verified {kyoto_count} Kyoto selections against pinned NICT records, exclusions and article credits.")
     print(f"Verified {ami_count} AMI Japanese translations paired with their original English transcripts.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
     print(f"Verified {result['pairs']} Tatoeba pairs and {result.get('originals', 0)} Japanese originals "

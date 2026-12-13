@@ -10,6 +10,8 @@ import tarfile
 import unicodedata
 from xml.etree import ElementTree
 
+from local_translation import AI_PREFIX, source_only
+
 PROVIDER = "NICT Kyoto"
 SNAPSHOT = "6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b"
 ARCHIVE = "wiki_corpus_2.01.tar.gz"
@@ -20,6 +22,8 @@ EVIDENCE = BASE + "src/readme.pdf"
 CREDITS = "https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md"
 LICENSE = {"id": "CC-BY-SA-3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"}
 CHANGES = "Selected complete publisher pairs. NFC normalization and outer whitespace trimming."
+LOCAL_CHANGES = ("Selected a complete Japanese sentence. NFC normalization and outer whitespace trimming. "
+                 "Manabi supplied an AI translation from Japanese under CC BY-SA 3.0.")
 # Publisher wording, including the original spelling of the license name.
 NOTICE = (
     "The translated sentences used in this service contain English contents which is "
@@ -35,42 +39,69 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def pair(article, number, japanese, english):
+def example_record(article, number, japanese, english=None):
     member = article["member"]
     if not re.fullmatch(r"([A-Z]{3})/\1[0-9]{5}\.xml", member) or not re.fullmatch(r"[1-9][0-9]*", number):
         raise ValueError("Invalid Kyoto publisher identity")
     if ("Creative Commons Attribution-Share-Alike License 3.0" not in article["copyright"]
-            or not japanese.strip() or not english.strip() or english.strip().upper() == "OK"
+            or not japanese.strip()
+            or (english is not None and (not english.strip() or english.strip().upper() == "OK"))
             or any(mark in japanese for mark in "「」『』｢｣“”")):
         raise ValueError("Missing Kyoto credit, quotation or invalid wording")
     occurrence = "sent_" + digest(["wikipedia-kyoto-ja", member, number])[:32]
-    translation = "tr_" + digest([occurrence, "en", number + ":check:1", HOME])[:32]
     url = "https://ja.wikipedia.org/w/index.php?curid=" + article["pageID"]
 
     def record(language, text, link):
         return {"language": language, "sentenceID": number, "url": link, "publishedText": text,
                 "publishedTextSHA256": hashlib.sha256(text.encode()).hexdigest()}
 
-    return {
-        "sentence": unicodedata.normalize("NFC", japanese.strip()),
-        "translations": {"en": unicodedata.normalize("NFC", english.strip())},
-        "translationOrigin": "human", "translationEvidence": EVIDENCE,
-        "sourceUrl": CREDITS + "#" + Path(member).stem.lower(),
-        "provenance": {
-            "provider": PROVIDER, "original": record("ja", japanese, url),
-            "translation": record("en", english, HOME), "translationRelation": "direct",
-            "license": dict(LICENSE), "article": article, "historyURL": url + "&action=history",
-            "attribution": article["copyright"] + "\n" + NOTICE, "modifications": CHANGES,
-            "sentenceDB": {"snapshotID": SNAPSHOT, "occurrenceID": occurrence, "translationID": translation},
-        },
+    location = {"snapshotID": SNAPSHOT, "occurrenceID": occurrence}
+    provenance = {
+        "provider": PROVIDER, "original": record("ja", japanese, url),
+        "translationRelation": "original-only", "license": dict(LICENSE), "article": article,
+        "historyURL": url + "&action=history", "attribution": article["copyright"],
+        "modifications": LOCAL_CHANGES, "sentenceDB": location,
     }
+    result = {"sentence": unicodedata.normalize("NFC", japanese.strip()),
+              "sourceUrl": CREDITS + "#" + Path(member).stem.lower(), "provenance": provenance}
+    if english is not None:
+        location["translationID"] = translation_id(occurrence, number)
+        provenance.update(translation=record("en", english, HOME), translationRelation="direct",
+                          attribution=article["copyright"] + "\n" + NOTICE, modifications=CHANGES)
+        result.update(translations={"en": unicodedata.normalize("NFC", english.strip())},
+                      translationOrigin="human", translationEvidence=EVIDENCE)
+    return result
+
+
+def translation_id(occurrence, number):
+    return "tr_" + digest([occurrence, "en", number + ":check:1", HOME])[:32]
+
+
+def pair(article, number, japanese, english):
+    if not english:
+        raise ValueError("Missing Kyoto translation")
+    return example_record(article, number, japanese, english)
 
 
 def validate_kyoto(example, target, context):
     p = example["provenance"]
     original = p["original"]
-    expected = pair(p["article"], original["sentenceID"], original["publishedText"], p["translation"]["publishedText"])
-    if target != "ja" or example != expected:
+    args = p["article"], original["sentenceID"], original["publishedText"]
+    if p["translationRelation"] == "original-only":
+        expected = example_record(*args)
+        if example.get("translationOrigin") != "ai" or "illustratedVariant" in example:
+            raise ValueError(f"{context}: expected labeled local Kyoto translation")
+        actual = source_only(example)
+        key = p["article"]["member"], original["sentenceID"]
+        if key not in EXCLUSIONS or text_hash(expected["sentence"]) != EXCLUSIONS[key][0]:
+            raise ValueError(f"{context}: no reviewed Kyoto original for {key}")
+        english = example["translations"]["en"].removeprefix(AI_PREFIX).strip()
+        if text_hash(unicodedata.normalize("NFC", english)) == EXCLUSIONS[key][1]:
+            raise ValueError(f"{context}: excluded English cannot be relabeled as AI")
+    else:
+        expected = pair(*args, p["translation"]["publishedText"])
+        actual = example
+    if target != "ja" or actual != expected:
         raise ValueError(f"{context}: Kyoto pair, rights or citation mismatch")
 
 
@@ -160,9 +191,9 @@ REVIEW_FILE = Path("src/manabi_sentence_db/kyoto_reviewed_links.json")
 REVIEW_SHA256 = "94aa78506c940d2e2639c9c761f4eec7a8ecdc73d42fa45aea7f483627bfde75"
 
 
-def reviewed_links(path):
+def reviewed_links(path, expected_hash=None):
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
+    if hashlib.sha256(raw).hexdigest() != (expected_hash or REVIEW_SHA256):
         raise ValueError(f"{path}: unexpected Kyoto link review SHA-256")
     decisions = {}
     for member, number, ja, en, reason in json.loads(raw):
@@ -171,6 +202,29 @@ def reviewed_links(path):
             raise ValueError(f"Duplicate Kyoto link review for {key}")
         decisions[key] = ja, en, reason
     return decisions
+
+
+EXCLUSIONS = reviewed_links(
+    Path(__file__).resolve().parents[1] / "references/kyoto-exclusions.json",
+    "bcc4b2216ca3b174738acb426a739f96b3846f23e4332bb52002cbdbd3a00704",
+)
+
+
+def text_hash(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def check_selection(key, published, example):
+    """Bind the excluded English to its source without exporting it as a translation."""
+    if key not in EXCLUSIONS:
+        return example == published
+    ja, en, _ = EXCLUSIONS[key]
+    if (text_hash(published["sentence"]), text_hash(published["translations"]["en"])) != (ja, en):
+        raise ValueError(f"Kyoto exclusion text mismatch for {key}")
+    validate_kyoto(example, "ja", str(key))
+    p = published["provenance"]
+    return (example["translationOrigin"] == "ai" and example["provenance"]["article"] == p["article"]
+            and example["provenance"]["original"] == p["original"])
 
 
 def review_matches(rows, decisions):
@@ -185,8 +239,11 @@ def review_matches(rows, decisions):
             if key not in decisions:
                 continue
             ja, en, reason = decisions[key]
-            texts = example["sentence"], example["translations"]["en"]
-            if tuple(hashlib.sha256(text.encode()).hexdigest() for text in texts) != (ja, en):
+            if p.get("translationRelation") == "original-only":
+                if EXCLUSIONS.get(key, ())[:2] != (ja, en) or text_hash(example["sentence"]) != ja:
+                    raise ValueError(f"{data['ruleID']}: Kyoto review text mismatch for {key}")
+                continue
+            if (text_hash(example["sentence"]), text_hash(example["translations"]["en"])) != (ja, en):
                 raise ValueError(f"{data['ruleID']}: Kyoto review text mismatch for {key}")
             matches.append({"ruleID": data["ruleID"], "exampleIndex": index, "sourceID": "wikipedia-kyoto-ja",
                             "scope": "pair", "member": key[0], "sentenceID": key[1], "hold": reason})
@@ -201,14 +258,17 @@ def verify_kyoto(rows, snapshot):
         raise ValueError("Kyoto pairs require --kyoto-snapshot pointing to a full wikipedia-kyoto-ja snapshot")
     records = read_selected(snapshot, {key for _, key, _ in selected})
     for rule, key, example in selected:
-        if records[key] != example:
+        if not check_selection(key, records[key], example):
             raise ValueError(f"{rule}: Kyoto citation {key} disagrees with the pinned publisher record")
     return len(selected)
 
 
 def credits(rows):
     articles = {}
-    for _, (name, _), example in selections(rows):
+    local = {}
+    for _, (name, number), example in selections(rows):
+        if example["translationOrigin"] == "ai":
+            local.setdefault(name, set()).add(number)
         p = example["provenance"]
         article = p["article"]
         if articles.setdefault(name, article) != article:
@@ -219,8 +279,10 @@ def credits(rows):
         "# NICT Japanese-English Wikipedia Kyoto Corpus v2.01",
         f"[Publisher]({HOME}) · [Translation process]({EVIDENCE}) · [CC BY-SA 3.0]({LICENSE['url']})",
         NOTICE, CHANGES,
+        LOCAL_CHANGES if local else "",
         "The Japanese source is Wikipedia. NICT commissioned the English translations. "
-        "Manabi uses the final checked version. Article headings below identify the original corpus files.",
+        "Manabi uses the final checked version for published pairs. The translator ID identifies the corpus "
+        "article. Sentences listed as AI translations use only the Japanese from that article.",
     ]
     for name, article in sorted(articles.items()):
         url = "https://ja.wikipedia.org/w/index.php?curid=" + article["pageID"]
@@ -230,4 +292,6 @@ def credits(rows):
             f"Primary translator ID {article['primaryTranslatorID']} · Source dump {article['dump']}",
             html.escape(article["copyright"]).replace("`", "&#96;"),
         ])
-    return "\n\n".join(sections) + "\n"
+        if name in local:
+            sections.append("AI translation by Manabi for sentence " + ", ".join(sorted(local[name], key=int)) + ".")
+    return "\n\n".join(filter(None, sections)) + "\n"

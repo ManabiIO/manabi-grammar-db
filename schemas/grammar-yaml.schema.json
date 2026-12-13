@@ -422,13 +422,22 @@
     },
     "kyotoProvenance": {
       "type": "object",
-      "required": ["provider", "original", "translation", "translationRelation", "license", "article", "historyURL", "attribution", "modifications", "sentenceDB"],
+      "required": ["provider", "original", "translationRelation", "license", "article", "historyURL", "attribution", "modifications", "sentenceDB"],
       "additionalProperties": false,
+      "if": {"properties": {"translationRelation": {"const": "direct"}}},
+      "then": {
+        "required": ["translation"],
+        "properties": {"sentenceDB": {"required": ["translationID"]}}
+      },
+      "else": {
+        "not": {"required": ["translation"]},
+        "properties": {"sentenceDB": {"not": {"required": ["translationID"]}}}
+      },
       "properties": {
         "provider": {"const": "NICT Kyoto"},
         "original": {"$ref": "#/$defs/corpusSentence"},
         "translation": {"$ref": "#/$defs/corpusSentence"},
-        "translationRelation": {"const": "direct"},
+        "translationRelation": {"enum": ["direct", "original-only"]},
         "license": {"const": {"id": "CC-BY-SA-3.0", "url": "https://creativecommons.org/licenses/by-sa/3.0/"}},
         "historyURL": {"$ref": "#/$defs/attributedSentence/properties/url"},
         "attribution": {"type": "string", "minLength": 1},
@@ -449,7 +458,7 @@
         },
         "sentenceDB": {
           "type": "object",
-          "required": ["snapshotID", "occurrenceID", "translationID"],
+          "required": ["snapshotID", "occurrenceID"],
           "additionalProperties": false,
           "properties": {
             "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},

@@ -450,6 +450,8 @@ def illustrates_form(sentence, form):
 
 def validate_source_content(rows):
     """Apply the publishing policy separately from the historical interchange schema."""
+    if rejected := kyoto.review_matches(rows, kyoto.EXCLUSIONS):
+        raise ValueError(f"Excluded Kyoto translation: {rejected[0]}")
     for _, _, _, data in rows:
         rule_id = data["ruleID"]
         if "levelLabel" in data:
