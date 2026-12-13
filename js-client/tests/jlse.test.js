@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
-import { ManabiGrammarDbClient } from '../dist/index.js';
+import { ManabiGrammarDbClient, lookupLessonSources } from '../dist/index.js';
 
 it('keeps Stack Exchange attribution and revision links with the answer', async () => {
     const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
@@ -20,6 +20,25 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
         };
         const lookup = changes => client.getStackExchangeAnswers(ruleID, { schemaVersion: 1, source, entries: [entry], ...changes });
         expect(lookup({})).toEqual([{ source, entry }]);
+        const selector = { skip: ['h3', 'p'], take: ['p', 'ol'] };
+        const excerpt = { ...entry, selector, sourceID: 'jlse' };
+        expect(lookup({ entries: [excerpt] })[0].entry.selector).toEqual(selector);
+        const row = client.getByRuleID(ruleID);
+        const binding = { ruleVersion: entry.ruleVersion, readerLanguage: 'en', references: [entry.referenceID] };
+        const lesson = { ...row, data: { ...row.data, referenceBindings: [binding] } };
+        const portable = e => lookupLessonSources({
+            schemaVersion: 1, registrySHA256: 'a'.repeat(64), sources: { jlse: source },
+            lessons: { [ruleID]: binding }, entries: { [entry.referenceID]: e },
+        }, lesson, 'a'.repeat(64));
+        expect(portable(excerpt)).toEqual([{ source, entry: excerpt }]);
+        for (const invalid of [null, 'secondParagraph', { skip: [], take: [] }, { skip: ['ul'], take: ['p'] },
+            { ...selector, take: ['blockquote'] }, { ...selector, take: ['p', 'p', 'p', 'p'] },
+            { ...selector, extra: 'p' }]) {
+            const bad = { ...excerpt, selector: invalid };
+            expect(() => lookup({ entries: [bad] })).toThrow(/Stack Exchange/);
+            expect(() => portable(bad)).toThrow(/Incomplete lesson/);
+        }
+        expect(() => portable({ ...excerpt, authorURL: 'https://example.org' })).toThrow(/Incomplete lesson/);
         for (const change of [{ entries: [] }, { entries: [entry, entry] }, { source: { ...source, licenseID: '' } },
             ...[{ revisionNumber: 3 }, { author: '' }, { authorURL: '' }, { ruleVersion: 0 }, { sourceURL: 'x' }]
                 .map(fields => ({ entries: [{ ...entry, ...fields }] }))]) {

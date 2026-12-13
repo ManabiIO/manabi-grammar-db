@@ -1,3 +1,4 @@
+import { validStackExchangeEntry } from './lesson-sources.js';
 import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
@@ -212,18 +213,10 @@ export class ManabiGrammarDbClient {
         if (matches.length !== ids.length || byID.size !== ids.length) {
             throw new Error('Duplicate or incomplete Stack Exchange bindings');
         }
-        const site = 'https://japanese.stackexchange.com';
         return ids.map(id => {
             const entry = byID.get(id);
-            if (!entry || entry.ruleVersion !== row.data.ruleVersion || !entry.author?.trim() ||
-                entry.contentLanguage !== 'en' || entry.targetLanguage !== row.targetLanguage ||
-                !entry.excerpt?.trim() || entry.selector !== 'firstParagraph' ||
-                !/^[a-f0-9]{64}$/.test(entry.bodySHA256) ||
-                !Number.isSafeInteger(entry.authorID) || entry.authorID < 1 ||
-                id !== 'jlse:' + entry.answerID + '.' + entry.revisionNumber ||
-                entry.sourceURL !== site + '/a/' + entry.answerID ||
-                entry.authorURL !== site + '/users/' + entry.authorID ||
-                entry.revisionURL !== site + '/revisions/' + entry.answerID + '/' + entry.revisionNumber) {
+            if (!entry || entry.ruleVersion !== row.data.ruleVersion || entry.contentLanguage !== 'en' ||
+                entry.targetLanguage !== row.targetLanguage || !validStackExchangeEntry(entry)) {
                 throw new Error('Invalid or stale Stack Exchange binding');
             }
             return { source, entry };

@@ -17,7 +17,7 @@ class AnswerTests(unittest.TestCase):
                      "revision_number": 2, "content_license": "CC BY-SA 4.0",
                      "user": {"user_id": 17, "display_name": "author"},
                      "body": "<p>A &amp; B</p>\n<p>EXCLUDED</p>"}
-        self.ref = {"answerID": 42, "revisionGUID": "GUID", "revisionNumber": 2,
+        self.ref = {"selector": "firstParagraph", "answerID": 42, "revisionGUID": "GUID", "revisionNumber": 2,
                     "authorID": 17, "author": "author",
                     "bodySHA256": hashlib.sha256(self.item["body"].encode()).hexdigest()}
 
@@ -48,6 +48,38 @@ class AnswerTests(unittest.TestCase):
             ref = {**self.ref, "bodySHA256": hashlib.sha256(body.encode()).hexdigest()}
             with self.subTest(body=body), self.assertRaises(ValueError):
                 select_answer(json.dumps({"items": [{**self.item, "body": body}]}), ref)
+
+    def select(self, body, selector):
+        ref = dict(self.ref, selector=selector, bodySHA256=hashlib.sha256(body.encode()).hexdigest())
+        return select_answer(json.dumps({"items": [dict(self.item, body=body)]}), ref)
+
+    def test_reviewed_blocks_preserve_structure_and_internal_links(self):
+        body = ('<h3>Intro</h3><p>Skip</p><h2>Heading</h2><ol><li><em>A</em></li>'
+                '<li>B &amp; C</li></ol><p><a href="https://japanese.stackexchange.com/q/1/2">'
+                'https://japanese.stackexchange.com/q/1/2</a></p><blockquote>EXCLUDED</blockquote>')
+        ref = dict(self.ref, selector={"skip": ["h3", "p"], "take": ["h2", "ol", "p"]},
+                   bodySHA256=hashlib.sha256(body.encode()).hexdigest())
+        self.assertEqual(select_answer(json.dumps({"items": [dict(self.item, body=body)]}), ref),
+                         "Heading\n\n1. A\n2. B & C\n\nhttps://japanese.stackexchange.com/q/1/2")
+        self.assertEqual(self.select("<p>A</p><ul><li>B</li><li>C</li></ul>",
+                                     {"skip": [], "take": ["p", "ul"]}), "A\n\n• B\n• C")
+        url = "https://japanese.stackexchange.com/questions/linked/12?lq=1"
+        self.assertEqual(self.select(f'<p><a href="{url}">links</a></p>', "firstParagraph"),
+                         f"links ({url})")
+
+    def test_rejects_unreviewed_structure_quotes_and_nested_markup(self):
+        for selector in [None, "anything", {}, {"take": ["p"]}, {"skip": [], "take": []},
+                         {"skip": [], "take": ["p"] * 4}, {"skip": [], "take": ["p"], "extra": 1},
+                         {"skip": [], "take": "p"}, {"skip": [], "take": ["blockquote"]}]:
+            with self.subTest(selector=selector), self.assertRaises(ValueError):
+                self.select("<p>A</p>" * 4, selector)
+        for body in ("<blockquote><p>A</p></blockquote><ul><li>B</li></ul>",
+                     "<p>A</p><ul><li>B<ul><li>C</li></ul></li></ul>",
+                     "<p>A</p><ul></ul>", "<p>A</p><ul>text</ul>", "<p>A</p><ol><li>B</li></ol>",
+                     "<p>A</p><ul><li>B</li>extra</ul>", "<p>A</p><ul><li>B</li>",
+                     "<p>A</p><ul><li><a href=\"https://example.org\">B</a></li></ul>"):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                self.select(body, {"skip": ["p"], "take": ["ul"]})
 
     @patch("build_jlse_catalog.urlopen")
     def test_gzip_download_and_offline_reverification(self, fetch):

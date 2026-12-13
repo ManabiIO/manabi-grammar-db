@@ -571,7 +571,45 @@
                 "pattern": "^[0-9a-f]{64}$"
               },
               "selector": {
-                "const": "firstParagraph"
+                "oneOf": [
+                  {
+                    "const": "firstParagraph"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "skip",
+                      "take"
+                    ],
+                    "properties": {
+                      "skip": {
+                        "type": "array",
+                        "maxItems": 3,
+                        "items": {
+                          "enum": [
+                            "p",
+                            "h2",
+                            "h3"
+                          ]
+                        }
+                      },
+                      "take": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "items": {
+                          "enum": [
+                            "p",
+                            "h2",
+                            "ul",
+                            "ol"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
               },
               "reviewedAt": {
                 "type": "string",

@@ -8,6 +8,26 @@ const licenses = {
     ninjal: ['CC-BY-4.0', 'by/4.0', 'ja'],
 };
 
+function validSelector(selector) {
+    if (selector === 'firstParagraph') return true;
+    const tags = (list, allowed) => Array.isArray(list) && list.length <= 3 &&
+        Array.from(list).every(tag => allowed.includes(tag));
+    return selector && Object.keys(selector).length === 2 &&
+        tags(selector.skip, ['p', 'h2', 'h3']) && tags(selector.take, ['p', 'h2', 'ul', 'ol']) &&
+        selector.take.length > 0;
+}
+
+export function validStackExchangeEntry(entry) {
+    const site = 'https://japanese.stackexchange.com';
+    return entry.excerpt?.trim() && entry.author?.trim() && validSelector(entry.selector) &&
+        /^[a-f0-9]{64}$/.test(entry.bodySHA256) &&
+        [entry.answerID, entry.authorID, entry.revisionNumber].every(n => Number.isSafeInteger(n) && n > 0) &&
+        entry.referenceID === 'jlse:' + entry.answerID + '.' + entry.revisionNumber &&
+        entry.sourceURL === site + '/a/' + entry.answerID &&
+        entry.authorURL === site + '/users/' + entry.authorID &&
+        entry.revisionURL === site + '/revisions/' + entry.answerID + '/' + entry.revisionNumber;
+}
+
 export function lookupLessonSources(bundle, row, registrySHA256) {
     if (bundle?.schemaVersion !== 1 || !/^[a-f0-9]{64}$/.test(registrySHA256) ||
         bundle.registrySHA256 !== registrySHA256) {
@@ -41,7 +61,7 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
             takoboto: () => entry.meaning?.trim() && Object.hasOwn(entry, 'credits') &&
                 source.attributionURL && source.release?.assets?.['grammar.sqlite'],
             ninjal: () => entry.usage?.trim() && entry.memberSHA256 && source.attributionURL && source.archiveSHA256,
-            jlse: () => entry.excerpt?.trim() && entry.author?.trim() && entry.authorURL && entry.revisionURL,
+            jlse: () => validStackExchangeEntry(entry),
             wiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length,
             jawiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length,
         };

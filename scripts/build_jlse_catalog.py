@@ -1,4 +1,4 @@
-"""Extract reviewed opening paragraphs from pinned Japanese Language Stack Exchange answers."""
+"""Extract reviewed passages from pinned Japanese Language Stack Exchange answers."""
 import argparse
 import gzip
 import hashlib
@@ -32,18 +32,71 @@ def select_answer(payload, ref):
     body = item.get("body")
     if not isinstance(body, str) or hashlib.sha256(body.encode()).hexdigest() != ref["bodySHA256"]:
         raise ValueError("Answer body SHA-256 mismatch")
-    first, end, _ = body.partition("</p>")
-    if not end or not first.startswith("<p>"):
-        raise ValueError("Expected an opening paragraph")
-    # One pass over flat inline elements. Never discard arbitrary markup,
-    # nested tags, hyperlinks to other sites or the text of a citation.
+    return select_blocks(body, ref["selector"])
+
+
+def render_inline(raw):
+    """Preserve labels and destinations, including bare internal permalinks."""
+    internal = (r"https://japanese\.stackexchange\.com/"
+                r"(?:[aq]/[1-9][0-9]*/[1-9][0-9]*|questions/linked/[1-9][0-9]*\?lq=1)")
     inline = (r"<(strong|em|code)>([^<>]+)</\1>"
-              r'|<a href="(https://japanese\.stackexchange\.com/a/[1-9][0-9]*/[1-9][0-9]*)">([^<>]+)</a>')
-    text = re.sub(inline, lambda m: m[2] if m[1] else f"{m[4]} ({m[3]})", first[3:])
-    excerpt = html.unescape(text).strip()
-    if not excerpt or re.search(r"[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]", excerpt):
-        raise ValueError("Unsupported opening paragraph markup or damaged text")
-    return excerpt
+              rf'|<a href="({internal})">([^<>]+)</a>')
+
+    def plain(match):
+        if match[1]:
+            return match[2]
+        url, label = match[3], match[4]
+        return label if label == url else f"{label} ({url})"
+
+    text = html.unescape(re.sub(inline, plain, raw)).strip()
+    if not text or re.search(r"[<>\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffd]", text):
+        raise ValueError("Unsupported answer markup or damaged text")
+    return text
+
+
+def render_list(raw, ordered):
+    lines = []
+    rest = raw.strip()
+    while rest:
+        item = re.match(r"<li>(.*?)</li>", rest, re.S)
+        if not item:
+            raise ValueError("Expected flat answer list items")
+        prefix = f"{len(lines) + 1}. " if ordered else "• "
+        lines.append(prefix + render_inline(item[1]))
+        rest = rest[item.end():].lstrip()
+    if not lines:
+        raise ValueError("Empty answer list")
+    return "\n".join(lines)
+
+
+def select_blocks(body, selector):
+    """Read a contiguous excerpt from an explicitly reviewed HTML prefix."""
+    if selector == "firstParagraph":
+        selector = {"skip": [], "take": ["p"]}
+    if (not isinstance(selector, dict) or selector.keys() != {"skip", "take"}
+            or not all(isinstance(tags, list) and len(tags) <= 3 for tags in selector.values())
+            or not selector["take"]):
+        raise ValueError("Invalid answer selector")
+    result = []
+    for operation in ("skip", "take"):
+        for tag in selector[operation]:
+            allowed = ("p", "h2", "h3") if operation == "skip" else ("p", "h2", "ul", "ol")
+            if tag not in allowed:
+                raise ValueError("Unsupported answer block")
+            # Never search past a quote, list or other container for a match.
+            start, end = f"<{tag}>", f"</{tag}>"
+            block, close, rest = body.partition(end)
+            if not close or not block.startswith(start):
+                raise ValueError(f"Expected answer block {tag}")
+            raw = block[len(start):]
+            body = rest.lstrip()
+            if operation == "skip":
+                render_inline(raw)  # Reject nested or unsupported markup here too.
+            elif tag in ("ol", "ul"):
+                result.append(render_list(raw, tag == "ol"))
+            else:
+                result.append(render_inline(raw))
+    return "\n\n".join(result)
 
 
 def read_answer(ref, cache, offline):
