@@ -19,6 +19,13 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.ref = {"pageID": 123, "pageTitle": "が", "revision": 456,
                     "wikitextSHA256": hashlib.sha256(self.body.encode()).hexdigest()}
 
+    def test_distinct_japanese_lexical_sections(self):
+        body = ("=={{L|ja}}==\n==={{noun}}：波===\n#甲\n==={{noun}}：並===\n#乙\n"
+                "==={{etym}}1===\n===={{adverb}}====\n#丙\n==={{adj}}===\n#丁")
+        for path, expected in [(["名詞：並"], "乙"), (["語源1", "副詞"], "丙"), (["形容詞"], "丁")]:
+            selector = {"sectionPath": ["日本語", *path], "definitionPath": [1]}
+            self.assertEqual(select_definition(body, selector, "ja"), expected)
+
     def test_japanese_headings_nested_senses_and_quotations(self):
         selector = {"sectionPath": ["日本語", "助詞"], "definitionPath": [2, 1]}
         body = ("=={{ja}}==\n==={{parti}}===\n#甲\n#*引用\n# 乙\n##:用例\n##*引用\n"
@@ -93,6 +100,8 @@ class WiktionaryCatalogTests(unittest.TestCase):
             ("{{q|final}} {{ng|used to}} [[one|two]]", "(final) Used to two."),
             ("{{label|ja|formal}} [[but]] {{gloss|as an alternative}}", "(formal) But (as an alternative)."),
             ("{{lb|ja|women's speech|dated}} marker", "(women's speech, dated) Marker."),
+            ("{{lb|ja|idiom|sort=かな}} [[term]]", "(idiom) Term."),
+            ("{{ja-l|を}} + {{ja-l|めぐる}}", "を + めぐる."),
             ("{{lb|ja|idiomatic|sort=きになる}} [[term]]", "(idiomatic) Term."),
             ("{{ng|form of {{ja-r|だ}}}} {{defdate|from 759}}", "Form of だ (from 759)."),
             ("{{non-gloss|An {{w|accusative case}} particle}}", "An accusative case particle."),
@@ -127,7 +136,7 @@ class WiktionaryCatalogTests(unittest.TestCase):
                      "{{alt form|ja|かな|t=}}", "{{alt form|ja|かな|t={{gl|text}}}}",
                      "{{lit|nocap=0|text}}", "{{lit|nocap=1|a|b}}", "{{lit|nocap=1|}}",
                      "{{m|ja|語|tr=go|lit=word|pos=term ''-na'' adjective|extra}}",
-                     "{{ja-r|だ|t=meaning}}", "{{w|x|y}}", "word {{gloss|one|two}}",
+                     "{{ja-l|だ|t=meaning}}", "{{ja-l|x}}", "{{ja-r|だ|t=meaning}}", "{{w|x|y}}", "word {{gloss|one|two}}",
                      "word {{defdate|from 01}}", "{{label|ja|formal|unknown}} word",
                      "[[x|[[one#Pronoun|one]]]]", "[[File:x#Verb|word]]", "[[x#Verb]]", "[[x=y|word]]", "{{ja-def|字|tr=ji}} x",
                      "x {{see|ja|で|tr=de|noast=0}}", "{{lang|ja|て|x}}", "{{lb|ja|_|emphatic}} x",

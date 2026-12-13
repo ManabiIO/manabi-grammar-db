@@ -14,6 +14,7 @@ LIMIT = 2 * 1024 * 1024
 EDITIONS = {"en": "wiktionary", "ja": "jawiktionary"}
 JA_HEADINGS = {
     "{{ja}}": "日本語", "{{L|ja}}": "日本語", "{{ojp}}": "古典日本語", "{{L|ojp}}": "古典日本語",
+    "{{adj}}": "形容詞", "{{etym}}1": "語源1", "{{noun}}：並": "名詞：並",
     "{{adverb}}": "副詞", "{{parti}}": "助詞", "{{suffix}}": "接尾辞", "{{conj}}": "接続詞",
     "{{noun}}": "名詞", "{{verb}}": "動詞", "{{verb}}：掛ける": "動詞：掛ける",
     "{{auxverb}}": "助動詞", "{{adv}}": "副詞", "{{noun}}・事": "名詞・事",
@@ -102,7 +103,7 @@ def render_definition(line):
     # Expand only simple display terms. Keep explicit transliterations, and
     # ignore only a kana category sort key at the end of a Japanese label.
     line = re.sub(r"\{\{m\|ja\|([ぁ-ゖ]+)\|tr=([a-z]+)\}\}", r"\1 (\2)", line)
-    line = re.sub(r"\{\{ja-r\|(-?[ぁ-ゖ]+)\}\}", r"\1", line)
+    line = re.sub(r"\{\{ja-(?:r|l)\|(-?[ぁ-ゖ]+)\}\}", r"\1", line)
     line = re.sub(r"\{\{lang\|ja\|([ぁ-ゖ一-龯]+)\}\}", r"\1", line)
     line = re.sub(r"\{\{see\|ja\|([ぁ-ゖ]+)\|tr=([a-z]+)\|noast=1\}\}$", r"see \1 (\2)", line)
     line = re.sub(r" \{\{\+obj\|ja\|(verb in) \{\{ja-lg\|(ren'yōkei)\}\}\}\}$", r" (\1 \2)", line)
@@ -139,7 +140,7 @@ def render_definition(line):
         # Wiktionary uses |_| to join adjacent label words without a comma.
         labels = label[1].replace("|_|", " ").split("|")
         supported = {
-            "informal", "familiar", "men's speech", "colloquial", "idiomatic", "time",
+            "informal", "familiar", "men's speech", "colloquial", "idiom", "idiomatic", "time",
             "formal", "literary", "interrogative", "emphatic", "conjunctive", "after a phrase",
             "with transitive verb", "with intransitive verb", "women's speech", "dated",
             "temporal", "spatial", "negative polarity", "used with negative verbs",
