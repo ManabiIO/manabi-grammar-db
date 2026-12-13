@@ -2,6 +2,47 @@ ruleID: grammar.ja.tomirareru.assessment
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 出土した銭貨は賽銭とみられる。
+  translations:
+    en: The unearthed coins are probably money offerings.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00479
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '108'
+      url: https://ja.wikipedia.org/w/index.php?curid=1483617
+      publishedText: 出土した銭貨は賽銭とみられる。
+      publishedTextSHA256: 417819a68c12c831c3a9e49f287ea7e505d4d713c16cc2061659afca4860a648
+    translation:
+      language: en
+      sentenceID: '108'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The unearthed coins are probably money offerings.
+      publishedTextSHA256: 5e789c7ec6c308347c92daa7e330134d27864e169d361afacb7e498487cd7054
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00479.xml
+      sha256: bbe3247ae2780af3f4f8691f92cfb9e6edc1d1e9525d01569f913007cc576b0f
+      title: 武蔵府中熊野神社古墳
+      pageID: '1483617'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 Uniontour(id:104271), Kurihaya(id:132524), のりまき(id:53470), Accomodat(id:295173), Greenland4(id:114494), Reggaeman(id:6214), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1483617&action=history
+    attribution: 'copyright (c) 2010 Uniontour(id:104271), Kurihaya(id:132524), のりまき(id:53470), Accomodat(id:295173), Greenland4(id:114494), Reggaeman(id:6214), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_80e073bc48dd8a2a68c3863f7e1da496
+      translationID: tr_9358d810ab6210cd381c9c0b87c62fba
 - sentence: "上昇しすぎているとみられるときは、主要国の中央銀行が協力して介入に当たります。"
   translations:
     en: "When it is seen to have risen too far, the central banks of major countries cooperate to intervene."

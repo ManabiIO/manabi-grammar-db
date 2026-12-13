@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.882
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 親王同士が対立した場合などにも相互に朝敵と呼び合う場合があり、正統性の主張や宣戦布告であるとみなされる。
+  translations:
+    en: Imperial Princes sometimes called one another choteki when they were in conflict, and it was considered a claim for legitimacy or declaration of war.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ttl00028
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=105882
+      publishedText: 親王同士が対立した場合などにも相互に朝敵と呼び合う場合があり、正統性の主張や宣戦布告であるとみなされる。
+      publishedTextSHA256: db9f80bceba06c8a20a27bd05ab3a16790a236483eab5be3dc1438bcb7aa3560
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Imperial Princes sometimes called one another choteki when they were in conflict, and it was considered a claim for legitimacy or declaration of war.
+      publishedTextSHA256: a47914c0ede991af29f2c35c302c6f80dab75420515f192c3b926fa33bc1600f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: TTL/TTL00028.xml
+      sha256: c268cbc88fedeb83462ae661de1ad6d902292556114dff402a7029e0a2f65b12
+      title: 朝敵
+      pageID: '105882'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 Sat666(id:127263), Nnh(id:474), Tiyoringa(id:122922), もりかわしみ(id:89888), 平成no牛若丸(id:24527), BuxWV(id:169145), Mixtures(id:29234), 486FR(id:8551), 武蔵野武蔵(id:7343), たとゥ(id:25557), Johncapistrano(id:969), でここ(id:9565), Goki(id:7107), ＫＪ達磨(id:101625), 竹麦魚(id:11012), Junger(id:10282), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=105882&action=history
+    attribution: 'copyright (c) 2010 Sat666(id:127263), Nnh(id:474), Tiyoringa(id:122922), もりかわしみ(id:89888), 平成no牛若丸(id:24527), BuxWV(id:169145), Mixtures(id:29234), 486FR(id:8551), 武蔵野武蔵(id:7343), たとゥ(id:25557), Johncapistrano(id:969), でここ(id:9565), Goki(id:7107), ＫＪ達磨(id:101625), 竹麦魚(id:11012), Junger(id:10282), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2e2146aafa5ed0e706fe49439152f57e
+      translationID: tr_ea6b5394a40c3918fc48ad45e261611a
 - sentence: "３人の隣人はお互いに助け合った。"
   translations:
     en: "The three neighbours helped each other."

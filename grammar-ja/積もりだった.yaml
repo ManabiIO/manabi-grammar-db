@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1632
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 若狭之助は腹の虫がおさまらず師直を討つつもりだったことを明かす。
+  translations:
+    en: Wakasanosuke confesses that he was so furious that he intended to kill Moronao.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01747
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '98'
+      url: https://ja.wikipedia.org/w/index.php?curid=328287
+      publishedText: 若狭之助は腹の虫がおさまらず師直を討つつもりだったことを明かす。
+      publishedTextSHA256: 7f158c2476688076d928ceb85b373e5977cff995ca271a6a5d68e7d68c2c7a8e
+    translation:
+      language: en
+      sentenceID: '98'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Wakasanosuke confesses that he was so furious that he intended to kill Moronao.
+      publishedTextSHA256: c5ca7d82e56e6d0ee6cfd485d264a41558c10ce4c46a64bc5d5aa2d730eeefb3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01747.xml
+      sha256: 846e6918e43ecd5419a4db110e759597220c09713adf7d775de670b2f1b95347
+      title: 仮名手本忠臣蔵
+      pageID: '328287'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Serenity(id:65762), Tomzo(id:16777), 0null0(id:582), あずきもなか(id:125012), Charenji(id:7908), Herr Weißes(id:71029), 二八(id:10408), D.h(id:79056), Extrahitz(id:26245), 味っ子(id:17086), Ohura(id:5986), ShikiH(id:181574), Dream100(id:41924), Nyanya(id:55612), Yukichi99(id:29402), OSY(id:35563), Penpen(id:18815), 諸星団(id:72202), YukkeBot2(id:251491), Bankokuya(id:91191), Tak1701d(id:109054), ZERO(id:3727), Tratto(id:55188), Izayohi(id:13095), ととりん(id:31982), PANYNJ(id:38638), 超プロ住民(id:279825), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), Yassie(id:36011), MDR-SK(id:192066), 白拍子花子(id:244805), Kokada jnet(id:84730), 餡庵(id:80820), 海の家(id:26045), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=328287&action=history
+    attribution: 'copyright (c) 2010 Serenity(id:65762), Tomzo(id:16777), 0null0(id:582), あずきもなか(id:125012), Charenji(id:7908), Herr Weißes(id:71029), 二八(id:10408), D.h(id:79056), Extrahitz(id:26245), 味っ子(id:17086), Ohura(id:5986), ShikiH(id:181574), Dream100(id:41924), Nyanya(id:55612), Yukichi99(id:29402), OSY(id:35563), Penpen(id:18815), 諸星団(id:72202), YukkeBot2(id:251491), Bankokuya(id:91191), Tak1701d(id:109054), ZERO(id:3727), Tratto(id:55188), Izayohi(id:13095), ととりん(id:31982), PANYNJ(id:38638), 超プロ住民(id:279825), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), Yassie(id:36011), MDR-SK(id:192066), 白拍子花子(id:244805), Kokada jnet(id:84730), 餡庵(id:80820), 海の家(id:26045), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d76d97343f125955a5fe4dce3f1657d6
+      translationID: tr_b9ce02f1e0d10cff82617ebc7ecc94a2
 - sentence: "すぐ出発するつもりだった。"
   translations:
     en: "I intended to start at once."

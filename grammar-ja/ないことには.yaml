@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.239
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: そのため、民間からの資本を入れてでも建設をおこなうべきだという声が出たが、実際に鉄道を見せないことにはそれすら進まないと考えた。
+  translations:
+    en: Then, some insisted that it should be constructed even with some private capital, but also they thought that they needed to show people an actual railway in order to attract capital.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01507
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '30'
+      url: https://ja.wikipedia.org/w/index.php?curid=747913
+      publishedText: そのため、民間からの資本を入れてでも建設をおこなうべきだという声が出たが、実際に鉄道を見せないことにはそれすら進まないと考えた。
+      publishedTextSHA256: 505b4778c4e2cd956fa4e4dfc74b841473793f567a379dd2ea785eb2075b5c49
+    translation:
+      language: en
+      sentenceID: '30'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Then, some insisted that it should be constructed even with some private capital, but also they thought that they needed to show people an actual railway in order to attract capital.
+      publishedTextSHA256: ccc2cf44d1bf9734ab312edde3aa919e6a2047ca43f2b9c7d9398f956f5af383
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01507.xml
+      sha256: df25d99dff859b8ffebb57efd74fad21ef6b8659acfe72910c1970ecc0548c6f
+      title: 日本の鉄道開業
+      pageID: '747913'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_4945
+      copyright: copyright (c) 2010 Hanabi123(id:10476), 砂の妖精(id:24382), 花いちもんめ(id:39081), Masserie(id:167210), Maxima m(id:28947), N.C(id:84637), Shinkansen(id:13703), Rusk(id:9895), FOZ(id:44646), 玄史生(id:43670), Miya(id:1881), Dagon sato(id:12438), Kone(id:377), 210.(id:9838), Zunda(id:57280), Quatro(id:114377), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=747913&action=history
+    attribution: 'copyright (c) 2010 Hanabi123(id:10476), 砂の妖精(id:24382), 花いちもんめ(id:39081), Masserie(id:167210), Maxima m(id:28947), N.C(id:84637), Shinkansen(id:13703), Rusk(id:9895), FOZ(id:44646), 玄史生(id:43670), Miya(id:1881), Dagon sato(id:12438), Kone(id:377), 210.(id:9838), Zunda(id:57280), Quatro(id:114377), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8a281706a47d45cb3270cec700b62626
+      translationID: tr_c18875d94ff971044bd7e5b871727d1a
 - sentence: "やってみないことには勝てもしないよ。"
   translations:
     en: "You can't win if you don't try."

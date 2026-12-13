@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1555
 ruleVersion: 8
 examples: []
 exampleSentences:
+- sentence: 数で劣っている以上、攻めるわけにはいかない。
+  translations:
+    en: As they were overwhelmed by the sheer number, there was not an option for them to attack.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00814
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=1733201
+      publishedText: 数で劣っている以上、攻めるわけにはいかない。
+      publishedTextSHA256: 3020e1c9f13c9239762516111fa05d923d8e0632039e4957ad0ee694d77b0206
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As they were overwhelmed by the sheer number, there was not an option for them to attack.
+      publishedTextSHA256: 14d10c931b11b9b7b17f0fa977c4657b9eef69db9e553b38ea58720efb3206bc
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00814.xml
+      sha256: b7c2994f50ba01edb950d5d2ca65cbd5471b4df3cc6061bdf27131a03bdef196
+      title: 四万十川の戦い
+      pageID: '1733201'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6370
+      copyright: copyright (c) 2010 カイの迷宮(id:72682), Reggaeman(id:6214), 水野白楓(id:22811), 巴投(id:181114), Shinyafortune(id:42940), 219.106の者(id:151047), Bellcricket(id:37640), 219市115丁223番151号(id:15789), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1733201&action=history
+    attribution: 'copyright (c) 2010 カイの迷宮(id:72682), Reggaeman(id:6214), 水野白楓(id:22811), 巴投(id:181114), Shinyafortune(id:42940), 219.106の者(id:151047), Bellcricket(id:37640), 219市115丁223番151号(id:15789), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ce37a5eec72b8f8952914cebd3b8123f
+      translationID: tr_13d196c96e70c7617857e836db30e767
 - sentence: "それをさせるわけにはいかない。"
   translations:
     en: "I can't allow you to do that."

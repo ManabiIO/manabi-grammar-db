@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1319
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 室町時代中期の時点でも守護畠山氏の紀伊支配は寺社勢力の協力なしには成り立たない状況だった。
+  translations:
+    en: Even in the middle of the Muromachi period, the Hatakeyama clan, who was Shugo (provincial constable), could not control Kii Province without cooperation of temple and shrine powers.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00753
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=1031876
+      publishedText: 室町時代中期の時点でも守護畠山氏の紀伊支配は寺社勢力の協力なしには成り立たない状況だった。
+      publishedTextSHA256: 80bb2fdfb2534127f4bbca7850c6afe3ec83e6a658ae81122026ac895ec15e0c
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Even in the middle of the Muromachi period, the Hatakeyama clan, who was Shugo (provincial constable), could not control Kii Province without cooperation of temple and shrine powers.
+      publishedTextSHA256: e7250e69453441bdb93c934eaf9b68128404356b875ea23c73764f3858af41ff
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00753.xml
+      sha256: c18c2872d08f94099368a9133a2c4cb9f96691094e062a217256417608fc3bc0
+      title: 紀州征伐
+      pageID: '1031876'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 目白梅(id:141468), ZassouTori(id:136771), Ikedat76(id:34218), 曾禰越後守(id:183605), Kalz(id:92749), Arawodas(id:213174), 219.106の者(id:151047), ゆきまる(id:150402), ブレイズマン(id:183852), Exocet(id:86658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1031876&action=history
+    attribution: 'copyright (c) 2010 目白梅(id:141468), ZassouTori(id:136771), Ikedat76(id:34218), 曾禰越後守(id:183605), Kalz(id:92749), Arawodas(id:213174), 219.106の者(id:151047), ゆきまる(id:150402), ブレイズマン(id:183852), Exocet(id:86658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_24eb8f6a5184d752ec1b273bc9808ccc
+      translationID: tr_1af61802b1d495bb8fbf7b6bd0c6effa
 - sentence: "十分な計画なしに攻撃は始められた。"
   translations:
     en: "The attack began without enough planning."

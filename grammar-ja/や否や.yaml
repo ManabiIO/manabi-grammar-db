@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1303
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 秀吉が朝鮮出兵の兵を起こすや否や、文禄元年12月に自身も朝鮮に渡海するため京都を出奔し肥前名護屋に赴いた。
+  translations:
+    en: As soon as Hideyoshi directed his forces against Korea, he ran away from Kyoto and went off to Hizen Nagoya in order to cross the sea to Korea in January, 1593 (December, 1592 in lunar calendar).
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00220
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=120644
+      publishedText: 秀吉が朝鮮出兵の兵を起こすや否や、文禄元年12月に自身も朝鮮に渡海するため京都を出奔し肥前名護屋に赴いた。
+      publishedTextSHA256: 8a4335506ccefb8de36d266f979c9a489e33e8763a38caacc18b79d465c4234b
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As soon as Hideyoshi directed his forces against Korea, he ran away from Kyoto and went off to Hizen Nagoya in order to cross the sea to Korea in January, 1593 (December, 1592 in lunar calendar).
+      publishedTextSHA256: f49f5369c8e5e7c5c3b11b5cf61b72691476b151dc5d9f40ae06d94f31f5e726
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00220.xml
+      sha256: 838e99d7bb5e74cf514ac6989691c68b2c2bebfe2c593a6786a7685f765dbb49
+      title: 近衛信尹
+      pageID: '120644'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Cprobot(id:97843), 水野白楓(id:22811), Himazin(id:22034), こぶまき(id:38278), 岡部碩道(id:182846), 伏儀(id:142093), 蔭人(id:80171), 氏名不詳者(id:133523), El bot de la dieta(id:181702), うあち(id:17332), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=120644&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Cprobot(id:97843), 水野白楓(id:22811), Himazin(id:22034), こぶまき(id:38278), 岡部碩道(id:182846), 伏儀(id:142093), 蔭人(id:80171), 氏名不詳者(id:133523), El bot de la dieta(id:181702), うあち(id:17332), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_991465014427ce28091b9fb297159ead
+      translationID: tr_882af63ae6af4680037946df8ed6e269
 - sentence: "その一行が出発するやいなや、雨が降り出した。"
   translations:
     en: "The party had no sooner started than it began to rain."

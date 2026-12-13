@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1666
 ruleVersion: 1
 examples: []
 exampleSentences:
+- sentence: しかし昔日の面影は無く、御用部屋でもぼんやりとしている日々が多かったとされる。
+  translations:
+    en: However, it is said that Tadakuni was not what he had used to be anymore and often seemed distracted in his office.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02574
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=77230
+      publishedText: しかし昔日の面影は無く、御用部屋でもぼんやりとしている日々が多かったとされる。
+      publishedTextSHA256: f2042baabc3b45b4e941180e54c12ef9af43a1eb92fef906ecab3a564ba8b72e
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, it is said that Tadakuni was not what he had used to be anymore and often seemed distracted in his office.
+      publishedTextSHA256: e04da683e6de65ed28f46b6eb6e3793b4450e5c9bc3f031ce8aa3fb9a6ca8864
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02574.xml
+      sha256: 8301cc23b4f4ce9979d46226c7057a15489d56cb641da9083bc92b9cdb89c2d1
+      title: 水野忠邦
+      pageID: '77230'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AH_6593
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), ドルチェット(id:46458), Nnh(id:474), ノトス(id:42992), 0null0(id:582), Reggaeman(id:6214), 鹿両性証明(id:71252), 松茸(id:27535), 水野白楓(id:22811), Udon-ya(id:48431), Folivora(id:228582), Zzzz(id:16596), 彩華1226(id:64711), Hatsune(id:26654), でここ(id:9565), Mikeneko(id:18205), Carkuni(id:79281), ヘイホークリボー(id:307229), らりた(id:1327), Azusayumi7(id:21082), ゐ(id:795), シャさん(id:43303), UMBRO(id:100484), Yas(id:739), Kouko0515(id:100370), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=77230&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), ドルチェット(id:46458), Nnh(id:474), ノトス(id:42992), 0null0(id:582), Reggaeman(id:6214), 鹿両性証明(id:71252), 松茸(id:27535), 水野白楓(id:22811), Udon-ya(id:48431), Folivora(id:228582), Zzzz(id:16596), 彩華1226(id:64711), Hatsune(id:26654), でここ(id:9565), Mikeneko(id:18205), Carkuni(id:79281), ヘイホークリボー(id:307229), らりた(id:1327), Azusayumi7(id:21082), ゐ(id:795), シャさん(id:43303), UMBRO(id:100484), Yas(id:739), Kouko0515(id:100370), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b9f72181d216fb7f64865682ebf37b5f
+      translationID: tr_2c1d772d72b24e8edd31fc091f400a71
 - sentence: 彼女はぼんやりと窓の外を眺めていた。
   translations:
     en: She was idly looking out of the window.

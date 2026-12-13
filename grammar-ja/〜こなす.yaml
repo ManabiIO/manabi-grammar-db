@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1548
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 人並み外れた剛力の持ち主で片手で刀剣を使いこなすことができた。
+  translations:
+    en: Musashi was a man beyond ordinary power and wielded a sword with one hand.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01564
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '242'
+      url: https://ja.wikipedia.org/w/index.php?curid=19289
+      publishedText: 人並み外れた剛力の持ち主で片手で刀剣を使いこなすことができた。
+      publishedTextSHA256: 83ccab76189d17e663cb9bd8d3581e4071ad28f37f09df920561ac645d0e66a0
+    translation:
+      language: en
+      sentenceID: '242'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Musashi was a man beyond ordinary power and wielded a sword with one hand.
+      publishedTextSHA256: 220fc421b36fd5b928d502bba9202e7dc1fa7e5a57bf0143132448644a4e0616
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01564.xml
+      sha256: 10655935bac0b37c78e727ab4bf3ea9615c50f2e9a9a94c254add9f983b89434
+      title: 宮本武蔵
+      pageID: '19289'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AT_6415
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Sat666(id:127263), Nnh(id:474), Eskimbot(id:29676), JyubuYuumi(id:36260), Lupinoid(id:68), Smaug(id:32897), Wikipedianet(id:9608), Kamakura(id:472), Jazzy(id:3202), ベルゼブブ(id:184141), Sinhou(id:56566), Mop(id:12061), ＋－(id:17104), でここ(id:9565), Plume(id:28701), Nekito269(id:141861), Yuniko(id:85966), モンゴルの白い虎(id:134187), KO G(id:131448), Adonis(id:24011), NPD(id:58640), BotMultichill(id:132395), 二天末流(id:62957), Tamago915(id:11009), Morio(id:35464), Shimoxx(id:9332), Yorix2(id:80253), Maakun(id:16735), FlaBot(id:30804), 豊臣浩勝(id:96439), Japanese Boy(id:96234), Calvero(id:38360), M-sho-gun(id:88956), Takobou(id:10633), Moltke(id:17553), 佐々木俊二(id:73720), Petrusbarbygere(id:25578), Tosiy(id:33874), STBot(id:137943), Seibuabina(id:37532), 樒(id:35770), MDR-SK(id:192066), 福田正秀(id:59870), Teafiberasher(id:101020), Interregnum(id:25269), Rusk(id:9895), SilvonenBot(id:190970), SuisuiBot(id:10165), 完璧主義(id:24971), Dokabakibokan(id:116062), 蔭人(id:80171), TANUKI(id:28527), NDR(id:5500), Junger(id:10282), Suisui(id:69), Verseau(id:87152), JAnDbot(id:66507), 無加川のニジマス(id:9593), Two-five(id:213113), Inayama(id:240167), E-190(id:74680), 翠碧晶(id:68524), Reggaeman(id:6214), 凹凸(id:262207), Nico165(id:169846), Charenji(id:7908), Sheepech(id:111676), Tekune(id:2690), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), 味っ子(id:17086), ZSLF(id:110158), 吉田光吉(id:154631), Pleasure(id:94039), 沢田(id:40580), 矢刺幹人(id:10639), Toto-tarou(id:16648), Uraios(id:72687), Ponta2(id:129030), Kmrt(id:101778), さららゆら(id:12274), 氷鷺(id:73707), Rei-bot(id:94097), Loveless(id:129239), こぶまき(id:38278), 有吉俊憲(id:16923), 竹麦魚(id:11012), Tomika(id:43050), Chacmool(id:202970), Tak1701d(id:109054), Izayohi(id:13095), みっち(id:10251), ととりん(id:31982), MASA(id:2399), Hvn0413(id:38818), Niten(id:42811), OiOiO(id:94238), Robbot(id:3063), 葉月(id:25674), 政岡幸輔(id:89690), 草刈正夫(id:107667), サテツ(id:4106), 総州之毛豆(id:26880), Vina-iwbot(id:56449), 炎上! 着火りマン(id:196987), Yonoemon(id:55450), VolkovBot(id:105371), 氷室浩次(id:180895), Geogie(id:143809), 上田隼人(id:23104), アセルス(id:87426), Do ob(id:90259), Shikai shaw(id:14306), 663highland(id:18755), Safkan(id:423), Cardshw(id:152276), 五味(id:65512), Louperibot(id:128971), Hamasaki gion higashi(id:144985), Miya.m(id:4662), LeonardoRob0t(id:25875), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=19289&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Sat666(id:127263), Nnh(id:474), Eskimbot(id:29676), JyubuYuumi(id:36260), Lupinoid(id:68), Smaug(id:32897), Wikipedianet(id:9608), Kamakura(id:472), Jazzy(id:3202), ベルゼブブ(id:184141), Sinhou(id:56566), Mop(id:12061), ＋－(id:17104), でここ(id:9565), Plume(id:28701), Nekito269(id:141861), Yuniko(id:85966), モンゴルの白い虎(id:134187), KO G(id:131448), Adonis(id:24011), NPD(id:58640), BotMultichill(id:132395), 二天末流(id:62957), Tamago915(id:11009), Morio(id:35464), Shimoxx(id:9332), Yorix2(id:80253), Maakun(id:16735), FlaBot(id:30804), 豊臣浩勝(id:96439), Japanese Boy(id:96234), Calvero(id:38360), M-sho-gun(id:88956), Takobou(id:10633), Moltke(id:17553), 佐々木俊二(id:73720), Petrusbarbygere(id:25578), Tosiy(id:33874), STBot(id:137943), Seibuabina(id:37532), 樒(id:35770), MDR-SK(id:192066), 福田正秀(id:59870), Teafiberasher(id:101020), Interregnum(id:25269), Rusk(id:9895), SilvonenBot(id:190970), SuisuiBot(id:10165), 完璧主義(id:24971), Dokabakibokan(id:116062), 蔭人(id:80171), TANUKI(id:28527), NDR(id:5500), Junger(id:10282), Suisui(id:69), Verseau(id:87152), JAnDbot(id:66507), 無加川のニジマス(id:9593), Two-five(id:213113), Inayama(id:240167), E-190(id:74680), 翠碧晶(id:68524), Reggaeman(id:6214), 凹凸(id:262207), Nico165(id:169846), Charenji(id:7908), Sheepech(id:111676), Tekune(id:2690), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), 味っ子(id:17086), ZSLF(id:110158), 吉田光吉(id:154631), Pleasure(id:94039), 沢田(id:40580), 矢刺幹人(id:10639), Toto-tarou(id:16648), Uraios(id:72687), Ponta2(id:129030), Kmrt(id:101778), さららゆら(id:12274), 氷鷺(id:73707), Rei-bot(id:94097), Loveless(id:129239), こぶまき(id:38278), 有吉俊憲(id:16923), 竹麦魚(id:11012), Tomika(id:43050), Chacmool(id:202970), Tak1701d(id:109054), Izayohi(id:13095), みっち(id:10251), ととりん(id:31982), MASA(id:2399), Hvn0413(id:38818), Niten(id:42811), OiOiO(id:94238), Robbot(id:3063), 葉月(id:25674), 政岡幸輔(id:89690), 草刈正夫(id:107667), サテツ(id:4106), 総州之毛豆(id:26880), Vina-iwbot(id:56449), 炎上! 着火りマン(id:196987), Yonoemon(id:55450), VolkovBot(id:105371), 氷室浩次(id:180895), Geogie(id:143809), 上田隼人(id:23104), アセルス(id:87426), Do ob(id:90259), Shikai shaw(id:14306), 663highland(id:18755), Safkan(id:423), Cardshw(id:152276), 五味(id:65512), Louperibot(id:128971), Hamasaki gion higashi(id:144985), Miya.m(id:4662), LeonardoRob0t(id:25875), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_59b5487ebcd5a4f7751f33e3ebf55749
+      translationID: tr_65a3094c7d708d12f8e8b491956f5ab1
 - sentence: "新しいデジカメを早く使いこなせるようになりたい。"
   translations:
     en: "I want to learn how to use my new digital camera right away."

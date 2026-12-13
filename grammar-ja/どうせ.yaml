@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1175
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 義姉もどうせ金の無心にでも来たのだろうと仮病をつかって出てこない。
+  translations:
+    en: His sister-in-law pretended to be sick and did not come out of the house either, thinking he was here to ask for money.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01230
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '389'
+      url: https://ja.wikipedia.org/w/index.php?curid=292645
+      publishedText: 義姉もどうせ金の無心にでも来たのだろうと仮病をつかって出てこない。
+      publishedTextSHA256: 2b24e46badf6997404a9b5a66091511f1b96b3545810681659d44a04e7f1e02d
+    translation:
+      language: en
+      sentenceID: '389'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: His sister-in-law pretended to be sick and did not come out of the house either, thinking he was here to ask for money.
+      publishedTextSHA256: 84b75e65ac8d046e49b65ff45ad381f90c9758e52ba7ffcf6f662a85525024fd
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01230.xml
+      sha256: 7b2d6e0060b3d50d29f2cdaf8da0eb60eaf7e42222e4fae7cc0761b6e7a1836f
+      title: 元禄赤穂事件
+      pageID: '292645'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CS_6660
+      copyright: copyright (c) 2010 模様砂漠(id:254067), ネクサー(id:126301), 月下薄氷(id:47743), Dummyoscar(id:26399), China(id:10362), 893(id:9349), HI(id:72996), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), ＋－(id:17104), Yujiyosi(id:54807), Mymelo(id:122034), Archivist(id:52904), Susume80(id:84372), Shimoxx(id:9332), Triglav(id:97297), 竹田(id:72642), 翰林硯士(id:99377), Bzx(id:96115), Oxhop(id:2551), Kazov(id:9237), Haeha(id:9372), Kirikiri(id:179597), Moltke(id:17553), Mmma Mia!(id:21142), Huemat(id:19503), プエルコルダンの住人(id:126946), 白拍子花子(id:244805), MDR-SK(id:192066), Travis88000(id:54662), Rusk(id:9895), N quaker(id:71025), アンダーソン(id:45729), Kokada jnet(id:84730), Tietew(id:4054), ＮｉＫｅ(id:7512), Koon16000(id:43615), わたあめひみつ(id:81640), General s 46(id:85273), Suresh(id:188086), ウミユスリカ(id:9504), Junger(id:10282), 人造人間だみゃ～ん(id:119413), Hotsuregua(id:99069), ちゅんちゃん(id:180758), Ligar(id:12623), 釣ちごちゅが(id:22605), Wushi(id:107127), 隠者(id:23290), Tomzo(id:16777), Straysheep(id:42448), クモハモハ大王(id:185685), Wiki0825(id:34646), Julius Caesar(id:181760), K66星雲(id:16609), 二八(id:10408), Herr Weißes(id:71029), Kunipoo(id:35872), Extrahitz(id:26245), Tokyo Watcher(id:95142), 味っ子(id:17086), Sloop25(id:35005), MBP(id:93853), KAWASAKI Hiroyuki(id:1514), 白文鳥(id:103465), Kurz(id:1601), 嫦娥(id:81469), 下総大納言(id:43461), SRIA(id:56609), ひゃくじゅうご(id:186723), 怪蘇(id:45514), 竹麦魚(id:11012), イビツ・オツム(id:265950), ZERO(id:3727), Izayohi(id:13095), ととりん(id:31982), 水野白楓(id:22811), 桜昌晴(id:105586), Yanahan(id:2437), トッペマ(id:162184), Carkuni(id:79281), Kiyok(id:76023), ゐ(id:795), Lincun(id:22742), 一騎当千(id:56448), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=292645&action=history
+    attribution: 'copyright (c) 2010 模様砂漠(id:254067), ネクサー(id:126301), 月下薄氷(id:47743), Dummyoscar(id:26399), China(id:10362), 893(id:9349), HI(id:72996), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), ＋－(id:17104), Yujiyosi(id:54807), Mymelo(id:122034), Archivist(id:52904), Susume80(id:84372), Shimoxx(id:9332), Triglav(id:97297), 竹田(id:72642), 翰林硯士(id:99377), Bzx(id:96115), Oxhop(id:2551), Kazov(id:9237), Haeha(id:9372), Kirikiri(id:179597), Moltke(id:17553), Mmma Mia!(id:21142), Huemat(id:19503), プエルコルダンの住人(id:126946), 白拍子花子(id:244805), MDR-SK(id:192066), Travis88000(id:54662), Rusk(id:9895), N quaker(id:71025), アンダーソン(id:45729), Kokada jnet(id:84730), Tietew(id:4054), ＮｉＫｅ(id:7512), Koon16000(id:43615), わたあめひみつ(id:81640), General s 46(id:85273), Suresh(id:188086), ウミユスリカ(id:9504), Junger(id:10282), 人造人間だみゃ～ん(id:119413), Hotsuregua(id:99069), ちゅんちゃん(id:180758), Ligar(id:12623), 釣ちごちゅが(id:22605), Wushi(id:107127), 隠者(id:23290), Tomzo(id:16777), Straysheep(id:42448), クモハモハ大王(id:185685), Wiki0825(id:34646), Julius Caesar(id:181760), K66星雲(id:16609), 二八(id:10408), Herr Weißes(id:71029), Kunipoo(id:35872), Extrahitz(id:26245), Tokyo Watcher(id:95142), 味っ子(id:17086), Sloop25(id:35005), MBP(id:93853), KAWASAKI Hiroyuki(id:1514), 白文鳥(id:103465), Kurz(id:1601), 嫦娥(id:81469), 下総大納言(id:43461), SRIA(id:56609), ひゃくじゅうご(id:186723), 怪蘇(id:45514), 竹麦魚(id:11012), イビツ・オツム(id:265950), ZERO(id:3727), Izayohi(id:13095), ととりん(id:31982), 水野白楓(id:22811), 桜昌晴(id:105586), Yanahan(id:2437), トッペマ(id:162184), Carkuni(id:79281), Kiyok(id:76023), ゐ(id:795), Lincun(id:22742), 一騎当千(id:56448), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2ade1fe4d8064b42a19f81ade106cc22
+      translationID: tr_35d0473c6b4ba9a00abf3e9348482f09
 - sentence: "どうせやるなら上手にやれ。"
   translations:
     en: "If you do it at all, do it well."

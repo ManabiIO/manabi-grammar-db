@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1595
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 関西出身者には生まれたときから存在するために、アイスコーヒーと同じくらいの一般的な飲み物である。
+  translations:
+    en: It is as common a drink as iced coffee for people from Kansai region because it has existed since they were born.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01198
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=419109
+      publishedText: 関西出身者には生まれたときから存在するために、アイスコーヒーと同じくらいの一般的な飲み物である。
+      publishedTextSHA256: 9c3c3971096d8e12f2643c479b26a5220d66122dd255ca0ba735e20b04cd586b
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is as common a drink as iced coffee for people from Kansai region because it has existed since they were born.
+      publishedTextSHA256: 63b2389698c1649794fa6f0a3526f7643f2f13c247126413105adf2710a8acdf
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01198.xml
+      sha256: 7954c791e4587054f2d011b94f6fc79e204700a2fd3889e5ea9cad0b673b399e
+      title: 冷やし飴
+      pageID: '419109'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 Samsoon(id:142618), Doppo(id:89553), Doratea(id:37080), Doppo1127(id:169097), マクガイア(id:33346), Charenji(id:7908), Nighthawks(id:36125), かかりせ(id:178555), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=419109&action=history
+    attribution: 'copyright (c) 2010 Samsoon(id:142618), Doppo(id:89553), Doratea(id:37080), Doppo1127(id:169097), マクガイア(id:33346), Charenji(id:7908), Nighthawks(id:36125), かかりせ(id:178555), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_eaa9195a5ae8787a8868c0a0811e2f6f
+      translationID: tr_9be4849ece2e3a6ce321d4944f7628d5
 - sentence: "弟は私と同じくらいの背丈です。"
   translations:
     en: "My brother is as tall as me."

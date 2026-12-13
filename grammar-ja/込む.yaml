@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1729
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 連合軍は総崩れになり、下野国国府へ逃げ込んだ。
+  translations:
+    en: The allied forces were completely defeated and fled to Kokufu in Shimotsuke Province.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01278
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '41'
+      url: https://ja.wikipedia.org/w/index.php?curid=312082
+      publishedText: 連合軍は総崩れになり、下野国国府へ逃げ込んだ。
+      publishedTextSHA256: 6782346a90a9ed05dd1dbd2782b43c897b24008a6d048e97fbff333f9da06ad3
+    translation:
+      language: en
+      sentenceID: '41'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The allied forces were completely defeated and fled to Kokufu in Shimotsuke Province.
+      publishedTextSHA256: 93708b73509cbf09dae04a9eb79e49f1abb2a09b0bd7c9a21252c16f5f7769ff
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01278.xml
+      sha256: dcb5b056acfd0fb048195ac76bc2ac752847b3b05af6e25731f57484b291e4bb
+      title: 承平天慶の乱
+      pageID: '312082'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NF_6716
+      copyright: copyright (c) 2010 Shishin(id:22312), Reggaeman(id:6214), ＤＦ．Ｋｉｎｇ(id:48817), PATMAN(id:145791), Aibot(id:104981), 味っ子(id:17086), 沢田(id:40580), 彩華1226(id:64711), Kurz(id:1601), Yonoemon(id:55450), A6M4(id:14155), ＮｉＫｅ(id:7512), 日本一弱い男(id:92046), 相馬小次郎(id:188976), Fievarsty(id:201483), Junger(id:10282), ウミユスリカ(id:9504), 立志堂(id:132177), 電田蒸(id:249216), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=312082&action=history
+    attribution: 'copyright (c) 2010 Shishin(id:22312), Reggaeman(id:6214), ＤＦ．Ｋｉｎｇ(id:48817), PATMAN(id:145791), Aibot(id:104981), 味っ子(id:17086), 沢田(id:40580), 彩華1226(id:64711), Kurz(id:1601), Yonoemon(id:55450), A6M4(id:14155), ＮｉＫｅ(id:7512), 日本一弱い男(id:92046), 相馬小次郎(id:188976), Fievarsty(id:201483), Junger(id:10282), ウミユスリカ(id:9504), 立志堂(id:132177), 電田蒸(id:249216), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f64d3bcaa41450bc8c8038c15f695c2f
+      translationID: tr_ece10941cffe6a5957998ad9ce4b844c
 - sentence: "乗客はみんな、船に乗り込んだ。"
   translations:
     en: "The passengers all went aboard the ship."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1662
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: その成功を見て、湖北の各自治体も動き出した。
+  translations:
+    en: The local governments of the Kohoku area also began to take action, encouraged by the success of Nagahama.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00024
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '117'
+      url: https://ja.wikipedia.org/w/index.php?curid=18526
+      publishedText: その成功を見て、湖北の各自治体も動き出した。
+      publishedTextSHA256: 8aac3971ffb6b3ecd094bad737a607dc832a3cb5486dd0a5a61d87bd9321dbee
+    translation:
+      language: en
+      sentenceID: '117'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The local governments of the Kohoku area also began to take action, encouraged by the success of Nagahama.
+      publishedTextSHA256: dd2b190580b2fd9b84022eb83245afee35fb468800f4a4773f2859d9f7a4d997
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00024.xml
+      sha256: 1377cf7062610b2ce9bcd9e25348dafdded57078f12fad12f35630a2e762e9a3
+      title: 湖西線
+      pageID: '18526'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KS_5549
+      copyright: copyright (c) 2010 Furikomachi62351(id:99223), Si-take.(id:91094), V-TWIN POWER(id:49244), T@ka(id:12814), FREEZA(id:68069), 春野秋葉(id:36725), Tails(id:64403), KARS(id:43022), Chodocentu134(id:64262), Mop(id:12061), JONL(id:37424), わだらん(id:84854), Sunen(id:10700), 継之助(id:39352), Nkensei(id:26989), Kone(id:377), 特急横浜(id:146243), Hirotaro(id:1437), ５１６(id:45205), LERK(id:4460), Tamamichan(id:155504), ＳＴＫ(id:29099), Newsliner(id:9132), Tam0031(id:165560), 京白虎(id:98752), Makishou(id:887), YOSHI0505(id:107383), Makiharashouten(id:1021), 遼瞬(id:120133), Tokumiki0(id:12043), Sat.K(id:3751), Mover(id:7146), 鈴原みさきち(id:168059), Utsuda(id:605), Ikaxer(id:61759), ミンゴス(id:57839), Rusk(id:9895), しゅうちゃん(id:199453), Yukichin(id:725), 金山銀山銅山(id:163855), Rislimric(id:54531), 三菱善次郎(id:21924), 計記録(id:124500), Mipu(id:5360), Falcosapiens(id:221), Chikara1983(id:59556), Cho-ji(id:45537), 210.(id:9838), オナガドリ(id:15179), Miya.m(id:4662), Super Hatsukari(id:46966), Tyinmage618(id:176352), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=18526&action=history
+    attribution: 'copyright (c) 2010 Furikomachi62351(id:99223), Si-take.(id:91094), V-TWIN POWER(id:49244), T@ka(id:12814), FREEZA(id:68069), 春野秋葉(id:36725), Tails(id:64403), KARS(id:43022), Chodocentu134(id:64262), Mop(id:12061), JONL(id:37424), わだらん(id:84854), Sunen(id:10700), 継之助(id:39352), Nkensei(id:26989), Kone(id:377), 特急横浜(id:146243), Hirotaro(id:1437), ５１６(id:45205), LERK(id:4460), Tamamichan(id:155504), ＳＴＫ(id:29099), Newsliner(id:9132), Tam0031(id:165560), 京白虎(id:98752), Makishou(id:887), YOSHI0505(id:107383), Makiharashouten(id:1021), 遼瞬(id:120133), Tokumiki0(id:12043), Sat.K(id:3751), Mover(id:7146), 鈴原みさきち(id:168059), Utsuda(id:605), Ikaxer(id:61759), ミンゴス(id:57839), Rusk(id:9895), しゅうちゃん(id:199453), Yukichin(id:725), 金山銀山銅山(id:163855), Rislimric(id:54531), 三菱善次郎(id:21924), 計記録(id:124500), Mipu(id:5360), Falcosapiens(id:221), Chikara1983(id:59556), Cho-ji(id:45537), 210.(id:9838), オナガドリ(id:15179), Miya.m(id:4662), Super Hatsukari(id:46966), Tyinmage618(id:176352), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b071926b21c49592c72bb17ea3bf0b34
+      translationID: tr_5b29a224d382f76d166746956cc5e50a
 - sentence: "雨がぱらぱら降り出しました。"
   translations:
     en: "It began to sprinkle."

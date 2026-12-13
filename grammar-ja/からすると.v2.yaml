@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.728
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: このことからすると、久政は優れた外交能力を持っていたのではないかと思われる。
+  translations:
+    en: Taking this into account, Hisamasa seems to have had superior ability in diplomacy.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02634
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '39'
+      url: https://ja.wikipedia.org/w/index.php?curid=102938
+      publishedText: このことからすると、久政は優れた外交能力を持っていたのではないかと思われる。
+      publishedTextSHA256: 77ca5ee2a83bbf7e1858101baea3cbfb9c7f000ba727c45d0b88d0ddc357f7cb
+    translation:
+      language: en
+      sentenceID: '39'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Taking this into account, Hisamasa seems to have had superior ability in diplomacy.
+      publishedTextSHA256: 8983faedf89f8820be20a1272ceb7d35683622f903ec92933f17c9d851295007
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02634.xml
+      sha256: c58c4f4ae0b6fbed95bc1e7fe52649c6c0c5affa3e5b327fa56aefd9c2f406a3
+      title: 浅井久政
+      pageID: '102938'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MY_6634
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Ayakey(id:115486), Reggaeman(id:6214), Cprobot(id:97843), 麝香(id:89874), CommonsDelinker(id:84593), Sakurako h(id:80733), Yanahan(id:2437), 味っ子(id:17086), Bakira(id:184047), ブレイズマン(id:183852), Giniro(id:39859), GAVVA(id:47103), Kagetudo(id:163875), Kurz(id:1601), Loafer(id:270948), Kazukiokumura(id:142935), Kangoshiyouichi(id:100531), 海衛士(id:19229), Loveless(id:129239), こぶまき(id:38278), Yas(id:739), U.S.S.Momotaro(id:646), NDR(id:5500), Louperibot(id:128971), 浅井久政(id:27407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=102938&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Ayakey(id:115486), Reggaeman(id:6214), Cprobot(id:97843), 麝香(id:89874), CommonsDelinker(id:84593), Sakurako h(id:80733), Yanahan(id:2437), 味っ子(id:17086), Bakira(id:184047), ブレイズマン(id:183852), Giniro(id:39859), GAVVA(id:47103), Kagetudo(id:163875), Kurz(id:1601), Loafer(id:270948), Kazukiokumura(id:142935), Kangoshiyouichi(id:100531), 海衛士(id:19229), Loveless(id:129239), こぶまき(id:38278), Yas(id:739), U.S.S.Momotaro(id:646), NDR(id:5500), Louperibot(id:128971), 浅井久政(id:27407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bb1a114c34f89a96d480b3f18509d24f
+      translationID: tr_4d66819d5c0ea99d6facf3abe9e8b434
 - sentence: "この空模様からすると、雨になりそうだ。"
   translations:
     en: "Judging from the look of the sky, it is likely to rain."

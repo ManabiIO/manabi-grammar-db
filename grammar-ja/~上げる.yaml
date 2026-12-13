@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1795
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 仲代は独自の影武者像を作り上げた。
+  translations:
+    en: Nakadai made the character of Kagemusha his own.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01676
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=143149
+      publishedText: 仲代は独自の影武者像を作り上げた。
+      publishedTextSHA256: 9afd27d5e7d4573e729a00e2c3721d985b3b6b7036d2a9af9c7d7700706ca0e1
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Nakadai made the character of Kagemusha his own.
+      publishedTextSHA256: a64f4e069589d2fdb47d4a821984355d93ff75a3f748b14099ea01c7f5414166
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01676.xml
+      sha256: 75715b626cb9d958521fddf9ea42bb61a58c31f7a0828e14f022c3075ef32baf
+      title: 影武者 (映画)
+      pageID: '143149'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CN_5253
+      copyright: copyright (c) 2010 Miuharehareyukai(id:172205), Eskimbot(id:29676), Ooiei(id:218534), Mintleaf(id:2216), Kamakura(id:472), Uraios(id:72687), MorinoMashio(id:250265), Nevylax(id:38464), Azucar(id:20348), Loveless(id:129239), XX RAY(id:128401), Yas(id:739), FlaBot(id:30804), Bankokuya(id:91191), Caminante(id:39410), タケナカ(id:28800), COCKY(id:19672), 松茸(id:27535), Syatex(id:1501), Utsuda(id:605), エンピツ(id:44912), よもすがら(id:212112), Amaki bo(id:13580), HSS2B(id:137935), Rusk(id:9895), 平凡児朗(id:23570), VolkovBot(id:105371), YurikBot(id:18605), TaBOT-zerem(id:257085), Elwood Link(id:46556), NDR(id:5500), Ptbotgourou(id:229657), Yoyuuu!(id:18690), Botz(id:83566), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=143149&action=history
+    attribution: 'copyright (c) 2010 Miuharehareyukai(id:172205), Eskimbot(id:29676), Ooiei(id:218534), Mintleaf(id:2216), Kamakura(id:472), Uraios(id:72687), MorinoMashio(id:250265), Nevylax(id:38464), Azucar(id:20348), Loveless(id:129239), XX RAY(id:128401), Yas(id:739), FlaBot(id:30804), Bankokuya(id:91191), Caminante(id:39410), タケナカ(id:28800), COCKY(id:19672), 松茸(id:27535), Syatex(id:1501), Utsuda(id:605), エンピツ(id:44912), よもすがら(id:212112), Amaki bo(id:13580), HSS2B(id:137935), Rusk(id:9895), 平凡児朗(id:23570), VolkovBot(id:105371), YurikBot(id:18605), TaBOT-zerem(id:257085), Elwood Link(id:46556), NDR(id:5500), Ptbotgourou(id:229657), Yoyuuu!(id:18690), Botz(id:83566), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5eb12d7cd7e76225687b87cabac2dd2d
+      translationID: tr_57dd6c0dca371e2dadf2ab61bce2a625
 - sentence: "１週間でそのレポートを仕上げるなんて不可能だ。"
   translations:
     en: "It is impossible to finish the report in a week."
