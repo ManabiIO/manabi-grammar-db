@@ -4479,7 +4479,15 @@
         "をとわず"
       ],
       "entryID": 1257,
-      "sourceURL": "https://takoboto.jp/bunpo/1257/"
+      "sourceURL": "https://takoboto.jp/bunpo/1257/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:8ade7ac791ed1782.1",
+          "exampleID": 544,
+          "examplePosition": 0,
+          "japaneseSHA256": "52fb44fde1e0094db74e783a667d39ac167412b814c1b148fe6cf3077a47d888"
+        }
+      ]
     },
     {
       "id": "takoboto:1258",
@@ -6560,7 +6568,15 @@
         "よりもさらに"
       ],
       "entryID": 1592,
-      "sourceURL": "https://takoboto.jp/bunpo/1592/"
+      "sourceURL": "https://takoboto.jp/bunpo/1592/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:8332d5d96050c87c.1",
+          "exampleID": 6071,
+          "examplePosition": 0,
+          "japaneseSHA256": "048a16b3f15a9d225824505411ca1e126452854f66be5824b1f26c6f1707f14d"
+        }
+      ]
     },
     {
       "id": "takoboto:1593",
@@ -6720,7 +6736,15 @@
         "いられない"
       ],
       "entryID": 1608,
-      "sourceURL": "https://takoboto.jp/bunpo/1608/"
+      "sourceURL": "https://takoboto.jp/bunpo/1608/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:1a2c30c657dabf71.1",
+          "exampleID": 6308,
+          "examplePosition": 0,
+          "japaneseSHA256": "ca8cc5e636f0e341b0a30e86ebee810a27a91feda2e6c8d5588175ff35d4ae13"
+        }
+      ]
     },
     {
       "id": "takoboto:1609",
@@ -27020,7 +27044,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1257"
+        "takoboto:1257",
+        "ninjal:8ade7ac791ed1782.1"
       ]
     },
     {
@@ -28532,7 +28557,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1592"
+        "takoboto:1592",
+        "ninjal:8332d5d96050c87c.1"
       ]
     },
     {
@@ -28649,7 +28675,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1608"
+        "takoboto:1608",
+        "ninjal:1a2c30c657dabf71.1"
       ]
     },
     {
