@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "sourceID": "ninjal",
+  "archiveSHA256": "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9",
+  "reviewedAt": "2026-12-12",
+  "lists": {
+    "ninjal:11c7ef226609851f.1": {
+      "field": "usage",
+      "sha256": "724b52fe7cfc94e0d4d58042aabf1f7b8c96dbf0a61beee15fd9a2cf46e07fec",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:09578624550af2ce.1",
+        null
+      ]
+    },
+    "ninjal:11c7ef226609851f.2": {
+      "field": "usage",
+      "sha256": "d49e64d140174637f07bf506eb0f0123ebe4f29f0dc23acee71cc8bf3b3be9c4",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:2270029d0fb91dba.1",
+        null
+      ]
+    },
+    "ninjal:efabdef4725cf829.1": {
+      "field": "usageNotes",
+      "sha256": "409f6f269da8f43074f9f5ba61af20006b349195db6235cc5a87cde239e87640",
+      "quotePosition": 2,
+      "targets": [
+        null,
+        "ninjal:dca9ff5555cfbe8d.1",
+        null
+      ]
+    },
+    "ninjal:3c9aaa326d697209.1": {
+      "field": "usageNotes",
+      "sha256": "a94c426c20ee0f67811bda4f691c637a74d8b585903b6d1648ac80b4d355c50b",
+      "quotePosition": 0,
+      "targets": [
+        null,
+        "ninjal:dca9ff5555cfbe8d.1",
+        null
+      ]
+    },
+    "ninjal:319c106a04b73947.1": {
+      "field": "usageNotes",
+      "sha256": "85c87fb050ce6e50dc08acc98c946f51903b3c131f12c1a067fac97c26c81c0c",
+      "quotePosition": 2,
+      "targets": [
+        null,
+        "ninjal:dca9ff5555cfbe8d.1",
+        null
+      ]
+    },
+    "ninjal:b545e0b2da826bd8.1": {
+      "field": "usageNotes",
+      "sha256": "83b608602ff88b151f16a79351f2b4d8e878cd06b07ea0302782228c990aa5f1",
+      "quotePosition": 2,
+      "targets": [
+        null,
+        "ninjal:dca9ff5555cfbe8d.1",
+        null,
+        "ninjal:7e54a80dd0d5e4b9.1"
+      ]
+    },
+    "ninjal:465cba22fdf79ff4.1": {
+      "field": "usageNotes",
+      "sha256": "f6e7a1582190df81a5b37f737e055ca4e0c4b890b941492f256f2d947d80c012",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:a406e87ec8c871a6.1",
+        null,
+        "ninjal:6132991bd7c7f211.1"
+      ]
+    },
+    "ninjal:a637fa36b8f355a3.1": {
+      "field": "usageNotes",
+      "sha256": "5958b62c5549389977a05aeb2848456dee3fd76f1e8e41a700fbd12909234f77",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:a406e87ec8c871a6.1",
+        null,
+        "ninjal:6132991bd7c7f211.1"
+      ]
+    },
+    "ninjal:b0fb5458448a174d.1": {
+      "field": "usageNotes",
+      "sha256": "362d8948b3d90abffb274c38094e25826a33fb56b7446074a96b16237c084746",
+      "quotePosition": 0,
+      "targets": [
+        null,
+        null,
+        "ninjal:465cba22fdf79ff4.1",
+        "ninjal:7e54a80dd0d5e4b9.1"
+      ]
+    },
+    "ninjal:a406e87ec8c871a6.1": {
+      "field": "usageNotes",
+      "sha256": "e73a2c39dfb8e7ed5a5bc438dd7e97c5e0be671ac1e1dcfd075f7d9b05fe7ac9",
+      "quotePosition": 2,
+      "targets": [
+        null,
+        null,
+        "ninjal:465cba22fdf79ff4.1",
+        "ninjal:7e54a80dd0d5e4b9.1"
+      ]
+    },
+    "ninjal:723bed87038905cd.1": {
+      "field": "usageNotes",
+      "sha256": "48e42ac2c2953c3fb3031b40486b23c7805f719a884600e780d9eebb7aa0c9cb",
+      "quotePosition": 2,
+      "targets": [
+        null,
+        "ninjal:a406e87ec8c871a6.1",
+        "ninjal:6132991bd7c7f211.1"
+      ]
+    },
+    "ninjal:dca9ff5555cfbe8d.1": {
+      "field": "usage",
+      "sha256": "7c51eb89fc66ba76a8f569f0a055274e8f8bbf88eb84aea06940b4ee659b78a3",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:45e07c59ced63ba8.1",
+        "ninjal:7e5b422fe785ac0a.1",
+        null
+      ]
+    },
+    "ninjal:45e07c59ced63ba8.1": {
+      "field": "usageNotes",
+      "sha256": "bda9939e50c280d22cd4362455f9e375f1a8d476c5b7e2fad7f741843f0ad74d",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:dca9ff5555cfbe8d.1",
+        "ninjal:e07a070b4c2e1e3d.2",
+        null,
+        null,
+        null
+      ]
+    },
+    "ninjal:7e5b422fe785ac0a.1": {
+      "field": "usageNotes",
+      "sha256": "b47cca8eaebbee47df35acfa114923f65449b388709a9512d14acb72b1ba520f",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:dca9ff5555cfbe8d.1",
+        "ninjal:e07a070b4c2e1e3d.2",
+        null,
+        null,
+        null
+      ]
+    },
+    "ninjal:dd6a606b4ce1e017.1": {
+      "field": "usage",
+      "sha256": "067dbc58b22649cee82ea11ebf20eadadc7676e2d2d9f8a10854a99e6f6d4916",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:c8dc26cef7827915.1",
+        "ninjal:b4d05a4c578a1191.1",
+        null,
+        "ninjal:444fc8b441f8aa8b.1"
+      ]
+    },
+    "ninjal:9fb33a1f47145236.1": {
+      "field": "usage",
+      "sha256": "6bf0d5f3c5d13accb4713f3f0b4c63cb5addd289e01711d2f770797af765f4e7",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1"
+      ]
+    },
+    "ninjal:d5072bee36ed9de1.1": {
+      "field": "usageNotes",
+      "sha256": "d5904147c9ce07725e7c4bed47cfa6ad6e8d3443f95bbb02a5bbd1dcdd56b6e3",
+      "quotePosition": 3,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1",
+        null,
+        null
+      ]
+    },
+    "ninjal:dc9564070c353655.1": {
+      "field": "usageNotes",
+      "sha256": "0b92f049da05e974f45ec7ddf30895aab3724d69e769bbff51bae042c2716583",
+      "quotePosition": 3,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1",
+        null,
+        null
+      ]
+    },
+    "ninjal:8a04380f7f7fa0e7.1": {
+      "field": "usageNotes",
+      "sha256": "358723b5df3b9f36ead11e9aefae5422f93670a8e5584d4feff1bae770d96031",
+      "quotePosition": 3,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1",
+        null,
+        null
+      ]
+    },
+    "ninjal:d70e3c785d392781.1": {
+      "field": "usageNotes",
+      "sha256": "0c0ba0ae50375ee961c43f947536757c75509fc7aa92088d39031c6d29c7ced3",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1",
+        null,
+        null
+      ]
+    },
+    "ninjal:7519ce8b1a4b3b9f.1": {
+      "field": "usageNotes",
+      "sha256": "0992a20963f4489c0dab3102bc8413f3635eb6c83a9d73b31e3b0a19029a586d",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:e5427f285ade3a8b.1",
+        null,
+        null
+      ]
+    },
+    "ninjal:923b37797051c7b9.1": {
+      "field": "usageNotes",
+      "sha256": "88a6cb8272224c735ffbad5604f4da514fb1e69d6ec6b881511c86a5949047ea",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:d86a6b47267213bd.1",
+        "ninjal:8332d5d96050c87c.1"
+      ]
+    }
+  }
+}

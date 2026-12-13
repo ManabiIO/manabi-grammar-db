@@ -1,3 +1,4 @@
+import hashlib
 import unittest
 
 from build_relationship_graph import build_graph, index_graph
@@ -35,8 +36,30 @@ class RelationshipGraphTests(unittest.TestCase):
         ]
 
     def graph(self, history=None, **options):
-        catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0"}, "entries": self.entries}
+        catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0", "modifications": "test"}, "entries": self.entries}
         return index_graph(self.rows, self.links, self.registry, catalog, history, **options)
+
+    def test_reviewed_usage_links_preserve_the_quote_context_and_holds(self):
+        text = "「甲」。「～乙・丙、丁」。"
+        self.entries[0]["usageNotes"] = text
+        self.entries[1]["title"] = "〜乙"
+        self.entries[3]["title"] = "丁"
+        pin = {"field": "usageNotes", "quotePosition": 1, "sha256": hashlib.sha256(text.encode()).hexdigest(),
+               "targets": ["B", None, "D"]}
+        review = {"reviewedAt": "2026-12-12", "lists": {"A": pin}}
+        self.assertNotIn("usageCitation", self.graph()["references"]["A"])
+        result = lookup(self.graph(usage=review), "a", "usage-link")
+        self.assertEqual(result["references"]["A"]["usageCitation"]["text"], text)
+        self.assertEqual(result["outgoing"]["neighbors"]["b"]["positions"], ["A/usage-link/0"])
+        self.assertEqual(result["outgoing"]["withoutNeighbor"], ["A/usage-link/1", "A/usage-link/2"])
+        self.assertEqual([p["label"] for p in result["positions"].values()], ["～乙", "丙", "丁"])
+        self.assertEqual(result["positions"]["A/usage-link/1"]["targetReferenceIDs"], [])
+        self.assertEqual(result["positions"]["A/usage-link/2"]["targetReferenceIDs"], ["D"])
+        for change in [dict(sha256="0"*64), dict(field="title"), dict(quotePosition=-1),
+                       dict(quotePosition=0), dict(quotePosition=True), dict(targets=["B"]),
+                       dict(targets=["B", None, "C"]), dict(targets=["B", None, "missing"])]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "NINJAL usage"):
+                self.graph(usage=dict(review, lists={"A": dict(pin, **change)}))
 
     def test_dictionary_terms_keep_shared_senses_and_unresolved_labels(self):
         for binding in self.registry["bindings"]:

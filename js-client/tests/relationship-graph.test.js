@@ -104,6 +104,28 @@ it('indexes unbound references, repeated positions and self-links without promot
     expect(() => indexReferenceGraph(graph)('ninjal:4')).toThrow(/Invalid/);
 });
 
+it('validates quoted usage terms against the exact field and resolved title', () => {
+    const graph = fixture();
+    const key = 'ninjal:1/usage-link/0';
+    const citation = { field: 'usage', quotePosition: 1, text: '「甲」「～乙・丙」',
+        sha256: 'a'.repeat(64), reviewedAt: '2026-12-12' };
+    graph.references['ninjal:1'].usageCitation = citation;
+    graph.references['ninjal:2'].title = '〜乙';
+    const link = { ...graph.positions.group, kind: 'usage-link', targetReferenceIDs: ['ninjal:2'], label: '～乙' };
+    graph.positions[key] = link;
+    graph.rules.b.incoming.push(key);
+    const view = () => lookupRelationshipGraph(graph, 'b', 'usage-link');
+    expect(view().incoming.neighbors.a.positions).toEqual([key]);
+    expect(view().references['ninjal:1'].usageCitation).toEqual(citation);
+    for (const change of [{ quotePosition: 0 }, { field: 'notes' }, { text: '「甲」「乙」' }, { sha256: '' }]) {
+        graph.references['ninjal:1'].usageCitation = { ...citation, ...change };
+        expect(view).toThrow(/usage citation/);
+    }
+    graph.references['ninjal:1'].usageCitation = citation;
+    graph.references['ninjal:2'].title = '丙';
+    expect(view).toThrow(/usage citation/);
+});
+
 it('requires attributed Wiktionary senses and retains unbound terms without guessing', () => {
     const source = {
         id: 'wiktionary', licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',

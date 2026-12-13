@@ -231,6 +231,17 @@ Each `sourceLine` counts from one in the cited revision. The zero-based `positio
 
 Manabi matched 22 positions to specific dictionary senses. The remaining 28 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The comparison from は to も also remains unbound. The reciprocal declaration on [も](https://en.wiktionary.org/w/index.php?title=も&oldid=92457513#Japanese) belongs to the broader topic marker heading, one level above the “also” sense. The graph adds no reverse links. This option combines with the JGram archive options below.
 
+#### NINJAL usage citations
+
+Build with `--include-usage-links` to include 22 [reviewed lists](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 69 quoted forms. Of those, 34 have a confirmed NINJAL sense and 35 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --include-usage-links --output /path/to/usage.json
+mise exec -- python scripts/query_relationship_graph.py /path/to/usage.json grammar.ja.souda.hearsay --kind usage-link
+```
+
+For example, the information-source entries によると and によれば cite hearsay そうだ. The source’s usage field for that sense of そうだ names both forms in turn. The appearance sense stays separate. The builder checks the selected field’s digest, extracts the cited list at the zero-based `quotePosition` and preserves the terms in order. Each `usage-link` points from a passage to a form it mentions. Read the complete `usageCitation.text` on the origin reference for the stated conditions. Show it as plain text with the NINJAL credit, license, DOI and modification notice. Keep these citations separate from the publisher’s formal similarity and contrast lists.
+
 #### Historical JGram comparisons
 
 To include the archived JGram material, supply the same pinned SQLite archive as the historical catalog. For example, this lookup shows the links from contributor notes on なら to 条件形, 〜と and たら.

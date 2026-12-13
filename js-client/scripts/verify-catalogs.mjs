@@ -170,7 +170,38 @@ if (withComments) {
 
 if (graph !== undefined) {
     assert.equal(Object.keys(graph.rules).length, rules.size, 'Unexpected graph size');
-    assert.deepEqual(graph.sources.ninjal, ninjal.source, 'Graph NINJAL release');
+    const usageLinks = Object.values(graph.positions).filter(link => link.kind === 'usage-link');
+    const citations = Object.entries(graph.references).filter(([, ref]) => ref.usageCitation !== undefined);
+    const source = { ...ninjal.source };
+    if (usageLinks.length || citations.length) {
+        source.modifications += ' Indexed selected quoted lists in Japanese usage fields. Retained each complete field ' +
+            'and linked reviewed terms to senses. Unassigned terms retain their original labels.';
+        const review = read(new URL('../../references/ninjal-usage-links.json', import.meta.url));
+        assert.equal(review.archiveSHA256, source.archiveSHA256);
+        assert.deepEqual(citations.map(([id]) => id).sort(), Object.keys(review.lists).sort());
+        let total = 0;
+        for (const [id, { usageCitation: citation }] of citations) {
+            const { field, quotePosition, sha256, targets } = review.lists[id];
+            const text = ninjal.entries.find(e => e.referenceID === id)[field];
+            assert.equal(createHash('sha256').update(text).digest('hex'), sha256);
+            assert.deepEqual(citation, { text, field, sha256, quotePosition, reviewedAt: review.reviewedAt });
+            const labels = Array.from(text.matchAll(/「([^「」]+)」/g))[quotePosition][1].split(/[・、]/);
+            assert.equal(labels.length, targets.length);
+            for (const [position, label] of labels.entries()) {
+                const target = targets[position];
+                const key = [id, 'usage-link', position].join('/');
+                assert.deepEqual(graph.positions[key], {
+                    sourceID: 'ninjal', originReferenceID: id, kind: 'usage-link', position, label,
+                    targetReferenceIDs: target ? [target] : [],
+                }, key);
+                total++;
+            }
+        }
+        assert.equal(total, usageLinks.length);
+        counts.usageLists = citations.length;
+        counts.usageLinks = total;
+    }
+    assert.deepEqual(graph.sources.ninjal, source, 'Graph NINJAL release');
     assert.deepEqual(graph.sources.takoboto.release, jgram.source.release, 'Graph JGram release');
     for (const entry of ninjal.entries) {
         assert.deepEqual(graph.references[entry.referenceID].bindings, entry.bindings, entry.referenceID);
@@ -191,7 +222,7 @@ if (graph !== undefined) {
             kind: 'related', position: link.position, targetReferenceIDs: [link.targetReferenceID],
         }, key);
     }
-    let expectedPositions = counts.comparisons + jgram.relatedEntries.length;
+    let expectedPositions = counts.comparisons + jgram.relatedEntries.length + usageLinks.length;
     if (graph.sources.wiktionary) {
         const source = graph.sources.wiktionary;
         for (const field of ['id', 'licenseID', 'licenseURL', 'attribution']) {

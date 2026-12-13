@@ -2,13 +2,14 @@
 import argparse
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 from urllib.parse import unquote_plus
 import xml.etree.ElementTree as ET
 
 from build_jgram_history import JGRAM_PAGE, build_history, damaged, gloss_evidence
-from build_ninjal_catalog import build_catalog
+from build_ninjal_catalog import ARCHIVE, build_catalog
 from build_source_catalog import write_catalog
 from wiktionary_relationships import reviewed_graph
 from content import ROOT, load_registry, public_catalog
@@ -29,7 +30,46 @@ def annotation_reviews(root, history):
     return review
 
 
-def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None):
+USAGE_SHA256 = "a2527579af951b3f60996e3caacb82c41dd4eec15d5f8780342cb9b447d40bf2"
+USAGE_NOTICE = (" Indexed selected quoted lists in Japanese usage fields. Retained each complete field "
+                "and linked reviewed terms to senses. Unassigned terms retain their original labels.")
+
+
+def usage_reviews(root):
+    raw = (root / "references/ninjal-usage-links.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != USAGE_SHA256:
+        raise ValueError("NINJAL usage review SHA-256 mismatch")
+    review = json.loads(raw)
+    if review["schemaVersion"] != 1 or review["sourceID"] != "ninjal" or review["archiveSHA256"] != ARCHIVE:
+        raise ValueError("Wrong NINJAL usage release")
+    return review
+
+
+def usage_lists(ninjal, review):
+    """One reviewed quotation per sense. Retain the full field for context."""
+    entries = {e["referenceID"]: e for e in ninjal["entries"]}
+    for origin, pin in review["lists"].items():
+        field, index = pin["field"], pin["quotePosition"]
+        if origin not in entries or field not in ("usage", "usageNotes"):
+            raise ValueError(f"Invalid NINJAL usage locator: {origin}")
+        text = entries[origin][field]
+        quotes = re.findall("「([^「」]+)」", text)
+        if (hashlib.sha256(text.encode()).hexdigest() != pin["sha256"]
+                or type(index) is not int or not 0 <= index < len(quotes)):
+            raise ValueError(f"Changed NINJAL usage field: {origin}")
+        terms = re.split("[・、]", quotes[index])
+        if len(terms) != len(pin["targets"]) or not any(pin["targets"]) or not all(terms):
+            raise ValueError(f"Invalid NINJAL usage list: {origin}")
+        for label, target in zip(terms, pin["targets"]):
+            if target is not None and (target == origin or target not in entries or
+                    entries[target]["title"].replace("～", "〜") != label.replace("～", "〜")):
+                raise ValueError(f"Invalid NINJAL usage destination: {origin}/{label}")
+        citation = {"field": field, "text": text, "sha256": pin["sha256"],
+                    "quotePosition": index, "reviewedAt": review["reviewedAt"]}
+        yield origin, citation, list(zip(terms, pin["targets"]))
+
+
+def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None, usage=None):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -96,6 +136,12 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
             evidence = {k: link[k] for k in ("label", "resolution", "candidateReferenceIDs", "reviewedAt",
                                              "reviewedVia") if k in link}
             add("ninjal", entry["referenceID"], link["kind"], link["position"], targets, **evidence)
+    if usage is not None:
+        sources["ninjal"] = {**ninjal["source"], "modifications": ninjal["source"]["modifications"] + USAGE_NOTICE}
+        for origin, citation, terms in usage_lists(ninjal, usage):
+            references[origin]["usageCitation"] = citation
+            for i, (label, target) in enumerate(terms):
+                add("ninjal", origin, "usage-link", i, [target] if target else [], label=label)
     if wiktionary is not None:
         header, records, declarations = wiktionary
         sources["wiktionary"] = header
@@ -226,7 +272,7 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
 
 
 def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False,
-                wiktionary_cache=None):
+                wiktionary_cache=None, include_usage_links=False):
     if include_annotations and jgram_archive is None:
         raise ValueError("--include-annotations requires --jgram-archive")
     if include_comment_links and jgram_archive is None:
@@ -239,7 +285,7 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
     annotations = annotation_reviews(root, history) if include_annotations else None
     wiki = reviewed_graph(registry, wiktionary_cache, root) if wiktionary_cache is not None else None
     return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations,
-                       wiktionary=wiki)
+                       wiktionary=wiki, usage=usage_reviews(root) if include_usage_links else None)
 
 
 def main():
@@ -248,6 +294,8 @@ def main():
     parser.add_argument("--wiktionary-cache", type=Path,
                         help="include reviewed synonym and antonym lists from the offline English Wiktionary cache")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
+    parser.add_argument("--include-usage-links", action="store_true",
+                        help="include reviewed citations from NINJAL usage and usage notes")
     parser.add_argument("--include-annotations", action="store_true",
                         help="include selected credited JGram annotations on historical relationships")
     parser.add_argument("--include-comment-links", action="store_true",
@@ -257,7 +305,7 @@ def main():
     try:
         graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
                             include_comment_links=args.include_comment_links, include_annotations=args.include_annotations,
-                            wiktionary_cache=args.wiktionary_cache)
+                            wiktionary_cache=args.wiktionary_cache, include_usage_links=args.include_usage_links)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))

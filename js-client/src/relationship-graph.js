@@ -3,7 +3,7 @@
 const kinds = new Map([
     ['synonym', 'wiktionary'], ['antonym', 'wiktionary'],
     ['related', 'takoboto'],
-    ['similar', 'ninjal'], ['contrasting', 'ninjal'],
+    ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
 ]);
 
@@ -87,6 +87,19 @@ function checkWikiPosition(key, link, targets) {
     }
 }
 
+function checkUsage(key, link, origin, targets) {
+    const citation = origin.usageCitation;
+    const quote = citation && Array.from(citation.text.matchAll(/「([^「」]+)」/g))[citation.quotePosition];
+    const label = quote?.[1].split(/[・、]/)[link.position];
+    if (!label || label !== link.label || !['usage', 'usageNotes'].includes(citation.field) ||
+        !Number.isSafeInteger(citation.quotePosition) || !Number.isSafeInteger(link.position) ||
+        !/^[0-9a-f]{64}$/.test(citation.sha256) || !/^\d{4}-\d{2}-\d{2}$/.test(citation.reviewedAt) ||
+        key !== [link.originReferenceID, link.kind, link.position].join('/') || targets.length > 1 ||
+        targets.some(t => t === origin || t.title.replaceAll('～', '〜') !== label.replaceAll('～', '〜'))) {
+        throw new Error('Invalid NINJAL usage citation: ' + key);
+    }
+}
+
 function graphView(graph, kind) {
     if (graph?.schemaVersion !== 1 || (kind !== null && !kinds.has(kind))) {
         throw new Error('Unsupported relationship graph version or kind');
@@ -129,6 +142,7 @@ function graphView(graph, kind) {
                 !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto'))) {
             throw new Error('Invalid relationship position: ' + key);
         }
+        if (link.kind === 'usage-link') checkUsage(key, link, origin, targets);
         if (link.sourceID === 'wiktionary') checkWikiPosition(key, link, targets);
         checkAnnotation(key, link, origin, targets);
         if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
