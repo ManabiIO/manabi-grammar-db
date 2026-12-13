@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, load_registry, public_catalog
 
 
-ANNOTATIONS_SHA256 = "df5e81a46cdb330a48a679425f34d13e06b59862a0e551f3551e9e64c87b787a"
+ANNOTATIONS_SHA256 = "ae50deb61159d522aa7896cc0aac1aec0a3a60e2025978a388fefe7c723e1af0"
 
 
 def annotation_reviews(root, history):
