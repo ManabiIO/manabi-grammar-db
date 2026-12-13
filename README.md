@@ -217,7 +217,7 @@ mise exec -- python scripts/query_relationship_graph.py /path/to/with-wiktionary
 
 Each `sourceLine` counts from one in the cited revision. The zero-based `position` follows the order in that line. Retain `label` and any `qualifier`, `register`, `reading`, `romanization` or `gloss`. Display the Wiktionary attribution, CC BY-SA 4.0 license, modification statement, revision link and contributor history with each result. Use the publisher’s relationship kind only for the cited sense. For example, だけ has separate lists for limitation and amount. Use the exact reference ID to tell them apart.
 
-Manabi matched 23 positions to specific dictionary senses. The remaining 27 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The graph adds no reverse links. This option combines with the JGram archive options below.
+Manabi matched 22 positions to specific dictionary senses. The remaining 28 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The comparison from は to も also remains unbound. The reciprocal declaration on [も](https://en.wiktionary.org/w/index.php?title=も&oldid=92457513#Japanese) belongs to the broader topic marker heading, one level above the “also” sense. The graph adds no reverse links. This option combines with the JGram archive options below.
 
 #### Historical JGram comparisons
 

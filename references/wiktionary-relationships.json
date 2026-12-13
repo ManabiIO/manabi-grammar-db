@@ -22,7 +22,6 @@
     "wiktionary:ja-kigatsuku": "b5360ba7b85ad638c297d25c0b6815b1d7ea97cf8c1ec9806ab069c9fc91e2f9",
     "wiktionary:ja-kore": "d29e05741a2353addcdac583bc0b6e70225b107021544307868f72aa9a702924",
     "wiktionary:ja-marude-negative": "9ecb9f1c5e4f4ab288e2976294d81181cd342fc00a29715e007310a75eca3382",
-    "wiktionary:ja-mo-also": "2e04b8bdcc1bf93b2da107890a88693870947b3d15595cd847514784aa90d7ca",
     "wiktionary:ja-mono-reason": "1896eccb9f4e8c4ee1877f58c0730d9cb7e4b21580129f701e0e7ab87137326c",
     "wiktionary:ja-na-emphasis": "86ee167b99f0391e53542c0ed524b0a847d2ec51e3a98ac8754111010ac300d5",
     "wiktionary:ja-naa-alternative": "2d5621a4f88b978521fb10cf50c31e58c16606c8816f03716ab2dec8c39c1d25",
@@ -129,7 +128,7 @@
       "line": 45,
       "kind": "antonym",
       "targets": [
-        "wiktionary:ja-mo-also"
+        null
       ],
       "termsSHA256": "176b768ce7952ac3ed6c7fcaa26b3b66e4433cfb035ecc96359b2408d42f8d39"
     },

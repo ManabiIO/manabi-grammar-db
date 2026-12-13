@@ -2,10 +2,27 @@ import hashlib
 import json
 import unittest
 
-from wiktionary_relationships import extract, parse_terms, sense_digest
+from content import ROOT, load_registry
+from wiktionary_relationships import REVIEW_SHA256, extract, parse_terms, sense_digest
 
 
 class DictionaryRelationships(unittest.TestCase):
+    def test_review_pins_every_endpoint_and_keeps_broader_senses_unresolved(self):
+        raw = (ROOT / "references/wiktionary-relationships.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), REVIEW_SHA256)
+        review = json.loads(raw)
+        groups = review["groups"]
+        used = set(groups) | {target for group in groups.values() for target in group["targets"] if target}
+        self.assertEqual(used, set(review["senses"]))
+        registry = load_registry(ROOT / "references/registry.json")
+        refs = {r["id"]: r for r in registry["references"] if r["sourceID"] == review["sourceID"]}
+        for key, pin in review["senses"].items():
+            self.assertEqual(sense_digest(refs[key]), pin, key)
+        self.assertEqual(groups["wiktionary:ja-ha-topic"]["targets"], [None])
+        self.assertEqual(groups["wiktionary:ja-niyotte-agent"]["targets"], [None])
+        self.assertEqual(groups["wiktionary:ja-keredomo-contrast"]["targets"], ["wiktionary:ja-ga-but"])
+        self.assertEqual(groups["wiktionary:ja-ga-but"]["targets"], ["wiktionary:ja-keredomo-contrast"])
+
     def test_term_order_readings_and_qualifiers(self):
         self.assertEqual(parse_terms("#: {{syn|ja|甲<tr:a>|乙|tr2=b|pos2=formal|q1=dialectal}}", 1, "synonym"),
                          [{"label": "甲", "romanization": "a", "qualifier": "dialectal"},

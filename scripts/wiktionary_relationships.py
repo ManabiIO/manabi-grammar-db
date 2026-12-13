@@ -6,7 +6,7 @@ from urllib.parse import quote
 
 from build_wiktionary_catalog import definition_line, read_revision, select_definition, wiki_base
 
-REVIEW_SHA256 = "f785ad9b14267a93995b9e26c7f669ffe2c26dad5b768c247d7d070c451f1ab4"
+REVIEW_SHA256 = "b75f60cf075bc8e8f314f78b4be104d3ce542989919d50f820d3f96031c6a542"
 TERM = r"[ぁ-ゖァ-ヺ一-龯々ー]+"
 FIELDS = {"tr": "romanization", "q": "qualifier", "pos": "register", "t": "gloss", "kana": "reading"}
 
