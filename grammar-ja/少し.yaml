@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.723
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 窓を開けたら、少し涼しくなりました。
+  translations:
+    en: When I opened the window, it became a little cooler.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3038'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L541
+      publishedText: 窓を 開けたら、 少し 涼しく なりました。
+      publishedTextSHA256: c0d7e867733d53a52b9cbec3efab5b499fc0485aca393d8fcf9880171b690c93
+    translation:
+      language: en
+      sentenceID: '3038'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L541
+      publishedText: When I opened the window, it became a little cooler.
+      publishedTextSHA256: 729bf4e06853495ec96b0499902f0869d8c88bf12009ec26584fe1e8f30def06
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 541
 - sentence: "１１時１５分前を少し過ぎています。"
   translations:
     en: "It is a little after a quarter to eleven."

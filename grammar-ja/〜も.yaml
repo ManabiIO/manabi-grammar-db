@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.576
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: 皆さんが行くなら、わたしも行きます。
+  translations:
+    en: If everyone is going, then I will go too.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3824'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1282
+      publishedText: 皆さんが 行くなら、 わたしも 行きます。
+      publishedTextSHA256: ab412d4c275e94c2333be766514537a6e41418e0920203fb78538f2193034f4b
+    translation:
+      language: en
+      sentenceID: '3824'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1282
+      publishedText: If everyone is going, then I will go too.
+      publishedTextSHA256: f7e672abb1c499b32950e22cd87f3d0aa98ce58b8a537f8cd5d515afbc9164da
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1282
 - sentence: "あなたも私たちと一緒にいらっしゃいませんか。"
   translations:
     en: "Wouldn't you like to come with us, too?"

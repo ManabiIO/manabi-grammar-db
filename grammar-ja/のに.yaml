@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.551
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: きのう映画を見るのに、一時間並びました。
+  translations:
+    en: I waited in queue for an hour to watch the film yesterday.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3405'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L875
+      publishedText: きのう 映画を 見るのに、 一時間 並びました。
+      publishedTextSHA256: 73d58e70ea7e5f7745b8021639ec5ced3c04a160af81021251d484952c43fcde
+    translation:
+      language: en
+      sentenceID: '3405'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L875
+      publishedText: I waited in queue for an hour to watch the film yesterday.
+      publishedTextSHA256: f147a134bbb4eb6d29368711e5199fc4829dba2572d68856814bc3ead6ede11b
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 875
 - sentence: 今でも酒を注ぐのに用いられている。
   translations:
     en: Even today, tokkuri is used for pouring sake.

@@ -2,6 +2,35 @@ ruleID: grammar.ja.kotogaaru.occurrence-experience
 ruleVersion: 16
 examples: []
 exampleSentences:
+- sentence: わたしはあの山に登ったことがあります。
+  translations:
+    en: I have climbed that mountain before.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3394'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L866
+      publishedText: わたしは あの 山に 登った ことが あります。
+      publishedTextSHA256: 64fd116a4e277603907a2222347444a0b9695f5e6076fa9999cb07a5ff533a35
+    translation:
+      language: en
+      sentenceID: '3394'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L866
+      publishedText: I have climbed that mountain before.
+      publishedTextSHA256: 233ac95cdeca5df650a0ddc5706ab2675aedc850261179657bcc4d8912d37ef4
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 866
 - sentence: 薄く切って食用にすることがある。
   translations:
     en: The meat is sometimes sliced for eating.

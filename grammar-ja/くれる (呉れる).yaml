@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1596
 ruleVersion: 7
 examples: []
 exampleSentences:
+- sentence: 山田さんは妹に本をくれました。
+  translations:
+    en: Mr Yamada gave a book to my little sister.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2079'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L237
+      publishedText: 山田さんは 妹に 本を くれました。
+      publishedTextSHA256: 8e31101933fd2cffc92e494f8ab2c500294d27b63392cd0a29d1fc815d7ef8c4
+    translation:
+      language: en
+      sentenceID: '2079'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L237
+      publishedText: Mr Yamada gave a book to my little sister.
+      publishedTextSHA256: ecc367cd09da87a296ed12fba8b712381351090324c315193e65dcca26afe009
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 237
 - sentence: 木村さんはわたしの荷物を運んでくれました。
   translations:
     en: Mr Kimura carried my baggage for me.

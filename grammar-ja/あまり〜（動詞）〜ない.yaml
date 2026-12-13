@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.1656
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 去年はあまり雪が降りませんでした。
+  translations:
+    en: It didn't snow very much last year.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3042'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L545
+      publishedText: 去年は あまり 雪が 降りませんでした。
+      publishedTextSHA256: 4fefc917b2b2c0aa6ff21587fa1883bd889c50dfb732a2120cd1322a2318ffa5
+    translation:
+      language: en
+      sentenceID: '3042'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L545
+      publishedText: It didn't snow very much last year.
+      publishedTextSHA256: 3e59d7c5714109b4a57ae942566c800b92ff8d482d6ca974649e174fb6c93334
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 545
 - sentence: 香辛料の類はあまり使われない。
   translations:
     en: Spices are rarely used.

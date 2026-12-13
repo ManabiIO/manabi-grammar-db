@@ -2,6 +2,35 @@ ruleID: grammar.ja.source.takoboto.628
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: すてきな服ですね。
+  translations:
+    en: Your clothes are beautiful.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1435'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L83
+      publishedText: すてきな 服ですね。
+      publishedTextSHA256: a972cb0da8661bf808cd5adb4556ad15646a28e7fcadbcaa82a904d20b939848
+    translation:
+      language: en
+      sentenceID: '1435'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L83
+      publishedText: Your clothes are beautiful.
+      publishedTextSHA256: c00ce0ee2dd26e8dd1a4b7df0ceb606124f27d7f7a6b6d61a91cebc51b19f6f9
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 83
 - sentence: "突然寒くなったね！"
   translations:
     en: "It has suddenly got cold, hasn't it?"
