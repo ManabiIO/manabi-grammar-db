@@ -43,33 +43,33 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_4330647a43c4187b0994898405036556
       translationID: tr_610b2cdf3e460565a612e9aaac37845c
-- sentence: "行くか行かないかは天気次第です。"
+- sentence: 英日翻訳ソフトは利用者の使い方次第で翻訳結果を大きく改善出来ます。
   translations:
-    en: "Whether we go or not depends on the weather."
+    en: The output of E->J translation software can be improved greatly by the way the user utilises it.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "173386"
-      currentOwner: "KK_kaku_"
-      url: https://tatoeba.org/en/sentences/show/173386
-      publishedText: "行くか行かないかは天気次第です。"
-      publishedTextSHA256: b0d30ce9042214c04a07a9347d47e9f269a0bd2a60447560943785800fcad5a3
+      sentenceID: '74569'
+      currentOwner: fcbond
+      url: https://tatoeba.org/en/sentences/show/74569
+      publishedText: 英日翻訳ソフトは利用者の使い方次第で翻訳結果を大きく改善出来ます。
+      publishedTextSHA256: 09e298770bb8dea8ca98ba2a123d0ef9625e1d2e26d6a7b1279c8ff755081457
     translation:
       language: en
-      sentenceID: "241084"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/241084
-      publishedText: "Whether we go or not depends on the weather."
-      publishedTextSHA256: 036a027a9311cd4391e45af9b6a5ed3e5c35d7f96b06e118ce08ce1126fed2b0
+      sentenceID: '329150'
+      currentOwner: fcbond
+      url: https://tatoeba.org/en/sentences/show/329150
+      publishedText: The output of E->J translation software can be improved greatly by the way the user utilises it.
+      publishedTextSHA256: e3e99371f0df378f0b388c97e28a441d27631728402e7b61a9e010a68337f82d
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000174.jsonl"
-      line: 188
-      occurrenceID: sent_d2c678a822b7714750547414e35abe2f
-      translationID: tr_2ff9ad02b239d1f070da30089e5671e9
+      shard: jsonl/ja/tatoeba-ja/000002.jsonl
+      line: 190
+      occurrenceID: sent_3dca01f3414a99ea22d0a87add29a05d
+      translationID: tr_1c17dfc34a63b07a14d61ae2cafc2209

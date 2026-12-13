@@ -1,6 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1618
 ruleVersion: 3
 examples: []
+alternativeForms:
+- に越したことはない
 exampleSentences:
 - sentence: "警戒するに越したことはない。"
   translations:
@@ -32,3 +34,7 @@ exampleSentences:
       line: 247
       occurrenceID: sent_8451ec6bc62d041e9304768708cfd8fe
       translationID: tr_ce7950b28ea1e8bf4bec22b02e489c9b
+  illustratedVariant:
+    form: に越したことはない
+    guideURLs:
+    - https://nihongokyoshi-net.com/2019/05/10/jlptn2-grammar-nikoshitakotowanai/

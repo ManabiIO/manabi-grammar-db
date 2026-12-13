@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.1548
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "新しいデジカメを早く使いこなせるようになりたい。"
+- sentence: 英語を使いこなせるようになりたいです。
   translations:
-    en: "I want to learn how to use my new digital camera right away."
+    en: I'd like to master English.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "2432333"
-      currentOwner: "tommy_san"
-      url: https://tatoeba.org/en/sentences/show/2432333
-      publishedText: "新しいデジカメを早く使いこなせるようになりたい。"
-      publishedTextSHA256: 79378af9fe788ab37b41cc7a5151394b380b08a3af5448606414e649b5cbc913
+      sentenceID: '10769969'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10769969
+      publishedText: 英語を使いこなせるようになりたいです。
+      publishedTextSHA256: 1a917e9b2ad732a92a8a9b75e859e7d0c024df5e8b77d8cda7ee86a32fb25d08
     translation:
       language: en
-      sentenceID: "2432335"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/2432335
-      publishedText: "I want to learn how to use my new digital camera right away."
-      publishedTextSHA256: a8931e9853e333525638386928141f88f9ed93ff9b5b46ebdf85333ba716e437
+      sentenceID: '26394'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/26394
+      publishedText: I'd like to master English.
+      publishedTextSHA256: c4078ea5df8cd831fa0b5b7f76931058b5980b334802230c540fbcb2e3b24d81
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000336.jsonl"
-      line: 385
-      occurrenceID: sent_ff4d7744eb09f64cb6312f2dc8e89bab
-      translationID: tr_be1750fc1d30438ff23dfe1c8933ead6
+      shard: jsonl/ja/tatoeba-ja/000434.jsonl
+      line: 209
+      occurrenceID: sent_986b94f63e06584b670da5b9568f88f2
+      translationID: tr_c102ce4875b5058e0eb74541d374c8df
