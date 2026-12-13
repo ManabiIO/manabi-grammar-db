@@ -681,7 +681,21 @@
         "〜さい"
       ],
       "entryID": 256,
-      "sourceURL": "https://takoboto.jp/bunpo/256/"
+      "sourceURL": "https://takoboto.jp/bunpo/256/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:d638614b70c55ac9.1",
+          "exampleID": 6620,
+          "examplePosition": 12,
+          "japaneseSHA256": "230e51b421f48cd6fe7d40f642379f5f9437c76db78a3375b28f6f4925452273"
+        },
+        {
+          "senseReferenceID": "ninjal:3ca070f6b05280f0.1",
+          "exampleID": 6122,
+          "examplePosition": 8,
+          "japaneseSHA256": "1f096bae2d61671a4fd94adf1e06b911bafa5c0a455c1471068adaef8a5b80a1"
+        }
+      ]
     },
     {
       "id": "takoboto:259",
@@ -1421,7 +1435,21 @@
         "にあたって; にあたり"
       ],
       "entryID": 506,
-      "sourceURL": "https://takoboto.jp/bunpo/506/"
+      "sourceURL": "https://takoboto.jp/bunpo/506/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:3eff2a486301dbf1.1",
+          "exampleID": 7150,
+          "examplePosition": 15,
+          "japaneseSHA256": "039b56c72470d58fc31c77cefbb08bad7d3934cf3efded139d2edefbefbe69b6"
+        },
+        {
+          "senseReferenceID": "ninjal:aeb81fd80e49c317.1",
+          "exampleID": 6307,
+          "examplePosition": 1,
+          "japaneseSHA256": "7e357ce4d10cb94dfa9c5751609cf44b27859662490707598940709a72b12bf8"
+        }
+      ]
     },
     {
       "id": "takoboto:508",
@@ -1434,7 +1462,21 @@
         "にさいして"
       ],
       "entryID": 508,
-      "sourceURL": "https://takoboto.jp/bunpo/508/"
+      "sourceURL": "https://takoboto.jp/bunpo/508/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:5c74aafd33f40fe2.1",
+          "exampleID": 281,
+          "examplePosition": 2,
+          "japaneseSHA256": "42134228ec7266415a08580c77f8a780771a41fe322dfcf51ac4f34bebb53df0"
+        },
+        {
+          "senseReferenceID": "ninjal:138cb0e1aa848253.1",
+          "exampleID": 962,
+          "examplePosition": 4,
+          "japaneseSHA256": "8dc280f36e9017f9bbef15ee74373ad06bb26e2f207cf4961e4b048e9907e095"
+        }
+      ]
     },
     {
       "id": "takoboto:509",
@@ -1622,7 +1664,21 @@
         "とたん（に）"
       ],
       "entryID": 543,
-      "sourceURL": "https://takoboto.jp/bunpo/543/"
+      "sourceURL": "https://takoboto.jp/bunpo/543/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:4ebaabae0d0cd1cf.1",
+          "exampleID": 1022,
+          "examplePosition": 2,
+          "japaneseSHA256": "5c0bdaccd6acd8411d94d8831a407b3983daa4b2722006c8c4f421ae47d48aac"
+        },
+        {
+          "senseReferenceID": "ninjal:e187fe08d37db5f2.1",
+          "exampleID": 6204,
+          "examplePosition": 4,
+          "japaneseSHA256": "381da86822e6b82bb0623e3474286edca0e330f60cf12855d25046f4109c0750"
+        }
+      ]
     },
     {
       "id": "takoboto:544",
@@ -3433,7 +3489,21 @@
         "における・おいて"
       ],
       "entryID": 970,
-      "sourceURL": "https://takoboto.jp/bunpo/970/"
+      "sourceURL": "https://takoboto.jp/bunpo/970/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:05a252e831ccd29e.1",
+          "exampleID": 1198,
+          "examplePosition": 4,
+          "japaneseSHA256": "316ffd49d006afe290b743ff4cbcd1dc32257668c02e7915efbba41fd7577927"
+        },
+        {
+          "senseReferenceID": "ninjal:e3f75251c522ab93.1",
+          "exampleID": 1197,
+          "examplePosition": 3,
+          "japaneseSHA256": "d56cefccd88ef9fb61a05c1038cd4676f76a483d01308a7d177df6b80f9b5fe6"
+        }
+      ]
     },
     {
       "id": "takoboto:971",
@@ -3520,7 +3590,21 @@
         "あげく"
       ],
       "entryID": 978,
-      "sourceURL": "https://takoboto.jp/bunpo/978/"
+      "sourceURL": "https://takoboto.jp/bunpo/978/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:a90ac7bf3bc284b9.1",
+          "exampleID": 3255,
+          "examplePosition": 4,
+          "japaneseSHA256": "d06359525ac1fdbed12f10f93acfb8c78e799a333244217e849fd32a927d0b17"
+        },
+        {
+          "senseReferenceID": "ninjal:d7a5af45147b8c51.1",
+          "exampleID": 6784,
+          "examplePosition": 8,
+          "japaneseSHA256": "fa74ec7e9dc6273e2beafbff37b2549910eed879c42cec7aa443765a96440b39"
+        }
+      ]
     },
     {
       "id": "takoboto:983",
@@ -3754,7 +3838,21 @@
         "も〜ば〜も"
       ],
       "entryID": 1112,
-      "sourceURL": "https://takoboto.jp/bunpo/1112/"
+      "sourceURL": "https://takoboto.jp/bunpo/1112/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:90815e6f0d0bcdff.1",
+          "exampleID": 3059,
+          "examplePosition": 2,
+          "japaneseSHA256": "971f17778fefdf1cf81cbc0991770fd062fd14a49254c3932d68b1b98784da23"
+        },
+        {
+          "senseReferenceID": "ninjal:3a1a0759f1391bb4.1",
+          "exampleID": 3057,
+          "examplePosition": 1,
+          "japaneseSHA256": "9bfe02c380ec1eca2d7641ec6ff93c5712beb5ed3ebd5216c9846611d653670e"
+        }
+      ]
     },
     {
       "id": "takoboto:1114",
@@ -3906,7 +4004,21 @@
         "ところに、ところへ、ところを"
       ],
       "entryID": 1162,
-      "sourceURL": "https://takoboto.jp/bunpo/1162/"
+      "sourceURL": "https://takoboto.jp/bunpo/1162/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:d98d8c2559b23a13.1",
+          "exampleID": 6273,
+          "examplePosition": 1,
+          "japaneseSHA256": "c14cface8743ba7355af618c5310e2cec2093ad7173e94eb667efcd6b2b2dfbd"
+        },
+        {
+          "senseReferenceID": "ninjal:4985233113773270.1",
+          "exampleID": 3198,
+          "examplePosition": 0,
+          "japaneseSHA256": "f84054cdc36bf245d0a5600396b519b6cc43307f791824bae46d531cf8818595"
+        }
+      ]
     },
     {
       "id": "takoboto:1163",
@@ -3962,6 +4074,12 @@
           "exampleID": 7004,
           "examplePosition": 5,
           "japaneseSHA256": "75adba015f0bfd04084e740fc662b4123909bda77ca0f1a1b38f89c4e6f37bad"
+        },
+        {
+          "senseReferenceID": "ninjal:a637fa36b8f355a3.1",
+          "exampleID": 8759,
+          "examplePosition": 8,
+          "japaneseSHA256": "57c3fb2582ff5d44b658dab89ee78b870a9adc52852a41786e2cc0c77ab49f35"
         }
       ]
     },
@@ -3999,7 +4117,15 @@
         "ものの"
       ],
       "entryID": 1178,
-      "sourceURL": "https://takoboto.jp/bunpo/1178/"
+      "sourceURL": "https://takoboto.jp/bunpo/1178/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:1323f4a3fb20862d.1",
+          "exampleID": 3225,
+          "examplePosition": 2,
+          "japaneseSHA256": "2d80f84e3c70935c7215f360464b43c3a086aa2d6ee1648bbea35f098ff571bc"
+        }
+      ]
     },
     {
       "id": "takoboto:1188",
@@ -4572,7 +4698,21 @@
         "ながらに"
       ],
       "entryID": 1279,
-      "sourceURL": "https://takoboto.jp/bunpo/1279/"
+      "sourceURL": "https://takoboto.jp/bunpo/1279/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:8a6633f0d0b15600.1",
+          "exampleID": 4190,
+          "examplePosition": 2,
+          "japaneseSHA256": "833373cc95a26af8da1d17c37c66df97ae0cdb0305a585c389800ee4f9e6808a"
+        },
+        {
+          "senseReferenceID": "ninjal:426871d3bb2b102c.4",
+          "exampleID": 5295,
+          "examplePosition": 3,
+          "japaneseSHA256": "c06efa4642eecf892b28b981183112a20fca9fb8ab05585e4cf51a2106508ac9"
+        }
+      ]
     },
     {
       "id": "takoboto:1281",
@@ -5181,7 +5321,21 @@
         "につれて"
       ],
       "entryID": 1360,
-      "sourceURL": "https://takoboto.jp/bunpo/1360/"
+      "sourceURL": "https://takoboto.jp/bunpo/1360/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:5f94ed5e94eec5cd.1",
+          "exampleID": 614,
+          "examplePosition": 2,
+          "japaneseSHA256": "2efebc167f8d563792b3d0cf2068347f9310dbb098578ca70f72fbbd0c1c8311"
+        },
+        {
+          "senseReferenceID": "ninjal:c2c4ad610f6946bd.1",
+          "exampleID": 7781,
+          "examplePosition": 17,
+          "japaneseSHA256": "6c99616abf0764f31abf1dc61dc9a975749afaf0da5fea4bd49abb766bb5fb7c"
+        }
+      ]
     },
     {
       "id": "takoboto:1361",
@@ -5744,6 +5898,12 @@
           "exampleID": 5428,
           "examplePosition": 1,
           "japaneseSHA256": "dd4ddc09d642f88a87df7b38544a4b90e796628f193de2db5e60239002737ab5"
+        },
+        {
+          "senseReferenceID": "ninjal:5b8e596d7f7c2990.1",
+          "exampleID": 7993,
+          "examplePosition": 15,
+          "japaneseSHA256": "b3667cdda0a32394912bb14f04b1d8de7af03db14ab8ebe9dc987211a6181b1f"
         }
       ]
     },
@@ -6212,7 +6372,21 @@
         "もの"
       ],
       "entryID": 1562,
-      "sourceURL": "https://takoboto.jp/bunpo/1562/"
+      "sourceURL": "https://takoboto.jp/bunpo/1562/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:25857e819f8fc563.1",
+          "exampleID": 6575,
+          "examplePosition": 2,
+          "japaneseSHA256": "8ce50fd95765e5bb867d23a5b7d65ac1c11e2fe94db0419d207e4eb720b78892"
+        },
+        {
+          "senseReferenceID": "ninjal:060062e6aed3e858.1",
+          "exampleID": 6574,
+          "examplePosition": 1,
+          "japaneseSHA256": "9848cd9977a151f48fd6b983d792be71702feeec71577d8c24a06e76f2b07882"
+        }
+      ]
     },
     {
       "id": "takoboto:1563",
