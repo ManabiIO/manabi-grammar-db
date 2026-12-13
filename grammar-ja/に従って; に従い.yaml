@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.972
 ruleVersion: 6
 examples: []
 exampleSentences:
+- sentence: 作法は時代にしたがって変遷があったらしい。
+  translations:
+    en: It is thought that the manners have changed with the times.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00867
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=1330718
+      publishedText: 作法は時代にしたがって変遷があったらしい。
+      publishedTextSHA256: e30e3f434af94b7681dd99a001bf86186adb497e99bb8277249057ed75e15a5e
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is thought that the manners have changed with the times.
+      publishedTextSHA256: 79eefb4dd138b9dfad6774432f4cd89f6217bfe4ba7d213007acad9898f7ba8a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00867.xml
+      sha256: c9a3dc6c07d5958c6b1a62e0a685ad574dcde222edfbce7abf9f9210ab29ce33
+      title: 拝舞
+      pageID: '1330718'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EY_5289
+      copyright: copyright (c) 2010 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1330718&action=history
+    attribution: 'copyright (c) 2010 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8a8bf9da5f496a83f31dec33dfe6b71c
+      translationID: tr_274c2d5f5e0a5becfb3966bf47b9b5be
 - sentence: "看護婦の指示に従ってください。"
   translations:
     en: "Please follow the nurse's directions."

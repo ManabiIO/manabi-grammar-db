@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1475
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: つっころばしは気が弱く、女に優しく、そのくせいいところの御曹司であるがために甲斐性や根性には欠け、なんとなくたよりない。
+  translations:
+    en: Tsukkorobashi is a kind of person who is timid, and too attentive to women; he is inept at earning a living, gutless, and somewhat unreliable since he is from a well-to-do family.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01760
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=355585
+      publishedText: つっころばしは気が弱く、女に優しく、そのくせいいところの御曹司であるがために甲斐性や根性には欠け、なんとなくたよりない。
+      publishedTextSHA256: 5cf076a4ea666ab31f69257c71059197d75bafb0acc4842bc51e13b077b4b44e
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Tsukkorobashi is a kind of person who is timid, and too attentive to women; he is inept at earning a living, gutless, and somewhat unreliable since he is from a well-to-do family.
+      publishedTextSHA256: e0b2c763bb2c1ada4fb78d7d2865c8a75a482644374fee601483da5354c91a5a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01760.xml
+      sha256: 0a186e80d82c5bbc9969ae29d1e04decb0f7e73a02d635fe343ea8882ad168da
+      title: つっころばし
+      pageID: '355585'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JT_5917
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Charenji(id:7908), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=355585&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Charenji(id:7908), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_db385b327c1c6c8f7e3c58103f2a3c5a
+      translationID: tr_096a9843dc490e7a2b5f5cec9af89296
 - sentence: "なんとなく変な気分。"
   translations:
     en: "I feel funny."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1511
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 花吹雪（はなふぶき）とは、花びらが、あたかも雪がふぶいているかのごとく舞い散るさまのことである。
+  translations:
+    en: Hanafubuki is the state in which flower petals are falling like a snowstorm.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00510
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '1'
+      url: https://ja.wikipedia.org/w/index.php?curid=748650
+      publishedText: 花吹雪（はなふぶき）とは、花びらが、あたかも雪がふぶいているかのごとく舞い散るさまのことである。
+      publishedTextSHA256: f3440dd7718ae28d1738843f088f347982185f51f0146b7ada92528fbe4870ce
+    translation:
+      language: en
+      sentenceID: '1'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Hanafubuki is the state in which flower petals are falling like a snowstorm.
+      publishedTextSHA256: 99eddff267295cd0eac31edf5fd985ed4c4d9e583fbf8f60c18d716763d987de
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00510.xml
+      sha256: 5ba8b9ef7b4a1ec7dd60d6abf33d94ca264cb5e69e22b2ff32ab6b171430e5c1
+      title: 花吹雪
+      pageID: '748650'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SK_2072
+      copyright: copyright (c) 2010 Su-no-G(id:52744), Avanzare(id:34657), PeachLover(id:56909), Ponta2(id:129030), MASA(id:2399), 突撃 ひとり(id:48314), R28Bot(id:177951), Bcjp(id:109620), 大前(id:50678), Tokatsu Kokubu(id:99966), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=748650&action=history
+    attribution: 'copyright (c) 2010 Su-no-G(id:52744), Avanzare(id:34657), PeachLover(id:56909), Ponta2(id:129030), MASA(id:2399), 突撃 ひとり(id:48314), R28Bot(id:177951), Bcjp(id:109620), 大前(id:50678), Tokatsu Kokubu(id:99966), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_04e03d4cff024536f45cf276b2fadd41
+      translationID: tr_58920ba1715d30334aa141af32172d43
 - sentence: "人生夢の如し。"
   translations:
     en: "Life is but an empty dream."

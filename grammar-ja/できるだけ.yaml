@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1473
 ruleVersion: 2
 examples: []
 exampleSentences:
+- sentence: 新体道では体を開き開発するためにできるだけ足を開いて座る開放体正座という方法がある。
+  translations:
+    en: Shintaido (literally "new body way," an avant-garde martial art) prescribes a different type of seiza called kaihotai seiza, in which one sits with the legs open as wide as possible to open and develop the body.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00562
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=235237
+      publishedText: 新体道では体を開き開発するためにできるだけ足を開いて座る開放体正座という方法がある。
+      publishedTextSHA256: 7fa9def987accc7957d6a4614e0c9893413832f0fcd4e723debde30804fdf1fd
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Shintaido (literally "new body way," an avant-garde martial art) prescribes a different type of seiza called kaihotai seiza, in which one sits with the legs open as wide as possible to open and develop the body.
+      publishedTextSHA256: 0d9ebad9371c5148773365dd55d2c8eba9e48a843061972abebcb501aae8b0ca
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00562.xml
+      sha256: 6062e6134232ca721c760d2ec6cd9c2ac7fe064c85a2f1a85ae3c19734cffc2f
+      title: 正座
+      pageID: '235237'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MD_5813
+      copyright: copyright (c) 2010 Ligar(id:12623), Izayohi(id:13095), Nnh(id:474), Swordarts(id:54566), Eskimbot(id:29676), Ginz(id:31584), T.tk.K(id:30302), 永遠の20才(id:121982), Electric goat(id:2935), LaaknorBot(id:220851), Grimm(id:86166), ITA-ATU(id:90254), Murayamashi(id:73084), ぎゅうひ(id:9206), さららゆら(id:12274), Shougai gakushuh center(id:85603), Miketsukunibito(id:10208), SuisuiBot(id:10165), Chlewbot(id:33904), TcT(id:139438), Loveless(id:129239), スミス16号(id:189050), Point136(id:211299), Ｋｓ(id:15319), Supernoob(id:79550), Louperibot(id:128971), SieBot(id:126695), Peek-poke(id:68004), Koyakei(id:84753), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=235237&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Izayohi(id:13095), Nnh(id:474), Swordarts(id:54566), Eskimbot(id:29676), Ginz(id:31584), T.tk.K(id:30302), 永遠の20才(id:121982), Electric goat(id:2935), LaaknorBot(id:220851), Grimm(id:86166), ITA-ATU(id:90254), Murayamashi(id:73084), ぎゅうひ(id:9206), さららゆら(id:12274), Shougai gakushuh center(id:85603), Miketsukunibito(id:10208), SuisuiBot(id:10165), Chlewbot(id:33904), TcT(id:139438), Loveless(id:129239), スミス16号(id:189050), Point136(id:211299), Ｋｓ(id:15319), Supernoob(id:79550), Louperibot(id:128971), SieBot(id:126695), Peek-poke(id:68004), Koyakei(id:84753), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4c314ea528314a0406da02d86077a8f7
+      translationID: tr_59b75e2d2fec26de38763d40ef60c5e6
 - sentence: "できるだけ早く仕上げて下さい。"
   translations:
     en: "Get it done as soon as possible."

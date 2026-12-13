@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1369
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 男が恐怖のあまり気を失ったとある。
+  translations:
+    en: The story tells that the man fainted due to fear.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01860
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=620598
+      publishedText: 男が恐怖のあまり気を失ったとある。
+      publishedTextSHA256: 0fc40ce5f3c6c2495088e0de9e92874f51956acc38eea5748465bbc3b83b69a9
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The story tells that the man fainted due to fear.
+      publishedTextSHA256: a65f41b2b941d4336273d1cf9a66bad0d5a28da231f82c8a6a6bcc40ba14db1f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01860.xml
+      sha256: 68c28a788167638aededd7f6a962804d23f11f93788b6e6fdce38b38f1b4bf05
+      title: 青鷺火
+      pageID: '620598'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MA_4760
+      copyright: copyright (c) 2010 Synthebot(id:123032), AlleborgoBot(id:119729), 蒼海牧菜(id:78923), やすし(id:51446), Rei-bot(id:94097), Fooke(id:6585), 逃亡者(id:14864), Loveless(id:129239), Yas(id:739), FlaBot(id:30804), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=620598&action=history
+    attribution: 'copyright (c) 2010 Synthebot(id:123032), AlleborgoBot(id:119729), 蒼海牧菜(id:78923), やすし(id:51446), Rei-bot(id:94097), Fooke(id:6585), 逃亡者(id:14864), Loveless(id:129239), Yas(id:739), FlaBot(id:30804), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bf0198330ac6143640a388a54ee433a1
+      translationID: tr_8b52dbadf631ddaf450a81e9a17d50d4
 - sentence: "その映画を見て彼女は感動のあまり涙を流した。"
   translations:
     en: "The movie moved her to tears."

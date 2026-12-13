@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.933
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 彼らは京都に常駐する代わりに大番役などを免除された。
+  translations:
+    en: They were exempted from duties such as Obanyaku (a job to guard Kyoto) in exchange for being permanently stationed in Kyoto.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ttl00201
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '19'
+      url: https://ja.wikipedia.org/w/index.php?curid=1575448
+      publishedText: 彼らは京都に常駐する代わりに大番役などを免除された。
+      publishedTextSHA256: 81321183dda80973ba90537d06718d3872fc5b8ba614cb444201f320f639f316
+    translation:
+      language: en
+      sentenceID: '19'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: They were exempted from duties such as Obanyaku (a job to guard Kyoto) in exchange for being permanently stationed in Kyoto.
+      publishedTextSHA256: 0edb27fca10e772ac3c8c5ea42bb04e936a7ca9ac8ac7102552114e283eeb35f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: TTL/TTL00201.xml
+      sha256: 04efb8285e300bc22c4655edc10a6df5e910dfb3fcbbe96eb3e546fcde3c2c1f
+      title: 在京御家人
+      pageID: '1575448'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: FK_1381
+      copyright: copyright (c) 2010 Andee(id:20421), トホホ川(id:50502), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1575448&action=history
+    attribution: 'copyright (c) 2010 Andee(id:20421), トホホ川(id:50502), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4a18bfa1ed4e122e4cbfaf95526b40cb
+      translationID: tr_a71190ed87c77212ba93dfcb6c299c68
 - sentence: 手伝ってもらった代わりに彼にテキストブックを３冊あげた。
   translations:
     en: I gave him three textbooks in exchange for his help.

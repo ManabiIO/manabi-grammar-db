@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1501
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 大海人皇子を補佐して後方にいたのであろう。
+  translations:
+    en: He was probably behind the lines supporting Prince Oama.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03326
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=424489
+      publishedText: 大海人皇子を補佐して後方にいたのであろう。
+      publishedTextSHA256: ce2436c13b7b01e62d2d87fc8832f5c44973382fc4f446c16e869c69ae4c1d9e
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was probably behind the lines supporting Prince Oama.
+      publishedTextSHA256: e75b7ee9c34d854d8a34f2b6750f2776b4ff6fc031d6c9866c1bab6dcfa10cf4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03326.xml
+      sha256: 8f57865b18dfc822475bc18e358b6e80c84fb04184657aa93f928e7f221017c4
+      title: 大伴馬来田
+      pageID: '424489'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_6661
+      copyright: copyright (c) 2010 Izayohi(id:13095), Kinori(id:443), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=424489&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Kinori(id:443), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a8c2d87067030e4cefec22538db8792a
+      translationID: tr_3936573701201ed9479a71982203038f
 - sentence: "十中八九、彼は議長に選ばれるであろう。"
   translations:
     en: "Ten to one he will be elected chairman."

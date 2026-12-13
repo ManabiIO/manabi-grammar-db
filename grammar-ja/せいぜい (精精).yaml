@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.937
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: 江戸時代の長屋はほとんど平屋建てで、玄関を入るとすぐ台所であり、部屋はせいぜい2部屋程度である。
+  translations:
+    en: Most of the nagaya during the Edo period were one-story buildings in which there was a kitchen immediately following an entrance, with just two rooms at the most.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00210
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '24'
+      url: https://ja.wikipedia.org/w/index.php?curid=259888
+      publishedText: 江戸時代の長屋はほとんど平屋建てで、玄関を入るとすぐ台所であり、部屋はせいぜい2部屋程度である。
+      publishedTextSHA256: 9b7396f1e8177fa787d0ef26c93c5538ee9a816d7e938655f6ecb579c166df6c
+    translation:
+      language: en
+      sentenceID: '24'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Most of the nagaya during the Edo period were one-story buildings in which there was a kitchen immediately following an entrance, with just two rooms at the most.
+      publishedTextSHA256: f9ff37dda60443de4b8b7c5e9f6b7493db7714adbc28ff0336b1d36473cce2f8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00210.xml
+      sha256: 14bdc0d0a58db8d2eee3e4d524b014ac2cd61862bdccb0ab95af772405a4af2d
+      title: 長屋
+      pageID: '259888'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 白拍子花子(id:244805), 住めら尊(id:173954), Unamu(id:14627), Xenix(id:199838), PATMAN(id:145791), Chobot(id:20846), Rikumio(id:99645), 663highland(id:18755), To-emon(id:23140), Ooyubari9201(id:27879), Avenafatua(id:102597), Corocororing(id:196761), Mishika(id:276), TAMA(id:25299), 在処(id:195599), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=259888&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), 住めら尊(id:173954), Unamu(id:14627), Xenix(id:199838), PATMAN(id:145791), Chobot(id:20846), Rikumio(id:99645), 663highland(id:18755), To-emon(id:23140), Ooyubari9201(id:27879), Avenafatua(id:102597), Corocororing(id:196761), Mishika(id:276), TAMA(id:25299), 在処(id:195599), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b660ec077b2309718fbc02c1a492249a
+      translationID: tr_2f1c5d8666b64f9b2658cb6159e7a6e7
 - sentence: "桜の花は数日、せいぜい一週間しか持たない。"
   translations:
     en: "Cherry blossoms last only for a few days, a week at the most."

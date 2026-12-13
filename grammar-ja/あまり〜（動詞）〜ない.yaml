@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.1656
 ruleVersion: 4
 examples: []
 exampleSentences:
+- sentence: 香辛料の類はあまり使われない。
+  translations:
+    en: Spices are rarely used.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00948
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '74'
+      url: https://ja.wikipedia.org/w/index.php?curid=5388
+      publishedText: 香辛料の類はあまり使われない。
+      publishedTextSHA256: ad3991a0c2e8124e2f36a7a52290fa6f70827334ec647f109a7ab46b079b6fb4
+    translation:
+      language: en
+      sentenceID: '74'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Spices are rarely used.
+      publishedTextSHA256: 6eb266dbd8d2ef3e45c35b31995d70919db7299bef0cfca6dfa99ca5bcdbdc06
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00948.xml
+      sha256: c08aade6a5ed66e14aeffc32d1f8f3a51b100d6e06b36d3d00e8fce4e9944fda
+      title: 日本料理
+      pageID: '5388'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Lusheeta(id:11139), Ypacaraí(id:11031), Nnh(id:474), Poppy(id:6431), Okome(id:98), 池澤康(id:307299), 0null0(id:582), Booboowambo(id:105940), Jjok(id:55405), Eskimbot(id:29676), PATMAN(id:145791), おはぐろ蜻蛉(id:8405), ＲＪＡＮＫＡ(id:118019), Bellcricket(id:37640), Mercurius(id:57130), Mishika(id:276), JRE(id:153879), Ygn kamiya(id:627), SnowBot(id:206320), るがこむ(id:181), 赤井彗星(id:18381), Commonsenses(id:11185), Michey.M(id:906), Nobue216bton(id:313430), Whiz(id:15769), Amagiri(id:101077), Adriano(id:12894), 日本一弱い男(id:92046), かぬま(id:73778), Point136(id:211299), 踏蹟(id:51201), Bit(id:2197), Meltbeen(id:160811), Yas(id:739), Youandme(id:210), Niboshi(id:46978), YukkeBot2(id:251491), Maemae(id:57895), Hotei(id:7664), MikeAz800o(id:58193), 光舟(id:207803), YOSHI0505(id:107383), Nallimbot(id:230812), Tomos(id:10), Takhis(id:881), Setomanko(id:3051), Synthetik(id:30), Nikai(id:1648), Shinohara(id:5884), Rusk(id:9895), SilvonenBot(id:190970), Yoriyori(id:67575), SuisuiBot(id:10165), 306E(id:132257), Alexbot(id:157199), If(id:10228), Riden(id:27573), Yugui(id:345), しーりん(id:176393), TT(id:46431), Ligar(id:12623), MD242(id:11277), ダブルで(id:158102), Koba-chan(id:860), Roger(id:9883), Im224(id:57113), Hachikou(id:10676), ShikiH(id:181574), Midtown(id:115860), こうのいち(id:1215), Loveless(id:129239), スミス16号(id:189050), にとら(id:118146), Mcem(id:126474), 赤鉛筆(id:2434), 梅の里(id:15035), Peek-poke(id:68004), Bankokuya(id:91191), Okc(id:17021), みづき(id:99205), Izayohi(id:13095), Lonicera(id:20638), G(id:21), ととりん(id:31982), 藤崎景子＠コナ研(id:89741), Hideki(id:269), 水野白楓(id:22811), Yosca(id:215), Yuriemon(id:315498), Junior high school girl lover(id:45195), R-pro(id:7329), Setu(id:88), Tekken(id:546), あすぺん(id:22344), Xinqua(id:1117), 555accele(id:85185), Hogué(id:18263), Endio(id:169843), Kiyok(id:76023), Krisgrotius(id:92154), VolkovBot(id:105371), きりやまこと(id:146528), ゐ(id:795), YurikBot(id:18605), TottyBot(id:101680), Fromm(id:71291), Chirunagg(id:192578), Afrobroccoli(id:1184), Baffclan(id:499), Ponsaku(id:31417), Corwin(id:973), Tokyosaka(id:139922), Trek011(id:7105), LeonardoRob0t(id:25875), Cpro(id:28341), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=5388&action=history
+    attribution: 'copyright (c) 2010 Lusheeta(id:11139), Ypacaraí(id:11031), Nnh(id:474), Poppy(id:6431), Okome(id:98), 池澤康(id:307299), 0null0(id:582), Booboowambo(id:105940), Jjok(id:55405), Eskimbot(id:29676), PATMAN(id:145791), おはぐろ蜻蛉(id:8405), ＲＪＡＮＫＡ(id:118019), Bellcricket(id:37640), Mercurius(id:57130), Mishika(id:276), JRE(id:153879), Ygn kamiya(id:627), SnowBot(id:206320), るがこむ(id:181), 赤井彗星(id:18381), Commonsenses(id:11185), Michey.M(id:906), Nobue216bton(id:313430), Whiz(id:15769), Amagiri(id:101077), Adriano(id:12894), 日本一弱い男(id:92046), かぬま(id:73778), Point136(id:211299), 踏蹟(id:51201), Bit(id:2197), Meltbeen(id:160811), Yas(id:739), Youandme(id:210), Niboshi(id:46978), YukkeBot2(id:251491), Maemae(id:57895), Hotei(id:7664), MikeAz800o(id:58193), 光舟(id:207803), YOSHI0505(id:107383), Nallimbot(id:230812), Tomos(id:10), Takhis(id:881), Setomanko(id:3051), Synthetik(id:30), Nikai(id:1648), Shinohara(id:5884), Rusk(id:9895), SilvonenBot(id:190970), Yoriyori(id:67575), SuisuiBot(id:10165), 306E(id:132257), Alexbot(id:157199), If(id:10228), Riden(id:27573), Yugui(id:345), しーりん(id:176393), TT(id:46431), Ligar(id:12623), MD242(id:11277), ダブルで(id:158102), Koba-chan(id:860), Roger(id:9883), Im224(id:57113), Hachikou(id:10676), ShikiH(id:181574), Midtown(id:115860), こうのいち(id:1215), Loveless(id:129239), スミス16号(id:189050), にとら(id:118146), Mcem(id:126474), 赤鉛筆(id:2434), 梅の里(id:15035), Peek-poke(id:68004), Bankokuya(id:91191), Okc(id:17021), みづき(id:99205), Izayohi(id:13095), Lonicera(id:20638), G(id:21), ととりん(id:31982), 藤崎景子＠コナ研(id:89741), Hideki(id:269), 水野白楓(id:22811), Yosca(id:215), Yuriemon(id:315498), Junior high school girl lover(id:45195), R-pro(id:7329), Setu(id:88), Tekken(id:546), あすぺん(id:22344), Xinqua(id:1117), 555accele(id:85185), Hogué(id:18263), Endio(id:169843), Kiyok(id:76023), Krisgrotius(id:92154), VolkovBot(id:105371), きりやまこと(id:146528), ゐ(id:795), YurikBot(id:18605), TottyBot(id:101680), Fromm(id:71291), Chirunagg(id:192578), Afrobroccoli(id:1184), Baffclan(id:499), Ponsaku(id:31417), Corwin(id:973), Tokyosaka(id:139922), Trek011(id:7105), LeonardoRob0t(id:25875), Cpro(id:28341), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_034e66d409b6489845371a4df3f92e42
+      translationID: tr_ac4bbafdb77607a0f99cb814b1bb2d83
 - sentence: "最近はあまり彼と会っていない。"
   translations:
     en: "I haven't seen much of him recently."

@@ -2,6 +2,47 @@ ruleID: grammar.ja.source.takoboto.856
 ruleVersion: 9
 examples: []
 exampleSentences:
+- sentence: 恐らく帆も梶も破損したのだろう。
+  translations:
+    en: The helm and sails were more than likely broken as well.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02712
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '55'
+      url: https://ja.wikipedia.org/w/index.php?curid=137675
+      publishedText: 恐らく帆も梶も破損したのだろう。
+      publishedTextSHA256: f32fe659d83eb93de15cce7ba3ebfd8c1c9fa8dec821889194f166a6e795d1b4
+    translation:
+      language: en
+      sentenceID: '55'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The helm and sails were more than likely broken as well.
+      publishedTextSHA256: 547c06ef9eee254e472ee094dde63df117188261e2ec274cabead6379e7928ac
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02712.xml
+      sha256: 9835d8483709aee89ce56c2097c858f7342aba8f30ae72213912f8d7a3da055b
+      title: 平群広成
+      pageID: '137675'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 TT(id:46431), Nnh(id:474), ノトス(id:42992), Luh(id:16361), Corruptresearcher(id:9264), Chi-Ham(id:143515), Law soma(id:45202), 松茸(id:27535), Hannah(id:15935), MIO(id:31681), Aney(id:10520), Im224(id:57113), Belial(id:19178), Snap55(id:89773), 無言雀師(id:13124), Ｈｉｒｏ２００６(id:59115), Uraios(id:72687), Kamitani(id:30757), Mesi(id:153326), Sionnach(id:21673), 代言人(id:33675), Goki(id:7107), Point136(id:211299), Nopira(id:29335), Trek011(id:7105), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=137675&action=history
+    attribution: 'copyright (c) 2010 TT(id:46431), Nnh(id:474), ノトス(id:42992), Luh(id:16361), Corruptresearcher(id:9264), Chi-Ham(id:143515), Law soma(id:45202), 松茸(id:27535), Hannah(id:15935), MIO(id:31681), Aney(id:10520), Im224(id:57113), Belial(id:19178), Snap55(id:89773), 無言雀師(id:13124), Ｈｉｒｏ２００６(id:59115), Uraios(id:72687), Kamitani(id:30757), Mesi(id:153326), Sionnach(id:21673), 代言人(id:33675), Goki(id:7107), Point136(id:211299), Nopira(id:29335), Trek011(id:7105), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0f518f7eed1d653d6888e8fbb5c3d99f
+      translationID: tr_6cc8256a623cb6a34801dfc1893cca9b
 - sentence: "暗くなる前に東京につくだろう。"
   translations:
     en: "We will reach Tokyo before dark."
