@@ -17,6 +17,12 @@ describe('portable lesson sources', () => {
         expect(lookupLessonSources(bundle, row, sha)).toEqual([{ source, entry }]);
     });
 
+    it('rejects unselected usage text on Japanese definitions', () => {
+        const b = structuredClone(bundle);
+        b.entries[entry.referenceID].usageNotes = [{ line: 1, text: 'A' }];
+        expect(() => lookupLessonSources(b, row, sha)).toThrow('Incomplete');
+    });
+
     it('indexes complete versioned rows by exact citation and preserves credits', () => {
         const b = structuredClone(bundle);
         const makeRow = (ruleID, ruleVersion, references) => {

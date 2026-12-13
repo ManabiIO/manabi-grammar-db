@@ -211,6 +211,31 @@ describe('ManabiGrammarDbClient', () => {
     }
   });
 
+  it('checks usage lines against the definition selector in the English catalog', () => {
+    const ruleID = 'grammar.ja.source.takoboto.1619';
+    const { data } = client.getByRuleID(ruleID);
+    const source = {
+      id: 'wiktionary', attribution: 'Contributors', modifications: 'Excerpt',
+      licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/'
+    };
+    const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent('ないで');
+    const entry = {
+      ruleID, ruleVersion: data.ruleVersion, referenceID: 'wiktionary:ja-naide-without',
+      excerpt: 'x', pageTitle: 'ないで', revision: 123, targetLanguage: 'ja', contentLanguage: 'en',
+      wikitextSHA256: 'a'.repeat(64), sourceURL: base + '&oldid=123#Japanese', historyURL: base + '&action=history',
+      selector: { sectionPath: ['Japanese', 'Particle'], definitionPath: [1], usageLines: [26, 28] },
+      usageNotes: [{ line: 26, text: 'A' }, { line: 28, text: 'B' }]
+    };
+    const lookup = change => client.getWiktionaryDefinitions(ruleID,
+      { schemaVersion: 1, source, entries: [{ ...entry, ...change }] });
+    expect(lookup({})[0].entry.usageNotes).toEqual(entry.usageNotes);
+    for (const usageNotes of [undefined, [], [...entry.usageNotes].reverse(),
+      [entry.usageNotes[0], { line: 28, text: ' ' }], [entry.usageNotes[0], { line: 28, text: '<br>' }]]) {
+      expect(() => lookup({ usageNotes })).toThrow('binding');
+    }
+    expect(() => lookup({ selector: {} })).toThrow('binding');
+  });
+
   it('keeps Japanese Wiktionary citations separate from the English edition', () => {
     const ruleID = 'grammar.ja.ha.topic';
     const { data } = client.getByRuleID(ruleID);

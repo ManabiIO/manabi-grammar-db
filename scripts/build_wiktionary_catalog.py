@@ -165,6 +165,65 @@ def render_definition(line):
     return prefix + text[0].upper() + text[1:] + ("" if text.endswith((".", "!", "?", "…")) else ".")
 
 
+def render_usage(line):
+    """Render one reviewed English Wiktionary usage paragraph or top-level bullet."""
+    text = line.removeprefix("* ").strip()
+    if (not re.match(r"[A-Z{]", text) or not re.search(r"[.!?]$", text)
+            or re.search(r"[<>\x00-\x1f\u200b]|https?://|&[#a-zA-Z0-9]+;", text)):
+        raise ValueError("Expected a complete Wiktionary usage note")
+    # Handle only the displayed fields used by the reviewed notes. Omit
+    # link targets and spacing/reading delimiters specific to ja-r.
+    text = re.sub(r"\[\[([a-zA-Zぁ-ゖ一-龯]+)\]\]", r"\1", text)
+    text = re.sub(r"''(-?[a-z]+(?: [a-z]+)*)''", r"\1", text)
+    text = re.sub(r"\{\{m\+?\|en\|(to|into)\}\}", r"\1", text)
+    text = re.sub(r"\{\{(?:m|l)\|ja\|([ぁ-ゖ一-龯]+)\|tr=([a-z]+(?: [a-z]+)*)\}\}", r"\1 (\2)", text)
+    text = re.sub(r"\{\{(?:m|l|lang)\|ja\|([ぁ-ゖ一-龯]+)\}\}", r"\1", text)
+
+    def reading(match):
+        term, kana, gloss, romanization, meaning = match.groups()
+        term = term.replace("%", "").replace(" ", "").replace(".", "")
+        details = []
+        if kana and kana.replace("%", "").replace(" ", "") != term:
+            details.append(kana.replace("%", ""))
+        if romanization:
+            details.append(romanization)
+        if gloss or meaning:
+            details.append("“" + (gloss or meaning) + "”")
+        return term + (" (" + ", ".join(details) + ")" if details else "")
+
+    text = re.sub(
+        r"\{\{ja-r\|(-?[ぁ-ゖ一-龯]+(?:[ %.][ぁ-ゖ一-龯]+)*)"
+        r"(?:\|([ぁ-ゖ]+(?:[ %][ぁ-ゖ]+)*)(?:\|([a-z]+(?: [a-z]+)*))?"
+        r"|\|rom=([a-z]+)|\|gloss=([a-z]+))?(?:\|linkto=-)?\}\}", reading, text,
+    )
+    if re.search(r"[\[\]{}|=#]|''", text):
+        raise ValueError("Unsupported Wiktionary usage markup")
+    return text
+
+
+def select_usage_notes(wikitext, selector, edition="en"):
+    """Require exact lines directly under the selected sense's Usage notes subheading."""
+    if "usageLines" not in selector:
+        return []
+    lines = selector["usageLines"]
+    if (edition != "en" or selector["sectionPath"][0] != "Japanese" or not isinstance(lines, list)
+            or not lines or any(type(n) is not int or n < 1 for n in lines) or sorted(set(lines)) != lines):
+        raise ValueError("Expected ordered English Wiktionary usage lines")
+    path = selector["sectionPath"] + ["Usage notes"]
+    sections, notes = [], []
+    for number, line in enumerate(wikitext.splitlines(), 1):
+        heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)
+        if heading:
+            depth = len(heading[1])
+            sections = [(n, s) for n, s in sections if n < depth]
+            sections.append((depth, heading[2]))
+        elif number in lines and [s for _, s in sections] == path:
+            notes.append({"line": number, "text": render_usage(line)})
+    if len(notes) != len(lines):
+        raise ValueError("Wiktionary usage line outside selected Usage notes section")
+    return notes
+
+
 def download(reference):
     revision = reference["revision"]
     query = urlencode({"action": "query", "revids": revision, "prop": "revisions",
@@ -239,12 +298,14 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
                 text = read_revision(ref, cache.absolute(), offline)
                 base = wiki_base(ref) + "index.php?title=" + quote(ref["pageTitle"], safe="")
                 fragment = "#Japanese" if edition == "en" else ""
+                notes = select_usage_notes(text, ref["selector"], edition)
                 entries.append({
                     "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "referenceID": key,
                     "title": ref["title"], "pageID": ref["pageID"], "pageTitle": ref["pageTitle"],
                     "revision": revision, "wikitextSHA256": ref["wikitextSHA256"], "selector": ref["selector"],
                     "reviewedAt": ref["reviewedAt"], "contentLanguage": edition, "targetLanguage": "ja",
                     "excerpt": select_definition(text, ref["selector"], edition),
+                    **({"usageNotes": notes} if notes else {}),
                     "sourceURL": f"{base}&oldid={revision}{fragment}", "historyURL": base + "&action=history",
                 })
                 used.add(key)

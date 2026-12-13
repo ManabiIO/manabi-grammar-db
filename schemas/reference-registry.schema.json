@@ -308,6 +308,13 @@
                       "pattern": "\\S"
                     }
                   },
+                  "usageLines": {
+                    "description": "One-based source lines under this definition section’s Usage notes heading, in document order.",
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {"type": "integer", "minimum": 1}
+                  },
                   "definitionPath": {
                     "type": "array",
                     "minItems": 1,
@@ -335,6 +342,7 @@
                 },
                 "selector": {
                   "properties": {
+                    "usageLines": false,
                     "sectionPath": {
                       "prefixItems": [
                         {

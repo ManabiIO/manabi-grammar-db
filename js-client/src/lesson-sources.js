@@ -17,6 +17,17 @@ function validSelector(selector) {
         selector.take.length > 0;
 }
 
+export function validUsageNotes(entry) {
+    const lines = entry.selector?.usageLines;
+    const notes = entry.usageNotes;
+    if (lines === undefined && notes === undefined) return true;
+    return entry.contentLanguage === 'en' && entry.selector?.sectionPath?.[0] === 'Japanese' &&
+        Array.isArray(lines) && lines.length > 0 && Array.isArray(notes) && notes.length === lines.length &&
+        Array.from(lines).every((line, i) => Number.isSafeInteger(line) && line > (i ? lines[i - 1] : 0) &&
+            notes[i]?.line === line && typeof notes[i].text === 'string' && notes[i].text.trim() &&
+            !/[<>]/.test(notes[i].text));
+}
+
 export function validStackExchangeEntry(entry) {
     const site = 'https://japanese.stackexchange.com';
     return entry.excerpt?.trim() && entry.author?.trim() && validSelector(entry.selector) &&
@@ -62,8 +73,8 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
                 source.attributionURL && source.release?.assets?.['grammar.sqlite'],
             ninjal: () => entry.usage?.trim() && entry.memberSHA256 && source.attributionURL && source.archiveSHA256,
             jlse: () => validStackExchangeEntry(entry),
-            wiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length,
-            jawiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length,
+            wiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validUsageNotes(entry),
+            jawiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validUsageNotes(entry),
         };
         if (!complete[name]()) throw new Error('Incomplete lesson source ' + id);
         return { source, entry };

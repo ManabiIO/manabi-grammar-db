@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_wiktionary_catalog import build_catalog, read_revision, select_definition
+from build_wiktionary_catalog import build_catalog, read_revision, select_definition, select_usage_notes
 from content import ROOT, load_registry
 
 
@@ -18,6 +18,25 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.selector = {"sectionPath": ["Japanese", "Particle"], "definitionPath": [1, 1]}
         self.ref = {"pageID": 123, "pageTitle": "が", "revision": 456,
                     "wikitextSHA256": hashlib.sha256(self.body.encode()).hexdigest()}
+
+    def test_only_selected_usage_notes_from_the_matching_section(self):
+        body = ("==Japanese==\n===Particle===\n# A\n====Usage notes====\n"
+                "* {{ja-r|に}} and {{l|ja|へ|tr=e}}.\n*: Example.\n"
+                "See {{ja-r|連%体%形|れん%たい%けい}} and [[term]]s.\n"
+                "===Noun===\n====Usage notes====\n* B.")
+        selector = {**self.selector, "usageLines": [5, 7]}
+        self.assertEqual(select_usage_notes(body, selector),
+                         [{"line": 5, "text": "に and へ (e)."}, {"line": 7, "text": "See 連体形 (れんたいけい) and terms."}])
+        self.assertEqual(select_usage_notes(body, self.selector), [])
+        for lines in ([], [0], [True], [5, 5], [7, 5], [6], [10], [11], [5, 10], "5"):
+            with self.subTest(lines=lines), self.assertRaises(ValueError):
+                select_usage_notes(body, {**selector, "usageLines": lines})
+        with self.assertRaises(ValueError):
+            select_usage_notes(body, selector, "ja")
+        for bad in ("* See below:", "#* Quote.", "* A <ref>x</ref>.", "* {{ja-r|字|id=1}}.",
+                    "* {{m|en|x}}.", "* [[File:image]].", "* [https://example.com link].", "* {{ja-usex|字}}."):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                select_usage_notes(body.replace("See {{ja-r|連%体%形|れん%たい%けい}} and [[term]]s.", bad), selector)
 
     def test_distinct_japanese_lexical_sections(self):
         body = ("=={{L|ja}}==\n==={{noun}}：波===\n#甲\n==={{noun}}：並===\n#乙\n"

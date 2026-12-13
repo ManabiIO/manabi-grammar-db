@@ -1,4 +1,4 @@
-import { validStackExchangeEntry } from './lesson-sources.js';
+import { validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
 import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
@@ -146,6 +146,7 @@ export class ManabiGrammarDbClient {
                 !entry.pageTitle || !entry.excerpt?.trim() ||
                 !Number.isSafeInteger(entry.revision) || entry.revision < 1 ||
                 !/^[0-9a-f]{64}$/.test(entry.wikitextSHA256) ||
+                !validUsageNotes(entry) ||
                 entry.sourceURL !== base + '&oldid=' + entry.revision + fragment ||
                 entry.historyURL !== base + '&action=history') {
                 throw new Error('Stale or invalid Wiktionary binding');
