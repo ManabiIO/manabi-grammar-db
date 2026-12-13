@@ -37,6 +37,31 @@ class SentenceReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             audit.verify_release([], path)
 
+    def test_reviewed_kyoto_links_bind_article_number_and_both_texts(self):
+        member = "CLT/CLT00001.xml"
+        row = [member, 8, audit.sha("A"), audit.sha("B"), "reviewed-english"]
+        path = self.root / "review.json"
+        path.write_text(json.dumps([row]))
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            ky.reviewed_links(path)
+        with patch.object(ky, "REVIEW_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()):
+            decisions = ky.reviewed_links(path)
+        item = {"provenance": {"provider": ky.PROVIDER, "article": {"member": member}, "original": {"sentenceID": "8"}},
+                "sentence": "A", "translations": {"en": "B"}}
+        other = {**item, "provenance": {**item["provenance"], "article": {"member": "CLT/CLT00002.xml"}}}
+        rows = [("ja", "a", 1, {"ruleID": "r", "exampleSentences": [other, item]})]
+        self.assertEqual(ky.review_matches(rows, decisions), [{
+            "ruleID": "r", "exampleIndex": 1, "sourceID": "wikipedia-kyoto-ja", "scope": "pair",
+            "member": member, "sentenceID": "8", "hold": "reviewed-english",
+        }])
+        for field, value in (("sentence", "C"), ("translations", {"en": "C"})):
+            with patch.dict(item, {field: value}), self.assertRaisesRegex(ValueError, "text mismatch"):
+                ky.review_matches(rows, decisions)
+        path.write_text(json.dumps([row, row]))
+        with patch.object(ky, "REVIEW_SHA256", hashlib.sha256(path.read_bytes()).hexdigest()):
+            with self.assertRaisesRegex(ValueError, "Duplicate"):
+                ky.reviewed_links(path)
+
     def test_normalized_kyoto_requires_same_occurrence_and_human_credit(self):
         article = dict(member="CLT/CLT00001.xml", pageID="1", title="x", dump="y", sha256="b" * 64,
                        copyright="Creative Commons Attribution-Share-Alike License 3.0", primaryTranslatorID="z")

@@ -154,6 +154,45 @@ def selections(rows):
                 yield data["ruleID"], (p["article"]["member"], p["original"]["sentenceID"]), example
 
 
+# Manabi Sentence DB d105ca3460278e8edd38e19c06408ccdc901d429.
+# Publisher XML alone cannot tell whether a later review withheld the English link.
+REVIEW_FILE = Path("src/manabi_sentence_db/kyoto_reviewed_links.json")
+REVIEW_SHA256 = "94aa78506c940d2e2639c9c761f4eec7a8ecdc73d42fa45aea7f483627bfde75"
+
+
+def reviewed_links(path):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
+        raise ValueError(f"{path}: unexpected Kyoto link review SHA-256")
+    decisions = {}
+    for member, number, ja, en, reason in json.loads(raw):
+        key = member, str(number)
+        if key in decisions:
+            raise ValueError(f"Duplicate Kyoto link review for {key}")
+        decisions[key] = ja, en, reason
+    return decisions
+
+
+def review_matches(rows, decisions):
+    """A decision concerns one normalized pair within a specific XML article."""
+    matches = []
+    for *_, data in rows:
+        for index, example in enumerate(data.get("exampleSentences", ())):
+            p = example.get("provenance", {})
+            if p.get("provider") != PROVIDER:
+                continue
+            key = p["article"]["member"], p["original"]["sentenceID"]
+            if key not in decisions:
+                continue
+            ja, en, reason = decisions[key]
+            texts = example["sentence"], example["translations"]["en"]
+            if tuple(hashlib.sha256(text.encode()).hexdigest() for text in texts) != (ja, en):
+                raise ValueError(f"{data['ruleID']}: Kyoto review text mismatch for {key}")
+            matches.append({"ruleID": data["ruleID"], "exampleIndex": index, "sourceID": "wikipedia-kyoto-ja",
+                            "scope": "pair", "member": key[0], "sentenceID": key[1], "hold": reason})
+    return matches
+
+
 def verify_kyoto(rows, snapshot):
     selected = list(selections(rows))
     if not selected:

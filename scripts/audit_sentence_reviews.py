@@ -102,12 +102,16 @@ def verify_release(rows, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("holds", type=Path, help="Sentence DB tools/review-holds-20261212.tsv")
+    parser.add_argument("--kyoto-reviews", type=Path, help="pinned Sentence DB kyoto_reviewed_links.json")
     parser.add_argument("--kyoto-release", type=Path, help="also check the pinned normalized Kyoto ZIP")
     args = parser.parse_args()
     try:
         holds = load_holds(args.holds)
         rows, _ = public_catalog()
         result = review_matches(rows, holds)
+        decisions = kyoto.reviewed_links(args.kyoto_reviews or args.holds.resolve().parent.parent / kyoto.REVIEW_FILE)
+        result["kyotoLinkDecisions"] = len(decisions)
+        result["holds"].extend(kyoto.review_matches(rows, decisions))
         if args.kyoto_release:
             result["verifiedKyotoPlacements"] = verify_release(rows, args.kyoto_release)
     except (OSError, ValueError, KeyError) as error:

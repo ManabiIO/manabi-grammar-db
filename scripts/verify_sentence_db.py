@@ -14,7 +14,7 @@ import vfd_examples as vfd
 import wikipedia_examples as wikipedia
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
-from kyoto_examples import credits, verify_kyoto
+import kyoto_examples
 from content import ROOT, collect_rows, example_digest, validate_source_content, validate_tatoeba_original
 
 
@@ -199,6 +199,7 @@ def main():
     parser.add_argument("--ami-build", type=Path, help="standalone uncompressed AMI Sentence DB build")
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
+    parser.add_argument("--kyoto-reviews", type=Path, help="pinned Sentence DB kyoto_reviewed_links.json")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
     parser.add_argument("--vfd-snapshot", type=Path, help="full Yahoo VFD Sentence DB snapshot")
     parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
@@ -221,7 +222,13 @@ def main():
         talpco_count = verify_talpco(rows, snapshot)
         ami_count = ami.verify(rows, args.ami_build or args.build.resolve().parent / "ami-meeting-ja")
         kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"
-        kyoto_count = verify_kyoto(rows, kyoto)
+        kyoto_count = kyoto_examples.verify_kyoto(rows, kyoto)
+        if kyoto_count:
+            decisions = kyoto_examples.reviewed_links(
+                args.kyoto_reviews or args.build.resolve().parents[2] / kyoto_examples.REVIEW_FILE)
+            withheld = kyoto_examples.review_matches(rows, decisions)
+            if withheld:
+                raise ValueError(f"Sentence DB withheld {len(withheld)} Kyoto placements: {withheld[0]}")
         vfd_count = vfd.verify(rows, args.vfd_snapshot or args.build.resolve().parent.parent / "snapshots/yahoo-vfd-ja")
         chat_count = chat.verify(rows, args.chat_build or args.build.resolve().parent / "qualified-expanded-20261023")
         releases = args.build.resolve().parent.parent / "releases"
@@ -237,7 +244,7 @@ def main():
         print(chat.credits(rows), end="")
         return
     if args.print_kyoto_credits:
-        print(credits(rows), end="")
+        print(kyoto_examples.credits(rows), end="")
         return
     if args.print_lock:
         print(example_digest(rows))
