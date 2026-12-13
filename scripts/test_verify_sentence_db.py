@@ -194,6 +194,31 @@ class VerifySentenceDBTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unreviewed"):
             local()
 
+    def test_reviewed_translation_exclusion_is_bound_to_the_complete_link_set(self):
+        pin = {"5": (self.occurrence["text_sha256"], {"9": self.linked["text_sha256"]})}
+        keys = [(SHARD, 2, "5", None)]
+
+        def local(text="B"):
+            with patch("verify_sentence_db.CATALOG_SHA256", self.pin):
+                return select(self.build, keys, ai_english=text)[0]
+
+        with patch("verify_sentence_db.TATOEBA_EXCLUSIONS", pin):
+            with self.assertRaisesRegex(ValueError, "excluded Tatoeba"):
+                self.verify()
+            with self.assertRaisesRegex(ValueError, "relabeled"):
+                local(self.linked["text"])
+            self.example.clear()
+            self.example.update(local())
+            self.assertEqual(self.verify()["originals"], 1)
+            for row, changes in [(self.linked, {"text": "different"}), (self.linked, {"native_id": "10"}),
+                                 (self.occurrence, {"translations": []}),
+                                 (self.occurrence, {"translations": [self.linked, self.linked]}),
+                                 (self.occurrence, {"text_sha256": "0" * 64})]:
+                with self.subTest(changes=changes), patch.dict(row, changes):
+                    self.write_build()
+                    with self.assertRaisesRegex(ValueError, "exclusion"):
+                        local()
+
     def test_verified_pair_reports_the_pinned_snapshot(self):
         self.assertEqual(self.verify(), {"snapshotID": SNAPSHOT_ID, "pairs": 1, "shards": 1})
         self.example.pop("translationOrigin")

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from local_translation import AI_PREFIX
 import ami_examples as ami
 import tanaka
 import realpersonachat as chat
@@ -131,6 +132,36 @@ REVIEWED_TAGS = frozenset({
 })
 
 
+# Both links for 9679009 omit the inference signaled by のことだから.
+# Require re-review if the Japanese sentence or any part of the link set changes.
+TATOEBA_EXCLUSIONS = {
+    "9679009": ("0cfbc2d35b3f4168cdc719367e0e521eafca8c5bc13e5dea92f6ee2d12da13d2", {
+        "6233986": "896f0da0f335be84afca6b42d966e87a047220baaffc4822c323ac7e4a123b82",
+        "7167891": "d4d40de73c517803744990280dada3bc8e52bdfebf49353968a8e8ab0a796e1b",
+    }),
+}
+
+
+def verify_excluded_links(occurrence, example, context):
+    review = TATOEBA_EXCLUSIONS.get(occurrence["native_id"])
+    links = occurrence["translations"]
+    if review is None:
+        if links != []:
+            raise ValueError(f"{context}: expected a Japanese occurrence without published translations")
+        return
+    japanese, english = review
+    if (occurrence["text_sha256"] != japanese or len(links) != len(english)
+            or {link["native_id"] for link in links} != english.keys()):
+        raise ValueError(f"{context}: Tatoeba exclusion needs review")
+    for link in links:
+        if (link["language"] != "en" or link["alignment"] != "direct-link"
+                or link["text_sha256"] != english[link["native_id"]]
+                or hashlib.sha256(link["text"].encode()).hexdigest() != link["text_sha256"]):
+            raise ValueError(f"{context}: Tatoeba exclusion text mismatch")
+        if example["translations"]["en"].removeprefix(AI_PREFIX).strip() == link["text"]:
+            raise ValueError(f"{context}: excluded English cannot be relabeled as AI")
+
+
 def verify_pair(document, example, snapshot_id, context):
     provenance = example["provenance"]
     locator = provenance["sentenceDB"]
@@ -144,9 +175,11 @@ def verify_pair(document, example, snapshot_id, context):
     occurrence = select_record(document["sentences"], locator["occurrenceID"], context, "occurrenceID")
     records = [document, occurrence]
     if provenance["translationRelation"] == "original-only":
-        if occurrence["translations"] != []:
-            raise ValueError(f"{context}: expected a Japanese occurrence without published translations")
+        verify_excluded_links(occurrence, example, context)
+        records.extend(occurrence["translations"])
     else:
+        if occurrence["native_id"] in TATOEBA_EXCLUSIONS:
+            raise ValueError(f"{context}: excluded Tatoeba translation")
         linked = select_record(occurrence["translations"], locator["translationID"], context, "translationID")
         if linked.get("language") != "en" or linked.get("alignment") != "direct-link":
             raise ValueError(f"{context}: cited translation must be an English direct-link on the Japanese occurrence")

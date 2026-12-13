@@ -34,6 +34,23 @@ describe('ManabiGrammarDbClient', () => {
     }
   });
 
+  it('keeps AI labels visible and publisher English out of every local translation', () => {
+    const providers = new Set();
+    for (const { data } of client.all()) {
+      for (const item of data.exampleSentences ?? []) {
+        const labeled = /^AI translation: \S/.test(item.translations?.en);
+        expect(labeled, data.ruleID).toBe(item.translationOrigin === 'ai');
+        if (!labeled) continue;
+        providers.add(item.provenance.provider);
+        expect(item).not.toHaveProperty('translationEvidence');
+        expect(item.provenance).not.toHaveProperty('translation');
+        expect(item.provenance.sentenceDB).not.toHaveProperty('translationID');
+      }
+    }
+    expect(providers.has('Tatoeba')).toBe(true);
+    expect(providers.has('NICT Kyoto')).toBe(true);
+  });
+
   it('distinguishes AI translations from the source dialogue in text and metadata', () => {
     const item = client.get('ja', '今から思えば', 1).data.exampleSentences.find(
       e => e.provenance.provider === 'RealPersonaChat'
