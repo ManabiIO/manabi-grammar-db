@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import shutil
 import json
@@ -43,7 +44,7 @@ class DatabasePublicationTests(unittest.TestCase):
             build_db.create_database(original + original)
         self.assertEqual(self.database.read_bytes(), before)
         self.assertEqual(list(self.output.glob(".grammar-*.sqlite")), [])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute("PRAGMA integrity_check").fetchone(), ("ok",))
             self.assertEqual(connection.execute("SELECT headword FROM grammar").fetchall(), [("猫",)])
 
@@ -51,7 +52,7 @@ class DatabasePublicationTests(unittest.TestCase):
         build_db.create_database([("ja", "猫", 1, {})])
         before = self.database.read_bytes()
         build_db.create_database([("ja", "犬", 1, {})])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute("SELECT headword FROM grammar").fetchall(), [("犬",)])
             self.assertEqual(connection.execute("PRAGMA journal_mode").fetchone(), ("delete",))
         backups = list((self.work / ".Trash").glob("manabi-grammar-*.sqlite"))
@@ -98,7 +99,7 @@ class DatabasePublicationTests(unittest.TestCase):
         rows = [("ja", "猫", 1, {"ruleID": "grammar.ja.cat"})]
         build_db.create_database(rows)
         before = self.database.read_bytes()
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             query = "SELECT headword FROM grammar WHERE json_extract(data, '$.ruleID') = ?"
             self.assertEqual(connection.execute(query, ("grammar.ja.cat",)).fetchall(), [("猫",)])
             plan = connection.execute("EXPLAIN QUERY PLAN " + query, ("grammar.ja.cat",)).fetchall()
@@ -115,7 +116,7 @@ class DatabasePublicationTests(unittest.TestCase):
                             "info": {"en": {"Guides": [first, second]}, "ja": {"Q&A": [second]}}}),
             ("ja", "A", 2, {"ruleID": "b", "ruleVersion": 4, "info": {"ja": {"Guides": [second]}}}),
         ])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             rows = connection.execute("""
                 SELECT variant, ruleID, ruleVersion, contentLocale, guideIndex, name, url, recommended
                 FROM grammar_guides ORDER BY variant, guideIndex
@@ -140,7 +141,7 @@ class DatabasePublicationTests(unittest.TestCase):
             row("ja", 4, "d", "ja", ["x:1.2"]),
             row("en", 5, "e", "en", ["x:1.2"]),
         ])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             pairs = connection.execute("""
                 SELECT ruleID, ruleVersion, referenceID, otherRuleID, otherRuleVersion
                 FROM grammar_shared_references ORDER BY ruleID
@@ -153,7 +154,7 @@ class DatabasePublicationTests(unittest.TestCase):
             {"sentence": "A"}, {"sentence": "B", "illustratedVariant": {"form": "B", "guideURLs": urls}},
         ]}
         build_db.create_database([("ja", "A", 2, data)])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute(
                 "SELECT ruleID, variant, exampleIndex, form, guideURLs FROM grammar_example_variants"
             ).fetchall(), [("grammar.ja.fixture", 2, 1, "B", json.dumps(urls, separators=(",", ":")))])
@@ -164,7 +165,7 @@ class DatabasePublicationTests(unittest.TestCase):
             {"sentence": "B", "translations": {"en": "C"}},
         ]}
         build_db.create_database([("ja", "A", 1, data)])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute(
                 "SELECT sentence, provider, translationOrigin FROM grammar_examples ORDER BY exampleIndex"
             ).fetchall(), [("A", "fixture", None), ("B", None, None)])
@@ -178,7 +179,7 @@ class DatabasePublicationTests(unittest.TestCase):
             "provenance": {"provider": "fixture", "license": {"id": "fixture-id", "url": "https://example.org/license"}},
         }]}
         build_db.create_database([("ja", "A", 1, data)])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute(
                 "SELECT sourceUrl, provider, licenseID, licenseURL FROM grammar_example_translations"
             ).fetchall(), [("https://example.org/credits", "fixture", "fixture-id", "https://example.org/license")])
@@ -189,7 +190,7 @@ class DatabasePublicationTests(unittest.TestCase):
             "exampleSentences": [{"sentence": "猫が来る。", "translations": {"en": "Synthetic example", "pt-BR": "Exemplo sintético"}}],
             "referenceBindings": [{"ruleVersion": 4, "readerLanguage": "zh-Hant", "references": ["wiktionary:synthetic"]}]}
         build_db.create_database([("ja", "猫", 1, data)])
-        with sqlite3.connect(self.database) as connection:
+        with closing(sqlite3.connect(self.database)) as connection:
             self.assertEqual(connection.execute("SELECT count(*) FROM grammar").fetchone(), (1,))
             rows = connection.execute("SELECT contentLocale, sections FROM grammar_explanations WHERE ruleID = ? ORDER BY contentLocale", ("grammar.ja.synthetic",)).fetchall()
             self.assertEqual({locale: json.loads(sections) for locale, sections in rows}, data["info"])
