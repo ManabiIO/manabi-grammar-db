@@ -1,7 +1,7 @@
 import unittest
 
 from build_relationship_graph import build_graph, index_graph
-from query_relationship_graph import index_references, lookup, summarize
+from query_relationship_graph import index_citation_groups, index_references, lookup, summarize
 
 
 class RelationshipGraphTests(unittest.TestCase):
@@ -104,6 +104,44 @@ class RelationshipGraphTests(unittest.TestCase):
         self.assertEqual(set(contrast["references"]), {"A", "B", "C"})
         self.assertEqual(list(contrast["positions"]), ["A/contrasting/0"])
         self.assertFalse(contrast["outgoing"]["neighbors"])
+
+    def test_citation_groups_keep_unbound_lists_and_only_confirmed_members(self):
+        self.entries[3]["relationships"] = [
+            dict(self.entries[0]["relationships"][2], position=i, targetReferenceID=ref,
+                 candidateReferenceIDs=[ref] if ref else ["C"])
+            for i, ref in enumerate(["A", "B", "B", None, "D"])
+        ]
+        graph = self.graph()
+        query = index_citation_groups(graph)
+        result = query("a")
+        group, = result["groups"]
+        self.assertEqual(group["originReferenceID"], "D")
+        self.assertEqual(group["targets"], {"A": ["D/similar/0"], "B": ["D/similar/1", "D/similar/2"]})
+        self.assertEqual(group["positions"], [f"D/similar/{i}" for i in range(5)])
+        self.assertEqual(set(result["lessons"]), {"a", "b"})
+        self.assertEqual(result["sources"]["ninjal"]["licenseID"], "CC-BY-4.0")
+        self.assertIn("C", result["references"])
+        self.assertEqual(query("a", "contrasting")["groups"], [])
+        self.assertEqual(query("c")["groups"][0]["targets"], {"C": ["A/similar/0"], "B": ["A/similar/0"]})
+        with self.assertRaisesRegex(ValueError, "Unknown lesson"):
+            query("missing")
+        graph["rules"]["b"]["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            query("a")
+
+    def test_citation_groups_do_not_merge_notes_or_count_one_shared_target_twice(self):
+        graph = self.graph()
+        link = {"originReferenceID": "D", "kind": "note-link", "notePosition": 0,
+                "targetReferenceIDs": ["C"]}
+        graph["positions"] = {"one": link, "two": dict(link, notePosition=1, targetReferenceIDs=["A"])}
+        self.assertFalse(index_citation_groups(graph)("b")["groups"])
+        graph["positions"]["two"]["notePosition"] = 0
+        group, = index_citation_groups(graph)("b")["groups"]
+        self.assertEqual(group["notePosition"], 0)
+        self.assertEqual(group["positions"], ["one", "two"])
+        link["notePosition"] = None
+        with self.assertRaisesRegex(ValueError, "scope"):
+            index_citation_groups(graph)
 
     def test_reference_lookup_includes_unbound_senses_but_not_candidate_backlinks(self):
         graph = self.graph()

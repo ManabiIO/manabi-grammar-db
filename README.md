@@ -200,6 +200,16 @@ mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json --re
 
 In JavaScript, import `indexReferenceGraph` and call `const query = indexReferenceGraph(graph)` once for each immutable graph. Then call `query('ninjal:3dc308caa55c4c2e.2', 'similar')`. Both tools return ordered arrays of position keys under `outgoing` and `incoming`, plus the corresponding `positions`, `references` and `sources`. Even an isolated reference retains its source credit. Only confirmed targets have incoming positions. A self-link appears in both directions.
 
+To find lessons cited together, use `--groups` with a lesson ID. For example, the second note in JGram’s [そのとき list](https://web.archive.org/web/20200215021230id_/http://jgram.org:80/pages/viewOne.php?tagE=at-the-time-group) cites 〜が早いか, そばから and や否や. The list has no lesson of its own.
+
+```sh
+mise exec -- python scripts/query_relationship_graph.py /path/to/with-history.json --groups grammar.ja.source.takoboto.1366 --kind note-link
+```
+
+In JavaScript, call `const groupsFor = indexCitationGroups(graph)` once and then `groupsFor(ruleID, kind)`. Each group preserves one origin and relationship kind. Individual notes, comments, captures and dictionary lines stay separate. The ordered `positions` include unresolved labels for context. The `targets` map contains only confirmed, lesson-bound references other than the origin, each with its supporting position keys. Follow their bindings into `lessons`. A list needs at least two distinct targets and two distinct lessons.
+
+Present these results as citations with their source credits and original context. A list can cover different senses, and a comment can question a comparison. For example, JGram’s evaluation list mentions まじき without identifying the sense. Group membership adds no direct relationship between the cited lessons and leaves the summary counts unchanged.
+
 Use `python scripts/query_relationship_graph.py /path/to/graph.json --summary` to count distinct directed lesson pairs and list lessons with no incoming or outgoing neighbor. Add `--kind` to limit all counts to one relationship kind. The `unresolvedPositions` count covers source labels with no confirmed destination. A resolved position can still lack a lesson neighbor when either endpoint has no binding or both refer to the same lesson. A group can reach multiple lessons from one position.
 
 Each direction groups other lessons under `neighbors` by stable ID. For example, three NINJAL forms of negative prediction lead from appearance そうだ to the same lesson. Its three position keys preserve the distinct source labels. Follow the keys into `positions` and retain the corresponding `references` and `sources` with any displayed results. The `withoutNeighbor` list keeps positions that have no other bound lesson, including unresolved comparisons and links back to the same lesson. Candidate references alone never create a neighbor.

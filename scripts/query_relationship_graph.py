@@ -87,6 +87,68 @@ def index_references(graph):
     return query
 
 
+def index_citation_groups(graph):
+    """Find lessons cited in the same source list without inferring pairwise links."""
+    if graph.get("schemaVersion") != 1:
+        raise ValueError("Expected a version 1 relationship graph")
+    rules, refs = graph["rules"], graph["references"]
+    lists = {}
+    for key, link in graph["positions"].items():
+        origin, kind = link["originReferenceID"], link["kind"]
+        scope = {"note-link": "notePosition", "comment-link": "commentPosition",
+                 "synonym": "sourceLine", "antonym": "sourceLine"}.get(kind)
+        number = link[scope] if scope else None
+        if scope and (type(number) is not int or number < 0):
+            raise ValueError(f"Invalid citation scope: {key}")
+        group = lists.setdefault((origin, kind, number), {
+            "originReferenceID": origin, "kind": kind, **({scope: number} if scope else {}),
+            "positions": [], "targets": {},
+        })
+        group["positions"].append(key)
+        for ref in dict.fromkeys(link["targetReferenceIDs"]):
+            if ref != origin and refs[ref]["bindings"]:
+                group["targets"].setdefault(ref, []).append(key)
+
+    groups = {key: [] for key in rules}
+    for group in lists.values():
+        members = {b["ruleID"] for ref in group["targets"] for b in refs[ref]["bindings"]}
+        if len(group["targets"]) >= 2 and len(members) >= 2:
+            for member in members:
+                groups[member].append(group)
+
+    def query(rule_id, kind=None):
+        if rule_id not in rules:
+            raise ValueError(f"Unknown lesson: {rule_id}")
+        selected = [g for g in groups[rule_id] if not kind or g["kind"] == kind]
+        result = {"ruleID": rule_id, "groups": selected, "lessons": {}, "sources": {},
+                  "positions": {}, "references": {}}
+
+        def lesson(key):
+            result["lessons"][key] = {field: rules[key][field] for field in
+                                      ("ruleVersion", "targetLanguage", "headword", "variant")}
+
+        lesson(rule_id)
+        for group in selected:
+            for key in group["positions"]:
+                link = graph["positions"][key]
+                result["positions"][key] = link
+                for ref in [link["originReferenceID"], *link["targetReferenceIDs"],
+                            *link.get("candidateReferenceIDs", [])]:
+                    result["references"][ref] = refs[ref]
+                    source = refs[ref]["sourceID"]
+                    result["sources"][source] = graph["sources"][source]
+                    for binding in refs[ref]["bindings"]:
+                        rule = rules[binding["ruleID"]]
+                        if binding["ruleVersion"] != rule["ruleVersion"] or ref not in rule["referenceIDs"]:
+                            raise ValueError(f"Stale relationship binding: {ref}")
+            for ref in group["targets"]:
+                for binding in refs[ref]["bindings"]:
+                    lesson(binding["ruleID"])
+        return result
+
+    return query
+
+
 def summarize(graph, kind=None):
     """Count publisher positions separately from navigable lesson pairs."""
     if graph.get("schemaVersion") != 1:
@@ -125,6 +187,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("rule_id", nargs="?", help="stable lesson ID")
     mode.add_argument("--reference", help="source reference ID, including an unbound sense or capture")
+    mode.add_argument("--groups", metavar="RULE_ID", help="find source lists citing this and other lessons")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
     parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link",
                                            "synonym", "antonym"])
@@ -133,6 +196,8 @@ def main():
         graph = json.loads(args.graph.read_bytes())
         if args.reference is not None:
             result = index_references(graph)(args.reference, args.kind)
+        elif args.groups is not None:
+            result = index_citation_groups(graph)(args.groups, args.kind)
         elif args.summary:
             result = summarize(graph, args.kind)
         else:

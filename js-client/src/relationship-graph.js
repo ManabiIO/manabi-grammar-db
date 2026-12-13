@@ -165,14 +165,66 @@ export function indexReferenceGraph(graph) {
     };
 }
 
+function lesson(graph, id) {
+    const { ruleVersion, targetLanguage, headword, variant } = requireRecord(graph.rules, id);
+    return { ruleVersion, targetLanguage, headword, variant };
+}
+
+// Index co-citations by the actual source list. A list may have no lesson
+// of its own. Its targets are not necessarily related to one another.
+export function indexCitationGroups(graph) {
+    if (graph?.schemaVersion !== 1) throw new Error('Unsupported relationship graph version');
+    const scopes = new Map([['note-link', 'notePosition'], ['comment-link', 'commentPosition'],
+        ['synonym', 'sourceLine'], ['antonym', 'sourceLine']]);
+    const lists = new Map();
+    for (const [key, link] of Object.entries(graph.positions)) {
+        const { originReferenceID, kind } = link;
+        const scope = scopes.get(kind);
+        if (scope && (!Number.isSafeInteger(link[scope]) || link[scope] < 0)) {
+            throw new Error('Invalid citation scope: ' + key);
+        }
+        const id = JSON.stringify([originReferenceID, kind, scope ? link[scope] : null]);
+        if (!lists.has(id)) lists.set(id, { originReferenceID, kind, ...(scope && { [scope]: link[scope] }),
+            positions: [], targets: new Map() });
+        const group = lists.get(id);
+        group.positions.push(key);
+        for (const ref of new Set(link.targetReferenceIDs)) {
+            if (ref === originReferenceID || !requireRecord(graph.references, ref).bindings.length) continue;
+            if (!group.targets.has(ref)) group.targets.set(ref, []);
+            group.targets.get(ref).push(key);
+        }
+    }
+    const index = new Map();
+    for (const { targets, ...list } of lists.values()) {
+        if (targets.size < 2) continue;
+        const members = new Set();
+        for (const ref of targets.keys()) {
+            for (const binding of graph.references[ref].bindings) members.add(binding.ruleID);
+        }
+        if (members.size < 2) continue;
+        const group = { ...list, targets: Object.fromEntries(targets) };
+        for (const id of members) {
+            if (!index.has(id)) index.set(id, []);
+            index.get(id).push(group);
+        }
+    }
+    return (ruleID, kind = null) => {
+        const view = graphView(graph, kind);
+        const lessons = new Map([[ruleID, lesson(graph, ruleID)]]);
+        const groups = (index.get(ruleID) ?? []).filter(g => kind === null || kind === g.kind);
+        for (const group of groups) {
+            for (const key of group.positions) view.position(key);
+            for (const ref of Object.keys(group.targets)) {
+                for (const { ruleID: id } of view.reference(ref).bindings) lessons.set(id, lesson(graph, id));
+            }
+        }
+        return { ruleID, groups, lessons: Object.fromEntries(lessons), ...view.records() };
+    };
+}
+
 export function lookupRelationshipGraph(graph, ruleID, kind = null) {
     const view = graphView(graph, kind);
     const rule = requireRecord(graph.rules, ruleID);
-
-    function lesson(id) {
-        const { ruleVersion, targetLanguage, headword, variant } = requireRecord(graph.rules, id);
-        return { ruleVersion, targetLanguage, headword, variant };
-    }
 
     function direction(name) {
         const incoming = name === 'incoming';
@@ -193,7 +245,7 @@ export function lookupRelationshipGraph(graph, ruleID, kind = null) {
                 for (const { ruleID: other } of ref.bindings) {
                     if (other === ruleID || found.has(other)) continue;
                     found.add(other);
-                    if (!neighbors.has(other)) neighbors.set(other, { ...lesson(other), positions: [] });
+                    if (!neighbors.has(other)) neighbors.set(other, { ...lesson(graph, other), positions: [] });
                     neighbors.get(other).positions.push(key);
                 }
             }
@@ -203,5 +255,5 @@ export function lookupRelationshipGraph(graph, ruleID, kind = null) {
     }
 
     const outgoing = direction('outgoing'), incoming = direction('incoming');
-    return { ruleID, lesson: lesson(ruleID), ...view.records(), outgoing, incoming };
+    return { ruleID, lesson: lesson(graph, ruleID), ...view.records(), outgoing, incoming };
 }

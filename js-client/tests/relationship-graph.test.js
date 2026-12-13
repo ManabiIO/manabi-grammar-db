@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
+import { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
 function fixture() {
     const source = {
@@ -44,6 +44,44 @@ it('keeps publisher order, repeated positions, credits and unresolved labels in 
     expect(uncertain.references['ninjal:2']).toEqual(graph.references['ninjal:2']);
     expect(Object.keys(uncertain.positions)).toEqual(['ambiguous']);
     expect(lookupRelationshipGraph(graph, 'b', 'comment-link').sources).toEqual({});
+});
+
+it('finds co-cited lessons in unbound lists without turning them into direct links', () => {
+    const graph = fixture();
+    const link = { ...graph.positions.group, originReferenceID: 'ninjal:4' };
+    graph.positions = {
+        group: link,
+        repeat: { ...link, position: 1, targetReferenceIDs: ['ninjal:2'] },
+        other: { ...link, position: 2, targetReferenceIDs: ['ninjal:1'] },
+        unresolved: { ...link, position: 3, targetReferenceIDs: [], candidateReferenceIDs: ['ninjal:3'] },
+        self: { ...link, position: 4, targetReferenceIDs: ['ninjal:4'] },
+    };
+    const query = indexCitationGroups(graph);
+    const result = query('a');
+    expect(result.groups).toEqual([{ kind: 'similar', originReferenceID: 'ninjal:4',
+        positions: Object.keys(graph.positions), targets: {
+            'ninjal:3': ['group'], 'ninjal:2': ['group', 'repeat'], 'ninjal:1': ['other'],
+        } }]);
+    expect(result.references).toEqual(graph.references);
+    expect(result.sources).toEqual(graph.sources);
+    expect(result.positions).toEqual(graph.positions);
+    expect(result.lessons.b.ruleVersion).toBe(1);
+    expect(query('b').groups).toEqual(result.groups);
+    expect(query('a', 'contrasting').groups).toEqual([]);
+    expect(() => query('missing')).toThrow(/Missing/);
+    expect(() => query('a', 'unknown')).toThrow(/Unsupported/);
+    graph.rules.b.ruleVersion++;
+    expect(() => query('a')).toThrow(/Stale/);
+});
+
+it('keeps notes apart and requires two distinct lessons as well as two targets', () => {
+    const graph = fixture();
+    expect(indexCitationGroups(graph)('b').groups).toEqual([]);
+    const link = { ...graph.positions.group, originReferenceID: 'ninjal:4', kind: 'note-link', notePosition: 1 };
+    graph.positions = { first: link, second: { ...link, notePosition: 2, targetReferenceIDs: ['ninjal:1'] } };
+    expect(indexCitationGroups(graph)('b').groups).toEqual([]);
+    delete link.notePosition;
+    expect(() => indexCitationGroups(graph)).toThrow(/scope/);
 });
 
 it('indexes unbound references, repeated positions and self-links without promoting candidates', () => {

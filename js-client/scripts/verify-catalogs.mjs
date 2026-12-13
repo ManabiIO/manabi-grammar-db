@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { indexReferenceGraph, indexSharedLessonSources, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexCitationGroups, indexReferenceGraph, indexSharedLessonSources, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
@@ -212,6 +212,34 @@ if (graph !== undefined) {
             assert.deepEqual(graph.rules[id][direction], index[direction], id + ' ' + direction);
         }
     }
+    const queryGroups = indexCitationGroups(graph);
+    const lists = new Set();
+    counts.lessonsInCitationGroups = 0;
+    for (const id of rules.keys()) {
+        const view = queryGroups(id);
+        if (view.groups.length) counts.lessonsInCitationGroups++;
+        for (const group of view.groups) {
+            lists.add(group.positions[0]);
+            const members = new Set();
+            for (const [ref, keys] of Object.entries(group.targets)) {
+                assert.notEqual(ref, group.originReferenceID);
+                for (const b of view.references[ref].bindings) {
+                    assert.equal(view.lessons[b.ruleID].ruleVersion, b.ruleVersion);
+                    members.add(b.ruleID);
+                }
+                assert.deepEqual(keys, group.positions.filter(key => view.positions[key].targetReferenceIDs.includes(ref)));
+            }
+            assert.ok(members.has(id) && members.size >= 2 && Object.keys(group.targets).length >= 2);
+            for (const key of group.positions) {
+                const p = view.positions[key];
+                for (const field of ['originReferenceID', 'kind', 'notePosition', 'commentPosition', 'sourceLine']) {
+                    assert.equal(p[field], group[field], key);
+                }
+                assert.deepEqual(view.sources[p.sourceID], graph.sources[p.sourceID]);
+            }
+        }
+    }
+    counts.citationGroups = lists.size;
     const queryReference = indexReferenceGraph(graph);
     const reached = new Set();
     counts.graphReferences = 0;
