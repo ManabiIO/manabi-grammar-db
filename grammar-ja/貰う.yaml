@@ -31,33 +31,33 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 239
-- sentence: "トロフィーをもらったのですか。"
+- sentence: 奨学金をもらいました。
   translations:
-    en: "Did you win the trophy?"
+    en: I received a scholarship.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "2121090"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/2121090
-      publishedText: "トロフィーをもらったのですか。"
-      publishedTextSHA256: 76670d4c7d5596c2d8e3a5fc647c0b0e08bcc5c5ba7c130e269633964194dbcc
+      sentenceID: '9678911'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/9678911
+      publishedText: 奨学金をもらいました。
+      publishedTextSHA256: ab8c40447f2a56363346bf7e81d5dd5ad816a5ccc81ffe98fd4828d3557e3bb0
     translation:
       language: en
-      sentenceID: "1886126"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/1886126
-      publishedText: "Did you win the trophy?"
-      publishedTextSHA256: d78ee7746c2dad16cd11ffd6e683ffdc35f39301f776fdf616d8278f2a92ad8d
+      sentenceID: '12462160'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/12462160
+      publishedText: I received a scholarship.
+      publishedTextSHA256: 9766fdf79f87e0750ea22c09ee375d0aaa67faac1d05499e3efd56a412129072
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000330.jsonl"
-      line: 104
-      occurrenceID: sent_ee10ff625a7258dc1e109574d2d7055c
-      translationID: tr_520dc76a851a22bb0a5aa1c360625cec
+      shard: jsonl/ja/tatoeba-ja/000400.jsonl
+      line: 307
+      occurrenceID: sent_5a49afd7283434684ea10e1b8b626538
+      translationID: tr_634c21008fcb3e4a42efb52058db5975

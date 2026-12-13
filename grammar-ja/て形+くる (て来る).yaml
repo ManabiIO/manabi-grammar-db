@@ -31,33 +31,33 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 249
-- sentence: "ちょっとコンビニ行ってくるね。"
+- sentence: ランチ、食べに行ってくるね。
   translations:
-    en: "I'm going to the convenience store."
+    en: I'll go eat lunch and then come back.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "3335510"
-      currentOwner: "tommy_san"
-      url: https://tatoeba.org/en/sentences/show/3335510
-      publishedText: "ちょっとコンビニ行ってくるね。"
-      publishedTextSHA256: edc470fa6bfda24e8361d9842784fd3ac0079da36f08b836b153c0d23faff922
+      sentenceID: '10117721'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10117721
+      publishedText: ランチ、食べに行ってくるね。
+      publishedTextSHA256: 8adb643ea1623008305abfaff7306c7716279a8608de67c0772a572d6658837a
     translation:
       language: en
-      sentenceID: "3363746"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/3363746
-      publishedText: "I'm going to the convenience store."
-      publishedTextSHA256: 12755b0879bf7735398f5810baf755a274202c6bba24576dd69fc4cf038c329a
+      sentenceID: '9176684'
+      currentOwner: DJ_Saidez
+      url: https://tatoeba.org/en/sentences/show/9176684
+      publishedText: I'll go eat lunch and then come back.
+      publishedTextSHA256: 9101e962f66cd7d79f9f673436087531871568a33f7a7d9aa1250c7ad1c8a5e5
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000348.jsonl"
-      line: 83
-      occurrenceID: sent_9c505b56c355ddf2f1a9c6cd37a979ff
-      translationID: tr_52da95297c3e5daffd8b3308334456e1
+      shard: jsonl/ja/tatoeba-ja/000413.jsonl
+      line: 470
+      occurrenceID: sent_810f8977b20c3fed113b8a9ac6caa86a
+      translationID: tr_af4dcfacd3766ea9e2a7fdb2f17a880b

@@ -2,33 +2,44 @@ ruleID: grammar.ja.source.takoboto.1748
 ruleVersion: 5
 examples: []
 exampleSentences:
-- sentence: "昨晩は、寒いとはいわないまでも涼しかった。"
-  translations:
-    en: "It was cool, not to say cold last night."
-  translationOrigin: source-unknown
+- sentence: 義経の政治面での無能さが指摘されるようになり、その一方景時は頼朝の武家政権の確立のために進んで憎まれ役を買った、善人とは言えないまでも優れて官僚的な人物であると評価されるようになった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02679
   provenance:
-    provider: Tatoeba
+    provider: NICT Kyoto
     original:
       language: ja
-      sentenceID: "169742"
-      currentOwner: "mookeee"
-      url: https://tatoeba.org/en/sentences/show/169742
-      publishedText: "昨晩は、寒いとはいわないまでも涼しかった。"
-      publishedTextSHA256: 97c37bc695e37942bebfa40a2d97e16e83fc814fccead7c408e0ee8fc57be700
-    translation:
-      language: en
-      sentenceID: "244744"
-      currentOwner: "sundown"
-      url: https://tatoeba.org/en/sentences/show/244744
-      publishedText: "It was cool, not to say cold last night."
-      publishedTextSHA256: 97bbc7ad558f4ae186e69f58d82ace880e601df394bd1b9c4561f0425367f1c8
+      sentenceID: '127'
+      url: https://ja.wikipedia.org/w/index.php?curid=120549
+      publishedText: 義経の政治面での無能さが指摘されるようになり、その一方景時は頼朝の武家政権の確立のために進んで憎まれ役を買った、善人とは言えないまでも優れて官僚的な人物であると評価されるようになった。
+      publishedTextSHA256: c431f34f26f559837f7129c465396cb17381de1dbaeff054ef554b0268a85d34
     translationRelation: direct
     license:
-      id: CC BY 2.0 FR
-      url: https://creativecommons.org/licenses/by/2.0/fr/
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02679.xml
+      sha256: 633509995599e774ce47cc429f7e595b17e5bc8e0d0ed33da2151afc8a2da856
+      title: 梶原景時
+      pageID: '120549'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_6636
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), てら1971(id:131768), Nnh(id:474), 0null0(id:582), 味っ子(id:17086), Andee(id:20421), Bmeg(id:118515), Ash Crow(id:26765), Nakaoka7675(id:39645), 行動で挽回するしかない(id:31799), パの字(id:34188), Sakura minami 8080(id:244567), Azusayumi7(id:21082), Goki(id:7107), 代言人(id:33675), W-SAMURAI(id:203698), Point136(id:211299), 小川尚明(id:93076), Volfgang(id:98768), YukkeBot2(id:251491), 常陸介(id:176100), (・肉・)(id:71112), M-sho-gun(id:88956), 羽奈瀬蓮(id:142574), Moltke(id:17553), 水野白楓(id:22811), Tiyoringo(id:70026), Namioni(id:246639), ちちぶ(id:184715), 小者(id:172526), YurikBot(id:18605), 海衛士(id:19229), Junger(id:10282), Kanbun(id:37114), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=120549&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), てら1971(id:131768), Nnh(id:474), 0null0(id:582), 味っ子(id:17086), Andee(id:20421), Bmeg(id:118515), Ash Crow(id:26765), Nakaoka7675(id:39645), 行動で挽回するしかない(id:31799), パの字(id:34188), Sakura minami 8080(id:244567), Azusayumi7(id:21082), Goki(id:7107), 代言人(id:33675), W-SAMURAI(id:203698), Point136(id:211299), 小川尚明(id:93076), Volfgang(id:98768), YukkeBot2(id:251491), 常陸介(id:176100), (・肉・)(id:71112), M-sho-gun(id:88956), 羽奈瀬蓮(id:142574), Moltke(id:17553), 水野白楓(id:22811), Tiyoringo(id:70026), Namioni(id:246639), ちちぶ(id:184715), 小者(id:172526), YurikBot(id:18605), 海衛士(id:19229), Junger(id:10282), Kanbun(id:37114), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
     sentenceDB:
-      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000167.jsonl"
-      line: 125
-      occurrenceID: sent_27d4b6648af48d943d50670d41f4bb3d
-      translationID: tr_911f027ee382908b52cf43360591527e
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_50b338d88db8e81efb17bf0ebffb6967
+      translationID: tr_f7cbd7a9c3de67919bbf3a54749678ff
+    translation:
+      language: en
+      sentenceID: '127'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: While Yoshitsune's uselessness in politics came to be pointed out, Kagetoki came to be recognized as someone who had volunteered a thankless role to establish Yoritomo's samurai government, and who was efficient and bureaucratic although he couldn't be described as a good person.
+      publishedTextSHA256: 8157e2e4caf29f7909a3b49c33a4ee53c5900475dfb8aa381828447ae973b4c6
+  translations:
+    en: While Yoshitsune's uselessness in politics came to be pointed out, Kagetoki came to be recognized as someone who had volunteered a thankless role to establish Yoritomo's samurai government, and who was efficient and bureaucratic although he couldn't be described as a good person.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf

@@ -32,3 +32,33 @@ exampleSentences:
       line: 498
       occurrenceID: sent_910808feb7c0812babac0d5f8a2c4129
       translationID: tr_8b26f73ca076f69593f6059460f35d62
+- sentence: トムに電話に出るように言って。
+  translations:
+    en: Tell Tom to pick up the phone.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '11490183'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/11490183
+      publishedText: トムに電話に出るように言って。
+      publishedTextSHA256: 690b031384c49719e0bdaa69dabdcddabd0ab5a228605c5de825feb992d2ba66
+    translation:
+      language: en
+      sentenceID: '1860531'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/1860531
+      publishedText: Tell Tom to pick up the phone.
+      publishedTextSHA256: d40739f4ab75608129aac16ffa06b3eb85d4e5126a0ff402748d967918f077b3
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000461.jsonl
+      line: 51
+      occurrenceID: sent_fb3ad355c3725771eb146214a38779e4
+      translationID: tr_abee763912312ccbb31aaa3510523770

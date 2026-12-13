@@ -1810,6 +1810,14 @@ Primary translator ID MS_6370 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 五代雄介(id:67888), 釣ちごちゅが(id:22605), Nnh(id:474), カテゴリ整理専用(id:146185), MIsogi(id:20599), Cprobot(id:97843), Eskimbot(id:29676), Paranoid android(id:9248), 味っ子(id:17086), 武蔵野武蔵(id:7343), Andee(id:20421), Sutou(id:32), 沢田(id:40580), Masyu(id:31065), 赤井彗星(id:18381), Frei(id:12101), Loveless(id:129239), Renjyuman(id:247014), Avxz(id:123412), FlaBot(id:30804), Klesha(id:203751), Sumaru(id:20609), M-sho-gun(id:88956), Izayohi(id:13095), 蒼海牧菜(id:78923), いろはにほへと(id:89648), Carbuncle(id:346), Stanislaus(id:1806), Huemat(id:19503), Okinawan dayo(id:234794), 小者(id:172526), Shota(id:10854), Phew(id:74086), 海衛士(id:19229), R28Bot(id:177951), Nekosuki600(id:21263), のりまき(id:53470), Junger(id:10282), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM02679
+
+梶原景時 · [Article](https://ja.wikipedia.org/w/index.php?curid=120549) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=120549&action=history)
+
+Primary translator ID KT_6636 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 釣ちごちゅが(id:22605), てら1971(id:131768), Nnh(id:474), 0null0(id:582), 味っ子(id:17086), Andee(id:20421), Bmeg(id:118515), Ash Crow(id:26765), Nakaoka7675(id:39645), 行動で挽回するしかない(id:31799), パの字(id:34188), Sakura minami 8080(id:244567), Azusayumi7(id:21082), Goki(id:7107), 代言人(id:33675), W-SAMURAI(id:203698), Point136(id:211299), 小川尚明(id:93076), Volfgang(id:98768), YukkeBot2(id:251491), 常陸介(id:176100), (・肉・)(id:71112), M-sho-gun(id:88956), 羽奈瀬蓮(id:142574), Moltke(id:17553), 水野白楓(id:22811), Tiyoringo(id:70026), Namioni(id:246639), ちちぶ(id:184715), 小者(id:172526), YurikBot(id:18605), 海衛士(id:19229), Junger(id:10282), Kanbun(id:37114), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM02712
 
 平群広成 · [Article](https://ja.wikipedia.org/w/index.php?curid=137675) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=137675&action=history)

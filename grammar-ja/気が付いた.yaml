@@ -32,3 +32,33 @@ exampleSentences:
       line: 387
       occurrenceID: sent_0a20015dc6512065ee100320298f996c
       translationID: tr_ce83079b2aafdf0aa6c50473025ead3b
+- sentence: トムは、ドアに鍵がかかっていないことに気がついた。
+  translations:
+    en: Tom realized that the door was unlocked.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '11578542'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/11578542
+      publishedText: トムは、ドアに鍵がかかっていないことに気がついた。
+      publishedTextSHA256: 91b8df8d46ab2c6073bee11aaddf4d66d0333fbe7d80615c3e5b2f9f24ee8126
+    translation:
+      language: en
+      sentenceID: '6927894'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/6927894
+      publishedText: Tom realized that the door was unlocked.
+      publishedTextSHA256: a811549b35111e300ad6aa0367520da659ec8676ffbb6e751c551633edefdb1a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000464.jsonl
+      line: 451
+      occurrenceID: sent_15194e3c23820282546564bc76f6feac
+      translationID: tr_cff1219f8ae60ec316652aa2ca24a0dc

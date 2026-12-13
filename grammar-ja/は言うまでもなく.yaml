@@ -43,33 +43,33 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_e1fdd50699348b50bd09a7d66e2ae59d
       translationID: tr_2c088ec363a49006771013925b98a47f
-- sentence: "彼は化学は言うまでもなく数学もほとんど知らない。"
+- sentence: 彼はドイツ語は言うまでもなく、英語も知らない。
   translations:
-    en: "He knows little of mathematics, still less of chemistry."
+    en: He knows no English, not to mention German.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "109468"
-      currentOwner: "small_snow"
-      url: https://tatoeba.org/en/sentences/show/109468
-      publishedText: "彼は化学は言うまでもなく数学もほとんど知らない。"
-      publishedTextSHA256: 262968023e3bdf11cbf4fe7bca2eeffebab525cb411adef8cf0eca55af24ca0a
+      sentenceID: '111748'
+      currentOwner: arnab
+      url: https://tatoeba.org/en/sentences/show/111748
+      publishedText: 彼はドイツ語は言うまでもなく、英語も知らない。
+      publishedTextSHA256: 6e78da88f592c73fc0a480d8c33e34fe8c8bb671ad45bd4064523d0d3fad569b
     translation:
       language: en
-      sentenceID: "294222"
-      currentOwner: "AlanF_US"
-      url: https://tatoeba.org/en/sentences/show/294222
-      publishedText: "He knows little of mathematics, still less of chemistry."
-      publishedTextSHA256: 9755a0e66485507bfe9de02af87b7c7c4daac3acb79dba95f76fbdce37072fca
+      sentenceID: '291930'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/291930
+      publishedText: He knows no English, not to mention German.
+      publishedTextSHA256: 1b125f7e6d4b4c43ece1f82f20a7c7e607c3d1c711ee720748d6cc45541fcc05
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000070.jsonl"
-      line: 469
-      occurrenceID: sent_b74baf948efd371fcb4616ac256f9bff
-      translationID: tr_e5ffb501887be75ad7192b81512c08da
+      shard: jsonl/ja/tatoeba-ja/000075.jsonl
+      line: 206
+      occurrenceID: sent_0c470055f9d6f098ba7a592f768bc513
+      translationID: tr_d44dc8bd3d70040447d5806841486947

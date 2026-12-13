@@ -78,33 +78,33 @@ exampleSentences:
       occurrenceID: sent_69c2f9951357d6b82fb473526e8ad9b6
       translationID: tr_abfe3029a7be046beed1934cb2f36d50
       reviewState: unreviewed
-- sentence: "甘い物を食べないようにしています。"
+- sentence: 夕飯の後は何も食べないようにしてます。
   translations:
-    en: "I allow myself no sweets."
+    en: I try not to eat anything after dinner.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "157809"
-      currentOwner: "KK_kaku_"
-      url: https://tatoeba.org/en/sentences/show/157809
-      publishedText: "甘い物を食べないようにしています。"
-      publishedTextSHA256: 565ac9cde0d95ad45fcd188892692dbf4b56a6e44ab7fa3cd33973b11b14ac63
+      sentenceID: '11029564'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/11029564
+      publishedText: 夕飯の後は何も食べないようにしてます。
+      publishedTextSHA256: 4718c634e1f79b085d90880a2dc7fe89371cc3c7677e9ea9b4f6558259c21870
     translation:
       language: en
-      sentenceID: "256722"
-      currentOwner: "Tom9358"
-      url: https://tatoeba.org/en/sentences/show/256722
-      publishedText: "I allow myself no sweets."
-      publishedTextSHA256: fcda592c3c5b47ee30da9723984940ec7ad08321db1cec9a4e3a3c803fdd3ae0
+      sentenceID: '9469329'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/9469329
+      publishedText: I try not to eat anything after dinner.
+      publishedTextSHA256: 0bd3791a03da0be53b96960fc600590e05e29486cb65d33c3229785d2c931082
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000144.jsonl"
-      line: 61
-      occurrenceID: sent_93a5b632e423a99871cee28db4817484
-      translationID: tr_943a7cb4d3c32c78c5c58fe99dc398fb
+      shard: jsonl/ja/tatoeba-ja/000448.jsonl
+      line: 5
+      occurrenceID: sent_c54e4e1ffffb1534f3f65b61c5ca72a1
+      translationID: tr_db4df195241ecf42a95b3959c32cce74

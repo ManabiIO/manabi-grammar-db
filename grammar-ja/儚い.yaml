@@ -43,33 +43,33 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_dea829b13d32921055aa5ddbbc14d878
       translationID: tr_ab07c508f908633e962cc2090894dc41
-- sentence: "人生は儚いよ、とよく人は言う。"
+- sentence: 人の命は儚い。
   translations:
-    en: "They often say that life is short."
+    en: Human life is fleeting.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "143989"
-      currentOwner: "small_snow"
-      url: https://tatoeba.org/en/sentences/show/143989
-      publishedText: "人生は儚いよ、とよく人は言う。"
-      publishedTextSHA256: 0bbf7f2b54a4889a0281eb6511ce13b71e5a7f5fe4af964a6320fdbfb0338038
+      sentenceID: '10723743'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10723743
+      publishedText: 人の命は儚い。
+      publishedTextSHA256: 89c0506cc63aeb16d1933f26fc862d5bec5c44e41b8111e179f4ef3537db7af0
     translation:
       language: en
-      sentenceID: "270576"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/270576
-      publishedText: "They often say that life is short."
-      publishedTextSHA256: 9900f26c1e6b82bc7e9dac22c175517ed76a964d35aae72dcb22cb98e81cfe14
+      sentenceID: '11823278'
+      currentOwner: Dozyjones
+      url: https://tatoeba.org/en/sentences/show/11823278
+      publishedText: Human life is fleeting.
+      publishedTextSHA256: 0695ba593ac69642bd65e721286f678b8bd1f76085876d63b28a5ccd2a0d1dec
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000117.jsonl"
-      line: 96
-      occurrenceID: sent_62f97ad37008b99b12e3d5e16b56f335
-      translationID: tr_1f057cd37451d1bca198cbfd76e84583
+      shard: jsonl/ja/tatoeba-ja/000432.jsonl
+      line: 459
+      occurrenceID: sent_6bd1783b5b733c668a27b3fe286ca458
+      translationID: tr_e4a2527c2529700a4bfb7d8b2abca09d

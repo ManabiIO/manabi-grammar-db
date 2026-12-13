@@ -73,6 +73,36 @@ exampleSentences:
       line: 256
       occurrenceID: sent_c851b92c88b3dd160d0b8ade26a460c1
       translationID: tr_898d95118eb6c09eecdaf550a316ab38
+- sentence: 動物は本能に従って行動する。
+  translations:
+    en: Animals act according to their instincts.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '971352'
+      currentOwner: thyc244
+      url: https://tatoeba.org/en/sentences/show/971352
+      publishedText: 動物は本能に従って行動する。
+      publishedTextSHA256: 94eebfabf1c73489934f2bcffb3226329f388156ae00e5b04dcea8e8748498dc
+    translation:
+      language: en
+      sentenceID: '528503'
+      currentOwner: fanty
+      url: https://tatoeba.org/en/sentences/show/528503
+      publishedText: Animals act according to their instincts.
+      publishedTextSHA256: 329ba1cc358e31215dcf971c30d1b8bd021b32d652fcdab3710f5c7756e1036f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000306.jsonl
+      line: 79
+      occurrenceID: sent_2077cf3edb9d37116dfdba3233571be9
+      translationID: tr_db8b84ec7765a28eccff72c457ef37af
 - sentence: "私は指示に従っているだけです。"
   translations:
     en: "I'm just following orders."

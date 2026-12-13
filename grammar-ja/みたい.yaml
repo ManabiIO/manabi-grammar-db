@@ -37,33 +37,33 @@ exampleSentences:
       occurrenceID: sent_68951e7d6ef28ef5d12fbb6de78125ab
       translationID: tr_95478f8f5d5eb999ee0ee24a66534cb3
       reviewState: unreviewed
-- sentence: "どうやら食べ過ぎたみたいだ。"
+- sentence: 済んだみたいだね。
   translations:
-    en: "I'm afraid I've eaten too much."
+    en: It looks like you're done.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "201130"
-      currentOwner: "KK_kaku_"
-      url: https://tatoeba.org/en/sentences/show/201130
-      publishedText: "どうやら食べ過ぎたみたいだ。"
-      publishedTextSHA256: bb254e2553af13485088b5b3d19682858f7376becf487b9c845048a0cc241409
+      sentenceID: '10153751'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10153751
+      publishedText: 済んだみたいだね。
+      publishedTextSHA256: cd4dc5cb6bcf83cd78647b9b5a6690f08b8798c4e4cbbfc81ba83530b522a058
     translation:
       language: en
-      sentenceID: "38336"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/38336
-      publishedText: "I'm afraid I've eaten too much."
-      publishedTextSHA256: dd3245f2c7a7e91f4723829458ed967e3e32757c2b23e0e1a57b0ac65dfcdc6b
+      sentenceID: '6354330'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/6354330
+      publishedText: It looks like you're done.
+      publishedTextSHA256: 4a9668b960a9564f18db403b5de8e0451bc0124c7df809bad2bf2fa640816c57
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000225.jsonl"
-      line: 87
-      occurrenceID: sent_54cde94c58adae0c3928b4240584cbbe
-      translationID: tr_110e8728005b5b16c92168f0b17b12e2
+      shard: jsonl/ja/tatoeba-ja/000415.jsonl
+      line: 268
+      occurrenceID: sent_03b553709b837039305855fa07acc3ee
+      translationID: tr_3d520d4f17c674696c1d276a80a3f496

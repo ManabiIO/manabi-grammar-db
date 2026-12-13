@@ -2,36 +2,36 @@ ruleID: grammar.ja.source.takoboto.759
 ruleVersion: 6
 examples: []
 exampleSentences:
-- sentence: "彼に待つように言って下さい。"
+- sentence: 彼に待つように言って下さい。
   translations:
-    en: "Tell him to wait."
+    en: Please tell him to wait.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "118542"
-      currentOwner: "bunbuku"
+      sentenceID: '118542'
+      currentOwner: bunbuku
       url: https://tatoeba.org/en/sentences/show/118542
-      publishedText: "彼に待つように言って下さい。"
+      publishedText: 彼に待つように言って下さい。
       publishedTextSHA256: a18273716f0281c2685ab0ec1401d459e2f0138be808c6c5743a5e92133e4256
     translation:
       language: en
-      sentenceID: "285121"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/285121
-      publishedText: "Tell him to wait."
-      publishedTextSHA256: be509f1d78316e7eed7a1ea5cbbc3ac3b489c7586902abab4ac1f086e9d53a5a
+      sentenceID: '464989'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/464989
+      publishedText: Please tell him to wait.
+      publishedTextSHA256: 27d08e70f6981f69635db27cde23a55db26746eae545fa88b9b534c6ccb6b55b
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000088.jsonl"
+      shard: jsonl/ja/tatoeba-ja/000088.jsonl
       line: 335
       occurrenceID: sent_800b73c9e6d10730ed8475a77be08926
-      translationID: tr_e551f444cdc3dd399b4987ac46e6a9c8
+      translationID: tr_d162b1d8b08a38a8b5e78a961573112a
 - sentence: "私は彼に静かにするように言った。"
   translations:
     en: "I told him to be quiet."

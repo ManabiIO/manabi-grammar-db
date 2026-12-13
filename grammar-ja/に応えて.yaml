@@ -73,3 +73,33 @@ exampleSentences:
       line: 444
       occurrenceID: sent_272152d69d29e11bd326e7e2082b7339
       translationID: tr_0393d5b95839b7e94764e71acb9e2170
+- sentence: 必ず期待に応えてみせます。
+  translations:
+    en: I'll never fail to meet your expectations.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '85475'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/85475
+      publishedText: 必ず期待に応えてみせます。
+      publishedTextSHA256: 655d4e73c823f3542399f0f169607568d879c105d910930f048bae408818bf85
+    translation:
+      language: en
+      sentenceID: '318238'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/318238
+      publishedText: I'll never fail to meet your expectations.
+      publishedTextSHA256: 7fa64186328a8480491ae5bd28e20eb96637e8cd70d62e696cff5e9782bf5774
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000023.jsonl
+      line: 356
+      occurrenceID: sent_1b22f7a0f0917ae16b26cf4b22a81d44
+      translationID: tr_2d24069224a8750245bf5d65d2d0918c

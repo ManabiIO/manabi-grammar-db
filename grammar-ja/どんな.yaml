@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.1095
 ruleVersion: 3
 examples: []
 exampleSentences:
-- sentence: "私はどんな困難にも耐えてみせる。"
+- sentence: どんな仕事でもします。
   translations:
-    en: "I'm sure I can overcome any difficulty."
+    en: I'll do any kind of work.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "159219"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/159219
-      publishedText: "私はどんな困難にも耐えてみせる。"
-      publishedTextSHA256: e4cb950e00f9461ed37ac36650c913db6e25777756e76fca05b60720edf4492e
+      sentenceID: '1143454'
+      currentOwner: seanbeeson
+      url: https://tatoeba.org/en/sentences/show/1143454
+      publishedText: どんな仕事でもします。
+      publishedTextSHA256: d54a0dd48cd2215ca5ca3cd70763a06d54e7f1353c8bd1f1f41f7273721189cc
     translation:
       language: en
-      sentenceID: "255305"
-      currentOwner: "CM"
-      url: https://tatoeba.org/en/sentences/show/255305
-      publishedText: "I'm sure I can overcome any difficulty."
-      publishedTextSHA256: 80a5f2c4eee542f43078aad7e6bdf78a600d46349ccc5168e733ee09a1256555
+      sentenceID: '1143460'
+      currentOwner: seanbeeson
+      url: https://tatoeba.org/en/sentences/show/1143460
+      publishedText: I'll do any kind of work.
+      publishedTextSHA256: 00dd18f7d1c3a09b29eb7ffd6ccafb90737482f7fb824f86161ce6ddabd15202
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000146.jsonl"
-      line: 429
-      occurrenceID: sent_f6b220b730ba4e6ab30b0a963e1a93f8
-      translationID: tr_ccce0e27436c851f0261cf12f46bb63e
+      shard: jsonl/ja/tatoeba-ja/000312.jsonl
+      line: 425
+      occurrenceID: sent_f5d19b081ea4fd39ee02d7d3a82f594b
+      translationID: tr_135da7538039cfa2651242c6b8bdd28a

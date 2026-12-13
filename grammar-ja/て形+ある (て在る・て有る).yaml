@@ -31,33 +31,33 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 111
-- sentence: "ラベルには１回２錠と書いてある。"
+- sentence: 小文字で書いてあります。
   translations:
-    en: "It says on the label to take two tablets."
+    en: It's written in lowercase.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "192564"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/192564
-      publishedText: "ラベルには１回２錠と書いてある。"
-      publishedTextSHA256: 937384c846ee46467d524a4108a388d47932ef8d08effe9a5b3b7930e1ab5f68
+      sentenceID: '10218845'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10218845
+      publishedText: 小文字で書いてあります。
+      publishedTextSHA256: 81db961f099d7507400636d19be1fccad4d188ed3f9a523d50558b504445754c
     translation:
       language: en
-      sentenceID: "29728"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/29728
-      publishedText: "It says on the label to take two tablets."
-      publishedTextSHA256: c529e32e344bf95c1302f4f7d5ad4be0909f8069982d2e4680bf8d367baef3f5
+      sentenceID: '9176752'
+      currentOwner: DJ_Saidez
+      url: https://tatoeba.org/en/sentences/show/9176752
+      publishedText: It's written in lowercase.
+      publishedTextSHA256: ead312b1aaef686470ae8ca29ba5d8533780897c895274880f0dc0b82b2d41f5
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000208.jsonl"
-      line: 227
-      occurrenceID: sent_d51682f9ebbda725485eb37906cb2d48
-      translationID: tr_5af2f66554b9d38ad4c03611bd6ec873
+      shard: jsonl/ja/tatoeba-ja/000418.jsonl
+      line: 200
+      occurrenceID: sent_3467cc2e05db4bf407aa54c86833a496
+      translationID: tr_e9093e1f0ab1a5e91c4ff23c34abb7de

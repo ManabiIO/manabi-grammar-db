@@ -32,3 +32,33 @@ exampleSentences:
       line: 488
       occurrenceID: sent_4aaeb5413891de76b23be688fe89f524
       translationID: tr_9d99c21dd99c3eb419abd15814026e58
+- sentence: 暑くて仕事どころではない。
+  translations:
+    en: It's too hot to work.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '12198229'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/12198229
+      publishedText: 暑くて仕事どころではない。
+      publishedTextSHA256: 33431df9f430a68f869ffd1f2a1f843bac10abc20aeb182f06710ebfdb2f0b26
+    translation:
+      language: en
+      sentenceID: '12198237'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/12198237
+      publishedText: It's too hot to work.
+      publishedTextSHA256: 00b29202d31ae1f79e8fe6b5e3f92f3287b69e188a3e6819554f18c734fcba80
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000478.jsonl
+      line: 40
+      occurrenceID: sent_91f10df7d4f7c5dec419e57a436a8c80
+      translationID: tr_e81e6c92c505f2e104611f819a12a37c

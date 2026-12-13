@@ -43,33 +43,33 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_e65f19f080e71fd7d79518bc949a71ff
       translationID: tr_a9ad77d78a31bf7a37fbeb40620864b4
-- sentence: "試合は晴雨を問わず行われます。"
+- sentence: それは今でも男女を問わず愛読されている本です。
   translations:
-    en: "The game will be held rain or shine."
+    en: It is, even now, a book loved by men and women alike.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "151017"
-      currentOwner: "mookeee"
-      url: https://tatoeba.org/en/sentences/show/151017
-      publishedText: "試合は晴雨を問わず行われます。"
-      publishedTextSHA256: 61edaa7805c30f19e149b6f3d91085f527389b403ef21efcf1f5af630b302537
+      sentenceID: '629091'
+      currentOwner: blay_paul
+      url: https://tatoeba.org/en/sentences/show/629091
+      publishedText: それは今でも男女を問わず愛読されている本です。
+      publishedTextSHA256: 7ff1d136d0d7cbbe2e3da71615d47c7816884c50abd3f46ece28dd458efdc7d0
     translation:
       language: en
-      sentenceID: "263539"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/263539
-      publishedText: "The game will be held rain or shine."
-      publishedTextSHA256: 6499356b0c9c127163a9f0668352895df14b0a30a2ff9dd41c1f471120a0b70f
+      sentenceID: '629093'
+      currentOwner: blay_paul
+      url: https://tatoeba.org/en/sentences/show/629093
+      publishedText: It is, even now, a book loved by men and women alike.
+      publishedTextSHA256: 137c578924f545eb1db63433a272439292eb36712b7ed4ecd53386f7296664d8
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000130.jsonl"
-      line: 435
-      occurrenceID: sent_90ca07b7dee7c1a89091666a2487e8d0
-      translationID: tr_39a159b1a75e6f6f23d58be07482deaa
+      shard: jsonl/ja/tatoeba-ja/000300.jsonl
+      line: 451
+      occurrenceID: sent_437073b0416ee9372821a75835bc5380
+      translationID: tr_c747d0627fc596c90608c2406f19d48c

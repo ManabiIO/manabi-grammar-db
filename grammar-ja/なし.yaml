@@ -2,33 +2,33 @@ ruleID: grammar.ja.source.takoboto.1203
 ruleVersion: 4
 examples: []
 exampleSentences:
-- sentence: "彼はピアノを楽譜なしで弾いた。"
+- sentence: サドルなしで乗れるの？
   translations:
-    en: "He played piano by ear."
+    en: Can you ride without a saddle?
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "111206"
-      currentOwner: "bunbuku"
-      url: https://tatoeba.org/en/sentences/show/111206
-      publishedText: "彼はピアノを楽譜なしで弾いた。"
-      publishedTextSHA256: 5bdca897fd5041818b3b608f6715d42d49c8eaa27964e237863921e055d33ad8
+      sentenceID: '11363658'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/11363658
+      publishedText: サドルなしで乗れるの？
+      publishedTextSHA256: f0637c427602e8057d54ed6a6211423317e2333063dec9577ec07986ad69ef94
     translation:
       language: en
-      sentenceID: "288050"
-      currentOwner: "CK"
-      url: https://tatoeba.org/en/sentences/show/288050
-      publishedText: "He played piano by ear."
-      publishedTextSHA256: 6d25117f3c127c39b402e6f6e34c3665f20209404c778a250f456ec46381fcec
+      sentenceID: '2985731'
+      currentOwner: sharptoothed
+      url: https://tatoeba.org/en/sentences/show/2985731
+      publishedText: Can you ride without a saddle?
+      publishedTextSHA256: b1798f3f89e872a915eecbe1c6eb95c77e1b7eec55c6abd440894cad6057aab0
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000074.jsonl"
-      line: 173
-      occurrenceID: sent_f1c66f1e41d8db43d04c2d34afa833f4
-      translationID: tr_a09d5124de6020dfabdb52f0e736bd94
+      shard: jsonl/ja/tatoeba-ja/000459.jsonl
+      line: 5
+      occurrenceID: sent_d735e3df5fb9ee2b357f3e506cbf4c61
+      translationID: tr_ca18ef3989e7abe2516391a9124571d5

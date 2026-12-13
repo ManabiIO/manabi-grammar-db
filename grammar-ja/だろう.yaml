@@ -43,33 +43,33 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_0f518f7eed1d653d6888e8fbb5c3d99f
       translationID: tr_6cc8256a623cb6a34801dfc1893cca9b
-- sentence: "暗くなる前に東京につくだろう。"
+- sentence: 彼は眠っているだろう。
   translations:
-    en: "We will reach Tokyo before dark."
+    en: He's probably sleeping.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "166095"
-      currentOwner: "KK_kaku_"
-      url: https://tatoeba.org/en/sentences/show/166095
-      publishedText: "暗くなる前に東京につくだろう。"
-      publishedTextSHA256: 8063a826b884e633105184a47721d6f5e4a94fad23ecb90efa61e70b5117efcb
+      sentenceID: '99736'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/99736
+      publishedText: 彼は眠っているだろう。
+      publishedTextSHA256: b919fbab877b94d68e9432fffd0cf43badac04f30cb97bcdf4364e2ac0e5c16d
     translation:
       language: en
-      sentenceID: "248409"
-      currentOwner: "CN"
-      url: https://tatoeba.org/en/sentences/show/248409
-      publishedText: "We will reach Tokyo before dark."
-      publishedTextSHA256: c38a0bc8bdaa2b51a0ad1180a25c075165cb064a5d0780e2f5ba88ca5cfa78e3
+      sentenceID: '1276127'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/1276127
+      publishedText: He's probably sleeping.
+      publishedTextSHA256: 1726ed82f233cbb6672fce8274663c6f80797dcc340fd642fbbb9fb52acca9a9
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000160.jsonl"
-      line: 85
-      occurrenceID: sent_cc8ceb6669c4de7ab804f4a4014649a2
-      translationID: tr_41388d3860be0e633edf6997517d4ae8
+      shard: jsonl/ja/tatoeba-ja/000051.jsonl
+      line: 381
+      occurrenceID: sent_d5b43b69f37d6cff515d90f7414b1296
+      translationID: tr_b8845db2067b29938097372231536a9d

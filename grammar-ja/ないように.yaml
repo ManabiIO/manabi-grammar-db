@@ -73,3 +73,33 @@ exampleSentences:
       line: 301
       occurrenceID: sent_9610d3b3329e75c112fa46a3adea5c03
       translationID: tr_05fac9e826940c895a8921e347342f6d
+- sentence: 風邪引かないようにね。
+  translations:
+    en: Be careful not to catch a cold.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '2993260'
+      currentOwner: tommy_san
+      url: https://tatoeba.org/en/sentences/show/2993260
+      publishedText: 風邪引かないようにね。
+      publishedTextSHA256: 92b20b2f97a2d0b73c9efa779f0bea7ee02d636920340986e14e39c90a5d7e28
+    translation:
+      language: en
+      sentenceID: '473593'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/473593
+      publishedText: Be careful not to catch a cold.
+      publishedTextSHA256: 67b36f6d55a7ccbc6ae1a4fe5e1e35a1527de7a6babe8fce89b970661b838268
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000345.jsonl
+      line: 48
+      occurrenceID: sent_219115dda30077adeca4cbcccf42dbac
+      translationID: tr_af67d940c135bff87ff97691fd20ae5e

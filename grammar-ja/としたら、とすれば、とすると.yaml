@@ -73,3 +73,33 @@ exampleSentences:
       line: 455
       occurrenceID: sent_1c55978ef693898daabf4fcd3b469a95
       translationID: tr_6c716eb9a098f01b6d8348c072715411
+- sentence: ここでライオンに出会ったとしたら、どうしますか。
+  translations:
+    en: What would you do if you met a lion here?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '224586'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/224586
+      publishedText: ここでライオンに出会ったとしたら、どうしますか。
+      publishedTextSHA256: 5fa79227c3f7aa8d6522d0340e015b23ac8b61201743a120ca65cbed57aa6c29
+    translation:
+      language: en
+      sentenceID: '61921'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/61921
+      publishedText: What would you do if you met a lion here?
+      publishedTextSHA256: 27505708820472509b6d46c78195d189fb12a086952e2f73ba988185e8695698
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000271.jsonl
+      line: 106
+      occurrenceID: sent_20d2b8b3341747b4d64144d1fe5ddc3f
+      translationID: tr_982861ea1eb0ee2fa60d77ebb8cf2be2
