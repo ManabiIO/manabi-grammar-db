@@ -31,6 +31,41 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 225
+- sentence: スクロールホイールを使いたいなら普通のバージョンが必要です。
+  translations:
+    en: If we want to use the scroll-wheels we need the regular version.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '371'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: If we want to use the scroll-wheels we need the regular version.
+      publishedTextSHA256: b610bb42d3a94f8ce9a6729f6d86c31d69b1d50aa26a287382879516a8daef13
+    translation:
+      language: ja
+      sentenceID: '371'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: スクロールホイールを使いたいなら普通のバージョンが必要です。
+      publishedTextSHA256: 08dcae5f4d6301406176a33f32126fa51157d7a6a66b4e9aae123304d5956c37
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 30
+      split: train
+      meetingID: TS3011c
+      occurrenceID: sent_2cdf95e976ebcff80a8b51bc85ef8fa3
+      translationID: tr_5bc296da6a33ef3da940ee0a98856f0d
+      reviewState: unreviewed
 - sentence: "私の立場なら、どうしますか。"
   translations:
     en: "What would you do if you were in my place?"

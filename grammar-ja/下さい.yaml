@@ -31,6 +31,41 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 101
+- sentence: 私の上司に尋ねてください。
+  translations:
+    en: Ask my boss.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '1108'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: Ask my boss.
+      publishedTextSHA256: 3ed48bc8c99b125fd03cdb51a81e90031fc98c8085c9293e754dca397276a7ff
+    translation:
+      language: ja
+      sentenceID: '1108'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 私の上司に尋ねてください。
+      publishedTextSHA256: f42185a8d8b6c1ae2808060a8d1777361dccefa3ab1dcec39768153e7b4af5a8
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 12
+      split: train
+      meetingID: IN1007
+      occurrenceID: sent_0d7ea72368b5733a40a8fc280cbc4dd1
+      translationID: tr_280387b4d16fe1b8d2167e0b2954af7a
+      reviewState: unreviewed
 - sentence: "彼によろしくお伝えください。"
   translations:
     en: "Please say hello to him for me."

@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_f312a3827607b8255d96391aae0b36e8
       translationID: tr_ffddea96800662ad7bc477cb1695edc8
+- sentence: これに関して何か問題はありますか？
+  translations:
+    en: Do you have any problems with that?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '33'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: Do you have any problems with that?
+      publishedTextSHA256: a7b28ae15709405edf5caa5d7725dffd3a65409826273b26c450c388b0ed3528
+    translation:
+      language: ja
+      sentenceID: '33'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: これに関して何か問題はありますか？
+      publishedTextSHA256: 510678ba5b85a430a3f5f672d9c031090d3106813c311d61b9ce48b4bb7671a3
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 37
+      split: test
+      meetingID: IS1008c
+      occurrenceID: sent_4bcc7d052be71b017666c8c0c9d2f59b
+      translationID: tr_078ba201d298f33f35747b177cb3f803
+      reviewState: unreviewed
 - sentence: "この件に関しては彼らに賛成できない。"
   translations:
     en: "I can't agree with them on this matter."

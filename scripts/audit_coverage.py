@@ -26,7 +26,7 @@ def coverage(rows, relationships):
         fragments += sum(":~:text=" in urlsplit(url).fragment for url in guides)
         references = sorted({ref for binding in data.get("referenceBindings", ()) for ref in binding["references"]})
         examples = data.get("exampleSentences", ())
-        human = 0
+        human = originals = 0
         for example in examples:
             provenance = example["provenance"]
             credits[provenance["provider"]] += 1
@@ -38,23 +38,25 @@ def coverage(rows, relationships):
             origin = example["translationOrigin"]
             methods[origin] += 1
             human += origin in {"human", "human-reviewed"}
+            originals += origin == "human-original"
             if origin == "ai":
                 ai_originals.add((provenance["provider"], provenance["original"]["sentenceID"]))
                 continue
             distinct_pairs.add((provenance["provider"], provenance.get("article", {}).get("member"),
-                                provenance["original"]["sentenceID"],
+                                provenance.get("sentenceDB", {}).get("meetingID"), provenance["original"]["sentenceID"],
                                 provenance["translation"]["sentenceID"]))
         points.append({
             "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "targetLanguage": language,
             "headword": headword, "variant": variant, "references": references,
             "guides": len(guides), "examples": len(examples), "humanTranslations": human,
+            "humanOriginals": originals,
             "variantExamples": sum("illustratedVariant" in e for e in examples),
             "outgoingTargets": len(targets.get(data["ruleID"], ())),
         })
     summary = {
         "points": len(points),
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
-                          for field in ("references", "guides", "examples", "humanTranslations", "outgoingTargets")},
+                          for field in ("references", "guides", "examples", "humanTranslations", "humanOriginals", "outgoingTargets")},
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
         "variantExamplePlacements": sum(p["variantExamples"] for p in points),
         "variantOnlyRules": [p["ruleID"] for p in points if p["examples"] and p["examples"] == p["variantExamples"]],
@@ -69,7 +71,7 @@ def coverage(rows, relationships):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "outgoingTargets"],
+    parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "humanOriginals", "outgoingTargets"],
                         help="include only points missing this field, with the full catalog summary")
     args = parser.parse_args()
     summary, points = coverage(*public_catalog(allow_missing_guides=True))

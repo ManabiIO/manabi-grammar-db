@@ -63,6 +63,19 @@ class ExampleTranslationAuditTests(unittest.TestCase):
         self.assertIsNone(row["externalProvenance"])
         self.assertEqual(row["originalProvenance"], item["provenance"])
 
+    def test_original_english_keeps_the_full_published_pair(self):
+        import ami_examples as ami
+        from content import ROOT, load_yaml
+        data = load_yaml((ROOT / "grammar-ja/てもいいですか.yaml").read_text())
+        item = next(e for e in data["exampleSentences"] if e["provenance"]["provider"] == ami.PROVIDER)
+        path = self.repo / "grammar-ja" / "A.yaml"
+        path.parent.mkdir()
+        path.write_text(json.dumps({"ruleID": data["ruleID"], "exampleSentences": [item]}))
+        self.commit("Original English")
+        row, = audit_example_translations(self.repo)["examples"]
+        self.assertEqual(row["translationOrigin"], "human-original")
+        self.assertEqual(row["externalProvenance"], item["provenance"])
+
     def test_reads_exact_rows_and_line_ranges_from_committed_yaml(self):
         repo = self.repo
         path = repo / "grammar-ja" / "例.v2.yaml"

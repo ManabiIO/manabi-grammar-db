@@ -180,7 +180,11 @@ def audit_example_translations(repo=ROOT, revision="HEAD"):
                 first = min(sentence_lines[0], translation_lines[0])
                 last = max(sentence_lines[1], translation_lines[1])
                 pair = (
-                    provenance if provenance and provenance.get("translation", {}).get("language") == locale
+                    provenance if provenance and (
+                        provenance.get("translation", {}).get("language") == locale
+                        or (provenance.get("translationRelation") == "english-original"
+                            and provenance["original"]["language"] == locale)
+                    )
                     else None
                 )
                 anchor = f"L{first}" if first == last else f"L{first}-L{last}"

@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_ccfc6cf5257c9e268e16efc6ead69bc1
       translationID: tr_9b8772840605034497974c3414b17bf3
+- sentence: 私達は1つだけしか選べないと思います。
+  translations:
+    en: I guess we can only choose one.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '193'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: I guess we can only choose one.
+      publishedTextSHA256: ef6d99a0c91dae93b6999730cc27276aa60d142ccf0a782d996b95040de53623
+    translation:
+      language: ja
+      sentenceID: '193'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 私達は1つだけしか選べないと思います。
+      publishedTextSHA256: 4ef64deb61ac61e4de9b5e7fd581e2f1f9d8cd27b44964bb1375839b9d4161ef
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 27
+      split: train
+      meetingID: TS3006c
+      occurrenceID: sent_56100e95549c0a1e2a6d120e3eae984c
+      translationID: tr_a2edb84c5d66bbab58223da0dc397798
+      reviewState: unreviewed
 - sentence: "私は５００円しか持っていない。"
   translations:
     en: "I've got no more than five hundred yen."

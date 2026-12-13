@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+import ami_examples as ami
 import tanaka
 import realpersonachat as chat
 import vfd_examples as vfd
@@ -195,6 +196,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path, help="local Sentence DB build directory with the pinned catalog.json")
     parser.add_argument("--tanaka-archive", type=Path, help="also compare reviewed pairs with EDRDG examples_pd.gz")
+    parser.add_argument("--ami-build", type=Path, help="standalone uncompressed AMI Sentence DB build")
     parser.add_argument("--talpco-snapshot", type=Path, default=None,
                         help="TALPCo snapshot directory (defaults to the sibling Sentence DB data tree)")
     parser.add_argument("--kyoto-snapshot", type=Path, help="full wikipedia-kyoto-ja Sentence DB snapshot")
@@ -217,6 +219,7 @@ def main():
             tanaka.verify_archive(args.tanaka_archive)
         snapshot = args.talpco_snapshot or args.build.resolve().parent.parent / "snapshots/talpco-eb474624-20261031"
         talpco_count = verify_talpco(rows, snapshot)
+        ami_count = ami.verify(rows, args.ami_build or args.build.resolve().parent / "ami-meeting-ja")
         kyoto = args.kyoto_snapshot or args.build.resolve().parent.parent / "snapshots/wikipedia-kyoto-ja"
         kyoto_count = verify_kyoto(rows, kyoto)
         vfd_count = vfd.verify(rows, args.vfd_snapshot or args.build.resolve().parent.parent / "snapshots/yahoo-vfd-ja")
@@ -243,6 +246,7 @@ def main():
     print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto pairs against the pinned NICT final translations and article credits.")
+    print(f"Verified {ami_count} AMI Japanese translations paired with their original English transcripts.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")
     print(f"Verified {result['pairs']} Tatoeba pairs and {result.get('originals', 0)} Japanese originals "
           f"across {result['shards']} shards in snapshot {result['snapshotID']}.")

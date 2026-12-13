@@ -31,6 +31,41 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 354
+- sentence: 始めたほうがいいでしょう。
+  translations:
+    en: We should get started.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '264'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: We should get started.
+      publishedTextSHA256: 474f7433ffb086566eb23680d8f50a90fade10b714b3bddd456d7f2061fc9d23
+    translation:
+      language: ja
+      sentenceID: '264'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: 始めたほうがいいでしょう。
+      publishedTextSHA256: 0523f995d98fa1b7535dfc0e25f36800caf4b5ec907b8e5c25e0f9b5bcbd73f3
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 39
+      split: test
+      meetingID: TS3006a
+      occurrenceID: sent_5732df4b70a011ac3392b62561a53fb8
+      translationID: tr_eec9f46fe5d637cc22ca58a5022c396d
+      reviewState: unreviewed
 - sentence: "９時以降に電話した方が安いですか。"
   translations:
     en: "Is it cheaper to call after 9:00?"

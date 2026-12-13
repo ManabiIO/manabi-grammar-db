@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_df2b92d04f1673ecc5aa60766536786b
       translationID: tr_a1c4d6f29c6d60263f51ad78e222cb49
+- sentence: 価格についてはあまり考えていませんでした。
+  translations:
+    en: I was not thinking too much about the price.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '195'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: I was not thinking too much about the price.
+      publishedTextSHA256: 85f15d0f129b8d1504b99ece6d423c634de007ed2e843e9dadfbefa35e1e18ce
+    translation:
+      language: ja
+      sentenceID: '195'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 価格についてはあまり考えていませんでした。
+      publishedTextSHA256: 3f181ea92b052e68aa6d7bc6946c3c5d5546f5aa2cf0d286f5d8d16ef1ed64a5
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 19
+      split: train
+      meetingID: IS1005b
+      occurrenceID: sent_711c601e93fc1c60cb4bb951d6061230
+      translationID: tr_f082537549ee620e1e9fbe304d99695f
+      reviewState: unreviewed
 - sentence: "これについてはとても不満です。"
   translations:
     en: "I'm very unhappy about this."

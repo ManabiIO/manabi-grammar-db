@@ -15,6 +15,7 @@ from select_kyoto import check_admission
 RELEASE_SHA256 = "0329b2d3ab8cee8e4b98d872fb69492b692fda8d013305feed874c3589870ebe"
 HOLDS_SHA256 = "cba0a9b5f02cd6ccf7088ea7a1adc7d99826b726ea4b03f81c5f0cbc7eae7271"
 SOURCES = {
+    "AMI Meeting Parallel Corpus": "ami-meeting-ja",
     "NICT Kyoto": "wikipedia-kyoto-ja", "Japanese Wikipedia": "wikipedia-ja",
     "Tatoeba": "tatoeba-ja", "TALPCo": "talpco-ja",
     "RealPersonaChat": "realpersonachat-ja", "Yahoo VFD": "yahoo-vfd-ja",

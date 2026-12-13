@@ -72,6 +72,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_747e6d0bea93b2e180eb055ef9e4963b
       translationID: tr_b7cf027ea083e486cec306048bfcd727
+- sentence: 私は一度も使ったことがありません。
+  translations:
+    en: I've never used one.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '299'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: I've never used one.
+      publishedTextSHA256: 52df4bb7e99eeedec71221afbde4dcec27ce28a025465fb3e9e3230bf800413d
+    translation:
+      language: ja
+      sentenceID: '299'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 私は一度も使ったことがありません。
+      publishedTextSHA256: 6a23447cb40db5b57f854147de7aa5d79e2da11aeee3b3965c236fdfe6cecf30
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 7
+      split: train
+      meetingID: ES2011b
+      occurrenceID: sent_138f6f410780e2acf5c0913931e325e6
+      translationID: tr_f28e1e4d8637439ec9f0e418cbf05050
+      reviewState: unreviewed
 - sentence: "時々寂しくなることがあるんだ。"
   translations:
     en: "I get lonely at times."

@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_c547f69931660856c02c40f93fa79ea8
       translationID: tr_91e7a713e175808271034c90e6aa49a9
+- sentence: 太陽電池は高価すぎます。
+  translations:
+    en: The solar cell is too expensive.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '509'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: The solar cell is too expensive.
+      publishedTextSHA256: 57a26eb3e4de692ef2469d75ef7989a4522b8b1cf73973fe57139ea3e751a081
+    translation:
+      language: ja
+      sentenceID: '509'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 太陽電池は高価すぎます。
+      publishedTextSHA256: 7335da45b98e71242708891cbd35eb40e20b66f44f7fd1054ee4b368211339f2
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 17
+      split: train
+      meetingID: IS1003d
+      occurrenceID: sent_3ebf7c38f5a6fceb4be024b6ebd847d5
+      translationID: tr_5d4b6ad405a02d6aeede13678c5323b8
+      reviewState: unreviewed
 - sentence: "このイスは私には低すぎる。"
   translations:
     en: "This chair is too low for me."

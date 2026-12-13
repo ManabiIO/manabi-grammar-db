@@ -2,6 +2,41 @@ ruleID: grammar.ja.source.takoboto.649
 ruleVersion: 3
 examples: []
 exampleSentences:
+- sentence: 私なら午前中いっぱいか、午後いっぱいかにします。
+  translations:
+    en: I'd make it a whole morning or a whole afternoon.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '208'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: I'd make it a whole morning or a whole afternoon.
+      publishedTextSHA256: a5e6df85140c09194dddeda21152b584967a0438dac860264b52c950b0a28ef7
+    translation:
+      language: ja
+      sentenceID: '208'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: 私なら午前中いっぱいか、午後いっぱいかにします。
+      publishedTextSHA256: 300de2c2f1970622242d84620555728189014ec83c74c6063c75e5c30dd516a8
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 34
+      split: dev
+      meetingID: EN2003a
+      occurrenceID: sent_889852cf6a7123ca77236886f2662839
+      translationID: tr_4a4936a58fb00456e673152d418589fa
+      reviewState: unreviewed
 - sentence: "これにします。"
   translations:
     en: "I'll take this one."

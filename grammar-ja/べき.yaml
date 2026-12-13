@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_987566626e8b5b3b65e52bb2439e70ea
       translationID: tr_b98af4b60661df353e6f0ddeecb36574
+- sentence: どこかに隠すべきです。
+  translations:
+    en: We should hide them somewhere.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '392'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: We should hide them somewhere.
+      publishedTextSHA256: 7b4267fb282e0f3731f010d611802511fe14f792701d61e4538a39d8c5272887
+    translation:
+      language: ja
+      sentenceID: '392'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: どこかに隠すべきです。
+      publishedTextSHA256: 269b8bb1a1e97d9379d5c088f9dfb1da496510b2dbb7f7247dd86666374748ff
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 19
+      split: train
+      meetingID: IS1005b
+      occurrenceID: sent_4c320de8582d0c26e1ef3afc3ea047a2
+      translationID: tr_cf8905a366357be50ae7b6ded92ff7f5
+      reviewState: unreviewed
 - sentence: "人を外見で判断すべきではない。"
   translations:
     en: "You shouldn't judge a person by his looks."

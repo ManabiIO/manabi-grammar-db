@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_c284dd0af936aba4007cde951d2ab9bd
       translationID: tr_e9c6972ffda2f948997b0fc0d2cb3b05
+- sentence: では少なくとも候補として、キープしておきます。
+  translations:
+    en: So I would keep it as a candidate, at least.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '292'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: So I would keep it as a candidate, at least.
+      publishedTextSHA256: 71384b5281b89653a9632099e602f85589ecab0e511f01beb90cf96585b5129d
+    translation:
+      language: ja
+      sentenceID: '292'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: では少なくとも候補として、キープしておきます。
+      publishedTextSHA256: dd2eec56ca29d6dbe1e31d22d4c643e543ed5cbbd21aa3ca8c2fa96d1e5bef7e
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 11
+      split: train
+      meetingID: IB4010
+      occurrenceID: sent_908dca8968689e510c1ec50cfb4de797
+      translationID: tr_47511e16811ed6f4d051b5c0cf349249
+      reviewState: unreviewed
 - sentence: "２本も飲めなかったから、１本はあなたに残しておきました。"
   translations:
     en: "I couldn't drink both bottles, so I left one for you."

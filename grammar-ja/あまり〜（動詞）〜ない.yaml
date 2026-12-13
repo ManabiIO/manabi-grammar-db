@@ -72,6 +72,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_034e66d409b6489845371a4df3f92e42
       translationID: tr_ac4bbafdb77607a0f99cb814b1bb2d83
+- sentence: あまり使われていない。
+  translations:
+    en: They're not used much.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '302'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: They're not used much.
+      publishedTextSHA256: c6b39d3f2414223ecf5164811c2a2c50b69fbd106d03cd7d9318c54183487de4
+    translation:
+      language: ja
+      sentenceID: '302'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: あまり使われていない。
+      publishedTextSHA256: 7aa4373e7131d59e11f7b20477ec36cefa65519fa1ebae509ab548f4039ad536
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 22
+      split: train
+      meetingID: IS1007c
+      occurrenceID: sent_57348a0592f23256e1a7d2fbd9ef572c
+      translationID: tr_36e209f242c2525e98ec1ba581c3569f
+      reviewState: unreviewed
 - sentence: "最近はあまり彼と会っていない。"
   translations:
     en: "I haven't seen much of him recently."

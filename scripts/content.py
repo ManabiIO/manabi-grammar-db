@@ -14,14 +14,17 @@ from markdown_it import MarkdownIt
 from local_translation import source_only
 from schema_contract import ROOT, row_schema
 from talpco_examples import validate_talpco
+import ami_examples as ami
 import kyoto_examples as kyoto
 import realpersonachat as chat
 import vfd_examples as vfd
 import wikipedia_examples as wikipedia
 import tanaka
 
-ORIGINAL_VALIDATORS = {chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate,
-                       wikipedia.PROVIDER: wikipedia.validate}
+PROVIDER_VALIDATORS = {
+    chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate, wikipedia.PROVIDER: wikipedia.validate,
+    kyoto.PROVIDER: kyoto.validate_kyoto, "TALPCo": validate_talpco, ami.PROVIDER: ami.validate,
+}
 
 SCHEMAS = ROOT / "schemas"
 YAML_SCHEMA = json.loads((SCHEMAS / "grammar-yaml.schema.json").read_text(encoding="utf-8"))
@@ -185,14 +188,8 @@ def validate_example_provenance(data, target_language, source):
         if provenance is None:
             continue
         prefix = f"{source}: exampleSentences[{index}].provenance"
-        if check_original := ORIGINAL_VALIDATORS.get(provenance.get("provider")):
-            check_original(example, target_language, prefix)
-            continue
-        if provenance.get("provider") == kyoto.PROVIDER:
-            kyoto.validate_kyoto(example, target_language, prefix)
-            continue
-        if provenance.get("provider") == "TALPCo":
-            validate_talpco(example, target_language, prefix)
+        if check_provider := PROVIDER_VALIDATORS.get(provenance.get("provider")):
+            check_provider(example, target_language, prefix)
             continue
         if provenance.get("translationRelation") == "original-only":
             validate_tatoeba_original(example, target_language, prefix)
@@ -472,14 +469,8 @@ def validate_source_content(rows):
                         or not variant["guideURLs"] or not set(variant["guideURLs"]) <= guides):
                     raise ValueError(f"{prefix}: expected a documented alternative form in this example and its guides")
             provenance = example.get("provenance", {})
-            if check_original := ORIGINAL_VALIDATORS.get(provenance.get("provider")):
-                check_original(example, data["targetLanguage"], prefix)
-                continue
-            if provenance.get("provider") == kyoto.PROVIDER:
-                kyoto.validate_kyoto(example, data["targetLanguage"], prefix)
-                continue
-            if provenance.get("provider") == "TALPCo":
-                validate_talpco(example, data["targetLanguage"], prefix)
+            if check_provider := PROVIDER_VALIDATORS.get(provenance.get("provider")):
+                check_provider(example, data["targetLanguage"], prefix)
                 continue
             if provenance.get("provider") != "Tatoeba" or "sentenceDB" not in provenance:
                 raise ValueError(f"{prefix}: a verified Sentence DB source is required")

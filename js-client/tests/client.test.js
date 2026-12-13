@@ -79,6 +79,19 @@ describe('ManabiGrammarDbClient', () => {
     expect(item.provenance).not.toHaveProperty('translation');
   });
 
+  it('preserves original English and the professional Japanese translation in AMI pairs', () => {
+    const { data } = client.getByRuleID('grammar.ja.temoiidesuka.permission');
+    const item = data.exampleSentences.find(e => e.translationOrigin === 'human-original');
+    expect(item.provenance).toMatchObject({
+      provider: 'AMI Meeting Parallel Corpus',
+      original: { language: 'en', publishedText: item.translations.en, sentenceID: '195' },
+      translation: { language: 'ja', publishedText: item.sentence, sentenceID: '195' },
+      translationRelation: 'english-original',
+      sentenceDB: { meetingID: 'ES2008a', split: 'dev', reviewState: 'unreviewed' },
+      license: { id: 'CC-BY-4.0' }
+    });
+  });
+
   it('returns all rows with parsed JSON', () => {
     const rows = client.all();
     expect(rows.length).toBeGreaterThan(0);

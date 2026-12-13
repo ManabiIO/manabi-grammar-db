@@ -2,6 +2,41 @@ ruleID: grammar.ja.source.takoboto.693
 ruleVersion: 5
 examples: []
 exampleSentences:
+- sentence: これをどう説明すべきか分かりません。
+  translations:
+    en: I have no idea how one would explain this.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '81'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: I have no idea how one would explain this.
+      publishedTextSHA256: 5e487eacf9f0a23864353abeea80fdbedeead003715fae746d11414f56e78952
+    translation:
+      language: ja
+      sentenceID: '81'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: これをどう説明すべきか分かりません。
+      publishedTextSHA256: e22433a360dcecaf097a953aad618304194f68a9ec621b70eb69c5c826933681
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 32
+      split: dev
+      meetingID: ES2008a
+      occurrenceID: sent_afeb1cfc5f9fa0706155d9b1794ed1f9
+      translationID: tr_84634adae337db5da9934c98cce08d43
+      reviewState: unreviewed
 - sentence: "何と答えていいかわかりません。"
   translations:
     en: "I don't know how to reply to that question."

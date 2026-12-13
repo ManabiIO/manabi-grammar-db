@@ -43,6 +43,41 @@ exampleSentences:
       snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
       occurrenceID: sent_5eb153e9d85f448f587ef5bc89d99b46
       translationID: tr_c5eb10f6219c49c2b45f497d16b0be9f
+- sentence: 次は資金について、話し合います。
+  translations:
+    en: Now we're gonna talk about financing.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '222'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: Now we're gonna talk about financing.
+      publishedTextSHA256: 39229666ca5f120c46f6cb5f44cd1f6c25492fc2ddf64134cacddc7f25ecbe83
+    translation:
+      language: ja
+      sentenceID: '222'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 次は資金について、話し合います。
+      publishedTextSHA256: e844704d42b8ff190f6027f9241b6147e2642171a55f40e33571b2f4e9b3843b
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 24
+      split: train
+      meetingID: IS1009d
+      occurrenceID: sent_4ff21942a0242e2eaab3a380ca1bc52f
+      translationID: tr_c5c39754c5fb3c9a5651bce5b867dc75
+      reviewState: unreviewed
 - sentence: "それについて議論しても無駄だ。"
   translations:
     en: "It is no use arguing about it."

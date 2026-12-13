@@ -249,6 +249,7 @@ We use existing Japanese examples from Manabi Sentence DB. Check each sentence a
 
 - [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for English. The original authorship language of the Japanese article is unknown.
+- [AMI Meeting Parallel Corpus](https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/tree/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5) supplies English speech transcripts and professional Japanese translations. The Japanese display text is `provenance.translation`. The English in `translations.en` is `provenance.original`, marked `translationOrigin: human-original`. Count these separately with `humanOriginals` in the coverage report. Keep the split, meeting ID, turn number, full credit, modification notice and [CC BY 4.0 license](https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/LICENSE.md). The README link label says ShareAlike, but the linked terms and the license file both specify CC BY 4.0. See the [corpus paper](https://aclanthology.org/2020.wmt-1.74/) and the [original transcript license](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml).
 - [Tatoeba](https://tatoeba.org/) contributors supply Japanese originals and directly linked pairs under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/). Display both linked sentence IDs, the license, any changes and each supplied current owner. For Japanese records without a current owner, display the supplied contributor attribution, Tanaka Corpus name, ID and link. Current owners can differ from original contributors. `translationOrigin: source-unknown` means the translation method is unspecified.
 - Japanese Wikipedia examples come from Sentence DB’s [Japanese Wikipedia expansion](https://github.com/ManabiIO/manabi-sentence-db/releases/tag/corpus-wikipedia-expanded-2026-11-04) and [Further Japanese Wikipedia](https://github.com/ManabiIO/manabi-sentence-db/releases/tag/corpus-wikipedia-further-2026-11-04) releases and three pinned Sentence DB research builds. Each sentence also appears verbatim in a linked revision from before 2022. Sentence DB records individual authorship and original language as unknown. Keep the article title, contributor history, both revisions, extraction notice and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license with each example. Manabi added the visibly labeled AI English translations under the same license.
 - [Yahoo VFD](docs/vfd.md) provides crowdwritten Japanese dialogue under CC BY 4.0. Only complete verbal responses pass through this selector. Manabi adds visibly labeled English AI translations.
@@ -260,9 +261,19 @@ The SQLite `grammar_examples` view includes every sentence, including untranslat
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
-  --kyoto-snapshot /path/to/kyoto-snapshot --vfd-snapshot /path/to/vfd-snapshot
+  --kyoto-snapshot /path/to/kyoto-snapshot --vfd-snapshot /path/to/vfd-snapshot --ami-build /path/to/ami-build
 mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
+
+Build AMI from the full snapshot with Sentence DB at `ebad518537ce79c6f5df6ce5162db5921a8e0a79`. Run the first two commands in that checkout. The selector runs in the grammar checkout.
+
+```sh
+sentence-db snapshot --source ami-meeting-ja --mode full --output /path/to/ami-snapshot
+sentence-db build --snapshot /path/to/ami-snapshot/manifest.json --format jsonl --shard-compression none --output /path/to/ami-build
+mise exec -- python scripts/ami_examples.py /path/to/ami-build ES2008a:195
+```
+
+The verifier checks the complete shard digest, credits and language direction before matching each meeting and turn. Sentence DB stores the Japanese occurrence as the primary record and assigns a translation ID to the English companion. The published direction runs from English to Japanese. The upstream review state remains `unreviewed`.
 
 For Wikipedia, place each release’s `additions.json` and cited ZIPs in its own directory under `../manabi-sentence-db/data/releases/`. The two releases share a snapshot and reuse archive names. Each release selection records the GitHub tag in `sentenceDB.release`.
 

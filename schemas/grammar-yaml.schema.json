@@ -83,8 +83,8 @@
             }
           },
           "translationOrigin": {
-            "enum": ["source-unknown", "human", "human-reviewed", "ai"],
-            "description": "Origin of the English translation. Source-unknown means a verbatim source pair whose translation method is unspecified."
+            "enum": ["source-unknown", "human", "human-reviewed", "human-original", "ai"],
+            "description": "Origin of the English text. Human-original identifies an English transcript translated professionally into Japanese. Source-unknown means a verbatim source pair whose translation method is unspecified."
           },
           "translationEvidence": { "$ref": "#/$defs/attributedSentence/properties/url" },
           "provenance": {
@@ -157,7 +157,7 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
-      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}, {"$ref": "#/$defs/wikipediaProvenance"}]
+      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/amiProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}, {"$ref": "#/$defs/wikipediaProvenance"}]
     },
     "wikipediaProvenance": {
       "type": "object",
@@ -383,6 +383,35 @@
           "properties": {
             "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
             "line": {"type": "integer", "minimum": 1, "maximum": 1372}
+          }
+        }
+      }
+    },
+    "amiProvenance": {
+      "type": "object",
+      "required": ["provider", "original", "translation", "translationRelation", "license", "attribution", "modifications", "sentenceDB"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"const": "AMI Meeting Parallel Corpus"},
+        "original": {"$ref": "#/$defs/corpusSentence", "properties": {"language": {"const": "en"}}},
+        "translation": {"$ref": "#/$defs/corpusSentence", "properties": {"language": {"const": "ja"}}},
+        "translationRelation": {"const": "english-original"},
+        "license": {"$ref": "#/$defs/exampleLicense"},
+        "attribution": {"type": "string", "minLength": 1},
+        "modifications": {"type": "string", "minLength": 1},
+        "sentenceDB": {
+          "type": "object",
+          "required": ["snapshotID", "shard", "line", "split", "meetingID", "occurrenceID", "translationID", "reviewState"],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "shard": {"const": "jsonl/ja/ami-meeting-ja/000000.jsonl"},
+            "line": {"type": "integer", "minimum": 1, "maximum": 40},
+            "split": {"enum": ["train", "dev", "test"]},
+            "meetingID": {"type": "string", "pattern": "^[A-Z]{2}[0-9]{4}[a-z]?$"},
+            "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"},
+            "translationID": {"type": "string", "pattern": "^tr_[a-f0-9]{32}$"},
+            "reviewState": {"const": "unreviewed"}
           }
         }
       }
