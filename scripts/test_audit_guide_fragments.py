@@ -26,6 +26,18 @@ class GuideFragmentTests(unittest.TestCase):
         self.assertEqual(list(page.check(":~:text=one%2")), ["invalid percent escape"])
         self.assertEqual(list(page.check("target%XY")), ["invalid percent escape"])
 
+    def test_exact_text_must_fit_one_block(self):
+        page = Page(b'<p>First</p>second <b>it</b>em<div>third</div>fourth')
+        self.assertEqual(list(page.check(":~:text=first%20second")), ["text crosses block boundary"])
+        self.assertEqual(list(page.check(":~:text=third%20fourth")), ["text crosses block boundary"])
+        self.assertEqual(list(page.check(":~:text=second%20item&text=third")), [])
+        self.assertEqual(list(page.check(":~:text=firstsecond")), ["missing text"])
+
+    def test_partial_english_words_are_not_jump_targets(self):
+        page = Page("<p>Learning N2の文法。</p>".encode())
+        self.assertEqual(list(page.check(":~:text=learn&text=ning&text=2")), ["partial word"] * 3)
+        self.assertEqual(list(page.check(":~:text=learning&text=N2&text=" + quote("文法"))), [])
+
     def test_repeated_ids_and_legacy_named_anchors(self):
         page = Page(b'<a name="one" id="one"></a><h2 id="two">A</h2><h2 id="two">B</h2>'
                     b'<a name="three"></a><a name="three"></a>')

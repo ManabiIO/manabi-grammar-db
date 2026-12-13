@@ -20,6 +20,14 @@ def normalize(text):
 class Page(HTMLParser):
     """Approximate document text without executing scripts or loading assets."""
 
+    # Exact text directives must stay in one block. An inline tag can split
+    # a word without adding whitespace, unlike a paragraph or table cell.
+    BLOCKS = frozenset("""
+        address article aside blockquote caption dd div dl dt fieldset figcaption
+        figure footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre
+        section table td th tr ul
+    """.split())
+
     def __init__(self, raw):
         super().__init__()
         self.anchors = Counter()
@@ -30,7 +38,8 @@ class Page(HTMLParser):
         charset = "cp932" if re.search(rb'charset\s*=\s*["\']?shift[-_]jis', raw[:4096], re.I) else "utf-8-sig"
         self.feed(raw.decode(charset))
         self.close()
-        self.text = normalize("".join(self.parts))
+        self.blocks = [normalize(s) for s in "".join(self.parts).split("\0")]
+        self.text = " ".join(filter(None, self.blocks))
 
     def handle_starttag(self, tag, attrs):
         if tag in ("head", "title", "script", "style", "template", "noscript"):
@@ -41,18 +50,22 @@ class Page(HTMLParser):
         # An old-style name and id may refer to the same anchor element.
         self.anchors.update({value for key, value in attrs
                              if value and (key == "id" or (key == "name" and tag == "a"))})
-        if tag in ("br", "p", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6"):
+        if tag in self.BLOCKS:
+            self.parts.append("\0")
+        elif tag == "br":
             self.parts.append(" ")
 
     def handle_endtag(self, tag):
         if self.skip and tag == self.skip[-1]:
             self.skip.pop()
+        elif not self.skip and tag in self.BLOCKS:
+            self.parts.append("\0")
 
     def handle_data(self, data):
         if self.skip in (["head", "title"], ["title"]):
             self.title += data
         elif not self.skip:
-            self.parts.append(data)
+            self.parts.append(data.replace("\0", "\ufffd"))
 
     def check(self, fragment):
         if re.search(r"%(?![a-fA-F0-9]{2})", fragment):
@@ -80,6 +93,15 @@ class Page(HTMLParser):
                 elif self.text.find(snippet, first + 1) >= 0:
                     # A fallback anchor does not scope a browser's text search.
                     yield "ambiguous text"
+                elif not any(snippet in block for block in self.blocks):
+                    yield "text crosses block boundary"
+                else:
+                    # Approximate English word boundaries only. Japanese
+                    # segmentation needs a browser's language-aware matching.
+                    end = first + len(snippet)
+                    if ((first and re.fullmatch("[a-z0-9]{2}", self.text[first - 1:first + 1]))
+                            or re.fullmatch("[a-z0-9]{2}", self.text[end - 1:end + 1])):
+                        yield "partial word"
 
 
 def targets(rows, *, all_guides=False):
