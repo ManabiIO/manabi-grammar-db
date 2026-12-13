@@ -1127,7 +1127,15 @@
         "にとっての"
       ],
       "entryID": 415,
-      "sourceURL": "https://takoboto.jp/bunpo/415/"
+      "sourceURL": "https://takoboto.jp/bunpo/415/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:166251823604cfa9.1",
+          "exampleID": 290,
+          "examplePosition": 0,
+          "japaneseSHA256": "52f39fd39992991915a500539080eb2c70f37543a569eb3371ab4061848385d3"
+        }
+      ]
     },
     {
       "id": "takoboto:416",
@@ -2552,7 +2560,15 @@
         "ないこともない"
       ],
       "entryID": 740,
-      "sourceURL": "https://takoboto.jp/bunpo/740/"
+      "sourceURL": "https://takoboto.jp/bunpo/740/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:9cbbe8cbc52fb58c.1",
+          "exampleID": 679,
+          "examplePosition": 0,
+          "japaneseSHA256": "76f2b29a8b11337d38acbe75f4e7166d92a26f5d65969c65dd3911f5609ce018"
+        }
+      ]
     },
     {
       "id": "takoboto:749",
@@ -2954,7 +2970,15 @@
         "というふうに"
       ],
       "entryID": 830,
-      "sourceURL": "https://takoboto.jp/bunpo/830/"
+      "sourceURL": "https://takoboto.jp/bunpo/830/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:0743543d20c444dc.1",
+          "exampleID": 960,
+          "examplePosition": 1,
+          "japaneseSHA256": "6f641f5b0fa9188c703e2e937e0f5daec6ebc8a4ef77d7bba43c72b9b7ce68b0"
+        }
+      ]
     },
     {
       "id": "takoboto:832",
@@ -6762,7 +6786,15 @@
         "つもりだった"
       ],
       "entryID": 1632,
-      "sourceURL": "https://takoboto.jp/bunpo/1632/"
+      "sourceURL": "https://takoboto.jp/bunpo/1632/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:319c106a04b73947.1",
+          "exampleID": 8509,
+          "examplePosition": 2,
+          "japaneseSHA256": "36e564e57cc24c946ea66df303e4291a244ee2db7288b9266c1c2f444b69eecd"
+        }
+      ]
     },
     {
       "id": "takoboto:1635",
@@ -6811,7 +6843,15 @@
         "ないばかりか"
       ],
       "entryID": 1638,
-      "sourceURL": "https://takoboto.jp/bunpo/1638/"
+      "sourceURL": "https://takoboto.jp/bunpo/1638/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:885c691eb52d52f2.1",
+          "exampleID": 6810,
+          "examplePosition": 1,
+          "japaneseSHA256": "7978da330c04c59af96dc44c9e5efa2d639082886762897768ad7667e5771e47"
+        }
+      ]
     },
     {
       "id": "takoboto:1639",
@@ -7163,7 +7203,15 @@
         "だからといって"
       ],
       "entryID": 1674,
-      "sourceURL": "https://takoboto.jp/bunpo/1674/"
+      "sourceURL": "https://takoboto.jp/bunpo/1674/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:9bb29cec7ebb9731.1",
+          "exampleID": 7048,
+          "examplePosition": 0,
+          "japaneseSHA256": "54d831a32a1fe408ab7691d3eee7c949a5f9f6e066abea660e855c8ff6cb812b"
+        }
+      ]
     },
     {
       "id": "takoboto:1675",
@@ -7847,7 +7895,15 @@
         "ただ〜のみならず"
       ],
       "entryID": 1747,
-      "sourceURL": "https://takoboto.jp/bunpo/1747/"
+      "sourceURL": "https://takoboto.jp/bunpo/1747/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:6a0b0610737bf0ff.1",
+          "exampleID": 7925,
+          "examplePosition": 0,
+          "japaneseSHA256": "2d21571e81f2b44aa37864c341ef2d89b4a68370cdc7e0c3a7c429440a1e55f5"
+        }
+      ]
     },
     {
       "id": "takoboto:1748",
@@ -8213,7 +8269,15 @@
         "であろうが"
       ],
       "entryID": 1781,
-      "sourceURL": "https://takoboto.jp/bunpo/1781/"
+      "sourceURL": "https://takoboto.jp/bunpo/1781/",
+      "senseEvidence": [
+        {
+          "senseReferenceID": "ninjal:be7ff84509ba4a4a.1",
+          "exampleID": 8643,
+          "examplePosition": 0,
+          "japaneseSHA256": "8c71749ae12b30ff8408a52ce2aa3186976397947a3596dd82b58b483f408c28"
+        }
+      ]
     },
     {
       "id": "takoboto:1783",
@@ -22759,6 +22823,28 @@
       "memberSHA256": "5b8e596d7f7c2990d93cd2040061236d66888601b810f28c7b21d4868807fccf",
       "sense": 2,
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:9cbbe8cbc52fb58c.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ことはない",
+      "member": "〜ことはない（非実現）.xml",
+      "memberSHA256": "9cbbe8cbc52fb58cffe399fd26372705b0db20463b1953c03c6607891c9ebd49",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "ninjal:0743543d20c444dc.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜ふうだ",
+      "member": "〜ふうだ.xml",
+      "memberSHA256": "0743543d20c444dc3e1e62e3adc1b1686b128605da5f1c76ab6801d6c0f24a1e",
+      "sense": 1,
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -23553,7 +23639,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:415"
+        "takoboto:415",
+        "ninjal:166251823604cfa9.1"
       ]
     },
     {
@@ -24620,7 +24707,8 @@
       "ruleVersion": 6,
       "readerLanguage": "en",
       "references": [
-        "takoboto:740"
+        "takoboto:740",
+        "ninjal:9cbbe8cbc52fb58c.1"
       ]
     },
     {
@@ -24945,7 +25033,8 @@
       "ruleVersion": 8,
       "readerLanguage": "en",
       "references": [
-        "takoboto:830"
+        "takoboto:830",
+        "ninjal:0743543d20c444dc.1"
       ]
     },
     {
@@ -27747,7 +27836,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1632"
+        "takoboto:1632",
+        "ninjal:319c106a04b73947.1"
       ]
     },
     {
@@ -27782,7 +27872,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1638"
+        "takoboto:1638",
+        "ninjal:885c691eb52d52f2.1"
       ]
     },
     {
@@ -28023,7 +28114,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1674"
+        "takoboto:1674",
+        "ninjal:9bb29cec7ebb9731.1"
       ]
     },
     {
@@ -28531,7 +28623,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1747"
+        "takoboto:1747",
+        "ninjal:6a0b0610737bf0ff.1"
       ]
     },
     {
@@ -28810,7 +28903,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1781"
+        "takoboto:1781",
+        "ninjal:be7ff84509ba4a4a.1"
       ]
     },
     {
