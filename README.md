@@ -27,6 +27,8 @@ The audit groups links by page and stores each HTML snapshot under the SHA-256 o
 
 Add `--all-guides` to include links without fragments. This mode also checks for an HTML title, document text and common error pages. It checks bare Japanese Language Stack Exchange answer links in batches using the official API. The cache key for each JSON response is the SHA-256 of the full API request URL. A changed batch needs a new snapshot. Offline success describes the saved responses. Review the lesson sense separately and refresh the snapshots to check for changes on the live site.
 
+Some lessons link directly to research papers in the National Institute for Japanese Language and Linguistics workshop archive. For example, [趙 海城 compares を通じて and を通して](https://www2.ninjal.ac.jp/past-events/2009_2021/event/specialists/project-meeting/files/JCLWorkshop_no5_papers/JCLWorkshop_No5_37.pdf). These links are marked PDF. Keep the papers out of the distribution. The `--all-guides` audit compares each complete PDF with its reviewed SHA-256 in `references/guide-pdfs.json`. If a file changes, inspect its title, authors and coverage before updating the pin.
+
 ## Building licensed explanations
 
 ### All current lessons in one build

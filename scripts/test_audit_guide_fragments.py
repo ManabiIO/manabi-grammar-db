@@ -68,13 +68,33 @@ class GuideFragmentTests(unittest.TestCase):
         with patch("audit_guide_fragments.snapshot") as read:
             read.return_value = b'<head><title>Lesson</title></head><p id="here">content</p>'
             self.assertEqual(audit(pages, [], all_guides=True),
-                             dict(pages=1, targets=2, htmlPages=1, answerLinks=0, issues=[]))
+                             dict(pages=1, targets=2, htmlPages=1, pdfDocuments=0, answerLinks=0, issues=[]))
             read.assert_called_once()
             for doc in (b'<title>404 - error</title><p>text</p>', b'<title>No body</title>', b'<p>No title</p>',
                         b'<script>"<title>not a title</title>"</script><p>content</p>',
                         b'<title>Just a moment...</title><p>captcha</p>'):
                 read.return_value = doc
                 self.assertEqual(audit(pages, [], all_guides=True)["issues"][0]["rules"], ["rule"])
+
+    def test_pdf_requires_reviewed_bytes_and_a_whole_document_link(self):
+        import json
+        url = "https://example.org/article.pdf"
+        pages = {url: {"": {"second", "first"}}}
+        pdf = b"%PDF-1.6\nreviewed article"
+        with patch("audit_guide_fragments.PDF_PINS") as pins, patch("audit_guide_fragments.snapshot") as read:
+            pins.read_text.return_value = json.dumps({url: sha256(pdf).hexdigest()})
+            read.return_value = pdf
+            self.assertEqual(audit(pages, [], all_guides=True),
+                             dict(pages=1, targets=1, htmlPages=0, pdfDocuments=1, answerLinks=0, issues=[]))
+            for invalid in (pdf + b"changed", b"<title>Archive</title><p>Home</p>"):
+                read.return_value = invalid
+                issue, = audit(pages, [], all_guides=True)["issues"]
+                self.assertEqual(issue["rules"], ["first", "second"])
+                self.assertIn("PDF guide pin", issue["error"])
+            read.return_value = pdf
+            self.assertIn("without fragments", audit({url: {"here": {"first"}}}, [])["issues"][0]["error"])
+            pins.read_text.return_value = "{}"
+            self.assertIn("PDF guide pin", audit(pages, [], all_guides=True)["issues"][0]["error"])
 
     def test_checks_answer_ids_together_and_reports_only_missing_answers(self):
         base = "https://japanese.stackexchange.com/a/"

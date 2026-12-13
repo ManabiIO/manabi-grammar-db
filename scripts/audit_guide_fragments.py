@@ -1,4 +1,4 @@
-"""Check guide anchors and text directives against local publisher HTML snapshots."""
+"""Check external guide destinations against private publisher snapshots."""
 import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
@@ -137,6 +137,7 @@ def snapshot(url, caches, fetch):
 
 
 ANSWER = re.compile(r"https://japanese\.stackexchange\.com/a/([1-9][0-9]*)")
+PDF_PINS = Path(__file__).resolve().parents[1] / "references/guide-pdfs.json"
 
 
 def audit_answers(answers, caches, fetch):
@@ -177,6 +178,8 @@ def audit_answers(answers, caches, fetch):
 def audit(pages, caches, fetch=None, *, all_guides=False):
     issues = []
     answers = {}
+    pdfs = {url for url in pages if urlsplit(url).path.lower().endswith(".pdf")}
+    pins = json.loads(PDF_PINS.read_text(encoding="utf-8")) if pdfs else {}
     for url, fragments in sorted(pages.items()):
         # Only bare answer permalinks can use the API. Any fragment still
         # requires the destination HTML, including on a Stack Exchange page.
@@ -185,6 +188,12 @@ def audit(pages, caches, fetch=None, *, all_guides=False):
             continue
         try:
             raw = snapshot(url, caches, fetch)
+            if url in pdfs:
+                if set(fragments) != {""}:
+                    raise ValueError("expected a whole PDF guide without fragments")
+                if not raw.startswith(b"%PDF-") or sha256(raw).hexdigest() != pins.get(url):
+                    raise ValueError("missing or mismatched PDF guide pin")
+                continue
             page = Page(raw)
             if all_guides:
                 title = normalize(page.title)
@@ -205,13 +214,14 @@ def audit(pages, caches, fetch=None, *, all_guides=False):
     issues.extend(audit_answers(answers, caches, fetch))
     report = {"pages": len(pages), "targets": sum(map(len, pages.values())), "issues": issues}
     if all_guides:
-        report.update(htmlPages=len(pages) - len(answers), answerLinks=len(answers))
+        report.update(htmlPages=len(pages) - len(answers) - len(pdfs), pdfDocuments=len(pdfs),
+                      answerLinks=len(answers))
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cache", type=Path, nargs="*", help="existing HTML snapshot directories")
+    parser.add_argument("cache", type=Path, nargs="*", help="existing snapshot directories")
     parser.add_argument("--fetch-missing", type=Path, help="download missing pages with curl into a new directory")
     parser.add_argument("--all-guides", action="store_true",
                         help="also check whole pages and direct Japanese Stack Exchange answer IDs")
