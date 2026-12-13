@@ -35,6 +35,7 @@ def render_japanese(line):
     link = rf"\[\[({term})(?:\|({term}))?\]\]"
     line = re.sub(r"'''([ぁ-ゖ]+)'''", r"\1", line)
     line = re.sub(r"\{\{ふりがな\|([一-龯]+)\|([ぁ-ゖ]+)\}\}", r"\1（\2）", line)
+    line = re.sub(r"'{3}(\[\[[ぁ-ゖ]+\]\])'{3}", r"\1", line)
     text = re.sub(link, lambda m: m[2] or m[1], line.strip())
     if not re.search(term, text) or re.search(r"[\[\]{}|<>=&#':\x00-\x1f\u200b]", text):
         raise ValueError("Unsupported Japanese Wiktionary markup")
@@ -90,6 +91,8 @@ def render_definition(line):
         r"\|pos=([A-Za-z ]+)''(-[a-z]+)'' ([a-z]+)\}\}",
         r"\1 (\2, literally “\3”, \4\5 \6)", line,
     )
+    line = line.replace("{{lb|ja|used after an adjective in the <i>te</i>-form}} ",
+                        "{{lb|ja|used after an adjective in the te-form}} ", 1)
     if re.search(r"[<>]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
     # Accept only section links with explicit display text. A target
@@ -141,6 +144,7 @@ def render_definition(line):
         labels = label[1].replace("|_|", " ").split("|")
         supported = {
             "informal", "familiar", "men's speech", "colloquial", "idiom", "idiomatic", "time",
+            "archaic", "used after an adjective in the te-form",
             "formal", "literary", "interrogative", "emphatic", "conjunctive", "after a phrase",
             "with transitive verb", "with intransitive verb", "women's speech", "dated",
             "temporal", "spatial", "negative polarity", "used with negative verbs",

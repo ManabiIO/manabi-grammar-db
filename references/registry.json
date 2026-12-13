@@ -23890,6 +23890,233 @@
       "memberSHA256": "0743543d20c444dc3e1e62e3adc1b1686b128605da5f1c76ab6801d6c0f24a1e",
       "sense": 1,
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jawiktionary:23384.22",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "こと",
+      "aliases": [],
+      "pageID": 23384,
+      "pageTitle": "こと",
+      "revision": 1631731,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "a90a2cdf6ff1cee8c66cb48161e22adac846dbd70429b822dd2c886dc17eaecb",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "名詞・事"
+        ],
+        "definitionPath": [
+          22
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:23384.23",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "こと",
+      "aliases": [],
+      "pageID": 23384,
+      "pageTitle": "こと",
+      "revision": 1631731,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "a90a2cdf6ff1cee8c66cb48161e22adac846dbd70429b822dd2c886dc17eaecb",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "名詞・事"
+        ],
+        "definitionPath": [
+          23
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:109431.1",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "なくては",
+      "aliases": [],
+      "pageID": 109431,
+      "pageTitle": "なくては",
+      "revision": 1243521,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "ff19060ed5c64d674c9faa907a33266cc1e246f43be19e895ace0f2e336138ae",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:32535.1",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "旨",
+      "aliases": [],
+      "pageID": 32535,
+      "pageTitle": "旨",
+      "revision": 1408477,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "5be2af4e3989360a5e150c1e1e70590478668809e21435b0c2932e53b1909502",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "名詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-maji-negative-surmise",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "まじ",
+      "aliases": [],
+      "pageID": 3826127,
+      "pageTitle": "まじ",
+      "revision": 92286234,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "d09ae378c2080a6147b3db80b6cc0bf84d5cfd3eb06f2ee37e529dffd6bafd56",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 3",
+          "Verb"
+        ],
+        "definitionPath": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-kanawanai-unbearable",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "敵わない",
+      "aliases": [],
+      "pageID": 6867345,
+      "pageTitle": "敵わない",
+      "revision": 50240770,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "5acd6a59c7fb74bc209730a020a20d06b900c8b803afdbd11b9bf243847437d5",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-motte-means",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "以て",
+      "aliases": [],
+      "pageID": 1065840,
+      "pageTitle": "以て",
+      "revision": 64920648,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "2e2e769b5ddf75a2473b58651dde0319f55af093c054f6cf6128719e6dcdb3b8",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jlse:59589.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 59589,
+      "revisionNumber": 1,
+      "revisionGUID": "54F6811D-EC5D-483A-848A-842FEBE6D68B",
+      "authorID": 7320,
+      "author": "Yuuichi",
+      "bodySHA256": "96f45bafff9f3df41ef6a49de96c6dd156f6d011e815c4da8b89844ee8a966e2",
+      "selector": {
+        "skip": [],
+        "take": [
+          "p",
+          "p"
+        ]
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:61964.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 61964,
+      "revisionNumber": 1,
+      "revisionGUID": "58C0A822-DCDE-4BAA-9E30-A7D1D5FA0F28",
+      "authorID": 4092,
+      "author": "user4092",
+      "bodySHA256": "c45183553434b1eb3ad08c35cf632371676b0a968b7bc9684b17ca44081b6139",
+      "selector": {
+        "skip": [
+          "p",
+          "p"
+        ],
+        "take": [
+          "p"
+        ]
+      },
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:70266.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 70266,
+      "revisionNumber": 3,
+      "revisionGUID": "C7D3A3A0-0E5D-4AB6-ACF1-250B156FCCF9",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "e24d0d0cb921aaf8831b2e3ea5d189194b562c395246a2fa9c4a7d538cda0121",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "jlse:96376.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 96376,
+      "revisionNumber": 1,
+      "revisionGUID": "04D038A3-7099-4C6F-A4A0-2C0ECDD4F2BE",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "0eca4b3c577d8ca097e33ea796bf0a185bb2d552216b957a39130c6d719b5a91",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-12"
     }
   ],
   "bindings": [
@@ -24293,7 +24520,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:244"
+        "takoboto:244",
+        "jawiktionary:23384.22"
       ]
     },
     {
@@ -25069,7 +25297,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:544",
-        "wiktionary:ja-wakedewanai"
+        "wiktionary:ja-wakedewanai",
+        "jlse:96376.1"
       ]
     },
     {
@@ -25750,7 +25979,8 @@
       "references": [
         "takoboto:737",
         "wiktionary:ja-no-sentence-ending",
-        "ninjal:fec46aeb587ab46e.1"
+        "ninjal:fec46aeb587ab46e.1",
+        "jlse:70266.3"
       ]
     },
     {
@@ -26428,7 +26658,8 @@
       "references": [
         "takoboto:965",
         "wiktionary:ja-dakeatte",
-        "jawiktionary:165566.2.6.1"
+        "jawiktionary:165566.2.6.1",
+        "jlse:59589.1"
       ]
     },
     {
@@ -26438,7 +26669,8 @@
       "references": [
         "takoboto:966",
         "ninjal:0f0413d49ddf62ca.1",
-        "jawiktionary:165566.2.6.1"
+        "jawiktionary:165566.2.6.1",
+        "jlse:59589.1"
       ]
     },
     {
@@ -26843,7 +27075,8 @@
         "takoboto:1170",
         "ninjal:a637fa36b8f355a3.1",
         "ninjal:465cba22fdf79ff4.1",
-        "wiktionary:ja-garu"
+        "wiktionary:ja-garu",
+        "jlse:61964.1"
       ]
     },
     {
@@ -27688,7 +27921,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1345",
-        "jawiktionary:49165.1"
+        "jawiktionary:49165.1",
+        "wiktionary:ja-maji-negative-surmise"
       ]
     },
     {
@@ -27972,7 +28206,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1484"
+        "takoboto:1484",
+        "jawiktionary:109431.1"
       ]
     },
     {
@@ -28359,7 +28594,8 @@
       "ruleVersion": 9,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1540"
+        "takoboto:1540",
+        "wiktionary:ja-kigasuru"
       ]
     },
     {
@@ -28783,7 +29019,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1610"
+        "takoboto:1610",
+        "jawiktionary:23384.23"
       ]
     },
     {
@@ -29177,7 +29414,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1669"
+        "takoboto:1669",
+        "jawiktionary:32535.1"
       ]
     },
     {
@@ -29809,7 +30047,8 @@
       "ruleVersion": 4,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1757"
+        "takoboto:1757",
+        "wiktionary:ja-motte-means"
       ]
     },
     {
@@ -29866,7 +30105,8 @@
       "ruleVersion": 5,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1763"
+        "takoboto:1763",
+        "wiktionary:ja-kanawanai-unbearable"
       ]
     },
     {
@@ -30065,7 +30305,8 @@
       "ruleVersion": 3,
       "readerLanguage": "en",
       "references": [
-        "takoboto:1792"
+        "takoboto:1792",
+        "jawiktionary:23384.23"
       ]
     },
     {

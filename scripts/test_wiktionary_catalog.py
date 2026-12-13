@@ -56,6 +56,10 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.assertEqual(select_definition(padded, selector, "ja"), "ことば、字。")
         with self.assertRaisesRegex(ValueError, "exactly one"):
             select_definition(body + "\n" + padded, selector, "ja")
+        linked = body.replace("[[語|ことば]]、[[字]]。", "'''[[だ]]'''")
+        self.assertEqual(select_definition(linked, selector, "ja"), "だ")
+        with self.assertRaises(ValueError):
+            select_definition(linked.replace("[[だ]]", "[[w:だ]]"), selector, "ja")
         classical = {**selector, "sectionPath": ["古典日本語", "助詞"]}
         self.assertEqual(select_definition(body, classical, "ja"), "古語")
         marked = body.replace("[[語|ことば]]、[[字]]。", "'''あ'''{{ふりがな|字|じ}}")
@@ -112,6 +116,9 @@ class WiktionaryCatalogTests(unittest.TestCase):
 
     def test_plain_glosses_keep_register_qualifiers_and_link_labels(self):
         for line, expected in [
+            ("{{lb|ja|archaic}} {{n-g|term}}", "(archaic) Term."),
+            ("{{lb|ja|used after an adjective in the <i>te</i>-form}} [[term]]",
+             "(used after an adjective in the te-form) Term."),
             ("{{lb|ja|informal}} if one [[do]]esn't...", "(informal) If one doesn't..."),
             ("{{lb|ja|familiar|men's speech}} {{n-g|a [[word]]}} {{defdate|from 1908}}",
              "(familiar, men's speech) A word (from 1908)."),
@@ -148,6 +155,8 @@ class WiktionaryCatalogTests(unittest.TestCase):
                 self.assertEqual(select_definition(body, self.selector), expected)
 
     def test_unsupported_inline_syntax_is_not_silently_discarded(self):
+        with self.assertRaises(ValueError):
+            select_definition(self.body.replace("{{ng|[[token|label]]}}", "{{lb|ja|<i>archaic</i>}} word"), self.selector)
         for line in ("{{lb|en|informal}} word", "{{lb|ja|sort=x}} word", "{{lb|ja|unknown}} word",
                      "{{label|ja|formal|sort=x}} word", "{{lb|ja|sort=かな}} word",
                      "{{lb|ja|formal|sort=かな|unknown}} word", "{{m|ja|です|tr=desu|extra}}",
