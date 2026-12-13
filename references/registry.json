@@ -24117,6 +24117,210 @@
       "bodySHA256": "0eca4b3c577d8ca097e33ea796bf0a185bb2d552216b957a39130c6d719b5a91",
       "selector": "firstParagraph",
       "reviewedAt": "2026-12-12"
+    },
+    {
+      "id": "wiktionary:ja-ga-but",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "が",
+      "aliases": [],
+      "pageID": 44815,
+      "pageTitle": "が",
+      "revision": 92914082,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "9dfed4b5ce4756fe646a18b9a35b61232d591c47b8468f0fd97144fd49db9e32",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Particle"
+        ],
+        "definitionPath": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-ga-however",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "が",
+      "aliases": [],
+      "pageID": 44815,
+      "pageTitle": "が",
+      "revision": 92914082,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "9dfed4b5ce4756fe646a18b9a35b61232d591c47b8468f0fd97144fd49db9e32",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-keredomo-however",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "けれども",
+      "aliases": [],
+      "pageID": 2093373,
+      "pageTitle": "けれども",
+      "revision": 93379827,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "e8708d7783f4ea41bedee2c03507593ace519e51ea5cfd208d735349e950fad3",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-tara-if",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "たら",
+      "aliases": [],
+      "pageID": 479233,
+      "pageTitle": "たら",
+      "revision": 92275250,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "ca438526cab66d7965dff5aeabf4946bef92834dfc19b20a5af936ac5a5920ef",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-hodo-extent",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ほど",
+      "aliases": [],
+      "pageID": 258624,
+      "pageTitle": "ほど",
+      "revision": 86819565,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "9831f0a368ed2f690a164c4a17eaf9cad56f0b5722e52abd38abc0f2ea2e9e4d",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-bakari-limit",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ばかり",
+      "aliases": [],
+      "pageID": 254485,
+      "pageTitle": "ばかり",
+      "revision": 92159784,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "1d75844c4f6698c089247ade4a7122b6b131506c008d199d6eea10a46acb6fc1",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-shika-only",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "しか",
+      "aliases": [],
+      "pageID": 236545,
+      "pageTitle": "しか",
+      "revision": 96178724,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "dbd7772aaff35252a2f1453891a0105654a84fba3710c94c0fbfd62a399d0edf",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-node-reason",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "ので",
+      "aliases": [],
+      "pageID": 1959435,
+      "pageTitle": "ので",
+      "revision": 95805428,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "f918baf72cc139c5b0b9c5910e1a1b74a28b68ac0fcf064722f969019aa05d5f",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-naa-alternative",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "title": "なあ",
+      "aliases": [],
+      "pageID": 7200153,
+      "pageTitle": "なあ",
+      "revision": 85518520,
+      "reviewedAt": "2026-12-12",
+      "wikitextSHA256": "5948b614619a8e20507dca4737cf7ccc9cf8e2a4b6c06567945d363567388273",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
     }
   ],
   "bindings": [
@@ -25633,7 +25837,8 @@
       "references": [
         "takoboto:652",
         "wiktionary:ja-naa-reflection",
-        "wiktionary:ja-na-emphasis"
+        "wiktionary:ja-na-emphasis",
+        "wiktionary:ja-naa-alternative"
       ]
     },
     {
@@ -25901,7 +26106,8 @@
       "references": [
         "takoboto:724",
         "wiktionary:ja-keredomo-contrast",
-        "jawiktionary:166426.1"
+        "jawiktionary:166426.1",
+        "wiktionary:ja-keredomo-however"
       ]
     },
     {
@@ -25911,7 +26117,9 @@
       "references": [
         "takoboto:725",
         "ninjal:09578624550af2ce.1",
-        "ninjal:09578624550af2ce.2"
+        "ninjal:09578624550af2ce.2",
+        "wiktionary:ja-ga-but",
+        "wiktionary:ja-ga-however"
       ]
     },
     {
@@ -25950,7 +26158,8 @@
         "ninjal:350f76fcd838541c.1",
         "ninjal:350f76fcd838541c.2",
         "ninjal:350f76fcd838541c.4",
-        "ninjal:3aa1cabb1795f675.2"
+        "ninjal:3aa1cabb1795f675.2",
+        "wiktionary:ja-tara-if"
       ]
     },
     {
@@ -27126,7 +27335,8 @@
       "references": [
         "takoboto:1199",
         "ninjal:b440effe1c29053e.1",
-        "jawiktionary:22905.1"
+        "jawiktionary:22905.1",
+        "wiktionary:ja-shika-only"
       ]
     },
     {
@@ -27213,7 +27423,8 @@
       "references": [
         "takoboto:1217",
         "ninjal:b4d05a4c578a1191.1",
-        "ninjal:b4d05a4c578a1191.2"
+        "ninjal:b4d05a4c578a1191.2",
+        "wiktionary:ja-node-reason"
       ]
     },
     {
@@ -28219,7 +28430,8 @@
         "ninjal:29d2b48a2bc1bf0c.2",
         "ninjal:dd6a606b4ce1e017.1",
         "jawiktionary:165584.2",
-        "jawiktionary:165584.5"
+        "jawiktionary:165584.5",
+        "wiktionary:ja-bakari-limit"
       ]
     },
     {
@@ -30080,7 +30292,8 @@
         "ninjal:02c663b9cafb50d3.1",
         "jawiktionary:82640.1",
         "jawiktionary:82640.2",
-        "jawiktionary:82640.3"
+        "jawiktionary:82640.3",
+        "wiktionary:ja-hodo-extent"
       ]
     },
     {

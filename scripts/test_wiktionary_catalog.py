@@ -116,6 +116,8 @@ class WiktionaryCatalogTests(unittest.TestCase):
 
     def test_plain_glosses_keep_register_qualifiers_and_link_labels(self):
         for line, expected in [
+            ("{{senseid|ja|but}} {{lb|ja|formal}} [[but]]", "(formal) But."),
+            ("{{lb|ja|negative polarity|binding particle}} [[only]]", "(negative polarity, binding particle) Only."),
             ("{{lb|ja|archaic}} {{n-g|term}}", "(archaic) Term."),
             ("{{lb|ja|used after an adjective in the <i>te</i>-form}} [[term]]",
              "(used after an adjective in the te-form) Term."),

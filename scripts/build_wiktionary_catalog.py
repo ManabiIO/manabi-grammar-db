@@ -42,7 +42,7 @@ def render_japanese(line):
     return text
 
 
-def select_definition(wikitext, selector, edition="en"):
+def definition_line(wikitext, selector, edition="en"):
     """Count definitions within the exact section, skipping quotations and examples."""
     path = selector["sectionPath"]
     wanted = selector["definitionPath"]
@@ -56,7 +56,7 @@ def select_definition(wikitext, selector, edition="en"):
     # count #*, #: or deeper quotations as definitions, even after backtracking.
     definition = re.compile(r"(#+)(?![#*:;])(.+)" if japanese else r"(#+) (.+)")
     sections, numbers, matches = [], [], []
-    for line in wikitext.splitlines():
+    for number, line in enumerate(wikitext.splitlines(), 1):
         heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)
         if heading:
             depth = len(heading[1])
@@ -73,14 +73,21 @@ def select_definition(wikitext, selector, edition="en"):
                 numbers.append(0)
             numbers[-1] += 1
             if numbers == wanted:
-                matches.append(item[2])
+                matches.append((number, item[2]))
     if len(matches) != 1:
         raise ValueError("Wiktionary selector must identify exactly one definition")
-    return render_japanese(matches[0]) if japanese else render_definition(matches[0])
+    return matches[0]
+
+
+def select_definition(wikitext, selector, edition="en"):
+    _, line = definition_line(wikitext, selector, edition)
+    return render_japanese(line) if edition == "ja" else render_definition(line)
 
 
 def render_definition(line):
     """Render only the small, reviewed subset of Wiktionary inline syntax."""
+    # Sense IDs are anchors, without visible text.
+    line = line.removeprefix("{{senseid|ja|but}} ")
     line = line.strip().rstrip("\u200b").strip()
     line = re.sub(r"^''\((after interrogatives)\)'' ", r"{{q|\1}} ", line)
     line = re.sub(r"\(''(someone does something)''\)$", r"(\1)", line)
@@ -147,7 +154,7 @@ def render_definition(line):
             "archaic", "used after an adjective in the te-form",
             "formal", "literary", "interrogative", "emphatic", "conjunctive", "after a phrase",
             "with transitive verb", "with intransitive verb", "women's speech", "dated",
-            "temporal", "spatial", "negative polarity", "used with negative verbs",
+            "temporal", "spatial", "negative polarity", "binding particle", "used with negative verbs",
             "after a plain verb", "after a verb in the past tense",
             "suffix", "in a question", "final", "with units", "mild emphatic", "more emphatic",
             "in a conditional phrase in -ば or -たら", "male speech in modern Japanese",
