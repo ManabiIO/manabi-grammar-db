@@ -116,7 +116,8 @@ def create_database(
                    CAST(guide.key AS INTEGER) AS guideIndex,
                    json_extract(guide.value, '$.name') AS name,
                    json_extract(guide.value, '$.url') AS url,
-                   coalesce(json_extract(guide.value, '$.recommended'), 0) AS recommended
+                   coalesce(json_extract(guide.value, '$.recommended'), 0) AS recommended,
+                   coalesce(json_extract(guide.value, '$.exampleLink'), 0) AS exampleLink
             FROM grammar_explanations AS e, json_each(e.sections, '$.Guides') AS guide""")
         connection.execute("""CREATE VIEW grammar_examples AS
             SELECT g.targetLanguage, g.headword, g.variant,

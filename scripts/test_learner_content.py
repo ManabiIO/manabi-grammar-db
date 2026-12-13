@@ -147,6 +147,22 @@ class LearnerContentTests(unittest.TestCase):
         self.assertEqual(summary["relationshipPositions"], 2)
         self.assertEqual([(p["variant"], p["outgoingTargets"]) for p in points], [(1, 1), (2, 0)])
 
+    def test_publisher_examples_are_separate_from_sentence_db_pairs(self):
+        url = "https://example.org/lesson#example-1"
+        text = f'# A\n\n## Guides\n- ⭐ [Publisher]({url} "Example")\n'
+        info = parse_markdown_sections(text)
+        self.assertEqual(info["Guides"], [{"name": "Publisher", "url": url, "recommended": True, "exampleLink": True}])
+        data = {"ruleID": "a", "ruleVersion": 1, "info": {"en": info}}
+        summary, points = coverage([("ja", "A", 1, data)], [])
+        self.assertEqual(summary["externalExampleLinks"], 1)
+        self.assertEqual(summary["externalExampleOnlyRules"], ["a"])
+        self.assertEqual(summary["examplePlacements"], 0)
+        self.assertEqual(summary["coveredPoints"]["examples"], 0)
+        self.assertTrue(points[0]["exampleAccess"])
+        for bad in (text.replace("Guides", "Q&A"), text.replace("#example-1", ""), text.replace("https:", "http:")):
+            with self.assertRaisesRegex(ValueError, "Example requires"):
+                parse_markdown_sections(bad)
+
     def test_reviewed_variant_slot_requires_both_literals_in_one_expression(self):
         from content import illustrates_form
         form = "甲〜乙"

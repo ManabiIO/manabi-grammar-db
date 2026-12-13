@@ -55,6 +55,15 @@ describe('ManabiGrammarDbClient', () => {
     }
   });
 
+  it('keeps publisher example targets available when no corpus example fits', () => {
+    for (const [id, fragment] of [[1345, ':~:text='], [1598, '#editable_Phrase_6159']]) {
+      const { data } = client.getByRuleID('grammar.ja.source.takoboto.' + id);
+      const links = data.info.en.Guides.filter(g => g.exampleLink);
+      expect(links.some(g => g.url.includes(fragment))).toBe(true);
+      expect(links.every(g => new URL(g.url).hash.length > 1)).toBe(true);
+    }
+  });
+
   it('retains the Tanaka attribution when the export lists no Japanese owner', () => {
     const item = client.get('ja', 'なり', 2).data.exampleSentences[0];
     expect(item.translationOrigin).toBe('source-unknown');

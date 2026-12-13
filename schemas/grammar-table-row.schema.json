@@ -179,6 +179,10 @@
           "minLength": 1,
           "pattern": "\\S"
         },
+        "exampleLink": {
+          "const": true,
+          "description": "The guide fragment points to a reviewed example on the publisher's page."
+        },
         "recommended": {
           "type": "boolean"
         }

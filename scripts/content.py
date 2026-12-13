@@ -309,10 +309,15 @@ def parse_markdown_sections(text, headword=None, source="<markdown>"):
                     raise ValueError(f"{source}:{offset}: empty or duplicate Related group '{group}'")
                 section[group] = []  # Empty groups are preserved, never silently discarded.
                 continue
-            match = re.fullmatch(r"- (?P<star>⭐ )?\[(?P<name>[^\]]+)\]\((?P<url>[^\s)]+)\)(?: - (?P<desc>.+))?", stripped)
+            match = re.fullmatch(r"- (?P<star>⭐ )?\[(?P<name>[^\]]+)\]\((?P<url>[^\s)]+)(?P<example> \"Example\")?\)(?: - (?P<desc>.+))?", stripped)
             if not match or not web_url(match["url"]):
                 raise ValueError(f"{source}:{offset}: expected '- [Name](https://...) - description'")
             resource = {"name": match["name"], "url": match["url"]}
+            if match["example"]:
+                url = urlsplit(resource["url"])
+                if name != "Guides" or url.scheme != "https" or not url.fragment:
+                    raise ValueError(f"{source}:{offset}: Example requires a guide with an HTTPS fragment")
+                resource["exampleLink"] = True
             if match["star"]:
                 resource["recommended"] = True
             if match["desc"]:

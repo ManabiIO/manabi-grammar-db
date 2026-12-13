@@ -109,7 +109,7 @@ class DatabasePublicationTests(unittest.TestCase):
         self.assertEqual(self.database.read_bytes(), before)
 
     def test_guide_view_keeps_fragments_order_and_variant_boundaries(self):
-        first = {"name": "A", "url": "https://example.org/a#:~:text=a%20b", "recommended": True}
+        first = {"name": "A", "url": "https://example.org/a#:~:text=a%20b", "recommended": True, "exampleLink": True}
         second = {"name": "B", "url": "https://example.org/b#section"}
         build_db.create_database([
             ("ja", "A", 1, {"ruleID": "a", "ruleVersion": 3,
@@ -118,13 +118,13 @@ class DatabasePublicationTests(unittest.TestCase):
         ])
         with closing(sqlite3.connect(self.database)) as connection:
             rows = connection.execute("""
-                SELECT variant, ruleID, ruleVersion, contentLocale, guideIndex, name, url, recommended
+                SELECT variant, ruleID, ruleVersion, contentLocale, guideIndex, name, url, recommended, exampleLink
                 FROM grammar_guides ORDER BY variant, guideIndex
             """).fetchall()
         self.assertEqual(rows, [
-            (1, "a", 3, "en", 0, "A", first["url"], 1),
-            (1, "a", 3, "en", 1, "B", second["url"], 0),
-            (2, "b", 4, "ja", 0, "B", second["url"], 0),
+            (1, "a", 3, "en", 0, "A", first["url"], 1, 1),
+            (1, "a", 3, "en", 1, "B", second["url"], 0, 0),
+            (2, "b", 4, "ja", 0, "B", second["url"], 0, 0),
         ])
 
     def test_shared_references_require_exact_sense_language_and_locale(self):
