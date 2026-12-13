@@ -452,6 +452,76 @@ def resolve_reviewed_destinations(archive, captures, reviews):
         }
 
 
+# Exact links in both archived collections. Each side has a credited field
+# in the pinned current archive. Never expand a short label globally.
+GLOSS_REVIEWS = {
+    1366: ("gahayaika", "inaya", "miki", 1303, "yainaya", (
+        ("meaning_notes.ja.0", "dc", "4cb357f8e01692b794eed8dfdc9655047132603e46d47ef1c8689b8f8df2bb24"),
+        ("meaning_notes.ja.0", "Amatuka", "9befca49e8ff2c7333d611d2873b9420ac64b15da50e06980ac2b5aea85e3ea2"),
+    )),
+    386: ("tsuujite", "通して", "claytonian", 1679, "wo tooshite", (
+        ("entries.meaning_example", "dc", "f1965a636dc1262f9f83a7bcc8dfe8e74ec3cf1180b45653b8da358fb0b48f19"),
+        ("entries.meaning", "ZekkDistor", "d15c9522476f6238ce322c89235634fde56485d1c9b22879c461977d1a969f2b"),
+    )),
+}
+
+
+def gloss_evidence(capture, link, binding):
+    origin = capture["sourceEntryID"]
+    review = GLOSS_REVIEWS.get(origin)
+    if not review:
+        raise ValueError(f"Unreviewed gloss destination: {origin}")
+    label, short, credit, target, romanized, fields = review
+    if (capture["label"] != label or capture["pageEntryPosition"] != 0
+            or capture["collection"] not in ("latest-indexed", "archivebot-2015-02")
+            or not capture["currentBinding"] or capture["currentBinding"]["entryID"] != origin
+            or link["position"] != 0 or link["targetLabel"] != short or link["credits"] != credit
+            or link["targetCaptureKey"] is not None or not binding or binding["entryID"] != target):
+        raise ValueError(f"Gloss destination mismatch: {origin}")
+    return {
+        "via": "current-gloss", "reviewedAt": "2026-12-12", "targetLabel": romanized,
+        "evidence": [{"entryID": number, "sourceURL": f"https://takoboto.jp/bunpo/{number}/",
+                      "field": field, "credits": credits, "sha256": digest}
+                     for number, (field, credits, digest) in zip((origin, target), fields, strict=True)],
+    }
+
+
+def resolve_gloss_destinations(archive, captures, current):
+    for origin, (label, _, _, target, romanized, _) in GLOSS_REVIEWS.items():
+        binding = current.get(romanized)
+        for collection in ("latest-indexed", "archivebot-2015-02"):
+            matches = [c for c in captures if c["collection"] == collection and c["sourceEntryID"] == origin
+                       and c["pageEntryPosition"] == 0]
+            if len(matches) != 1 or len(matches[0]["relationships"]) != 1:
+                raise ValueError(f"Missing or ambiguous gloss declaration: {origin}")
+            capture = matches[0]
+            link, = capture["relationships"]
+            if link["targetBinding"] is not None or capture["currentBinding"] != current.get(label):
+                raise ValueError(f"Unexpected gloss binding: {origin}")
+            proof = gloss_evidence(capture, link, binding)
+            for evidence in proof["evidence"]:
+                number = evidence["entryID"]
+                row = archive.execute(
+                    "SELECT meaning, meaning_example FROM entries WHERE id=? AND romanized_label=? "
+                    "AND credits_raw=? AND source_url=?",
+                    (number, romanized if number == target else label, evidence["credits"], evidence["sourceURL"]),
+                ).fetchone()
+                if not row:
+                    raise ValueError(f"Missing credited JGram gloss: {number}")
+                field = evidence["field"]
+                if field == "meaning_notes.ja.0":
+                    rows = archive.execute(
+                        "SELECT body_text FROM meaning_notes WHERE entry_id=? AND language='ja' AND position=0",
+                        (number,),
+                    ).fetchall()
+                    value = rows[0][0] if len(rows) == 1 else None
+                else:
+                    value = row[{"entries.meaning": 0, "entries.meaning_example": 1}[field]]
+                if not value or hashlib.sha256(value.encode()).hexdigest() != evidence["sha256"]:
+                    raise ValueError(f"Changed JGram gloss: {number}/{field}")
+            link.update(targetBinding=binding, targetBindingEvidence=proof)
+
+
 def build_history(path, root=ROOT, *, include_comment_links=False):
     registry = load_registry(root / "references/registry.json")
     source = takoboto_source(registry)
@@ -482,8 +552,10 @@ def build_history(path, root=ROOT, *, include_comment_links=False):
             raise ValueError("Wrong historical JGram rename release")
         captures = historical_entries(archive, index, NOTES, include_comment_links=include_comment_links,
                                       renames=renames)
+        resolve_gloss_destinations(archive, captures, index)
         resolve_reviewed_destinations(archive, captures, DESTINATION_REVIEWS)
         header["modifications"] += (
+            " Matched two archived abbreviations to current lessons using credited JGram glosses."
             " Matched selected unresolved destination labels against parallel declarations and current JGram links."
         )
         if include_comment_links:

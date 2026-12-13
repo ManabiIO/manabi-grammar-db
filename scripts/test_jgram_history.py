@@ -2,8 +2,9 @@ from contextlib import closing
 import json
 import sqlite3
 import unittest
+from unittest.mock import patch
 
-from build_jgram_history import current_index, historical_entries, resolve_reviewed_destinations
+from build_jgram_history import current_index, historical_entries, resolve_gloss_destinations, resolve_reviewed_destinations
 
 
 class JGramHistoryTests(unittest.TestCase):
@@ -96,6 +97,53 @@ class JGramHistoryTests(unittest.TestCase):
         self.db.execute("UPDATE archive_comments SET position=-1")
         with self.assertRaisesRegex(ValueError, "origin"):
             project()
+
+    def test_short_labels_require_both_declarations_and_credited_pinned_fields(self):
+        self.db.executescript("""
+            ALTER TABLE entries ADD COLUMN meaning;
+            ALTER TABLE entries ADD COLUMN meaning_example;
+            ALTER TABLE entries ADD COLUMN credits_raw;
+            ALTER TABLE entries ADD COLUMN source_url;
+            UPDATE entries SET credits_raw='dc', source_url='https://takoboto.jp/bunpo/'||id||'/',
+                               meaning='abc', meaning_example='abc';
+        """)
+        digest = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        reviews = {10: ("one", "short", "credit", 20, "two", (
+            ("entries.meaning_example", "dc", digest), ("entries.meaning", "dc", digest)))}
+        current = current_index(self.db, self.entries)
+
+        def captures():
+            return [dict(collection=c, sourceEntryID=10, label="one", pageEntryPosition=0,
+                         currentBinding=self.entries[10], relationships=[
+                             dict(targetLabel="short", position=0, credits="credit",
+                                  targetBinding=None, targetCaptureKey=None)])
+                    for c in ("latest-indexed", "archivebot-2015-02")]
+
+        self.enterContext(patch("build_jgram_history.GLOSS_REVIEWS", reviews))
+        items = captures()
+        resolve_gloss_destinations(self.db, items, current)
+        for item in items:
+            link, = item["relationships"]
+            self.assertEqual(link["targetBinding"], self.entries[20])
+            self.assertEqual(link["targetLabel"], "short")
+            self.assertIsNone(link["targetCaptureKey"])
+            self.assertEqual(link["targetBindingEvidence"]["evidence"][1]["sha256"], digest)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            resolve_gloss_destinations(self.db, captures()[:1], current)
+        for field, value in [("credits", "other"), ("targetLabel", "wrong"), ("targetCaptureKey", "other")]:
+            items = captures()
+            items[1]["relationships"][0][field] = value
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                resolve_gloss_destinations(self.db, items, current)
+        for statement in ["UPDATE entries SET credits_raw='' WHERE id=20",
+                          "UPDATE entries SET meaning_example='changed' WHERE id=10",
+                          "UPDATE entries SET meaning='changed' WHERE id=20"]:
+            self.db.execute("SAVEPOINT changed")
+            self.db.execute(statement)
+            with self.assertRaisesRegex(ValueError, "gloss"):
+                resolve_gloss_destinations(self.db, captures(), current)
+            self.db.execute("ROLLBACK TO changed")
+            self.db.execute("RELEASE changed")
 
     def test_parallel_declarations_require_both_captures_and_a_matching_current_edge(self):
         self.db.executescript("""

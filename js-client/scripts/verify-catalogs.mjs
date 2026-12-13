@@ -79,6 +79,36 @@ const captures = new Map(history.captures.map(c => [c.captureKey, c]));
 const currentLinks = new Map(jgram.relatedEntries.map(link => [
     [link.originEntryID, link.position].join('/'), link,
 ]));
+counts.glossDeclarations = 0;
+function checkGlossDeclaration(capture, link) {
+    const proof = link.targetBindingEvidence;
+    const [from, to] = proof.evidence;
+    assert.equal(proof.evidence.length, 2);
+    assert.equal(from.entryID, capture.currentBinding.entryID);
+    assert.equal(to.entryID, link.targetBinding.entryID);
+    assert.equal(link.targetCaptureKey, null);
+    assert.equal(link.position, 0);
+    assert.match(proof.reviewedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.deepEqual([link.targetLabel, proof.targetLabel, to.entryID],
+        new Map([[1366, ['inaya', 'yainaya', 1303]], [386, ['通して', 'wo tooshite', 1679]]]).get(from.entryID));
+    for (const item of proof.evidence) {
+        const entry = jgram.entries.find(e => e.entryID === item.entryID);
+        assert.equal(item.sourceURL, entry.sourceURL);
+        assert.equal(item.credits, entry.credits);
+        // The build checks the raw archive's meaning_example. The portable
+        // catalog intentionally excludes this field.
+        if (item.field === 'entries.meaning_example') {
+            assert.equal(item.entryID, 386);
+            assert.equal(item.sha256, 'f1965a636dc1262f9f83a7bcc8dfe8e74ec3cf1180b45653b8da358fb0b48f19');
+        } else {
+            const value = item.field === 'meaning_notes.ja.0' ?
+                entry.meaningNotes.find(n => n.language === 'ja' && n.position === 0).text : entry.meaning;
+            assert.equal(item.sha256, createHash('sha256').update(value).digest('hex'));
+        }
+    }
+    counts.glossDeclarations++;
+}
+
 counts.parallelDeclarations = 0;
 function checkParallelDeclaration(capture, link) {
     const proof = link.targetBindingEvidence;
@@ -125,12 +155,14 @@ for (const capture of history.captures) {
         for (const link of capture[field]) {
             if (link.targetBindingEvidence !== undefined) {
                 assert.equal(field, 'relationships');
-                checkParallelDeclaration(capture, link);
+                if (link.targetBindingEvidence.via === 'current-gloss') checkGlossDeclaration(capture, link);
+                else checkParallelDeclaration(capture, link);
             }
             if (link.targetBinding) hit(link.targetBinding)[field].push(link);
         }
     }
 }
+assert.equal(counts.glossDeclarations, 4, 'Expected two reviewed glosses in both collections');
 if (withComments) {
     counts.commentMentions = history.captures.reduce((sum, c) => sum + c.commentLinks.length, 0);
     counts.incomingCommentMentions = 0;

@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote_plus
 import xml.etree.ElementTree as ET
 
-from build_jgram_history import JGRAM_PAGE, build_history, damaged
+from build_jgram_history import JGRAM_PAGE, build_history, damaged, gloss_evidence
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from wiktionary_relationships import reviewed_graph
@@ -172,7 +172,12 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
                         # A label may identify a current lesson even without a replay in this collection.
                         targets.append(binding["referenceID"])
                     evidence = {k: link[k] for k in ("targetLabel", "targetCaptureKey", "credits")}
-                    if "targetBindingEvidence" in link:
+                    if link.get("targetBindingEvidence", {}).get("via") == "current-gloss":
+                        proof = link["targetBindingEvidence"]
+                        if kind != "archived-related" or proof != gloss_evidence(item, link, binding):
+                            raise ValueError(f"Invalid historical gloss evidence: {origin}")
+                        evidence["targetBindingEvidence"] = proof
+                    elif "targetBindingEvidence" in link:
                         proof = link["targetBindingEvidence"]
                         peer = captures.get(proof["captureKey"])
                         current = item["currentBinding"]
