@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lookupLessonSources } from '../dist/index.js';
+import { indexSharedLessonSources, lookupLessonSources } from '../dist/index.js';
 
 const sha = 'a'.repeat(64);
 const binding = { readerLanguage: 'en', ruleVersion: 3, references: ['jawiktionary:1.1'] };
@@ -15,6 +15,31 @@ const bundle = { schemaVersion: 1, registrySHA256: sha, sources: { [source.id]: 
 describe('portable lesson sources', () => {
     it('keeps the Japanese excerpt with its credit under an English reader binding', () => {
         expect(lookupLessonSources(bundle, row, sha)).toEqual([{ source, entry }]);
+    });
+
+    it('indexes complete versioned rows by exact citation and preserves credits', () => {
+        const b = structuredClone(bundle);
+        const makeRow = (ruleID, ruleVersion, references) => {
+            const other = { ...binding, ruleVersion, references };
+            b.lessons[ruleID] = other;
+            return { targetLanguage: 'ja', data: { ruleID, ruleVersion, referenceBindings: [other] } };
+        };
+        const second = makeRow('z', 4, [entry.referenceID]);
+        const third = makeRow('a', 5, [entry.referenceID]);
+        b.entries['jawiktionary:1.2'] = { ...entry, referenceID: 'jawiktionary:1.2' };
+        const isolated = makeRow('i', 6, ['jawiktionary:1.2']);
+        const rows = [row, second, third, isolated];
+        const shared = indexSharedLessonSources(b, rows, sha);
+        expect(shared('r')).toEqual([{ source, entry, others: [
+            { ruleID: 'a', ruleVersion: 5 }, { ruleID: 'z', ruleVersion: 4 },
+        ] }]);
+        expect(shared('i')).toEqual([]);
+        expect(() => shared('missing')).toThrow(/Unknown lesson/);
+        expect(() => indexSharedLessonSources(b, rows.slice(1), sha)).toThrow(/complete/);
+        expect(() => indexSharedLessonSources(b, [...rows, row], sha)).toThrow(/Duplicate/);
+        expect(() => indexSharedLessonSources(b, rows, 'b'.repeat(64))).toThrow(/registry/);
+        second.data.ruleVersion++;
+        expect(() => indexSharedLessonSources(b, rows, sha)).toThrow(/stale/);
     });
 
     it('fails closed on stale, incomplete or uncredited inputs', () => {

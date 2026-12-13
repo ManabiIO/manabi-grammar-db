@@ -126,6 +126,27 @@ class DatabasePublicationTests(unittest.TestCase):
             (2, "b", 4, "ja", 0, "B", second["url"], 0),
         ])
 
+    def test_shared_references_require_exact_sense_language_and_locale(self):
+        def row(lang, variant, rule, locale, refs):
+            return lang, "A", variant, {
+                "ruleID": rule, "ruleVersion": variant,
+                "referenceBindings": [{"readerLanguage": locale, "ruleVersion": variant, "references": refs}],
+            }
+
+        build_db.create_database([
+            row("ja", 1, "a", "en", ["x:1.1", "x:1.2"]),
+            row("ja", 2, "b", "en", ["x:1.2"]),
+            row("ja", 3, "c", "en", ["x:1.3"]),
+            row("ja", 4, "d", "ja", ["x:1.2"]),
+            row("en", 5, "e", "en", ["x:1.2"]),
+        ])
+        with sqlite3.connect(self.database) as connection:
+            pairs = connection.execute("""
+                SELECT ruleID, ruleVersion, referenceID, otherRuleID, otherRuleVersion
+                FROM grammar_shared_references ORDER BY ruleID
+            """).fetchall()
+        self.assertEqual(pairs, [("a", 1, "x:1.2", "b", 2), ("b", 2, "x:1.2", "a", 1)])
+
     def test_variant_view_keeps_original_example_index_and_guide_order(self):
         urls = ["https://example.org/2", "https://example.org/1"]
         data = {"ruleID": "grammar.ja.fixture", "exampleSentences": [

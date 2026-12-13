@@ -54,6 +54,26 @@ const sources = lookupLessonSources(bundle, row, registrySHA256);
 
 The lookup checks the supplied registry digest, rule version, citation order, source language and attribution. It expects an integrity-checked export. Render the text as plain text and follow the source-specific instructions below.
 
+### Lessons sharing a passage
+
+Use `grammar_shared_references` to find pairs of lessons bound to the same exact reference ID in the same target language and reader locale. The view includes both directions and excludes self-matches. For instance, [this discussion of に対して and に関して](https://japanese.stackexchange.com/a/59847) appears under both lessons. A shared citation records Manabi’s selection for each lesson. Only the relationship graph records which comparisons the publishers explicitly declared.
+
+```sql
+SELECT referenceID, otherRuleID, otherRuleVersion
+FROM grammar_shared_references
+WHERE ruleID = 'grammar.ja.source.takoboto.522' AND explanationLocale = 'en'
+ORDER BY referenceID, otherRuleID;
+```
+
+```js
+import { indexSharedLessonSources } from 'manabi-grammar-db-client';
+
+const shared = indexSharedLessonSources(bundle, client.all(), registrySHA256);
+const passages = shared('grammar.ja.source.takoboto.522');
+```
+
+Build the index once per verified bundle and complete set of rows. Each result keeps `source` and `entry` together with `others`, an array of rule IDs and versions. Results follow the lesson’s reference order. The same two lessons can share several distinct passages.
+
 ### JGram via Takoboto
 
 Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.6.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.

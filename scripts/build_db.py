@@ -154,6 +154,14 @@ def create_database(
                    reference.value AS referenceID
             FROM grammar AS g, json_each(g.data, '$.referenceBindings') AS binding,
                  json_each(binding.value, '$.references') AS reference""")
+        # A shared citation is an editorial overlap, separate from source-declared links.
+        connection.execute("""CREATE VIEW grammar_shared_references AS
+            WITH bindings AS MATERIALIZED (SELECT * FROM grammar_reference_bindings)
+            SELECT a.targetLanguage, a.explanationLocale, a.ruleID, a.ruleVersion,
+                   a.referenceID, b.ruleID AS otherRuleID, b.ruleVersion AS otherRuleVersion
+            FROM bindings AS a JOIN bindings AS b
+              ON a.referenceID = b.referenceID AND a.ruleID <> b.ruleID
+             AND a.explanationLocale = b.explanationLocale AND a.targetLanguage = b.targetLanguage""")
         connection.commit()
         if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ValueError("Generated grammar database failed integrity validation")

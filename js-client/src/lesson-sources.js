@@ -69,3 +69,39 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
         return { source, entry };
     });
 }
+
+// Shared citations identify other lessons covered by the same exact passage.
+// They do not add publisher declarations to the relationship graph.
+export function indexSharedLessonSources(bundle, rows, registrySHA256) {
+    const byLesson = new Map();
+    const byReference = new Map();
+    for (const row of rows) {
+        const hits = lookupLessonSources(bundle, row, registrySHA256);
+        const { ruleID, ruleVersion } = row.data;
+        if (byLesson.has(ruleID) || !Number.isSafeInteger(ruleVersion) || ruleVersion < 1 ||
+            new Set(hits.map(hit => hit.entry.referenceID)).size !== hits.length) {
+            throw new Error('Duplicate or invalid shared citation binding for ' + ruleID);
+        }
+        byLesson.set(ruleID, hits);
+        for (const { entry } of hits) {
+            if (!byReference.has(entry.referenceID)) byReference.set(entry.referenceID, []);
+            byReference.get(entry.referenceID).push({ ruleID, ruleVersion });
+        }
+    }
+    if (!byLesson.size || Object.keys(bundle.lessons).length !== byLesson.size) {
+        throw new Error('Expected a complete set of lesson rows');
+    }
+    for (const matches of byReference.values()) {
+        matches.sort((a, b) => a.ruleID < b.ruleID ? -1 : a.ruleID > b.ruleID ? 1 : 0);
+    }
+    return ruleID => {
+        const hits = byLesson.get(ruleID);
+        if (!hits) throw new Error('Unknown lesson ' + ruleID);
+        return hits.flatMap(({ source, entry }) => {
+            const others = byReference.get(entry.referenceID)
+                .filter(other => other.ruleID !== ruleID)
+                .map(other => ({ ...other }));
+            return others.length ? [{ source, entry, others }] : [];
+        });
+    };
+}

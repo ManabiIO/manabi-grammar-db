@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { indexReferenceGraph, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexReferenceGraph, indexSharedLessonSources, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
@@ -253,7 +253,9 @@ if (graph !== undefined) {
 
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
-    for (const row of client.all()) {
+    const rows = client.all();
+    const queryShared = bundle && indexSharedLessonSources(bundle, rows, registrySHA256);
+    for (const row of rows) {
         const { data } = row;
         const { ruleID, ruleVersion } = data;
         const bindings = rules.get(ruleID);
@@ -303,6 +305,19 @@ try {
                 if (source.id === 'ninjal') delete fields.formations;
                 assert.deepEqual(entry, { ...reference, ...fields }, id);
             }
+            const shared = queryShared(ruleID);
+            const expectedShared = hits.flatMap(({ source, entry }) => {
+                const others = registry.bindings
+                    .filter(b => b.ruleID !== ruleID && b.readerLanguage === 'en' &&
+                        b.references.includes(entry.referenceID))
+                    .map(({ ruleID, ruleVersion }) => ({ ruleID, ruleVersion }))
+                    .sort((a, b) => a.ruleID < b.ruleID ? -1 : a.ruleID > b.ruleID ? 1 : 0);
+                return others.length ? [{ source, entry, others }] : [];
+            });
+            assert.deepEqual(shared, expectedShared, 'Shared references for ' + ruleID);
+            counts.rulesSharingSources = (counts.rulesSharingSources ?? 0) + Number(shared.length > 0);
+            counts.sharedReferenceLinks = (counts.sharedReferenceLinks ?? 0) +
+                shared.reduce((total, group) => total + group.others.length, 0);
             counts.lessonSources = (counts.lessonSources ?? 0) + hits.length;
         }
         if (new Set(results.map(r => r.source.id)).size > 1) counts.multiSourceRules++;
