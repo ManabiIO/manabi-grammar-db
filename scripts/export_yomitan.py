@@ -159,6 +159,23 @@ def _build_structured_card(
     if isinstance(meaning, str) and meaning.strip():
         blocks.append({"tag": "div", "style": {"marginTop": "0.25em"}, "content": meaning.strip()})
 
+    formations = [
+        f.strip()
+        for f in ((enrichment or {}).get("formations") or ())
+        if isinstance(f, str) and f.strip()
+    ][:3]
+    if formations:
+        blocks.append(
+            {
+                "tag": "div",
+                "style": {"marginTop": "0.2em", "fontSize": "90%"},
+                "content": [
+                    {"tag": "span", "style": {"fontWeight": "bold"}, "content": "Formation: "},
+                    " / ".join(formations),
+                ],
+            }
+        )
+
     info_locale = data.get("info", {}).get(locale, {})
     if isinstance(info_locale, dict):
         for section_name, section_value in info_locale.items():
@@ -179,12 +196,18 @@ def _build_structured_card(
                     }
                 )
 
-    # Example sentences (up to 3)
+    # Example sentences (up to 3; fall back to enrichment examples when authored examples are absent)
     examples = [
         ex
         for ex in data.get("exampleSentences", ())
         if isinstance(ex, dict) and isinstance(ex.get("sentence"), str) and ex["sentence"].strip()
     ][:3]
+    if not examples and enrichment:
+        examples = [
+            ex
+            for ex in enrichment.get("examples", ())
+            if isinstance(ex, dict) and isinstance(ex.get("sentence"), str) and ex["sentence"].strip()
+        ][:2]
     if examples:
         ex_items: list[Any] = []
         for ex in examples:
@@ -294,6 +317,27 @@ def build_yomitan_entries(
     return entries
 
 
+def load_enrichment_file(path: Path) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Load optional public enrichment JSON ({byRuleID, attributions})."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    raw_map = payload.get("byRuleID", payload) if isinstance(payload, dict) else {}
+    if not isinstance(raw_map, dict):
+        raise ValueError(f"Invalid enrichment payload in {path}")
+    by_rule: dict[str, dict[str, Any]] = {}
+    for rule_id, item in raw_map.items():
+        if not isinstance(rule_id, str) or not isinstance(item, dict):
+            continue
+        if PRIVATE_FIELDS & item.keys():
+            raise ValueError(f"Refusing private fields in enrichment for {rule_id}")
+        by_rule[rule_id] = item
+    attributions = [
+        a.strip()
+        for a in (payload.get("attributions") or ())
+        if isinstance(a, str) and a.strip()
+    ]
+    return by_rule, attributions
+
+
 def export_yomitan_zip(
     output_path: Path,
     *,
@@ -301,6 +345,7 @@ def export_yomitan_zip(
     revision: str = "2026.12",
     locale: str = "en",
     enrichment_by_rule: dict[str, dict[str, Any]] | None = None,
+    extra_attributions: list[str] | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic Yomitan v3 ZIP dictionary from public grammar rows."""
     rows = collect_public_rows(db_root)
@@ -312,6 +357,14 @@ def export_yomitan_zip(
         locale=locale,
     )
 
+    attribution_parts = [
+        "Manabi Grammar Database (https://github.com/ManabiIO/manabi-grammar-db).",
+        "Example sentences include attributions to Tatoeba (CC BY 2.0 FR), TALPCo (CC BY 4.0), and AMI Meeting Parallel Corpus (CC BY 4.0).",
+    ]
+    for extra in extra_attributions or ():
+        if extra and extra not in attribution_parts:
+            attribution_parts.append(extra)
+
     index_json = {
         "title": "Manabi Japanese Grammar",
         "format": 3,
@@ -320,14 +373,10 @@ def export_yomitan_zip(
         "author": "Manabi",
         "url": "https://manabi.io/grammar",
         "description": (
-            "Japanese grammar reference exported from manabi-grammar-db with curated study guides, "
-            "bilingual example sentences, and links to Manabi Grammar Library."
+            "Japanese grammar reference exported from manabi-grammar-db with short meanings, "
+            "JLPT level tags, curated study guides, bilingual example sentences, and links to Manabi Grammar Library."
         ),
-        "attribution": (
-            "Manabi Grammar Database (https://github.com/ManabiIO/manabi-grammar-db). "
-            "Example sentences include attributions to Tatoeba (CC BY 2.0 FR), TALPCo (CC BY 4.0), "
-            "and AMI Meeting Parallel Corpus (CC BY 4.0)."
-        ),
+        "attribution": " ".join(attribution_parts),
         "sourceLanguage": "ja",
         "targetLanguage": locale,
     }
@@ -377,8 +426,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--revision", default="2026.12", help="Yomitan dictionary revision string")
     parser.add_argument("--locale", default="en", help="Explanation/translation locale (default: en)")
+    parser.add_argument(
+        "--enrichment",
+        type=Path,
+        default=None,
+        help="Optional public enrichment JSON ({byRuleID, attributions}) with meanings/JLPT/formations",
+    )
     args = parser.parse_args(argv)
-    summary = export_yomitan_zip(args.output, revision=args.revision, locale=args.locale)
+    enrichment_by_rule = None
+    extra_attributions = None
+    if args.enrichment is not None:
+        enrichment_by_rule, extra_attributions = load_enrichment_file(args.enrichment)
+    summary = export_yomitan_zip(
+        args.output,
+        revision=args.revision,
+        locale=args.locale,
+        enrichment_by_rule=enrichment_by_rule,
+        extra_attributions=extra_attributions,
+    )
+    if enrichment_by_rule is not None:
+        summary["enrichedRules"] = len(enrichment_by_rule)
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
 

@@ -8,6 +8,7 @@ from export_yomitan import (
     build_yomitan_entries,
     export_yomitan_zip,
     extract_lookup_terms,
+    load_enrichment_file,
 )
 
 
@@ -120,6 +121,57 @@ class ExportYomitanTests(unittest.TestCase):
                     self.assertTrue(entry[0])
                     self.assertNotRegex(entry[0], r"[A-Za-z0-9()（）\[\]「」]")
                     self.assertEqual(entry[5][0]["type"], "structured-content")
+
+    def test_enrichment_file_and_privacy_guard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            enrich_path = Path(tmp) / "enrichment.json"
+            enrich_path.write_text(
+                json.dumps(
+                    {
+                        "attributions": ["JGram via Takoboto (CC-BY-SA-2.0)."],
+                        "byRuleID": {
+                            "grammar.ja.source.takoboto.1216": {
+                                "meaning": "because; since",
+                                "levelLabel": "JLPT N5",
+                                "formations": ["Clause + から"],
+                                "examples": [
+                                    {
+                                        "sentence": "雨が降っているから行かない。",
+                                        "translations": {"en": "Because it is raining, I won't go."},
+                                    }
+                                ],
+                            }
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            by_rule, attributions = load_enrichment_file(enrich_path)
+            self.assertEqual(attributions, ["JGram via Takoboto (CC-BY-SA-2.0)."])
+            out_zip = Path(tmp) / "enriched.zip"
+            export_yomitan_zip(
+                out_zip,
+                revision="enriched-rev",
+                enrichment_by_rule=by_rule,
+                extra_attributions=attributions,
+            )
+            with zipfile.ZipFile(out_zip) as zf:
+                idx = json.loads(zf.read("index.json"))
+                self.assertIn("JGram via Takoboto (CC-BY-SA-2.0).", idx["attribution"])
+                bank = json.loads(zf.read("term_bank_1.json"))
+                kara = [e for e in bank if e[0] == "から" and "because; since" in json.dumps(e[5], ensure_ascii=False)]
+                self.assertTrue(kara)
+                self.assertIn("N5", kara[0][2])
+                self.assertIn("Formation: ", json.dumps(kara[0][5], ensure_ascii=False))
+
+            bad_path = Path(tmp) / "bad.json"
+            bad_path.write_text(
+                json.dumps({"byRuleID": {"grammar.ja.x": {"pattern": {"version": 4}}}}),
+                encoding="utf-8",
+            )
+            with self.assertRaises(ValueError):
+                load_enrichment_file(bad_path)
 
 
 if __name__ == "__main__":
