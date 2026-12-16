@@ -1,0 +1,123 @@
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from export_yomitan import (
+    build_yomitan_entries,
+    export_yomitan_zip,
+    extract_lookup_terms,
+)
+
+
+class ExportYomitanTests(unittest.TestCase):
+    def test_extract_lookup_terms_handles_variants_parentheses_and_punctuation(self):
+        self.assertEqual(
+            extract_lookup_terms("途端（に）"),
+            ["途端に", "途端"],
+        )
+        self.assertEqual(
+            extract_lookup_terms("(よ)うが, (よ)うと　ようが　ようと"),
+            ["ようが", "うが", "ようと", "うと"],
+        )
+        self.assertIn("について", extract_lookup_terms("〜について"))
+        self.assertIn("方", extract_lookup_terms("-方"))
+        self.assertIn("出す", extract_lookup_terms("stem + 出す"))
+        terms = extract_lookup_terms("にしろ; にせ(も)よ; にしても")
+        for expected in ("にしろ", "にせもよ", "にせよ", "にしても"):
+            self.assertIn(expected, terms)
+
+    def test_refuses_private_matching_fields(self):
+        row = (
+            "ja",
+            "について",
+            1,
+            {
+                "ruleID": "grammar.ja.source.takoboto.1305",
+                "pattern": {"version": 4},
+                "info": {"en": {"Guides": []}},
+            },
+        )
+        with self.assertRaises(ValueError):
+            build_yomitan_entries([row])
+
+    def test_builds_valid_structured_content_entries(self):
+        rows = [
+            (
+                "ja",
+                "について",
+                1,
+                {
+                    "ruleID": "grammar.ja.source.takoboto.1305",
+                    "info": {
+                        "en": {
+                            "Guides": [
+                                {"name": "Example Guide", "url": "https://example.com/nitsuite"}
+                            ]
+                        }
+                    },
+                    "exampleSentences": [
+                        {
+                            "sentence": "日本の歴史について話した。",
+                            "translations": {"en": "We talked about Japanese history."},
+                        }
+                    ],
+                    "referenceBindings": [],
+                },
+            )
+        ]
+        entries = build_yomitan_entries(
+            rows,
+            enrichment_by_rule={
+                "grammar.ja.source.takoboto.1305": {
+                    "meaning": "about; concerning; regarding",
+                    "levelLabel": "JLPT N3",
+                }
+            },
+        )
+        self.assertEqual(len(entries), 1)
+        term, reading, def_tags, rules, score, defs, seq, term_tags = entries[0]
+        self.assertEqual(term, "について")
+        self.assertEqual(reading, "")
+        self.assertEqual(def_tags, "grammar N3")
+        self.assertEqual(rules, "")
+        self.assertGreater(score, 0)
+        self.assertEqual(seq, 1)
+        self.assertEqual(term_tags, "grammar")
+        self.assertEqual(defs[0]["type"], "structured-content")
+        rendered = json.dumps(defs[0], ensure_ascii=False)
+        self.assertIn("about; concerning; regarding", rendered)
+        self.assertIn("日本の歴史について話した。", rendered)
+        self.assertIn("https://manabi.io/en/grammar/ja/", rendered)
+
+    def test_full_export_zip_is_valid_and_deterministic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out1 = Path(tmp) / "dict1.zip"
+            out2 = Path(tmp) / "dict2.zip"
+            s1 = export_yomitan_zip(out1, revision="test-rev")
+            s2 = export_yomitan_zip(out2, revision="test-rev")
+            self.assertEqual(out1.read_bytes(), out2.read_bytes())
+            self.assertGreater(s1["publicRows"], 600)
+            self.assertGreater(s1["termEntries"], 600)
+            self.assertEqual(s1["zipBytes"], s2["zipBytes"])
+            with zipfile.ZipFile(out1) as zf:
+                names = set(zf.namelist())
+                self.assertIn("index.json", names)
+                self.assertIn("tag_bank_1.json", names)
+                self.assertIn("term_bank_1.json", names)
+                idx = json.loads(zf.read("index.json"))
+                self.assertEqual(idx["format"], 3)
+                self.assertEqual(idx["revision"], "test-rev")
+                self.assertEqual(idx["sourceLanguage"], "ja")
+                bank = json.loads(zf.read("term_bank_1.json"))
+                self.assertEqual(len(bank), s1["termEntries"])
+                for entry in bank[:50]:
+                    self.assertEqual(len(entry), 8)
+                    self.assertIsInstance(entry[0], str)
+                    self.assertTrue(entry[0])
+                    self.assertEqual(entry[5][0]["type"], "structured-content")
+
+
+if __name__ == "__main__":
+    unittest.main()
