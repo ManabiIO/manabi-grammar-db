@@ -24,6 +24,8 @@ class ExportYomitanTests(unittest.TestCase):
         self.assertIn("について", extract_lookup_terms("〜について"))
         self.assertIn("方", extract_lookup_terms("-方"))
         self.assertIn("出す", extract_lookup_terms("stem + 出す"))
+        self.assertEqual(extract_lookup_terms("不調法or無調法"), ["不調法", "無調法"])
+        self.assertEqual(extract_lookup_terms("まえde-ni-mae"), ["まえ"])
         terms = extract_lookup_terms("にしろ; にせ(も)よ; にしても")
         for expected in ("にしろ", "にせもよ", "にせよ", "にしても"):
             self.assertIn(expected, terms)
@@ -112,10 +114,11 @@ class ExportYomitanTests(unittest.TestCase):
                 self.assertEqual(idx["sourceLanguage"], "ja")
                 bank = json.loads(zf.read("term_bank_1.json"))
                 self.assertEqual(len(bank), s1["termEntries"])
-                for entry in bank[:50]:
+                for entry in bank:
                     self.assertEqual(len(entry), 8)
                     self.assertIsInstance(entry[0], str)
                     self.assertTrue(entry[0])
+                    self.assertNotRegex(entry[0], r"[A-Za-z0-9()（）\[\]「」]")
                     self.assertEqual(entry[5][0]["type"], "structured-content")
 
 

@@ -27,8 +27,8 @@ PRIVATE_FIELDS = {
 }
 
 JA_CHAR_RE = re.compile(r"[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9fff々〆ヵヶ]")
-KANA_ONLY_RE = re.compile(r"^[\u3040-\u309f\u30a0-\u30ffー・]+$")
-SPLIT_HEADWORD_RE = re.compile(r"[,、;；/\u3000]+")
+ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9]")
+SPLIT_HEADWORD_RE = re.compile(r"(?:[,、;；/\u3000]+|(?<![A-Za-z])or(?![A-Za-z]))")
 PAREN_GROUP_RE = re.compile(r"[（(]([^()（）]{1,12})[）)]")
 NOISE_PREFIX_RE = re.compile(r"^(?:Q|N|V|A|stem\s*\+\s*|名詞\s*\+\s*|動詞\s*\+\s*|て形\s*\+\s*|[〜~～\-‐‑–—・…\s]+)+")
 NOISE_SUFFIX_RE = re.compile(r"(?:[〜~～\-‐‑–—・…。！？!?.\s]+|\s+form|\s*\d+)$")
@@ -69,16 +69,28 @@ def _clean_single_term(raw: str) -> list[str]:
     for candidate in variants:
         item = candidate.replace("「", "").replace("」", "")
         item = re.sub(r"\s+", "", item)
+        # Strip trailing ASCII/romaji slug annotations (e.g. "まえde-ni-mae")
+        item = re.sub(r"[A-Za-z][A-Za-z0-9\-]*$", "", item)
         item = NOISE_PREFIX_RE.sub("", item)
         item = NOISE_SUFFIX_RE.sub("", item)
-        # Drop internal placeholder tildes (e.g. "ば〜ほど" -> skip discontinuous placeholder or extract segments)
+        # Drop internal placeholder tildes (e.g. "ば〜ほど" -> extract segments)
         if any(ch in item for ch in ("〜", "~", "～", "…", "・", "+")):
             for seg in re.split(r"[〜~～…・+]+", item):
                 seg = NOISE_PREFIX_RE.sub("", NOISE_SUFFIX_RE.sub("", seg.strip()))
-                if 1 <= len(seg) <= 24 and JA_CHAR_RE.search(seg) and seg not in cleaned:
+                if (
+                    1 <= len(seg) <= 24
+                    and JA_CHAR_RE.search(seg)
+                    and not ASCII_ALNUM_RE.search(seg)
+                    and seg not in cleaned
+                ):
                     cleaned.append(seg)
             continue
-        if 1 <= len(item) <= 24 and JA_CHAR_RE.search(item) and item not in cleaned:
+        if (
+            1 <= len(item) <= 24
+            and JA_CHAR_RE.search(item)
+            and not ASCII_ALNUM_RE.search(item)
+            and item not in cleaned
+        ):
             cleaned.append(item)
     return cleaned
 
@@ -263,13 +275,13 @@ def build_yomitan_entries(
                 tags.append(jlpt.group(0))
         tag_str = " ".join(tags)
 
-        # Prefer longer, more specific grammar expressions slightly higher in lookup score
+        # Prefer longer, more specific grammar expressions slightly higher in lookup score.
+        # Yomitan v3 matches expression directly when reading is empty.
         for term in terms:
-            reading = "" if KANA_ONLY_RE.match(term) else ""
             score = min(100, len(term) * 5)
             entries.append([
                 term,       # expression
-                reading,    # reading
+                "",         # reading
                 tag_str,    # definition tags
                 "",         # deinflection rules (grammar expressions match directly)
                 score,      # popularity / ordering score
