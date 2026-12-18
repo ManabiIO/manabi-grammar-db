@@ -59,6 +59,121 @@ databases agree. Additional searchable public entries are allowed.
   --catalog /path/to/manabi-grammar-ja.mbcat --strict-catalog-versions
 ```
 
+## Whole EPUB profiling
+
+Use a local UTF-8 HTML/XHTML EPUB, an Apple release build and UTF-8 MeCab
+IPADIC. From this repository, set `swift` to the Swift package path, `book` to
+the EPUB and `catalog` to a verified binary catalog. For dictionary-backed
+results also export `MANABI_PROFILE_LEXICON` pointing to the uncompressed
+schema-v2 JMdict SQLite. Leaving it unset supplies empty lexical candidates,
+which changes the set of matches.
+
+```sh
+set -eo pipefail
+swift build --package-path "$swift" -c release --target ManabiGrammarAnalysis --jobs 2
+p="$swift/.build/release"
+d=$(mktemp -d)
+swiftc -parse-as-library -O -I "$p" -import-objc-header /opt/homebrew/include/mecab.h \
+  -L/opt/homebrew/lib -lmecab scripts/ProfileEPUB.swift \
+  "$p/ManabiGrammarAnalysis.o" -o "$d/ProfileEPUB"
+python3 scripts/profile_epub.py "$book" | /usr/bin/time -l "$d/ProfileEPUB" "$catalog" 4 verify
+```
+
+The extractor walks the entire spine in order, including navigation pages in
+the spine. It trims paragraph boundaries and removes ruby readings, scripts
+and styles. A terminating JSON null confirms the extractor finished. The
+profiler counts Unicode scalars, projected tokens and matches. `verify` hashes
+each complete block result in order. Repeat with `foundation` to independently
+encode the results with sorted keys and compare SHA-256. Use `throughput` to
+skip serializing the output. All modes include catalog load, MeCab and matching.
+The optional dictionary adds a file digest, a prepared statement inside a
+read-only transaction and a 4,096-entry expression cache. The profiler shares
+one MeCab model across mutable taggers, acquiring at most one per active
+worker. Extraction overlaps analysis. The timer and peak physical footprint
+cover the Swift process.
+
+### Initial four-worker results on an M1 Max
+
+Single paired runs with the same parser, 641-rule mobile catalog and complete
+output verification. The baseline uses Swift revision `fe3d368`, analyzing
+documents in batches of eight with four workers, then encoding the batch with
+Foundation. The new pipeline overlaps ordered delivery with the next blocks.
+The two novels contained 2,201 and 3,313 blocks (58,602 and 92,626 tokens).
+The optional dictionary contained 533,480 terms.
+
+| Unicode scalars | JMdict | Matches | Baseline | Streaming | Speedup | Peak MB before → after |
+| ---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| 93,473 | yes | 13,591 | 15.36 s | 1.84 s | 8.3× | 57.2 → 41.2 |
+| 149,350 | yes | 21,258 | 22.71 s | 2.42 s | 9.4× | 61.8 → 42.5 |
+| 93,473 | no | 10,380 | 13.64 s | 1.47 s | 9.3× | 49.3 → 35.3 |
+| 149,350 | no | 16,859 | 20.53 s | 1.96 s | 10.5× | 53.8 → 35.7 |
+
+Every pair produced the same SHA-256. These figures include scheduling and
+output encoding improvements. The initial streaming measurements used a
+single locked MeCab tagger and a read-only connection with a cache of
+expression rows. They predate the field masks and per-book evidence cache.
+
+### Second pass with the same four-worker limit
+
+The table compares the initial streaming executable with Swift `5053017`
+and the shared MeCab model in this profiler. Each cell is the median of three
+fresh processes with JMdict and full output verification. Each novel ran in
+the order A/B, B/A, A/B. Wall time includes setup and hashing. CPU time is
+user plus system time. MB are decimal peak physical footprint.
+
+| Scalars | Wall time before → after | Speedup | CPU before → after | Peak MB before → after |
+| ---: | ---: | ---: | ---: | ---: |
+| 93,473 | 1.962 → 1.025 s | 1.91× | 5.90 → 2.80 s | 41.0 → 41.6 |
+| 149,350 | 3.124 → 1.593 s | 1.96× | 9.89 → 4.80 s | 41.6 → 42.3 |
+
+First-block latency increased by about 13 ms to 102–116 ms with the extra
+catalog indexes. Concurrent builds affected these timings. In a separate
+three-pair run under heavier contention the medians were 3.26 → 1.68 s
+and 4.44 → 2.68 s. Compare both wall and CPU time on the same hardware.
+
+A final run of the original batch driver followed by the finished profiler
+with JMdict measured 16.95 → 1.19 s (14.3×) and 28.90 → 2.50 s (11.5×).
+These are single pairs under varying system load. Peak physical footprint
+fell from 57.2 to 41.3 MB and from 59.1 to 41.4 MB respectively.
+
+All six book/dictionary combinations, including a 46-block short work, had
+identical SHA-256 results across the original matcher, the optimized matcher
+and independent Foundation encoding. No EPUB text is included here.
+
+The separate 200-sentence holdout isolates the Swift matcher from EPUB
+extraction, MeCab and SQLite. With the same 641 rules and pretokenized input,
+the first streaming revision took 182.0 ms and the second took 89.4 ms
+(2.04×). Median sentence latency fell from 0.88 to 0.40 ms and p95 from
+1.48 to 0.90 ms. Both runs produced 710 matches. The search and JMdict
+fingerprint remained `90d441a5463556e2`.
+
+The matcher compiles sets of accepted surface forms, lemmas, IPADIC features
+and JMdict IDs into an index in memory. Each scope builds bitsets of matching
+token positions. Intersections evaluate a conjunction and rotations line up
+adjacent steps. The matcher can reject whole groups of alternatives before
+building any match objects. When positions share a bit, the filter keeps
+ambiguous candidates for exact validation. Very long scopes, exhausted
+prefilters and diagnostic requests retain the existing general traversal.
+
+A book reuses validated lexical rows for identical surface, reading and lemma
+bytes. The cache is local to one invocation, holds at most 1,024 entries and
+admits at most 1,024 charged bytes per entry. This is an accounting limit,
+not a resident memory measurement. Cached rows retain their original input
+charge and get fresh source offsets on every use. The pipeline continues to
+check the provider generation. Neither optimization changes the distributed
+catalog or adds persistent indexes.
+
+These are Mac measurements with a local parser. Measure Reader's own parser,
+lexical provider, text extraction and indexing on device before setting a
+latency or memory budget.
+
+For Reader, feed `GrammarAnalysisPipeline.analyzeBook` the same independent
+text blocks used for rendering. Match IDs and offsets are local to each block.
+Never cut a sentence or quote simply to fit a limit. Each block keeps the
+32,768-byte source limit and 2 MiB result limit. On iOS, at most four blocks
+execute and at most eight are outstanding per call. Stage results incrementally
+and commit after success so a late generation change invalidates the whole run.
+
 ## Shipping the read-only client on iOS
 
 Use a search-only `GrammarKnowledgeBase` until the reader needs structural
