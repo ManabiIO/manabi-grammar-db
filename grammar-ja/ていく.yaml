@@ -1,0 +1,15 @@
+headword: "ていく"
+ruleID: "grammar.ja.teiku.aspect"
+ruleVersion: 1
+jmdictMappings:
+- ids: [2654270, 1578850]
+  form: "て + 行く"
+examples: []
+alternativeForms:
+- て行く
+- てゆく
+- でいく
+exampleSentences:
+- sentence: どんどん増えていく。
+- sentence: これから少しずつ変化していった。
+- sentence: 毎日歩いていきます。

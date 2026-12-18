@@ -1,5 +1,5 @@
 ruleID: grammar.ja.bahodo.repeated-verb
-ruleVersion: 6
+ruleVersion: 7
 jmdictMappings:
 - ids: [2029040, 1436510]
   form: "ば + ほど"

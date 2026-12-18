@@ -334,6 +334,47 @@ class MeaningEvidenceTests(unittest.TestCase):
         errors = validate(self.root, manifest_data=self.manifest([vrec]))
         self.assertTrue(any("keep Tatoeba records in exampleAttributions" in e for e in errors), errors)
 
+    def test_non_english_locales_https_verified_blocks_and_authority_sources(self):
+        (self.grammar / "猫.ja.md").write_text("# 猫\n\n## Meaning\n\n猫は名詞です。\n", encoding="utf-8")
+        errors = validate(self.root, manifest_data=self.manifest())
+        self.assertTrue(any("grammar-ja/猫.ja.md: missing evidence inventory record" in e for e in errors), errors)
+        (self.grammar / "猫.ja.md").unlink()
+
+        record = copy.deepcopy(self.record)
+        record["status"] = "verified"
+        del record["uncovered"]
+        self.write_meaning(
+            f"# 猫\n\n## Meaning\n\nUncited paragraph.\n\n"
+            f"- [Source](<{self.source_url}>) — Supports the noun classification.\n"
+        )
+        record["meaningSHA256"] = self.meaning_hash()
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("uncited prose block" in e for e in errors), errors)
+
+        http_url = "http://example.org/grammar"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Source](<{http_url}>) — Supports the noun classification.\n")
+        http_record = copy.deepcopy(self.record)
+        http_record["meaningSHA256"] = self.meaning_hash()
+        http_record["sources"][0]["url"] = http_url
+        errors = validate(self.root, manifest_data=self.manifest([http_record]))
+        self.assertTrue(any("safe HTTPS URL" in e for e in errors), errors)
+
+        tracked_url = "https://example.org/grammar?utm_source=spam"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Source](<{tracked_url}>) — Supports the noun classification.\n")
+        tracked_record = copy.deepcopy(self.record)
+        tracked_record["meaningSHA256"] = self.meaning_hash()
+        tracked_record["sources"][0]["url"] = tracked_url
+        errors = validate(self.root, manifest_data=self.manifest([tracked_record]))
+        self.assertTrue(any("tracking parameters" in e for e in errors), errors)
+
+        traversal_url = "https://example.org/docs/../secret"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Source](<{traversal_url}>) — Supports the noun classification.\n")
+        traversal_record = copy.deepcopy(self.record)
+        traversal_record["meaningSHA256"] = self.meaning_hash()
+        traversal_record["sources"][0]["url"] = traversal_url
+        errors = validate(self.root, manifest_data=self.manifest([traversal_record]))
+        self.assertTrue(any("unsafe dot or backslash segments" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

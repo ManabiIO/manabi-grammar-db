@@ -1,0 +1,14 @@
+headword: "ことができる"
+ruleID: "grammar.ja.kotogadekiru.ability"
+ruleVersion: 1
+jmdictId: 1004550
+examples: []
+alternativeForms:
+- ことが出来る
+- 事ができる
+- 事が出来る
+exampleSentences:
+- sentence: 日本語を話すことができる。
+- sentence: ここで予約することができます。
+- sentence: 泳ぐことができない。
+- sentence: 無事にイベントへ参加することができました。

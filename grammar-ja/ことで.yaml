@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1788
-ruleVersion: 6
+ruleVersion: 7
 jmdictMappings:
 - ids: [1313580, 2028980]
   form: "こと + で"

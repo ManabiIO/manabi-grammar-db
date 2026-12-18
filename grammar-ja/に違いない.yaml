@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1552
-ruleVersion: 14
+ruleVersion: 15
 jmdictMappings:
 - ids: [2028990, 1610740]
   form: "に + 違いない"

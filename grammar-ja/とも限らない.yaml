@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1735
-ruleVersion: 4
+ruleVersion: 5
 jmdictMappings:
 - ids: [1008490, 2028940, 1264640, 2257550]
   form: "と + も + 限る + ない"

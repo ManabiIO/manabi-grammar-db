@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1611
-ruleVersion: 7
+ruleVersion: 8
 jmdictMappings:
 - ids: [1253780, 2028990]
   form: "隙 + に"

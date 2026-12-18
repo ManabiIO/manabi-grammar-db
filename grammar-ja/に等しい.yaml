@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1474
-ruleVersion: 5
+ruleVersion: 6
 jmdictMappings:
 - ids: [2028990, 1449330]
   form: "に + 等しい"

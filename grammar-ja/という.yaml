@@ -1,0 +1,12 @@
+headword: "という"
+ruleID: "grammar.ja.toiu.naming"
+ruleVersion: 1
+jmdictId: 1922760
+examples: []
+alternativeForms:
+- と言う
+- っていう
+exampleSentences:
+- sentence: コンビニ人間という本を読んだ。
+- sentence: 正常という枠の中にいる。
+- sentence: 明日帰るという話を聞いた。

@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1400
-ruleVersion: 6
+ruleVersion: 7
 jmdictMappings:
 - ids: [2654270, 1305380]
   form: "て + しまう"

@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.363
-ruleVersion: 7
+ruleVersion: 8
 jmdictMappings:
 - ids: [1457730, 2028990]
   form: "内 + に"

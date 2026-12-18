@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.523
-ruleVersion: 5
+ruleVersion: 6
 jmdictMappings:
 - ids: [1392580, 2028990]
   form: "前 + に"

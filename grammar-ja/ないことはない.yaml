@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.740
-ruleVersion: 6
+ruleVersion: 7
 jmdictMappings:
 - ids: [2257550, 2585230]
   form: "ない + ことは無い"

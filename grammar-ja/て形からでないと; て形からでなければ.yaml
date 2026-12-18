@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.317
-ruleVersion: 4
+ruleVersion: 5
 jmdictMappings:
 - ids: [2654270, 1002980, 2009070]
   form: "て + から + でないと"

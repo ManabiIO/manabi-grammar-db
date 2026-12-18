@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1314
-ruleVersion: 3
+ruleVersion: 4
 jmdictMappings:
 - ids: [1008490, 1633200, 2028990]
   form: "と + 言わんばかり + に"

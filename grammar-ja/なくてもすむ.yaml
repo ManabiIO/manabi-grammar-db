@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1673
-ruleVersion: 5
+ruleVersion: 6
 jmdictMappings:
 - ids: [2257550, 2264460, 1295070]
   form: "ない + ても + 済む"

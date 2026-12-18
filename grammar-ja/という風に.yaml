@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.830
-ruleVersion: 8
+ruleVersion: 9
 jmdictMappings:
 - ids: [1922760, 1499730, 2028990]
   form: "という + 風 + に"

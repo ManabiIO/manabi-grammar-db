@@ -1,0 +1,16 @@
+headword: "あとで"
+ruleID: "grammar.ja.atode.after"
+ruleVersion: 1
+jmdictId: 1269350
+examples: []
+alternativeForms:
+- 後で
+- たあとで
+- た後で
+- のあとで
+- の後で
+exampleSentences:
+- sentence: 仕事が終わったあとで飲みに行こう。
+- sentence: 食事の後で薬を飲む。
+- sentence: 映画を見た後で感想を話した。
+- sentence: 授業のあとで図書館へ行く。

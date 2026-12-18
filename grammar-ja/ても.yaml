@@ -1,0 +1,12 @@
+headword: "ても"
+ruleID: "grammar.ja.temo.concessive"
+ruleVersion: 1
+jmdictId: 2264460
+examples: []
+alternativeForms:
+- でも
+- なくても
+exampleSentences:
+- sentence: いくら食べても太らない。
+- sentence: 値段が高くても買いたい。
+- sentence: 静かでもなかなか眠れない。

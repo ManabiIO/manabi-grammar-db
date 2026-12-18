@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.784
-ruleVersion: 4
+ruleVersion: 5
 jmdictMappings:
 - ids: [2654270, 1296400]
   form: "て + ある"

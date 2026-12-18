@@ -1,0 +1,15 @@
+headword: "づらい"
+ruleID: "grammar.ja.zurai.hard-to"
+ruleVersion: 1
+jmdictId: 2096480
+examples: []
+alternativeForms:
+- 辛い
+- づらかった
+- づらくない
+exampleSentences:
+- sentence: この漢字は書きづらい。
+- sentence: 言いづらかった。
+- sentence: 分かりづらい説明だ。
+- sentence: 歩きづらくない。
+- sentence: 理解しづらい。

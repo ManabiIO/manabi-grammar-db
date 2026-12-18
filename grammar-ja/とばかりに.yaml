@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1755
-ruleVersion: 7
+ruleVersion: 8
 jmdictMappings:
 - ids: [1008490, 1010250]
   form: "と + ばかりに"

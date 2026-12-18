@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1734
-ruleVersion: 7
+ruleVersion: 8
 jmdictMappings:
 - ids: [1922760, 1313580, 1628500, 2029080]
   form: "という + こと + です + ね"

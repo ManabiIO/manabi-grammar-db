@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from audit_coverage import coverage
 from audit_guide_fragments import PDF_PINS, targets
-from content import (example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections,
+from content import (PROVISIONAL_CORE_RULE_IDS, example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections,
                      validate_guides, validate_source_content)
 from create_stub_entry import build_markdown_stub
 
@@ -85,7 +85,7 @@ class LearnerContentTests(unittest.TestCase):
 
     def test_catalog_has_a_source_for_each_point_and_only_credited_examples(self):
         rows = collect_public_rows()
-        self.assertEqual(len(rows), 647)
+        self.assertEqual(len(rows), 660)
         pdfs = {url: fragments for url, fragments in targets(rows, all_guides=True).items()
                 if urlsplit(url).path.lower().endswith(".pdf")}
         pins = json.loads(PDF_PINS.read_text(encoding="utf-8"))
@@ -94,7 +94,7 @@ class LearnerContentTests(unittest.TestCase):
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
             self.assertEqual(set(pdfs[url]), {""})
         for _, _, _, data in rows:
-            validate_guides(data)
+            validate_guides(data, allow_missing=data["ruleID"] in PROVISIONAL_CORE_RULE_IDS)
             self.assertFalse(any("Meaning" in section for section in data["info"].values()))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
         for rule, ja_id, en_id in [

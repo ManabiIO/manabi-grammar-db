@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.127
-ruleVersion: 4
+ruleVersion: 5
 jmdictMappings:
 - ids: [1469800, 1260670, 2028980]
   form: "の + 元 + で"

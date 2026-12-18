@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1787
-ruleVersion: 3
+ruleVersion: 4
 jmdictMappings:
 - ids: [1612190, 1502390, 2089020]
   form: "よくも + もの + だ"

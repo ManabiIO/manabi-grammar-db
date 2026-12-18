@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1617
-ruleVersion: 6
+ruleVersion: 7
 jmdictMappings:
 - ids: [1008490, 1452510]
   form: "と + 同時に"

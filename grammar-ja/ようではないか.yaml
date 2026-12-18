@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1267
-ruleVersion: 4
+ruleVersion: 5
 jmdictMappings:
 - ids: [2654300, 2027020]
   form: "う + ではないか"

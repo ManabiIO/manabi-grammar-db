@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1632
-ruleVersion: 5
+ruleVersion: 6
 jmdictMappings:
 - ids: [1382980, 2089020, 2654250]
   form: "積もり + だ + た"

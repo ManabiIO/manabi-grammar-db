@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1583
-ruleVersion: 14
+ruleVersion: 15
 jmdictMappings:
 - ids: [1610040, 2028980]
   form: "所為 + で"

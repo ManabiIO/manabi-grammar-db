@@ -1,5 +1,5 @@
 ruleID: grammar.ja.source.takoboto.1620
-ruleVersion: 5
+ruleVersion: 6
 jmdictMappings:
 - ids: [1436510, 2089020]
   form: "ほど + だ"

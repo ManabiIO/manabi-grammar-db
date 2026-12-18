@@ -1,0 +1,17 @@
+headword: "あいだに"
+ruleID: "grammar.ja.aidani.while"
+ruleVersion: 1
+jmdictMappings:
+- ids: [1215230]
+  form: "間 + に"
+examples: []
+alternativeForms:
+- 間に
+- ているあいだに
+- ている間に
+- の間に
+exampleSentences:
+- sentence: 子供が寝ているあいだに掃除した。
+- sentence: 夏休みの間に旅行した。
+- sentence: 待っている間に本を読んだ。
+- sentence: 日本にいる間に富士山に登りたい。
