@@ -251,8 +251,12 @@ private struct HighlightStudy {
             throw GrammarMatchError.invalidPattern("Unknown profile mode")
         }
         let start = ContinuousClock.now
+        // The two read-only stores share no initialization state. Keep both
+        // costs inside elapsed time, even when Reader would already own them.
+        let path = ProcessInfo.processInfo.environment["MANABI_PROFILE_LEXICON"]
+        async let openingLexicon = path.map { try BookLexicon(path: $0) }
         let catalog = try GrammarCatalog(binarySnapshot: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]), options: .mappedIfSafe))
-        let lexicon = try ProcessInfo.processInfo.environment["MANABI_PROFILE_LEXICON"].map(BookLexicon.init)
+        let lexicon = try await openingLexicon
         let identity = lexicon?.identity ?? "fixture"
         let provider = try GrammarLexicalProviderSession(identity: identity,
             categoryCoverage: lexicon?.categories ?? ["adj-i", "int", "n", "v1", "v5b", "v5g", "v5k", "v5m", "v5n", "v5r", "v5s", "v5t", "v5u", "vi-only", "vk", "vs", "vt"],
@@ -277,10 +281,11 @@ private struct HighlightStudy {
             let snapshot = try GrammarBookIndexSnapshot(sourceIdentity: "fixture", extractionIdentity: "spine-v1",
                 parserIdentity: "mecab", dictionaryIdentity: "ipadic", catalogIdentity: catalog.identity,
                 lexiconIdentity: identity)
+            let scanStart = ContinuousClock.now
             let index = try await pipeline.buildBookIndex(snapshot: snapshot, maxConcurrentBlocks: workers,
                 nextBlock: next, parse: { try parser.parse($0) })
-            let elapsed = start.duration(to: .now)
-            print("blocks=\(index.paragraphCount) matches=\(index.countsByRuleID.values.reduce(0,+)) indexBytes=\(index.encodedByteCount) elapsed=\(elapsed)")
+            let end = ContinuousClock.now
+            print("blocks=\(index.paragraphCount) matches=\(index.countsByRuleID.values.reduce(0,+)) indexBytes=\(index.encodedByteCount) elapsed=\(start.duration(to: end)) setup=\(start.duration(to: scanStart)) scan=\(scanStart.duration(to: end))")
             guard index.paragraphCount > 0 else { throw GrammarMatchError.invalidSourceEvidence }
             if mode == "taps" {
                 // A separate input pass permits checking every paragraph without

@@ -419,6 +419,57 @@ were 0.48 and 2.91 ms for the 2,201-paragraph novel and 0.67 and 2.71 ms
 for the 3,313-paragraph novel. These timings exclude Reader UI and the
 Reader-specific JMdict batch cache, which has separate regression tests.
 
+### Screening the first scan before dictionary lookup
+
+The book index screens candidate paths using token fields with JMdict
+conditions left open. It resolves rows for surviving predicates and lexical
+boundary exclusions. Scopes with possible pronunciation guides keep all
+rows. Larger scopes and catalogs beyond the screening budget use the full
+path. Exact matching, span queries, and on-demand rematching still run
+against the same read-only dictionary generation.
+
+The profiler now reports `setup`, `scan`, and total `elapsed` for `index`
+and `taps`. Setup opens the catalog and lexicon concurrently. Measure both
+the four-worker iOS limit and the eight-worker desktop default on a Mac.
+
+```sh
+for workers in 4 8; do
+  python3 scripts/profile_epub.py "$book" | /usr/bin/time -l "$d/ProfileEPUB" "$catalog" "$workers" index
+done
+```
+
+These M1 Max medians compare Swift `49e6f27` and its original profiler
+with the screened scan and updated profiler. Each configuration ran eight
+times per novel in a fresh process. The order alternated between baseline,
+four workers, eight workers and its reverse. Each process received the
+same pre-extracted paragraphs after it printed the lexicon identity.
+For comparability with the old executable, the scan column measures from
+that handoff to the first index result, including parser initialization.
+Total elapsed also includes catalog loading and the 51 MB dictionary
+digest. No run read a saved book index.
+
+| Paragraphs | Version | Scan | Total elapsed | CPU seconds | Peak MB |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 2,201 | Baseline, 4 workers | 1.406 s | 1.574 s | 3.13 | 42.47 |
+| 2,201 | Screened, 4 workers | 0.774 s | 0.917 s | 2.09 | 40.49 |
+| 2,201 | Screened, 8 workers | 0.722 s | 0.876 s | 2.11 | 41.82 |
+| 3,313 | Baseline, 4 workers | 2.239 s | 2.429 s | 5.17 | 42.86 |
+| 3,313 | Screened, 4 workers | 1.306 s | 1.454 s | 3.40 | 41.49 |
+| 3,313 | Screened, 8 workers | 1.063 s | 1.205 s | 3.42 | 43.24 |
+
+At four workers the scans improved by 1.82× and 1.71×. The desktop default
+gave 1.95× and 2.11×, or 1.80× and 2.02× including setup. The Mac was
+under varying load. These ratios are specific to this run, and physical
+iPhone measurements remain open. On all three EPUBs, rematching 5,560
+paragraphs reproduced the prior full evidence hashes, ordered highlights
+and index sizes of 11,644, 209,786 and 324,870 bytes.
+
+A separate test piped the EPUB extractor directly into each process under
+heavier contention. In four alternating pairs, median elapsed time including
+setup changed from 2.049 to 1.148 seconds and from 2.661 to 1.839 seconds.
+That is 1.78× and 1.45× for the streaming command. The 3–4× initial-scan
+goal remains open.
+
 ### Reusing Reader JMdict
 
 Build the alias supplement from an independently verified, complete
