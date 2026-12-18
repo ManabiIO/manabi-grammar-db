@@ -395,6 +395,30 @@ medians were 2.09 and 1.75 ms, with p95 of 9.36 and 6.15 ms. No tap triggered
 analysis of neighboring paragraphs. These results still leave the 5×
 first-scan target open.
 
+### Index compatibility and tap verification
+
+Swift `585c963` uses sorted rule IDs for index ordinals. JSON and binary
+catalogs can share an identity even when JSON authoring order differs from
+binary storage order. Rebuild indexes from the earlier engine revision on
+snapshot mismatch. The read-only catalog and dictionary files still work.
+
+Ten paired runs per novel compared `d442a84` and `585c963` with four workers.
+Each version ran first in five pairs. Load varied considerably between runs.
+The table gives medians for the same index workload on the M1 Max with
+the SQLite provider. The larger book showed little change in elapsed time.
+
+| Paragraphs | Elapsed seconds | CPU seconds | Peak MB |
+| ---: | ---: | ---: | ---: |
+| 2,201 | 0.804 → 0.769 | 2.58 → 2.50 | 42.2 → 42.5 |
+| 3,313 | 1.209 → 1.203 | 4.05 → 4.01 | 43.1 → 43.6 |
+
+Taps now check the ordered rule IDs and their spans directly
+against packed records. A separate sweep over all 5,560 paragraphs in the
+three books reproduced the full evidence hashes. Median and p95 times
+were 0.48 and 2.91 ms for the 2,201-paragraph novel and 0.67 and 2.71 ms
+for the 3,313-paragraph novel. These timings exclude Reader UI and the
+Reader-specific JMdict batch cache, which has separate regression tests.
+
 ### Reusing Reader JMdict
 
 Build the alias supplement from an independently verified, complete
