@@ -24,18 +24,71 @@ table before timing the client. Keep the source data, Swift toolchain and hardwa
 fixed when comparing changes.
 
 Omit `--catalog` to run just the database benchmarks. A trusted binary catalog
-enables the structural replay. The host supplies fixed IPADIC-style tokens and
-JMdict rows for 猫だけだ。 so tokenizer and dictionary I/O do not enter the
-measurements. The replay compares serial and parallel outputs, including marker
-positions and supplementary matches. It excludes catalog loading.
+enables two structural replays. One repeats 猫だけだ。 and one uses six different
+sentences from the morphology contract. They use fixed tokens and a small set
+of lexical rows. They compare serial and parallel matches, including marker
+positions and supplementary matches. Catalog loading, tokenization and
+dictionary I/O are outside these timings.
 
 For comparisons on identical data, pass `--expect-fingerprint 90d441a5463556e2`
 with the snapshot measured below. For a different build, record the baseline's
 `RESULT parityFingerprint` first. The fingerprint covers up to 25 ranked results
 for each of 608 distinct headwords and eight additional queries, including
 scores and field masks, plus five JMdict streams with token positions. The
-benchmark separately checks public-only ranking against the original SQL on
-14 queries and verifies all 64 long mappings at their expected positions.
+benchmark also checks all public-only list fields against fully decoded entries,
+ranking against the original SQL on 14 queries, and all 64 long mappings at
+their expected positions.
+
+## Third release profile
+
+Swift commits `96c0c98` and `8817120` are compared with `370a89e` on the same
+Mac and artifacts as the second profile. Times below are milliseconds per operation. The last column
+shows the range of medians across two runs with the same optimized client code.
+
+| Workload | Baseline | Optimized |
+| --- | ---: | ---: |
+| Public list, first 25 entries | 247.29 | 0.48–0.52 |
+| Public list, 25 entries at offset 323 | 248.39 | 0.48–0.50 |
+| Public list, last 12 entries | 244.17 | 0.25–0.27 |
+| Fresh public DB, first 25 hits for に | 12.06 | 1.68–2.05 |
+| Reused public DB, six queries | 11.58 | 4.30–4.89 |
+| Prepared analysis, one short sentence | 3.04 | 1.95–2.52 |
+| Six different sentences serially | 22.48 | 15.18–17.73 |
+| Six different sentences in parallel | 9.68 | 6.70–7.24 |
+| 64 repeated sentences serially | 183.14 | 127.10–131.42 |
+| 64 repeated sentences in parallel | 56.93 | 26.22–34.48 |
+
+Public browsing now pages in SQLite. Public list results decode identity,
+mappings, alternatives and the first example. Full lesson validation still
+runs on detail reads. Search checks a small bitset for missing three-byte
+sequences before applying SQLite LIKE to example text. These filters add
+256 bytes per cached row (about 162 KiB here, at most 1 MiB of bit storage)
+to the lazy projection described below. A first query that needs the projection
+still costs more. A fresh public search for `must` took 15.98 ms in the full run.
+Use the companion for interactive search when available.
+
+Native analysis retains the admitted candidates only while resolving span
+queries. It shares immutable graph data and prepares the subset of rules needed
+for sequence composition and source refinement. The public preflight and
+completion APIs remain available for external providers.
+
+A separate release run over `real-japanese-holdout-v2.json` used 2,867 fixed
+MeCab IPADIC tokens from 200 sentences and an empty lexical provider.
+The prepared pipeline returned 710 matches, with median latency of 7.02 ms
+per sentence and p95 of 12.64 ms. Outside the timed pass, the test compared
+the entire encoded result with explicit preflight and completion for every
+sentence. This checks execution parity, not linguistic accuracy. To repeat
+the check, set `MANABI_BENCHMARK_MBCAT_PATH` to the binary catalog and
+`MANABI_BENCHMARK_TOKENS_PATH` to the tokenized cases, then run
+`swift test -c release --filter testHoldoutSentenceLatencyBenchmark` in the
+Swift package. Each case supplies `id`, `genre`, `sentence` and an array of
+`tokens` with `surface`, `features`, `startUTF8` and `endUTF8`.
+
+For Reader startup, load the prepared binary catalog off the main thread
+and reuse the engine. In a separate round-trip check on the 641-rule JSON
+catalog, preparing JSON took 12.22 s and decoding the compact binary took
+79 ms. These are single Mac observations. Measure launch and passage analysis
+again on device with Reader's actual parser and lexicon.
 
 ## Second release profile
 
