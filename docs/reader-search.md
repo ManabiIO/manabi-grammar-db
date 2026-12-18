@@ -364,6 +364,37 @@ comparisons. Full verification was slower on the shorter novel. Shared
 recognition trades additional catalog memory and preparation for fewer
 repeated predicate walks. The first-scan 5× target remains open.
 
+### Whole-book scheduling and predicate masks
+
+Compare Swift `cdfe75e` with `a9b6df9` using the same profiler, parser,
+lexicon, catalog, inputs and four-worker limit. Both versions generated the
+same ordered evidence hashes. The index still uses 209,786 and 324,870 bytes.
+Each cell gives the median of four fresh processes per version, with paired
+order AB, BA, BA, AB. Each pair ran index mode followed by full verification.
+The machine was also running other jobs, so compare versions within each
+row. CPU seconds are user plus system time. Peak MB are physical footprint.
+
+| Paragraphs | Mode | Elapsed seconds | Speedup | CPU seconds | Peak MB |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 2,201 | Index | 1.572 → 1.194 | 1.32× | 3.28 → 3.04 | 42.6 → 41.9 |
+| 3,313 | Index | 2.750 → 2.198 | 1.25× | 5.40 → 5.04 | 43.6 → 43.2 |
+| 2,201 | Full JSON and SHA | 1.818 → 1.614 | 1.13× | 3.53 → 3.25 | 42.6 → 42.4 |
+| 3,313 | Full JSON and SHA | 3.842 → 3.356 | 1.14× | 5.75 → 5.47 | 43.0 → 43.5 |
+
+The index builder now encodes each completed block on its worker. A slow
+paragraph can hold up delivery while the other workers continue scanning.
+At four workers the window grew from eight to 32 blocks. Waiting results
+contain a digest, length and packed spans. Full evidence retains its original
+eight-block window. Both modes can resolve more predicates by integer ID,
+inline terminal checks during graph traversal and delay allocating fallback
+start positions until needed.
+
+The separate tap sweep on all three EPUBs reproduced the previous complete
+hashes after rematching all 5,560 paragraphs. Under heavy load the novel
+medians were 2.09 and 1.75 ms, with p95 of 9.36 and 6.15 ms. No tap triggered
+analysis of neighboring paragraphs. These results still leave the 5×
+first-scan target open.
+
 ### Reusing Reader JMdict
 
 Build the alias supplement from an independently verified, complete
