@@ -423,10 +423,11 @@ Reader-specific JMdict batch cache, which has separate regression tests.
 
 The book index screens candidate paths using token fields with JMdict
 conditions left open. It resolves rows for surviving predicates and lexical
-boundary exclusions. Scopes with possible pronunciation guides keep all
-rows. Larger scopes and catalogs beyond the screening budget use the full
-path. Exact matching, span queries, and on-demand rematching still run
-against the same read-only dictionary generation.
+boundary exclusions. For possible pronunciation guides, it requests
+readings for up to eight consecutive nouns before the opening parenthesis.
+Larger scopes and catalogs beyond the screening budget use the full path.
+Exact matching, span queries, and on-demand rematching still run against
+the same read-only dictionary generation.
 
 The profiler now reports `setup`, `scan`, and total `elapsed` for `index`
 and `taps`. Setup opens the catalog and lexicon concurrently. Measure both
@@ -506,6 +507,43 @@ full evidence hashes and index sizes above. Median tap times on the novels
 were 0.41 and 0.56 ms, with p95 of 2.47 and 2.02 ms. An experimental cache
 of per-token postings slightly increased CPU time on both novels and was
 discarded.
+
+### Skipping impossible branches before matching
+
+Swift `b06f251` shares a spelling lookup across morphology, rule and
+graph indexes. It skips a branch when a required group of literals is
+absent. For graph steps that need JMdict, the scan requests rows only
+where the remaining steps could still match. Independent component
+highlights use the selected source bytes directly. Ties and uncertain
+budgets still go through full evaluation.
+
+On the 92,626-token novel, diagnostic runs counted 3,269,061 graph node
+visits, down from 6,339,773. The same 21,070 graphs survived screening.
+Token positions requested from JMdict fell from 8,586 to 5,094.
+
+These M1 Max release medians use the same 641 rules, read-only SQLite
+dictionary and pre-extracted paragraphs as above. Each row covers all six
+orders of the three binaries, with a fresh process for every scan and
+no saved index. Compare within rows because machine load varied. The
+speedups compare the new scan with each earlier version.
+
+| Paragraphs | Workers | `ca6cd2f`, ms | `8e36f31`, ms | `b06f251`, ms | vs. `ca6cd2f` | vs. `8e36f31` |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,201 | 4 | 378.8 | 253.8 | 238.0 | 1.59× | 1.07× |
+| 3,313 | 4 | 646.9 | 457.4 | 397.9 | 1.63× | 1.15× |
+| 2,201 | 8 | 279.7 | 192.6 | 184.1 | 1.52× | 1.05× |
+| 3,313 | 8 | 563.4 | 378.5 | 334.9 | 1.68× | 1.13× |
+
+With four workers, the iOS limit, total time including setup fell from
+340.7 to 326.4 ms and 553.8 to 485.7 ms compared with `8e36f31`. CPU time fell
+from 1.085 to 1.000 s and 1.800 to 1.530 s. Peak footprint fell from
+41.00 to 40.09 MB and 42.13 to 41.03 MB. These figures exclude EPUB
+extraction. The 2× scan target and physical iPhone timing remain open.
+
+Rematching all 5,560 paragraphs preserved ordered highlights, full
+evidence hashes and encoded index sizes across the three EPUBs. Median
+and p95 tap times were 0.43 and 2.56 ms on the first novel and 0.60 and
+2.18 ms on the second.
 
 ### Reusing Reader JMdict
 
