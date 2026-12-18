@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1302
 ruleVersion: 5
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 子供に本を読ませた。

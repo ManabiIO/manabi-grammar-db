@@ -1,0 +1,14 @@
+headword: "かもしれない"
+ruleID: "grammar.ja.kamoshirenai.possibility"
+ruleVersion: 1
+jmdictId: 1002970
+levelLabel: "JLPT N4"
+examples: []
+alternativeForms:
+- かも知れない
+- かもしれません
+- かも
+exampleSentences:
+- sentence: 雨が降るかもしれない。
+- sentence: それは本当かもしれません。
+- sentence: 少しおかしいかも知れない。

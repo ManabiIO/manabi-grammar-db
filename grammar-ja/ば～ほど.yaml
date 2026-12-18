@@ -1,5 +1,5 @@
 ruleID: grammar.ja.bahodo.repeated-verb
-ruleVersion: 6
+ruleVersion: 7
 examples: []
 exampleSentences:
 - sentence: 読めば読むほど面白くなる。

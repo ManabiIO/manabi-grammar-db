@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1408
-ruleVersion: 15
+ruleVersion: 16
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: この字は読みにくい。

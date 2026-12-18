@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1537
-ruleVersion: 16
+ruleVersion: 17
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 昨日は食べすぎました。

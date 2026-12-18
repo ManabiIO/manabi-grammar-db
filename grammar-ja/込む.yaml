@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1729
-ruleVersion: 4
+ruleVersion: 5
+levelLabel: "JLPT N3"
 examples: []
 exampleSentences:
 - sentence: プールに飛び込んだ。

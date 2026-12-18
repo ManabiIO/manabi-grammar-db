@@ -1,0 +1,15 @@
+headword: "というのは"
+ruleID: "grammar.ja.toiunowa.topic-definition"
+ruleVersion: 1
+jmdictId: 1008500
+levelLabel: "JLPT N3"
+examples: []
+alternativeForms:
+- と言うのは
+- っていうのは
+exampleSentences:
+- sentence: 自由というのは大切なことだ。
+- sentence: 彼が来ないというのは本当ですか。
+- sentence: 成功するというのは簡単なことではない。
+- sentence: 「一期一会」というのは有名な言葉だ。
+- sentence: 雨だというのは分かっている。

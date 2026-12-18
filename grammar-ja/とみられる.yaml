@@ -1,5 +1,6 @@
 ruleID: grammar.ja.tomirareru.assessment
-ruleVersion: 8
+ruleVersion: 9
+levelLabel: "JLPT N2"
 examples: []
 exampleSentences:
 - sentence: クマは去ったとみられ、その後の目撃情報はありません。

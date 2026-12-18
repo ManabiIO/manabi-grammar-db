@@ -1,5 +1,6 @@
 ruleID: grammar.ja.youninaru.change
 ruleVersion: 7
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 朝に走るようになった。

@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.725
-ruleVersion: 6
+ruleVersion: 7
+levelLabel: "JLPT N5"
 examples: []
 exampleSentences:
 - sentence: 雨だが出発する。

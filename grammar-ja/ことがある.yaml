@@ -1,5 +1,6 @@
 ruleID: grammar.ja.kotogaaru.occurrence-experience
 ruleVersion: 16
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 休日に料理することがある。

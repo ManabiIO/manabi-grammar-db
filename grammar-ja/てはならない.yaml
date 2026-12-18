@@ -1,0 +1,14 @@
+headword: "てはならない"
+ruleID: "grammar.ja.tewanaranai.prohibition"
+ruleVersion: 1
+levelLabel: "JLPT N2"
+examples: []
+alternativeForms:
+- てはなりません
+- ではならない
+- てはならなかった
+exampleSentences:
+- sentence: 秘密を漏らしてはならない。
+- sentence: 忘れてはなりません。
+- sentence: 決して諦めてはならない。
+- sentence: 油断してはならなかった。

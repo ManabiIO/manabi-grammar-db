@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1400
-ruleVersion: 6
+ruleVersion: 7
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 本を読んでしまう。

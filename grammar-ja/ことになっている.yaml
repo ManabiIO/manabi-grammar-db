@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.793
-ruleVersion: 4
+ruleVersion: 5
+levelLabel: "JLPT N3"
 examples: []
 exampleSentences:
 - sentence: 八時に会うことになっている。

@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1127
 ruleVersion: 5
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 新聞を買ってくる。

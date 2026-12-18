@@ -1,0 +1,18 @@
+headword: "てもいい"
+ruleID: "grammar.ja.temoii.permission"
+ruleVersion: 1
+jmdictId: 2822120
+levelLabel: "JLPT N5"
+examples: []
+alternativeForms:
+- でもいい
+- なくてもいい
+- てもよい
+- てもかまわない
+- ても大丈夫
+exampleSentences:
+- sentence: ここを使ってもいいですよ。
+- sentence: もう帰ってもいいよ。
+- sentence: 明日は行かなくてもいいです。
+- sentence: 静かでもいい。
+- sentence: 食べてもかまわない。

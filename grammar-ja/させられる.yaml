@@ -1,0 +1,15 @@
+headword: "させられる"
+ruleID: "grammar.ja.saserareru.causative-passive"
+ruleVersion: 1
+jmdictMappings:
+- ids: [2568020, 2568000]
+  form: "させる + られる"
+levelLabel: "JLPT N4"
+examples: []
+alternativeForms:
+- せられる
+exampleSentences:
+- sentence: 毎日残業させられる。
+- sentence: 子供のころ、野菜を食べさせられた。
+- sentence: 校庭を十周走らせられた。
+- sentence: 急な変更に対応させられました。

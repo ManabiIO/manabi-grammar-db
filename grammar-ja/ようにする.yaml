@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.761
-ruleVersion: 6
+ruleVersion: 7
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 朝に走るようにした。

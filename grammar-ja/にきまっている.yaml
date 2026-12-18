@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.275
-ruleVersion: 5
+ruleVersion: 6
+levelLabel: "JLPT N3"
 examples: []
 exampleSentences:
 - sentence: 失敗するにきまっている。

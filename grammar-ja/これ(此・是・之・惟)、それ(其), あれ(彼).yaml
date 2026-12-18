@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.580
 ruleVersion: 2
+levelLabel: "JLPT N5"
 examples: []
 exampleSentences:
 - sentence: これは私の本です。

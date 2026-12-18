@@ -1,5 +1,6 @@
 ruleID: grammar.ja.rerurareru.suffix
 ruleVersion: 9
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 手紙が読まれた。

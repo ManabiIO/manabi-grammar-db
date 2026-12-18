@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.55
-ruleVersion: 13
+ruleVersion: 14
+levelLabel: "JLPT N3"
 examples: []
 exampleSentences:
 - sentence: 両親のおかげで勉強できる。

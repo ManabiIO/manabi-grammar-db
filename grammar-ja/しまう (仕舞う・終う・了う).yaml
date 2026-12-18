@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.718
-ruleVersion: 9
+ruleVersion: 10
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 宿題をやってしまった。

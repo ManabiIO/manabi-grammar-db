@@ -1,0 +1,21 @@
+headword: "のではないか"
+ruleID: "grammar.ja.nodewanaika.rhetorical-conjecture"
+ruleVersion: 1
+jmdictMappings:
+- ids: [2027020]
+  form: "の + ではないか"
+- ids: [2819990]
+  form: "ん + じゃないか"
+levelLabel: "JLPT N3"
+examples: []
+alternativeForms:
+- んじゃないか
+- のではないだろうか
+- ではないでしょうか
+- んじゃないかな
+exampleSentences:
+- sentence: 彼はもう知っているのではないか。
+- sentence: 雨が降るんじゃないかな。
+- sentence: 間違いではないでしょうか。
+- sentence: 本当なのではないかと思います。
+- sentence: 難しいんじゃないですか。

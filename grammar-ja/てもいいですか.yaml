@@ -1,5 +1,6 @@
 ruleID: grammar.ja.temoiidesuka.permission
 ruleVersion: 7
+levelLabel: "JLPT N5"
 examples: []
 exampleSentences:
 - sentence: この席に座ってもいいですか。

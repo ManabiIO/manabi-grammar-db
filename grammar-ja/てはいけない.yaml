@@ -1,5 +1,5 @@
 ruleID: grammar.ja.tewaikenai.prohibition
-ruleVersion: 5
+ruleVersion: 6
 examples: []
 exampleSentences:
 - sentence: ここで泳いではいけない。

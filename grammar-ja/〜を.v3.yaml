@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.767
 ruleVersion: 4
+levelLabel: "JLPT N5"
 examples: []
 exampleSentences:
 - sentence: 部屋を出た。

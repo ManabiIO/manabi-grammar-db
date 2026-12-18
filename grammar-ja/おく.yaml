@@ -1,5 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1350
 ruleVersion: 8
+levelLabel: "JLPT N4"
 examples: []
 exampleSentences:
 - sentence: 窓を開けておく。
