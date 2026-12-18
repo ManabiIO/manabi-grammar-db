@@ -39,6 +39,66 @@ benchmark also checks all public-only list fields against fully decoded entries,
 ranking against the original SQL on 14 queries, and all 64 long mappings at
 their expected positions.
 
+## Article profiling and bundle verification
+
+Pass `--tokens /path/to/cases.json` with `--catalog` to profile an article.
+The input uses the tokenized sentence format below. The replay joins the
+sentences with newlines and requires a single document within the engine's
+32,768-byte input limit and output limits. Use `--documents-only` when testing a
+different collection without the search benchmark's specific JMdict chains.
+That mode skips the search fingerprint. The profiler reports catalog alignment
+separately so an existing mixed-snapshot timing can be reproduced.
+
+Before distributing a set of files to Reader, run the Swift CLI's strict check
+from the Swift package. This checks the third file even when the two SQLite
+databases agree. Additional searchable public entries are allowed.
+
+```sh
+.build/release/manabi-grammar-db verify-bundle /path/to/manabi-grammar.sqlite \
+  --companion /path/to/manabi-grammar-companion.sqlite \
+  --catalog /path/to/manabi-grammar-ja.mbcat --strict-catalog-versions
+```
+
+### Fourth release profile
+
+The original 647-entry pair and 641-rule catalog used for the earlier timings
+are **mixed snapshots**. The two SQLite files agree, but 13 catalog IDs have
+no public entry and 201 shared IDs differ in version. This combination is
+useful for reproducible performance comparisons only. One article match had
+no corresponding public lesson. The profiler now prints these discrepancies,
+and strict bundle verification rejects the combination.
+
+The comparison below uses that same input on a Mac in release mode, starting
+from Swift commit `8817120`. The 200-sentence article contained 2,867 tokens,
+710 structural matches, 205 distinct confirmed rules and 14 supplementary hits.
+The replay uses an empty structural lexicon and three fixed JMdict rows for
+supplementary matching. Measurements exclude parsing, structural matching and
+UI drawing. Each tap sweep queries all 2,867 tokens once. The UTF-8 sweep
+queries their starting offsets.
+
+| Operation | Before | After |
+| --- | ---: | ---: |
+| Add display metadata and mappings to the article | 93.15 ms | 4.78 ms |
+| Token tap sweep | 80.17 ms | 0.64 ms |
+| UTF-8 tap sweep | 83.34 ms | 0.76 ms |
+| Article summary and JLPT breakdown | 0.89 ms | 0.50 ms |
+
+A separate compatibility run used a temporary pair built from the website's
+660-entry dataset with the same binary catalog. All 641 rule identities and
+versions matched. All 710 confirmed hits resolved to public entries, and the
+default display fields, mappings and spans agreed with full lesson resolution.
+This fixture has only 13 JMdict mappings and produced no supplementary hits.
+Opening the engine, warming the pair and releasing it took a median of 46.61 ms
+with the OS file cache available. Neither run included licensed explanations.
+
+For normal article analysis, keep `resolveFullEntries` off. The default reads
+identity and mapping fields once per distinct public entry. Request a full
+lesson when the reader opens it. The token lookup index is derived in memory,
+including after decoding saved results. It is used for at least 32 total hits,
+at most 32,768 ordered tokens and at most 131,072 match-to-token references.
+Other inputs retain scan behavior. These limits bound index construction and
+do not truncate matches. The databases remain read-only.
+
 ## Third release profile
 
 Swift commits `96c0c98` and `8817120` are compared with `370a89e` on the same

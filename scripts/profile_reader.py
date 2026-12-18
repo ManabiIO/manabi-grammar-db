@@ -46,8 +46,14 @@ def main() -> int:
     parser.add_argument("--grammar-db", type=Path, default=ROOT / "dist/manabi-grammar.sqlite")
     parser.add_argument("--registry", type=Path, default=ROOT / "dist/reference-registry.json")
     parser.add_argument("--catalog", type=Path, help="Paired .mbcat for prepared document analysis")
+    parser.add_argument("--tokens", type=Path, help="Tokenized sentence JSON for article enrichment and tap timings")
+    parser.add_argument("--documents-only", action="store_true", help="Skip snapshot-specific search and JMdict fixtures")
     parser.add_argument("--expect-fingerprint", help="Fail on different ranked hits or token spans")
     args = parser.parse_args()
+    if (args.tokens or args.documents_only) and not args.catalog:
+        parser.error("--tokens and --documents-only require --catalog")
+    if args.documents_only and args.expect_fingerprint:
+        parser.error("--documents-only skips the search fingerprint")
     package = args.swift_package.resolve(strict=True)
     if not (package / "Tests/ManabiGrammarDBTests" / f"{BENCHMARK}.swift").is_file():
         parser.error(f"Swift checkout lacks {BENCHMARK}")
@@ -55,6 +61,9 @@ def main() -> int:
     companion = args.companion.resolve(strict=True)
     registry_sha = check_pair(grammar, companion, args.registry)
     env = os.environ.copy()
+    env.pop("MANABI_BENCHMARK_TOKENS_PATH", None)
+    if args.tokens:
+        env["MANABI_BENCHMARK_TOKENS_PATH"] = str(args.tokens.resolve(strict=True))
     env.pop("MANABI_GRAMMAR_CATALOG", None)
     env.pop("MANABI_GRAMMAR_EXPECT_FINGERPRINT", None)
     if args.catalog:
@@ -63,8 +72,9 @@ def main() -> int:
         env["MANABI_GRAMMAR_CATALOG"] = str(args.catalog.resolve(strict=True))
     if args.expect_fingerprint:
         env["MANABI_GRAMMAR_EXPECT_FINGERPRINT"] = args.expect_fingerprint.lower()
+    test_filter = BENCHMARK + ".testPreparedDocument" if args.documents_only else BENCHMARK
     return subprocess.run(
-        ["swift", "test", "-c", "release", "--jobs", "2", "--filter", BENCHMARK],
+        ["swift", "test", "-c", "release", "--jobs", "2", "--filter", test_filter],
         cwd=package,
         env={
             **env,

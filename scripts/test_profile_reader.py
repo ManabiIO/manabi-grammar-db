@@ -1,15 +1,29 @@
-from contextlib import closing
+from contextlib import closing, redirect_stderr
 import hashlib
+import io
 from pathlib import Path
 import shutil
 import sqlite3
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from profile_reader import check_pair
+from profile_reader import check_pair, main
 
 
 class ReaderProfileTests(unittest.TestCase):
+    def test_article_profile_arguments(self):
+        base = ["profile_reader", "--swift-package", ".", "--companion", "companion.sqlite"]
+        for args in [
+            ["--tokens", "cases.json"],
+            ["--documents-only"],
+            ["--documents-only", "--catalog", "rules.mbcat", "--expect-fingerprint", "abc"],
+        ]:
+            with self.subTest(args=args), patch("sys.argv", base + args), redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as exit_status:
+                    main()
+                self.assertEqual(exit_status.exception.code, 2)
+
     def test_pair_requires_same_registry_and_rule_versions(self):
         folder = Path(tempfile.mkdtemp(prefix="grammar-reader-profile-")).resolve()
         trash = Path.home() / ".Trash"
