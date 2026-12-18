@@ -59,7 +59,91 @@ databases agree. Additional searchable public entries are allowed.
   --catalog /path/to/manabi-grammar-ja.mbcat --strict-catalog-versions
 ```
 
-### Fourth release profile
+## Shipping the read-only client on iOS
+
+Use a search-only `GrammarKnowledgeBase` until the reader needs structural
+matching. Load the catalog off the main thread and pass it to
+`GrammarEngine(catalog:knowledgeBase:)` with that same knowledge base.
+Ship one catalog per language. The existing MBGCAT03
+format works across platforms. On macOS, pack it once for an Apple client
+with Compression.framework support. Use a fresh output path.
+
+```sh
+cli=.build/release/manabi-grammar-db
+"$cli" pack-catalog rules.mbcat --output mobile.mbcat
+"$cli" verify-bundle public.sqlite --companion companion.sqlite \
+  --catalog mobile.mbcat --strict-catalog-versions
+for file in rules.mbcat mobile.mbcat; do
+  /usr/bin/time -l "$cli" verify-catalog "$file"
+done
+```
+
+The loader verifies the packed body checksum, then streams independent LZ4
+blocks through a reusable 64 KiB window with one extra byte for length checks.
+Fields crossing blocks may need temporary storage. No expanded catalog is
+written to disk. The loader builds the same in-memory rules from either file.
+The graph node stride fell from eight to six bytes. For the 687,707 nodes in
+this catalog, the node data alone shrank by 1,375,414 bytes (1.31 MiB).
+
+Five alternating pairs of fresh Mac release CLI processes gave the following
+medians for 641 rules. Both paths used `.mappedIfSafe`. Decoding includes the
+checksum and excludes opening the file. Resident memory includes file-backed
+pages, so use the peak physical footprint to judge process memory cost.
+
+| Catalog measurement | Portable MBGCAT03 | Apple MBGLZ401 |
+| --- | ---: | ---: |
+| File size | 12,291,178 bytes | 5,629,597 bytes |
+| Decode | 49.37 ms | 49.74 ms |
+| Resident memory after decode | 45.23 MiB | 39.41 MiB |
+| Peak physical footprint | 28.11 MiB | 28.64 MiB |
+
+The 54.2% saving applies to the installed catalog alone. It excludes the
+SQLite pair, app packaging and any download compression. The aligned
+660-entry pair passed strict verification with the packed file. The median
+fresh engine open, warmup and teardown took 53.12–63.56 ms across two runs.
+
+On a memory warning or when backgrounding, call `await engine.releaseMemory()`
+or `await knowledgeBase.releaseMemory()`. This evicts packed search and JMdict
+indexes, decoded lesson and display caches, the public fallback projection
+and reclaimable SQLite pages. Active reads can retain or reload those values.
+Release the engine and other catalog references to free the compiled rules.
+
+Each parallel iOS document uses at most four workers. A delayed first scope
+can hold up to eight scopes in progress or waiting for ordered merge. These
+are conservative initial limits. Use the serial API for a mutable parser.
+The 2 MiB document limit is checked incrementally using batches of 64 tokens
+and 16 matches, including the exact counts of JSON separators and metadata.
+Canonical encoding still determines match identities.
+
+### Article memory profile
+
+Five alternating pairs of fresh Mac release processes replayed the same
+2,867 tokens through `GrammarAnalysisPipeline.analyzeDocument` in parallel.
+The harness used the packed catalog, pretokenized input, and empty lexical
+provider from the article benchmark. It stopped after structural analysis,
+before SQLite enrichment or drawing. Both builds already had six-byte graph
+nodes and bounded parallel merging. The comparison isolates the changes
+to JSON size checks in Swift commit `fe3d368`.
+
+| Median per process, measured with `/usr/bin/time -l` | Full document encoding | Incremental counting |
+| --- | ---: | ---: |
+| Peak physical footprint | 50.77 MiB | 41.20 MiB |
+| Wall time including setup | 0.59 s | 0.61 s |
+| Structural matches | 710 | 710 |
+
+The peak fell by 18.8%. Wall times overlapped (0.56–0.66 s and 0.51–0.62 s).
+Both methods counted exactly 1,414,925 bytes on this input. In the full
+release run with the mixed snapshots below, the search and JMdict fingerprint
+remained `90d441a5463556e2`. Six warm autocomplete queries took 270 µs and
+the mixed 1,000-token JMdict stream took 126 µs. Standalone sentence analysis
+returned 710 matches over 200 sentences with p50 7.30 ms and p95 13.22 ms.
+
+The Swift package cross-built in release mode for arm64 iOS 15. All timings
+and memory measurements here are from a Mac. Validate on a physical iPhone
+with Reader's parser, dictionary, UI and licensed content before choosing
+device-specific limits.
+
+## Fourth release profile
 
 The original 647-entry pair and 641-rule catalog used for the earlier timings
 are **mixed snapshots**. The two SQLite files agree, but 13 catalog IDs have
