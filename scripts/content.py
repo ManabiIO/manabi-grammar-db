@@ -9,6 +9,10 @@ from urllib.parse import urlsplit
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
+try:
+    import jsonschema_rs as _jsonschema_rs
+except ImportError:
+    _jsonschema_rs = None
 from markdown_it import MarkdownIt
 
 from local_translation import source_only
@@ -96,10 +100,42 @@ StrictLoader.add_implicit_resolver(
     "tag:yaml.org,2002:bool", re.compile(r"^(?:true|false|True|False|TRUE|FALSE)$"), list("tTfF")
 )
 
+_BOOL_RESOLVER_RE = re.compile(r"^(?:true|false|True|False|TRUE|FALSE)$")
+_FORMAT_CHECKER = FormatChecker()
+_VALIDATOR_CACHE: dict[int, tuple[dict, Draft202012Validator]] = {}
+_RS_VALIDATOR_CACHE: dict[int, tuple[dict, object]] = {}
+
+if hasattr(yaml, "CSafeLoader"):
+    class _StrictCLoader(yaml.CSafeLoader):
+        yaml_implicit_resolvers = {
+            key: [(tag, expr) for tag, expr in items if tag != "tag:yaml.org,2002:bool"]
+            for key, items in yaml.CSafeLoader.yaml_implicit_resolvers.items()
+        }
+        construct_mapping = StrictLoader.construct_mapping
+
+    _StrictCLoader.add_implicit_resolver("tag:yaml.org,2002:bool", _BOOL_RESOLVER_RE, list("tTfF"))
+else:
+    _StrictCLoader = None
+
+
+def _has_yaml_alias(cleaned: str) -> bool:
+    if "*" not in cleaned or _StrictCLoader is None:
+        return False
+    loader = yaml.CSafeLoader(cleaned)
+    try:
+        while loader.check_event():
+            if isinstance(loader.get_event(), yaml.AliasEvent):
+                return True
+        return False
+    finally:
+        loader.dispose()
+
 
 def load_yaml(text, source="<yaml>"):
+    cleaned = text.removeprefix("\ufeff")
     try:
-        data = yaml.load(text.removeprefix("\ufeff"), Loader=StrictLoader)
+        loader = _StrictCLoader if (_StrictCLoader is not None and not _has_yaml_alias(cleaned)) else StrictLoader
+        data = yaml.load(cleaned, Loader=loader)
     except yaml.YAMLError as error:
         raise ValueError(f"{source}: {error}") from error
     if not isinstance(data, dict):
@@ -122,8 +158,37 @@ def source_locations(text, source):
     return locations
 
 
+def _validator(schema):
+    key = id(schema)
+    cached = _VALIDATOR_CACHE.get(key)
+    if cached is not None and cached[0] is schema:
+        return cached[1]
+    validator = Draft202012Validator(schema, format_checker=_FORMAT_CHECKER)
+    if len(_VALIDATOR_CACHE) >= 64:
+        _VALIDATOR_CACHE.clear()
+    _VALIDATOR_CACHE[key] = (schema, validator)
+    return validator
+
+
+def _rs_validator(schema):
+    if _jsonschema_rs is None:
+        return None
+    key = id(schema)
+    cached = _RS_VALIDATOR_CACHE.get(key)
+    if cached is not None and cached[0] is schema:
+        return cached[1]
+    validator = _jsonschema_rs.Draft202012Validator(schema, validate_formats=True)
+    if len(_RS_VALIDATOR_CACHE) >= 64:
+        _RS_VALIDATOR_CACHE.clear()
+    _RS_VALIDATOR_CACHE[key] = (schema, validator)
+    return validator
+
+
 def validate(data, schema, source):
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    rs = _rs_validator(schema)
+    if rs is not None and rs.is_valid(data):
+        return
+    validator = _validator(schema)
     errors = list(validator.iter_errors(data))
     if errors:
         details = "; ".join(f"{'.'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}" for error in errors)
