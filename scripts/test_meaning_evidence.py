@@ -211,6 +211,129 @@ class MeaningEvidenceTests(unittest.TestCase):
             self.root, manifest_data=self.manifest()
         )))
 
+    def test_malformed_manifest_and_wiktionary_query_chars_are_handled(self):
+        from validate_meaning_evidence import registered_url
+
+        self.assertEqual(validate(self.root, manifest_data=[]), ["meaning evidence inventory must be an object"])
+        errors = validate(self.root, manifest_data={"schemaVersion": 1, "entries": ["bad-entry"]})
+        self.assertTrue(any("record must be an object" in error for error in errors), errors)
+        url = registered_url({"sourceID": "wiktionary", "pageTitle": "A&B=C", "revision": 42})
+        self.assertEqual(url, "https://en.wiktionary.org/w/index.php?title=A%26B%3DC&oldid=42")
+
+    def test_non_english_and_other_target_language_meanings_are_audited(self):
+        (self.grammar / "猫.ja.md").write_text("# 猫\n\n## Meaning\n\n猫は名詞です。\n", encoding="utf-8")
+        ko_dir = self.root / "grammar-ko"
+        ko_dir.mkdir()
+        (ko_dir / "고양이.yaml").write_text("ruleID: grammar.ko.cat\nruleVersion: 1\nexamples: []\n", encoding="utf-8")
+        (ko_dir / "고양이.en.md").write_text("# 고양이\n\n## Meaning\n\nUncited Korean claim.\n", encoding="utf-8")
+        errors = validate(self.root, manifest_data=self.manifest())
+        self.assertTrue(any("grammar-ja/猫.ja.md: missing evidence inventory record" in e for e in errors), errors)
+        self.assertTrue(any("grammar-ko/고양이.en.md: missing evidence inventory record" in e for e in errors), errors)
+
+    def test_verified_status_rejects_uncovered_field_and_uncited_prose_blocks(self):
+        record = copy.deepcopy(self.record)
+        record["status"] = "verified"
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("must not declare uncovered claims" in e for e in errors), errors)
+
+        del record["uncovered"]
+        self.write_meaning(
+            f"# 猫\n\n## Meaning\n\nUncited first paragraph.\n\n"
+            f"- [Source](<{self.source_url}>) — Supports the noun classification.\n"
+        )
+        record["meaningSHA256"] = self.meaning_hash()
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("uncited prose block" in e for e in errors), errors)
+
+        self.write_meaning(
+            f"# 猫\n\n## Meaning\n\n### Usage\n\n"
+            f"Cats are nouns ([Source](<{self.source_url}>) — Supports the noun classification.).\n"
+        )
+        record["meaningSHA256"] = self.meaning_hash()
+        self.assertEqual(validate(self.root, manifest_data=self.manifest([record])), [])
+
+    def test_https_is_required_and_tatoeba_cannot_be_sole_grammar_source(self):
+        http_url = "http://example.org/grammar"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Source](<{http_url}>) — Supports the noun classification.\n")
+        record = copy.deepcopy(self.record)
+        record["meaningSHA256"] = self.meaning_hash()
+        record["sources"][0]["url"] = http_url
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("safe HTTPS URL" in e for e in errors), errors)
+
+        tatoeba_url = "https://tatoeba.org/en/sentences/show/1"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Tatoeba](<{tatoeba_url}>) — Example sentence only.\n")
+        record = copy.deepcopy(self.record)
+        record["meaningSHA256"] = self.meaning_hash()
+        record["sources"] = [{
+            "id": "tatoeba:ja-sentence-1",
+            "kind": "independent",
+            "label": "Tatoeba 1",
+            "url": tatoeba_url,
+            "scope": "Example sentence only.",
+        }]
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("non-Tatoeba grammar authority source" in e for e in errors), errors)
+
+    def test_jlse_and_ninjal_bound_references_resolve_canonical_urls(self):
+        from validate_meaning_evidence import registered_url, registered_urls
+
+        jlse_ref = {"id": "jlse:77953.2", "sourceID": "jlse", "answerID": 77953, "revisionNumber": 2}
+        ninjal_ref = {"id": "ninjal:85ff92138583f7b6.1", "sourceID": "ninjal", "member": "x.xml", "sense": 1}
+        self.assertEqual(registered_url(jlse_ref), "https://japanese.stackexchange.com/revisions/77953/2")
+        self.assertIn("https://japanese.stackexchange.com/a/77953", registered_urls(jlse_ref))
+        self.assertEqual(registered_url(ninjal_ref), "https://doi.org/10.15084/0002000610")
+
+    def test_tracking_params_untrusted_independent_host_and_verified_tatoeba_source_are_rejected(self):
+        tracked_url = "https://example.org/grammar?utm_source=spam"
+        self.write_meaning(f"# 猫\n\n## Meaning\n\n[Source](<{tracked_url}>) — Supports the noun classification.\n")
+        record = copy.deepcopy(self.record)
+        record["meaningSHA256"] = self.meaning_hash()
+        record["sources"][0]["url"] = tracked_url
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("tracking parameters" in e for e in errors), errors)
+
+        # When references/trusted-sources.json is present, unapproved independent hosts fail.
+        (self.root / "references/trusted-sources.json").write_text(json.dumps({
+            "schemaVersion": 1,
+            "hosts": {
+                "www.coelang.tufs.ac.jp": {
+                    "name": "TUFS",
+                    "tier": "academic_institutional",
+                    "humanMade": True,
+                    "rationale": "University module.",
+                }
+            },
+        }), encoding="utf-8")
+        self.write_meaning(
+            f"# 猫\n\n## Meaning\n\n[Source](<{self.source_url}>) — Supports the noun classification.\n"
+        )
+        record = copy.deepcopy(self.record)
+        record["meaningSHA256"] = self.meaning_hash()
+        errors = validate(self.root, manifest_data=self.manifest([record]))
+        self.assertTrue(any("not an approved grammar source" in e for e in errors), errors)
+
+        # Verified status rejects tatoeba: in sources even alongside a valid authority source.
+        tufs_url = "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/095.html"
+        tatoeba_url = "https://tatoeba.org/en/sentences/show/1"
+        self.write_meaning(
+            f"# 猫\n\n## Meaning\n\n- [TUFS](<{tufs_url}>) — Supports the noun classification.\n"
+            f"- [Tatoeba](<{tatoeba_url}>) — Attests sentence.\n"
+        )
+        vrec = {
+            "path": "grammar-ja/猫.en.md",
+            "ruleID": "grammar.ja.cat",
+            "status": "verified",
+            "exampleProvenance": "Verified.",
+            "meaningSHA256": self.meaning_hash(),
+            "sources": [
+                {"id": "tufs:095", "kind": "independent", "label": "TUFS", "url": tufs_url, "scope": "Supports the noun classification."},
+                {"id": "tatoeba:ja-sentence-1", "kind": "independent", "label": "Tatoeba", "url": tatoeba_url, "scope": "Attests sentence."},
+            ],
+        }
+        errors = validate(self.root, manifest_data=self.manifest([vrec]))
+        self.assertTrue(any("keep Tatoeba records in exampleAttributions" in e for e in errors), errors)
+
 
 if __name__ == "__main__":
     unittest.main()

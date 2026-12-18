@@ -114,6 +114,26 @@ class KyotoTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "final translation"):
             ky.read_selected(self.root, {self.key})
 
+    def test_incomplete_xml_metadata_raises_value_error(self):
+        source = {"id": "wikipedia-kyoto-ja"}
+        manifest = {"schema_version": 1, "source_id": source["id"], "source_config_sha256": ky.digest(source),
+                    "mode": "full", "upstream_date": None, "request": {}, "files": []}
+        pin = ky.digest(manifest)
+        manifest.update(source=source, snapshot_id=pin)
+        (self.root / "manifest.json").write_text(json.dumps(manifest))
+        self.enterContext(patch.object(ky, "SNAPSHOT", pin))
+        archive = self.root / ky.ARCHIVE
+        xml = '<art><sen id="1"><j>A</j><e type="check" ver="1">B</e></sen></art>'
+        index = 'File name,Wikipedia ID,Translator ID\nCLT00001.xml,10,AB_1\n'
+        with tarfile.open(archive, "x:gz") as tar:
+            for name, data in [(self.key[0], xml), ("Wiki_Corpus_List_2.01.csv", index)]:
+                member = tarfile.TarInfo(name)
+                member.size = len(data.encode())
+                tar.addfile(member, io.BytesIO(data.encode()))
+        self.enterContext(patch.object(ky, "SHA256", hashlib.sha256(archive.read_bytes()).hexdigest()))
+        with self.assertRaisesRegex(ValueError, "Incomplete Kyoto article metadata"):
+            ky.read_selected(self.root, {self.key})
+
     def test_article_scoped_sentence_numbers(self):
         other = ky.pair({**self.article, "member": "CLT/CLT00002.xml"}, "1", "A", "B")
         summary, _ = coverage(self.rows(self.example, self.example, other), [])

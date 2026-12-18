@@ -4,9 +4,11 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 from urllib.parse import unquote, urldefrag, urlsplit
 
@@ -108,7 +110,12 @@ def targets(rows, *, all_guides=False):
     pages = defaultdict(lambda: defaultdict(set))
     for _, _, _, data in rows:
         for sections in data["info"].values():
-            for guide in sections.get("Guides", []):
+            links = [
+                *sections.get("Guides", []),
+                *sections.get("Q&A", []),
+                *(item for group in sections.get("Related", {}).values() for item in group),
+            ]
+            for guide in links:
                 url, fragment = urldefrag(guide["url"])
                 if fragment or all_guides:
                     pages[url][fragment].add(data["ruleID"])
@@ -131,8 +138,20 @@ def snapshot(url, caches, fetch):
         "--max-time", "30", "--max-filesize", "10000000", "--user-agent",
         "ManabiGrammarDB/1.0 (guide QA; https://github.com/ManabiIO/manabi-grammar-db)", "--", url,
     ], check=True, stdout=subprocess.PIPE)
-    with (fetch / key).open("xb") as out:
-        out.write(response.stdout)
+    fetch = Path(os.path.abspath(fetch))
+    if fetch.resolve() != fetch:
+        raise ValueError(f"Unexpected snapshot directory: {fetch}")
+    fetch.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=fetch, prefix=".snapshot-", delete=False) as stage_file:
+        stage_file.write(response.stdout)
+        staged = Path(stage_file.name)
+    try:
+        os.chmod(staged, 0o644)
+        os.link(staged, fetch / key)
+    except FileExistsError:
+        pass
+    finally:
+        staged.unlink(missing_ok=True)
     return response.stdout
 
 
@@ -230,8 +249,11 @@ def main():
         parser.error("provide a snapshot directory or --fetch-missing")
     pages = targets(public_catalog()[0], all_guides=args.all_guides)
     if args.fetch_missing:
-        args.fetch_missing = args.fetch_missing.resolve()
-        args.fetch_missing.mkdir()
+        fetch_path = Path(os.path.abspath(args.fetch_missing))
+        if fetch_path.resolve() != fetch_path:
+            parser.error(f"Unexpected symlink target: {args.fetch_missing}")
+        fetch_path.mkdir(parents=True, exist_ok=True)
+        args.fetch_missing = fetch_path
     report = audit(pages, args.cache, args.fetch_missing, all_guides=args.all_guides)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return int(bool(report["issues"]))

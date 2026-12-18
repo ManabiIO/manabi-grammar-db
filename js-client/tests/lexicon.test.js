@@ -46,6 +46,7 @@ it('keeps categories on the exact spelling, reading and ID, never aliases', asyn
         expect(client.getCandidates('甲', 'こう')[0].applicableCategories).toEqual(['adj-i', 'n']);
         expect(client.getCandidates("甲' OR 1=1 --")).toEqual([]);
     } finally { client.close(); }
+    expect(() => client.getCandidates('甲', 'こう')).toThrow('closed');
 });
 
 it('retains legacy schema without claiming category coverage', async () => {

@@ -1,6 +1,8 @@
 from contextlib import closing
 from pathlib import Path
+import os
 import shutil
+import stat
 import json
 import sqlite3
 import tempfile
@@ -108,6 +110,57 @@ class DatabasePublicationTests(unittest.TestCase):
             build_db.create_database(rows + [("ja", "犬", 1, {"ruleID": "grammar.ja.cat"})])
         self.assertEqual(self.database.read_bytes(), before)
 
+    def test_jmdict_id_lookup_uses_partial_index(self):
+        rows = [
+            ("ja", "猫", 1, {"ruleID": "grammar.ja.cat", "jmdictId": 1467640}),
+            ("ja", "犬", 1, {"ruleID": "grammar.ja.dog"}),
+        ]
+        build_db.create_database(rows)
+        with sqlite3.connect(self.database) as connection:
+            query = (
+                "SELECT headword FROM grammar "
+                "WHERE json_extract(data, '$.jmdictId') = ? "
+                "AND json_extract(data, '$.jmdictId') IS NOT NULL"
+            )
+            self.assertEqual(connection.execute(query, (1467640,)).fetchall(), [("猫",)])
+            plan = connection.execute("EXPLAIN QUERY PLAN " + query, (1467640,)).fetchall()
+            self.assertTrue(any("grammar_jmdict_id" in row[3] for row in plan), plan)
+
+    def test_jmdict_mappings_table_indexes_singles_and_combos(self):
+        rows = [
+            ("ja", "猫", 1, {"ruleID": "grammar.ja.cat", "ruleVersion": 2, "jmdictId": 1467640}),
+            ("ja", "〜に足る", 1, {
+                "ruleID": "grammar.ja.nitaru",
+                "ruleVersion": 3,
+                "jmdictMappings": [{"ids": [2028990, 1404750], "form": "に + 足る"}],
+            }),
+            ("ja", "としたら", 1, {
+                "ruleID": "grammar.ja.toshitara",
+                "ruleVersion": 1,
+                "jmdictId": 2100750,
+                "jmdictMappings": [
+                    {"ids": [2100750], "form": "としたら"},
+                    {"ids": [2100740], "form": "とすれば"},
+                ],
+            }),
+        ]
+        build_db.create_database(rows)
+        with closing(sqlite3.connect(self.database)) as connection:
+            combo_query = "SELECT DISTINCT ruleID FROM grammar_jmdict_mappings WHERE comboKey = ?"
+            self.assertEqual(connection.execute(combo_query, ("2028990+1404750",)).fetchall(), [("grammar.ja.nitaru",)])
+            plan = connection.execute("EXPLAIN QUERY PLAN " + combo_query, ("2028990+1404750",)).fetchall()
+            self.assertTrue(any("grammar_jmdict_mappings_combo" in row[3] for row in plan), plan)
+            single_rows = connection.execute(
+                "SELECT ruleID, mappingIndex, comboKey, form FROM grammar_jmdict_mappings ORDER BY ruleID, mappingIndex, position"
+            ).fetchall()
+            self.assertEqual(single_rows, [
+                ("grammar.ja.cat", 0, "1467640", None),
+                ("grammar.ja.nitaru", 0, "2028990+1404750", "に + 足る"),
+                ("grammar.ja.nitaru", 0, "2028990+1404750", "に + 足る"),
+                ("grammar.ja.toshitara", 0, "2100750", "としたら"),
+                ("grammar.ja.toshitara", 1, "2100740", "とすれば"),
+            ])
+
     def test_guide_view_keeps_fragments_order_and_variant_boundaries(self):
         first = {"name": "A", "url": "https://example.org/a#:~:text=a%20b", "recommended": True, "exampleLink": True}
         second = {"name": "B", "url": "https://example.org/b#section"}
@@ -187,7 +240,11 @@ class DatabasePublicationTests(unittest.TestCase):
     def test_multilingual_views_keep_one_grammar_identity_and_separate_actual_locales(self):
         data = {"ruleID": "grammar.ja.synthetic", "ruleVersion": 4,
             "info": {"en": {"Meaning": "Synthetic English explanation"}, "zh-Hant": {"Meaning": "合成說明"}, "ar": {"Meaning": "شرح تجريبي"}},
-            "exampleSentences": [{"sentence": "猫が来る。", "translations": {"en": "Synthetic example", "pt-BR": "Exemplo sintético"}}],
+            "exampleSentences": [{
+                "sentence": "猫が来る。",
+                "translations": {"en": "Synthetic example", "pt-BR": "Exemplo sintético"},
+                "illustratedVariant": {"form": "猫がくる", "guideURLs": ["https://example.org/a"]},
+            }],
             "referenceBindings": [{"ruleVersion": 4, "readerLanguage": "zh-Hant", "references": ["wiktionary:synthetic"]}]}
         build_db.create_database([("ja", "猫", 1, data)])
         with closing(sqlite3.connect(self.database)) as connection:
@@ -195,7 +252,44 @@ class DatabasePublicationTests(unittest.TestCase):
             rows = connection.execute("SELECT contentLocale, sections FROM grammar_explanations WHERE ruleID = ? ORDER BY contentLocale", ("grammar.ja.synthetic",)).fetchall()
             self.assertEqual({locale: json.loads(sections) for locale, sections in rows}, data["info"])
             self.assertEqual(connection.execute("SELECT contentLocale, translation FROM grammar_example_translations ORDER BY contentLocale").fetchall(), [("en", "Synthetic example"), ("pt-BR", "Exemplo sintético")])
+            self.assertEqual(connection.execute("SELECT ruleVersion FROM grammar_examples").fetchall(), [(4,)])
+            self.assertEqual(connection.execute("SELECT DISTINCT ruleVersion FROM grammar_example_translations").fetchall(), [(4,)])
+            self.assertEqual(connection.execute("SELECT ruleVersion, form FROM grammar_example_variants").fetchall(), [(4, "猫がくる")])
             self.assertEqual(connection.execute("SELECT explanationLocale, referenceID FROM grammar_reference_bindings").fetchall(), [("zh-Hant", "wiktionary:synthetic")])
+            ref_plan = connection.execute(
+                "EXPLAIN QUERY PLAN SELECT ruleID FROM grammar_reference_bindings WHERE referenceID = ?",
+                ("wiktionary:synthetic",),
+            ).fetchall()
+            self.assertTrue(any("SEARCH grammar_reference_bindings USING PRIMARY KEY" in row[3] for row in ref_plan))
+
+    def test_snapshot_publishes_readable_compact_delete_journal_and_indexes_incoming_relationships(self):
+        link = {
+            "originReferenceID": "takoboto:1", "originRuleID": "grammar.ja.origin", "originRuleVersion": 1,
+            "targetReferenceID": "takoboto:2", "targetRuleID": "grammar.ja.target", "targetRuleVersion": 2,
+            "position": 0, "sourceID": "takoboto", "sourceName": "JGram via Takoboto",
+            "attribution": "JGram contributors", "licenseID": "CC-BY-SA-2.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "sourceURL": "https://takoboto.jp/bunpo/2/",
+            "attributionURL": "https://example.org/ATTRIBUTION.md",
+            "archiveTag": "v0.2.0", "archiveCommit": "a" * 40,
+            "archiveSHA256": "b" * 64, "archiveURL": "https://example.org/grammar.sqlite",
+        }
+        build_db.create_database(
+            [("ja", "猫", 1, {"ruleID": "grammar.ja.origin", "ruleVersion": 1})],
+            relationships=[link],
+        )
+        self.assertEqual(stat.S_IMODE(os.stat(self.database).st_mode), 0o644)
+        header = self.database.read_bytes()[:100]
+        self.assertEqual(header[:16], b"SQLite format 3\0")
+        self.assertEqual(header[18:20], b"\x01\x01")
+        with sqlite3.connect(self.database) as connection:
+            raw_data = connection.execute("SELECT data FROM grammar").fetchone()[0]
+            self.assertEqual(raw_data, '{"ruleID":"grammar.ja.origin","ruleVersion":1}')
+            plan = connection.execute(
+                "EXPLAIN QUERY PLAN SELECT originRuleID FROM grammar_relationships WHERE targetRuleID = ?",
+                ("grammar.ja.target",),
+            ).fetchall()
+            self.assertTrue(any("grammar_relationships_target_rule" in row[3] for row in plan))
 
 
 if __name__ == "__main__":

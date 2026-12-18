@@ -13,6 +13,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from content import (
+    LANG_DIR_RE,
+    LANG_FILE_RE,
     ROOT,
     entry_identity,
     load_yaml,
@@ -22,6 +24,67 @@ from content import (
 )
 
 MANIFEST = ROOT / "docs/meaning-evidence.json"
+NINJAL_DOI = "https://doi.org/10.15084/0002000610"
+JLSE_SITE = "https://japanese.stackexchange.com"
+TRACKING_QUERY_KEYS = frozenset({"fbclid", "gclid", "mc_cid", "mc_eid", "igshid"})
+
+
+def https_url(value: str) -> bool:
+    return web_url(value) and urlsplit(value).scheme == "https"
+
+
+def has_tracking_query(value: str) -> bool:
+    for key, _ in parse_qsl(urlsplit(value).query, keep_blank_values=True):
+        lowered = key.lower()
+        if lowered in TRACKING_QUERY_KEYS or lowered.startswith("utm_"):
+            return True
+    return False
+
+
+def has_unsafe_path_segments(path: str) -> bool:
+    if "\\" in path or "%5c" in path.lower():
+        return True
+    decoded = unquote(path)
+    if "\\" in decoded:
+        return True
+    for raw_seg, dec_seg in zip(path.split("/"), decoded.split("/")):
+        if raw_seg in (".", "..") or dec_seg in (".", ".."):
+            return True
+    return False
+
+
+def path_matches_prefix(path: str, prefix: str) -> bool:
+    if prefix.endswith("/"):
+        return path.startswith(prefix)
+    return path == prefix or path.startswith(prefix + "/")
+
+
+def load_optional_trusted_hosts(root: Path) -> dict[str, dict] | None:
+    path = root / "references/trusted-sources.json"
+    if not path.is_file():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    hosts = data.get("hosts")
+    return hosts if isinstance(hosts, dict) else None
+
+
+def uncited_claim_blocks(markdown: str) -> list[str]:
+    """Return non-heading inline prose blocks that contain no Markdown citation link."""
+    tokens = MarkdownIt("commonmark").parse(markdown)
+    in_heading = False
+    uncited: list[str] = []
+    for token in tokens:
+        if token.type == "heading_open":
+            in_heading = True
+        elif token.type == "heading_close":
+            in_heading = False
+        elif token.type == "inline" and not in_heading:
+            children = token.children or []
+            has_link = any(child.type == "link_open" and child.attrGet("href") for child in children)
+            text = inline_text(children)
+            if text and not has_link:
+                uncited.append(text)
+    return uncited
 
 
 def canonical_url(value: str) -> str:
@@ -79,16 +142,34 @@ def citation_error(
     return None
 
 
-def registered_url(reference: dict) -> str | None:
-    if reference.get("sourceID") in ("wiktionary", "jawiktionary"):
-        edition = "ja" if reference["sourceID"] == "jawiktionary" else "en"
-        return (
+def registered_urls(reference: dict) -> list[str]:
+    source_id = reference.get("sourceID")
+    if source_id in ("wiktionary", "jawiktionary"):
+        edition = "ja" if source_id == "jawiktionary" else "en"
+        return [
             f"https://{edition}.wiktionary.org/w/index.php?title="
-            + reference["pageTitle"].replace(" ", "_")
+            + quote(reference["pageTitle"].replace(" ", "_"), safe="")
             + "&oldid="
             + str(reference["revision"])
-        )
-    return reference.get("sourceURL")
+        ]
+    if source_id == "jlse":
+        answer_id = reference.get("answerID")
+        revision_number = reference.get("revisionNumber")
+        urls = []
+        if answer_id is not None and revision_number is not None:
+            urls.append(f"{JLSE_SITE}/revisions/{answer_id}/{revision_number}")
+        if answer_id is not None:
+            urls.append(f"{JLSE_SITE}/a/{answer_id}")
+        return urls
+    if source_id == "ninjal":
+        return [NINJAL_DOI]
+    url = reference.get("sourceURL")
+    return [url] if isinstance(url, str) and url else []
+
+
+def registered_url(reference: dict) -> str | None:
+    urls = registered_urls(reference)
+    return urls[0] if urls else None
 
 
 def registry_indexes(registry: dict) -> tuple[dict, dict]:
@@ -100,6 +181,13 @@ def registry_indexes(registry: dict) -> tuple[dict, dict]:
             if item["readerLanguage"] == "en"
         },
     )
+
+
+def locale_registry_bindings(registry: dict) -> dict[tuple[str, str], set[str]]:
+    return {
+        (item["ruleID"], item["readerLanguage"]): set(item["references"])
+        for item in registry["bindings"]
+    }
 
 
 def bind_example_reading_reviews(relative: str, record: dict, yaml_data: dict) -> dict:
@@ -161,6 +249,7 @@ def validate_record(
     yaml_rule_id: str,
     bound_ids: set[str],
     reference_ids: dict[str, dict],
+    trusted_hosts: dict[str, dict] | None = None,
 ) -> list[str]:
     errors = []
     if not isinstance(yaml_rule_id, str) or not yaml_rule_id or record.get("ruleID") != yaml_rule_id:
@@ -172,6 +261,15 @@ def validate_record(
         errors.append(f"{relative}: evidence status must be partial or verified")
     if record.get("status") == "partial" and not record.get("uncovered"):
         errors.append(f"{relative}: partial evidence must describe its uncovered claims")
+    if record.get("status") == "verified" and record.get("uncovered"):
+        errors.append(f"{relative}: verified evidence must not declare uncovered claims")
+    if record.get("status") == "verified":
+        uncited = uncited_claim_blocks(meaning)
+        if uncited:
+            errors.append(
+                f"{relative}: verified Meaning has {len(uncited)} uncited prose block(s); "
+                f"first uncited claim: {uncited[0][:80]!r}"
+            )
     if not record.get("exampleProvenance"):
         errors.append(f"{relative}: example provenance state must be recorded")
 
@@ -221,11 +319,19 @@ def validate_record(
         ):
             errors.append(f"{relative}: source records need id, kind, label, URL, and scope")
             continue
-        if not web_url(url):
-            errors.append(f"{relative}: source URL must be a safe HTTP(S) URL: {source_id}")
+        if not https_url(url):
+            errors.append(f"{relative}: source URL must be a safe HTTPS URL: {source_id}")
+        elif has_tracking_query(url):
+            errors.append(f"{relative}: source URL must not contain tracking parameters: {source_id}")
+        elif has_unsafe_path_segments(urlsplit(url).path):
+            errors.append(f"{relative}: source URL path contains unsafe dot or backslash segments: {source_id}")
         if source_id in source_ids:
             errors.append(f"{relative}: duplicate source record {source_id}")
         source_ids.add(source_id)
+        if record.get("status") == "verified" and source_id.startswith("tatoeba:"):
+            errors.append(
+                f"{relative}: verified Meaning must keep Tatoeba records in exampleAttributions, not sources: {source_id}"
+            )
         canonical = canonical_url(url)
         source_urls.add(canonical)
         problem = citation_error(notes, canonical, scope, "source", source_id)
@@ -237,23 +343,38 @@ def validate_record(
             if source_id not in bound_ids or reference is None:
                 errors.append(f"{relative}: source is marked bound but not bound to this ruleID: {source_id}")
             else:
-                expected = registered_url(reference)
-                if not expected:
+                expected_urls = [canonical_url(candidate) for candidate in registered_urls(reference)]
+                if not expected_urls:
                     errors.append(f"{relative}: bound source has no resolvable registered URL: {source_id}")
-                elif canonical_url(expected) != canonical:
+                elif canonical not in expected_urls:
                     errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
         elif kind == "registry-reference":
             if reference is None:
                 errors.append(f"{relative}: registry reference does not resolve: {source_id}")
-            elif registered_url(reference) and canonical_url(registered_url(reference)) != canonical:
-                errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
+            else:
+                expected_urls = [canonical_url(candidate) for candidate in registered_urls(reference)]
+                if expected_urls and canonical not in expected_urls:
+                    errors.append(f"{relative}: source URL disagrees with registry: {source_id}")
             if source_id in bound_ids:
                 errors.append(f"{relative}: bound source is mislabeled as an additional registry reference: {source_id}")
         elif kind == "independent":
             if reference is not None:
                 errors.append(f"{relative}: registry-backed source is mislabeled independent: {source_id}")
+            elif trusted_hosts is not None and https_url(url):
+                parsed = urlsplit(url)
+                host = (parsed.hostname or "").lower()
+                meta = trusted_hosts.get(host)
+                if meta is None or meta.get("humanMade") is not True or meta.get("tier") == "corpus_provenance":
+                    errors.append(f"{relative}: independent source host {host!r} is not an approved grammar source: {source_id}")
+                else:
+                    prefixes = meta.get("allowedPathPrefixes")
+                    if prefixes and not any(path_matches_prefix(parsed.path, prefix) for prefix in prefixes):
+                        errors.append(f"{relative}: independent source URL path is outside pinned prefixes: {source_id}")
         else:
             errors.append(f"{relative}: unknown source kind {kind!r}")
+
+    if source_ids and not any(not sid.startswith("tatoeba:") for sid in source_ids):
+        errors.append(f"{relative}: at least one non-Tatoeba grammar authority source is required")
 
     for attribution in attributions:
         if not isinstance(attribution, dict):
@@ -274,8 +395,12 @@ def validate_record(
         if attribution_id in source_ids or attribution_id in attribution_ids:
             errors.append(f"{relative}: duplicate source or attribution record {attribution_id}")
         attribution_ids.add(attribution_id)
-        if not web_url(url):
-            errors.append(f"{relative}: attribution URL must be a safe HTTP(S) URL: {attribution_id}")
+        if not https_url(url):
+            errors.append(f"{relative}: attribution URL must be a safe HTTPS URL: {attribution_id}")
+        elif has_tracking_query(url):
+            errors.append(f"{relative}: attribution URL must not contain tracking parameters: {attribution_id}")
+        elif has_unsafe_path_segments(urlsplit(url).path):
+            errors.append(f"{relative}: attribution URL path contains unsafe dot or backslash segments: {attribution_id}")
         canonical = canonical_url(url)
         source_urls.add(canonical)
         if attribution_id.startswith("tatoeba:") and "-sentence-" in attribution_id:
@@ -337,8 +462,12 @@ def validate(
         manifest_path.read_text(encoding="utf-8")
     )
     registry = json.loads((root / "references/registry.json").read_text(encoding="utf-8"))
-    reference_ids, bindings = registry_indexes(registry)
+    reference_ids, _ = registry_indexes(registry)
+    locale_bindings = locale_registry_bindings(registry)
+    trusted_hosts = load_optional_trusted_hosts(root)
     errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["meaning evidence inventory must be an object"]
     if manifest.get("schemaVersion") != 1:
         errors.append("meaning evidence inventory must use schemaVersion 1")
     records = manifest.get("entries")
@@ -347,6 +476,9 @@ def validate(
 
     indexed: dict[str, dict] = {}
     for record in records:
+        if not isinstance(record, dict):
+            errors.append("meaning evidence inventory record must be an object")
+            continue
         path = record.get("path")
         if not isinstance(path, str) or path in indexed:
             errors.append(f"invalid or duplicate evidence path: {path!r}")
@@ -354,49 +486,61 @@ def validate(
         indexed[path] = record
 
     current: set[str] = set()
-    for path in sorted((root / "grammar-ja").glob("*.en.md")):
-        text = path.read_text(encoding="utf-8")
-        relative = path.relative_to(root).as_posix()
-        try:
-            headword, _variant = entry_identity(path.name[:-6])
-            sections = parse_markdown_sections(text, headword, relative)
-        except ValueError as error:
-            errors.append(str(error))
+    for directory in sorted(root.iterdir()):
+        if not directory.is_dir():
             continue
-        meaning = sections.get("Meaning")
-        if meaning is None:
+        dir_match = LANG_DIR_RE.fullmatch(directory.name)
+        if not dir_match:
             continue
-        current.add(relative)
-        record = indexed.get(relative)
-        if record is None:
-            errors.append(f"{relative}: missing evidence inventory record")
-            continue
-        yaml_path = path.with_name(path.name[:-6] + ".yaml")
-        try:
-            yaml_data = load_yaml(yaml_path.read_text(encoding="utf-8"), yaml_path)
-        except (OSError, ValueError) as error:
-            errors.append(f"{relative}: could not load bound YAML entry: {error}")
-            continue
-        try:
-            validate_example_provenance(yaml_data, "ja", relative)
-        except ValueError as error:
-            errors.append(str(error))
-            continue
-        rule_id = yaml_data.get("ruleID")
-        errors.extend(
-            validate_record(
-                relative,
-                meaning,
-                record,
-                yaml_data,
-                rule_id,
-                bindings.get(rule_id, set()),
-                reference_ids,
+        target_language = dir_match[1]
+        for path in sorted(directory.glob("*.md")):
+            file_match = LANG_FILE_RE.fullmatch(path.name)
+            if not file_match:
+                continue
+            stem, reader_language = file_match["stem"], file_match["lang"]
+            text = path.read_text(encoding="utf-8")
+            relative = path.relative_to(root).as_posix()
+            try:
+                headword, _variant = entry_identity(stem)
+                sections = parse_markdown_sections(text, headword, relative)
+            except ValueError as error:
+                errors.append(str(error))
+                continue
+            meaning = sections.get("Meaning")
+            if meaning is None:
+                continue
+            current.add(relative)
+            record = indexed.get(relative)
+            if record is None:
+                errors.append(f"{relative}: missing evidence inventory record")
+                continue
+            yaml_path = directory / f"{stem}.yaml"
+            try:
+                yaml_data = load_yaml(yaml_path.read_text(encoding="utf-8"), yaml_path)
+            except (OSError, ValueError) as error:
+                errors.append(f"{relative}: could not load bound YAML entry: {error}")
+                continue
+            try:
+                validate_example_provenance(yaml_data, target_language, relative)
+            except ValueError as error:
+                errors.append(str(error))
+                continue
+            rule_id = yaml_data.get("ruleID")
+            errors.extend(
+                validate_record(
+                    relative,
+                    meaning,
+                    record,
+                    yaml_data,
+                    rule_id,
+                    locale_bindings.get((rule_id, reader_language), set()),
+                    reference_ids,
+                    trusted_hosts=trusted_hosts,
+                )
             )
-        )
 
     for path in sorted(set(indexed) - current):
-        errors.append(f"{path}: stale evidence inventory record; no English Meaning section")
+        errors.append(f"{path}: stale evidence inventory record; no Meaning section")
     return errors
 
 

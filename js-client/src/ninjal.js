@@ -7,7 +7,8 @@ export function indexNinjalComparisons(entries) {
     const labels = new Map();
     const ids = new Set();
     for (const entry of entries) {
-        if (!entry.title?.trim() || !entry.member?.endsWith('.xml') || ids.has(entry.referenceID) ||
+        if (!entry || typeof entry !== 'object' ||
+            !entry.title?.trim() || !entry.member?.endsWith('.xml') || ids.has(entry.referenceID) ||
             !Array.isArray(entry.relationships) || !entry.usage?.trim() || entry.contentLanguage !== 'ja' ||
             !/^[a-f0-9]{64}$/.test(entry.memberSHA256) || !Number.isSafeInteger(entry.sense) || entry.sense < 1 ||
             entry.referenceID !== 'ninjal:' + entry.memberSHA256.slice(0, 16) + '.' + entry.sense) {
@@ -95,7 +96,7 @@ export function indexNinjalComparisons(entries) {
     }
 
     return (entry, link) => {
-        if (!['similar', 'contrasting'].includes(link.kind) || !link.label?.trim() ||
+        if (!link || typeof link !== 'object' || !['similar', 'contrasting'].includes(link.kind) || !link.label?.trim() ||
             !Number.isSafeInteger(link.position) || link.position < 0) {
             throw new Error('Invalid NINJAL comparison');
         }

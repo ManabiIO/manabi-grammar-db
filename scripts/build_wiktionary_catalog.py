@@ -2,8 +2,10 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
@@ -279,8 +281,16 @@ def read_revision(reference, cache, offline):
     text = data.decode("utf-8")
     if not exists:
         cache.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as file:
-            file.write(data)
+        with tempfile.NamedTemporaryFile(dir=cache, prefix=".wikitext-", delete=False) as stage_file:
+            stage_file.write(data)
+            staged = Path(stage_file.name)
+        try:
+            os.chmod(staged, 0o644)
+            os.link(staged, path)
+        except FileExistsError:
+            pass
+        finally:
+            staged.unlink(missing_ok=True)
     return text
 
 
@@ -293,7 +303,8 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
             or not source["attribution"].strip() or not source["modifications"].strip()):
         raise ValueError("Expected Wiktionary attribution and CC BY-SA 4.0")
     references = {r["id"]: r for r in registry["references"] if r["sourceID"] == source_id}
-    entries, used, identities = [], set(), {}
+    cache_dir = Path(os.path.abspath(cache))
+    entries, used, identities, revision_texts = [], set(), {}, {}
     for language, _, _, data in collect_rows(root, registry=registry):
         for binding in data.get("referenceBindings", []):
             for key in binding["references"]:
@@ -306,7 +317,10 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
                 identity = (ref["pageID"], ref["pageTitle"], ref["wikitextSHA256"])
                 if identities.setdefault(revision, identity) != identity:
                     raise ValueError(f"Conflicting Wiktionary page identities for revision {revision}")
-                text = read_revision(ref, cache.absolute(), offline)
+                cache_key = (revision, ref["wikitextSHA256"])
+                if cache_key not in revision_texts:
+                    revision_texts[cache_key] = read_revision(ref, cache_dir, offline)
+                text = revision_texts[cache_key]
                 base = wiki_base(ref) + "index.php?title=" + quote(ref["pageTitle"], safe="")
                 fragment = "#Japanese" if edition == "en" else ""
                 notes = select_usage_notes(text, ref["selector"], edition)

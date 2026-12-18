@@ -1,0 +1,102 @@
+from pathlib import Path
+import tempfile
+import unittest
+
+from audit_coverage import coverage, quality_audit
+
+
+class AuditCoverageQualityTests(unittest.TestCase):
+    def test_quality_audit_flags_takoboto_only_shared_guides_reused_examples_gaps_and_redundant_yaml(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        directory = root / "grammar-ja"
+        directory.mkdir()
+        (directory / "猫.yaml").write_text("ruleID: grammar.ja.cat\nruleVersion: 1\nexamples: []\nvariant: 1\n", encoding="utf-8")
+        (directory / "猫.v3.yaml").write_text("ruleID: grammar.ja.cat.v3\nruleVersion: 1\nexamples: []\n", encoding="utf-8")
+
+        rows = [
+            ("ja", "猫", 1, {
+                "ruleID": "grammar.ja.cat",
+                "info": {"en": {"Guides": [{"url": "https://takoboto.jp/bunpo/1/"}]}},
+                "exampleSentences": [{"sentence": "猫がいる。"}],
+            }),
+            ("ja", "猫", 3, {
+                "ruleID": "grammar.ja.cat.v3",
+                "info": {"en": {"Guides": [{"url": "https://example.org/shared"}, {"url": "https://takoboto.jp/bunpo/2/"}]}},
+                "exampleSentences": [{"sentence": "猫がいる。"}],
+            }),
+            ("ja", "犬", 1, {
+                "ruleID": "grammar.ja.dog",
+                "alternativeForms": ["犬", "いぬ", "いぬ"],
+                "info": {"en": {"Guides": [{"url": "https://example.org/shared"}]}},
+                "exampleSentences": [{"sentence": " カ\u3099", "translations": {"en": "dog "}}],
+            }),
+        ]
+        relationships = [
+            {"originRuleID": "grammar.ja.cat", "targetRuleID": "grammar.ja.dog", "position": 0},
+            {"originRuleID": "grammar.ja.cat", "targetRuleID": "grammar.ja.dog", "position": 1},
+        ]
+        registry = {
+            "references": [{"id": "takoboto:1"}, {"id": "takoboto:999"}],
+            "bindings": [{"ruleID": "grammar.ja.cat", "references": ["takoboto:1"]}],
+        }
+
+        report = quality_audit(rows, relationships, root=root, registry=registry)
+        self.assertEqual(report["takobotoOnlyGuides"], [{"ruleID": "grammar.ja.cat", "headword": "猫", "variant": 1}])
+        self.assertEqual(report["sharedGuideUrlCount"], 1)
+        self.assertEqual(report["sharedGuideUrls"][0]["url"], "https://example.org/shared")
+        self.assertEqual(report["reusedExampleSentenceCount"], 1)
+        self.assertEqual(report["reusedExampleSentences"][0]["sentence"], "猫がいる。")
+        self.assertEqual(report["variantGaps"], [{"targetLanguage": "ja", "headword": "猫", "variants": [1, 3]}])
+        self.assertEqual(report["redundantYamlIdentityFields"], [{"path": "grammar-ja/猫.yaml", "fields": ["variant"]}])
+        self.assertEqual(report["unusedRegistryReferences"], ["takoboto:999"])
+        self.assertEqual(len(report["duplicateAlternativeForms"]), 1)
+        self.assertEqual(len(report["selfHeadwordAlternativeForms"]), 1)
+        self.assertEqual(len(report["nonNfcOrPaddedExamples"]), 2)
+        self.assertEqual(report["duplicateRelationshipTargets"], [
+            {"originRuleID": "grammar.ja.cat", "targetRuleID": "grammar.ja.dog", "count": 2},
+        ])
+        self.assertEqual(report["duplicateGuideBaseUrls"], [])
+        self.assertEqual(report["duplicateGuideNames"], [])
+        self.assertEqual(report["nonAsciiGuideUrls"], [])
+
+    def test_quality_audit_flags_duplicate_guide_pages_names_and_non_ascii_urls(self):
+        rows = [
+            ("ja", "得る", 1, {
+                "ruleID": "grammar.ja.uru",
+                "info": {"en": {"Guides": [
+                    {"name": "Bunpro “得る”", "url": "https://bunpro.jp/grammar_points/%E5%BE%97%E3%82%8B#about"},
+                    {"name": "Bunpro “得る”", "url": "https://bunpro.jp/grammar_points/%E5%BE%97%E3%82%8B"},
+                    {"name": "Kotobank", "url": "https://kotobank.jp/word/得る-123"},
+                ]}},
+            }),
+        ]
+        report = quality_audit(rows, [], root=None, registry=None)
+        self.assertEqual(len(report["duplicateGuideBaseUrls"]), 1)
+        self.assertEqual(len(report["duplicateGuideNames"]), 1)
+        self.assertEqual(len(report["nonAsciiGuideUrls"]), 1)
+
+    def test_coverage_tracks_jmdict_id_and_alternative_forms(self):
+        rows = [
+            ("ja", "猫", 1, {
+                "ruleID": "grammar.ja.cat", "ruleVersion": 1, "jmdictId": 1467640,
+                "alternativeForms": ["ねこ"],
+                "info": {"en": {"Guides": [{"url": "https://example.org/a"}]}},
+                "referenceBindings": [{"references": ["takoboto:1"]}],
+            }),
+            ("ja", "犬", 1, {
+                "ruleID": "grammar.ja.dog", "ruleVersion": 1,
+                "jmdictMappings": [{"ids": [2028990, 1404750], "form": "に + 足る"}],
+                "info": {"en": {"Guides": [{"url": "https://example.org/b"}]}},
+                "referenceBindings": [{"references": ["takoboto:2"]}],
+            }),
+        ]
+        summary, _ = coverage(rows, [])
+        self.assertEqual(summary["coveredPoints"]["jmdictId"], 1)
+        self.assertEqual(summary["coveredPoints"]["jmdictMapped"], 2)
+        self.assertEqual(summary["coveredPoints"]["jmdictComboMapped"], 1)
+        self.assertEqual(summary["jmdictMappings"], 2)
+        self.assertEqual(summary["coveredPoints"]["alternativeForms"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

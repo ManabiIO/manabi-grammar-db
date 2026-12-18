@@ -21,15 +21,12 @@ def validate_lang(code: str, role: str) -> str:
 
 
 def build_yaml_stub(headword: str, target_lang: str, reader_lang: str, rule_id: str, variant: int = 1) -> str:
-    # JSON scalars are valid YAML and avoid interpolation into YAML syntax.
-    quoted = json.dumps(headword, ensure_ascii=False)
+    # Headword, targetLanguage, and variant are derived from the filename/directory.
     return (
         f"# Author explanation content before publishing ({target_lang}).\n"
-        f"headword: {quoted}\n"
         f"ruleID: {json.dumps(rule_id)}\n"
         "ruleVersion: 1\n"
         "examples: []\n"
-        f"variant: {variant}\n"
     )
 
 

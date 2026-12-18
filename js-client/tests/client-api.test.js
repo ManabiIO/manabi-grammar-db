@@ -1,0 +1,300 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { ManabiGrammarDbClient } from '../dist/index.js';
+
+const directory = dirname(fileURLToPath(import.meta.url));
+const distDir = join(directory, '..', 'dist');
+const databasePath = join(directory, '..', '..', 'dist', 'manabi-grammar.sqlite');
+
+describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types', () => {
+    let client;
+
+    beforeAll(async () => {
+        client = await ManabiGrammarDbClient.fromFile(databasePath);
+    });
+
+    afterAll(() => client?.close());
+
+    it('validates get() parameter types and variant bounds', () => {
+        expect(() => client.get(null, 'が')).toThrow(TypeError);
+        expect(() => client.get('ja', 123)).toThrow(TypeError);
+        expect(() => client.get('ja', 'が', 0)).toThrow(RangeError);
+        expect(() => client.get('ja', 'が', -1)).toThrow(RangeError);
+        expect(() => client.get('ja', 'が', 1.5)).toThrow(RangeError);
+        expect(() => client.get('ja', 'が', Number.NaN)).toThrow(RangeError);
+    });
+
+    it('resolves grammar entries by canonical jmdictId via the indexed lookup and validates bounds', () => {
+        const gaRows = client.getByJmdictID(2028930);
+        expect(gaRows.map(row => row.headword)).toEqual(['〜が', 'が']);
+        expect(gaRows.every(row => row.data.jmdictId === 2028930)).toBe(true);
+        expect(client.getByJmdictID(99999999)).toEqual([]);
+        for (const bad of [0, -1, 1.5, Number.NaN, 2147483648, '2028930', null]) {
+            expect(() => client.getByJmdictID(bad)).toThrow(RangeError);
+        }
+    });
+
+    it('resolves multi-form and multi-entry JMdict combos via grammar_jmdict_mappings', () => {
+        const comboRows = client.getByJmdictCombo([2028990, 1404750]);
+        expect(comboRows.map(row => row.data.ruleID)).toContain('grammar.ja.source.takoboto.1332');
+        const altRows = client.getByAnyJmdictID(2100740, { includeCombos: false });
+        expect(altRows.map(row => row.headword)).toContain('としたら、とすれば、とすると');
+        const mappings = client.getJmdictMappings('grammar.ja.source.takoboto.1332');
+        expect(mappings).toEqual([
+            { mappingIndex: 0, ids: [2028990, 1404750], comboKey: '2028990+1404750', form: 'に + 足る' },
+            { mappingIndex: 1, ids: [2028990, 1404740], comboKey: '2028990+1404740', form: 'に + 足りる' },
+        ]);
+        expect(() => client.getByJmdictCombo([])).toThrow(RangeError);
+        expect(() => client.getByJmdictCombo([1, 2, 3, 4, 5, 6, 7])).toThrow(RangeError);
+    });
+
+    it('rejects whitespace-only attribution and tolerates null entries in source catalogs', () => {
+        const ruleID = 'grammar.ja.ga.subject';
+        const row = client.getByRuleID(ruleID);
+        const source = {
+            id: 'takoboto',
+            attribution: '   ',
+            licenseID: 'CC-BY-SA-2.0',
+            licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
+            release: { assets: { 'grammar.sqlite': 'a'.repeat(64) } },
+        };
+        const entry = {
+            ruleID,
+            ruleVersion: row.data.ruleVersion,
+            entryID: 754,
+            referenceID: 'takoboto:754',
+            sourceURL: 'https://takoboto.jp/bunpo/754/',
+        };
+        expect(() => client.getSourceEntry(ruleID, { schemaVersion: 1, source, entries: [entry] }))
+            .toThrow('unattributed');
+        expect(client.getSourceEntry(ruleID, {
+            schemaVersion: 1,
+            source: { ...source, attribution: 'JGram contributors' },
+            entries: [null, entry],
+        })).toEqual({ source: { ...source, attribution: 'JGram contributors' }, entry });
+    });
+
+    it('matches Python RFC 3986 percent-encoding for Wiktionary page titles with punctuation', () => {
+        const ruleID = 'grammar.ja.rerurareru.suffix';
+        const { data } = client.getByRuleID(ruleID);
+        const ids = data.referenceBindings[0].references.filter(id => id.startsWith('wiktionary:'));
+        const source = {
+            id: 'wiktionary',
+            attribution: 'English Wiktionary contributors',
+            modifications: 'Markup removed',
+            licenseID: 'CC-BY-SA-4.0',
+            licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        };
+        const pageTitle = "れる(test)'!*";
+        const encoded = encodeURIComponent(pageTitle).replace(/[!'()*]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
+        const base = 'https://en.wiktionary.org/w/index.php?title=' + encoded;
+        const entries = ids.map(referenceID => ({
+            ruleID,
+            ruleVersion: data.ruleVersion,
+            referenceID,
+            excerpt: referenceID,
+            targetLanguage: 'ja',
+            contentLanguage: 'en',
+            pageTitle,
+            revision: 123,
+            sourceURL: base + '&oldid=123#Japanese',
+            historyURL: base + '&action=history',
+            wikitextSHA256: 'a'.repeat(64),
+        }));
+        const result = client.getWiktionaryDefinitions(ruleID, { schemaVersion: 1, source, entries });
+        expect(result).toHaveLength(ids.length);
+        expect(result[0].entry.sourceURL).toContain('%28test%29%27%21%2A');
+    });
+
+    it('ships TypeScript declarations in dist and exposes them in dist/package.json', () => {
+        const dtsPath = join(distDir, 'index.d.ts');
+        expect(existsSync(dtsPath)).toBe(true);
+        const dts = readFileSync(dtsPath, 'utf8');
+        expect(dts).toContain('export class ManabiGrammarDbClient');
+        expect(dts).toContain('getIncomingRelatedEntries(ruleID: string)');
+        expect(dts).toContain('getGuides(ruleID: string, contentLocale?: string)');
+        expect(dts).toContain('getByReferenceID(referenceID: string)');
+        expect(dts).toContain('getByJmdictID(jmdictId: number)');
+        expect(dts).toContain('getByJmdictCombo(jmdictIds: number[])');
+        expect(dts).toContain('getByAnyJmdictID(jmdictId: number, options?: { includeCombos?: boolean })');
+        expect(dts).toContain('getJmdictMappings(ruleID: string)');
+        expect(dts).toContain('getExampleVariants(ruleID: string)');
+        expect(dts).toContain('getNinjalSenses(ruleID: string, catalog: Readonly<NinjalCatalog>)');
+        expect(dts).toContain('getNinjalComparisons(ruleID: string, catalog: Readonly<NinjalCatalog>)');
+        expect(dts).toContain('getStackExchangeAnswers(ruleID: string, catalog: Readonly<StackExchangeCatalog>)');
+        expect(dts).toContain('export function indexNinjalComparisons(');
+        const distPkg = JSON.parse(readFileSync(join(distDir, 'package.json'), 'utf8'));
+        expect(distPkg.types).toBe('./index.d.ts');
+        expect(distPkg.exports['.']).toEqual({ types: './index.d.ts', default: './index.js' });
+    });
+
+    it('returns documented example variants and rejects malformed catalog entries cleanly', () => {
+        const variants = client.getExampleVariants('grammar.ja.source.takoboto.1796');
+        expect(variants).toHaveLength(1);
+        expect(variants[0]).toMatchObject({ exampleIndex: 0, form: expect.any(String) });
+        expect(variants[0].guideURLs.length).toBeGreaterThan(0);
+        expect(client.getExampleVariants('grammar.ja.ga.subject')).toEqual([]);
+        expect(client.getExampleVariants('grammar.ja.missing')).toEqual([]);
+        expect(() => client.getExampleVariants(null)).toThrow(TypeError);
+
+        const ninjalSource = {
+            id: 'ninjal',
+            licenseID: 'CC-BY-4.0',
+            licenseURL: 'https://creativecommons.org/licenses/by/4.0/',
+            sourceURL: 'https://doi.org/10.15084/0002000610',
+            archiveSHA256: '21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9',
+            attribution: 'NINJAL',
+            modifications: 'Fixture',
+            attributionURL: 'https://example.org/readme.txt',
+        };
+        expect(() => client.getNinjalSenses('grammar.ja.dakedenaku.nominal-addition', {
+            schemaVersion: 1,
+            source: ninjalSource,
+            entries: [null],
+        })).toThrow('Invalid or stale NINJAL binding');
+
+        const jlseSource = {
+            id: 'jlse',
+            licenseID: 'CC-BY-SA-4.0',
+            licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+            attribution: 'JLSE contributors',
+            modifications: 'Fixture',
+        };
+        expect(() => client.getStackExchangeAnswers('grammar.ja.ga.subject', {
+            schemaVersion: 1,
+            source: jlseSource,
+            entries: [null],
+        })).not.toThrow(TypeError);
+    });
+
+    it('deep-freezes and indexes catalogs via prepareCatalog without allowing post-prepare mutation', () => {
+        const ruleID = 'grammar.ja.ga.subject';
+        const row = client.getByRuleID(ruleID);
+        const rawSourceCatalog = {
+            schemaVersion: 1,
+            source: {
+                id: 'takoboto',
+                attribution: 'JGram contributors',
+                licenseID: 'CC-BY-SA-2.0',
+                licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
+                release: { assets: { 'grammar.sqlite': 'a'.repeat(64) } },
+            },
+            entries: [{
+                ruleID,
+                ruleVersion: row.data.ruleVersion,
+                entryID: 754,
+                referenceID: 'takoboto:754',
+                sourceURL: 'https://takoboto.jp/bunpo/754/',
+            }],
+        };
+        const prepared = ManabiGrammarDbClient.prepareCatalog(rawSourceCatalog);
+        expect(Object.isFrozen(prepared)).toBe(true);
+        expect(Object.isFrozen(prepared.entries[0])).toBe(true);
+        expect(ManabiGrammarDbClient.prepareCatalog(prepared)).toBe(prepared);
+        // Mutating the original caller object must not corrupt the prepared snapshot.
+        rawSourceCatalog.entries[0].ruleVersion = 999999;
+        expect(client.getSourceEntry(ruleID, prepared)?.entry.ruleVersion).toBe(row.data.ruleVersion);
+        expect(client.getSourceEntry('grammar.ja.ha.topic', prepared)).toBeNull();
+        expect(() => ManabiGrammarDbClient.prepareCatalog({ schemaVersion: 1, source: { id: 'unknown' } })).toThrow(/Unsupported/);
+        const cyclic = { schemaVersion: 1, source: { id: 'takoboto' }, entries: [] };
+        cyclic.entries.push(cyclic);
+        expect(() => ManabiGrammarDbClient.prepareCatalog(cyclic)).toThrow(TypeError);
+
+        const sugiruPrefix = 'e65f64ae519d8230';
+        const nasugiruPrefix = 'a07fabaf6332ce90';
+        const nasasugiruPrefix = '433d914f888a002e';
+        const sugiruRef = `ninjal:${sugiruPrefix}.1`;
+        const sugiruRow = client.getByReferenceID(sugiruRef)[0];
+        expect(sugiruRow).toBeTruthy();
+        const groupIds = [`ninjal:${nasugiruPrefix}.1`, `ninjal:${nasasugiruPrefix}.1`];
+        const rawNinjalCatalog = {
+            schemaVersion: 1,
+            source: {
+                id: 'ninjal',
+                attribution: 'NINJAL',
+                attributionURL: 'https://doi.org/10.15084/0002000610',
+                sourceURL: 'https://doi.org/10.15084/0002000610',
+                archiveSHA256: '21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9',
+                modifications: 'Fixture projection',
+                licenseID: 'CC-BY-4.0',
+                licenseURL: 'https://creativecommons.org/licenses/by/4.0/',
+            },
+            entries: [
+                {
+                    title: '～すぎる',
+                    member: '～すぎる.xml',
+                    memberSHA256: sugiruPrefix.padEnd(64, '0'),
+                    sense: 1,
+                    referenceID: sugiruRef,
+                    contentLanguage: 'ja',
+                    usage: 'fixture',
+                    bindings: [{ ruleID: sugiruRow.data.ruleID, ruleVersion: sugiruRow.data.ruleVersion, reviewedAt: '2026-12-12' }],
+                    relationships: [{
+                        kind: 'contrasting',
+                        position: 0,
+                        label: '〜なすぎる・〜なさすぎる',
+                        candidateReferenceIDs: groupIds,
+                        targetReferenceID: null,
+                        targetReferenceIDs: groupIds,
+                        resolution: 'reviewed-group',
+                        reviewedAt: '2026-12-12',
+                        reviewedVia: 'group',
+                    }],
+                },
+                {
+                    title: '～なすぎる',
+                    member: '～なすぎる.xml',
+                    memberSHA256: nasugiruPrefix.padEnd(64, '0'),
+                    sense: 1,
+                    referenceID: groupIds[0],
+                    contentLanguage: 'ja',
+                    usage: 'fixture',
+                    bindings: [],
+                    relationships: [],
+                },
+                {
+                    title: '～なさすぎる',
+                    member: '～なさすぎる.xml',
+                    memberSHA256: nasasugiruPrefix.padEnd(64, '0'),
+                    sense: 1,
+                    referenceID: groupIds[1],
+                    contentLanguage: 'ja',
+                    usage: 'fixture',
+                    bindings: [],
+                    relationships: [],
+                },
+            ],
+        };
+        const preparedNinjal = ManabiGrammarDbClient.prepareCatalog(rawNinjalCatalog);
+        const hits = client.getNinjalComparisons(sugiruRow.data.ruleID, preparedNinjal);
+        expect(hits).toHaveLength(1);
+        expect(hits[0].target).toBeNull();
+        expect(hits[0].targets.map(e => e.referenceID)).toEqual(groupIds);
+    });
+
+    it('returns ordered guide rows and resolves entries by external reference ID', () => {
+        const gaGuides = client.getGuides('grammar.ja.ga.subject', 'en');
+        expect(gaGuides.length).toBeGreaterThan(0);
+        expect(gaGuides[0]).toMatchObject({
+            contentLocale: 'en',
+            guideIndex: 0,
+            recommended: true,
+        });
+        expect(gaGuides.map(g => g.guideIndex)).toEqual(gaGuides.map((_, i) => i));
+        expect(client.getGuides('grammar.ja.ga.subject')).toEqual(gaGuides);
+        expect(client.getGuides('grammar.ja.ga.subject', 'ja')).toEqual([]);
+        expect(client.getGuides('grammar.ja.missing')).toEqual([]);
+        expect(() => client.getGuides(null)).toThrow(TypeError);
+        expect(() => client.getGuides('grammar.ja.ga.subject', 42)).toThrow(TypeError);
+
+        const byTakoboto = client.getByReferenceID('takoboto:754');
+        expect(byTakoboto.map(row => row.data.ruleID)).toEqual(['grammar.ja.ga.subject']);
+        const byWiktionary = client.getByReferenceID('wiktionary:ja-reru-passive');
+        expect(byWiktionary.map(row => row.data.ruleID)).toEqual(['grammar.ja.rerurareru.suffix']);
+        expect(client.getByReferenceID('takoboto:99999999')).toEqual([]);
+        expect(() => client.getByReferenceID(123)).toThrow(TypeError);
+    });
+});

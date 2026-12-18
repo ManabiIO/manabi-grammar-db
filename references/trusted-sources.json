@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "description": "Reviewed registry of human-made trustworthy source hosts permitted for grammar citations, external guides, primary attestations, and translation evidence.",
+  "tiers": {
+    "academic_institutional": "Universities, national research institutes, peer-reviewed linguistics proceedings, and public language-education agencies.",
+    "reference_lexicon": "Established Japanese or bilingual dictionaries, Wikimedia reference projects, and pinned community grammar lexicons.",
+    "community_qa": "Moderated human Q&A communities with named contributors and revision/answer permalinks.",
+    "human_authored_guide": "Established human-authored Japanese grammar guides, textbook companions, and Japanese-teacher instructional sites.",
+    "primary_attestation": "Primary Japanese literary or public web texts permitted only as fragment-anchored Example attestations.",
+    "corpus_provenance": "Pinned open parallel corpora, source repositories, and license specifications."
+  },
+  "hosts": {
+    "alaginrc.nict.go.jp": {
+      "name": "NICT ALAGIN Resource Center (Kyoto Free Translation Task)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "National Institute of Information and Communications Technology documentation of human-translated Kyoto Wikipedia parallel corpus."
+    },
+    "bunpro.jp": {
+      "name": "Bunpro",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Editorial Japanese grammar reference authored by Japanese language educators."
+    },
+    "creativecommons.org": {
+      "name": "Creative Commons",
+      "tier": "corpus_provenance",
+      "humanMade": true,
+      "rationale": "Canonical Creative Commons license definitions."
+    },
+    "eikaiwa.dmm.com": {
+      "name": "DMM英会話なんてuKnow?",
+      "tier": "community_qa",
+      "humanMade": true,
+      "rationale": "Named bilingual language-teacher Q&A answers."
+    },
+    "ejje.weblio.jp": {
+      "name": "Weblio英和・和英辞典",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Published Japanese-English dictionary and corpus sentence lookup."
+    },
+    "en.wikibooks.org": {
+      "name": "English Wikibooks",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "requireRevisionParam": "oldid",
+      "rationale": "Revision-pinned community-authored Japanese grammar textbook."
+    },
+    "en.wiktionary.org": {
+      "name": "English Wiktionary",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Revision-pinned multilingual dictionary with full contributor edit histories."
+    },
+    "github.com": {
+      "name": "GitHub",
+      "tier": "corpus_provenance",
+      "humanMade": true,
+      "allowedPathPrefixes": [
+        "/ManabiIO/manabi-grammar-db/blob/main/docs/",
+        "/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/",
+        "/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/",
+        "/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/",
+        "/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/",
+        "/aehlke/takoboto-grammar-db"
+      ],
+      "rationale": "Commit-pinned open parallel corpus repositories (TALPCo, AMI, RealPersonaChat, Yahoo VFD, Takoboto archive, Manabi attribution docs)."
+    },
+    "guidetojapanese.org": {
+      "name": "Tae Kim's Guide to Learning Japanese",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Long-standing human-authored Japanese grammar guide by Tae Kim."
+    },
+    "hedgehog-japanese.com": {
+      "name": "Hedgehog Japanese",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Human-authored JLPT grammar reference with formation and usage comparisons."
+    },
+    "imabi.org": {
+      "name": "IMABI",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Comprehensive linguistics-informed Japanese grammar reference authored by Seth."
+    },
+    "ja.wikipedia.org": {
+      "name": "Japanese Wikipedia",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "requireRevisionParam": "oldid",
+      "rationale": "Revision-pinned Japanese Wikipedia articles and primary usage quotations."
+    },
+    "ja.wiktionary.org": {
+      "name": "Japanese Wiktionary",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Revision-pinned Japanese-language dictionary entries with contributor histories."
+    },
+    "japanese.stackexchange.com": {
+      "name": "Japanese Language Stack Exchange",
+      "tier": "community_qa",
+      "humanMade": true,
+      "rationale": "Peer-reviewed human linguistics and Japanese usage Q&A with named authors and revision IDs."
+    },
+    "jlptsensei.com": {
+      "name": "JLPT Sensei",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Human-authored JLPT grammar explanations and usage notes."
+    },
+    "kotobank.jp": {
+      "name": "Kotobank (Shogakukan / Sanseido dictionaries)",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Authoritative published Japanese dictionaries including デジタル大辞泉 and 精選版 日本国語大辞典."
+    },
+    "maggiesensei.com": {
+      "name": "Maggie Sensei",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Native Japanese teacher grammar explanations authored by Yukari (Maggie Sensei)."
+    },
+    "nihon5-bunka.net": {
+      "name": "日本の言葉と文化",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Japanese teacher grammar explanations for intermediate/advanced learners."
+    },
+    "nihongo-arekore.com": {
+      "name": "日本語あれこれ",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Japanese-language grammar nuance and JLPT N1–N3 teacher explanations."
+    },
+    "nihongobu.net": {
+      "name": "にほんご部",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Japanese teacher instructional guide for expressions and polite requests."
+    },
+    "nihongokyoin-planet.com": {
+      "name": "日本語教員プラネット",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Japanese-teacher lesson design and文型 explanation site."
+    },
+    "nihongokyoshi-net.com": {
+      "name": "日本語教師のN1/N2/N3/N4/N5文法解説 (絵でわかる・日本語ネット)",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Widely cited Japanese-teacher grammar reference authored by practicing Japanese educators."
+    },
+    "okke.app": {
+      "name": "okke 古文単語・古典文法",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Japanese classical-grammar study reference citing classical literary texts."
+    },
+    "repository.ninjal.ac.jp": {
+      "name": "NINJAL Repository",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "National Institute for Japanese Language and Linguistics institutional repository."
+    },
+    "takoboto.jp": {
+      "name": "Takoboto (JGram archive)",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Pinned JGram community Japanese grammar database hosted on Takoboto."
+    },
+    "tatoeba.org": {
+      "name": "Tatoeba",
+      "tier": "corpus_provenance",
+      "humanMade": true,
+      "rationale": "Open collaborative sentence corpus with immutable per-sentence IDs and CC BY 2.0 FR attribution."
+    },
+    "www.anlp.jp": {
+      "name": "The Association for Natural Language Processing (ANLP)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Peer-reviewed NLP annual meeting proceedings documenting TALPCo human translation methodology."
+    },
+    "www.aozora.gr.jp": {
+      "name": "Aozora Bunko (青空文庫)",
+      "tier": "primary_attestation",
+      "humanMade": true,
+      "exampleLinkOnly": true,
+      "rationale": "Public-domain Japanese literary works used strictly as fragment-anchored primary usage attestations."
+    },
+    "www.benri.jp": {
+      "name": "便利ジャパン JLPT文法",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Human-authored JLPT grammar reference."
+    },
+    "www.coelang.tufs.ac.jp": {
+      "name": "Tokyo University of Foreign Studies (TUFS Language Modules)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "University-authored Japanese grammar reference modules from Tokyo University of Foreign Studies."
+    },
+    "www.edewakaru.com": {
+      "name": "絵でわかる日本語",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Illustrated Japanese grammar explanations authored by a native Japanese teacher."
+    },
+    "www.genji-monogatari.net": {
+      "name": "源氏物語の世界",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Annotated classical Japanese commentary on The Tale of Genji."
+    },
+    "www.icc.co.jp": {
+      "name": "Ishikawa Computer Center (primary Japanese usage attestation)",
+      "tier": "primary_attestation",
+      "humanMade": true,
+      "exampleLinkOnly": true,
+      "rationale": "Public Japanese case-study prose cited strictly as a fragment-anchored Example attestation."
+    },
+    "www.jpf.go.jp": {
+      "name": "The Japan Foundation (国際交流基金)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Official Japan Foundation Japanese-language education grammar articles."
+    },
+    "www.kanshudo.com": {
+      "name": "Kanshudo",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Curated human-authored Japanese grammar reference."
+    },
+    "www.kci.go.kr": {
+      "name": "Korea Citation Index (KCI)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Peer-reviewed academic linguistics journal index."
+    },
+    "www.kyozai.jpf.go.jp": {
+      "name": "The Japan Foundation みんなの教材サイト",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Official Japan Foundation teaching materials and structure charts."
+    },
+    "www.tofugu.com": {
+      "name": "Tofugu",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Editorial team-authored Japanese grammar guides."
+    },
+    "www.tomojuku.com": {
+      "name": "日本語教師の広場 (とも塾)",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Practicing Japanese teacher grammar blog and example collection."
+    },
+    "www.weblio.jp": {
+      "name": "Weblio辞書 (大辞林・デジタル大辞泉等)",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "rationale": "Published Japanese dictionaries hosted on Weblio."
+    },
+    "www2.ninjal.ac.jp": {
+      "name": "National Institute for Japanese Language and Linguistics (NINJAL)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Peer-reviewed NINJAL research workshop papers and linguistics publications."
+    },
+    "yasuwangblog.com": {
+      "name": "Yasu Japanese School",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "rationale": "Native Japanese teacher grammar explanations."
+    }
+  }
+}

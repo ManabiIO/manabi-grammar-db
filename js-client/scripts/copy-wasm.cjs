@@ -30,13 +30,20 @@ for (const name of ['README.md', 'LICENSE']) {
     verifyTarget(target);
     fs.copyFileSync(path.join(ROOT, name), target);
 }
+const typesTarget = path.join(DIST, 'index.d.ts');
+verifyTarget(typesTarget);
+fs.copyFileSync(path.join(ROOT, 'src', 'index.d.ts'), typesTarget);
 const packageJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const distPackage = {
     name: packageJson.name,
     version: packageJson.version,
     type: 'module',
     main: './index.js',
-    exports: { '.': './index.js', './wasm': './sqlite3.wasm' },
+    types: './index.d.ts',
+    exports: {
+        '.': { types: './index.d.ts', default: './index.js' },
+        './wasm': './sqlite3.wasm'
+    },
     license: packageJson.license,
     engines: { node: '>=22' },
     description: 'Read-only Manabi Grammar client using the official SQLite WASM engine.',

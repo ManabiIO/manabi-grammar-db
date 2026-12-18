@@ -129,6 +129,21 @@ class LearnerContentTests(unittest.TestCase):
             validate_guides(data)
         link["url"] = "https://takoboto.jp/bunpo/474/"
         validate_guides(data)
+        data["info"]["ja"]["Guides"] = [{"url": "https://www.takoboto.jp/Bunpo/264/"}]
+        with self.assertRaisesRegex(ValueError, "variant"):
+            validate_guides(data)
+        data["info"]["ja"]["Guides"] = [{"url": "http://example.org/guide"}]
+        with self.assertRaisesRegex(ValueError, "https"):
+            validate_guides(data)
+        data["info"]["ja"]["Guides"] = [{"url": "https://example.org/guide"}, {"url": "https://example.org/guide"}]
+        with self.assertRaisesRegex(ValueError, "duplicate guide URL"):
+            validate_guides(data)
+
+    def test_markdown_rejects_duplicate_resource_urls_within_a_section(self):
+        with self.assertRaisesRegex(ValueError, "duplicate Guides URL"):
+            parse_markdown_sections("# 猫\n## Guides\n- [A](https://example.org/a)\n- [B](https://example.org/a)\n", "猫")
+        with self.assertRaisesRegex(ValueError, "duplicate Related URL"):
+            parse_markdown_sections("# 猫\n## Related\n### 犬\n- [A](https://example.org/a)\n- [B](https://example.org/a)\n", "猫")
 
     def test_report_distinguishes_duplicate_placements_variants_and_directed_edges(self):
         a = {"ruleID": "grammar.ja.first", "ruleVersion": 1,

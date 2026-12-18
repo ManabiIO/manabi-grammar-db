@@ -57,6 +57,22 @@ class WikipediaTests(unittest.TestCase):
                              (rev["slots"]["main"], {"content": "ABD"})]:
             with patch.dict(row, changes), self.assertRaises(ValueError):
                 wiki.check_history(self.item, page)
+        for bad_page in ({}, {"pageid": 12, "missing": True}, {"pageid": 12, "revisions": []}):
+            with self.assertRaisesRegex(ValueError, "missing"):
+                wiki.check_history(self.item, bad_page)
+
+    def test_online_history_check_caps_response_size_and_deduplicates_revisions(self):
+        rev = {"revid": int(wiki.REVIEWED[self.occurrence][1]), "timestamp": "2021-02-03T00:00:00Z",
+               "slots": {"main": {"content": "ABC"}}}
+        body = f'{{"query":{{"pages":[{{"pageid":12,"revisions":[{{"revid":{rev["revid"]},"timestamp":"2021-02-03T00:00:00Z","slots":{{"main":{{"content":"ABC"}}}}}}]}}]}}}}'.encode()
+        duplicate_rows = [("ja", "A", 1, {**self.data, "exampleSentences": [self.item, copy.deepcopy(self.item)]})]
+        with patch.object(wiki, "select", return_value=[self.item, self.item]), \
+             patch.object(wiki, "urlopen", side_effect=lambda *_, **__: io.BytesIO(body)) as fetch:
+            self.assertEqual(wiki.verify(duplicate_rows, {wiki.FURTHER: None}, online=True), 2)
+            self.assertEqual(fetch.call_count, 1)
+        with patch.object(wiki, "urlopen", return_value=io.BytesIO(b"x" * (wiki.LIMIT + 1))):
+            with self.assertRaisesRegex(ValueError, "Oversized"):
+                wiki.fetch_history_page("123")
 
     def test_history_compares_displayed_links_and_preserves_punctuation(self):
         article = '[[ABC|AB]][[C]]<ref name="data" />。'

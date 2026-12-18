@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ import shutil
 import tempfile
 import uuid
 
-from content import ROOT as DBROOT, collect_public_rows as load_rows, public_catalog
+from content import ROOT as DBROOT, collect_public_rows as load_rows, effective_jmdict_mappings, public_catalog
 from schema_contract import check_row_schema
 
 SCHEMAS = DBROOT / "schemas"
@@ -57,17 +58,65 @@ def create_database(
               data            TEXT NOT NULL,
               CHECK (variant >= 1),
               PRIMARY KEY (targetLanguage, headword, variant)
-            ) STRICT, WITHOUT ROWID;
+            ) STRICT;
             """
         )
         connection.executemany(
             "INSERT INTO grammar(targetLanguage, headword, variant, data) VALUES (?, ?, ?, ?)",
             [
-                (target, head, variant, json.dumps(data, ensure_ascii=False))
+                (target, head, variant, json.dumps(data, ensure_ascii=False, separators=(",", ":")))
                 for target, head, variant, data in rows
             ],
         )
         connection.execute("CREATE UNIQUE INDEX grammar_rule_id ON grammar(json_extract(data, '$.ruleID'))")
+        connection.execute(
+            "CREATE INDEX grammar_jmdict_id ON grammar(json_extract(data, '$.jmdictId')) "
+            "WHERE json_extract(data, '$.jmdictId') IS NOT NULL"
+        )
+        connection.execute("""CREATE TABLE grammar_jmdict_mappings (
+            targetLanguage TEXT NOT NULL,
+            headword TEXT NOT NULL,
+            variant INTEGER NOT NULL CHECK (variant >= 1),
+            ruleID TEXT NOT NULL,
+            ruleVersion INTEGER NOT NULL,
+            mappingIndex INTEGER NOT NULL CHECK (mappingIndex >= 0),
+            position INTEGER NOT NULL CHECK (position >= 0),
+            comboLength INTEGER NOT NULL CHECK (comboLength >= 1),
+            jmdictID INTEGER NOT NULL CHECK (jmdictID >= 1),
+            comboKey TEXT NOT NULL,
+            form TEXT,
+            PRIMARY KEY (ruleID, mappingIndex, position)
+        ) STRICT, WITHOUT ROWID""")
+        connection.execute(
+            "CREATE INDEX grammar_jmdict_mappings_jmdict ON grammar_jmdict_mappings(jmdictID, comboLength, ruleID)"
+        )
+        connection.execute(
+            "CREATE INDEX grammar_jmdict_mappings_combo ON grammar_jmdict_mappings(comboKey, ruleID)"
+        )
+        jmdict_mapping_rows = []
+        for target, head, variant, data in rows:
+            mappings = effective_jmdict_mappings(data)
+            if not mappings:
+                continue
+            rule_id = data["ruleID"]
+            rule_version = data.get("ruleVersion", 1)
+            for mapping_index, mapping in enumerate(mappings):
+                ids = mapping["ids"]
+                combo_key = "+".join(str(i) for i in ids)
+                combo_length = len(ids)
+                form = mapping.get("form")
+                for pos, jid in enumerate(ids):
+                    jmdict_mapping_rows.append((
+                        target, head, variant, rule_id, rule_version,
+                        mapping_index, pos, combo_length, jid, combo_key, form,
+                    ))
+        connection.executemany(
+            """INSERT INTO grammar_jmdict_mappings
+               (targetLanguage, headword, variant, ruleID, ruleVersion,
+                mappingIndex, position, comboLength, jmdictID, comboKey, form)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            jmdict_mapping_rows,
+        )
         connection.execute("""CREATE TABLE grammar_relationships (
             originReferenceID TEXT NOT NULL,
             originRuleID TEXT NOT NULL,
@@ -91,6 +140,9 @@ def create_database(
         ) STRICT, WITHOUT ROWID""")
         connection.execute(
             "CREATE INDEX grammar_relationships_origin_rule ON grammar_relationships(originRuleID, position)"
+        )
+        connection.execute(
+            "CREATE INDEX grammar_relationships_target_rule ON grammar_relationships(targetRuleID, originRuleID, position)"
         )
         relationship_fields = (
             "originReferenceID", "originRuleID", "originRuleVersion", "targetReferenceID",
@@ -122,6 +174,7 @@ def create_database(
         connection.execute("""CREATE VIEW grammar_examples AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,
+                   json_extract(g.data, '$.ruleVersion') AS ruleVersion,
                    CAST(example.key AS INTEGER) AS exampleIndex,
                    json_extract(example.value, '$.sentence') AS sentence,
                    json_extract(example.value, '$.translations') AS translations,
@@ -134,7 +187,7 @@ def create_database(
                    json_extract(example.value, '$.provenance.license.url') AS licenseURL
             FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example""")
         connection.execute("""CREATE VIEW grammar_example_translations AS
-            SELECT e.targetLanguage, e.headword, e.variant, e.ruleID, e.exampleIndex, e.sentence,
+            SELECT e.targetLanguage, e.headword, e.variant, e.ruleID, e.ruleVersion, e.exampleIndex, e.sentence,
                    translation.key AS contentLocale, translation.value AS translation,
                    e.translationOrigin, e.provenance, e.translationEvidence, e.sourceUrl,
                    e.provider, e.licenseID, e.licenseURL
@@ -142,19 +195,36 @@ def create_database(
         connection.execute("""CREATE VIEW grammar_example_variants AS
             SELECT g.targetLanguage, g.headword, g.variant,
                    json_extract(g.data, '$.ruleID') AS ruleID,
+                   json_extract(g.data, '$.ruleVersion') AS ruleVersion,
                    CAST(example.key AS INTEGER) AS exampleIndex,
                    json_extract(example.value, '$.illustratedVariant.form') AS form,
                    json_extract(example.value, '$.illustratedVariant.guideURLs') AS guideURLs
             FROM grammar AS g, json_each(g.data, '$.exampleSentences') AS example
             WHERE json_type(example.value, '$.illustratedVariant') = 'object'""")
-        connection.execute("""CREATE VIEW grammar_reference_bindings AS
-            SELECT g.targetLanguage, g.headword, g.variant,
-                   json_extract(g.data, '$.ruleID') AS ruleID,
-                   json_extract(binding.value, '$.ruleVersion') AS ruleVersion,
-                   json_extract(binding.value, '$.readerLanguage') AS explanationLocale,
-                   reference.value AS referenceID
-            FROM grammar AS g, json_each(g.data, '$.referenceBindings') AS binding,
-                 json_each(binding.value, '$.references') AS reference""")
+        connection.execute("""CREATE TABLE grammar_reference_bindings (
+            targetLanguage TEXT NOT NULL,
+            headword TEXT NOT NULL,
+            variant INTEGER NOT NULL CHECK (variant >= 1),
+            ruleID TEXT NOT NULL,
+            ruleVersion INTEGER NOT NULL,
+            explanationLocale TEXT NOT NULL,
+            referenceID TEXT NOT NULL,
+            PRIMARY KEY (referenceID, targetLanguage, headword, variant, explanationLocale)
+        ) STRICT, WITHOUT ROWID""")
+        connection.execute(
+            "CREATE INDEX grammar_reference_bindings_rule ON grammar_reference_bindings(ruleID, explanationLocale)"
+        )
+        connection.executemany(
+            """INSERT INTO grammar_reference_bindings
+               (targetLanguage, headword, variant, ruleID, ruleVersion, explanationLocale, referenceID)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            [
+                (target, head, variant, data["ruleID"], binding["ruleVersion"], binding["readerLanguage"], reference_id)
+                for target, head, variant, data in rows
+                for binding in data.get("referenceBindings", ())
+                for reference_id in binding.get("references", ())
+            ],
+        )
         # A shared citation is an editorial overlap, separate from source-declared links.
         connection.execute("""CREATE VIEW grammar_shared_references AS
             WITH bindings AS MATERIALIZED (SELECT * FROM grammar_reference_bindings)
@@ -164,6 +234,7 @@ def create_database(
               ON a.referenceID = b.referenceID AND a.ruleID <> b.ruleID
              AND a.explanationLocale = b.explanationLocale AND a.targetLanguage = b.targetLanguage""")
         connection.commit()
+        connection.execute("VACUUM;")
         if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ValueError("Generated grammar database failed integrity validation")
         built = True
@@ -172,6 +243,8 @@ def create_database(
             connection.close()
         if not built:
             shutil.move(str(staged), str(trash / f"manabi-failed-grammar-{uuid.uuid4()}.sqlite"))
+
+    os.chmod(staged, 0o644)
 
     # Publication is a single atomic replacement. A failed build or backup leaves
     # the prior snapshot available, rather than exposing an incomplete database.

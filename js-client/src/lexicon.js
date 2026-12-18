@@ -4,6 +4,7 @@ import { openReadonlySnapshot } from './snapshot.js';
 export class ManabiJmdictLexiconClient {
     #db;
     #hasCategories;
+    #stmts = new Map();
     constructor(db, hasCategories = false) { this.#db = db; this.#hasCategories = hasCategories; }
 
     static async fromUint8Array(bytes) {
@@ -44,17 +45,22 @@ export class ManabiJmdictLexiconClient {
         if (typeof expression !== 'string' || (reading !== undefined && typeof reading !== 'string')) {
             throw new TypeError('JMdict expression/reading must be strings');
         }
-        const stmt = this.#requireDb().prepare(`
-            SELECT expression, reading, jmdictID, isSearchAlias ${this.#hasCategories ? `,
-                (SELECT group_concat(category, ',') FROM (
-                    SELECT p.category FROM jmdict_term_categories c
-                    JOIN jmdict_category_types p USING(categoryID)
-                    WHERE t.isSearchAlias=0 AND c.expression=t.expression
-                        AND c.reading=t.reading AND c.jmdictID=t.jmdictID ORDER BY p.category))` : ''}
-            FROM jmdict_terms t
-            WHERE expression = ? ${reading === undefined ? '' : "AND (reading = ? OR reading = '')"}
-            ORDER BY jmdictID, reading, isSearchAlias LIMIT 513
-        `);
+        const key = reading === undefined ? 'expr' : 'expr+reading';
+        let stmt = this.#stmts.get(key);
+        if (!stmt) {
+            stmt = this.#requireDb().prepare(`
+                SELECT expression, reading, jmdictID, isSearchAlias ${this.#hasCategories ? `,
+                    (SELECT group_concat(category, ',') FROM (
+                        SELECT p.category FROM jmdict_term_categories c
+                        JOIN jmdict_category_types p USING(categoryID)
+                        WHERE t.isSearchAlias=0 AND c.expression=t.expression
+                            AND c.reading=t.reading AND c.jmdictID=t.jmdictID ORDER BY p.category))` : ''}
+                FROM jmdict_terms t
+                WHERE expression = ? ${reading === undefined ? '' : "AND (reading = ? OR reading = '')"}
+                ORDER BY jmdictID, reading, isSearchAlias LIMIT 513
+            `);
+            this.#stmts.set(key, stmt);
+        }
         try {
             stmt.bind(reading === undefined ? [expression] : [expression, reading]);
             const candidates = [];
@@ -65,7 +71,7 @@ export class ManabiJmdictLexiconClient {
             }
             if (candidates.length > 512) throw new Error('JMdict candidate limit exceeded');
             return candidates;
-        } finally { stmt.finalize(); }
+        } finally { stmt.reset(true); }
     }
 
     #requireDb() {
@@ -73,5 +79,12 @@ export class ManabiJmdictLexiconClient {
         return this.#db;
     }
 
-    close() { this.#db?.close(); this.#db = null; }
+    close() {
+        if (this.#db) {
+            for (const stmt of this.#stmts.values()) stmt.finalize();
+            this.#stmts.clear();
+            this.#db.close();
+            this.#db = null;
+        }
+    }
 }

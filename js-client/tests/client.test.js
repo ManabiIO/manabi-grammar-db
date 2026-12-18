@@ -125,7 +125,9 @@ describe('ManabiGrammarDbClient', () => {
     expect(ga).toBeDefined();
     expect(ga.variant).toBe(1);
     expect(ga.data).toHaveProperty('examples');
-    expect(ga.data.alternativeForms).toContain('が');
+    expect(ga.data).not.toHaveProperty('alternativeForms');
+    const teiru = rows.find((row) => row.data.ruleID === 'grammar.ja.teiru.aspect');
+    expect(teiru.data.alternativeForms).toContain('てる');
     expect(ga.data.exampleSentences[0]).toMatchObject({
       translationOrigin: 'human',
       translationEvidence: 'https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf',

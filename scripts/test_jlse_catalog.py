@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_jlse_catalog import read_answer, select_answer
+from build_jlse_catalog import build_catalog, read_answer, select_answer
+from content import ROOT
 
 
 class AnswerTests(unittest.TestCase):
@@ -93,3 +94,34 @@ class AnswerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SHA-256"):
             read_answer(self.ref, self.root, True)
         fetch.assert_called_once()
+
+    def test_catalog_accepts_dotdot_cache_path_and_deduplicates_shared_answers(self):
+        registry = json.loads((ROOT / "references/registry.json").read_text())
+        source = next(s for s in registry["sources"] if s["id"] == "jlse")
+        guid = "21FBA36C-025E-4A67-9B48-D1D14F44EBB8"
+        item = {**self.item, "revision_guid": guid}
+        ref = {
+            **self.ref, "id": "jlse:42.2", "sourceID": "jlse", "targetLanguage": "ja",
+            "contentLanguage": "en", "revisionGUID": guid, "selector": "firstParagraph",
+            "reviewedAt": "2026-12-12",
+        }
+        refs = self.root / "references"
+        refs.mkdir()
+        grammar = self.root / "grammar-ja"
+        grammar.mkdir()
+        for stem, rid in (("猫", "grammar.ja.cat"), ("犬", "grammar.ja.dog")):
+            (grammar / f"{stem}.en.md").write_text(f"# {stem}\n", encoding="utf-8")
+            (grammar / f"{stem}.yaml").write_text(f'{{"ruleID":"{rid}","ruleVersion":1,"examples":[]}}')
+        (refs / "registry.json").write_text(json.dumps({
+            "schemaVersion": 1, "sources": [source], "references": [ref],
+            "bindings": [
+                {"ruleID": "grammar.ja.cat", "ruleVersion": 1, "readerLanguage": "en", "references": ["jlse:42.2"]},
+                {"ruleID": "grammar.ja.dog", "ruleVersion": 1, "readerLanguage": "en", "references": ["jlse:42.2"]},
+            ],
+        }))
+        (refs / f"{guid}.json").write_text(json.dumps({"items": [item]}), encoding="utf-8")
+        with patch("build_jlse_catalog.read_answer", wraps=read_answer) as reader:
+            catalog = build_catalog(grammar / ".." / "references", offline=True, root=self.root)
+            self.assertEqual(reader.call_count, 1)
+        self.assertEqual([e["ruleID"] for e in catalog["entries"]], ["grammar.ja.dog", "grammar.ja.cat"])
+        self.assertEqual([e["excerpt"] for e in catalog["entries"]], ["A & B", "A & B"])

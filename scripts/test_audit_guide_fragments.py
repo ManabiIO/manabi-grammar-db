@@ -142,3 +142,21 @@ class GuideFragmentTests(unittest.TestCase):
             self.assertEqual(report, {"pages": 1, "targets": 2, "issues": [
                 {"url": url + "#gone", "error": "missing anchor", "rules": ["rule1", "rule2"]}]})
             run.assert_not_called()
+
+    def test_fetch_missing_stages_snapshots_atomically_and_reuses_cache(self):
+        from types import SimpleNamespace
+        from audit_guide_fragments import snapshot
+
+        url = "https://example.com/guide"
+        with tempfile.TemporaryDirectory() as directory, \
+                patch("audit_guide_fragments.time.sleep"), \
+                patch("audit_guide_fragments.subprocess.run", return_value=SimpleNamespace(stdout=b"<p>ok</p>")) as run:
+            cache = Path(directory).resolve() / "snapshots"
+            first = snapshot(url, [cache], cache)
+            second = snapshot(url, [cache], cache)
+            self.assertEqual(first, b"<p>ok</p>")
+            self.assertEqual(second, b"<p>ok</p>")
+            run.assert_called_once()
+            self.assertEqual(list(cache.glob(".snapshot-*")), [])
+            saved = cache / sha256(url.encode()).hexdigest()
+            self.assertEqual(saved.stat().st_mode & 0o777, 0o644)

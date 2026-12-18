@@ -109,4 +109,26 @@ describe('directed JGram relationship graph', () => {
         expect(client.getRelatedEntries('grammar.ja.missing')).toEqual([]);
         expect(() => client.getRelatedEntries(null)).toThrow('ruleID must be a string');
     });
+
+    it('returns incoming directed origins using the target index', () => {
+        const outgoing = client.getRelatedEntries('grammar.ja.source.takoboto.1309');
+        const targetRuleID = outgoing.targets[0].ruleID;
+        const incoming = client.getIncomingRelatedEntries(targetRuleID);
+        expect(incoming.target).toMatchObject({
+            referenceID: outgoing.targets[0].referenceID,
+            ruleID: targetRuleID,
+            ruleVersion: outgoing.targets[0].ruleVersion,
+            sourceURL: outgoing.targets[0].sourceURL,
+        });
+        expect(incoming.source).toEqual(outgoing.source);
+        const matchingOrigin = incoming.origins.find((origin) => origin.ruleID === 'grammar.ja.source.takoboto.1309');
+        expect(matchingOrigin).toEqual({
+            referenceID: 'takoboto:1309',
+            ruleID: 'grammar.ja.source.takoboto.1309',
+            ruleVersion: outgoing.origin.ruleVersion,
+            positions: outgoing.targets[0].positions,
+        });
+        expect(client.getIncomingRelatedEntries('grammar.ja.missing')).toEqual([]);
+        expect(() => client.getIncomingRelatedEntries(null)).toThrow('ruleID must be a string');
+    });
 });

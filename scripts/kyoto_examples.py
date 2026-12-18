@@ -148,7 +148,10 @@ def read_selected(snapshot, requested):
                 if item.name in wanted or item.name == index_name:
                     if not item.isfile() or item.size > 16 * 1024**2 or item.name in records:
                         raise ValueError("Invalid Kyoto member")
-                    with tar.extractfile(item) as member:
+                    extracted = tar.extractfile(item)
+                    if extracted is None:
+                        raise ValueError("Invalid Kyoto member")
+                    with extracted as member:
                         records[item.name] = member.read()
     if records.keys() != wanted | {index_name}:
         raise ValueError("Missing Kyoto article or index")
@@ -157,11 +160,16 @@ def read_selected(snapshot, requested):
     result = {}
     for name, raw in records.items():
         root = parse_article(name, raw)
-        row = metadata[Path(name).name]
+        row = metadata.get(Path(name).name)
+        title = root.findtext("tit/j")
+        dump = root.findtext("inf")
+        copyright_notice = root.findtext("copyright")
+        if row is None or title is None or dump is None or copyright_notice is None:
+            raise ValueError(f"Incomplete Kyoto article metadata for {name}")
         article = {
-            "member": name, "sha256": hashlib.sha256(raw).hexdigest(), "title": root.findtext("tit/j").strip(),
-            "pageID": row["Wikipedia ID"], "dump": root.findtext("inf").strip(),
-            "primaryTranslatorID": row["Translator ID"], "copyright": root.findtext("copyright").strip(),
+            "member": name, "sha256": hashlib.sha256(raw).hexdigest(), "title": title.strip(),
+            "pageID": row["Wikipedia ID"], "dump": dump.strip(),
+            "primaryTranslatorID": row["Translator ID"], "copyright": copyright_notice.strip(),
         }
         for sentence in root.iter("sen"):
             key = name, sentence.get("id")

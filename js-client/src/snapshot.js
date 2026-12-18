@@ -15,7 +15,6 @@ export async function openReadonlySnapshot(bytes, validationSQL) {
     if (view[18] === 2 || view[19] === 2) {
         throw new Error('WAL-mode snapshots cannot be deserialized. Rebuild the database with mise run db-build.');
     }
-    if (view.byteLength > 0x7fffffff) throw new RangeError('Database exceeds the supported WASM buffer size.');
 
     const sqlite3 = await loadSqlite();
     const { capi, wasm } = sqlite3;

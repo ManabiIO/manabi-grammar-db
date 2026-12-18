@@ -31,6 +31,7 @@ INDEXES = {
 }
 LICENSE = {"id": "CC-BY-SA-4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/"}
 BASE = "https://ja.wikipedia.org/w/"
+LIMIT = 2 * 1024 * 1024
 NOTICE = ("Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, "
           "normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.")
 # Each occurrence in the pinned release was also found verbatim in this earlier revision.
@@ -175,12 +176,33 @@ def history_text(content):
 
 def check_history(item, page):
     p = item["provenance"]
-    revision, = page["revisions"]
-    if (str(page["pageid"]) != p["article"]["pageID"]
-            or str(revision["revid"]) != REVIEWED[p["sentenceDB"]["occurrenceID"]][1]
-            or revision["timestamp"] >= "2022-01-01"
-            or item["sentence"] not in history_text(revision["slots"]["main"]["content"])):
+    revisions = page.get("revisions") if isinstance(page, dict) else None
+    if not isinstance(revisions, list) or len(revisions) != 1 or not isinstance(revisions[0], dict):
+        raise ValueError("Wikipedia revision missing from API response")
+    revision = revisions[0]
+    content = revision.get("slots", {}).get("main", {}).get("content")
+    timestamp = revision.get("timestamp")
+    if (str(page.get("pageid")) != p["article"]["pageID"]
+            or str(revision.get("revid")) != REVIEWED[p["sentenceDB"]["occurrenceID"]][1]
+            or not isinstance(timestamp, str) or timestamp >= "2022-01-01"
+            or not isinstance(content, str)
+            or item["sentence"] not in history_text(content)):
         raise ValueError("Wikipedia wording absent from the cited pre-2022 revision")
+
+
+def fetch_history_page(oldid):
+    query = urlencode(dict(action="query", format="json", formatversion=2, prop="revisions",
+                           revids=oldid, rvprop="ids|timestamp|content", rvslots="main"))
+    request = Request(BASE + "api.php?" + query, headers={
+        "User-Agent": "ManabiGrammarDB/1.0 (https://github.com/ManabiIO/manabi-grammar-db)"})
+    with urlopen(request, timeout=30) as response:
+        payload = response.read(LIMIT + 1)
+    if len(payload) > LIMIT:
+        raise ValueError(f"Oversized Wikipedia revision response for oldid {oldid}")
+    pages = json.loads(payload).get("query", {}).get("pages")
+    if not isinstance(pages, list) or len(pages) != 1 or not isinstance(pages[0], dict):
+        raise ValueError(f"Unexpected Wikipedia API page payload for oldid {oldid}")
+    return pages[0]
 
 
 def verify(rows, releases, *, online=False):
@@ -198,13 +220,10 @@ def verify(rows, releases, *, online=False):
         if select(releases[tag], tag, keys) != group:
             raise ValueError(f"Wikipedia examples differ from the pinned Sentence DB release: {tag}")
     if online:
+        fetched = {}
         for item in items:
             oldid = REVIEWED[item["provenance"]["sentenceDB"]["occurrenceID"]][1]
-            query = urlencode(dict(action="query", format="json", formatversion=2, prop="revisions",
-                                   revids=oldid, rvprop="ids|timestamp|content", rvslots="main"))
-            request = Request(BASE + "api.php?" + query, headers={
-                "User-Agent": "ManabiGrammarDB/1.0 (https://github.com/ManabiIO/manabi-grammar-db)"})
-            with urlopen(request, timeout=30) as response:
-                page, = json.load(response)["query"]["pages"]
-            check_history(item, page)
+            if oldid not in fetched:
+                fetched[oldid] = fetch_history_page(oldid)
+            check_history(item, fetched[oldid])
     return len(items)

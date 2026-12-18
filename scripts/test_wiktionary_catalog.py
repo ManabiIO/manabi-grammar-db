@@ -225,3 +225,27 @@ class WiktionaryCatalogTests(unittest.TestCase):
         (refs / "registry.json").write_text(json.dumps(fixture))
         with self.assertRaisesRegex(ValueError, "CC-BY-SA-4.0"):
             build_catalog(refs, offline=True, root=self.root)
+
+    def test_catalog_accepts_dotdot_cache_path_and_deduplicates_shared_revision_reads(self):
+        registry = json.loads((ROOT / "references/registry.json").read_text())
+        source = next(s for s in registry["sources"] if s["id"] == "wiktionary")
+        template = next(r for r in registry["references"] if r["id"] == "wiktionary:ja-ga-subject")
+        ref_a = {**template, **self.ref, "id": "wiktionary:ja-test-a", "selector": self.selector}
+        ref_b = {**template, **self.ref, "id": "wiktionary:ja-test-b",
+                 "selector": {**self.selector, "definitionPath": [1, 2]}}
+        binding = {"ruleID": "grammar.ja.test", "ruleVersion": 1, "readerLanguage": "en",
+                   "references": [ref_a["id"], ref_b["id"]]}
+        refs = self.root / "references"
+        refs.mkdir()
+        grammar = self.root / "grammar-ja"
+        grammar.mkdir()
+        (grammar / "が.en.md").write_text("# が\n", encoding="utf-8")
+        (grammar / "が.yaml").write_text('{"ruleID":"grammar.ja.test","ruleVersion":1,"examples":[]}')
+        (refs / "registry.json").write_text(json.dumps({
+            "schemaVersion": 1, "sources": [source], "references": [ref_a, ref_b], "bindings": [binding]
+        }))
+        (refs / f"456-{self.ref['wikitextSHA256']}.wikitext").write_text(self.body)
+        with patch("build_wiktionary_catalog.read_revision", wraps=read_revision) as reader:
+            catalog = build_catalog(grammar / ".." / "references", offline=True, root=self.root)
+            self.assertEqual(reader.call_count, 1)
+        self.assertEqual([e["excerpt"] for e in catalog["entries"]], ["Label.", "Last!"])

@@ -325,8 +325,12 @@ def parse_markdown_sections(text, headword=None, source="<markdown>"):
             if name == "Related":
                 if group is None:
                     raise ValueError(f"{source}:{offset}: Related links require a '### <headword>' group")
+                if any(item["url"] == resource["url"] for item in section[group]):
+                    raise ValueError(f"{source}:{offset}: duplicate Related URL '{resource['url']}' in group '{group}'")
                 section[group].append(resource)
             else:
+                if any(item["url"] == resource["url"] for item in section):
+                    raise ValueError(f"{source}:{offset}: duplicate {name} URL '{resource['url']}'")
                 section.append(resource)
     return sections
 
@@ -377,6 +381,38 @@ def load_registry(path):
     return registry
 
 
+def validate_jmdict_mappings(data, source):
+    mappings = data.get("jmdictMappings")
+    if mappings is None:
+        return
+    seen = set()
+    for index, mapping in enumerate(mappings):
+        key = tuple(mapping["ids"])
+        if key in seen:
+            raise ValueError(f"{source}: duplicate jmdictMappings[{index}] ID sequence {list(key)}")
+        seen.add(key)
+
+
+def effective_jmdict_mappings(data):
+    """Return deduplicated ordered JMdict mappings combining jmdictId and jmdictMappings."""
+    result = []
+    seen = set()
+    primary = data.get("jmdictId")
+    mappings = data.get("jmdictMappings") or ()
+    # If jmdictId is already listed explicitly in jmdictMappings, keep its metadata/order.
+    explicit_singles = {tuple(m["ids"]) for m in mappings if len(m["ids"]) == 1}
+    if primary is not None and (primary,) not in explicit_singles:
+        seen.add((primary,))
+        result.append({"ids": [primary], "form": None})
+    for mapping in mappings:
+        key = tuple(mapping["ids"])
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append({"ids": list(mapping["ids"]), "form": mapping.get("form")})
+    return result
+
+
 def collect_rows(root=ROOT, registry=None):
     rows, identities, rule_ids = [], set(), set()
     for directory in sorted(root.iterdir()):
@@ -402,6 +438,7 @@ def collect_rows(root=ROOT, registry=None):
             headword, variant = entry_identity(path.stem)
             data = load_yaml(path.read_text(encoding="utf-8"), path)
             validate(data, YAML_SCHEMA, path)  # No lossy aliases, filtering or numeric coercion.
+            validate_jmdict_mappings(data, path)
             validate_example_sentences(data, path)
             validate_example_provenance(data, target, path)
             data.setdefault("targetLanguage", target)
@@ -490,10 +527,13 @@ def validate_source_content(rows):
                 raise ValueError(f"{prefix}: expected a single credited English translation")
             origin = example.get("translationOrigin")
             if origin in {"human", "human-reviewed"}:
-                if not web_url(example.get("translationEvidence", "")):
-                    raise ValueError(f"{prefix}: human translation claims require evidence")
+                evidence = example.get("translationEvidence", "")
+                if not web_url(evidence) or urlsplit(evidence).scheme != "https":
+                    raise ValueError(f"{prefix}: human translation claims require evidence (HTTPS URL)")
             elif origin not in {"source-unknown", "ai"} or "translationEvidence" in example:
                 raise ValueError(f"{prefix}: invalid or missing translationOrigin or evidence")
+            if "sourceUrl" in example and (not web_url(example["sourceUrl"]) or urlsplit(example["sourceUrl"]).scheme != "https"):
+                raise ValueError(f"{prefix}: sourceUrl must use https")
             if (origin == "ai") != (provenance["translationRelation"] == "alternative"):
                 raise ValueError(f"{prefix}: distinguish AI wording from a direct source translation")
     return rows
@@ -529,12 +569,27 @@ def validate_guides(data, *, allow_missing=False):
     if not guides and not allow_missing:
         raise ValueError(f"{data['ruleID']}: missing focused guide")
     bindings = {ref for binding in data.get("referenceBindings", ()) for ref in binding["references"]}
-    for link in guides:
-        url = urlsplit(link["url"])
-        if url.hostname == "takoboto.jp" and url.path.startswith("/bunpo/"):
-            entry = re.fullmatch(r"/bunpo/([0-9]+)/?", url.path)
-            if not entry or f"takoboto:{entry[1]}" not in bindings:
-                raise ValueError(f"{data['ruleID']}: Takoboto guide does not match this variant's binding")
+    for locale, sections in data["info"].items():
+        seen_urls = set()
+        for section_name in ("Guides", "Q&A", "Related"):
+            links = (
+                [item for group in sections.get("Related", {}).values() for item in group]
+                if section_name == "Related"
+                else sections.get(section_name, ())
+            )
+            for link in links:
+                raw_url = link["url"]
+                if section_name == "Guides":
+                    if raw_url in seen_urls:
+                        raise ValueError(f"{data['ruleID']}/{locale}: duplicate guide URL '{raw_url}'")
+                    seen_urls.add(raw_url)
+                url = urlsplit(raw_url)
+                if url.scheme != "https":
+                    raise ValueError(f"{data['ruleID']}/{locale}: {section_name} links must use https")
+                if url.hostname in {"takoboto.jp", "www.takoboto.jp"} and url.path.lower().startswith("/bunpo/"):
+                    entry = re.fullmatch(r"/bunpo/([0-9]+)/?", url.path, re.IGNORECASE)
+                    if not entry or f"takoboto:{entry[1]}" not in bindings:
+                        raise ValueError(f"{data['ruleID']}: Takoboto {section_name} link does not match this variant's binding")
 
 
 def public_catalog(root=ROOT, *, allow_missing_guides=False):

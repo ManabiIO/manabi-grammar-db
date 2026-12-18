@@ -5,8 +5,10 @@ import hashlib
 import html
 import io
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 from urllib.request import Request, urlopen
 
 from build_source_catalog import write_catalog
@@ -100,7 +102,7 @@ def select_blocks(body, selector):
 
 
 def read_answer(ref, cache, offline):
-    path = cache.absolute() / (ref["revisionGUID"] + ".json")
+    path = Path(os.path.abspath(cache)) / (ref["revisionGUID"] + ".json")
     if path != path.resolve():
         raise ValueError(f"Unexpected cache path: {path}")
     exists = path.exists()
@@ -123,18 +125,30 @@ def read_answer(ref, cache, offline):
     excerpt = select_answer(payload, ref)
     if not exists:
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as file:
-            file.write(payload)
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".jlse-", delete=False) as stage_file:
+            stage_file.write(payload)
+            staged = Path(stage_file.name)
+        try:
+            os.chmod(staged, 0o644)
+            os.link(staged, path)
+        except FileExistsError:
+            pass
+        finally:
+            staged.unlink(missing_ok=True)
     return excerpt
 
 
 def build_catalog(cache, offline=False, root=ROOT):
     registry = load_registry(root / "references/registry.json")
     source = next((s for s in registry["sources"] if s["id"] == "jlse"), None)
-    if not source or source["licenseID"] != "CC-BY-SA-4.0":
+    if (not source or source["licenseID"] != "CC-BY-SA-4.0"
+            or source.get("licenseURL") != "https://creativecommons.org/licenses/by-sa/4.0/"
+            or not source.get("attribution", "").strip()
+            or not source.get("modifications", "").strip()):
         raise ValueError("Expected Japanese Language Stack Exchange under CC BY-SA 4.0")
     refs = {r["id"]: r for r in registry["references"] if r["sourceID"] == "jlse"}
-    entries, used = [], set()
+    cache_dir = Path(os.path.abspath(cache))
+    entries, used, excerpts = [], set(), {}
     for language, _, _, data in collect_rows(root, registry=registry):
         for binding in data.get("referenceBindings", []):
             for key in binding["references"]:
@@ -143,10 +157,13 @@ def build_catalog(cache, offline=False, root=ROOT):
                 if language != "ja" or binding["readerLanguage"] != "en":
                     raise ValueError(f"Unsupported answer binding: {key}")
                 ref = refs[key]
+                cache_key = (ref["revisionGUID"], ref["bodySHA256"])
+                if cache_key not in excerpts:
+                    excerpts[cache_key] = read_answer(ref, cache_dir, offline)
                 entries.append({
                     **{k: v for k, v in ref.items() if k != "id"}, "referenceID": key,
                     "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"],
-                    "excerpt": read_answer(ref, cache, offline),
+                    "excerpt": excerpts[cache_key],
                     "sourceURL": f"{SITE}/a/{ref['answerID']}",
                     "authorURL": f"{SITE}/users/{ref['authorID']}",
                     "revisionURL": f"{SITE}/revisions/{ref['answerID']}/{ref['revisionNumber']}",
