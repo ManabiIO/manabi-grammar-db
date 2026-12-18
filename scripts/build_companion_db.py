@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Build a read-only SQLite companion database for native Swift/GRDB consumers.
+"""Populate metadata, search-index, JMdict-matcher, and reference tables in SQLite.
 
 Combines:
 - Clean display metadata & duplicate-cluster diagnostics derived from the public DB
-- Optional verified lesson-sources.json (JGram, NINJAL, EN/JA Wiktionary, JLSE)
+- Packed binary search index (MBGFTS01) and JMdict matcher (MBGJMD01)
+- Optional verified lesson-sources.json (JGram, Wiktionary, etc.) or reference-catalog
 - Optional verified combined relationship graph JSON (graph.json)
 - Optional editorial overlay JSON (concise summaries, curated levels, frequency tiers)
 
-Licensed third-party bodies remain outside Git; outputs must be written outside
-the repository checkout.
+The consolidated CC-BY-SA `manabi-grammar.sqlite` produced by `build_db.py` embeds
+these tables directly via `populate_companion_tables()`. `build_companion_database()`
+is retained as a standalone compatibility wrapper.
 """
 from __future__ import annotations
 
@@ -520,8 +522,8 @@ def merge_source_catalogs_into_lesson_sources(catalogs: list[dict]) -> dict:
     return {"schemaVersion": 1, "sources": sources, "entries": entries, "lessons": lessons}
 
 
-def build_companion_database(
-    output_path: Path,
+def populate_companion_tables(
+    conn: sqlite3.Connection,
     *,
     rows=None,
     registry_sha256: str | None = None,
@@ -534,6 +536,7 @@ def build_companion_database(
     jmdict_kanji: dict[int, list[str]] | None = None,
     jmdict_glosses: dict[int, str] | None = None,
 ) -> dict:
+    """Create and populate display, search, JMdict, source, and graph tables in ``conn``."""
     if rows is None:
         rows, _ = public_catalog()
     if registry_sha256 is None:
@@ -585,11 +588,6 @@ def build_companion_database(
 
     editorial_entries_map = (editorial.get("entries") or {}) if editorial is not None else {}
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=".companion-", suffix=".sqlite", dir=str(output_path.parent))
-    os.close(fd)
-    staged = Path(tmp_name)
-
     counts = {
         "displayMetadata": 0,
         "lessonSources": 0,
@@ -599,334 +597,368 @@ def build_companion_database(
         "editorialEntries": 0,
     }
 
+    conn.execute("""CREATE TABLE companion_metadata (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+
+    conn.execute("""CREATE TABLE display_metadata (
+        ruleID TEXT PRIMARY KEY,
+        ruleVersion INTEGER NOT NULL,
+        targetLanguage TEXT NOT NULL,
+        headword TEXT NOT NULL,
+        variant INTEGER NOT NULL CHECK (variant >= 1),
+        displayTitle TEXT NOT NULL,
+        normalizedKey TEXT NOT NULL,
+        duplicateCluster TEXT,
+        senseHint TEXT,
+        sourceJLPTLevel INTEGER,
+        alternativeForms TEXT NOT NULL DEFAULT '[]',
+        summaryPreview TEXT,
+        exampleSentencePreview TEXT,
+        exampleTranslationEN TEXT,
+        jmdictMappingCount INTEGER NOT NULL CHECK (jmdictMappingCount >= 0),
+        hasSingleJmdict INTEGER NOT NULL CHECK (hasSingleJmdict IN (0, 1)),
+        hasComboJmdict INTEGER NOT NULL CHECK (hasComboJmdict IN (0, 1))
+    ) STRICT, WITHOUT ROWID""")
+    conn.execute("CREATE INDEX display_metadata_jlpt ON display_metadata(sourceJLPTLevel, displayTitle, variant)")
+    conn.execute("CREATE INDEX display_metadata_title ON display_metadata(displayTitle)")
+    conn.execute(
+        "CREATE INDEX display_metadata_cluster ON display_metadata(duplicateCluster, displayTitle, variant) "
+        "WHERE duplicateCluster IS NOT NULL"
+    )
+
+    conn.execute("""CREATE TABLE companion_blobs (
+        key TEXT PRIMARY KEY,
+        data BLOB NOT NULL
+    ) STRICT""")
+
+    conn.execute("""CREATE TABLE lesson_sources (
+        sourceID TEXT PRIMARY KEY,
+        name TEXT,
+        licenseID TEXT,
+        licenseURL TEXT,
+        attribution TEXT,
+        data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+
+    conn.execute("""CREATE TABLE lesson_source_entries (
+        referenceID TEXT PRIMARY KEY,
+        sourceID TEXT NOT NULL,
+        contentLanguage TEXT,
+        title TEXT,
+        data BLOB NOT NULL
+    ) STRICT""")
+    conn.execute("CREATE INDEX lesson_source_entries_source ON lesson_source_entries(sourceID, referenceID)")
+
+    conn.execute("""CREATE TABLE lesson_source_placements (
+        ruleID TEXT NOT NULL,
+        ruleVersion INTEGER NOT NULL,
+        readerLanguage TEXT NOT NULL,
+        position INTEGER NOT NULL CHECK (position >= 0),
+        referenceID TEXT NOT NULL,
+        PRIMARY KEY (ruleID, readerLanguage, position)
+    ) STRICT, WITHOUT ROWID""")
+    conn.execute("CREATE INDEX lesson_source_placements_ref ON lesson_source_placements(referenceID, ruleID)")
+
+    conn.execute("""CREATE TABLE relationship_edges (
+        edgeID INTEGER PRIMARY KEY AUTOINCREMENT,
+        originRuleID TEXT,
+        originReferenceID TEXT NOT NULL,
+        targetRuleID TEXT,
+        targetReferenceID TEXT,
+        kind TEXT NOT NULL,
+        position INTEGER NOT NULL CHECK (position >= 0),
+        label TEXT,
+        resolution TEXT,
+        sourceID TEXT NOT NULL,
+        data TEXT NOT NULL
+    ) STRICT""")
+    conn.execute("CREATE INDEX relationship_edges_origin ON relationship_edges(originRuleID, kind, position)")
+    conn.execute("CREATE INDEX relationship_edges_target ON relationship_edges(targetRuleID, kind, position)")
+
+    conn.execute("""CREATE TABLE editorial_overlay (
+        ruleID TEXT PRIMARY KEY,
+        ruleVersion INTEGER NOT NULL,
+        displayTitle TEXT,
+        summaryEN TEXT,
+        formation TEXT,
+        register TEXT,
+        jlptLevel INTEGER,
+        frequencyRank INTEGER,
+        analysisStatus TEXT,
+        data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+
+    # Populate display_metadata, packed MBGFTS01 search index, and packed MBGJMD01 JMdict matcher
+    display_rows = []
+    search_docs = []
+    jmdict_matcher_records = []
+    for target, headword, variant, data in rows:
+        rule_id = data["ruleID"]
+        rule_version = data.get("ruleVersion", 1)
+        ed_rec = editorial_entries_map.get(rule_id) or {}
+        cleaned_headword = clean_display_title(headword)
+        norm = normalized_duplicate_key(cleaned_headword)
+        dup_cluster = norm if by_norm_count[norm] > 1 else None
+        sense_hint = extract_sense_hint(rule_id)
+        ex_sent, ex_en = extract_example_preview(data)
+        mappings = effective_jmdict_mappings(data)
+        for m_idx, m in enumerate(mappings):
+            jmdict_matcher_records.append({
+                "ruleID": rule_id,
+                "ruleVersion": rule_version,
+                "mappingIndex": m_idx,
+                "ids": m["ids"],
+                "form": m.get("form"),
+            })
+        has_single = 1 if any(len(m["ids"]) == 1 for m in mappings) else 0
+        has_combo = 1 if any(len(m["ids"]) >= 2 for m in mappings) else 0
+        alt_forms = [f for f in (data.get("alternativeForms") or ()) if isinstance(f, str) and f.strip()]
+        title = ed_rec.get("displayTitle") or cleaned_headword
+        jm_gloss_list, jm_preview = _single_jmdict_glosses(mappings, jmdict_glosses)
+        summary_preview = (
+            _clean_summary_preview(ed_rec.get("summaryEN"))
+            or source_summary_by_rule.get(rule_id)
+            or jm_preview
+        )
+        source_jlpt = source_jlpt_by_rule.get(rule_id) or _extract_guide_jlpt_level(data)
+        effective_jlpt = parse_jlpt_level(ed_rec.get("jlptLevel")) or source_jlpt
+        display_rows.append((
+            rule_id, rule_version, target, headword, variant,
+            title, norm, dup_cluster, sense_hint,
+            source_jlpt,
+            json.dumps(alt_forms, ensure_ascii=False, separators=(",", ":")),
+            summary_preview, ex_sent, ex_en,
+            len(mappings), has_single, has_combo,
+        ))
+        jmdict_forms = list(dict.fromkeys([
+            *(m["form"] for m in mappings if m.get("form")),
+            *_jmdict_kanji_forms(mappings, jmdict_kanji, jmdict_readings),
+        ]))
+        jmdict_kana = _jmdict_kana_forms(mappings, jmdict_readings)
+        search_alt_forms = list(dict.fromkeys([*alt_forms, *jmdict_kana]))
+        primary_parts = []
+        if sense_hint:
+            primary_parts.append(sense_hint)
+        has_authored_meaning = False
+        if isinstance(ed_rec.get("summaryEN"), str) and ed_rec["summaryEN"].strip():
+            primary_parts.append(ed_rec["summaryEN"].strip())
+            has_authored_meaning = True
+        source_chunks = source_search_chunks_by_rule.get(rule_id, ())
+        if source_chunks:
+            primary_parts.extend(source_chunks)
+            has_authored_meaning = True
+        if not has_authored_meaning and jm_preview:
+            primary_parts.append(jm_preview)
+
+        summary_parts = []
+        if isinstance(ed_rec.get("formation"), str) and ed_rec["formation"].strip():
+            summary_parts.append(ed_rec["formation"].strip())
+        summary_parts.extend(jm_gloss_list)
+        summary_parts.extend(_extract_guide_keywords(data))
+        example_parts = []
+        for ex in data.get("exampleSentences") or ():
+            for tr in (ex.get("translations") or {}).values():
+                if isinstance(tr, str):
+                    example_parts.append(tr)
+        search_docs.append({
+            "ruleID": rule_id,
+            "displayTitle": title,
+            "headword": headword,
+            "alternativeForms": search_alt_forms,
+            "jmdictForms": jmdict_forms,
+            "primaryMeaning": " ; ".join(primary_parts),
+            "summaryText": " ; ".join(summary_parts),
+            "exampleText": " ".join(example_parts),
+            "jlptLevel": effective_jlpt,
+        })
+    conn.executemany(
+        """INSERT INTO display_metadata
+           (ruleID, ruleVersion, targetLanguage, headword, variant,
+            displayTitle, normalizedKey, duplicateCluster, senseHint, sourceJLPTLevel,
+            alternativeForms, summaryPreview, exampleSentencePreview, exampleTranslationEN,
+            jmdictMappingCount, hasSingleJmdict, hasComboJmdict)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        display_rows,
+    )
+    search_blob, search_stats = build_binary_search_index(search_docs, compress=True)
+    jmdict_blob, jmdict_stats = build_binary_jmdict_matcher(jmdict_matcher_records, compress=True)
+    conn.executemany(
+        "INSERT INTO companion_blobs (key, data) VALUES (?, ?)",
+        [("searchIndex", search_blob), ("jmdictMatcher", jmdict_blob)],
+    )
+    counts["displayMetadata"] = len(display_rows)
+    counts["searchIndex"] = search_stats
+    counts["jmdictMatcher"] = jmdict_stats
+
+    # Populate lesson_sources if supplied
+    if lesson_sources is not None:
+        src_rows = []
+        for sid, src in sorted((lesson_sources.get("sources") or {}).items()):
+            src_rows.append((
+                sid, src.get("name"), src.get("licenseID"), src.get("licenseURL"),
+                src.get("attribution"), json.dumps(src, ensure_ascii=False, separators=(",", ":")),
+            ))
+        conn.executemany("INSERT INTO lesson_sources VALUES (?, ?, ?, ?, ?, ?)", src_rows)
+        counts["lessonSources"] = len(src_rows)
+
+        ent_rows = []
+        for ref_id, rec in sorted((lesson_sources.get("entries") or {}).items()):
+            ent_rows.append((
+                ref_id, rec.get("sourceID") or ref_id.split(":")[0],
+                rec.get("contentLanguage"), rec.get("title") or rec.get("pageTitle"),
+                compress_json_blob(rec),
+            ))
+        conn.executemany("INSERT INTO lesson_source_entries VALUES (?, ?, ?, ?, ?)", ent_rows)
+        counts["lessonSourceEntries"] = len(ent_rows)
+
+        place_rows = []
+        for rule_id, lesson in sorted((lesson_sources.get("lessons") or {}).items()):
+            rv = lesson["ruleVersion"]
+            lang = lesson.get("readerLanguage", "en")
+            for pos, ref_id in enumerate(lesson.get("references") or ()):
+                place_rows.append((rule_id, rv, lang, pos, ref_id))
+        conn.executemany("INSERT INTO lesson_source_placements VALUES (?, ?, ?, ?, ?)", place_rows)
+        counts["lessonSourcePlacements"] = len(place_rows)
+
+    # Populate relationship_edges (and preserve graph source headers) if supplied
+    if graph is not None:
+        graph_src_rows = []
+        for sid, src in sorted((graph.get("sources") or {}).items()):
+            graph_src_rows.append((
+                sid, src.get("name"), src.get("licenseID"), src.get("licenseURL"),
+                src.get("attribution"), json.dumps(src, ensure_ascii=False, separators=(",", ":")),
+            ))
+        if graph_src_rows:
+            conn.executemany(
+                "INSERT OR IGNORE INTO lesson_sources VALUES (?, ?, ?, ?, ?, ?)",
+                graph_src_rows,
+            )
+            counts["lessonSources"] = conn.execute("SELECT COUNT(*) FROM lesson_sources").fetchone()[0]
+        refs = graph.get("references") or {}
+        positions = graph.get("positions") or {}
+        edge_rows = []
+        for pos_key, pos_rec in sorted(positions.items()):
+            orig_ref = pos_rec.get("originReferenceID")
+            if not orig_ref:
+                continue
+            orig_bindings = (refs.get(orig_ref) or {}).get("bindings") or []
+            orig_rule_ids = [b["ruleID"] for b in orig_bindings if "ruleID" in b] or [None]
+            target_refs = pos_rec.get("targetReferenceIDs") or [None]
+            kind = pos_rec.get("kind", "related")
+            position = int(pos_rec.get("position", 0))
+            label = pos_rec.get("label")
+            resolution = pos_rec.get("resolution")
+            source_id = pos_rec.get("sourceID") or orig_ref.split(":")[0]
+            raw_pos = json.dumps(pos_rec, ensure_ascii=False, separators=(",", ":"))
+            for orig_rule_id in orig_rule_ids:
+                for tref in target_refs:
+                    if tref is None:
+                        edge_rows.append((
+                            orig_rule_id, orig_ref, None, None,
+                            kind, position, label, resolution, source_id, raw_pos,
+                        ))
+                    else:
+                        t_bindings = (refs.get(tref) or {}).get("bindings") or []
+                        t_rule_ids = [b["ruleID"] for b in t_bindings if "ruleID" in b] or [None]
+                        for trid in t_rule_ids:
+                            edge_rows.append((
+                                orig_rule_id, orig_ref, trid, tref,
+                                kind, position, label, resolution, source_id, raw_pos,
+                            ))
+        conn.executemany(
+            """INSERT INTO relationship_edges
+               (originRuleID, originReferenceID, targetRuleID, targetReferenceID,
+                kind, position, label, resolution, sourceID, data)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            edge_rows,
+        )
+        counts["relationshipEdges"] = len(edge_rows)
+
+    # Populate optional editorial overlay (fail-closed on unknown ruleID, stale ruleVersion, or invalid fields)
+    if editorial is not None:
+        if editorial.get("schemaVersion") not in (None, 1):
+            raise ValueError(f"Unsupported editorial overlay schemaVersion: {editorial.get('schemaVersion')!r}")
+        row_versions = {data["ruleID"]: int(data.get("ruleVersion", 1)) for _, _, _, data in rows}
+        ed_rows = []
+        for rule_id, rec in sorted((editorial.get("entries") or {}).items()):
+            if rule_id not in row_versions:
+                raise ValueError(f"Editorial overlay references unknown ruleID: {rule_id}")
+            if "ruleVersion" not in rec or isinstance(rec["ruleVersion"], bool) or not isinstance(rec["ruleVersion"], int):
+                raise ValueError(f"Editorial overlay for {rule_id} missing integer ruleVersion")
+            if rec["ruleVersion"] != row_versions[rule_id]:
+                raise ValueError(
+                    f"Stale editorial overlay ruleVersion for {rule_id}: "
+                    f"overlay={rec['ruleVersion']}, catalog={row_versions[rule_id]}"
+                )
+            raw_jlpt = rec.get("jlptLevel")
+            parsed_jlpt = parse_jlpt_level(raw_jlpt)
+            if raw_jlpt is not None and parsed_jlpt is None:
+                raise ValueError(f"Invalid editorial jlptLevel for {rule_id}: {raw_jlpt!r}")
+            freq_rank = rec.get("frequencyRank")
+            if freq_rank is not None and (isinstance(freq_rank, bool) or not isinstance(freq_rank, int) or freq_rank <= 0):
+                raise ValueError(f"Invalid editorial frequencyRank for {rule_id}: {freq_rank!r}")
+            ed_rows.append((
+                rule_id, rec["ruleVersion"], rec.get("displayTitle"),
+                rec.get("summaryEN"), rec.get("formation"), rec.get("register"),
+                parsed_jlpt, freq_rank, rec.get("analysisStatus"),
+                json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
+            ))
+        conn.executemany("INSERT INTO editorial_overlay VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ed_rows)
+        counts["editorialEntries"] = len(ed_rows)
+
+    meta = [
+        ("schemaVersion", str(SCHEMA_VERSION)),
+        ("rowCount", str(len(rows))),
+    ]
+    if registry_sha256:
+        meta.append(("registrySHA256", registry_sha256))
+    if lesson_sources_sha256:
+        meta.append(("lessonSourcesSHA256", lesson_sources_sha256))
+    if graph_sha256:
+        meta.append(("graphSHA256", graph_sha256))
+    if jmdict_glosses:
+        meta.append(("jmdictLicense", "CC-BY-SA-4.0 (EDRDG JMdict)"))
+    conn.executemany("INSERT INTO companion_metadata VALUES (?, ?)", meta)
+    return counts
+
+
+def build_companion_database(
+    output_path: Path,
+    *,
+    rows=None,
+    registry_sha256: str | None = None,
+    lesson_sources: dict | None = None,
+    lesson_sources_sha256: str | None = None,
+    graph: dict | None = None,
+    graph_sha256: str | None = None,
+    editorial: dict | None = None,
+    jmdict_readings: dict[int, list[str]] | None = None,
+    jmdict_kanji: dict[int, list[str]] | None = None,
+    jmdict_glosses: dict[int, str] | None = None,
+) -> dict:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".companion-", suffix=".sqlite", dir=str(output_path.parent))
+    os.close(fd)
+    staged = Path(tmp_name)
     try:
         conn = sqlite3.connect(staged)
         try:
             conn.execute("PRAGMA journal_mode=DELETE;")
-            conn.execute("""CREATE TABLE companion_metadata (
-                key TEXT PRIMARY KEY,
-                value TEXT NOT NULL
-            ) STRICT, WITHOUT ROWID""")
-
-            conn.execute("""CREATE TABLE display_metadata (
-                ruleID TEXT PRIMARY KEY,
-                ruleVersion INTEGER NOT NULL,
-                targetLanguage TEXT NOT NULL,
-                headword TEXT NOT NULL,
-                variant INTEGER NOT NULL CHECK (variant >= 1),
-                displayTitle TEXT NOT NULL,
-                normalizedKey TEXT NOT NULL,
-                duplicateCluster TEXT,
-                senseHint TEXT,
-                sourceJLPTLevel INTEGER,
-                alternativeForms TEXT NOT NULL DEFAULT '[]',
-                summaryPreview TEXT,
-                exampleSentencePreview TEXT,
-                exampleTranslationEN TEXT,
-                jmdictMappingCount INTEGER NOT NULL CHECK (jmdictMappingCount >= 0),
-                hasSingleJmdict INTEGER NOT NULL CHECK (hasSingleJmdict IN (0, 1)),
-                hasComboJmdict INTEGER NOT NULL CHECK (hasComboJmdict IN (0, 1))
-            ) STRICT, WITHOUT ROWID""")
-            conn.execute("CREATE INDEX display_metadata_jlpt ON display_metadata(sourceJLPTLevel, displayTitle, variant)")
-            conn.execute("CREATE INDEX display_metadata_title ON display_metadata(displayTitle)")
-            conn.execute(
-                "CREATE INDEX display_metadata_cluster ON display_metadata(duplicateCluster, displayTitle, variant) "
-                "WHERE duplicateCluster IS NOT NULL"
+            counts = populate_companion_tables(
+                conn,
+                rows=rows,
+                registry_sha256=registry_sha256,
+                lesson_sources=lesson_sources,
+                lesson_sources_sha256=lesson_sources_sha256,
+                graph=graph,
+                graph_sha256=graph_sha256,
+                editorial=editorial,
+                jmdict_readings=jmdict_readings,
+                jmdict_kanji=jmdict_kanji,
+                jmdict_glosses=jmdict_glosses,
             )
-
-            conn.execute("""CREATE TABLE companion_blobs (
-                key TEXT PRIMARY KEY,
-                data BLOB NOT NULL
-            ) STRICT""")
-
-            conn.execute("""CREATE TABLE lesson_sources (
-                sourceID TEXT PRIMARY KEY,
-                name TEXT,
-                licenseID TEXT,
-                licenseURL TEXT,
-                attribution TEXT,
-                data TEXT NOT NULL
-            ) STRICT, WITHOUT ROWID""")
-
-            conn.execute("""CREATE TABLE lesson_source_entries (
-                referenceID TEXT PRIMARY KEY,
-                sourceID TEXT NOT NULL,
-                contentLanguage TEXT,
-                title TEXT,
-                data BLOB NOT NULL
-            ) STRICT""")
-            conn.execute("CREATE INDEX lesson_source_entries_source ON lesson_source_entries(sourceID, referenceID)")
-
-            conn.execute("""CREATE TABLE lesson_source_placements (
-                ruleID TEXT NOT NULL,
-                ruleVersion INTEGER NOT NULL,
-                readerLanguage TEXT NOT NULL,
-                position INTEGER NOT NULL CHECK (position >= 0),
-                referenceID TEXT NOT NULL,
-                PRIMARY KEY (ruleID, readerLanguage, position)
-            ) STRICT, WITHOUT ROWID""")
-            conn.execute("CREATE INDEX lesson_source_placements_ref ON lesson_source_placements(referenceID, ruleID)")
-
-            conn.execute("""CREATE TABLE relationship_edges (
-                edgeID INTEGER PRIMARY KEY AUTOINCREMENT,
-                originRuleID TEXT,
-                originReferenceID TEXT NOT NULL,
-                targetRuleID TEXT,
-                targetReferenceID TEXT,
-                kind TEXT NOT NULL,
-                position INTEGER NOT NULL CHECK (position >= 0),
-                label TEXT,
-                resolution TEXT,
-                sourceID TEXT NOT NULL,
-                data TEXT NOT NULL
-            ) STRICT""")
-            conn.execute("CREATE INDEX relationship_edges_origin ON relationship_edges(originRuleID, kind, position)")
-            conn.execute("CREATE INDEX relationship_edges_target ON relationship_edges(targetRuleID, kind, position)")
-
-            conn.execute("""CREATE TABLE editorial_overlay (
-                ruleID TEXT PRIMARY KEY,
-                ruleVersion INTEGER NOT NULL,
-                displayTitle TEXT,
-                summaryEN TEXT,
-                formation TEXT,
-                register TEXT,
-                jlptLevel INTEGER,
-                frequencyRank INTEGER,
-                analysisStatus TEXT,
-                data TEXT NOT NULL
-            ) STRICT, WITHOUT ROWID""")
-
-            # Populate display_metadata, packed MBGFTS01 search index, and packed MBGJMD01 JMdict matcher
-            display_rows = []
-            search_docs = []
-            jmdict_matcher_records = []
-            for target, headword, variant, data in rows:
-                rule_id = data["ruleID"]
-                rule_version = data.get("ruleVersion", 1)
-                ed_rec = editorial_entries_map.get(rule_id) or {}
-                cleaned_headword = clean_display_title(headword)
-                norm = normalized_duplicate_key(cleaned_headword)
-                dup_cluster = norm if by_norm_count[norm] > 1 else None
-                sense_hint = extract_sense_hint(rule_id)
-                ex_sent, ex_en = extract_example_preview(data)
-                mappings = effective_jmdict_mappings(data)
-                for m_idx, m in enumerate(mappings):
-                    jmdict_matcher_records.append({
-                        "ruleID": rule_id,
-                        "ruleVersion": rule_version,
-                        "mappingIndex": m_idx,
-                        "ids": m["ids"],
-                        "form": m.get("form"),
-                    })
-                has_single = 1 if any(len(m["ids"]) == 1 for m in mappings) else 0
-                has_combo = 1 if any(len(m["ids"]) >= 2 for m in mappings) else 0
-                alt_forms = [f for f in (data.get("alternativeForms") or ()) if isinstance(f, str) and f.strip()]
-                title = ed_rec.get("displayTitle") or cleaned_headword
-                jm_gloss_list, jm_preview = _single_jmdict_glosses(mappings, jmdict_glosses)
-                summary_preview = (
-                    _clean_summary_preview(ed_rec.get("summaryEN"))
-                    or source_summary_by_rule.get(rule_id)
-                    or jm_preview
-                )
-                source_jlpt = source_jlpt_by_rule.get(rule_id) or _extract_guide_jlpt_level(data)
-                effective_jlpt = parse_jlpt_level(ed_rec.get("jlptLevel")) or source_jlpt
-                display_rows.append((
-                    rule_id, rule_version, target, headword, variant,
-                    title, norm, dup_cluster, sense_hint,
-                    source_jlpt,
-                    json.dumps(alt_forms, ensure_ascii=False, separators=(",", ":")),
-                    summary_preview, ex_sent, ex_en,
-                    len(mappings), has_single, has_combo,
-                ))
-                jmdict_forms = list(dict.fromkeys([
-                    *(m["form"] for m in mappings if m.get("form")),
-                    *_jmdict_kanji_forms(mappings, jmdict_kanji, jmdict_readings),
-                ]))
-                jmdict_kana = _jmdict_kana_forms(mappings, jmdict_readings)
-                search_alt_forms = list(dict.fromkeys([*alt_forms, *jmdict_kana]))
-                primary_parts = []
-                if sense_hint:
-                    primary_parts.append(sense_hint)
-                has_authored_meaning = False
-                if isinstance(ed_rec.get("summaryEN"), str) and ed_rec["summaryEN"].strip():
-                    primary_parts.append(ed_rec["summaryEN"].strip())
-                    has_authored_meaning = True
-                source_chunks = source_search_chunks_by_rule.get(rule_id, ())
-                if source_chunks:
-                    primary_parts.extend(source_chunks)
-                    has_authored_meaning = True
-                if not has_authored_meaning and jm_preview:
-                    primary_parts.append(jm_preview)
-
-                summary_parts = []
-                if isinstance(ed_rec.get("formation"), str) and ed_rec["formation"].strip():
-                    summary_parts.append(ed_rec["formation"].strip())
-                summary_parts.extend(jm_gloss_list)
-                summary_parts.extend(_extract_guide_keywords(data))
-                example_parts = []
-                for ex in data.get("exampleSentences") or ():
-                    for tr in (ex.get("translations") or {}).values():
-                        if isinstance(tr, str):
-                            example_parts.append(tr)
-                search_docs.append({
-                    "ruleID": rule_id,
-                    "displayTitle": title,
-                    "headword": headword,
-                    "alternativeForms": search_alt_forms,
-                    "jmdictForms": jmdict_forms,
-                    "primaryMeaning": " ; ".join(primary_parts),
-                    "summaryText": " ; ".join(summary_parts),
-                    "exampleText": " ".join(example_parts),
-                    "jlptLevel": effective_jlpt,
-                })
-            conn.executemany(
-                """INSERT INTO display_metadata
-                   (ruleID, ruleVersion, targetLanguage, headword, variant,
-                    displayTitle, normalizedKey, duplicateCluster, senseHint, sourceJLPTLevel,
-                    alternativeForms, summaryPreview, exampleSentencePreview, exampleTranslationEN,
-                    jmdictMappingCount, hasSingleJmdict, hasComboJmdict)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                display_rows,
-            )
-            search_blob, search_stats = build_binary_search_index(search_docs, compress=True)
-            jmdict_blob, jmdict_stats = build_binary_jmdict_matcher(jmdict_matcher_records, compress=True)
-            conn.executemany(
-                "INSERT INTO companion_blobs (key, data) VALUES (?, ?)",
-                [("searchIndex", search_blob), ("jmdictMatcher", jmdict_blob)],
-            )
-            counts["displayMetadata"] = len(display_rows)
-            counts["searchIndex"] = search_stats
-            counts["jmdictMatcher"] = jmdict_stats
-
-            # Populate lesson_sources if supplied
-            if lesson_sources is not None:
-                src_rows = []
-                for sid, src in sorted((lesson_sources.get("sources") or {}).items()):
-                    src_rows.append((
-                        sid, src.get("name"), src.get("licenseID"), src.get("licenseURL"),
-                        src.get("attribution"), json.dumps(src, ensure_ascii=False, separators=(",", ":")),
-                    ))
-                conn.executemany("INSERT INTO lesson_sources VALUES (?, ?, ?, ?, ?, ?)", src_rows)
-                counts["lessonSources"] = len(src_rows)
-
-                ent_rows = []
-                for ref_id, rec in sorted((lesson_sources.get("entries") or {}).items()):
-                    ent_rows.append((
-                        ref_id, rec.get("sourceID") or ref_id.split(":")[0],
-                        rec.get("contentLanguage"), rec.get("title") or rec.get("pageTitle"),
-                        compress_json_blob(rec),
-                    ))
-                conn.executemany("INSERT INTO lesson_source_entries VALUES (?, ?, ?, ?, ?)", ent_rows)
-                counts["lessonSourceEntries"] = len(ent_rows)
-
-                place_rows = []
-                for rule_id, lesson in sorted((lesson_sources.get("lessons") or {}).items()):
-                    rv = lesson["ruleVersion"]
-                    lang = lesson.get("readerLanguage", "en")
-                    for pos, ref_id in enumerate(lesson.get("references") or ()):
-                        place_rows.append((rule_id, rv, lang, pos, ref_id))
-                conn.executemany("INSERT INTO lesson_source_placements VALUES (?, ?, ?, ?, ?)", place_rows)
-                counts["lessonSourcePlacements"] = len(place_rows)
-
-            # Populate relationship_edges (and preserve graph source headers) if supplied
-            if graph is not None:
-                graph_src_rows = []
-                for sid, src in sorted((graph.get("sources") or {}).items()):
-                    graph_src_rows.append((
-                        sid, src.get("name"), src.get("licenseID"), src.get("licenseURL"),
-                        src.get("attribution"), json.dumps(src, ensure_ascii=False, separators=(",", ":")),
-                    ))
-                if graph_src_rows:
-                    conn.executemany(
-                        "INSERT OR IGNORE INTO lesson_sources VALUES (?, ?, ?, ?, ?, ?)",
-                        graph_src_rows,
-                    )
-                    counts["lessonSources"] = conn.execute("SELECT COUNT(*) FROM lesson_sources").fetchone()[0]
-                refs = graph.get("references") or {}
-                positions = graph.get("positions") or {}
-                edge_rows = []
-                for pos_key, pos_rec in sorted(positions.items()):
-                    orig_ref = pos_rec.get("originReferenceID")
-                    if not orig_ref:
-                        continue
-                    orig_bindings = (refs.get(orig_ref) or {}).get("bindings") or []
-                    orig_rule_ids = [b["ruleID"] for b in orig_bindings if "ruleID" in b] or [None]
-                    target_refs = pos_rec.get("targetReferenceIDs") or [None]
-                    kind = pos_rec.get("kind", "related")
-                    position = int(pos_rec.get("position", 0))
-                    label = pos_rec.get("label")
-                    resolution = pos_rec.get("resolution")
-                    source_id = pos_rec.get("sourceID") or orig_ref.split(":")[0]
-                    raw_pos = json.dumps(pos_rec, ensure_ascii=False, separators=(",", ":"))
-                    for orig_rule_id in orig_rule_ids:
-                        for tref in target_refs:
-                            if tref is None:
-                                edge_rows.append((
-                                    orig_rule_id, orig_ref, None, None,
-                                    kind, position, label, resolution, source_id, raw_pos,
-                                ))
-                            else:
-                                t_bindings = (refs.get(tref) or {}).get("bindings") or []
-                                t_rule_ids = [b["ruleID"] for b in t_bindings if "ruleID" in b] or [None]
-                                for trid in t_rule_ids:
-                                    edge_rows.append((
-                                        orig_rule_id, orig_ref, trid, tref,
-                                        kind, position, label, resolution, source_id, raw_pos,
-                                    ))
-                conn.executemany(
-                    """INSERT INTO relationship_edges
-                       (originRuleID, originReferenceID, targetRuleID, targetReferenceID,
-                        kind, position, label, resolution, sourceID, data)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                    edge_rows,
-                )
-                counts["relationshipEdges"] = len(edge_rows)
-
-            # Populate optional editorial overlay (fail-closed on unknown ruleID, stale ruleVersion, or invalid fields)
-            if editorial is not None:
-                if editorial.get("schemaVersion") not in (None, 1):
-                    raise ValueError(f"Unsupported editorial overlay schemaVersion: {editorial.get('schemaVersion')!r}")
-                row_versions = {data["ruleID"]: int(data.get("ruleVersion", 1)) for _, _, _, data in rows}
-                ed_rows = []
-                for rule_id, rec in sorted((editorial.get("entries") or {}).items()):
-                    if rule_id not in row_versions:
-                        raise ValueError(f"Editorial overlay references unknown ruleID: {rule_id}")
-                    if "ruleVersion" not in rec or isinstance(rec["ruleVersion"], bool) or not isinstance(rec["ruleVersion"], int):
-                        raise ValueError(f"Editorial overlay for {rule_id} missing integer ruleVersion")
-                    if rec["ruleVersion"] != row_versions[rule_id]:
-                        raise ValueError(
-                            f"Stale editorial overlay ruleVersion for {rule_id}: "
-                            f"overlay={rec['ruleVersion']}, catalog={row_versions[rule_id]}"
-                        )
-                    raw_jlpt = rec.get("jlptLevel")
-                    parsed_jlpt = parse_jlpt_level(raw_jlpt)
-                    if raw_jlpt is not None and parsed_jlpt is None:
-                        raise ValueError(f"Invalid editorial jlptLevel for {rule_id}: {raw_jlpt!r}")
-                    freq_rank = rec.get("frequencyRank")
-                    if freq_rank is not None and (isinstance(freq_rank, bool) or not isinstance(freq_rank, int) or freq_rank <= 0):
-                        raise ValueError(f"Invalid editorial frequencyRank for {rule_id}: {freq_rank!r}")
-                    ed_rows.append((
-                        rule_id, rec["ruleVersion"], rec.get("displayTitle"),
-                        rec.get("summaryEN"), rec.get("formation"), rec.get("register"),
-                        parsed_jlpt, freq_rank, rec.get("analysisStatus"),
-                        json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
-                    ))
-                conn.executemany("INSERT INTO editorial_overlay VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ed_rows)
-                counts["editorialEntries"] = len(ed_rows)
-
-            meta = [
-                ("schemaVersion", str(SCHEMA_VERSION)),
-                ("rowCount", str(len(rows))),
-            ]
-            if registry_sha256:
-                meta.append(("registrySHA256", registry_sha256))
-            if lesson_sources_sha256:
-                meta.append(("lessonSourcesSHA256", lesson_sources_sha256))
-            if graph_sha256:
-                meta.append(("graphSHA256", graph_sha256))
-            if jmdict_glosses:
-                meta.append(("jmdictLicense", "CC-BY-SA-4.0 (EDRDG JMdict)"))
-            conn.executemany("INSERT INTO companion_metadata VALUES (?, ?)", meta)
             conn.commit()
             conn.execute("VACUUM;")
             if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
@@ -944,14 +976,8 @@ def build_companion_database(
     return counts
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="Output companion SQLite path (outside repo)")
-    parser.add_argument(
-        "--grammar-db",
-        type=Path,
-        help="Optional compiled grammar SQLite to source rows/ruleVersions from (defaults to public repo YAML)",
-    )
+def add_companion_arguments(parser: argparse.ArgumentParser) -> None:
+    """Register optional reference-catalog, graph, editorial, and JMdict enrichment flags."""
     parser.add_argument("--lesson-sources", type=Path, help="Optional verified lesson-sources.json")
     parser.add_argument(
         "--reference-catalog",
@@ -973,24 +999,20 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         action="append",
         default=[],
-        help="Optional standalone licensed source catalog JSON (repeatable; e.g. Takoboto or NINJAL)",
+        help="Optional standalone licensed source catalog JSON (repeatable; e.g. Takoboto)",
     )
     parser.add_argument("--graph", type=Path, help="Optional verified combined relationship graph JSON")
     parser.add_argument("--editorial", type=Path, help="Optional Manabi editorial overlay JSON")
     parser.add_argument("--jmdict", type=Path, help="Optional JMdict SQLite to index kana readings and fallback glosses")
-    parser.add_argument("--allow-in-repo", action="store_true", help=argparse.SUPPRESS)
-    args = parser.parse_args(argv)
 
-    if not args.allow_in_repo and args.output.resolve().is_relative_to(ROOT.resolve()):
-        parser.error("Keep companion SQLite snapshots outside the public repository")
+
+def load_companion_inputs(args: argparse.Namespace, row_versions: dict[str, int]) -> dict:
+    """Validate and load optional enrichment inputs parsed by ``add_companion_arguments``."""
     source_modes = sum(bool(x) for x in (args.lesson_sources, args.source_catalog, args.reference_catalog))
     if source_modes > 1:
-        parser.error("Specify at most one of --lesson-sources, --source-catalog, or --reference-catalog")
+        raise ValueError("Specify at most one of --lesson-sources, --source-catalog, or --reference-catalog")
     if args.reference_details and not args.reference_catalog:
-        parser.error("--reference-details requires --reference-catalog")
-
-    rows = load_rows_from_grammar_db(args.grammar_db) if args.grammar_db else public_catalog()[0]
-    row_versions = {data["ruleID"]: int(data.get("ruleVersion", 1)) for _, _, _, data in rows}
+        raise ValueError("--reference-details requires --reference-catalog")
 
     lesson_sources = lesson_sha = None
     graph = graph_sha = None
@@ -1030,18 +1052,38 @@ def main(argv: list[str] | None = None) -> int:
     if args.jmdict:
         jmdict_readings, jmdict_kanji, jmdict_glosses = load_jmdict_entries(args.jmdict)
 
-    result = build_companion_database(
-        args.output,
-        rows=rows,
-        lesson_sources=lesson_sources,
-        lesson_sources_sha256=lesson_sha,
-        graph=graph,
-        graph_sha256=graph_sha,
-        editorial=editorial,
-        jmdict_readings=jmdict_readings,
-        jmdict_kanji=jmdict_kanji,
-        jmdict_glosses=jmdict_glosses,
+    return {
+        "lesson_sources": lesson_sources,
+        "lesson_sources_sha256": lesson_sha,
+        "graph": graph,
+        "graph_sha256": graph_sha,
+        "editorial": editorial,
+        "jmdict_readings": jmdict_readings,
+        "jmdict_kanji": jmdict_kanji,
+        "jmdict_glosses": jmdict_glosses,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True, help="Output standalone SQLite path")
+    parser.add_argument(
+        "--grammar-db",
+        type=Path,
+        help="Optional compiled grammar SQLite to source rows/ruleVersions from (defaults to public repo YAML)",
     )
+    add_companion_arguments(parser)
+    parser.add_argument("--allow-in-repo", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args(argv)
+
+    rows = load_rows_from_grammar_db(args.grammar_db) if args.grammar_db else public_catalog()[0]
+    row_versions = {data["ruleID"]: int(data.get("ruleVersion", 1)) for _, _, _, data in rows}
+    try:
+        companion_inputs = load_companion_inputs(args, row_versions)
+    except ValueError as err:
+        parser.error(str(err))
+
+    result = build_companion_database(args.output, rows=rows, **companion_inputs)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
 import os
 import sqlite3
@@ -10,6 +12,7 @@ import shutil
 import tempfile
 import uuid
 
+from build_companion_db import add_companion_arguments, load_companion_inputs, populate_companion_tables
 from content import ROOT as DBROOT, collect_public_rows as load_rows, effective_jmdict_mappings, public_catalog
 from schema_contract import check_row_schema
 
@@ -28,7 +31,11 @@ def collect_rows() -> list[tuple[str, str, int, dict]]:
 
 
 def create_database(
-    rows: list[tuple[str, str, int, dict]], relationships: list[dict] | None = None
+    rows: list[tuple[str, str, int, dict]],
+    relationships: list[dict] | None = None,
+    *,
+    include_companion: bool = True,
+    companion_kwargs: dict | None = None,
 ) -> None:
     for _, _, _, data in rows:
         if {"pattern", "compiledPattern", "authoringPattern", "analysisStatus", "analysisSuppression", "testData"} & data.keys():
@@ -233,6 +240,13 @@ def create_database(
             FROM bindings AS a JOIN bindings AS b
               ON a.referenceID = b.referenceID AND a.ruleID <> b.ruleID
              AND a.explanationLocale = b.explanationLocale AND a.targetLanguage = b.targetLanguage""")
+        if include_companion and all("ruleID" in data for _, _, _, data in rows):
+            extra = dict(companion_kwargs or {})
+            if extra.get("registry_sha256") is None:
+                reg_path = DBROOT / "references/registry.json"
+                if reg_path.is_file():
+                    extra["registry_sha256"] = hashlib.sha256(reg_path.read_bytes()).hexdigest()
+            populate_companion_tables(connection, rows=rows, **extra)
         connection.commit()
         connection.execute("VACUUM;")
         if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
@@ -277,12 +291,20 @@ def copy_js_client_bundle() -> None:
     shutil.copy2(JS_CLIENT_ZIP, target)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build consolidated public CC-BY-SA manabi-grammar.sqlite")
+    add_companion_arguments(parser)
+    args = parser.parse_args(argv)
     if not JS_CLIENT_ZIP.is_file():
         raise SystemExit("JS client bundle missing. Run 'mise run client-build' before rebuilding the database.")
     check_row_schema()
     rows, relationships = public_catalog(DBROOT)
-    create_database(rows, relationships)
+    row_versions = {data["ruleID"]: int(data.get("ruleVersion", 1)) for _, _, _, data in rows}
+    try:
+        companion_kwargs = load_companion_inputs(args, row_versions)
+    except ValueError as error:
+        parser.error(str(error))
+    create_database(rows, relationships, companion_kwargs=companion_kwargs)
     copy_schemas()
     copy_js_client_bundle()
     registry = DBROOT / "references/registry.json"

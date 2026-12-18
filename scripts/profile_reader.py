@@ -42,7 +42,12 @@ def check_pair(grammar: Path, companion: Path, registry: Path) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--swift-package", type=Path, required=True, help="manabi-grammar-swift checkout")
-    parser.add_argument("--companion", type=Path, required=True)
+    parser.add_argument(
+        "--companion",
+        type=Path,
+        default=None,
+        help="Optional separate companion SQLite (defaults to --grammar-db for consolidated builds)",
+    )
     parser.add_argument("--grammar-db", type=Path, default=ROOT / "dist/manabi-grammar.sqlite")
     parser.add_argument("--registry", type=Path, default=ROOT / "dist/reference-registry.json")
     parser.add_argument("--catalog", type=Path, help="Paired .mbcat for prepared document analysis")
@@ -58,7 +63,7 @@ def main() -> int:
     if not (package / "Tests/ManabiGrammarDBTests" / f"{BENCHMARK}.swift").is_file():
         parser.error(f"Swift checkout lacks {BENCHMARK}")
     grammar = args.grammar_db.resolve(strict=True)
-    companion = args.companion.resolve(strict=True)
+    companion = (args.companion if args.companion is not None else args.grammar_db).resolve(strict=True)
     registry_sha = check_pair(grammar, companion, args.registry)
     env = os.environ.copy()
     env.pop("MANABI_BENCHMARK_TOKENS_PATH", None)

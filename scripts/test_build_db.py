@@ -291,6 +291,27 @@ class DatabasePublicationTests(unittest.TestCase):
             ).fetchall()
             self.assertTrue(any("grammar_relationships_target_rule" in row[3] for row in plan))
 
+    def test_embeds_companion_tables_in_single_database(self):
+        rows = [
+            ("ja", "〜に足る", 1, {"ruleID": "grammar.ja.nitaru", "ruleVersion": 8}),
+        ]
+        build_db.create_database(rows)
+        with closing(sqlite3.connect(self.database)) as connection:
+            tables = {r[0] for r in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            self.assertTrue(
+                {"grammar", "companion_metadata", "display_metadata", "companion_blobs"}.issubset(tables)
+            )
+            meta = dict(connection.execute("SELECT key, value FROM companion_metadata").fetchall())
+            self.assertEqual(meta["schemaVersion"], "2")
+            self.assertEqual(meta["rowCount"], "1")
+            title, rv = connection.execute(
+                "SELECT displayTitle, ruleVersion FROM display_metadata WHERE ruleID = ?",
+                ("grammar.ja.nitaru",),
+            ).fetchone()
+            self.assertEqual((title, rv), ("〜に足る", 8))
+            blobs = {r[0] for r in connection.execute("SELECT key FROM companion_blobs").fetchall()}
+            self.assertEqual(blobs, {"searchIndex", "jmdictMatcher"})
+
 
 if __name__ == "__main__":
     unittest.main()
