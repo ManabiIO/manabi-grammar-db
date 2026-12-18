@@ -30,7 +30,7 @@ class LearnerContentTests(unittest.TestCase):
 
     def test_all_public_rows_keep_their_identities_locales_and_real_explanations(self):
         rows = collect_rows()
-        self.assertEqual(len(rows), 647)
+        self.assertEqual(len(rows), 660)
         self.assertTrue(all("en" in data["info"] for _, _, _, data in rows))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
         self.assertNotIn("Meaning", by_rule["grammar.ja.source.takoboto.1667"]["info"]["en"])
