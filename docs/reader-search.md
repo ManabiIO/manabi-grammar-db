@@ -174,6 +174,153 @@ Never cut a sentence or quote simply to fit a limit. Each block keeps the
 execute and at most eight are outstanding per call. Stage results incrementally
 and commit after success so a late generation change invalidates the whole run.
 
+### Can the next change save another 5×?
+
+At Swift `5053017` the targets for full fresh analysis are **205 ms and
+319 ms** on the same M1 Max. These are one fifth of the four-worker medians
+above. A new process can still benefit from the OS file cache. None of these
+experiments measured a phone.
+
+#### Where a first scan spends time
+
+An instrumented release build timed consecutive stages with a monotonic
+clock and **one worker**. These are representative single runs in ms, including
+JMdict and full output verification. They explain where to experiment.
+Parallel elapsed times must be measured separately.
+
+| Stage | 93,473 scalars | 149,350 scalars |
+| --- | ---: | ---: |
+| Catalog, lexicon and parser setup | 171 | 101 |
+| Input, scheduling, document merge and other work | 197 | 251 |
+| MeCab and token projection | 267 | 145 |
+| Token evidence including lexical lookup | 321 | 500 |
+| Request validation | 79 | 120 |
+| Preparation including dispatch | 238 | 325 |
+| Rule traversal including candidate registration | 953 | 1,527 |
+| Finish admission and resolve span queries | 117 | 151 |
+| Complete matches | 231 | 346 |
+| Encode and hash output | 83 | 126 |
+| **Total (rounded)** | **2,659** | **3,591** |
+
+The rule loop took 43% of the longer run. Even free traversal would give
+only 1.74× for this breakdown. Two more runs under load spent 31% there,
+with more time between scopes. The counts were stable. The longer novel
+made 1,042,559 rule visits before the graph filter, visited 236,480 graphs
+after filtering, found possible starts for 17,645 and emitted 21,258 matches.
+Only 430 span queries were generated. Timings inside the rule loop overlap,
+so adding witness and registration time to traversal would double count.
+
+For a second check, four workers with an empty catalog, real token evidence
+and no serialization took 0.77 and 1.41 s. Full verification in that round
+took 1.28 and 2.25 s. This changes the execution path and produces zero
+matches. It does not establish a lower bound. Only 85 blocks in
+each novel repeated an earlier block byte for byte.
+
+#### Reopening a book
+
+Run the new `highlights` mode with five copies of the same spine. It first
+runs full analysis, hashes the complete results as in `verify` and builds
+an in-memory index. Pass zero absorbs extractor read-ahead. Use the median
+of passes 1–3. Each replay checks each source SHA-256 in order, reads every
+span and checks per-rule counts and total highlighted byte length.
+
+```sh
+for pass in 0 1 2 3 4; do
+  python3 scripts/profile_epub.py "$book"
+done | /usr/bin/time -l "$d/ProfileEPUB" "$catalog" 4 highlights
+```
+
+| In-memory replay | 93,473 scalars | 149,350 scalars |
+| --- | ---: | ---: |
+| Rule occurrences / spans | 13,591 / 17,927 | 21,258 / 28,467 |
+| Highlight payload | 205,308 B | 318,168 B |
+| Highlight replay including piped extraction | **103 ms** | **212 ms** |
+| Peak physical footprint including initial scan | 41.2 MB | 42.6 MB |
+| Full canonical JSON | 25,958,864 B | 41,136,630 B |
+| LZ4 JSON per distinct block | 7,877,169 B | 12,641,473 B |
+| LZ4 replay with full typed JSON decoding | 915 ms | 1,447 ms |
+
+Each block uses a 32-byte source hash and a 32-bit end offset. Each match
+uses a 16-bit catalog ordinal and span count, followed by 16-bit UTF-8 start
+and end offsets per span. Payload excludes array capacity, catalog, identity
+metadata and filesystem overhead. Both initial hashes matched the reference.
+Replay excludes disk access to an index, UI rendering, match IDs, component
+evidence and rebuilding Swift token and match objects. A separate local
+experiment compressed unique canonical blocks with Foundation LZ4, then
+decompressed, rehashed and decoded every result with `JSONDecoder` on one
+thread. Those medians include extraction and cover three typed passes.
+Both full hashes and token and match counts agreed.
+
+For Reader, keep the optional index in app storage separate from the
+read-only bundle. Bind it to the exact ordered source, parser, dictionary
+(including user dictionaries), lexical snapshot, catalog ordering, scope
+policy and engine/format version. Publish only after the final generation
+check. Rematch a visible block when detailed evidence is needed. Bound cache
+size, discard stale entries and apply the book's data protection policy.
+
+#### Storage experiment
+
+A local [SQLite WITHOUT ROWID](https://www.sqlite.org/withoutrowid.html)
+table keyed by expression, reading, JMdict ID and alias flag stored the
+17 categories as a bit mask on each term. This made expression lookup a
+[single covering search](https://www.sqlite.org/queryplanner.html#covidx).
+The 533,480-term file shrank from 53,649,408 to 27,398,144 bytes (49%).
+All keys and decoded category memberships agreed in both directions.
+To isolate result differences the experiment retained the original logical
+identity after this comparison. A shipped schema needs its own verified
+artifact digest, versioned metadata and a compatible reader.
+
+Three alternating pairs per novel gave four-worker medians of 1.154 → 1.345 s
+and 1.855 → 1.796 s, with identical result hashes. This is a storage option
+with no consistent speed gain. No distributed file or schema changed.
+
+#### What to prototype for a faster first scan
+
+1. **Share recognition across rules.** Start with a shadow implementation
+   beside the existing Swift filter. Following the [Hyperscan paper](https://www.usenix.org/conference/nsdi19/presentation/wang-xiang),
+   select a rare required marker per alternative and share the remaining
+   token tests across graphs. Use the existing field IDs and token masks.
+   Evaluate common prefixes and suffixes once in compact arrays. Keep an
+   always-considered path for forms without a safe marker. Measure memory
+   and candidate reduction before adding anything to the distributed catalog.
+2. **Separate recognition from evidence.** Keep every viable graph, start
+   and end, including overlapping starts. A [Thompson-style state set](https://swtch.com/~rsc/regexp/regexp1.html)
+   can merge recognition states, but paths with the same endpoints may
+   carry different captures, guards and lexical queries. Pass viable starts
+   to the existing exact witness code. Fall back for unsupported graphs,
+   diagnostics and excessive scratch use. Preserve work limits, source and
+   quote boundaries, cancellation, match order and provider generation checks.
+3. **Cut work per token and result.** Test reuse of Reader's
+   `parseRawOneBestMorphologyAnalysis` only for identical scope bytes and
+   dictionary provenance. Measure a bounded per-worker buffer of field IDs
+   and lexical row references. Defer Swift strings and arrays until required
+   for confirmation or output. Use [Swift allocation profiling](https://developer.apple.com/videos/play/wwdc2024/10217/)
+   to check the effect. Keep a complete-output benchmark alongside any
+   highlight-only path so that deferred work stays visible.
+4. **Measure the remaining serial costs.** Keep a verified catalog and
+   read-only provider open across books, with a separate fresh-process test.
+   Extracting the spines to a null sink took 120 and 250 ms (three-run
+   medians). Extraction can overlap matching, but the Python harness will
+   make further improvements hard to distinguish. Also test pre-extracted
+   blocks and Reader's actual text path on a physical iPhone.
+
+Packing nearby scopes into 64-bit words looks less promising on its own.
+A counting experiment greedily grouped consecutive scopes up to 64 tokens,
+left longer scopes alone and reset every eight blocks. Counting each enabled
+graph once per group would reduce visits from 148,353 to 105,248 and from
+236,480 to 187,142. That saves just 29% and 21% of graph visits even before
+handling boundaries. Individual matches still require confirmation. This
+experiment estimates work sharing only.
+
+For each prototype, alternate release binaries on the same inputs and compare
+full ordered SHA-256 against both the old engine and Foundation encoding.
+Include long scopes, ambiguous witnesses, quotes, missing lexical evidence
+and the existing holdout. Check first-block latency, CPU, peak physical
+footprint and installed bytes. At four workers the 205/319 ms targets allow
+at most 0.82/1.28 CPU seconds of concurrent work, versus the measured
+2.80/4.80 CPU seconds. Any serial startup or waiting tightens that budget.
+Keep the 5× goal open until the full first scan meets it.
+
 ## Shipping the read-only client on iOS
 
 Use a search-only `GrammarKnowledgeBase` until the reader needs structural
