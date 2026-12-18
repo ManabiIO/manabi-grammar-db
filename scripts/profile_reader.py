@@ -45,6 +45,8 @@ def main() -> int:
     parser.add_argument("--companion", type=Path, required=True)
     parser.add_argument("--grammar-db", type=Path, default=ROOT / "dist/manabi-grammar.sqlite")
     parser.add_argument("--registry", type=Path, default=ROOT / "dist/reference-registry.json")
+    parser.add_argument("--catalog", type=Path, help="Paired .mbcat for prepared document analysis")
+    parser.add_argument("--expect-fingerprint", help="Fail on different ranked hits or token spans")
     args = parser.parse_args()
     package = args.swift_package.resolve(strict=True)
     if not (package / "Tests/ManabiGrammarDBTests" / f"{BENCHMARK}.swift").is_file():
@@ -52,11 +54,20 @@ def main() -> int:
     grammar = args.grammar_db.resolve(strict=True)
     companion = args.companion.resolve(strict=True)
     registry_sha = check_pair(grammar, companion, args.registry)
+    env = os.environ.copy()
+    env.pop("MANABI_GRAMMAR_CATALOG", None)
+    env.pop("MANABI_GRAMMAR_EXPECT_FINGERPRINT", None)
+    if args.catalog:
+        if not (package / "Tests/ManabiGrammarDBTests" / f"{BENCHMARK}+Document.swift").is_file():
+            parser.error("Swift checkout lacks the prepared document benchmark")
+        env["MANABI_GRAMMAR_CATALOG"] = str(args.catalog.resolve(strict=True))
+    if args.expect_fingerprint:
+        env["MANABI_GRAMMAR_EXPECT_FINGERPRINT"] = args.expect_fingerprint.lower()
     return subprocess.run(
         ["swift", "test", "-c", "release", "--jobs", "2", "--filter", BENCHMARK],
         cwd=package,
         env={
-            **os.environ,
+            **env,
             "MANABI_GRAMMAR_BENCHMARK": "1",
             "MANABI_GRAMMAR_DATABASE": str(grammar),
             "MANABI_GRAMMAR_COMPANION": str(companion),
