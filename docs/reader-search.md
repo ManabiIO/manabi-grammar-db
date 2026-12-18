@@ -470,6 +470,43 @@ setup changed from 2.049 to 1.148 seconds and from 2.661 to 1.839 seconds.
 That is 1.78× and 1.45× for the streaming command. The 3–4× initial-scan
 goal remains open.
 
+### Pruning candidate paths on the first scan
+
+Swift `8e36f31` checks distinctive endings of large expanded rules and
+rules out impossible scope boundaries before building a match. For
+Godan aspect queries, it looks for the required connective and ending
+in the original UTF-8 bytes. The spelling can straddle tokens or end
+inside one. A surviving spelling still needs exact lexical evidence.
+
+On scopes shorter than 64 tokens, a complete branch mask can identify a
+single path. Ambiguous paths still use ordered enumeration. For independent
+token captures the index now computes full evidence for tied starts only.
+The first captured byte determines the tie, including when two rules share
+that byte. Cases involving sequence composition, competing component
+assignments or uncertain budgets still use ordinary completion.
+
+Eight order-balanced pairs per row compared release binaries against Swift
+`ca6cd2f` on the M1 Max. Both received the same pre-extracted paragraphs
+from memory in fresh processes with the 641-rule catalog and read-only
+SQLite provider. The table shows medians. Scan includes parsing and
+building a new index. Total includes catalog, parser and dictionary setup.
+Neither includes EPUB extraction. CPU and peak footprint cover the process.
+
+| Paragraphs | Workers | Scan, ms | Speedup | Total, ms | CPU, s | Peak MB |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,201 | 4 | 363 → 255 | 1.42× | 451 → 344 | 1.505 → 1.100 | 40.76 → 41.13 |
+| 3,313 | 4 | 705 → 495 | 1.42× | 802 → 595 | 2.825 → 2.010 | 41.71 → 41.94 |
+| 2,201 | 8 | 346 → 240 | 1.44× | 442 → 339 | 1.940 → 1.390 | 42.58 → 42.53 |
+| 3,313 | 8 | 464 → 305 | 1.52× | 557 → 398 | 3.055 → 2.090 | 43.54 → 43.89 |
+
+Machine load varied across rows. The four-worker limit matches iOS policy.
+Physical iPhone timing and another 2× speedup remain open. Rematching all
+5,560 paragraphs across the three EPUBs reproduced the ordered highlights,
+full evidence hashes and index sizes above. Median tap times on the novels
+were 0.41 and 0.56 ms, with p95 of 2.47 and 2.02 ms. An experimental cache
+of per-token postings slightly increased CPU time on both novels and was
+discarded.
+
 ### Reusing Reader JMdict
 
 Build the alias supplement from an independently verified, complete
