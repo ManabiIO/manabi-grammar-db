@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1296
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1311870]
+  form: "に + 至る"
 examples: []
 exampleSentences:
 - sentence: そして、アラスカに至るまで瞬く間に広がった。

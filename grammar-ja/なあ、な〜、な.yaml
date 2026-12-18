@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.652
 ruleVersion: 3
+jmdictId: 2029110
 examples: []
+alternativeForms:
+- なあ
+- な
 exampleSentences:
 - sentence: "もう少し記憶力がよければなあ。"
   translations:

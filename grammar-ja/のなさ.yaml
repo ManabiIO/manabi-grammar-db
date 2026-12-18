@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1785
 ruleVersion: 4
+jmdictMappings:
+- ids: [1469800, 1529520, 2029120]
+  form: "の + 無い + さ"
 examples: []
 exampleSentences:
 - sentence: このような時流を見る目の無さに基づく失敗が多い。

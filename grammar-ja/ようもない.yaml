@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1553
 ruleVersion: 3
+jmdictMappings:
+- ids: [1605840, 2028940, 1529520]
+  form: "様 + も + 無い"
 examples: []
 exampleSentences:
 - sentence: このことからも、実物が現存しているかどうかは確かめようもない。

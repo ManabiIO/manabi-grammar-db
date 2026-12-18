@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1648
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008630, 2257550]
+  form: "とても + ない"
 examples: []
 exampleSentences:
 - sentence: "とても新しいコートは買えないわ。"

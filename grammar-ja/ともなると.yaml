@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1703
 ruleVersion: 5
+jmdictMappings:
+- ids: [1008490, 2028940, 1375610, 1008490]
+  form: "と + も + なる + と"
 examples: []
 exampleSentences:
 - sentence: そのため、辺境ともなるととてつもない遠い地への兵役となっていた。

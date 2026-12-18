@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.687
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028990, 1375610]
+  form: "に + なる"
 examples: []
 exampleSentences:
 - sentence: たくさん練習すれば、日本語が上手になります。

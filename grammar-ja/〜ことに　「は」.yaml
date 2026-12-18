@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.341
 ruleVersion: 3
+jmdictMappings:
+- ids: [1313580, 2028990]
+  form: "こと + に"
+- ids: [1313580, 2215430]
+  form: "こと + には"
 examples: []
+alternativeForms:
+- ことに
+- ことには
 exampleSentences:
 - sentence: "驚いたことに私達は勝ってしまった。"
   translations:

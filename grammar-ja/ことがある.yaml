@@ -1,5 +1,6 @@
 ruleID: grammar.ja.kotogaaru.occurrence-experience
 ruleVersion: 16
+jmdictId: 1004540
 examples: []
 exampleSentences:
 - sentence: わたしはあの山に登ったことがあります。

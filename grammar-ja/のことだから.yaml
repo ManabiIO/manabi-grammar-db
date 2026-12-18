@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1489
 ruleVersion: 3
+jmdictMappings:
+- ids: [1469800, 1313580, 1007310]
+  form: "の + こと + だから"
 examples: []
 exampleSentences:
 - sentence: トムのことだから感謝祭にはボストンに来るんじゃないかな。

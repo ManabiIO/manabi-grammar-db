@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.419
 ruleVersion: 4
+jmdictMappings:
+- ids: [1166510, 1008450]
+  form: "一方 + では"
 examples: []
 exampleSentences:
 - sentence: しかし一方では家光が単に外国嫌いだったとする説もある。

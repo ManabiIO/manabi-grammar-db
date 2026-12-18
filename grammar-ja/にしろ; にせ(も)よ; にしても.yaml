@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.1235
 ruleVersion: 6
+jmdictId: 2526850
+jmdictMappings:
+- ids: [2526850]
+  form: "にしろ"
+- ids: [2026650]
+  form: "にせよ"
+- ids: [2026640]
+  form: "にしても"
 examples: []
+alternativeForms:
+- にしろ
+- にせよ
+- にしても
 exampleSentences:
 - sentence: しかし、どのように使われたにせよ、本丸防衛が目的であった。
   translations:

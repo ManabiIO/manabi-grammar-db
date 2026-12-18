@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1164
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028940, 1279680, 2829645]
+  form: "も + 構う + ず"
 examples: []
 exampleSentences:
 - sentence: そして、退治された竜の元に駆けつけて、自身が血だらけになるのにも構わず、瀕死の竜にすがりついて泣き崩れた。

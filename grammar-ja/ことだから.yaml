@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.246
 ruleVersion: 3
+jmdictMappings:
+- ids: [1313580, 1007310]
+  form: "こと + だから"
 examples: []
 exampleSentences:
 - sentence: たしかに君のことだから大丈夫だね。

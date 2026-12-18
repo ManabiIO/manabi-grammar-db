@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1638
 ruleVersion: 4
+jmdictMappings:
+- ids: [2257550, 2177120]
+  form: "ない + ばかりか"
 examples: []
 exampleSentences:
 - sentence: 1回の訓練を長々やっていても効果が上がらないばかりか逆効果である。

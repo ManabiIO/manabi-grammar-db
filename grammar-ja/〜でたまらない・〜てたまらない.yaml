@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1588
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654270, 1211340]
+  form: "て + たまらない"
+- ids: [2028980, 1211340]
+  form: "で + たまらない"
 examples: []
+alternativeForms:
+- でたまらない
+- てたまらない
 exampleSentences:
 - sentence: "痛くてたまらない。"
   translations:

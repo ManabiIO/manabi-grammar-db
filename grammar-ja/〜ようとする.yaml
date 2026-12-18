@@ -1,5 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1565
 ruleVersion: 7
+jmdictMappings:
+- ids: [2654300, 2136890]
+  form: "う + とする"
+- ids: [2654310, 2136890]
+  form: "よう + とする"
 examples: []
 exampleSentences:
 - sentence: 図書館で勉強しようとしましたが、休みでした。

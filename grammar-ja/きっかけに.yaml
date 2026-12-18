@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.901
 ruleVersion: 5
+jmdictMappings:
+- ids: [1591290, 2028990]
+  form: "きっかけ + に"
 examples: []
 exampleSentences:
 - sentence: この事件をきっかけに文化財保護法が制定された。

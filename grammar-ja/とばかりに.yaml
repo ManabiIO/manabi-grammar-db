@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1755
 ruleVersion: 7
+jmdictMappings:
+- ids: [1008490, 1010250]
+  form: "と + ばかりに"
 examples: []
 exampleSentences:
 - sentence: 伊達政宗は東軍勝利の知らせを聞くと、10月5日、好機到来とばかりに約2万の兵を率いて北目城から伊達郡・信夫郡へ出陣した。

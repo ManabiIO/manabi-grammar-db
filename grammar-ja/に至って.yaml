@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1288
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1311870, 2654270]
+  form: "に + 至る + て"
 examples: []
 exampleSentences:
 - sentence: ここに至って、勝元と宗全の武力衝突は避けられないものとなった。

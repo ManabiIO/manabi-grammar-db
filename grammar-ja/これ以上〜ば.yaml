@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1094
 ruleVersion: 2
+jmdictMappings:
+- ids: [2841921, 2029040]
+  form: "これ以上 + ば"
 examples: []
 exampleSentences:
 - sentence: そして、これ以上シャドートラベルすればこの世から消えてしまうかもしれないニコに代わって、ペガサスの長を始めとしてその仲間たちがアテナ像の輸送の協力に駆けつける。

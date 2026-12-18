@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1252
 ruleVersion: 3
+jmdictId: 2017470
 examples: []
+alternativeForms:
+- まみれ
+- 塗れ
 exampleSentences:
 - sentence: "トムは全身泥まみれで帰ってきた。"
   translations:

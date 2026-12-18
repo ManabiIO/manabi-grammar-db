@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.937
 ruleVersion: 5
+jmdictId: 1596050
 examples: []
+alternativeForms:
+- せいぜい
+- 精精
 exampleSentences:
 - sentence: 江戸時代の長屋はほとんど平屋建てで、玄関を入るとすぐ台所であり、部屋はせいぜい2部屋程度である。
   translations:

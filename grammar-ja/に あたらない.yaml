@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1323
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1448810, 2257550]
+  form: "に + 当たる + ない"
 examples: []
 exampleSentences:
 - sentence: 彼の辞職は驚くにあたらない。

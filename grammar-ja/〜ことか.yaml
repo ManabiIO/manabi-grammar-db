@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.244
 ruleVersion: 4
+jmdictMappings:
+- ids: [1313580, 2028970]
+  form: "こと + か"
 examples: []
 exampleSentences:
 - sentence: "これをどれだけ待っていたことか。"

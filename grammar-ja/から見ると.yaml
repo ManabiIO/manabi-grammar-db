@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1271
 ruleVersion: 4
+jmdictMappings:
+- ids: [1002980, 1259290, 1008490]
+  form: "から + 見る + と"
 examples: []
 exampleSentences:
 - sentence: 外国から見ると、日本人が魚介類や卵を生で食べることは奇異に感じられることもある。

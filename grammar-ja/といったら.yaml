@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1610
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008490, 1587040, 2029050]
+  form: "と + 言う + たら"
 examples: []
 exampleSentences:
 - sentence: 朝起きて、食洗機が回ってない時の脱力感といったら、ありゃしない。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.363
 ruleVersion: 7
+jmdictMappings:
+- ids: [1457730, 2028990]
+  form: "内 + に"
 examples: []
 exampleSentences:
 - sentence: すべての工程は飴が熱く柔らかいうちに行われる。

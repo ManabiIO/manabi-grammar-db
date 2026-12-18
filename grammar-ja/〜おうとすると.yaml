@@ -1,5 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1671
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654300, 2136890, 1008490]
+  form: "う + とする + と"
+- ids: [2654310, 2136890, 1008490]
+  form: "よう + とする + と"
 examples: []
 exampleSentences:
 - sentence: 浅山が文を読もうとすると突如一陣の風が吹き明かりが消える。

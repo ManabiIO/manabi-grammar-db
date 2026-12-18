@@ -1,5 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1387
 ruleVersion: 8
+jmdictMappings:
+- ids: [2028980]
+  form: "で"
+- ids: [2028990]
+  form: "に"
+- ids: [1392580]
+  form: "前"
 examples: []
 exampleSentences:
 - sentence: 食堂でごはんを食べます。

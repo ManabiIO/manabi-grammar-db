@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1675
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008490, 1453550]
+  form: "と + 同様"
 examples: []
 exampleSentences:
 - sentence: かなり長寸だが現在のベルトと同様の形状。

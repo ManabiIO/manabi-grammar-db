@@ -1,8 +1,15 @@
 ruleID: grammar.ja.source.takoboto.1215
 ruleVersion: 3
+jmdictId: 1639710
+jmdictMappings:
+- ids: [1639710]
+  form: "極まりない"
+- ids: [1591960]
+  form: "極まる"
 examples: []
 alternativeForms:
-- 極まりない/　極まる
+- 極まりない
+- 極まる
 exampleSentences:
 - sentence: これでは海洋に出たときに波で船が揺れ遠洋航海は危険極まりないものであった。
   translations:

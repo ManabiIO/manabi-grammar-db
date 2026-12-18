@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.1162
 ruleVersion: 7
+jmdictId: 2136660
+jmdictMappings:
+- ids: [2136660]
+  form: "ところを"
+- ids: [2097010]
+  form: "ところへ"
+- ids: [1343100, 2028990]
+  form: "ところ + に"
 examples: []
+alternativeForms:
+- ところに
+- ところへ
+- ところを
 exampleSentences:
 - sentence: ひとしきり舞ったところへ、主役の別雷神が登場。
   translations:

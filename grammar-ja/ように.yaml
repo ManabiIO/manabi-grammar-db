@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1001
 ruleVersion: 3
+jmdictId: 1013130
+jmdictMappings:
+- ids: [1013130]
+  form: "ようになる"
+- ids: [1013110]
+  form: "ように"
 examples: []
 exampleSentences:
 - sentence: このため全国で販売されるようになった。

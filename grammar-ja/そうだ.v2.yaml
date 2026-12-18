@@ -1,7 +1,12 @@
 ruleID: grammar.ja.souda.appearance
 ruleVersion: 7
+jmdictId: 1006610
+jmdictMappings:
+- ids: [1006610]
+  form: "そう"
+- ids: [1006610, 2089020]
+  form: "そう + だ"
 examples: []
-variant: 2
 exampleSentences:
 - sentence: 雨が降りそうです。
   translations:

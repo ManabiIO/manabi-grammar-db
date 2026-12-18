@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1749
 ruleVersion: 4
+jmdictId: 2221640
+jmdictMappings:
+- ids: [2221640]
+  form: "つ"
+- ids: [2221640, 2221640]
+  form: "つ + つ"
 examples: []
 exampleSentences:
 - sentence: "両者の関係は持ちつ持たれつで都合がいいものだ。"

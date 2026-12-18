@@ -1,5 +1,6 @@
 ruleID: grammar.ja.nakya.negative-conditional
 ruleVersion: 1
+jmdictId: 2037145
 examples: []
 exampleSentences:
 - sentence: やらなきゃ勝てっこないよ。

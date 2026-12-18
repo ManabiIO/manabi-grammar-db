@@ -1,5 +1,6 @@
 ruleID: grammar.ja.souda.hearsay
 ruleVersion: 8
+jmdictId: 1006650
 examples: []
 exampleSentences:
 - sentence: 先生から聞きましたが、来月から新しい生徒が来るそうです。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1736
 ruleVersion: 6
+jmdictMappings:
+- ids: [1207600, 2089020]
+  form: "かけ + だ"
 examples: []
 exampleSentences:
 - sentence: "彼女は何かをやりかけで放っておくのが好きではない。"

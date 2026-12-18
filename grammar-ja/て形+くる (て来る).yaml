@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1127
 ruleVersion: 5
+jmdictMappings:
+- ids: [2654270, 1547720]
+  form: "て + 来る"
 examples: []
+alternativeForms:
+- てくる
+- て来る
 exampleSentences:
 - sentence: きょうは友だちと夕飯を食べてきました。
   translations:

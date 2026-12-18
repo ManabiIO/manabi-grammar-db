@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1330
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 2127600]
+  form: "に + 堪えない"
 examples: []
 exampleSentences:
 - sentence: "それは見るに耐えない。"

@@ -1,5 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1754
 ruleVersion: 5
+jmdictMappings:
+- ids: [2654300, 2028990, 2028940, 2257550]
+  form: "う + に + も + ない"
+- ids: [2654310, 2028990, 2028940, 2257550]
+  form: "よう + に + も + ない"
 examples: []
 exampleSentences:
 - sentence: このため、公家の官位昇進が完全に停滞し仮に大臣を任命しようにもその要件を満たした公卿がいないという有様となっていった。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1314
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008490, 1633200, 2028990]
+  form: "と + 言わんばかり + に"
 examples: []
 exampleSentences:
 - sentence: "「あなたを愛しているのよ」と言わんばかりに彼女は僕にウィンクした。"

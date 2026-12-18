@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.970
 ruleVersion: 5
+jmdictId: 1009560
+jmdictMappings:
+- ids: [1009560]
+  form: "における"
+- ids: [1178920]
+  form: "おいて"
 examples: []
+alternativeForms:
+- における
+- おいて
 exampleSentences:
 - sentence: 日本においては、春分の日は国民の祝日となる。
   translations:

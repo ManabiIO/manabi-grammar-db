@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1297
 ruleVersion: 3
+jmdictId: 1596810
 examples: []
+alternativeForms:
+- たかだか
+- 高高
 exampleSentences:
 - sentence: ノードは高々1個の親ノードを持つ。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110094589

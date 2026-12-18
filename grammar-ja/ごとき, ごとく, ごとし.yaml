@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.1511
 ruleVersion: 3
+jmdictId: 1466920
+jmdictMappings:
+- ids: [1466920]
+  form: "ごとく"
+- ids: [1633840]
+  form: "ごとき"
+- ids: [1466930]
+  form: "ごとし"
 examples: []
+alternativeForms:
+- ごとき
+- ごとく
+- ごとし
 exampleSentences:
 - sentence: 花吹雪（はなふぶき）とは、花びらが、あたかも雪がふぶいているかのごとく舞い散るさまのことである。
   translations:

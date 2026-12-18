@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1259
 ruleVersion: 4
+jmdictMappings:
+- ids: [2029010, 1260670, 2028990]
+  form: "を + 基 + に"
 examples: []
 exampleSentences:
 - sentence: これらをもとに長大な作品が創作された。

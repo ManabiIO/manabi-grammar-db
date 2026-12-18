@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.972
 ruleVersion: 6
+jmdictId: 2630530
+jmdictMappings:
+- ids: [2630530]
+  form: "に従って"
+- ids: [2630570]
+  form: "に従い"
 examples: []
+alternativeForms:
+- に従って
+- に従い
 exampleSentences:
 - sentence: 作法は時代にしたがって変遷があったらしい。
   translations:

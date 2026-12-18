@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.413
 ruleVersion: 5
+jmdictMappings:
+- ids: [2654250, 1343100]
+  form: "た + ところ"
 examples: []
 exampleSentences:
 - sentence: そこで叔母から貰った袋を開けたところ、火打石が入っていた。

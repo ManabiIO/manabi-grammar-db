@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1340
 ruleVersion: 3
+jmdictMappings:
+- ids: [1629890, 2089020]
+  form: "それまで + だ"
 examples: []
 exampleSentences:
 - sentence: 浮気はやめたほうがいいですよ。恋人に見つかったら、それまでですから。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.375
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1157170, 2029050]
+  form: "に + する + たら"
 examples: []
 exampleSentences:
 - sentence: 子供にしたら、嬉しいですよね。

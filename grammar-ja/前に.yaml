@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.523
 ruleVersion: 5
+jmdictMappings:
+- ids: [1392580, 2028990]
+  form: "前 + に"
 examples: []
 exampleSentences:
 - sentence: 寝る前に電気を消します。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1474
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028990, 1449330]
+  form: "に + 等しい"
 examples: []
 exampleSentences:
 - sentence: 近代になって、人身売買に等しいものとして禁止された。

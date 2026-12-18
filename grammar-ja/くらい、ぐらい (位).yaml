@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1595
 ruleVersion: 7
+jmdictId: 1154340
 examples: []
+alternativeForms:
+- くらい
+- ぐらい
+- 位
 exampleSentences:
 - sentence: 関西出身者には生まれたときから存在するために、アイスコーヒーと同じくらいの一般的な飲み物である。
   translations:

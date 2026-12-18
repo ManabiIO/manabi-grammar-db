@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.556
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028930, 1157170]
+  form: "が + する"
 examples: []
 exampleSentences:
 - sentence: 羅生門の上の樓へ入ると、人の気配がする。

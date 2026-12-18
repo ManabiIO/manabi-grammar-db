@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1112
 ruleVersion: 6
+jmdictMappings:
+- ids: [2028940, 2029040, 2028940]
+  form: "も + ば + も"
 examples: []
 exampleSentences:
 - sentence: 複数の段が続き物の話を構成している場合もあれば、1段ごとに独立した話となっている場合もある。

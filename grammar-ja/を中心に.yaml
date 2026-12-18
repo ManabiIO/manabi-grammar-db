@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1295
 ruleVersion: 4
+jmdictMappings:
+- ids: [2029010, 1424550, 2028990]
+  form: "を + 中心 + に"
 examples: []
 exampleSentences:
 - sentence: 本項ではこちらを中心に記述する。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.482
 ruleVersion: 4
+jmdictMappings:
+- ids: [1502390, 2089020]
+  form: "もの + だ"
 examples: []
 exampleSentences:
 - sentence: "吠える犬は滅多に噛まないものだ。"

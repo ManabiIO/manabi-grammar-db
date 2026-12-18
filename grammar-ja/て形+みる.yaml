@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1559
 ruleVersion: 8
+jmdictMappings:
+- ids: [2654270, 1259290]
+  form: "て + みる"
 examples: []
 exampleSentences:
 - sentence: すみません、この服を着てみてもいいですか。

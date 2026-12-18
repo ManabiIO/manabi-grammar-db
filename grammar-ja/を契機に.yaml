@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.918
 ruleVersion: 4
+jmdictMappings:
+- ids: [2029010, 1250180, 2028990]
+  form: "を + 契機 + に"
 examples: []
 exampleSentences:
 - sentence: この事件を契機に、清河塾に憂国の士が集まりだす。

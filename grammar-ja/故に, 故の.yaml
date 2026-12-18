@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1743
 ruleVersion: 7
+jmdictId: 1267130
 examples: []
+alternativeForms:
+- 故に
+- 故の
 exampleSentences:
 - sentence: "その起源ゆえに、カナダ英語にはアメリカ英語とイギリス英語の両方の特徴がある。"
   translations:

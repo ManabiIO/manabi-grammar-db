@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1775
 ruleVersion: 3
+jmdictMappings:
+- ids: [1570040, 2257550]
+  form: "ろくに + ない"
 examples: []
 exampleSentences:
 - sentence: "昨夜はろくに眠れなかった。"

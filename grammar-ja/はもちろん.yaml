@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1261
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028920, 1535780]
+  form: "は + もちろん"
 examples: []
 exampleSentences:
 - sentence: 坂崎はもちろん、田中も土佐出身の人物である。

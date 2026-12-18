@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1138
 ruleVersion: 6
+jmdictMappings:
+- ids: [2029010, 1591110, 2654250]
+  form: "を + 聞く + た"
 examples: []
 exampleSentences:
 - sentence: 林さんにおもしろい話を聞きました。

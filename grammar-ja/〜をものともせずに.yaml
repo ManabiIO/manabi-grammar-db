@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1110
 ruleVersion: 3
+jmdictMappings:
+- ids: [2029010, 1912640, 2028990]
+  form: "を + ものともせず + に"
 examples: []
 exampleSentences:
 - sentence: 度重なる失敗をものともせず、宇宙開発計画が進められている。

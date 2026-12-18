@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.649
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1157170]
+  form: "に + する"
 examples: []
 exampleSentences:
 - sentence: 私なら午前中いっぱいか、午後いっぱいかにします。

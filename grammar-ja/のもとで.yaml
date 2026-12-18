@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.127
 ruleVersion: 4
+jmdictMappings:
+- ids: [1469800, 1260670, 2028980]
+  form: "の + 元 + で"
 examples: []
 exampleSentences:
 - sentence: 如浄のもとで大悟した。

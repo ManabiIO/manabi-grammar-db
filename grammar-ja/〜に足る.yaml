@@ -1,5 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1332
 ruleVersion: 8
+jmdictMappings:
+- ids: [2028990, 1404750]
+  form: "に + 足る"
+- ids: [2028990, 1404740]
+  form: "に + 足りる"
 examples: []
 exampleSentences:
 - sentence: また徳川家側の責任者が信頼に足る大久保一翁・勝らであったためであった。

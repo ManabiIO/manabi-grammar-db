@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1355
 ruleVersion: 3
+jmdictMappings:
+- ids: [1256520, 2654270]
+  form: "兼ねる + て"
 examples: []
 exampleSentences:
 - sentence: 診療所も兼ねていた。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1257
 ruleVersion: 4
+jmdictMappings:
+- ids: [2029010, 1536000, 2829645]
+  form: "を + 問う + ず"
 examples: []
 exampleSentences:
 - sentence: 祭りは時期を問わずさまざまなものが行われる。

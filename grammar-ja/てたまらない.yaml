@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.832
 ruleVersion: 4
+jmdictMappings:
+- ids: [2654270, 1211340]
+  form: "て + たまらない"
 examples: []
 exampleSentences:
 - sentence: "私は外国へ行きたくてたまらない。"

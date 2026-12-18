@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1484
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028980, 2098160]
+  form: "で + なくては"
 examples: []
 exampleSentences:
 - sentence: 基本的に乗客は一人しか乗ることができず、荷物もバックパックや小さめのバッグのようなものでなくては乗ることができない。

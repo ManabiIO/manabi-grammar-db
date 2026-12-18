@@ -1,3 +1,6 @@
 ruleID: grammar.ja.source.takoboto.1598
 ruleVersion: 9
+jmdictMappings:
+- ids: [1008490, 1441870, 2654270, 1587290, 2210270]
+  form: "と + 伝える + て + いただく + ませんか"
 examples: []

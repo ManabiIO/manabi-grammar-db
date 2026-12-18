@@ -1,5 +1,6 @@
 ruleID: grammar.ja.kotowanai.no-need
 ruleVersion: 3
+jmdictId: 2585230
 examples: []
 exampleSentences:
 - sentence: "過度に心配することはない。"

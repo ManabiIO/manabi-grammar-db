@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1167
 ruleVersion: 3
+jmdictMappings:
+- ids: [1289160, 2028990, 1375610, 2264460]
+  form: "今ごろ + に + なる + ても"
 examples: []
 alternativeForms:
 - 今頃〜ても

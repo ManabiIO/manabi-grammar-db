@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.430
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028940, 2029040]
+  form: "も + ば"
 examples: []
 exampleSentences:
 - sentence: 茶漬けのかけ汁は緑茶のこともあれば出汁のこともある。

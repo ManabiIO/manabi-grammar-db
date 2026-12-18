@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.902
 ruleVersion: 3
+jmdictId: 1343120
 examples: []
+alternativeForms:
+- どころではない
+- どころではなく
 exampleSentences:
 - sentence: "忙しくてそれどころじゃないよ。"
   translations:

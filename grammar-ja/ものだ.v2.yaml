@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.699
 ruleVersion: 4
+jmdictMappings:
+- ids: [1502390, 2089020]
+  form: "もの + だ"
 examples: []
 exampleSentences:
 - sentence: これが鎮守と呼ばれたものだ。

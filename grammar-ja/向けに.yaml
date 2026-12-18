@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1701
 ruleVersion: 4
+jmdictMappings:
+- ids: [1277090, 2028990]
+  form: "向け + に"
 examples: []
 exampleSentences:
 - sentence: 学生・教員向けに各キャンパス間の連絡バスが運行されている。

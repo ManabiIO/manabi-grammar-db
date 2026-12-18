@@ -1,5 +1,10 @@
 ruleID: grammar.ja.teiru.aspect
 ruleVersion: 9
+jmdictMappings:
+- ids: [2654270, 1577980]
+  form: "て + いる"
+- ids: [2831062]
+  form: "てる"
 examples: []
 alternativeForms:
 - てる

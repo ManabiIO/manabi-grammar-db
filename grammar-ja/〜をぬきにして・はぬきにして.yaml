@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1591
 ruleVersion: 3
+jmdictMappings:
+- ids: [2029010, 2009330, 2028990, 1157170, 2654270]
+  form: "を + 抜き + に + する + て"
+- ids: [2028920, 2009330, 2028990, 1157170, 2654270]
+  form: "は + 抜き + に + する + て"
 examples: []
+alternativeForms:
+- をぬきにして
+- はぬきにして
 exampleSentences:
 - sentence: "綺麗事は抜きにして、正直に言いなさいよ。"
   translations:

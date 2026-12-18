@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.801
 ruleVersion: 5
+jmdictMappings:
+- ids: [1207610, 2654250]
+  form: "かける + た"
 examples: []
 exampleSentences:
 - sentence: "トムはこの間の夏、死にかけた。"

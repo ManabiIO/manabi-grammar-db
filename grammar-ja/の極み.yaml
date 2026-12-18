@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1495
 ruleVersion: 3
+jmdictMappings:
+- ids: [1469800, 1240190]
+  form: "の + 極み"
 examples: []
 exampleSentences:
 - sentence: 明治維新を迎えるや、鷺流は混乱の極みに達した。

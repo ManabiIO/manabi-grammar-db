@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1727
 ruleVersion: 12
+jmdictMappings:
+- ids: [1538330, 2089020]
+  form: "わけ + だ"
 examples: []
 exampleSentences:
 - sentence: "これでこの一画は少なくとも２０匹ニジマスがいるわけだ。"

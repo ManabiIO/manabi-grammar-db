@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1131
 ruleVersion: 8
+jmdictMappings:
+- ids: [1457730, 2028990]
+  form: "内 + に"
 examples: []
 exampleSentences:
 - sentence: "私は、若いうちに禿げたくない。"

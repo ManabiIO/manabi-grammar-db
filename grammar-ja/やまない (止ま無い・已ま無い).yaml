@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1256
 ruleVersion: 3
+jmdictId: 2149250
 examples: []
+alternativeForms:
+- やまない
+- 止ま無い
+- 已ま無い
 exampleSentences:
 - sentence: 踊り念仏は尊敬してやまない市聖空也に倣ったものという。
   translations:

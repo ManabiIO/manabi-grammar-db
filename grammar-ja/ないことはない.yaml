@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.740
 ruleVersion: 6
+jmdictMappings:
+- ids: [2257550, 2585230]
+  form: "ない + ことは無い"
 examples: []
 exampleSentences:
 - sentence: 出来ないことはないと思うんですけどね。

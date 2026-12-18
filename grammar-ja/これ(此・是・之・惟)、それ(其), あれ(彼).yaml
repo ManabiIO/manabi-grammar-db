@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.580
 ruleVersion: 2
+jmdictId: 1628530
+jmdictMappings:
+- ids: [1628530]
+  form: "これ"
+- ids: [1006970]
+  form: "それ"
+- ids: [1000580]
+  form: "あれ"
 examples: []
+alternativeForms:
+- これ
+- それ
+- あれ
 exampleSentences:
 - sentence: これとそれがほしいです。
   translations:

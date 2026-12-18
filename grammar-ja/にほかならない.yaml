@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.546
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028990, 2125260]
+  form: "に + 他ならない"
 examples: []
 exampleSentences:
 - sentence: "彼の言ったことは脅しにほかならなかった。"

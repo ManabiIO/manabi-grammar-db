@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.498
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028970, 1469800, 1466920]
+  form: "か + の + 如く"
 examples: []
 exampleSentences:
 - sentence: 一部では正式名称であるかのごとく、そこまではいかないが多くの人の間でも数十年以上にわたり定着している。

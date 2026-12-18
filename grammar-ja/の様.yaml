@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1713
 ruleVersion: 3
+jmdictMappings:
+- ids: [1469800, 1605840]
+  form: "の + 様"
 examples: []
 exampleSentences:
 - sentence: "彼の話は本当のように聞こえる。"

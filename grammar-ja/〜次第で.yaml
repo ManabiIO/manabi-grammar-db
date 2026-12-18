@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.260
 ruleVersion: 4
+jmdictMappings:
+- ids: [1316680, 2028980]
+  form: "次第 + で"
 examples: []
 exampleSentences:
 - sentence: 散髪のやり方次第で頭脳は発達すると考えて、どの店の散髪がよいか理髪店を絶えず替えていた。

@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1262
 ruleVersion: 1
+jmdictId: 1430570
 examples: []
+alternativeForms:
+- はかどる
+- 捗る
 exampleSentences:
 - sentence: "研究ははかどりましたか。"
   translations:

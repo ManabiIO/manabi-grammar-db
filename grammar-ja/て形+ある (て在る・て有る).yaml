@@ -1,6 +1,13 @@
 ruleID: grammar.ja.source.takoboto.784
 ruleVersion: 4
+jmdictMappings:
+- ids: [2654270, 1296400]
+  form: "て + ある"
 examples: []
+alternativeForms:
+- てある
+- て在る
+- て有る
 exampleSentences:
 - sentence: 窓が開けてあります。
   translations:

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.124
 ruleVersion: 6
+jmdictMappings:
+- ids: [1352130, 2028980]
+  form: "上 + で"
 examples: []
 exampleSentences:
 - sentence: 家督は弟の信成が1万3000石に減封された上で継いだ。

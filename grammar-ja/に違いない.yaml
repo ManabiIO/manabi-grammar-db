@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1552
 ruleVersion: 14
+jmdictMappings:
+- ids: [2028990, 1610740]
+  form: "に + 違いない"
 examples: []
 exampleSentences:
 - sentence: この時計はきっと高いにちがいありません。

@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1693
 ruleVersion: 5
+jmdictId: 2841894
 examples: []
+alternativeForms:
+- としたところで
+- としたって
+- にしたところで
 exampleSentences:
 - sentence: 渦巻に限っても、左巻きが反時計回りであるとしたところで、左に行きながらに外側に向かうのか、内側に向かうのかをはっきりさせなければ、説明にはならない。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109285871

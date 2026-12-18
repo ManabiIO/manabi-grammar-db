@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.760
 ruleVersion: 4
+jmdictMappings:
+- ids: [1013110, 2654270]
+  form: "ように + て"
 examples: []
 exampleSentences:
 - sentence: "彼にもう少しいるように頼んでごらん。"

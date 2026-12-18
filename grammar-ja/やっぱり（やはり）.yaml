@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.1107
 ruleVersion: 5
+jmdictId: 1012810
+jmdictMappings:
+- ids: [1012810]
+  form: "やっぱり"
+- ids: [2772770]
+  form: "やはり"
 examples: []
+alternativeForms:
+- やっぱり
+- やはり
 exampleSentences:
 - sentence: "和菓子にはやっぱり日本茶が合う。"
   translations:

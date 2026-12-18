@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.152
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028920, 1260700]
+  form: "は + もとより"
 examples: []
 exampleSentences:
 - sentence: これらは子供はもとより、童心に帰った大人・青年らの関心も集める。

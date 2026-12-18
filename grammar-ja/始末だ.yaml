@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1512
 ruleVersion: 3
+jmdictMappings:
+- ids: [1307620, 2089020]
+  form: "始末 + だ"
 examples: []
 exampleSentences:
 - sentence: 薫は後見として彼女のために尽くすが、それがかえって匂宮に疑われる始末であった。

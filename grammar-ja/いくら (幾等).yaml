@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.623
 ruleVersion: 4
+jmdictId: 1219980
 examples: []
+alternativeForms:
+- いくら
+- 幾等
 exampleSentences:
 - sentence: いくらでしょうか。
   translations:

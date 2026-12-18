@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.543
 ruleVersion: 3
+jmdictId: 1444910
+jmdictMappings:
+- ids: [1444910]
+  form: "途端に"
+- ids: [1610870]
+  form: "途端"
 examples: []
+alternativeForms:
+- 途端
+- 途端に
 exampleSentences:
 - sentence: "家に着いたとたん嵐になった。"
   translations:

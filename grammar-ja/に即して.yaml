@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.959
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028990, 1404090, 2654270]
+  form: "に + 即する + て"
 examples: []
 exampleSentences:
 - sentence: この官僚的合理主義に基づいた神社合祀政策は、必ずしも氏子崇敬者の意に即して行なわれなかった。

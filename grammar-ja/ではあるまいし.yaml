@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1739
 ruleVersion: 3
+jmdictMappings:
+- ids: [2098240, 2210140, 2086640]
+  form: "ではある + まい + し"
 examples: []
 exampleSentences:
 - sentence: "俺達はエベレストに登っているのではあるまいし、もうぐちぐちするな。"

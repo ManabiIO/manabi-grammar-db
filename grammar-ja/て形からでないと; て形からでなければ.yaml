@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.317
 ruleVersion: 4
+jmdictMappings:
+- ids: [2654270, 1002980, 2009070]
+  form: "て + から + でないと"
 examples: []
+alternativeForms:
+- てからでないと
+- てからでなければ
 exampleSentences:
 - sentence: また、四度加行中は斎戒沐浴を行い、修法中に便所に行って中座した場合は、直ちに水浴して身体を清浄にしてからでないと修法が行えないなど、厳格な規則がある。
   translations:

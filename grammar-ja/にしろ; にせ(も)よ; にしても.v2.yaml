@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.1628
 ruleVersion: 5
+jmdictId: 2526850
+jmdictMappings:
+- ids: [2526850]
+  form: "にしろ"
+- ids: [2026650]
+  form: "にせよ"
+- ids: [2026640]
+  form: "にしても"
 examples: []
+alternativeForms:
+- にしろ
+- にせよ
+- にしても
 exampleSentences:
 - sentence: 絵画にしろ彫刻にしろ、頂相は禅僧にとって師の現身そのものであり、師僧の特徴を正確に捉えた、真に迫る造形に特色がある。
   translations:

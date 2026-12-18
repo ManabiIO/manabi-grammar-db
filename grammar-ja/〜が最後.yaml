@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1241
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028930, 1293810]
+  form: "が + 最後"
 examples: []
 exampleSentences:
 - sentence: "僕はそのゲームにはまっちゃった。いつも始めたが最後次の朝まで止められない。"

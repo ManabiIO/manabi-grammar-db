@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1792
 ruleVersion: 3
+jmdictId: 2862010
+jmdictMappings:
+- ids: [2862010]
+  form: "と言ったらない"
+- ids: [2229510]
+  form: "ったらない"
 examples: []
 alternativeForms:
 - といったらない

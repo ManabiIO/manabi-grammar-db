@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.880
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028920, 2136540]
+  form: "は + さておき"
 examples: []
 exampleSentences:
 - sentence: "内容はさておき、なにこの物々しい話し方は？"

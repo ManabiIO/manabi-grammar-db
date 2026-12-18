@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1620
 ruleVersion: 5
+jmdictMappings:
+- ids: [1436510, 2089020]
+  form: "ほど + だ"
+- ids: [1436510, 1469800]
+  form: "ほど + の"
 examples: []
+alternativeForms:
+- ほどだ
+- ほどの
 exampleSentences:
 - sentence: どの薫物も皆それぞれに素晴らしく、さすがの蛍宮も優劣を定めかねるほどだった。
   translations:

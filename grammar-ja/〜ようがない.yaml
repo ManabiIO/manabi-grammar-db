@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.312
 ruleVersion: 5
+jmdictMappings:
+- ids: [1605840, 2028930, 1529520]
+  form: "様 + が + 無い"
 examples: []
 exampleSentences:
 - sentence: 医師に診せても、手の施しようがない、と見放される。

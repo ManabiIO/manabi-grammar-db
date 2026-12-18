@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1361
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008350, 1008490]
+  form: "であろう + と"
 examples: []
 exampleSentences:
 - sentence: "いかに粗末であろうとも我が家に勝る所はない。"

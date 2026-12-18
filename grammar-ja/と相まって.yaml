@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1746
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008490, 1749070]
+  form: "と + 相まって"
 examples: []
 exampleSentences:
 - sentence: そこでの過酷な経験や人間観察が、自身の屈折した生い立ちと相まって後の作風を形作ることとなった。

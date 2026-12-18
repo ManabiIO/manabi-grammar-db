@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1226
 ruleVersion: 3
+jmdictId: 2863471
+jmdictMappings:
+- ids: [2863471]
+  form: "いかんによらず"
+- ids: [2662140]
+  form: "いかんにかかわらず"
 examples: []
 alternativeForms:
 - いかんにかかわらず

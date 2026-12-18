@@ -1,5 +1,8 @@
 ruleID: grammar.ja.tewaikenai.prohibition
 ruleVersion: 5
+jmdictMappings:
+- ids: [2702090, 1000730]
+  form: "ては + いけない"
 examples: []
 exampleSentences:
 - sentence: 病院で携帯電話を使ってはいけません。

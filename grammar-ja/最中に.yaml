@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.59
 ruleVersion: 6
+jmdictMappings:
+- ids: [1579210, 2028990]
+  form: "最中 + に"
 examples: []
 alternativeForms:
 - 最中だ

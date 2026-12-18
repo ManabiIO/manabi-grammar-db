@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1328
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1211310]
+  form: "に + 耐える"
 examples: []
 exampleSentences:
 - sentence: なかでも単独でも鑑賞に堪える自立性の高い発句、すなわち地発句を数多く詠んだ。

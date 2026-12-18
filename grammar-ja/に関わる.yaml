@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1255
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1589880]
+  form: "に + 関わる"
 examples: []
 exampleSentences:
 - sentence: 家光に関わる説話が残されている。

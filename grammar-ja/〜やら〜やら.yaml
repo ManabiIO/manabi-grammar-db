@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1594
 ruleVersion: 4
+jmdictId: 1632740
+jmdictMappings:
+- ids: [1632740]
+  form: "やら"
+- ids: [1632740, 1632740]
+  form: "やら + やら"
 examples: []
 exampleSentences:
 - sentence: "暑いやらむしむしするやらで彼はよく眠れなかった。"

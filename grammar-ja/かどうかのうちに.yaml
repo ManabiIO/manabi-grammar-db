@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.816
 ruleVersion: 2
+jmdictMappings:
+- ids: [2087300, 1469800, 1457730, 2028990]
+  form: "かどうか + の + 内 + に"
 examples: []
 alternativeForms:
 - か〜ないかのうちに

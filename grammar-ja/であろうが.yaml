@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1781
 ruleVersion: 3
+jmdictMappings:
+- ids: [1008350, 2028930]
+  form: "であろう + が"
 examples: []
 exampleSentences:
 - sentence: サラはそれでも座ったままで演技をし続けた（木製であろうがセルロイド製であろうが義足をつけることを拒んでいた）。

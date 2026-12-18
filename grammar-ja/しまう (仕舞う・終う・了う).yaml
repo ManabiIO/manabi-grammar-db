@@ -1,7 +1,19 @@
 ruleID: grammar.ja.source.takoboto.718
 ruleVersion: 9
+jmdictId: 1305380
+jmdictMappings:
+- ids: [1305380]
+  form: "しまう"
+- ids: [2013800]
+  form: "ちゃう"
+- ids: [2412540]
+  form: "ちゃった"
 examples: []
 alternativeForms:
+- しまう
+- 仕舞う
+- 終う
+- 了う
 - ちゃう
 - ちゃった
 exampleSentences:

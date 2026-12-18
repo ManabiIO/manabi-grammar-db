@@ -1,6 +1,20 @@
 ruleID: grammar.ja.source.takoboto.1753
 ruleVersion: 4
+jmdictMappings:
+- ids: [2654300, 1008490, 2210140]
+  form: "う + と + まい"
+- ids: [2654310, 1008490, 2210140]
+  form: "よう + と + まい"
+- ids: [2654300, 2028930, 2210140]
+  form: "う + が + まい"
+- ids: [2654310, 2028930, 2210140]
+  form: "よう + が + まい"
 examples: []
+alternativeForms:
+- うと〜まい
+- ようと〜まい
+- うが〜まい
+- ようが〜まい
 exampleSentences:
 - sentence: "電車が遅れようと遅れまいと問題ではない。"
   translations:

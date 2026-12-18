@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1632
 ruleVersion: 5
+jmdictMappings:
+- ids: [1382980, 2089020, 2654250]
+  form: "積もり + だ + た"
 examples: []
 exampleSentences:
 - sentence: 若狭之助は腹の虫がおさまらず師直を討つつもりだったことを明かす。

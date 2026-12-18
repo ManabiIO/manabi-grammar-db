@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1352
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028990, 1388680]
+  form: "に + 先立つ"
+- ids: [2028990, 1388680, 2654270]
+  form: "に + 先立つ + て"
 examples: []
+alternativeForms:
+- に先立って
+- に先立つ
 exampleSentences:
 - sentence: 開隊に先立って、要員は空路で柳本に到着している。
   translations:

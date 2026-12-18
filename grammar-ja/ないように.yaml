@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1725
 ruleVersion: 11
+jmdictMappings:
+- ids: [2257550, 1013110]
+  form: "ない + ように"
 examples: []
 exampleSentences:
 - sentence: ネギが回転しないようにしばしば2本の串が刺してある。

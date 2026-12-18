@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1386
 ruleVersion: 1
+jmdictMappings:
+- ids: [1323500, 1157170]
+  form: "邪魔 + する"
 examples: []
 exampleSentences:
 - sentence: "邪魔しないで。"

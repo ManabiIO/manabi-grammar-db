@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1558
 ruleVersion: 3
+jmdictMappings:
+- ids: [1237470, 2215370]
+  form: "まして + はずがない"
 examples: []
 exampleSentences:
 - sentence: "彼は英語ですら解さない。ましてドイツ語など分かるはずがない。"

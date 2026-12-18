@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1596
 ruleVersion: 7
+jmdictId: 1269130
 examples: []
+alternativeForms:
+- くれる
+- 呉れる
 exampleSentences:
 - sentence: 山田さんは妹に本をくれました。
   translations:

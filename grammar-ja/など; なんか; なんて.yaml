@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.1606
 ruleVersion: 6
+jmdictId: 1582300
+jmdictMappings:
+- ids: [1582300]
+  form: "など"
+- ids: [1009500]
+  form: "なんか"
+- ids: [2089060]
+  form: "なんて"
 examples: []
+alternativeForms:
+- など
+- なんか
+- なんて
 exampleSentences:
 - sentence: わたしの部屋に机やベッドやテレビなどがあります。
   translations:

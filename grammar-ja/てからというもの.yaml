@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1758
 ruleVersion: 7
+jmdictMappings:
+- ids: [2654270, 2825832]
+  form: "て + からというもの"
 examples: []
 exampleSentences:
 - sentence: "新学期が始まってからというもの、とっても忙しいの。"

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1139
 ruleVersion: 3
+jmdictMappings:
+- ids: [1421900, 2210290]
+  form: "致す + ます"
 examples: []
 exampleSentences:
 - sentence: "喜んでご招待をお受け致します。"

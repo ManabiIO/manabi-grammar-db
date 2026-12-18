@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.397
 ruleVersion: 4
+jmdictId: 2087820
 examples: []
+alternativeForms:
+- んです
+- のです
 exampleSentences:
 - sentence: どうしてわたしの電話番号がわかったのですか。
   translations:

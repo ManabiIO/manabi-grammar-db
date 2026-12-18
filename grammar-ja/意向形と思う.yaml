@@ -1,5 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1523
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654300, 1008490, 1589350]
+  form: "う + と + 思う"
+- ids: [2654310, 1008490, 1589350]
+  form: "よう + と + 思う"
 examples: []
 exampleSentences:
 - sentence: 家へ帰ったら掃除をしようと思います。

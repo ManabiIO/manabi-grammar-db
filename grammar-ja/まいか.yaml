@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.264
 ruleVersion: 4
+jmdictId: 2210260
+jmdictMappings:
+- ids: [2210260]
+  form: "まいか"
+- ids: [2210140, 2028970]
+  form: "まい + か"
 examples: []
 exampleSentences:
 - sentence: あそこの人は社長の為に没落したのではあるまいか。

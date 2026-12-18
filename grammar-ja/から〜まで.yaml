@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.169
 ruleVersion: 6
+jmdictMappings:
+- ids: [1002980, 1525680]
+  form: "から + まで"
 examples: []
 exampleSentences:
 - sentence: 学校から家まで歩きます。

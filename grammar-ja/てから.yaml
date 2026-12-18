@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1269
 ruleVersion: 9
+jmdictMappings:
+- ids: [2654270, 1002980]
+  form: "て + から"
 examples: []
 exampleSentences:
 - sentence: ごはんを食べてから、歯をみがきます。

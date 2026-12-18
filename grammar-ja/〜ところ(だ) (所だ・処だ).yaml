@@ -1,6 +1,16 @@
 ruleID: grammar.ja.source.takoboto.589
 ruleVersion: 7
+jmdictId: 1343100
+jmdictMappings:
+- ids: [1343100]
+  form: "ところ"
+- ids: [1343100, 2089020]
+  form: "ところ + だ"
 examples: []
+alternativeForms:
+- ところだ
+- 所だ
+- 処だ
 exampleSentences:
 - sentence: "電車に傘を忘れるところだった。"
   translations:

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.750
 ruleVersion: 3
+jmdictMappings:
+- ids: [2829645, 2525300]
+  form: "ず + もがな"
 examples: []
 exampleSentences:
 - sentence: "そんなことは言わずもがなだ。"

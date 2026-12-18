@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1684
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028990, 1388680, 2654270]
+  form: "に + 先立つ + て"
 examples: []
 exampleSentences:
 - sentence: 空海が高野山の開山に先立って大峯山で修行した。

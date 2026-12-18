@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1093
 ruleVersion: 2
+jmdictMappings:
+- ids: [1288850, 1002980, 1589350, 2029040]
+  form: "今 + から + 思う + ば"
 examples: []
 exampleSentences:
 - sentence: 今から思えば、私は何も心構えができていなかったと思います。

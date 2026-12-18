@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.971
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028920, 1444010]
+  form: "は + ともかく"
 examples: []
 exampleSentences:
 - sentence: 真偽の程はともかく、高経が尊氏、道誉と仲が良くはなかった事を伝える逸話である。

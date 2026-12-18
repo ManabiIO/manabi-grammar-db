@@ -1,6 +1,18 @@
 ruleID: grammar.ja.source.takoboto.297
 ruleVersion: 16
+jmdictId: 2100750
+jmdictMappings:
+- ids: [2100750]
+  form: "としたら"
+- ids: [2100740]
+  form: "とすれば"
+- ids: [1008610]
+  form: "とすると"
 examples: []
+alternativeForms:
+- としたら
+- とすれば
+- とすると
 exampleSentences:
 - sentence: 事実とすれば、もっとも古い物語に関する記述である。
   translations:

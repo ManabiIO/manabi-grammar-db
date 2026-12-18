@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1759
 ruleVersion: 3
+jmdictId: 2013910
 examples: []
+alternativeForms:
+- に渡る
+- に渡って
 exampleSentences:
 - sentence: 回峰行は七年間にわたる行である。
   translations:

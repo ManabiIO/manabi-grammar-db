@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1551
 ruleVersion: 5
+jmdictMappings:
+- ids: [1009470, 2063890]
+  form: "なら + いざ知らず"
 examples: []
 exampleSentences:
 - sentence: "昔ならいざ知らず、今はＦＡＸも、メールもある。"

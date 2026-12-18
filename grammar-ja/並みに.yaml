@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1682
 ruleVersion: 3
+jmdictMappings:
+- ids: [1599620, 2028990]
+  form: "並み + に"
 examples: []
 exampleSentences:
 - sentence: "トムはネイティブ並みにフランス語を話す。"

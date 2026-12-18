@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1788
 ruleVersion: 6
+jmdictMappings:
+- ids: [1313580, 2028980]
+  form: "こと + で"
 examples: []
 exampleSentences:
 - sentence: これを入力することで簡単にバス停を見つけることができる。

@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.739
 ruleVersion: 3
+jmdictId: 2083570
+jmdictMappings:
+- ids: [2083570]
+  form: "じゅう"
+- ids: [1620400]
+  form: "ちゅう"
 examples: []
+alternativeForms:
+- じゅう
+- ちゅう
 exampleSentences:
 - sentence: きのうは一日中うちにいませんでした。
   translations:

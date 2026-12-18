@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1784
 ruleVersion: 3
+jmdictMappings:
+- ids: [2257550, 2578080]
+  form: "ない + たろう"
 examples: []
 exampleSentences:
 - sentence: 南仏の海辺を訪れたとき故郷の湘南の海を思い出したのだろうか、異国の海岸の風景といったものを、これまでの日本画家の誰も題材にしたことはおそらくなかったろう。

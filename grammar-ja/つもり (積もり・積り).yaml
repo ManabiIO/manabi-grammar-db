@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1483
 ruleVersion: 9
+jmdictId: 1382980
 examples: []
+alternativeForms:
+- つもり
+- 積もり
+- 積り
 exampleSentences:
 - sentence: 東の対には明石の御方を迎えるつもりだった。
   translations:

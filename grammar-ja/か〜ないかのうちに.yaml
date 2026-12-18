@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.985
 ruleVersion: 6
+jmdictMappings:
+- ids: [2028970, 2257550, 2028970, 1469800, 1457730, 2028990]
+  form: "か + ない + か + の + 内 + に"
 examples: []
 exampleSentences:
 - sentence: "おとぎ話が終わるか終わらないかのうちに子供が寝てしまった。"

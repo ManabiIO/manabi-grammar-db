@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1777
 ruleVersion: 5
+jmdictId: 1007270
 examples: []
+alternativeForms:
+- たび
+- たびに
 exampleSentences:
 - sentence: かつては上演のたびに登場人物が変わっていた。
   translations:

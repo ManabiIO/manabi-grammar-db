@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1123
 ruleVersion: 3
+jmdictMappings:
+- ids: [1154340, 2028920, 1529520]
+  form: "くらい + は + 無い"
 examples: []
 exampleSentences:
 - sentence: "「タバコぐらい体に悪いものはない」と医者は言った。"

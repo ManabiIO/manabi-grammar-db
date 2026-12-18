@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1560
 ruleVersion: 6
+jmdictMappings:
+- ids: [2702090, 1577980, 2568000, 2257550]
+  form: "ては + いる + られる + ない"
+- ids: [2654270, 1010240, 2028920, 1577980, 2568000, 2257550]
+  form: "て + ばかり + は + いる + られる + ない"
 examples: []
+alternativeForms:
+- てはいられない
+- てばかりはいられない
 exampleSentences:
 - sentence: "急いで。ぐずぐずしてはいられない。"
   translations:

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1720
 ruleVersion: 7
+jmdictMappings:
+- ids: [1184280, 2210270]
+  form: "下さる + ませんか"
 examples: []
 exampleSentences:
 - sentence: "場所を空けて下さいませんか。"

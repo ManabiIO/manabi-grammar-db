@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.1640
 ruleVersion: 6
+jmdictId: 2136050
+jmdictMappings:
+- ids: [2136050]
+  form: "につれ"
+- ids: [1559280]
+  form: "つれて"
 examples: []
+alternativeForms:
+- つれて
+- につれ
 exampleSentences:
 - sentence: 戦局が悪化するにつれ、近衛は独自の終戦工作を展開した。
   translations:

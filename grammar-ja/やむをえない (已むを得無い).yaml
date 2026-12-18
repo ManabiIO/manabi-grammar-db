@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1609
 ruleVersion: 3
+jmdictId: 1612100
 examples: []
+alternativeForms:
+- やむをえない
+- 已むを得無い
 exampleSentences:
 - sentence: しかしこれは当事者資料としてやむを得ないことかもしれない。
   translations:

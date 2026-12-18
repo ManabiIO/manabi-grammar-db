@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1298
 ruleVersion: 11
+jmdictMappings:
+- ids: [1352130, 2028990]
+  form: "上 + に"
 examples: []
 exampleSentences:
 - sentence: "トムは背が高い上に力も強い。"

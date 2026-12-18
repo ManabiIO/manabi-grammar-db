@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.415
 ruleVersion: 5
+jmdictMappings:
+- ids: [1009600, 1469800]
+  form: "にとって + の"
 examples: []
 exampleSentences:
 - sentence: しかし、これが東坊城にとっての最後の監督作となった。

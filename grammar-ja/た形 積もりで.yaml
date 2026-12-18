@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1635
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654250, 1382980, 2028980]
+  form: "た + 積もり + で"
 examples: []
 exampleSentences:
 - sentence: これを予期していた鈴木は、兵隊に取られたつもりで1年間東京で勉強したいと考え、密かに進学の準備を進めていた。

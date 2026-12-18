@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1691
 ruleVersion: 5
+jmdictId: 2128130
 examples: []
+alternativeForms:
+- そばから
+- 傍から
 exampleSentences:
 - sentence: "お金が入るそばから、すぐ使ってしまうんだ。"
   translations:

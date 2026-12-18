@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1491
 ruleVersion: 3
+jmdictId: 2136880
 examples: []
+alternativeForms:
+- をおいて
+- を措いて
 exampleSentences:
 - sentence: この聖堂の建設経緯は複雑なものであったらしく、ブールジュとの共通点は高いアーケードを保有することをおいて他にない。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110644221

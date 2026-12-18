@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1699
 ruleVersion: 3
+jmdictMappings:
+- ids: [1264610, 2089020]
+  form: "限り + だ"
 examples: []
 exampleSentences:
 - sentence: ここしばらく、全く本を読んでいないんです。お恥ずかしい限りです。

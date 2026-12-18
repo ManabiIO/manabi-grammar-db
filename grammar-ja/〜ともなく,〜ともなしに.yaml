@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.1496
 ruleVersion: 4
+jmdictId: 2137120
+jmdictMappings:
+- ids: [2137120]
+  form: "ともなく"
+- ids: [2136920]
+  form: "ともなしに"
 examples: []
+alternativeForms:
+- ともなく
+- ともなしに
 exampleSentences:
 - sentence: ワラの船に乗ってどこからともなく現れ、人間の夢の中に入り込んで取り憑くとされる。
   translations:

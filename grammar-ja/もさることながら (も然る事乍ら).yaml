@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1547
 ruleVersion: 5
+jmdictId: 2068900
 examples: []
+alternativeForms:
+- もさることながら
+- も然る事乍ら
 exampleSentences:
 - sentence: 五右衛門は演じる役者の技量もさることながら、役者の人間の大きさも必要な役どころといわれる。
   translations:

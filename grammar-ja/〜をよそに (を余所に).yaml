@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1525
 ruleVersion: 3
+jmdictMappings:
+- ids: [2029010, 1605940, 2028990]
+  form: "を + 余所 + に"
 examples: []
+alternativeForms:
+- をよそに
+- を余所に
 exampleSentences:
 - sentence: 一方でこのような騒ぎをよそに、施設の整備は進められていった。
   translations:

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1735
 ruleVersion: 4
+jmdictMappings:
+- ids: [1008490, 2028940, 1264640, 2257550]
+  form: "と + も + 限る + ない"
 examples: []
 exampleSentences:
 - sentence: 金閣寺を主人公の養賢は、はるか室町時代から続き永劫に続くと思われながらも、実はいつ破壊されるとも限らない完璧で永遠で儚い美として捉えていた。

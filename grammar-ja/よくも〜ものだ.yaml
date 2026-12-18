@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1787
 ruleVersion: 3
+jmdictMappings:
+- ids: [1612190, 1502390, 2089020]
+  form: "よくも + もの + だ"
 examples: []
 exampleSentences:
 - sentence: 彼はよくも私の手紙を開封したものだな。

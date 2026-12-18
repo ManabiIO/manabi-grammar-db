@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1602
 ruleVersion: 8
+jmdictMappings:
+- ids: [1008510, 2823770]
+  form: "というもの + ではない"
+- ids: [1008510, 2097940]
+  form: "というもの + でもない"
 examples: []
+alternativeForms:
+- というものではない
+- というものでもない
 exampleSentences:
 - sentence: なお、様々なバージョンが存在し、これが正しいというものではない。
   translations:

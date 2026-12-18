@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1492
 ruleVersion: 3
+jmdictId: 2215420
 examples: []
+alternativeForms:
+- をもって
+- を以て
 exampleSentences:
 - sentence: この日をもって正月の行事は終了する。
   translations:

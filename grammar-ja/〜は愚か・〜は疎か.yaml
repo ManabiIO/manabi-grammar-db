@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1339
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028920, 2832535]
+  form: "は + 疎か"
 examples: []
+alternativeForms:
+- は愚か
+- は疎か
 exampleSentences:
 - sentence: "ドイツ語、フランス語はおろか、彼は英語すら分からない。"
   translations:

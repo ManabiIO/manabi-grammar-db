@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.506
 ruleVersion: 3
+jmdictId: 1009820
+jmdictMappings:
+- ids: [1009820]
+  form: "に当たって"
+- ids: [2842041]
+  form: "に当たり"
 examples: []
+alternativeForms:
+- に当たって
+- に当たり
 exampleSentences:
 - sentence: 食べるに当たって柿の葉は剥がして食べる。
   translations:

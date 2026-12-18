@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.771
 ruleVersion: 5
+jmdictMappings:
+- ids: [2029010, 1288790, 2654270]
+  form: "を + 込める + て"
 examples: []
 exampleSentences:
 - sentence: 今井は共産党員ながらもイデオロギーを尖鋭に推したてることはせず、戦争や差別や貧困など社会的テーマを掘り下げ、それに翻弄される弱者の姿を同情を込めて美しく描いた。

@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1750
 ruleVersion: 4
+jmdictId: 2136650
+jmdictMappings:
+- ids: [2136650]
+  form: "であれ"
+- ids: [2136650, 2136650]
+  form: "であれ + であれ"
 examples: []
 exampleSentences:
 - sentence: とはいえ、いくら酒豪であってもビールであれ日本酒であれウイスキーであれ、それだけを飲み続けるというのは難しいものである。

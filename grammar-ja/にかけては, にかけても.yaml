@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.414
 ruleVersion: 2
+jmdictId: 2034440
 examples: []
+alternativeForms:
+- にかけては
+- にかけても
 exampleSentences:
 - sentence: "数学にかけては彼はクラスの誰にも引けを取らない。"
   translations:

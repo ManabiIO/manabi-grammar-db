@@ -1,6 +1,20 @@
 ruleID: grammar.ja.source.takoboto.1745
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654300, 2028930]
+  form: "う + が"
+- ids: [2654310, 2028930]
+  form: "よう + が"
+- ids: [2654300, 1008490]
+  form: "う + と"
+- ids: [2654310, 1008490]
+  form: "よう + と"
 examples: []
+alternativeForms:
+- うが
+- ようが
+- うと
+- ようと
 exampleSentences:
 - sentence: "誰が勝とうが、私には関係ないもの。"
   translations:

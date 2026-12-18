@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1371
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1575870]
+  form: "に + 依存"
 examples: []
 exampleSentences:
 - sentence: 特定の宗教に依存しない葬儀もある。

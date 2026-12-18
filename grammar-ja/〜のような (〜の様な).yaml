@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1768
 ruleVersion: 5
+jmdictId: 2409190
 examples: []
+alternativeForms:
+- のような
+- の様な
 exampleSentences:
 - sentence: まるで幻のようなものです。
   translations:

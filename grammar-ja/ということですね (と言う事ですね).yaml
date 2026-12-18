@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1734
 ruleVersion: 7
+jmdictMappings:
+- ids: [1922760, 1313580, 1628500, 2029080]
+  form: "という + こと + です + ね"
 examples: []
+alternativeForms:
+- ということですね
+- と言う事ですね
 exampleSentences:
 - sentence: 戸棚とか冷蔵庫とか、そういうのには向かないということですね。
   translations:

@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1764
 ruleVersion: 7
+jmdictId: 1606930
 examples: []
+alternativeForms:
+- 割りに
+- 割りには
 exampleSentences:
 - sentence: 美食家として名を通した割りにフランス料理への評価は低かった。
   translations:

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1673
 ruleVersion: 5
+jmdictMappings:
+- ids: [2257550, 2264460, 1295070]
+  form: "ない + ても + 済む"
 examples: []
 exampleSentences:
 - sentence: 雑談系と言うか、画面見なくても済むものをよく見てます

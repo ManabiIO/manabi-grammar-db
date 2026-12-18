@@ -1,6 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1096
 ruleVersion: 3
+jmdictMappings:
+- ids: [1466960, 1008460]
+  form: "いかなる + でも"
 examples: []
+alternativeForms:
+- いかなる〜でも
+- 如何なる〜でも
 exampleSentences:
 - sentence: 但し、いかなる場合でも物語の芯になるのは、由良之助ら義士が師直を討ち取るという物語である。
   translations:

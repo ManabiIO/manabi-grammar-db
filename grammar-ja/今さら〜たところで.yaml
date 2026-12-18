@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1089
 ruleVersion: 3
+jmdictMappings:
+- ids: [1289150, 2654250, 1343110]
+  form: "今さら + た + ところで"
 examples: []
 exampleSentences:
 - sentence: 今更気づいたところであとの祭りだ。

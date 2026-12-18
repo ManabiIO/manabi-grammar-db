@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1738
 ruleVersion: 5
+jmdictMappings:
+- ids: [1313580, 1518560]
+  form: "こと + なしに"
 examples: []
 exampleSentences:
 - sentence: "この写真は心を痛めることなしには見られない。"

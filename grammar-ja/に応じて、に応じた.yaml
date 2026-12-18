@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.975
 ruleVersion: 8
+jmdictId: 1009700
 examples: []
+alternativeForms:
+- に応じて
+- に応じた
 exampleSentences:
 - sentence: 必要に応じて幾度か繰り返す。
   translations:

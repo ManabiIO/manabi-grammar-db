@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1608
 ruleVersion: 3
+jmdictMappings:
+- ids: [1577980, 2568000, 2257550]
+  form: "居る + られる + ない"
 examples: []
 exampleSentences:
 - sentence: "同時に二か所にはいられない。"

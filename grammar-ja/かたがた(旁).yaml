@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1277
 ruleVersion: 3
+jmdictId: 1590370
 examples: []
+alternativeForms:
+- かたがた
+- 旁
 exampleSentences:
 - sentence: 末筆ながら皆様方のご多幸とご発展をお祈り申し上げお礼かたがた御挨拶申し上げます。
   translations:

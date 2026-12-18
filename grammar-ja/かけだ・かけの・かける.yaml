@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1210
 ruleVersion: 5
+jmdictId: 1207610
 examples: []
+alternativeForms:
+- かけだ
+- かけの
+- かける
 exampleSentences:
 - sentence: "作業をやりかけのままにしとかないでよ。"
   translations:

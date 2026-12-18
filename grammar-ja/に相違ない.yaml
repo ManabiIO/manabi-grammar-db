@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.420
 ruleVersion: 11
+jmdictMappings:
+- ids: [2028990, 2027060]
+  form: "に + 相違ない"
 examples: []
 exampleSentences:
 - sentence: いずれにせよ、平家の落人といわれる人々が相当数存在したことは事実に相違ない。

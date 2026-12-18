@@ -1,5 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1752
 ruleVersion: 3
+jmdictId: 2029070
+jmdictMappings:
+- ids: [2029070]
+  form: "なり"
+- ids: [2029070, 2029070]
+  form: "なり + なり"
 examples: []
 exampleSentences:
 - sentence: 「お前のこの不自然な英文どうしよう？」「変えるなり消すなり、好きにしていいから、どうにかして」

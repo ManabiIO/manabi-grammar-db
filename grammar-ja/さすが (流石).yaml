@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.944
 ruleVersion: 3
+jmdictId: 1552390
 examples: []
+alternativeForms:
+- さすが
+- 流石
 exampleSentences:
 - sentence: お好み焼きのソースに味噌を入れるのは、さすが名古屋と驚く人が多い。
   translations:

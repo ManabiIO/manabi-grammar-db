@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.890
 ruleVersion: 4
+jmdictMappings:
+- ids: [2029010, 1342540]
+  form: "を + はじめ"
 examples: []
 exampleSentences:
 - sentence: 新撰組をはじめとする幕府軍が駐屯した。

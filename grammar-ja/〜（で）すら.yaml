@@ -1,6 +1,15 @@
 ruleID: grammar.ja.source.takoboto.1507
 ruleVersion: 4
+jmdictId: 2827091
+jmdictMappings:
+- ids: [2827091]
+  form: "すら"
+- ids: [2851340]
+  form: "ですら"
 examples: []
+alternativeForms:
+- ですら
+- すら
 exampleSentences:
 - sentence: 犯罪者ですら例外ではなかった。
   translations:

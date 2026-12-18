@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1498
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028920, 1264350]
+  form: "は + 言うまでもない"
 examples: []
 exampleSentences:
 - sentence: 安徳天皇の母は言うまでもなく清盛の娘・徳子である。

@@ -1,6 +1,10 @@
 ruleID: grammar.ja.source.takoboto.1757
 ruleVersion: 4
+jmdictId: 2215420
 examples: []
+alternativeForms:
+- をもって
+- を以て
 exampleSentences:
 - sentence: 代々兵学をもって藩に仕えた。
   translations:

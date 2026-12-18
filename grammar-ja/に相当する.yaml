@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.983
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 1401240, 1157170]
+  form: "に + 相当 + する"
 examples: []
 exampleSentences:
 - sentence: 日本の朝服は唐の常服に相当するものである。

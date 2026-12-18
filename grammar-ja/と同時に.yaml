@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1617
 ruleVersion: 6
+jmdictMappings:
+- ids: [1008490, 1452510]
+  form: "と + 同時に"
 examples: []
 exampleSentences:
 - sentence: と同時に、地歌と箏曲はほとんど一体化した。

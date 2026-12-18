@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1680
 ruleVersion: 5
+jmdictMappings:
+- ids: [2654270, 1004410]
+  form: "て + こそ"
 examples: []
 exampleSentences:
 - sentence: 古酒は密閉されてこそ酒質が保たれ、壺や甕はそのために工夫されて発達してきた醸造器であったが、樽では密閉が効かない。

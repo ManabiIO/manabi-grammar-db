@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1692
 ruleVersion: 8
+jmdictMappings:
+- ids: [1008490, 2066550]
+  form: "と + 思いきや"
 examples: []
 exampleSentences:
 - sentence: "あっさり断られると思いきや、彼女は承諾してくれました。"

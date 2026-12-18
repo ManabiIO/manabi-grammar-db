@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1747
 ruleVersion: 3
+jmdictMappings:
+- ids: [1538900, 1010000]
+  form: "ただ + のみならず"
 examples: []
 exampleSentences:
 - sentence: このことはただ神学的な目的論のみならず、あらゆる目的論的歴史学を拒否するものであった。

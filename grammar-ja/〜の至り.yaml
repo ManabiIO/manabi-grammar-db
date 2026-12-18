@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1336
 ruleVersion: 3
+jmdictMappings:
+- ids: [1469800, 1858420]
+  form: "の + 至り"
 examples: []
 exampleSentences:
 - sentence: 畑介は若気の至りで身を持ち崩し、兄の主膳から勘当を受け所々を流浪していた。

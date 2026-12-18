@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1748
 ruleVersion: 5
+jmdictMappings:
+- ids: [2257550, 2710920]
+  form: "ない + までも"
 examples: []
 exampleSentences:
 - sentence: 義経の政治面での無能さが指摘されるようになり、その一方景時は頼朝の武家政権の確立のために進んで憎まれ役を買った、善人とは言えないまでも優れて官僚的な人物であると評価されるようになった。

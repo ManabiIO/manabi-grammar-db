@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.490
 ruleVersion: 3
+jmdictMappings:
+- ids: [1157170, 2553560]
+  form: "する + んがため"
 examples: []
 exampleSentences:
 - sentence: そこで、真実の浄土は仏の住居する処であり、成仏せんがために精進する菩薩の国土である。

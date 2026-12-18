@@ -1,5 +1,6 @@
 ruleID: grammar.ja.kotonisuru.decision
 ruleVersion: 10
+jmdictId: 2215340
 examples: []
 exampleSentences:
 - sentence: 助六自身がうどんを買い取ることにする。

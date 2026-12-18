@@ -1,5 +1,6 @@
 ruleID: grammar.ja.dakedenaku.nominal-addition
 ruleVersion: 6
+jmdictId: 1007360
 examples: []
 exampleSentences:
 - sentence: 夏場は朝だけでなく、夕方も打ち水を行った。

@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.540
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654270, 1305510]
+  form: "て + しょうがない"
+- ids: [2654270, 1211340]
+  form: "て + たまらない"
 examples: []
+alternativeForms:
+- てしょうがない
+- てたまらない
 exampleSentences:
 - sentence: "今日は寒くてしょうがない。"
   translations:

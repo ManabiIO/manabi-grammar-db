@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1592
 ruleVersion: 3
+jmdictMappings:
+- ids: [2728330, 1279310]
+  form: "よりも + さらに"
 examples: []
 exampleSentences:
 - sentence: "「こちらの席は空いていますか？」は「ここの席座ってもいいですか？」よりもさらに自然で丁寧な表現だと私は思います。"

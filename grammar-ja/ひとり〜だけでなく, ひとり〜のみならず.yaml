@@ -1,6 +1,14 @@
 ruleID: grammar.ja.source.takoboto.1341
 ruleVersion: 6
+jmdictMappings:
+- ids: [1576150, 1007360]
+  form: "ひとり + だけでなく"
+- ids: [1576150, 1010000]
+  form: "ひとり + のみならず"
 examples: []
+alternativeForms:
+- ひとり〜だけでなく
+- ひとり〜のみならず
 exampleSentences:
 - sentence: この句は多くの人の目にとまるようになるとともに、ひとり国立国会図書館のみならず図書館一般の原理として理解されるようになった。
   translations:

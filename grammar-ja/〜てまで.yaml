@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1797
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654270, 1525680]
+  form: "て + まで"
 examples: []
 exampleSentences:
 - sentence: この時、弥之助は兄から借金をしてまで買ったという。

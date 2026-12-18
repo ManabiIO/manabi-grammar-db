@@ -1,5 +1,12 @@
 ruleID: grammar.ja.source.takoboto.1517
 ruleVersion: 4
+jmdictMappings:
+- ids: [1423310, 2028990]
+  form: "中 + に"
+- ids: [1352130, 2028990]
+  form: "上 + に"
+- ids: [1184140, 2028990]
+  form: "下 + に"
 examples: []
 exampleSentences:
 - sentence: かばんの中にノートがあります。

@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1630
 ruleVersion: 3
+jmdictMappings:
+- ids: [1584930, 1469800, 2028990]
+  form: "あまり + の + に"
 examples: []
 exampleSentences:
 - sentence: あまりの賑わいに正親町天皇や貴族らも見物に訪れた。

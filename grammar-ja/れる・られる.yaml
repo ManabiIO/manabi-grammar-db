@@ -1,6 +1,10 @@
 ruleID: grammar.ja.rerurareru.suffix
 ruleVersion: 9
+jmdictId: 2568000
 examples: []
+alternativeForms:
+- れる
+- られる
 exampleSentences:
 - sentence: 外国で日本の自動車が売られています。
   translations:

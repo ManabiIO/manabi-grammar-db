@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1761
 ruleVersion: 5
+jmdictMappings:
+- ids: [1457730, 2028990]
+  form: "内 + に"
 examples: []
 exampleSentences:
 - sentence: 本人が知らないうちに、複雑に絡み合う因縁に捕らわれることになる。

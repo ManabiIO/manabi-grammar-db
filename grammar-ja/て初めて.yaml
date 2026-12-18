@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.538
 ruleVersion: 3
+jmdictMappings:
+- ids: [2654270, 1342550]
+  form: "て + 初めて"
 examples: []
 exampleSentences:
 - sentence: その結果、施行してみて初めて分かった矛盾・不備なども認識されるようになる。

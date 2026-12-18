@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1618
 ruleVersion: 3
+jmdictMappings:
+- ids: [2028990, 2195810]
+  form: "に + 越したことはない"
 examples: []
 alternativeForms:
 - に越したことはない

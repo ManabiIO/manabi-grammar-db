@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1188
 ruleVersion: 4
+jmdictMappings:
+- ids: [2028990, 1179810, 2654270]
+  form: "に + 応える + て"
 examples: []
 exampleSentences:
 - sentence: 暖色の子鯉の増加はそういった需要に応えての事のようである。

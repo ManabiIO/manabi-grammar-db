@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.675
 ruleVersion: 4
+jmdictMappings:
+- ids: [1352130, 2028980]
+  form: "上 + で"
 examples: []
 exampleSentences:
 - sentence: "私は地球上で一番幸せな男だ。"

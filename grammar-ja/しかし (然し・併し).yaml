@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.727
 ruleVersion: 3
+jmdictId: 1505990
 examples: []
+alternativeForms:
+- しかし
+- 然し
+- 併し
 exampleSentences:
 - sentence: あしたは一日休みたいです。しかし、学校へ行かなければなりません。
   translations:

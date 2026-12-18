@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.470
 ruleVersion: 3
+jmdictId: 1540970
 examples: []
+alternativeForms:
+- ありうる
+- ありえる
+- 有り得る
 exampleSentences:
 - sentence: また西京極球場に代わる大規模球場（名称未定）の構想もありうるが具体化していない。
   translations:

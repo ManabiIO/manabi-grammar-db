@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.679
 ruleVersion: 8
+jmdictMappings:
+- ids: [1011430, 2089020]
+  form: "べき + だ"
 examples: []
 exampleSentences:
 - sentence: 悲しいものは悲しいのであり、その現実をそのまま受け入れるべきだと説いた。

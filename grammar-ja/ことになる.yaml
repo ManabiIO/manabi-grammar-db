@@ -1,5 +1,6 @@
 ruleID: grammar.ja.kotoninaru.arrangement-outcome
 ruleVersion: 11
+jmdictId: 1004590
 examples: []
 exampleSentences:
 - sentence: "５時に駅で会うことになっている。"

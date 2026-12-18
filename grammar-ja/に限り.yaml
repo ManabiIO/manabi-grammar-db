@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1791
 ruleVersion: 5
+jmdictMappings:
+- ids: [2028990, 1264640]
+  form: "に + 限る"
 examples: []
 exampleSentences:
 - sentence: 天皇は馬子に限り許した。

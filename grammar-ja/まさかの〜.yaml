@@ -1,5 +1,8 @@
 ruleID: grammar.ja.source.takoboto.1557
 ruleVersion: 3
+jmdictMappings:
+- ids: [1363540, 1469800]
+  form: "まさか + の"
 examples: []
 exampleSentences:
 - sentence: "まさかのときに備えて貯蓄せよ。"

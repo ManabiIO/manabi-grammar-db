@@ -1,6 +1,11 @@
 ruleID: grammar.ja.source.takoboto.1626
 ruleVersion: 1
+jmdictId: 1338180
 examples: []
+alternativeForms:
+- 出す
+- 出して
+- 出した
 exampleSentences:
 - sentence: 船便で手紙を出すと、とても時間がかかります。
   translations:
