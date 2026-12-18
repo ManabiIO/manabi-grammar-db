@@ -173,6 +173,16 @@ class ExportYomitanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_enrichment_file(bad_path)
 
+    def test_no_single_char_fragments_from_multipart_headwords(self):
+        self.assertNotIn("か", extract_lookup_terms("か〜ないかのうちに"))
+        self.assertNotIn("に", extract_lookup_terms("あまりの〜に"))
+        self.assertNotIn("も", extract_lookup_terms("今ごろになって〜も"))
+        self.assertNotIn("つ", extract_lookup_terms("〜つ〜つ"))
+        self.assertNotIn("も", extract_lookup_terms("だけでなく〜も"))
+        self.assertNotIn("い", extract_lookup_terms("〜だい", reference_aliases=["い", "だい"]))
+        self.assertIn("は", extract_lookup_terms("〜は"))
+        self.assertIn("が", extract_lookup_terms("が"))
+
 
 if __name__ == "__main__":
     unittest.main()

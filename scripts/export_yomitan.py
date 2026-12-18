@@ -73,12 +73,12 @@ def _clean_single_term(raw: str) -> list[str]:
         item = re.sub(r"[A-Za-z][A-Za-z0-9\-]*$", "", item)
         item = NOISE_PREFIX_RE.sub("", item)
         item = NOISE_SUFFIX_RE.sub("", item)
-        # Drop internal placeholder tildes (e.g. "ば〜ほど" -> extract segments)
+        # Drop internal placeholder tildes (e.g. "ば〜ほど" -> extract segments; never emit 1-char fragments!)
         if any(ch in item for ch in ("〜", "~", "～", "…", "・", "+")):
             for seg in re.split(r"[〜~～…・+]+", item):
                 seg = NOISE_PREFIX_RE.sub("", NOISE_SUFFIX_RE.sub("", seg.strip()))
                 if (
-                    1 <= len(seg) <= 24
+                    2 <= len(seg) <= 24
                     and JA_CHAR_RE.search(seg)
                     and not ASCII_ALNUM_RE.search(seg)
                     and seg not in cleaned
@@ -93,6 +93,17 @@ def _clean_single_term(raw: str) -> list[str]:
         ):
             cleaned.append(item)
     return cleaned
+
+
+def _is_standalone_single_char_headword(headword: str, term: str) -> bool:
+    """Allow 1-char Yomitan terms only when the headword itself is that standalone particle/suffix."""
+    if len(term) != 1:
+        return True
+    for part in SPLIT_HEADWORD_RE.split(headword):
+        stripped = NOISE_PREFIX_RE.sub("", NOISE_SUFFIX_RE.sub("", re.sub(r"\s+", "", part)))
+        if stripped == term:
+            return True
+    return False
 
 
 def extract_lookup_terms(
@@ -117,7 +128,7 @@ def extract_lookup_terms(
     seen: set[str] = set()
     for raw in raw_candidates:
         for term in _clean_single_term(raw):
-            if term not in seen:
+            if term not in seen and _is_standalone_single_char_headword(headword, term):
                 seen.add(term)
                 terms.append(term)
     return terms
@@ -139,9 +150,10 @@ def _build_structured_card(
 ) -> dict[str, Any]:
     blocks: list[Any] = []
 
-    # Title row with canonical headword + optional JLPT badge
+    # Title row with canonical displayTitle (or headword) + optional JLPT badge
+    display_title = (enrichment or {}).get("displayTitle") or data.get("displayTitle") or headword
     header_items: list[Any] = [
-        {"tag": "span", "style": {"fontWeight": "bold"}, "content": headword},
+        {"tag": "span", "style": {"fontWeight": "bold"}, "content": str(display_title).strip() or headword},
     ]
     if variant > 1:
         header_items.append(
