@@ -321,6 +321,71 @@ at most 0.82/1.28 CPU seconds of concurrent work, versus the measured
 2.80/4.80 CPU seconds. Any serial startup or waiting tightens that budget.
 Keep the 5× goal open until the full first scan meets it.
 
+### Native compact index and tap measurements
+
+The Swift package now exposes `GrammarAnalysisPipeline.buildBookIndex`.
+Use `index` to time one new book. Use `taps` with two copies of the spine
+to build the index, then rematch each paragraph individually. The latter
+compares every ordered rule ID and span with the index and hashes the full
+details. Compare that digest with `verify`. No neighboring paragraphs are
+prefetched. Use the Mac release product directory if cross-compilation last
+set `.build/release` to the iPhone SDK products.
+
+```sh
+python3 scripts/profile_epub.py "$book" | /usr/bin/time -l "$d/ProfileEPUB" "$catalog" 4 index
+for pass in 1 2; do
+  python3 scripts/profile_epub.py "$book"
+done | "$d/ProfileEPUB" "$catalog" 4 taps
+```
+
+Release on M1 Max with the same IPADIC parser and 533,480-term SQLite
+provider. Tap timings are one complete pass after indexing. They include
+the source check, parsing, lexical lookup, matching and projection check.
+They exclude input extraction, final JSON serialization, UI and app startup.
+
+| Paragraphs | Matches | Index bytes | Median tap | p95 tap | p99 tap |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 46 | 1,035 | 11,644 | 0.36 ms | 7.45 ms | 8.18 ms |
+| 2,201 | 13,591 | 209,786 | 0.71 ms | 4.04 ms | 6.58 ms |
+| 3,313 | 21,258 | 324,870 | 0.95 ms | 3.70 ms | 6.06 ms |
+
+All three full result hashes matched Swift `5053017`. Fresh-process medians
+of three runs per mode followed the order A/B/C, C/B/A, A/B/C under varying
+machine load. A and B include full JSON and SHA. C builds and checks the
+in-memory file, with no disk write. It defers details until a tap.
+
+| Scalars | A old verify | B new verify | C new index | A → C CPU | A → C peak MB |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 93,473 | 1.582 s | 1.718 s | 1.344 s | 3.46 → 3.06 s | 41.2 → 42.0 |
+| 149,350 | 2.066 s | 2.031 s | 1.758 s | 5.34 → 4.47 s | 41.7 → 44.0 |
+
+The compact path improved first-scan elapsed time by about 1.18× in these
+comparisons. Full verification was slower on the shorter novel. Shared
+recognition trades additional catalog memory and preparation for fewer
+repeated predicate walks. The first-scan 5× target remains open.
+
+### Reusing Reader JMdict
+
+Build the alias supplement from an independently verified, complete
+schema-v2 lexical database. Choose a fresh physical output path.
+
+```sh
+python3 scripts/reader_jmdict_aliases.py "$MANABI_PROFILE_LEXICON" "$d/aliases.bin"
+```
+
+On this fixture the file is 395,387 bytes. The Swift adapter returned all
+19,406 alias IDs across 19,320 expressions when checked against SQLite.
+The supplement contains no ordinary terms or definitions. Reader supplies
+the underlying JMdict forms, applicable senses and provenance. The adapter
+batches surface and lemma lookups for scopes up to 64 tokens and converts
+the applicable parts of speech into the grammar categories.
+
+Before shipping, qualify each Reader dictionary generation against the full
+reference projection. A correct alias table alone cannot establish parity
+for restricted senses and form pairs. Measure actual Reader lookups, taps,
+indexing and thermal behavior on device. These Mac figures use the profiling
+lexicon and do not establish a speedup over Reader's dictionary UI.
+
 ## Shipping the read-only client on iOS
 
 Use a search-only `GrammarKnowledgeBase` until the reader needs structural

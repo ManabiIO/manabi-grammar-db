@@ -247,7 +247,9 @@ private struct HighlightStudy {
             throw GrammarMatchError.inputLimit
         }
         let mode = CommandLine.arguments.count == 4 ? CommandLine.arguments[3] : "verify"
-        guard ["verify", "foundation", "throughput", "highlights"].contains(mode) else { throw GrammarMatchError.invalidPattern("Unknown profile mode") }
+        guard ["verify", "foundation", "throughput", "highlights", "index", "taps"].contains(mode) else {
+            throw GrammarMatchError.invalidPattern("Unknown profile mode")
+        }
         let start = ContinuousClock.now
         let catalog = try GrammarCatalog(binarySnapshot: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]), options: .mappedIfSafe))
         let lexicon = try ProcessInfo.processInfo.environment["MANABI_PROFILE_LEXICON"].map(BookLexicon.init)
@@ -269,6 +271,36 @@ private struct HighlightStudy {
         let next: @Sendable () throws -> String? = {
             guard let line = readLine() else { throw GrammarMatchError.invalidSourceEvidence }
             return try decoder.decode(String?.self, from: Data(line.utf8))
+        }
+        if mode == "index" || mode == "taps" {
+            // In-memory benchmark. An installed cache must use the real book revision.
+            let snapshot = try GrammarBookIndexSnapshot(sourceIdentity: "fixture", extractionIdentity: "spine-v1",
+                parserIdentity: "mecab", dictionaryIdentity: "ipadic", catalogIdentity: catalog.identity,
+                lexiconIdentity: identity)
+            let index = try await pipeline.buildBookIndex(snapshot: snapshot, maxConcurrentBlocks: workers,
+                nextBlock: next, parse: { try parser.parse($0) })
+            let elapsed = start.duration(to: .now)
+            print("blocks=\(index.paragraphCount) matches=\(index.countsByRuleID.values.reduce(0,+)) indexBytes=\(index.encodedByteCount) elapsed=\(elapsed)")
+            guard index.paragraphCount > 0 else { throw GrammarMatchError.invalidSourceEvidence }
+            if mode == "taps" {
+                // A separate input pass permits checking every paragraph without
+                // retaining the novel or including input/encoding in tap latency.
+                var times = [Duration]()
+                while let block = try next() {
+                    let begin = ContinuousClock.now
+                    let details = try await index.details(forParagraph: times.count, source: block, pipeline: pipeline,
+                        parse: { try parser.parse($0) })
+                    times.append(begin.duration(to: .now))
+                    digest.update(data: try details.encodedJSON())
+                }
+                guard times.count == index.paragraphCount else { throw GrammarMatchError.invalidSourceEvidence }
+                let firstTap = times[0]
+                times.sort()
+                func percentile(_ p: Int) -> Duration { times[(times.count * p - 1) / 100] }
+                print("taps=\(times.count) first=\(firstTap) p50=\(percentile(50)) p95=\(percentile(95)) p99=\(percentile(99))")
+                print(digest.finalize())
+            }
+            return
         }
         try await pipeline.analyzeBook(maxConcurrentBlocks: workers, nextBlock: next,
             parse: { try parser.parse($0) }, receive: { index, doc in
