@@ -190,7 +190,7 @@ def main():
     mode.add_argument("--groups", metavar="RULE_ID", help="find source lists citing this and other lessons")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
     parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link",
-                                           "synonym", "antonym", "usage-link"])
+                                           "synonym", "antonym", "usage-link", "alternative-form"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())

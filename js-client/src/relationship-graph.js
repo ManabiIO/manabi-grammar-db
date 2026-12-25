@@ -3,7 +3,7 @@
 const kinds = new Map([
     ['synonym', 'wiktionary'], ['antonym', 'wiktionary'],
     ['related', 'takoboto'],
-    ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'],
+    ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'], ['alternative-form', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
 ]);
 
@@ -100,6 +100,27 @@ function checkUsage(key, link, origin, targets) {
     }
 }
 
+function checkAlternative(key, link, origin, targets, candidates) {
+    const normalize = s => s?.replaceAll('～', '〜');
+    const label = origin.alternativeForm?.split('、')[link.position];
+    const same = candidates.filter(ref => ref !== origin && origin.category && ref.category === origin.category);
+    const [target] = targets;
+    const resolved = target && same.length === 1 && same[0] === target;
+    const reciprocal = target?.alternativeForm?.split('、').some(s => normalize(s) === normalize(origin.title));
+    const valid = targets.length === 0
+        ? link.resolution === (candidates.length ? 'ambiguous' : 'unmatched')
+        : targets.length === 1 && resolved && (candidates.length === 1
+            ? link.resolution === 'unique-category'
+            : link.resolution === 'reciprocal-category' && reciprocal);
+    if (!valid || !Number.isSafeInteger(link.position) || link.position < 0 ||
+        key !== [link.originReferenceID, link.kind, link.position].join('/') ||
+        !label?.trim() || label !== link.label || !Array.isArray(link.candidateReferenceIDs) ||
+        new Set(candidates).size !== candidates.length ||
+        candidates.some(ref => normalize(ref.title) !== normalize(label))) {
+        throw new Error('Invalid NINJAL alternative form: ' + key);
+    }
+}
+
 function graphView(graph, kind) {
     if (graph?.schemaVersion !== 1 || (kind !== null && !kinds.has(kind))) {
         throw new Error('Unsupported relationship graph version or kind');
@@ -142,6 +163,7 @@ function graphView(graph, kind) {
                 !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto'))) {
             throw new Error('Invalid relationship position: ' + key);
         }
+        if (link.kind === 'alternative-form') checkAlternative(key, link, origin, targets, candidates);
         if (link.kind === 'usage-link') checkUsage(key, link, origin, targets);
         if (link.sourceID === 'wiktionary') checkWikiPosition(key, link, targets);
         checkAnnotation(key, link, origin, targets);

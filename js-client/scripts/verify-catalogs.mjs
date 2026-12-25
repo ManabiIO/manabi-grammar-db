@@ -201,6 +201,38 @@ if (graph !== undefined) {
         counts.usageLists = citations.length;
         counts.usageLinks = total;
     }
+    const alternatives = Object.values(graph.positions).filter(p => p.kind === 'alternative-form');
+    if (alternatives.length || Object.values(graph.references).some(ref => ref.alternativeForm)) {
+        source.modifications += ' Indexed the published AlternativeForm fields in order. Linked exact titles in the ' +
+            'same category, requiring reciprocal evidence for ambiguous titles.';
+        const norm = s => s.replaceAll('～', '〜');
+        const titles = Map.groupBy(ninjal.entries, e => norm(e.title));
+        let total = 0;
+        for (const entry of ninjal.entries) {
+            const id = entry.referenceID;
+            assert.equal(graph.references[id].alternativeForm, entry.alternativeForm || undefined, id);
+            if (!entry.alternativeForm) continue;
+            for (const [i, label] of entry.alternativeForm.split('、').entries()) {
+                const key = [id, 'alternative-form', i].join('/');
+                const candidates = titles.get(norm(label)) ?? [];
+                const compatible = candidates.filter(e => e !== entry && entry.category && e.category === entry.category);
+                const peer = compatible.length === 1 && compatible[0];
+                const unique = peer && candidates.length === 1;
+                const reverse = peer && norm(peer.alternativeForm).split('、').includes(norm(entry.title)) &&
+                    titles.get(norm(entry.title)).filter(e => e.category === entry.category).length === 1;
+                assert.deepEqual(graph.positions[key], {
+                    sourceID: 'ninjal', kind: 'alternative-form', originReferenceID: id, position: i, label,
+                    candidateReferenceIDs: candidates.map(e => e.referenceID),
+                    targetReferenceIDs: unique || reverse ? [peer.referenceID] : [],
+                    resolution: unique ? 'unique-category' : reverse ? 'reciprocal-category' :
+                        candidates.length ? 'ambiguous' : 'unmatched',
+                }, key);
+                total++;
+            }
+        }
+        assert.equal(total, alternatives.length);
+        counts.alternativeForms = total;
+    }
     assert.deepEqual(graph.sources.ninjal, source, 'Graph NINJAL release');
     assert.deepEqual(graph.sources.takoboto.release, jgram.source.release, 'Graph JGram release');
     for (const entry of ninjal.entries) {
@@ -222,7 +254,7 @@ if (graph !== undefined) {
             kind: 'related', position: link.position, targetReferenceIDs: [link.targetReferenceID],
         }, key);
     }
-    let expectedPositions = counts.comparisons + jgram.relatedEntries.length + usageLinks.length;
+    let expectedPositions = counts.comparisons + jgram.relatedEntries.length + usageLinks.length + alternatives.length;
     if (graph.sources.wiktionary) {
         const source = graph.sources.wiktionary;
         for (const field of ['id', 'licenseID', 'licenseURL', 'attribution']) {

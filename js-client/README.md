@@ -16,6 +16,8 @@ The named export `lookupRelationshipGraph(graph, ruleID, kind)` queries the sepa
 
 Use `const groupsFor = indexCitationGroups(graph)` once per immutable graph, then `groupsFor(ruleID, kind)` to find source lists citing the lesson alongside others. Omit `kind` to include all kinds. Each group keeps its `originReferenceID`, ordered `positions` and confirmed `targets` keyed by reference ID. Follow each target’s bindings to `lessons`. Show citations with their source, contributor and license, keeping distinct captures, notes and comments separate. Co-citation alone gives no evidence of synonymy or contrast.
 
+For graphs built with `--include-alternative-forms`, pass `'alternative-form'` to `lookupRelationshipGraph` or the reference index. Read the publisher’s `alternativeForm` field on the origin reference and the position’s original `label`. Follow only confirmed `targetReferenceIDs`. Keep NINJAL attribution and CC BY 4.0 with these results.
+
 For NINJAL graphs built with `--include-usage-links`, filter by `usage-link`. Read `view.references[position.originReferenceID].usageCitation` for the full Japanese field, SHA-256 and quotation index. Use the original context, NINJAL attribution and CC BY 4.0 notice for display. An empty target list preserves a quoted form whose sense has yet to be identified.
 
 With a graph built using `--wiktionary-cache`, filter by `synonym` or `antonym`. Use `indexReferenceGraph(graph)('wiktionary:ja-dake-limit', 'synonym')` for a single sense. Preserve the term’s label, qualifiers and register, including on positions without a confirmed target. Display both the revision and contributor history URLs with the Wiktionary attribution, license and modification notice.

@@ -35,6 +35,31 @@ class RelationshipGraphTests(unittest.TestCase):
              "targetReferenceID": "D", "candidateReferenceIDs": ["D"]},
         ]
 
+    def test_alternatives_preserve_labels_and_require_category_and_reciprocal_evidence(self):
+        a, b, c, d = self.entries
+        a.update(title="～甲", category="X", alternativeForm="〜乙・丙、〜丁、～戊、〜己")
+        b.update(title="～乙・丙", category="X", alternativeForm="〜甲")
+        c.update(title="〜乙・丙", category="Y", alternativeForm="")
+        d.update(title="～丁", category="Y", alternativeForm="")
+        self.assertNotIn("alternativeForm", self.graph()["references"]["A"])
+        result = self.graph(include_alternative_forms=True)
+        view = lookup(result, "a", "alternative-form")
+        key = "A/alternative-form/0"
+        self.assertEqual(view["positions"][key]["candidateReferenceIDs"], ["B", "C"])
+        self.assertEqual(view["positions"][key]["targetReferenceIDs"], ["B"])
+        self.assertEqual(view["positions"][key]["resolution"], "reciprocal-category")
+        self.assertEqual(view["positions"]["B/alternative-form/0"]["resolution"], "unique-category")
+        self.assertEqual(view["outgoing"]["neighbors"]["b"]["positions"], [key])
+        self.assertEqual(view["references"]["A"]["alternativeForm"], a["alternativeForm"])
+        self.assertEqual(view["positions"]["A/alternative-form/1"]["targetReferenceIDs"], [])
+        self.assertEqual(view["positions"]["A/alternative-form/2"]["resolution"], "unmatched")
+        self.assertEqual(len(view["outgoing"]["withoutNeighbor"]), 3)
+        b["alternativeForm"] = ""
+        self.assertEqual(self.graph(include_alternative_forms=True)["positions"][key]["targetReferenceIDs"], [])
+        a["alternativeForm"] = "〜乙、"
+        with self.assertRaisesRegex(ValueError, "Empty NINJAL"):
+            self.graph(include_alternative_forms=True)
+
     def graph(self, history=None, **options):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0", "modifications": "test"}, "entries": self.entries}
         return index_graph(self.rows, self.links, self.registry, catalog, history, **options)

@@ -69,7 +69,44 @@ def usage_lists(ninjal, review):
         yield origin, citation, list(zip(terms, pin["targets"]))
 
 
-def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None, usage=None):
+ALTERNATIVE_NOTICE = (" Indexed the published AlternativeForm fields in order. Linked exact titles in the "
+                      "same category, requiring reciprocal evidence for ambiguous titles.")
+
+
+def alternative_forms(entries):
+    """Keep the publisher's labels. Never split the middle dot in a compound title."""
+    def normalize(text):
+        return text.replace("～", "〜")
+
+    titles = {}
+    for entry in entries:
+        titles.setdefault(normalize(entry["title"]), []).append(entry)
+
+    for origin in entries:
+        text = origin["alternativeForm"]
+        if not text:
+            continue
+        for i, label in enumerate(text.split("、")):
+            if not label.strip():
+                raise ValueError(f"Empty NINJAL alternative form: {origin['referenceID']}")
+            candidates = titles.get(normalize(label), [])
+            same = [e for e in candidates if origin["category"] and e["category"] == origin["category"]
+                    and e is not origin]
+            resolution = "unmatched" if not candidates else "ambiguous"
+            target = None
+            if len(candidates) == len(same) == 1:
+                target, resolution = same[0], "unique-category"
+            elif candidates and len(same) == 1:
+                reverse = normalize(same[0]["alternativeForm"]).split("、")
+                title = normalize(origin["title"])
+                peers = [e for e in titles[title] if e["category"] == origin["category"]]
+                if title in reverse and len(peers) == 1:
+                    target, resolution = same[0], "reciprocal-category"
+            yield origin["referenceID"], i, label, [e["referenceID"] for e in candidates], target, resolution
+
+
+def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None, usage=None,
+                include_alternative_forms=False):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -142,6 +179,15 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
             references[origin]["usageCitation"] = citation
             for i, (label, target) in enumerate(terms):
                 add("ninjal", origin, "usage-link", i, [target] if target else [], label=label)
+    if include_alternative_forms:
+        header = sources["ninjal"]
+        sources["ninjal"] = {**header, "modifications": header["modifications"] + ALTERNATIVE_NOTICE}
+        for entry in ninjal["entries"]:
+            if entry["alternativeForm"]:
+                references[entry["referenceID"]]["alternativeForm"] = entry["alternativeForm"]
+        for origin, i, label, candidates, target, resolution in alternative_forms(ninjal["entries"]):
+            add("ninjal", origin, "alternative-form", i, [target["referenceID"]] if target else [],
+                label=label, candidateReferenceIDs=candidates, resolution=resolution)
     if wiktionary is not None:
         header, records, declarations = wiktionary
         sources["wiktionary"] = header
@@ -272,7 +318,7 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
 
 
 def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False,
-                wiktionary_cache=None, include_usage_links=False):
+                wiktionary_cache=None, include_usage_links=False, include_alternative_forms=False):
     if include_annotations and jgram_archive is None:
         raise ValueError("--include-annotations requires --jgram-archive")
     if include_comment_links and jgram_archive is None:
@@ -285,7 +331,8 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
     annotations = annotation_reviews(root, history) if include_annotations else None
     wiki = reviewed_graph(registry, wiktionary_cache, root) if wiktionary_cache is not None else None
     return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations,
-                       wiktionary=wiki, usage=usage_reviews(root) if include_usage_links else None)
+                       wiktionary=wiki, usage=usage_reviews(root) if include_usage_links else None,
+                       include_alternative_forms=include_alternative_forms)
 
 
 def main():
@@ -294,6 +341,8 @@ def main():
     parser.add_argument("--wiktionary-cache", type=Path,
                         help="include reviewed synonym and antonym lists from the offline English Wiktionary cache")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
+    parser.add_argument("--include-alternative-forms", action="store_true",
+                        help="index alternative forms declared in the NINJAL XML, with sense candidates")
     parser.add_argument("--include-usage-links", action="store_true",
                         help="include reviewed citations from NINJAL usage and usage notes")
     parser.add_argument("--include-annotations", action="store_true",
@@ -305,7 +354,8 @@ def main():
     try:
         graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
                             include_comment_links=args.include_comment_links, include_annotations=args.include_annotations,
-                            wiktionary_cache=args.wiktionary_cache, include_usage_links=args.include_usage_links)
+                            wiktionary_cache=args.wiktionary_cache, include_usage_links=args.include_usage_links,
+                            include_alternative_forms=args.include_alternative_forms)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))

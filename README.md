@@ -233,6 +233,12 @@ Each `sourceLine` counts from one in the cited revision. The zero-based `positio
 
 Manabi matched 22 positions to specific dictionary senses. The remaining 28 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The comparison from は to も also remains unbound. The reciprocal declaration on [も](https://en.wiktionary.org/w/index.php?title=も&oldid=92457513#Japanese) belongs to the broader topic marker heading, one level above the “also” sense. The graph adds no reverse links. This option combines with the JGram archive options below.
 
+#### NINJAL alternative forms
+
+Add `--include-alternative-forms` and filter queries with `--kind alternative-form`. The graph preserves all 230 labels in 188 NINJAL `AlternativeForm` fields. Read the original field on the origin reference. Positions follow the publisher’s order, starting at zero. A Japanese comma separates forms. A middle dot can belong to one title.
+
+Of these positions, 145 have one exact title in the same category and 47 have a reciprocal declaration that identifies a single sense in that category in both directions. The lookup treats the two wave dashes as equivalent. The other 38 labels have no confirmed target. Keep `candidateReferenceIDs` separate from `targetReferenceIDs`. An alternative form does not imply identical register or unrestricted substitution. Retain the NINJAL credit, DOI, CC BY 4.0 license and modification notice.
+
 #### NINJAL usage citations
 
 Build with `--include-usage-links` to include 22 [reviewed lists](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 69 quoted forms. Of those, 34 have a confirmed NINJAL sense and 35 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.

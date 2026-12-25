@@ -84,6 +84,35 @@ it('keeps notes apart and requires two distinct lessons as well as two targets',
     expect(() => indexCitationGroups(graph)).toThrow(/scope/);
 });
 
+it('checks NINJAL alternative forms against their field, candidates, category and reverse declaration', () => {
+    const graph = fixture();
+    const key = 'ninjal:1/alternative-form/0';
+    const [a, b, c] = Object.values(graph.references);
+    Object.assign(a, { title: '〜甲', category: 'X', alternativeForm: '～乙・丙、～丁' });
+    Object.assign(b, { title: '〜乙・丙', category: 'X', alternativeForm: '〜戊、～甲' });
+    Object.assign(c, { title: '〜乙・丙', category: 'Y' });
+    const link = { ...graph.positions.group, kind: 'alternative-form', label: '～乙・丙',
+        candidateReferenceIDs: ['ninjal:2', 'ninjal:3'], targetReferenceIDs: ['ninjal:2'],
+        resolution: 'reciprocal-category' };
+    graph.positions[key] = link;
+    graph.rules.a.outgoing.push(key);
+    graph.rules.b.incoming.push(key);
+    const lookup = () => lookupRelationshipGraph(graph, 'a', 'alternative-form');
+    expect(lookup().outgoing.neighbors.b.positions).toEqual([key]);
+    expect(indexReferenceGraph(graph)('ninjal:3', 'alternative-form').incoming).toEqual([]);
+    for (const change of [{ label: '〜乙' }, { targetReferenceIDs: ['ninjal:3'] },
+        { candidateReferenceIDs: ['ninjal:2'] }, { position: 1 }]) {
+        graph.positions[key] = { ...link, ...change };
+        expect(lookup).toThrow(/alternative form/);
+    }
+    graph.positions[key] = link;
+    b.alternativeForm = '';
+    expect(lookup).toThrow(/alternative form/);
+    link.resolution = 'ambiguous';
+    link.targetReferenceIDs = [];
+    expect(lookup().outgoing.withoutNeighbor).toEqual([key]);
+});
+
 it('indexes unbound references, repeated positions and self-links without promoting candidates', () => {
     const graph = fixture();
     const query = indexReferenceGraph(graph);
