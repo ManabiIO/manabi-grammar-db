@@ -10,7 +10,8 @@ import xml.etree.ElementTree as ET
 
 from build_jgram_history import JGRAM_PAGE, build_history, damaged, gloss_evidence
 from build_ninjal_catalog import ARCHIVE, build_catalog
-from build_source_catalog import write_catalog
+from build_source_catalog import build_source_catalog, write_catalog
+import jgram_glosses
 from wiktionary_relationships import reviewed_graph
 from content import ROOT, load_registry, public_catalog
 
@@ -106,7 +107,7 @@ def alternative_forms(entries):
 
 
 def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None, wiktionary=None, usage=None,
-                include_alternative_forms=False):
+                include_alternative_forms=False, glosses=None):
     """Keep each publisher position once, including repeated and unresolved links."""
     jgram = next(s for s in registry["sources"] if s["id"] == "takoboto")
     sources = {
@@ -152,6 +153,9 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
         for ref in [origin, *targets, *evidence.get("candidateReferenceIDs", [])]:
             if source == "jgram-wayback" and ref in targets and ref in by_ref:
                 continue
+            if (kind == "gloss-mention" and ref in targets
+                    and references.get(ref, {}).get("sourceID") == "ninjal"):
+                continue
             if references.get(ref, {}).get("sourceID") != source:
                 raise ValueError(f"Invalid graph endpoint: {ref}")
         positions[key] = {
@@ -166,6 +170,14 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
 
     for link in links:
         add("takoboto", link["originReferenceID"], "related", link["position"], [link["targetReferenceID"]])
+    if glosses is not None:
+        sources["takoboto"]["modifications"] += jgram_glosses.NOTICE
+        for origin, citation, mentions in glosses:
+            references[origin]["glossCitation"] = citation
+            for i, (start, label, target) in enumerate(mentions):
+                if target == origin or not references.get(target, {}).get("bindings"):
+                    raise ValueError(f"Unbound JGram gloss destination: {target}")
+                add("takoboto", origin, "gloss-mention", i, [target], label=label, mentionStart=start)
     for entry in ninjal["entries"]:
         for link in entry["relationships"]:
             target = link["targetReferenceID"]
@@ -318,7 +330,10 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
 
 
 def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False,
-                wiktionary_cache=None, include_usage_links=False, include_alternative_forms=False):
+                wiktionary_cache=None, include_usage_links=False, include_alternative_forms=False,
+                include_gloss_mentions=False):
+    if include_gloss_mentions and jgram_archive is None:
+        raise ValueError("--include-gloss-mentions requires --jgram-archive")
     if include_annotations and jgram_archive is None:
         raise ValueError("--include-annotations requires --jgram-archive")
     if include_comment_links and jgram_archive is None:
@@ -330,9 +345,13 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
         history = build_history(jgram_archive, root, include_comment_links=include_comment_links)
     annotations = annotation_reviews(root, history) if include_annotations else None
     wiki = reviewed_graph(registry, wiktionary_cache, root) if wiktionary_cache is not None else None
+    glosses = None
+    if include_gloss_mentions:
+        review = jgram_glosses.load_review(root, registry)
+        glosses = jgram_glosses.glosses(build_source_catalog(jgram_archive, root), review)
     return index_graph(rows, links, registry, build_catalog(archive, root), history, annotations=annotations,
                        wiktionary=wiki, usage=usage_reviews(root) if include_usage_links else None,
-                       include_alternative_forms=include_alternative_forms)
+                       include_alternative_forms=include_alternative_forms, glosses=glosses)
 
 
 def main():
@@ -341,6 +360,8 @@ def main():
     parser.add_argument("--wiktionary-cache", type=Path,
                         help="include reviewed synonym and antonym lists from the offline English Wiktionary cache")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
+    parser.add_argument("--include-gloss-mentions", action="store_true",
+                        help="include credited JGram Japanese glosses and reviewed links to source senses")
     parser.add_argument("--include-alternative-forms", action="store_true",
                         help="index alternative forms declared in the NINJAL XML, with sense candidates")
     parser.add_argument("--include-usage-links", action="store_true",
@@ -355,7 +376,8 @@ def main():
         graph = build_graph(args.archive, jgram_archive=args.jgram_archive,
                             include_comment_links=args.include_comment_links, include_annotations=args.include_annotations,
                             wiktionary_cache=args.wiktionary_cache, include_usage_links=args.include_usage_links,
-                            include_alternative_forms=args.include_alternative_forms)
+                            include_alternative_forms=args.include_alternative_forms,
+                            include_gloss_mentions=args.include_gloss_mentions)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))

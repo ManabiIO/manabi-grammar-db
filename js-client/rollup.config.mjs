@@ -13,9 +13,10 @@ export default {
   external: ['./sqlite3-node.mjs', './sqlite3.mjs', 'node:fs/promises'],
   plugins: [
     {
-      name: 'ninjal-comparison-ids',
+      name: 'reviewed-relationship-ids',
       transform(code, id) {
-        if (id !== fileURLToPath(new URL('../references/ninjal-comparisons.json', import.meta.url))) return null;
+        const reviews = ['ninjal-comparisons.json', 'jgram-gloss-mentions.json'];
+        if (!reviews.some(name => id === fileURLToPath(new URL('../references/' + name, import.meta.url)))) return null;
         return { code: 'export default ' + JSON.stringify(JSON.parse(code)), map: null };
       }
     },

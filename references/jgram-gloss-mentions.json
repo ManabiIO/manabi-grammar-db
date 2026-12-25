@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "sourceID": "takoboto",
+  "archiveSHA256": "9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190",
+  "reviewedAt": "2026-12-25",
+  "notes": {
+    "takoboto:264": {
+      "notePosition": 0,
+      "sha256": "457ca165c1a11e75f32ac35f1c1c43f21cfae03cfea760b042cd4df499b58ed2",
+      "mentions": [
+        {
+          "start": 4,
+          "length": 3,
+          "target": "takoboto:856"
+        }
+      ]
+    },
+    "takoboto:366": {
+      "notePosition": 0,
+      "sha256": "4d1f681b312814bfce09b67a790c854a69452c17dc8f8ba915637b8bb59b24f6",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 7,
+          "target": "ninjal:dfca2b3d7ea93faf.1"
+        }
+      ]
+    },
+    "takoboto:414": {
+      "notePosition": 0,
+      "sha256": "ef774ee6939c665d9d3fe53dd4705014f0e7b1b14ed7086edec6c86adeda46ba",
+      "mentions": [
+        {
+          "start": 1,
+          "length": 4,
+          "target": "takoboto:1305"
+        }
+      ]
+    },
+    "takoboto:645": {
+      "notePosition": 0,
+      "sha256": "3f65e538140659faec94984cc7fa98cac31fb232321f1ae4d026977e31a4822c",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 4,
+          "target": "ninjal:27040cbb6f10a4e9.3"
+        },
+        {
+          "start": 6,
+          "length": 4,
+          "target": "ninjal:5f94ed5e94eec5cd.1"
+        },
+        {
+          "start": 12,
+          "length": 4,
+          "target": "ninjal:ebff3f84abfb3d38.1"
+        }
+      ]
+    },
+    "takoboto:823": {
+      "notePosition": 0,
+      "sha256": "b048bd92c4d5e0f0c74b4655d3020ae19a70476a55383a7d18f1ff66e9fa990f",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 5,
+          "target": "takoboto:1776"
+        },
+        {
+          "start": 7,
+          "length": 8,
+          "target": "takoboto:1709"
+        }
+      ]
+    },
+    "takoboto:972": {
+      "notePosition": 0,
+      "sha256": "ed9b80c2e2e0935c478a2069d73227694b6daf665a20e8f0aa920c0fd91c0209",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 4,
+          "target": "ninjal:27040cbb6f10a4e9.3"
+        },
+        {
+          "start": 6,
+          "length": 4,
+          "target": "ninjal:5f94ed5e94eec5cd.1"
+        },
+        {
+          "start": 12,
+          "length": 4,
+          "target": "ninjal:2e0d485f683c9998.1"
+        }
+      ]
+    },
+    "takoboto:1110": {
+      "notePosition": 0,
+      "sha256": "2ff23d343494895b3d9e74a5abdb441e8a132b1ba05fa75488a38deb3dac555b",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 7,
+          "target": "takoboto:113"
+        }
+      ]
+    },
+    "takoboto:1214": {
+      "notePosition": 0,
+      "sha256": "6376177df40c67a4296d3f4c257246ed2d1f0692387b5763302e622e2fecb3a2",
+      "mentions": [
+        {
+          "start": 8,
+          "length": 4,
+          "target": "takoboto:1541"
+        }
+      ]
+    },
+    "takoboto:1235": {
+      "notePosition": 0,
+      "sha256": "70d7d0b08c38afb88bb4574c1e3c001e088ce73172dd9f658d5e66a8f33ca87f",
+      "mentions": [
+        {
+          "start": 4,
+          "length": 2,
+          "target": "ninjal:ddfdad4e5e676d2b.1"
+        },
+        {
+          "start": 10,
+          "length": 2,
+          "target": "ninjal:e1b2f9e74b07b9cd.1"
+        }
+      ]
+    },
+    "takoboto:1241": {
+      "notePosition": 0,
+      "sha256": "22737b993b9cabb967dc84b2f549cabd431708f053a721a284a9eeb75a95ecc8",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 2,
+          "target": "ninjal:350f76fcd838541c.2"
+        }
+      ]
+    },
+    "takoboto:1265": {
+      "notePosition": 0,
+      "sha256": "43ced9551cf5401aad627c4ec65e7152d58d31be1064e6661cb40e6c8c7d3235",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 4,
+          "target": "takoboto:917"
+        }
+      ]
+    },
+    "takoboto:1274": {
+      "notePosition": 0,
+      "sha256": "092fc51eb81f3d5bb741b8fb751d5be47ce885aec8c74b0434d6c49e2845e117",
+      "mentions": [
+        {
+          "start": 8,
+          "length": 3,
+          "target": "ninjal:426871d3bb2b102c.1"
+        }
+      ]
+    },
+    "takoboto:1279": {
+      "notePosition": 0,
+      "sha256": "1e8b62d21b25e7f715544f01834bf97b6f4cb2b8c3d95d10f0be7883faf26ebb",
+      "mentions": [
+        {
+          "start": 1,
+          "length": 2,
+          "target": "takoboto:1621"
+        }
+      ]
+    },
+    "takoboto:1319": {
+      "notePosition": 0,
+      "sha256": "94ef91ce554dff4a0c4b317dd971450d8f57aaa49df02cfec6abd13f2aaffedf",
+      "mentions": [
+        {
+          "start": 3,
+          "length": 3,
+          "target": "takoboto:1619"
+        },
+        {
+          "start": 12,
+          "length": 2,
+          "target": "takoboto:1621"
+        }
+      ]
+    },
+    "takoboto:1339": {
+      "notePosition": 0,
+      "sha256": "bee2abeae6325a86fbdccf495638941e975c2f7d184905ec155804af4bac6337",
+      "mentions": [
+        {
+          "start": 11,
+          "length": 5,
+          "target": "takoboto:1261"
+        }
+      ]
+    },
+    "takoboto:1347": {
+      "notePosition": 0,
+      "sha256": "59c61ffe196358d29288aa806e5cb46ca3593d16726ad15bde0da1a39b0ddd94",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 2,
+          "target": "takoboto:1272"
+        }
+      ]
+    },
+    "takoboto:1360": {
+      "notePosition": 0,
+      "sha256": "666239f2e61450cab4e9bed112301e286e661c1c15c3c82a505fded6c5b65604",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 4,
+          "target": "ninjal:27040cbb6f10a4e9.3"
+        },
+        {
+          "start": 6,
+          "length": 4,
+          "target": "ninjal:2e0d485f683c9998.1"
+        },
+        {
+          "start": 12,
+          "length": 4,
+          "target": "ninjal:ebff3f84abfb3d38.1"
+        }
+      ]
+    },
+    "takoboto:1488": {
+      "notePosition": 0,
+      "sha256": "82706d811effdd65ecadf5533429cb2901e295e4926b62c0b3b63ff19dec384d",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 3,
+          "target": "takoboto:1493"
+        }
+      ]
+    },
+    "takoboto:1507": {
+      "notePosition": 0,
+      "sha256": "6eb043943c343a48ae121dc350d9912f227b44c95169880bc3adfdd7bf4ae849",
+      "mentions": [
+        {
+          "start": 1,
+          "length": 2,
+          "target": "takoboto:1304"
+        }
+      ]
+    },
+    "takoboto:1524": {
+      "notePosition": 0,
+      "sha256": "8df3a7880441062a7ad7c5014a9a4bf67e58bc558f2b8409158fe6f8a6b69270",
+      "mentions": [
+        {
+          "start": 1,
+          "length": 2,
+          "target": "takoboto:1593"
+        }
+      ]
+    },
+    "takoboto:1528": {
+      "notePosition": 0,
+      "sha256": "7fc93f54934a823ba222d614adffdc3022f22d4e3fafe3e7fa21f15f3a64525b",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 2,
+          "target": "ninjal:ddfdad4e5e676d2b.1"
+        }
+      ]
+    },
+    "takoboto:1584": {
+      "notePosition": 0,
+      "sha256": "6a21868c393ccb7f144c8f66f59f87d6da6d4f7a2ce582ffddf305ccde667567",
+      "mentions": [
+        {
+          "start": 11,
+          "length": 4,
+          "target": "takoboto:1305"
+        }
+      ]
+    },
+    "takoboto:1604": {
+      "notePosition": 0,
+      "sha256": "fccb3351532bab5f57e2ec50da3760dcc5e493b18808cec64b8d31f053ca4282",
+      "mentions": [
+        {
+          "start": 4,
+          "length": 3,
+          "target": "takoboto:1619"
+        }
+      ]
+    },
+    "takoboto:1611": {
+      "notePosition": 0,
+      "sha256": "4b4997d20819a3cbfc61b4560ad29fb9c9b08679bbc9ef1b4a43e0c14c16bb8e",
+      "mentions": [
+        {
+          "start": 32,
+          "length": 3,
+          "target": "takoboto:363"
+        }
+      ]
+    },
+    "takoboto:1636": {
+      "notePosition": 0,
+      "sha256": "e4b454d1245e6e9e0e4acaa0eaa8ba7a0bc1230c74596858a7812a0c84246404",
+      "mentions": [
+        {
+          "start": 19,
+          "length": 3,
+          "target": "takoboto:727"
+        }
+      ]
+    },
+    "takoboto:1637": {
+      "notePosition": 0,
+      "sha256": "ba6eb427dafd3c2528867009aed81773bfea10248b45f62af89a15b5b8ca679d",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 4,
+          "target": "takoboto:1711"
+        }
+      ]
+    },
+    "takoboto:1640": {
+      "notePosition": 0,
+      "sha256": "ce80f70e9b90cfc6195ac20f2eb86389da1b0e0535badaa052cab3c1f67dd487",
+      "mentions": [
+        {
+          "start": 3,
+          "length": 6,
+          "target": "takoboto:977"
+        }
+      ]
+    },
+    "takoboto:1662": {
+      "notePosition": 0,
+      "sha256": "65ae8f839317aa85459073f7f3f0805b87516eccf2b519aab4bcb543e074d4d0",
+      "mentions": [
+        {
+          "start": 4,
+          "length": 3,
+          "target": "takoboto:1301"
+        }
+      ]
+    },
+    "takoboto:1668": {
+      "notePosition": 0,
+      "sha256": "d6714200dabfc1e8d15af10ff352a350a2963d7ecb9b89788396f62496f97532",
+      "mentions": [
+        {
+          "start": 2,
+          "length": 6,
+          "target": "ninjal:dfca2b3d7ea93faf.1"
+        }
+      ]
+    },
+    "takoboto:1673": {
+      "notePosition": 0,
+      "sha256": "af79a30b5923f06f0e93c1c316ac5ae8901854408c14fa57013955c90b262c64",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 6,
+          "target": "ninjal:dfca2b3d7ea93faf.1"
+        }
+      ]
+    },
+    "takoboto:1693": {
+      "notePosition": 0,
+      "sha256": "eda937d9ad5b7abc69e32fb22bb14dd23f66e4b17c5df56a6547b1e23a44d823",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 4,
+          "target": "ninjal:ffb32e0c8da5243b.1"
+        }
+      ]
+    },
+    "takoboto:1745": {
+      "notePosition": 0,
+      "sha256": "2406d53bbb7d0b80bb436338988dfd8e76ce99fa6ffbf55ab3b9d3398df4b11f",
+      "mentions": [
+        {
+          "start": 9,
+          "length": 2,
+          "target": "ninjal:ddfdad4e5e676d2b.1"
+        }
+      ]
+    },
+    "takoboto:1754": {
+      "notePosition": 0,
+      "sha256": "42e4b296579e6452c722fff4ea82be6701dd170034fe1e405e814b0ccd7a9280",
+      "mentions": [
+        {
+          "start": 1,
+          "length": 6,
+          "target": "ninjal:11c7ef226609851f.1"
+        },
+        {
+          "start": 16,
+          "length": 2,
+          "target": "takoboto:552"
+        }
+      ]
+    },
+    "takoboto:1766": {
+      "notePosition": 0,
+      "sha256": "beb8ba02d27feb2c3408b992566ab9ba5715a87e94dac754c83a072b2e918789",
+      "mentions": [
+        {
+          "start": 8,
+          "length": 6,
+          "target": "ninjal:fe645a9f3183187e.1"
+        },
+        {
+          "start": 23,
+          "length": 6,
+          "target": "takoboto:1661"
+        }
+      ]
+    },
+    "takoboto:1783": {
+      "notePosition": 0,
+      "sha256": "7579e7530ff60241e50d40eaa9aa8840efae6b339b1e91c985e200e81dbc5580",
+      "mentions": [
+        {
+          "start": 0,
+          "length": 3,
+          "target": "takoboto:1493"
+        }
+      ]
+    },
+    "takoboto:1791": {
+      "notePosition": 0,
+      "sha256": "84dfcfd5666be64fbfceaab3e8895e62d5bc1224b9c8cbf697cd91d7e6392c0a",
+      "mentions": [
+        {
+          "start": 4,
+          "length": 2,
+          "target": "takoboto:249"
+        }
+      ]
+    }
+  }
+}

@@ -189,7 +189,7 @@ def main():
     mode.add_argument("--reference", help="source reference ID, including an unbound sense or capture")
     mode.add_argument("--groups", metavar="RULE_ID", help="find source lists citing this and other lessons")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
-    parser.add_argument("--kind", choices=["related", "similar", "contrasting", "archived-related", "note-link", "comment-link",
+    parser.add_argument("--kind", choices=["related", "gloss-mention", "similar", "contrasting", "archived-related", "note-link", "comment-link",
                                            "synonym", "antonym", "usage-link", "alternative-form"])
     args = parser.parse_args()
     try:

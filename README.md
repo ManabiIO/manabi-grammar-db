@@ -252,6 +252,17 @@ mise exec -- python scripts/query_relationship_graph.py /path/to/usage.json gram
 
 For example, the information-source entries によると and によれば cite hearsay そうだ. The source’s usage field for that sense of そうだ names both forms in turn. The appearance sense stays separate. The builder checks the selected field’s digest, extracts the cited list at the zero-based `quotePosition` and preserves the terms in order. Each `usage-link` points from a passage to a form it mentions. Read the complete `usageCitation.text` on the origin reference for the stated conditions. Show it as plain text with the NINJAL credit, license, DOI and modification notice. Keep these citations separate from the publisher’s formal similarity and contrast lists.
 
+#### Japanese meaning notes from JGram
+
+Use `--include-gloss-mentions` with `--jgram-archive` to include 47 mentions in 36 credited meaning notes. Manabi selected the spans and linked them to JGram entries or NINJAL senses. A mention alone does not imply equivalence or a relationship declared by the publisher. The [review file](references/jgram-gloss-mentions.json) records offsets and hashes. The builder retrieves the text and entry credits from the pinned release.
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --jgram-archive /path/to/grammar.sqlite --include-gloss-mentions --output /path/to/mentions.json
+mise exec -- python scripts/query_relationship_graph.py /path/to/mentions.json grammar.ja.source.takoboto.1274 --kind gloss-mention
+```
+
+Read `glossCitation` on the origin reference. Display the complete note as plain text with `entryCredits`, the entry’s `sourceURL`, JGram via Takoboto attribution, CC BY-SA 2.0 license and modification notice. Each position’s `mentionStart` counts Unicode code points from zero in the original note. Its `label` preserves the exact span. Keep the separate NINJAL credit and CC BY 4.0 license for NINJAL destinations.
+
 #### Historical JGram comparisons
 
 To include the archived JGram material, supply the same pinned SQLite archive as the historical catalog. For example, this lookup shows the links from contributor notes on なら to 条件形, 〜と and たら.
@@ -291,7 +302,7 @@ node js-client/scripts/verify-catalogs.mjs /path/to/grammar-sources.json /path/t
 
 Append `--lessons /path/to/lesson-sources.json` at the end to compare each portable entry and source header with the individual catalogs through the packaged client.
 
-Append a relationship graph JSON path as a seventh argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence, declared destinations and individual note and discussion links. Use the same `--include-comment-links` setting for both builders. The check also verifies every incoming reference returned by the history client, including repeated mentions. If annotations are present it checks the selection, dates and exact wording against the historical catalog.
+Append a relationship graph JSON path as a seventh argument to check the packaged graph lookup for every lesson. The verifier reconstructs the incoming and outgoing indexes and checks NINJAL comparison targets and candidate lists against the catalog. For a graph with history it compares the archive credits, capture URLs, rename evidence, declared destinations and individual note and discussion links. Use the same `--include-comment-links` setting for both builders. The check also verifies every incoming reference returned by the history client, including repeated mentions. If annotations are present it checks the selection, dates and exact wording against the historical catalog. For gloss mentions it verifies every note, entry credit, hash, span and destination against the current catalog and review file.
 
 This offline check resolves every versioned binding through the client and compares the results with the packaged registry. It compares credits, licenses, modification notices and revision metadata, checks each variant for a guide outside Takoboto and rejects dangling NINJAL comparison targets. The report counts direct historical captures and shows distinct rules, cited references and placements per source. `multiSourceRules` counts variants with at least two distinct catalog sources. Multiple definitions from one publisher count as one source. It does not test live HTTP availability.
 

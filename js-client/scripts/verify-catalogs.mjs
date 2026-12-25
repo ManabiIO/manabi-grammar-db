@@ -255,6 +255,36 @@ if (graph !== undefined) {
         }, key);
     }
     let expectedPositions = counts.comparisons + jgram.relatedEntries.length + usageLinks.length + alternatives.length;
+    const glossLinks = Object.values(graph.positions).filter(p => p.kind === 'gloss-mention');
+    const glossIDs = Object.keys(graph.references).filter(id => graph.references[id].glossCitation);
+    if (glossLinks.length || glossIDs.length) {
+        const review = read(new URL('../../references/jgram-gloss-mentions.json', import.meta.url));
+        assert.equal(review.archiveSHA256, jgram.source.release.assets['grammar.sqlite']);
+        assert.deepEqual(glossIDs.sort(), Object.keys(review.notes).sort());
+        assert.ok(graph.sources.takoboto.modifications.includes('Japanese meaning notes'));
+        let total = 0;
+        for (const id of glossIDs) {
+            const { notePosition, sha256, mentions } = review.notes[id];
+            const entry = jgram.entries.find(e => e.referenceID === id);
+            const note = entry.meaningNotes.find(n => n.position === notePosition);
+            assert.equal(createHash('sha256').update(note.text).digest('hex'), sha256, id);
+            assert.deepEqual(graph.references[id].glossCitation, {
+                ...note, entryCredits: entry.credits, reviewedAt: review.reviewedAt, sha256,
+            }, id);
+            for (const [position, { start, length, target }] of mentions.entries()) {
+                const key = [id, 'gloss-mention', position].join('/');
+                assert.deepEqual(graph.positions[key], {
+                    sourceID: 'takoboto', originReferenceID: id, kind: 'gloss-mention', position,
+                    targetReferenceIDs: [target], mentionStart: start,
+                    label: Array.from(note.text).slice(start, start + length).join(''),
+                }, key);
+                total++;
+            }
+        }
+        assert.equal(total, glossLinks.length);
+        counts.glossMentions = total;
+        expectedPositions += total;
+    }
     if (graph.sources.wiktionary) {
         const source = graph.sources.wiktionary;
         for (const field of ['id', 'licenseID', 'licenseURL', 'attribution']) {

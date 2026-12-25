@@ -10,6 +10,7 @@ import re
 import sys
 from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 
+import jgram_glosses
 from audit_coverage import _guide_page_key
 from content import (
     ROOT,
@@ -465,6 +466,7 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
 
     for name, expected_sha, require_date in (
         ("jgram-relationships.json", takoboto_sha, False),
+        ("jgram-gloss-mentions.json", takoboto_sha, True),
         ("jgram-annotations.json", takoboto_sha, True),
         ("jgram-renames.json", takoboto_sha, True),
         ("ninjal-comparisons.json", ninjal_sha, True),
@@ -472,6 +474,8 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
     ):
         ledger = load_ledger(name)
         if ledger is None:
+            if root == ROOT and name == "jgram-gloss-mentions.json":
+                errors.append(f"references/{name}: missing pinned review")
             continue
         if not isinstance(ledger, dict):
             errors.append(f"references/{name}: must be a JSON object")
@@ -481,6 +485,12 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
         if require_date and not ISO_DATE_RE.fullmatch(str(ledger.get("reviewedAt", ""))):
             errors.append(f"references/{name}: missing ISO reviewedAt date")
         checked[name] = True
+
+    if "jgram-gloss-mentions.json" in checked:
+        try:
+            jgram_glosses.load_review(root, registry)
+        except ValueError as error:
+            errors.append(f"references/jgram-gloss-mentions.json: {error}")
 
     annot = load_ledger("jgram-annotations.json")
     if isinstance(annot, dict):

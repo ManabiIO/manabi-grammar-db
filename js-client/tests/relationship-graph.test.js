@@ -1,6 +1,8 @@
 import { it, expect } from 'vitest';
 import { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
+import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
+
 function fixture() {
     const source = {
         id: 'ninjal', licenseID: 'CC-BY-4.0', licenseURL: 'https://creativecommons.org/licenses/by/4.0/',
@@ -111,6 +113,39 @@ it('checks NINJAL alternative forms against their field, candidates, category an
     link.resolution = 'ambiguous';
     link.targetReferenceIDs = [];
     expect(lookup().outgoing.withoutNeighbor).toEqual([key]);
+});
+
+it('keeps reviewed JGram gloss mentions separate from formal links and rejects changed destinations', () => {
+    const g = fixture();
+    const origin = 'takoboto:1274';
+    const pin = glossReview.notes[origin];
+    const [{ start, target, length }] = pin.mentions;
+    const key = origin + '/gloss-mention/0';
+    const note = { language: 'ja', entryCredits: 'test', position: 0, sha256: pin.sha256,
+        reviewedAt: glossReview.reviewedAt, text: '𠮷'.repeat(start) + '乙'.repeat(length) };
+    g.sources.takoboto = { ...g.sources.ninjal, id: 'takoboto', licenseID: 'CC-BY-SA-2.0',
+        licenseURL: 'https://creativecommons.org/licenses/by-sa/2.0/',
+        release: { assets: { 'grammar.sqlite': glossReview.archiveSHA256 } } };
+    g.references[origin] = { sourceID: 'takoboto', sourceURL: 'https://takoboto.jp/bunpo/1274/',
+        bindings: [{ ruleID: 'a', ruleVersion: 1 }], glossCitation: note };
+    g.references[target] = { sourceID: 'ninjal', bindings: [{ ruleID: 'b', ruleVersion: 1 }] };
+    g.rules.a.referenceIDs.push(origin);
+    g.rules.b.referenceIDs.push(target);
+    g.rules.a.outgoing.push(key);
+    g.rules.b.incoming.push(key);
+    const link = { sourceID: 'takoboto', kind: 'gloss-mention', originReferenceID: origin, position: 0,
+        mentionStart: start, label: '乙'.repeat(length), targetReferenceIDs: [target] };
+    g.positions[key] = link;
+    const lookup = () => lookupRelationshipGraph(g, 'b', 'gloss-mention');
+    expect(lookup().incoming.neighbors.a.positions).toEqual([key]);
+    expect(lookup().sources).toEqual(g.sources);
+    for (const change of [{ mentionStart: start + 1 }, { label: '丙' }, { targetReferenceIDs: ['ninjal:2'] }]) {
+        g.positions[key] = { ...link, ...change };
+        expect(lookup).toThrow(/gloss mention/);
+    }
+    g.positions[key] = link;
+    note.entryCredits = '';
+    expect(lookup).toThrow(/gloss mention/);
 });
 
 it('indexes unbound references, repeated positions and self-links without promoting candidates', () => {

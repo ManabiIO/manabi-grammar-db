@@ -1,8 +1,10 @@
 // Query a trusted, separately built relationship graph without opening SQLite.
 // Keep the result shape and ordering in sync with query_relationship_graph.py.
+import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
+
 const kinds = new Map([
     ['synonym', 'wiktionary'], ['antonym', 'wiktionary'],
-    ['related', 'takoboto'],
+    ['related', 'takoboto'], ['gloss-mention', 'takoboto'],
     ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'], ['alternative-form', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
 ]);
@@ -87,6 +89,26 @@ function checkWikiPosition(key, link, targets) {
     }
 }
 
+function checkGloss(key, link, origin, targets, source) {
+    const note = origin.glossCitation;
+    const pin = glossReview.notes[link.originReferenceID];
+    const span = pin?.mentions[link.position];
+    if (!pin || !span || !Number.isSafeInteger(link.position) || link.position < 0 ||
+        source.release?.assets?.['grammar.sqlite'] !== glossReview.archiveSHA256 ||
+        key !== [link.originReferenceID, link.kind, link.position].join('/') ||
+        note?.language !== 'ja' || note.position !== pin.notePosition || note.sha256 !== pin.sha256 ||
+        origin.sourceURL !== 'https://takoboto.jp/bunpo/' + link.originReferenceID.slice(9) + '/' ||
+        note.reviewedAt !== glossReview.reviewedAt || typeof note.entryCredits !== 'string' ||
+        !note.entryCredits.trim() || /[<\x00-\x1f\x7f\ufffd]/.test(note.entryCredits) ||
+        typeof note.text !== 'string' || /[<\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/.test(note.text) ||
+        span.start !== link.mentionStart || typeof link.label !== 'string' || !link.label.trim() ||
+        Array.from(note.text).slice(span.start, span.start + span.length).join('') !== link.label ||
+        Array.from(link.label).length !== span.length || targets.length !== 1 ||
+        link.targetReferenceIDs[0] !== span.target || !targets[0].bindings.length) {
+        throw new Error('Invalid JGram gloss mention: ' + key);
+    }
+}
+
 function checkUsage(key, link, origin, targets) {
     const citation = origin.usageCitation;
     const quote = citation && Array.from(citation.text.matchAll(/「([^「」]+)」/g))[citation.quotePosition];
@@ -160,9 +182,11 @@ function graphView(graph, kind) {
         if (!kinds.has(link.kind) || kinds.get(link.kind) !== link.sourceID || origin.sourceID !== link.sourceID ||
             candidates.some(r => r.sourceID !== link.sourceID) ||
             targets.some(r => r.sourceID !== link.sourceID &&
-                !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto'))) {
+                !(link.sourceID === 'jgram-wayback' && r.sourceID === 'takoboto') &&
+                !(link.kind === 'gloss-mention' && r.sourceID === 'ninjal'))) {
             throw new Error('Invalid relationship position: ' + key);
         }
+        if (link.kind === 'gloss-mention') checkGloss(key, link, origin, targets, graph.sources.takoboto);
         if (link.kind === 'alternative-form') checkAlternative(key, link, origin, targets, candidates);
         if (link.kind === 'usage-link') checkUsage(key, link, origin, targets);
         if (link.sourceID === 'wiktionary') checkWikiPosition(key, link, targets);

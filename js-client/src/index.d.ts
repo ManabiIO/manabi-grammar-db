@@ -384,7 +384,7 @@ export class ManabiJmdictLexiconClient {
 export default ManabiGrammarDbClient;
 
 export type GraphKind =
-    | 'related' | 'archived-related' | 'comment-link' | 'note-link'
+    | 'related' | 'gloss-mention' | 'archived-related' | 'comment-link' | 'note-link'
     | 'synonym' | 'antonym' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
 
 export interface CreditedSource {
@@ -406,6 +406,14 @@ export interface GraphReference {
     category?: string;
     bindings: LessonIdentity[];
     alternativeForm?: string;
+    glossCitation?: {
+        text: string;
+        language: 'ja';
+        position: number;
+        entryCredits: string;
+        sha256: string;
+        reviewedAt: string;
+    };
     usageCitation?: {
         text: string;
         field: 'usage' | 'usageNotes';
@@ -422,6 +430,7 @@ export interface GraphPosition {
     kind: GraphKind;
     position: number;
     targetReferenceIDs: string[];
+    mentionStart?: number;
     candidateReferenceIDs?: string[];
     resolution?: string;
     label?: string;

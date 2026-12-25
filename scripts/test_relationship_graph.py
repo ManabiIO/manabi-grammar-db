@@ -1,6 +1,8 @@
 import hashlib
 import unittest
 
+import jgram_glosses
+from content import ROOT, load_registry
 from build_relationship_graph import build_graph, index_graph
 from query_relationship_graph import index_citation_groups, index_references, lookup, summarize
 
@@ -10,7 +12,7 @@ class RelationshipGraphTests(unittest.TestCase):
         self.rows = [("ja", "甲", n, {"ruleID": key, "ruleVersion": n})
                      for n, key in enumerate(("a", "b", "c"), 1)]
         self.registry = {
-            "sources": [{"id": "takoboto", "licenseID": "CC-BY-SA-2.0"}],
+            "sources": [{"id": "takoboto", "licenseID": "CC-BY-SA-2.0", "modifications": "test"}],
             "references": [{"sourceID": "takoboto", "id": f"takoboto:{n}", "title": "甲", "sourceURL": str(n)}
                            for n in (1, 2)],
             "bindings": [{"ruleID": key, "ruleVersion": n, "references": [f"takoboto:{n}"]}
@@ -63,6 +65,50 @@ class RelationshipGraphTests(unittest.TestCase):
     def graph(self, history=None, **options):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0", "modifications": "test"}, "entries": self.entries}
         return index_graph(self.rows, self.links, self.registry, catalog, history, **options)
+
+    def test_gloss_review_pins_the_intended_senses(self):
+        review = jgram_glosses.load_review(ROOT, load_registry(ROOT / "references/registry.json"))
+        notes = review["notes"]
+        self.assertEqual(notes["takoboto:1274"]["mentions"][0]["target"], "ninjal:426871d3bb2b102c.1")
+        self.assertEqual(notes["takoboto:1754"]["mentions"][0]["target"], "ninjal:11c7ef226609851f.1")
+        self.assertEqual(notes["takoboto:1524"]["mentions"][0]["target"], "takoboto:1593")
+
+    def test_gloss_mentions_are_opt_in_and_keep_the_credited_note_in_both_directions(self):
+        with self.assertRaisesRegex(ValueError, "requires --jgram-archive"):
+            build_graph(None, include_gloss_mentions=True)
+        origin = "takoboto:1"
+        note = {"position": 2, "language": "ja", "text": "𠮷乙丙"}
+        entry = {"referenceID": origin, "credits": "author", "meaningNotes": [note]}
+        pin = {"notePosition": 2, "sha256": hashlib.sha256(note["text"].encode()).hexdigest(),
+               "mentions": [{"start": 1, "length": 1, "target": "B"},
+                            {"start": 2, "length": 1, "target": "takoboto:2"}]}
+        review = {"reviewedAt": "2026-12-25", "notes": {origin: pin}}
+
+        def graph():
+            return self.graph(glosses=jgram_glosses.glosses({"entries": [entry]}, review))
+
+        self.assertNotIn("glossCitation", self.graph()["references"][origin])
+        result = graph()
+        keys = [f"{origin}/gloss-mention/{i}" for i in range(2)]
+        incoming = lookup(result, "b", "gloss-mention")
+        self.assertEqual(incoming["incoming"]["neighbors"]["a"]["positions"], keys)
+        self.assertEqual(lookup(result, "a", "gloss-mention")["outgoing"]["neighbors"]["b"]["positions"], keys)
+        self.assertEqual(index_references(result)("B", "gloss-mention")["incoming"], keys[:1])
+        self.assertEqual(set(incoming["sources"]), {"takoboto", "ninjal"})
+        self.assertIn(jgram_glosses.NOTICE, incoming["sources"]["takoboto"]["modifications"])
+        self.assertEqual(incoming["references"][origin]["glossCitation"],
+                         {**note, "entryCredits": "author", "sha256": pin["sha256"], "reviewedAt": review["reviewedAt"]})
+        self.assertEqual([p["label"] for p in incoming["positions"].values()], ["乙", "丙"])
+        for obj, field, value, message in [
+            (entry, "credits", " ", "entry credit"), (note, "language", "en", "Invalid JGram gloss"),
+            (note, "text", "𠮷乙丁", "Changed JGram gloss"), (pin["mentions"][0], "length", 3, "range"),
+            *((pin["mentions"][0], "target", target, "destination") for target in ("missing", "D", origin)),
+        ]:
+            with self.subTest(field=field, value=value):
+                old, obj[field] = obj[field], value
+                with self.assertRaisesRegex(ValueError, message):
+                    graph()
+                obj[field] = old
 
     def test_reviewed_usage_links_preserve_the_quote_context_and_holds(self):
         text = "「甲」。「～乙・丙、丁」。"
