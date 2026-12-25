@@ -16,6 +16,7 @@ from build_companion_db import (
     merge_source_catalogs_into_lesson_sources,
     normalized_duplicate_key,
     parse_jlpt_level,
+    populate_companion_tables,
 )
 from build_search_index import (
     JMDICT_MATCHER_MAGIC,
@@ -195,6 +196,52 @@ class CompanionDatabaseTests(unittest.TestCase):
                 ).fetchone()
                 self.assertEqual(edge, ("grammar.ja.tai.1", "grammar.ja.tai.2", "related", "たい"))
                 self.assertEqual(counts["lessonSources"], 2)
+
+    def test_combined_graph_keeps_credits_and_unbound_endpoints(self):
+        rows = [("ja", "甲", 1, {"ruleID": "a", "ruleVersion": 2})]
+        lessons = {"schemaVersion": 1, "sources": {"s": {"modifications": "excerpts"}},
+                   "entries": {"s:1": {"sourceID": "s"}},
+                   "lessons": {"a": {"ruleVersion": 2, "references": ["s:1"]}}}
+        graph = {
+            "schemaVersion": 1, "rules": {"a": {"ruleVersion": 2}},
+            "sources": {"s": {"modifications": "comparisons"}},
+            "references": {
+                "s:1": {"sourceID": "s", "bindings": [{"ruleID": "a", "ruleVersion": 2}]},
+                "s:2": {"sourceID": "s", "bindings": [], "sourceURL": "https://example.org/2"},
+            },
+            "positions": {"s:1/related/0": {
+                "sourceID": "s", "originReferenceID": "s:1", "targetReferenceIDs": ["s:2"],
+                "kind": "related", "position": 0,
+            }},
+        }
+        with closing(sqlite3.connect(":memory:")) as db:
+            populate_companion_tables(db, rows=rows, lesson_sources=lessons, graph=graph)
+            edge = db.execute("""
+                SELECT e.positionKey, e.targetRuleID, r.data, s.data, l.data
+                FROM relationship_edges e
+                JOIN relationship_references r ON r.referenceID = e.targetReferenceID
+                JOIN relationship_sources s ON s.sourceID = e.sourceID
+                JOIN lesson_sources l ON l.sourceID = e.sourceID
+            """).fetchone()
+            self.assertEqual(edge[:2], ("s:1/related/0", None))
+            self.assertEqual(json.loads(edge[2]), graph["references"]["s:2"])
+            self.assertEqual(json.loads(edge[3]), graph["sources"]["s"])
+            self.assertEqual(json.loads(edge[4]), lessons["sources"]["s"])
+
+        for obj, field, value, error in (
+            (lessons["lessons"]["a"], "ruleVersion", 1, "stale lesson"),
+            (lessons["lessons"]["a"], "references", ["s:9"], "Unknown lesson reference"),
+            (lessons["entries"]["s:1"], "sourceID", "other", "mismatched source"),
+            (graph["rules"]["a"], "ruleVersion", 1, "stale graph rule"),
+            (graph["references"]["s:1"]["bindings"][0], "ruleVersion", 1, "stale s:1"),
+            (graph["positions"]["s:1/related/0"], "targetReferenceIDs", ["s:9"], "Unknown graph reference"),
+        ):
+            with self.subTest(field=field, error=error), closing(sqlite3.connect(":memory:")) as db:
+                old = obj[field]
+                obj[field] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    populate_companion_tables(db, rows=rows, lesson_sources=lessons, graph=graph)
+                obj[field] = old
 
     def test_validate_jmdict_mappings_detects_unknown_ids_and_counts_combos(self):
         rows = [

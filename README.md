@@ -177,6 +177,8 @@ Look up `rules[ruleID].outgoing` or `rules[ruleID].incoming` and read each key i
 
 For an outgoing position, follow each `targetReferenceIDs` item to `references[id].bindings`. For incoming positions use `originReferenceID`. A binding identifies a lesson and rule version. Multiple senses can lead to the same lesson, including the starting lesson. A sense without a current lesson has empty bindings. An unresolved comparison has no targets even when it has candidates. The incoming index records each position once per lesson and never adds a reverse assertion.
 
+For a private SQLite build with `--graph`, join `relationship_edges.originReferenceID` and `targetReferenceID` to `relationship_references.referenceID`. Its `data` JSON keeps each source record, including archive URLs and references with no current lesson. Multiple rows can share a `positionKey` when a publisher lists several targets or a sense maps to several lessons. Count distinct keys to count source positions. Read the graph’s credits and modification notices from `relationship_sources.data` by `sourceID`. A publisher’s `lesson_sources` notice can cover different material. Keep these optional inputs and the enriched database out of the public distribution.
+
 Look up one lesson in the built graph. Omit `--kind` to include all relationship kinds in that file.
 
 ```sh
@@ -194,7 +196,7 @@ for (const neighbor of Object.values(view.outgoing.neighbors)) {
 }
 ```
 
-To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 402 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
+To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 387 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
 
 ```sh
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json --reference ninjal:3dc308caa55c4c2e.2 --kind similar

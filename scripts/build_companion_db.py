@@ -522,6 +522,52 @@ def merge_source_catalogs_into_lesson_sources(catalogs: list[dict]) -> dict:
     return {"schemaVersion": 1, "sources": sources, "entries": entries, "lessons": lessons}
 
 
+def _check_bindings(rows, lesson_sources, graph):
+    """Check versioned placements before flattening them into the SQLite indexes."""
+    versions = {data["ruleID"]: data.get("ruleVersion", 1) for *_, data in rows}
+
+    def check_version(rule_id, version, context):
+        if rule_id not in versions or type(version) is not int or version != versions[rule_id]:
+            raise ValueError(f"Unknown or stale {context} binding: {rule_id} version {version}")
+
+    if lesson_sources is not None:
+        entries = lesson_sources.get("entries") or {}
+        sources = lesson_sources.get("sources") or {}
+        for ref_id, entry in entries.items():
+            source = entry.get("sourceID") or ref_id.partition(":")[0]
+            if source not in sources or ref_id.partition(":")[0] != source:
+                raise ValueError(f"Missing or mismatched source for lesson reference: {ref_id}")
+        for rule_id, lesson in (lesson_sources.get("lessons") or {}).items():
+            check_version(rule_id, lesson.get("ruleVersion"), "lesson")
+            for ref_id in lesson.get("references") or ():
+                if ref_id not in entries:
+                    raise ValueError(f"Unknown lesson reference for {rule_id}: {ref_id}")
+
+    if graph is None:
+        return
+    # Legacy reference-details imports can point outside their partial catalog.
+    combined = "schemaVersion" in graph
+    if combined:
+        if graph["schemaVersion"] != 1 or (graph.get("rules") or {}).keys() != versions.keys():
+            raise ValueError("Expected a version 1 relationship graph covering the current rules")
+        for rule_id, rule in graph["rules"].items():
+            check_version(rule_id, rule.get("ruleVersion"), "graph rule")
+    refs = graph.get("references") or {}
+    for ref_id, ref in refs.items():
+        if combined and ref.get("sourceID") not in graph["sources"]:
+            raise ValueError(f"Missing graph source for {ref_id}")
+        for binding in ref.get("bindings") or ():
+            check_version(binding.get("ruleID"), binding.get("ruleVersion"), ref_id)
+    if combined:
+        for key, pos in graph["positions"].items():
+            origin = pos.get("originReferenceID")
+            if origin not in refs or pos.get("sourceID") != refs[origin]["sourceID"]:
+                raise ValueError(f"Invalid graph origin for {key}")
+            for ref_id in [*pos["targetReferenceIDs"], *pos.get("candidateReferenceIDs", [])]:
+                if ref_id not in refs:
+                    raise ValueError(f"Unknown graph reference for {key}: {ref_id}")
+
+
 def populate_companion_tables(
     conn: sqlite3.Connection,
     *,
@@ -549,6 +595,8 @@ def populate_companion_tables(
             raise ValueError("Unsupported lesson-sources schemaVersion")
         if registry_sha256 and lesson_sources.get("registrySHA256") and lesson_sources["registrySHA256"] != registry_sha256:
             raise ValueError("lesson-sources registrySHA256 does not match current reference-registry.json")
+
+    _check_bindings(rows, lesson_sources, graph)
 
     # Compute duplicate / multi-sense clusters (any normalized cleaned-title key shared by 2+ entries)
     by_norm_count: dict[str, int] = defaultdict(int)
@@ -661,6 +709,18 @@ def populate_companion_tables(
     ) STRICT, WITHOUT ROWID""")
     conn.execute("CREATE INDEX lesson_source_placements_ref ON lesson_source_placements(referenceID, ruleID)")
 
+    # Keep graph credits separate. The same publisher can have different modification
+    # notices for lesson excerpts and comparisons, even under the same source ID.
+    conn.execute("""CREATE TABLE relationship_sources (
+        sourceID TEXT PRIMARY KEY,
+        data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+    conn.execute("""CREATE TABLE relationship_references (
+        referenceID TEXT PRIMARY KEY,
+        sourceID TEXT NOT NULL,
+        data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+
     conn.execute("""CREATE TABLE relationship_edges (
         edgeID INTEGER PRIMARY KEY AUTOINCREMENT,
         originRuleID TEXT,
@@ -672,7 +732,8 @@ def populate_companion_tables(
         label TEXT,
         resolution TEXT,
         sourceID TEXT NOT NULL,
-        data TEXT NOT NULL
+        data TEXT NOT NULL,
+        positionKey TEXT NOT NULL
     ) STRICT""")
     conn.execute("CREATE INDEX relationship_edges_origin ON relationship_edges(originRuleID, kind, position)")
     conn.execute("CREATE INDEX relationship_edges_target ON relationship_edges(targetRuleID, kind, position)")
@@ -832,11 +893,21 @@ def populate_companion_tables(
             ))
         if graph_src_rows:
             conn.executemany(
+                "INSERT INTO relationship_sources VALUES (?, ?)",
+                [(row[0], row[-1]) for row in graph_src_rows],
+            )
+            conn.executemany(
                 "INSERT OR IGNORE INTO lesson_sources VALUES (?, ?, ?, ?, ?, ?)",
                 graph_src_rows,
             )
             counts["lessonSources"] = conn.execute("SELECT COUNT(*) FROM lesson_sources").fetchone()[0]
         refs = graph.get("references") or {}
+        conn.executemany(
+            "INSERT INTO relationship_references VALUES (?, ?, ?)",
+            ((ref_id, ref.get("sourceID") or ref_id.partition(":")[0],
+              json.dumps(ref, ensure_ascii=False, separators=(",", ":")))
+             for ref_id, ref in sorted(refs.items())),
+        )
         positions = graph.get("positions") or {}
         edge_rows = []
         for pos_key, pos_rec in sorted(positions.items()):
@@ -857,7 +928,7 @@ def populate_companion_tables(
                     if tref is None:
                         edge_rows.append((
                             orig_rule_id, orig_ref, None, None,
-                            kind, position, label, resolution, source_id, raw_pos,
+                            kind, position, label, resolution, source_id, raw_pos, pos_key,
                         ))
                     else:
                         t_bindings = (refs.get(tref) or {}).get("bindings") or []
@@ -865,13 +936,13 @@ def populate_companion_tables(
                         for trid in t_rule_ids:
                             edge_rows.append((
                                 orig_rule_id, orig_ref, trid, tref,
-                                kind, position, label, resolution, source_id, raw_pos,
+                                kind, position, label, resolution, source_id, raw_pos, pos_key,
                             ))
         conn.executemany(
             """INSERT INTO relationship_edges
                (originRuleID, originReferenceID, targetRuleID, targetReferenceID,
-                kind, position, label, resolution, sourceID, data)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                kind, position, label, resolution, sourceID, data, positionKey)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             edge_rows,
         )
         counts["relationshipEdges"] = len(edge_rows)
@@ -1043,6 +1114,8 @@ def load_companion_inputs(args: argparse.Namespace, row_versions: dict[str, int]
         raw = args.graph.read_bytes()
         graph_sha = hashlib.sha256(raw).hexdigest()
         graph = json.loads(raw.decode("utf-8"))
+        if graph.get("schemaVersion") != 1:
+            raise ValueError("--graph requires a version 1 relationship graph")
 
     editorial = None
     if args.editorial:
