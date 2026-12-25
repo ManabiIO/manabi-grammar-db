@@ -1,6 +1,7 @@
 """Unit tests for build_companion_db and validate_jmdict_mappings."""
 from contextlib import closing
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -345,6 +346,21 @@ class CompanionDatabaseTests(unittest.TestCase):
         self.assertEqual(raw_stats["uniqueFormCount"], 1)
         self.assertEqual(raw_stats["rawBytes"], comp_stats["rawBytes"])
         self.assertEqual(fnv1a_64(raw_blob[24:]), int.from_bytes(raw_blob[16:24], "little"))
+
+    def test_v2_details_cannot_cross_catalog_snapshots(self):
+        catalog = {"schemaVersion": 2, "entries": [{"id": "s:1", "title": "甲"}]}
+        encoded = json.dumps(catalog, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        catalog["identity"] = hashlib.sha256(encoded).hexdigest()
+        details = {"schemaVersion": 2, "catalogIdentity": catalog["identity"],
+                   "entries": [{"id": "s:1", "level": 3}]}
+        sources, _ = merge_reference_catalog_and_details(catalog, details)
+        self.assertEqual(sources["entries"]["s:1"]["level"], 3)
+        for changed in (dict(details, catalogIdentity="b" * 64), {"schemaVersion": 2},
+                        dict(details, entries=[{"id": "s:2"}]), dict(details, entries=details["entries"] * 2)):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                merge_reference_catalog_and_details(catalog, changed)
+        with self.assertRaisesRegex(ValueError, "identity"):
+            merge_reference_catalog_and_details(dict(catalog, entries=[]), details)
 
     def test_rejects_stale_or_invalid_legacy_placements_before_merging(self):
         link = {"ruleID": "a", "ruleVersion": 3, "references": ["s:1"]}

@@ -380,14 +380,25 @@ def merge_reference_catalog_and_details(
     into the unified (lesson_sources, graph) dicts consumed by build_companion_database."""
     if catalog.get("schemaVersion") != 2:
         raise ValueError(f"Unsupported reference-catalog schemaVersion: {catalog.get('schemaVersion')}")
+    # The web exporter hashes its canonical JSON before adding the identity.
+    # Older standalone fixtures can omit identities only on both sides.
+    if "identity" in catalog:
+        body = {key: value for key, value in catalog.items() if key != "identity"}
+        encoded = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+        if catalog["identity"] != hashlib.sha256(encoded).hexdigest():
+            raise ValueError("reference-catalog identity does not match catalog content")
     details_by_id: dict[str, dict] = {}
     if details is not None:
         if details.get("schemaVersion") != 2:
             raise ValueError(f"Unsupported reference-details schemaVersion: {details.get('schemaVersion')}")
+        if (("identity" in catalog) != ("catalogIdentity" in details)
+                or details.get("catalogIdentity") != catalog.get("identity")):
+            raise ValueError("reference-details belongs to a different reference-catalog")
         for item in details.get("entries") or ():
             eid = item.get("id")
-            if isinstance(eid, str) and eid:
-                details_by_id[eid] = item
+            if not isinstance(eid, str) or not eid or eid in details_by_id:
+                raise ValueError(f"Invalid or duplicate reference detail: {eid}")
+            details_by_id[eid] = item
 
     sources: dict[str, dict] = {}
     for src in catalog.get("sources") or ():
@@ -398,8 +409,8 @@ def merge_reference_catalog_and_details(
     entries: dict[str, dict] = {}
     for item in catalog.get("entries") or ():
         ref_id = item.get("id")
-        if not isinstance(ref_id, str) or not ref_id:
-            continue
+        if not isinstance(ref_id, str) or not ref_id or ref_id in entries:
+            raise ValueError(f"Invalid or duplicate catalog reference: {ref_id}")
         merged = dict(item)
         detail = details_by_id.get(ref_id)
         if detail:
@@ -412,6 +423,9 @@ def merge_reference_catalog_and_details(
             if detail.get("examples"):
                 merged["examples"] = detail["examples"]
         entries[ref_id] = merged
+
+    if unknown := details_by_id.keys() - entries.keys():
+        raise ValueError(f"Unknown reference details: {sorted(unknown)[:5]}")
 
     lessons: dict[str, dict] = {}
     ref_to_rule_bindings: dict[str, list[dict]] = defaultdict(list)
