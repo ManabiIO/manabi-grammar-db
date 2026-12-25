@@ -102,7 +102,7 @@ exampleSentences:
   illustratedVariant:
     form: ちゃった
     guideURLs:
-    - https://guidetojapanese.org/learn/grammar/unintended
+    - https://guidetojapanese.org/learn/grammar/unintended#part3
 - sentence: ここの木、全部切っちゃうの？
   translations:
     en: Are you going to cut down all the trees here?
@@ -136,4 +136,4 @@ exampleSentences:
   illustratedVariant:
     form: ちゃう
     guideURLs:
-    - https://guidetojapanese.org/learn/grammar/unintended
+    - https://guidetojapanese.org/learn/grammar/unintended#part3
