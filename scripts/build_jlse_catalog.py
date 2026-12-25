@@ -82,9 +82,21 @@ def select_blocks(body, selector):
     result = []
     for operation in ("skip", "take"):
         for tag in selector[operation]:
-            allowed = ("p", "h2", "h3") if operation == "skip" else ("p", "h2", "ul", "ol")
+            allowed = ("p", "h2", "h3") if operation == "skip" else ("p", "h2", "ul", "ol", "pattern")
             if tag not in allowed:
                 raise ValueError("Unsupported answer block")
+            if tag == "pattern":
+                # A contributor's bilingual template, not a general quotation
+                # extractor. Require two plain lines with identical placeholders.
+                match = re.match(r"<blockquote>\s*<p>([^<>\n]+)<br />\n([^<>\n]+)</p>\s*</blockquote>", body)
+                if not match:
+                    raise ValueError("Expected a two-line answer pattern")
+                lines = [render_inline(line) for line in match.groups()]
+                if any(re.findall(r"\[[A-Z]\]", line) != ["[A]", "[B]", "[C]"] for line in lines):
+                    raise ValueError("Mismatched answer pattern slots")
+                result.append("\n".join(lines))
+                body = body[match.end():].lstrip()
+                continue
             # Never search past a quote, list or other container for a match.
             start, end = f"<{tag}>", f"</{tag}>"
             block, close, rest = body.partition(end)

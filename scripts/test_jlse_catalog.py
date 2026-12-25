@@ -68,6 +68,15 @@ class AnswerTests(unittest.TestCase):
         self.assertEqual(self.select(f'<p><a href="{url}">links</a></p>', "firstParagraph"),
                          f"links ({url})")
 
+    def test_reviewed_bilingual_pattern_preserves_line_order_and_rejects_unmatched_slots(self):
+        selector = {"skip": [], "take": ["p", "pattern"]}
+        body = "<p>Intro</p><blockquote>\n<p>[A] [B] [C]<br />\n[A] &amp; [B] [C]</p>\n</blockquote>"
+        self.assertEqual(self.select(body, selector), "Intro\n\n[A] [B] [C]\n[A] & [B] [C]")
+        for change in (body.replace("[A] &amp;", "[B] &amp;"), body.replace("[B]", "<em>[B]</em>"),
+                       body.replace("<br />", "</p><p>"), body.replace("[C]", ""), body.replace("[A]", "")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.select(change, selector)
+
     def test_rejects_unreviewed_structure_quotes_and_nested_markup(self):
         for selector in [None, "anything", {}, {"take": ["p"]}, {"skip": [], "take": []},
                          {"skip": [], "take": ["p"] * 4}, {"skip": [], "take": ["p"], "extra": 1},

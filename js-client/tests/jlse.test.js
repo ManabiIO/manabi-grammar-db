@@ -30,6 +30,8 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
             schemaVersion: 1, registrySHA256: 'a'.repeat(64), sources: { jlse: source },
             lessons: { [ruleID]: binding }, entries: { [entry.referenceID]: e },
         }, lesson, 'a'.repeat(64));
+        const pattern = { ...excerpt, selector: { skip: [], take: ['p', 'pattern'] } };
+        expect(portable(pattern)[0].entry).toEqual(pattern);
         expect(portable(excerpt)).toEqual([{ source, entry: excerpt }]);
         for (const invalid of [null, 'secondParagraph', { skip: [], take: [] }, { skip: ['ul'], take: ['p'] },
             { ...selector, take: ['blockquote'] }, { ...selector, take: ['p', 'p', 'p', 'p'] },

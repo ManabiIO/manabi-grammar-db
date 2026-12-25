@@ -13,7 +13,7 @@ function validSelector(selector) {
     const tags = (list, allowed) => Array.isArray(list) && list.length <= 3 &&
         Array.from(list).every(tag => allowed.includes(tag));
     return selector && Object.keys(selector).length === 2 &&
-        tags(selector.skip, ['p', 'h2', 'h3']) && tags(selector.take, ['p', 'h2', 'ul', 'ol']) &&
+        tags(selector.skip, ['p', 'h2', 'h3']) && tags(selector.take, ['p', 'h2', 'ul', 'ol', 'pattern']) &&
         selector.take.length > 0;
 }
 
