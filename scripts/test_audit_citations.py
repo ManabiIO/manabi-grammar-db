@@ -156,8 +156,7 @@ class AuditCitationsTests(unittest.TestCase):
         errors, report = audit_citations(ROOT)
         self.assertEqual(errors, [])
         self.assertTrue(report["ok"])
-        from content import PROVISIONAL_CORE_RULE_IDS
-        self.assertEqual(report["registry"]["unboundPoints"], len(PROVISIONAL_CORE_RULE_IDS))
+        self.assertEqual(report["registry"]["unboundPoints"], 0)
         self.assertEqual(report["registry"]["unusedReferences"], 0)
         self.assertEqual(report["jmdict"]["unmappedPoints"], 0)
         self.assertEqual(report["externalLinks"]["pinnedPDFs"], report["externalLinks"]["usedPDFs"])

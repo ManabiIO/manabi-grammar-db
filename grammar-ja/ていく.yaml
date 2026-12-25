@@ -1,4 +1,3 @@
-headword: "ていく"
 ruleID: "grammar.ja.teiku.aspect"
 ruleVersion: 1
 jmdictMappings:
@@ -10,6 +9,123 @@ alternativeForms:
 - てゆく
 - でいく
 exampleSentences:
-- sentence: どんどん増えていく。
-- sentence: これから少しずつ変化していった。
-- sentence: 毎日歩いていきます。
+- sentence: こうやって大人になっていくんだ。
+  translations:
+    en: This is what growing up is like.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '10999785'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/10999785
+      publishedText: こうやって大人になっていくんだ。
+      publishedTextSHA256: 33353300c825811ee6d7b36d653b4a65386b3bcd3ff421866ca12e4cb85576e6
+    translation:
+      language: en
+      sentenceID: '12143695'
+      currentOwner: end
+      url: https://tatoeba.org/en/sentences/show/12143695
+      publishedText: This is what growing up is like.
+      publishedTextSHA256: d77399ca50c90ad2f22b6eb5d6416abc86a8f753ba9648a51bfb9769ae9b9fac
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000443.jsonl
+      line: 330
+      occurrenceID: sent_8ee9d3d817735228eeb57fe9a2234684
+      translationID: tr_f445eb0e4bc3a24ed91ba5e72185c1f2
+- sentence: 天気はますます悪くなっていった。
+  translations:
+    en: The weather was getting worse and worse.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '125114'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/125114
+      publishedText: 天気はますます悪くなっていった。
+      publishedTextSHA256: 12bf8cd860d4756eaa81801e7ac0cd8bc061507a997a21ccdee37d83b5a6a407
+    translation:
+      language: en
+      sentenceID: '278879'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/278879
+      publishedText: The weather was getting worse and worse.
+      publishedTextSHA256: 33973dac89be640e38b82498a79221b9c07495bd60645ddeef47f9a412dc846e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000100.jsonl
+      line: 408
+      occurrenceID: sent_32127b01c7f7bcf6914a60c7e81e3fd3
+      translationID: tr_de0f283a6539a2a7c3a3bbd69272494e
+- sentence: パレードの音がしだいに消えていった。
+  translations:
+    en: The sound of the parade died away.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '197810'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/197810
+      publishedText: パレードの音がしだいに消えていった。
+      publishedTextSHA256: f7f28fe0661537f1b11ba6ee6ebf705f09e454abb5042e94dbcf8558c0614918
+    translation:
+      language: en
+      sentenceID: '34998'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/34998
+      publishedText: The sound of the parade died away.
+      publishedTextSHA256: b84ea44ccfa015f6fafc79b0cf843d580d0e39dfb419026ec03cae4d00bdd6be
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000218.jsonl
+      line: 352
+      occurrenceID: sent_6fe4939ad2b56fbc06dac86410ff4ed6
+      translationID: tr_366305ec2816b6cbeeb5baa2b2d05508
+- sentence: 生きていくためのお金を稼ぎたい。
+  translations:
+    en: I want to earn money so that I can live.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '13834882'
+      currentOwner: G3_79
+      url: https://tatoeba.org/en/sentences/show/13834882
+      publishedText: 生きていくためのお金を稼ぎたい。
+      publishedTextSHA256: d0b99ee16fe746332c2aa9e3993f76aa67fd799b826876134d26e348480476fd
+    translation:
+      language: en
+      sentenceID: '13844150'
+      currentOwner: dust_bunny
+      url: https://tatoeba.org/en/sentences/show/13844150
+      publishedText: I want to earn money so that I can live.
+      publishedTextSHA256: d33f297ac5e16a69a6aaee8b54338457f2fb6500cd6b4b573ad97789a3ae88cd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000496.jsonl
+      line: 53
+      occurrenceID: sent_ec45930b72df34ec73b5d182f1b6d58e
+      translationID: tr_f71f9abb8e121f01a79a3970d42a1c6d

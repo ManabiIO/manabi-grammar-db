@@ -1,4 +1,3 @@
-headword: "あいだに"
 ruleID: "grammar.ja.aidani.while"
 ruleVersion: 1
 jmdictMappings:
@@ -11,7 +10,123 @@ alternativeForms:
 - ている間に
 - の間に
 exampleSentences:
-- sentence: 子供が寝ているあいだに掃除した。
-- sentence: 夏休みの間に旅行した。
-- sentence: 待っている間に本を読んだ。
-- sentence: 日本にいる間に富士山に登りたい。
+- sentence: 私は彼が日本にいるあいだに会いました。
+  translations:
+    en: I met him while he was in Japan.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '236897'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/236897
+      publishedText: 私は彼が日本にいるあいだに会いました。
+      publishedTextSHA256: ff8b813612577a6493962029cfa07f1f54fe603f873c1bc7ea1d93ae3d3af238
+    translation:
+      language: en
+      sentenceID: '260132'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/260132
+      publishedText: I met him while he was in Japan.
+      publishedTextSHA256: 3bddcff7023ceef98b99f7647b7383f507291b88abf8eaf0af9f4e96b6facad9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000294.jsonl
+      line: 362
+      occurrenceID: sent_73dd5214a3c730659a464c292164f973
+      translationID: tr_640845dda5fb66bb7a0d0d87f9641b6d
+- sentence: 本を読んでいる間に眠ってしまった。
+  translations:
+    en: I fell asleep while reading.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '81609'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/81609
+      publishedText: 本を読んでいる間に眠ってしまった。
+      publishedTextSHA256: af2f98b6089657c67cf00f4572e94d5dc2476322369ff729f5c8abfc166e2896
+    translation:
+      language: en
+      sentenceID: '322096'
+      currentOwner: Swift
+      url: https://tatoeba.org/en/sentences/show/322096
+      publishedText: I fell asleep while reading.
+      publishedTextSHA256: 69205c9e309d08778c04a0521658067298ff1798dd8fdd1d83676a529a57472e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000016.jsonl
+      line: 92
+      occurrenceID: sent_88d727d7bcff62d2fba14c2f80d7c5f6
+      translationID: tr_53b9681e8ab321abb9d194900a755bde
+- sentence: 赤ちゃんが眠っている間に洗濯をした。
+  translations:
+    en: I did the washing while the baby was sleeping.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1170968'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1170968
+      publishedText: 赤ちゃんが眠っている間に洗濯をした。
+      publishedTextSHA256: 898c64d10d173f98ec34e4a37367776611191475094b210d97801ca934fa2bb6
+    translation:
+      language: en
+      sentenceID: '45850'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/45850
+      publishedText: I did the washing while the baby was sleeping.
+      publishedTextSHA256: 24a459ec72740d146e56a68214efc279a4d0ce2632e854afb9ea6219b80d8f3f
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000314.jsonl
+      line: 205
+      occurrenceID: sent_f3145bbdd59adb1f9249f46149c5003c
+      translationID: tr_e155effa69e79d14f74527dea63063a9
+- sentence: 夜の間にきっと雨が降ったのだろう。
+  translations:
+    en: It must've rained during the night.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '79729'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/79729
+      publishedText: 夜の間にきっと雨が降ったのだろう。
+      publishedTextSHA256: 3d72b710a56bfe47889e68c948e26b5d687b41e3c7ec4d53eedaa5a8a933ff8c
+    translation:
+      language: en
+      sentenceID: '6681194'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/6681194
+      publishedText: It must've rained during the night.
+      publishedTextSHA256: 53008915a32845897d352a8187478427bdaee3455478b764fb0711b6cf52ec0c
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000012.jsonl
+      line: 259
+      occurrenceID: sent_b54186917379054ea08c0fabc8462f97
+      translationID: tr_7cca80752731d839c61a4a25f2f88378

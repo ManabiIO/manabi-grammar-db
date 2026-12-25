@@ -12,7 +12,6 @@ from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 
 from audit_coverage import _guide_page_key
 from content import (
-    PROVISIONAL_CORE_RULE_IDS,
     ROOT,
     collect_public_rows,
     effective_jmdict_mappings,
@@ -227,8 +226,7 @@ def _audit_registry_sources(registry: dict, rows: list, trusted_hosts: dict[str,
         refs = [r for b in data.get("referenceBindings", ()) for r in b.get("references", ())]
         if not refs:
             unbound_rules.append(data["ruleID"])
-            if data["ruleID"] not in PROVISIONAL_CORE_RULE_IDS:
-                errors.append(f"{data['ruleID']}: missing bound primary human source in references/registry.json")
+            errors.append(f"{data['ruleID']}: missing bound primary human source in references/registry.json")
 
     return errors, {
         "sources": len(sources_by_id),
@@ -350,7 +348,7 @@ def _audit_external_links(
         distinct_sources = reg_sources | normalized_guide_sources
         if len(distinct_sources) >= 2:
             multi_source_points += 1
-        elif rule_id not in PROVISIONAL_CORE_RULE_IDS:
+        else:
             errors.append(
                 f"{rule_id}: fewer than 2 independent human sources across registry and Guides "
                 f"({sorted(distinct_sources)})"
@@ -406,8 +404,7 @@ def _audit_examples(root: Path, rows: list, trusted_hosts: dict[str, dict]) -> t
             prefix = f"{rule_id}: exampleSentences[{index}]"
             provenance = example.get("provenance")
             if not isinstance(provenance, dict) or not provenance.get("provider"):
-                if rule_id not in PROVISIONAL_CORE_RULE_IDS:
-                    errors.append(f"{prefix}: missing verified provider provenance")
+                errors.append(f"{prefix}: missing verified provider provenance")
                 continue
             by_provider[provenance["provider"]] += 1
             origin = example.get("translationOrigin")
@@ -646,7 +643,7 @@ def audit_citations(
         else:
             rows = collect_public_rows(root, registry=registry)
             for *_, data in rows:
-                validate_guides(data, allow_missing=data["ruleID"] in PROVISIONAL_CORE_RULE_IDS)
+                validate_guides(data)
             relationships = []
 
     reg_errors, reg_summary = _audit_registry_sources(registry, rows, trusted_hosts)
@@ -657,7 +654,7 @@ def audit_citations(
 
     unmapped_jmdict = [
         d["ruleID"] for *_, d in rows
-        if not effective_jmdict_mappings(d) and d["ruleID"] not in PROVISIONAL_CORE_RULE_IDS
+        if not effective_jmdict_mappings(d)
     ]
     jmdict_errors = [f"{rid}: missing JMdict lexical mapping" for rid in unmapped_jmdict]
 

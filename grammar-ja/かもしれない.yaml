@@ -1,4 +1,3 @@
-headword: "かもしれない"
 ruleID: "grammar.ja.kamoshirenai.possibility"
 ruleVersion: 1
 jmdictId: 1002970
@@ -8,6 +7,128 @@ alternativeForms:
 - かもしれません
 - かも
 exampleSentences:
-- sentence: 雨が降るかもしれない。
-- sentence: それは本当かもしれません。
-- sentence: 少しおかしいかも知れない。
+- sentence: 彼の言ったことは本当かもしれない。
+  translations:
+    en: What he said may well be true.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '117570'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/117570
+      publishedText: 彼の言ったことは本当かもしれない。
+      publishedTextSHA256: 97feb8a665aa3c7c1c125798cb17ec8b03dabd37d3300f76a2ac846201caf6b0
+    translation:
+      language: en
+      sentenceID: '283604'
+      currentOwner: CH
+      url: https://tatoeba.org/en/sentences/show/283604
+      publishedText: What he said may well be true.
+      publishedTextSHA256: 72b5d530faaeb06e09d54165cd6c08a09f61bb0292dbf366c74df111a77ed3a9
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000086.jsonl
+      line: 390
+      occurrenceID: sent_3e9ff709940f0f127fa1b8c65253a5a0
+      translationID: tr_0628291bceb3f31d1bde5f0470952774
+- sentence: 彼の話は本当ではないかもしれない。
+  translations:
+    en: His story may not be true.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '115747'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/115747
+      publishedText: 彼の話は本当ではないかもしれない。
+      publishedTextSHA256: bc0ef2c09f6f7eeaa8d9cdfc1b3457a973e630b0b2ef2a40ae64197fb00d2909
+    translation:
+      language: en
+      sentenceID: '287923'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/287923
+      publishedText: His story may not be true.
+      publishedTextSHA256: 61bfc932fd1a4423aec4eff3169c80685b064924ce3e34c706ca504b11c4b528
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000083.jsonl
+      line: 111
+      occurrenceID: sent_b3425c28ea4abef4e518810303a43f94
+      translationID: tr_96538dbbfa70cd4ebf25712ef3f3ccba
+- sentence: 彼はまた曖昧な事を言うかも知れない。
+  translations:
+    en: He might say something ambiguous again.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '75782'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/75782
+      publishedText: 彼はまた曖昧な事を言うかも知れない。
+      publishedTextSHA256: 7646ba4dbbf187c510f0a356b8f1b4ccc5f30110ffd687696dbe7a3d79271214
+    translation:
+      language: en
+      sentenceID: '1316460'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/1316460
+      publishedText: He might say something ambiguous again.
+      publishedTextSHA256: f83165c49466da04d50fc1da3df6238ca059ad11f018e532fc50bd1f98f14289
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000004.jsonl
+      line: 391
+      occurrenceID: sent_fb00cadae43461f5e54134d131d72d49
+      translationID: tr_44c9cda6498c20c200e522a5a50586ef
+- sentence: それは良いアイデアかもしれません。
+  translations:
+    en: That could be a good idea.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '218'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: That could be a good idea.
+      publishedTextSHA256: 5806127530b938959bff5bb78fbc11f43db57960f033603510d966f3ca7d1cf5
+    translation:
+      language: ja
+      sentenceID: '218'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: それは良いアイデアかもしれません。
+      publishedTextSHA256: 8de97a3ae92e626c4daf2d646894fa36d3c203ad455884a8d8e47cedb458ebfb
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 4
+      split: train
+      meetingID: ES2004c
+      occurrenceID: sent_939505cd42ca1faad029b6402953f9c6
+      translationID: tr_17cd8aa19ffc69e53507b57f4b83416f
+      reviewState: unreviewed

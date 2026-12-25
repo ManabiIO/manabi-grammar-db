@@ -1,4 +1,3 @@
-headword: "ことができる"
 ruleID: "grammar.ja.kotogadekiru.ability"
 ruleVersion: 1
 jmdictId: 1004550
@@ -8,7 +7,148 @@ alternativeForms:
 - 事ができる
 - 事が出来る
 exampleSentences:
-- sentence: 日本語を話すことができる。
-- sentence: ここで予約することができます。
-- sentence: 泳ぐことができない。
-- sentence: 無事にイベントへ参加することができました。
+- sentence: 松井さんはギターを弾くことができます。
+  translations:
+    en: Mr Matsui can play the guitar.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3005'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L512
+      publishedText: 松井さんは ギターを 弾く ことが できます。
+      publishedTextSHA256: f7cabdb88a06fcc2c5f6dabb2ff81f5bb60371ba5c4163399e7fbaafd8952240
+    translation:
+      language: en
+      sentenceID: '3005'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L512
+      publishedText: Mr Matsui can play the guitar.
+      publishedTextSHA256: 90dcb0e3395a68c15c5e7daa6603c0204a5faf3db499dbc10456a5c5dc5e85b6
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 512
+- sentence: 熱が高くて、学校へ行くことができませんでした。
+  translations:
+    en: My fever was too high, so I couldn't go to school.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1545'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L123
+      publishedText: 熱が 高くて、 学校へ 行く ことが できませんでした。
+      publishedTextSHA256: b6b611c973273a7d489ebb2172d73bbd7266c3a5f5bfcd903b08b825bedd7d34
+    translation:
+      language: en
+      sentenceID: '1545'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L123
+      publishedText: My fever was too high, so I couldn't go to school.
+      publishedTextSHA256: b7ced27292ba8dafefb86c5785c8304e29937395acf8ee9bd4d4154ebefc15d7
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 123
+- sentence: ここで勉強することができます。
+  translations:
+    en: We can study here.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1474'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L94
+      publishedText: ここで 勉強する ことが できます。
+      publishedTextSHA256: 1f0c26aa62e8f084cc4713dab9626047371c810cad8b1bb22ee1a6f2926f896b
+    translation:
+      language: en
+      sentenceID: '1474'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L94
+      publishedText: We can study here.
+      publishedTextSHA256: d4a7906a6f854ca2c64977c3841668f7e1f5f7ec85e8d388e6a3065aaa8597f0
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 94
+- sentence: どうすれば、漢字を覚えることができますか。
+  translations:
+    en: How can you memorize kanji?
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2064'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L233
+      publishedText: どうすれば、 漢字を 覚える ことが できますか。
+      publishedTextSHA256: e04d33be0b6496912177f51de41f914192d81dfac5c542d60f972ad0e416a327
+    translation:
+      language: en
+      sentenceID: '2064'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L233
+      publishedText: How can you memorize kanji?
+      publishedTextSHA256: ceb7609704e193d2ac518dfc8b4898b843d39ed90c172292459a895805c28584
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 233
+- sentence: 歯が痛いので、口を開けることができません。
+  translations:
+    en: I cannot open my mouth because my teeth hurt.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3227'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L710
+      publishedText: 歯が 痛いので、 口を 開ける ことが できません。
+      publishedTextSHA256: 63407ee4c2c0fcd13db550b90f72b18582d4ba5e33eb610854a36c5055c2ec05
+    translation:
+      language: en
+      sentenceID: '3227'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L710
+      publishedText: I cannot open my mouth because my teeth hurt.
+      publishedTextSHA256: 8b6d080b2705d0d7e37761108143d58069862f7e40f04c3f72b98087e9d3b0a5
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 710

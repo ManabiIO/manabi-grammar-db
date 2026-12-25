@@ -1,4 +1,3 @@
-headword: "てもいい"
 ruleID: "grammar.ja.temoii.permission"
 ruleVersion: 1
 jmdictId: 2822120
@@ -10,8 +9,122 @@ alternativeForms:
 - てもかまわない
 - ても大丈夫
 exampleSentences:
-- sentence: ここを使ってもいいですよ。
-- sentence: もう帰ってもいいよ。
-- sentence: 明日は行かなくてもいいです。
-- sentence: 静かでもいい。
-- sentence: 食べてもかまわない。
+- sentence: この部屋でお弁当を食べてもいいです。
+  translations:
+    en: You may eat your boxed lunch in this room.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '1728'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L173
+      publishedText: この 部屋で お弁当を 食べても いいです。
+      publishedTextSHA256: d2d08d91426b42a71fd2cc58fdb5d357e735fef996832239dbc73950ac73abe1
+    translation:
+      language: en
+      sentenceID: '1728'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L173
+      publishedText: You may eat your boxed lunch in this room.
+      publishedTextSHA256: 7588fa17c23b6a6756cea15d6c7d4e0346415df9c66473a88a61cf086e90af27
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 173
+- sentence: 夕食の後テレビを見てもいいですよ。
+  translations:
+    en: You can watch TV after supper.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '79100'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/79100
+      publishedText: 夕食の後テレビを見てもいいですよ。
+      publishedTextSHA256: 98f574168826fb7530c1a95d690796f224ba16d5212373b16549989516328792
+    translation:
+      language: en
+      sentenceID: '324617'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/324617
+      publishedText: You can watch TV after supper.
+      publishedTextSHA256: 7ee883ae8c5810b342047f842d736c8cff3f2078badf734b610b36d83072fd54
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000011.jsonl
+      line: 147
+      occurrenceID: sent_9e546d64c444b82eb78e4078a066c3f2
+      translationID: tr_afcbf9f7f0072eb6ddd53b60d8f48bd9
+- sentence: 早く帰ってくるなら行ってもいいよ。
+  translations:
+    en: If you come back soon, you may go.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '140563'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/140563
+      publishedText: 早く帰ってくるなら行ってもいいよ。
+      publishedTextSHA256: 6a9fb24f98585dc0c10bd158f07cf1eed391120569a062285b9b34f9cb38cec4
+    translation:
+      language: en
+      sentenceID: '4688886'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/4688886
+      publishedText: If you come back soon, you may go.
+      publishedTextSHA256: 3d75e35afaf6a27d6d4deb70e15e8984793fbb260f5f8050fa3239e6a4a21d6e
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000110.jsonl
+      line: 238
+      occurrenceID: sent_061192710bb03c48a6fbcada4e94441b
+      translationID: tr_1ec4989df43f4c426cb608c0aa849490
+- sentence: 私の新しい車を使ってもいいですよ。
+  translations:
+    en: You may use my new car.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9838179'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/9838179
+      publishedText: 私の新しい車を使ってもいいですよ。
+      publishedTextSHA256: 69e34e749b25afabcc7288dbb9f41483d94a93524b92ff30adf90849c106ba02
+    translation:
+      language: en
+      sentenceID: '16082'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/16082
+      publishedText: You may use my new car.
+      publishedTextSHA256: eca22fcbca49584e0cd98bebea5630145a0fcd612d88d60bd91ad8a4c98b756b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000404.jsonl
+      line: 412
+      occurrenceID: sent_571493dd2603080ef669cd6fd702028c
+      translationID: tr_3103ed986d221680724356226dfd7312

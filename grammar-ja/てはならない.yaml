@@ -1,13 +1,131 @@
-headword: "てはならない"
 ruleID: "grammar.ja.tewanaranai.prohibition"
 ruleVersion: 1
+jmdictMappings:
+- ids: [2702090, 2083990]
+  form: "ては + ならない"
 examples: []
 alternativeForms:
 - てはなりません
 - ではならない
 - てはならなかった
 exampleSentences:
-- sentence: 秘密を漏らしてはならない。
-- sentence: 忘れてはなりません。
-- sentence: 決して諦めてはならない。
-- sentence: 油断してはならなかった。
+- sentence: 仕事中はタバコを吸ってはならない。
+  translations:
+    en: You must not smoke while working.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '3460851'
+      currentOwner: arnab
+      url: https://tatoeba.org/en/sentences/show/3460851
+      publishedText: 仕事中はタバコを吸ってはならない。
+      publishedTextSHA256: 55fb7b607e87dea6327eaa1f046c6c313015bb5eb788f2a99c5db79ddab9a6a4
+    translation:
+      language: en
+      sentenceID: '245468'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/245468
+      publishedText: You must not smoke while working.
+      publishedTextSHA256: d72fc48ddf41d5a3bde5c5b86a1faf5f9a68e4e402ab4fd8a12bb0fe8e467436
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000350.jsonl
+      line: 446
+      occurrenceID: sent_e383521ae552a9edd3bd430f069228c2
+      translationID: tr_abcb79c8fc5b770bd6856839ca239d29
+- sentence: 陰で他の人の悪口を言ってはならない。
+  translations:
+    en: We must not speak ill of others behind their backs.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '189345'
+      currentOwner: KK_kaku_
+      url: https://tatoeba.org/en/sentences/show/189345
+      publishedText: 陰で他の人の悪口を言ってはならない。
+      publishedTextSHA256: 3627bfe7db99dc3536702a7eda702db30bcefad5ed231e607e7f8bb4f81732cc
+    translation:
+      language: en
+      sentenceID: '26493'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/26493
+      publishedText: We must not speak ill of others behind their backs.
+      publishedTextSHA256: 35a266a2a3901011f54997ff554d98f9dab3c679fce3ca0a13aaf51fe7f0f0ad
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000202.jsonl
+      line: 105
+      occurrenceID: sent_898c0d13270a482097689aabf8c90a81
+      translationID: tr_507a1e49d9e0a09e0215b69f4795daec
+- sentence: その犬に近寄ってはならない。
+  translations:
+    en: Don't approach the dog.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '211016'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/211016
+      publishedText: その犬に近寄ってはならない。
+      publishedTextSHA256: 0888900936f062a1eb900243feaaade1c5f65fdf10d90603d5b0d55d7a5df5bb
+    translation:
+      language: en
+      sentenceID: '48286'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/48286
+      publishedText: Don't approach the dog.
+      publishedTextSHA256: 2cf196e497257766c12f6e9cf23942f28daa023a7e9accd4d68f2d6af83a80b5
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000244.jsonl
+      line: 276
+      occurrenceID: sent_c8180a45a4ade23ef005cc5ad5975eac
+      translationID: tr_ca929145d444acd4d27a0ce044c3dd4e
+- sentence: 彼の部屋に誰も入れてはなりません。
+  translations:
+    en: Don't let anyone in his room.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '3450096'
+      currentOwner: arnab
+      url: https://tatoeba.org/en/sentences/show/3450096
+      publishedText: 彼の部屋に誰も入れてはなりません。
+      publishedTextSHA256: cc7c5c63f115301a6df464bfa653a2853fe0f4e76eca80a3b3edd7257bf8402d
+    translation:
+      language: en
+      sentenceID: '2995525'
+      currentOwner: CH
+      url: https://tatoeba.org/en/sentences/show/2995525
+      publishedText: Don't let anyone in his room.
+      publishedTextSHA256: 2b4081c9bede643f6494575906283d5e6f008832e76efba85d858439f3f2cbbc
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000350.jsonl
+      line: 93
+      occurrenceID: sent_0c715a8f92083c83512e3cee291e1d2a
+      translationID: tr_6cbe9aee6d7c0d35d47a70820696c40b

@@ -1,4 +1,3 @@
-headword: "あとで"
 ruleID: "grammar.ja.atode.after"
 ruleVersion: 1
 jmdictId: 1269350
@@ -10,7 +9,123 @@ alternativeForms:
 - のあとで
 - の後で
 exampleSentences:
-- sentence: 仕事が終わったあとで飲みに行こう。
-- sentence: 食事の後で薬を飲む。
-- sentence: 映画を見た後で感想を話した。
-- sentence: 授業のあとで図書館へ行く。
+- sentence: 部屋を掃除したあとで、テレビを見ます。
+  translations:
+    en: After cleaning the room, I will watch TV.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '12895324'
+      currentOwner: NoraJae
+      url: https://tatoeba.org/en/sentences/show/12895324
+      publishedText: 部屋を掃除したあとで、テレビを見ます。
+      publishedTextSHA256: 6f5b0f3fe26c86492eb04ff1589cd5c7fc8df280713761f319a705702fdc24d4
+    translation:
+      language: en
+      sentenceID: '12895325'
+      currentOwner: NoraJae
+      url: https://tatoeba.org/en/sentences/show/12895325
+      publishedText: After cleaning the room, I will watch TV.
+      publishedTextSHA256: b82bca729d8ca50e368922f869e6f2ac6f099d865e30b560b72653d347fdb94a
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000483.jsonl
+      line: 453
+      occurrenceID: sent_f3b6a83587088dce5f571073df6de1b4
+      translationID: tr_222abe1382d31f5e7d5dd20e518cd84a
+- sentence: ７時のニュースの後で私はそれを見た。
+  translations:
+    en: I saw it after the seven o'clock news.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '234978'
+      currentOwner: e4zh1nmcz
+      url: https://tatoeba.org/en/sentences/show/234978
+      publishedText: ７時のニュースの後で私はそれを見た。
+      publishedTextSHA256: 2a822d01ce73c4e614bc3e0d7173b3c57c0c1d23b6943ee5751f5e06c781f887
+    translation:
+      language: en
+      sentenceID: '72355'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/72355
+      publishedText: I saw it after the seven o'clock news.
+      publishedTextSHA256: 1b76db6c7b7b1f483f52d418fc35cb94c8b44da660fc90e853a9d5fb7cd59e31
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000291.jsonl
+      line: 158
+      occurrenceID: sent_c222c07011595ef415166461d678769a
+      translationID: tr_1a5dc242aff7f76edc6bfee6fec71f72
+- sentence: その火事は職員が帰宅した後で起こった。
+  translations:
+    en: The fire broke out after the staff went home.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '211943'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/211943
+      publishedText: その火事は職員が帰宅した後で起こった。
+      publishedTextSHA256: d6bc07e664a23cc4b17481e782dec596db49aa715e4597308de5a9ae85607e56
+    translation:
+      language: en
+      sentenceID: '23808'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/23808
+      publishedText: The fire broke out after the staff went home.
+      publishedTextSHA256: 65a78c380789515cc1a8f105bfc97b447356c7df97097da08ccf9ffc068a4802
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000246.jsonl
+      line: 188
+      occurrenceID: sent_ef20e7c578bf2fe8458728f9c90f0749
+      translationID: tr_591ccb6b64ffa96db3fdfec9260839f9
+- sentence: 私が出かけたあとで彼がついた。
+  translations:
+    en: He arrived after I had left.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '167685'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/167685
+      publishedText: 私が出かけたあとで彼がついた。
+      publishedTextSHA256: 21e1e119d5c41f4fadf338c60161ccd65860621e11f3fca3094096c8d88aef6f
+    translation:
+      language: en
+      sentenceID: '246815'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/246815
+      publishedText: He arrived after I had left.
+      publishedTextSHA256: df8194794b1b7ab7c9acd255d4543936810410045586564a3d336f20fe7f714d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000163.jsonl
+      line: 110
+      occurrenceID: sent_3a6583b5154e5742a23c8c6afd66c6cf
+      translationID: tr_c56fc35698e2e17ce47c9c823d1c1b59

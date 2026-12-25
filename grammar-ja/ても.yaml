@@ -1,4 +1,3 @@
-headword: "ても"
 ruleID: "grammar.ja.temo.concessive"
 ruleVersion: 1
 jmdictId: 2264460
@@ -7,6 +6,90 @@ alternativeForms:
 - でも
 - なくても
 exampleSentences:
-- sentence: いくら食べても太らない。
-- sentence: 値段が高くても買いたい。
-- sentence: 静かでもなかなか眠れない。
+- sentence: 雪が降っても、学校に行きます。
+  translations:
+    en: Even if it snows, I will still go to school.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2068'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L235
+      publishedText: 雪が 降っても、 学校に 行きます。
+      publishedTextSHA256: e716091346ba7115a372a3421956767bf19eb1a23d3f7c724ca08715949754da
+    translation:
+      language: en
+      sentenceID: '2068'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L235
+      publishedText: Even if it snows, I will still go to school.
+      publishedTextSHA256: 4f199cb700e57bda99de64231d571ad5ea01a57bb9f035283184fbaabffe8e97
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 235
+- sentence: 寒くても、泳ぎます。
+  translations:
+    en: I will swim even if it is cold.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2069'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L236
+      publishedText: 寒くても、 泳ぎます。
+      publishedTextSHA256: 6fb8a5741b66d65fe28d9b53f795c8819e49f295a0245278b350098824a07cad
+    translation:
+      language: en
+      sentenceID: '2069'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L236
+      publishedText: I will swim even if it is cold.
+      publishedTextSHA256: 45f3dff2207353fbb91495ca5920e395797e275ea4f46be0ec582e5fd8036a8c
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 236
+- sentence: 雨が降っても、自転車で行きます。
+  translations:
+    en: Even if it rains, I go by bicycle.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2914'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L435
+      publishedText: 雨が 降っても、 自転車で 行きます。
+      publishedTextSHA256: 04953e05b0a9bc74dda63608f2ce1429eb38f2a8c77a220cdcc67f93cd23cb45
+    translation:
+      language: en
+      sentenceID: '2914'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L435
+      publishedText: Even if it rains, I go by bicycle.
+      publishedTextSHA256: 51fc44b8f02d85a91fe383d424123c15945b15ad25bd3a24d7390c1a1f62cbfe
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 435

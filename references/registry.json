@@ -53,7 +53,7 @@
       "licenseID": "CC-BY-SA-4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Japanese Language Stack Exchange contributors. Credit the named author with their profile, answer and revision links.",
-      "modifications": "Selected a reviewed excerpt from a pinned answer revision. Rendered paragraphs, headings, lists, emphasis and code as plain text, decoded HTML entities in text and credits, and kept internal link destinations. Omitted unselected content."
+      "modifications": "Selected a reviewed excerpt from a pinned answer revision. Rendered paragraphs, headings, lists, a bilingual pattern, emphasis and code as plain text, decoded HTML entities in text and credits, and kept internal link destinations. Omitted unselected content."
     }
   ],
   "references": [
@@ -24321,6 +24321,213 @@
           1
         ]
       }
+    },
+    {
+      "id": "jlse:93284.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 93284,
+      "revisionNumber": 1,
+      "revisionGUID": "27963C8F-8A06-4AD9-AFA4-4865DF6325DF",
+      "authorID": 9831,
+      "author": "chocolate",
+      "bodySHA256": "ec980ba5fe9a618a0f39da299b85f4128247f292bda80e77a3097cfd000296d9",
+      "selector": {
+        "skip": [
+          "p"
+        ],
+        "take": [
+          "pattern"
+        ]
+      },
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "jlse:70104.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 70104,
+      "revisionNumber": 1,
+      "revisionGUID": "D42FAF48-9E06-4423-9AD5-051F83891028",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "28a2e1d7b8931ab26486fc655ee1b5a34fca64e87b9dcec213d73d711175ffcb",
+      "selector": {
+        "skip": [],
+        "take": [
+          "p",
+          "ul",
+          "p"
+        ]
+      },
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:ad264c901302c556.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～間に",
+      "member": "〜間に.xml",
+      "memberSHA256": "ad264c901302c5565962eb58c2a45523509dbf68eb1b73e1063a5b6af0678294",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:98a63b226bf76102.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～後で",
+      "member": "〜後で.xml",
+      "memberSHA256": "98a63b226bf76102906ff76e48fa86726ab986a89acab5fc64b25e9ec7fec9ac",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:5ee2847c803b8e1c.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～かもしれない",
+      "member": "〜かもしれない.xml",
+      "memberSHA256": "5ee2847c803b8e1c3c1ed6aa680f2672b40ed67a15b4bf1b781dbd80815c731d",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:e68be6e7b4cb6647.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ことができる",
+      "member": "〜ことができる.xml",
+      "memberSHA256": "e68be6e7b4cb6647029aa7e39e60acc1faf1c5e896b4c4111b2b06a1df61fd29",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:e68be6e7b4cb6647.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ことができる",
+      "member": "〜ことができる.xml",
+      "memberSHA256": "e68be6e7b4cb6647029aa7e39e60acc1faf1c5e896b4c4111b2b06a1df61fd29",
+      "sense": 2,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:47c9d631ff954a6e.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～される・～せられる・～させられる",
+      "member": "〜される・〜せられる・〜させられる.xml",
+      "memberSHA256": "47c9d631ff954a6e8b797d6e097ca422782337bfb726e7aeca51d1500dce1c7d",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:47c9d631ff954a6e.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～される・～せられる・～させられる",
+      "member": "〜される・〜せられる・〜させられる.xml",
+      "memberSHA256": "47c9d631ff954a6e8b797d6e097ca422782337bfb726e7aeca51d1500dce1c7d",
+      "sense": 2,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:4a61e4f253971c3d.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜づらい",
+      "member": "〜づらい.xml",
+      "memberSHA256": "4a61e4f253971c3d5dadc9bb86de5f77086d8ee5a72fb0c937bb8eb39800ffe2",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:207f6916a17a81ff.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ていく",
+      "member": "〜ていく（変化）.xml",
+      "memberSHA256": "207f6916a17a81ff5b251009c6c52b4dc696aa62a030525350c0e1df6267f921",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:207f6916a17a81ff.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ていく",
+      "member": "〜ていく（変化）.xml",
+      "memberSHA256": "207f6916a17a81ff5b251009c6c52b4dc696aa62a030525350c0e1df6267f921",
+      "sense": 2,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:207f6916a17a81ff.3",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ていく",
+      "member": "〜ていく（変化）.xml",
+      "memberSHA256": "207f6916a17a81ff5b251009c6c52b4dc696aa62a030525350c0e1df6267f921",
+      "sense": 3,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:fe645a9f3183187e.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "〜てはならない",
+      "member": "〜てはならない.xml",
+      "memberSHA256": "fe645a9f3183187ed03733a3ce41f49e9ea04674841e4a3828d10236d5ce87b7",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:ddfdad4e5e676d2b.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ても",
+      "member": "〜ても.xml",
+      "memberSHA256": "ddfdad4e5e676d2b91817cab89fe35c3bd4fc777fc18837d15c3ceec386802a3",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:ddfdad4e5e676d2b.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～ても",
+      "member": "〜ても.xml",
+      "memberSHA256": "ddfdad4e5e676d2b91817cab89fe35c3bd4fc777fc18837d15c3ceec386802a3",
+      "sense": 2,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:4183853d43aaf058.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～というN",
+      "member": "〜というN.xml",
+      "memberSHA256": "4183853d43aaf05826d210651f438f87da0270b02792db7239e8f0fc66e36206",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
     }
   ],
   "bindings": [
@@ -30598,6 +30805,116 @@
       "readerLanguage": "en",
       "references": [
         "jlse:103714.2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.aidani.while",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:ad264c901302c556.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.atode.after",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:98a63b226bf76102.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.kamoshirenai.possibility",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:5ee2847c803b8e1c.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.kotogadekiru.ability",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:e68be6e7b4cb6647.1",
+        "ninjal:e68be6e7b4cb6647.2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.saserareru.causative-passive",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:47c9d631ff954a6e.1",
+        "ninjal:47c9d631ff954a6e.2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.zurai.hard-to",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:4a61e4f253971c3d.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.teiku.aspect",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:207f6916a17a81ff.1",
+        "ninjal:207f6916a17a81ff.2",
+        "ninjal:207f6916a17a81ff.3"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.tewanaranai.prohibition",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:fe645a9f3183187e.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.temo.concessive",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:ddfdad4e5e676d2b.1",
+        "ninjal:ddfdad4e5e676d2b.2"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.temoii.permission",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:0d3873369423a3d6.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.toiu.naming",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "ninjal:4183853d43aaf058.1",
+        "wiktionary:ja-toiu-called"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.toiunowa.topic-definition",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "jlse:93284.1"
+      ]
+    },
+    {
+      "ruleID": "grammar.ja.nodewanaika.rhetorical-conjecture",
+      "ruleVersion": 1,
+      "readerLanguage": "en",
+      "references": [
+        "jlse:70104.1"
       ]
     }
   ]

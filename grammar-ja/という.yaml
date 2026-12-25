@@ -1,4 +1,3 @@
-headword: "という"
 ruleID: "grammar.ja.toiu.naming"
 ruleVersion: 1
 jmdictId: 1922760
@@ -7,6 +6,123 @@ alternativeForms:
 - と言う
 - っていう
 exampleSentences:
-- sentence: コンビニ人間という本を読んだ。
-- sentence: 正常という枠の中にいる。
-- sentence: 明日帰るという話を聞いた。
+- sentence: 私はスミスという男性を知っている。
+  translations:
+    en: I know a guy named Smith.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1053426'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1053426
+      publishedText: 私はスミスという男性を知っている。
+      publishedTextSHA256: e24c1a3c3a012370e14c10442f7baf479a5f934b81098d7e78d658d950128073
+    translation:
+      language: en
+      sentenceID: '885696'
+      currentOwner: Trailsend
+      url: https://tatoeba.org/en/sentences/show/885696
+      publishedText: I know a guy named Smith.
+      publishedTextSHA256: 065a7b7437f17d457b5b852391a80505941da741653e33125ad4d4fa5934fdc4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000309.jsonl
+      line: 198
+      occurrenceID: sent_926eaa1a239a1d76ddb6a05bd620689a
+      translationID: tr_e163e112498c437e00136e04bb484a15
+- sentence: 昔々、タンゴという名前の猫がいました。
+  translations:
+    en: Once upon a time, there was a cat whose name was Tango.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1077283'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1077283
+      publishedText: 昔々、タンゴという名前の猫がいました。
+      publishedTextSHA256: b376342346a1ef3a7991c7cfb6d13b31f74b20350253cdad969edbd60ec70ddf
+    translation:
+      language: en
+      sentenceID: '1074109'
+      currentOwner: tigro1973
+      url: https://tatoeba.org/en/sentences/show/1074109
+      publishedText: Once upon a time, there was a cat whose name was Tango.
+      publishedTextSHA256: bfc9a7ea396f34956e6b10ef59a5b6c02858738ca891d6fb1cb2a98fa2dce516
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000310.jsonl
+      line: 50
+      occurrenceID: sent_8d30ca10e425106ae5336d4aab61eb19
+      translationID: tr_a694d5b184001b8bf583f62056cd3e87
+- sentence: パーシーという人が君の組にいますか。
+  translations:
+    en: Is there a Percy in your class?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '198534'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/198534
+      publishedText: パーシーという人が君の組にいますか。
+      publishedTextSHA256: 584ac1a4501f38c797594ddd0db62db190a8031be875fbb581d7149f1b9e3bc5
+    translation:
+      language: en
+      sentenceID: '35727'
+      currentOwner: CN
+      url: https://tatoeba.org/en/sentences/show/35727
+      publishedText: Is there a Percy in your class?
+      publishedTextSHA256: 4c01dd3e10b8e084c12985862407d0423202b3ea22cbdce6e3d265eb28c947dd
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000220.jsonl
+      line: 61
+      occurrenceID: sent_697e596c50227f69859715492727ad93
+      translationID: tr_5505447882c48daa29d54ab3dc18361d
+- sentence: 「友情」という題で作文を書きなさい。
+  translations:
+    en: Write an essay on "Friendship".
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '236141'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/236141
+      publishedText: 「友情」という題で作文を書きなさい。
+      publishedTextSHA256: 1d8b3f9b0d2305b615cd614fe4b69527e5a9b9172cbd6d5687de563d2d879807
+    translation:
+      language: en
+      sentenceID: '73517'
+      currentOwner: CM
+      url: https://tatoeba.org/en/sentences/show/73517
+      publishedText: Write an essay on "Friendship".
+      publishedTextSHA256: d8f677fd85289ef1f28cb8d7e183b1abcde77b9dba4cc60c7447b026ec7c781b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000293.jsonl
+      line: 295
+      occurrenceID: sent_5f3e2cfb14bcb9ab663f7950980ab026
+      translationID: tr_8f7ef5264bc0d1e4a411085e79a8a783

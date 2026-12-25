@@ -1,4 +1,3 @@
-headword: "というのは"
 ruleID: "grammar.ja.toiunowa.topic-definition"
 ruleVersion: 1
 jmdictId: 1008500
@@ -7,8 +6,123 @@ alternativeForms:
 - と言うのは
 - っていうのは
 exampleSentences:
-- sentence: 自由というのは大切なことだ。
-- sentence: 彼が来ないというのは本当ですか。
-- sentence: 成功するというのは簡単なことではない。
-- sentence: 「一期一会」というのは有名な言葉だ。
-- sentence: 雨だというのは分かっている。
+- sentence: 幸福というのは何ですか。
+  translations:
+    en: What is happiness?
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '423387'
+      currentOwner: phiz
+      url: https://tatoeba.org/en/sentences/show/423387
+      publishedText: 幸福というのは何ですか。
+      publishedTextSHA256: c1af7c490cd0e9fd9c8c0e891078cf2573a9f597dccda2e956186db189be7430
+    translation:
+      language: en
+      sentenceID: '404565'
+      currentOwner: telsfbay
+      url: https://tatoeba.org/en/sentences/show/404565
+      publishedText: What is happiness?
+      publishedTextSHA256: 691c2b51236ed22d0e5fe26fc4db02acb6199b8f40b87f781dcb99fc74a979ec
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000298.jsonl
+      line: 148
+      occurrenceID: sent_0ade9621398488cb50db6daab1118d81
+      translationID: tr_ca561bbb0d123354cb4f25aa9d651bbd
+- sentence: 微分方程式を解くというのは、それを満足するような関数を見つけ出すということだ。
+  translations:
+    en: Resolving a differential equation means finding the functions that satisfy it.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1179651'
+      currentOwner: thyc244
+      url: https://tatoeba.org/en/sentences/show/1179651
+      publishedText: 微分方程式を解くというのは、それを満足するような関数を見つけ出すということだ。
+      publishedTextSHA256: 63108ea7e16f5676425345297f1406e239c41235e324bb0ae54d5c868d937044
+    translation:
+      language: en
+      sentenceID: '1178767'
+      currentOwner: marcelostockle
+      url: https://tatoeba.org/en/sentences/show/1178767
+      publishedText: Resolving a differential equation means finding the functions that satisfy it.
+      publishedTextSHA256: a15f6e7782ca4faae5411af7bcc4a0fbc662697a1a19736184f329fa96f449e1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000315.jsonl
+      line: 116
+      occurrenceID: sent_3c69e0dfc461e43b3a77d249f8c30d0c
+      translationID: tr_d53410ce884e8cbabdb8ee50190f9234
+- sentence: ３年というのは長い時間だと私は思う。
+  translations:
+    en: I think that three years is a long time.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '235262'
+      currentOwner: e4zh1nmcz
+      url: https://tatoeba.org/en/sentences/show/235262
+      publishedText: ３年というのは長い時間だと私は思う。
+      publishedTextSHA256: e8303138c4cff94adc9fbabc785353b675d16a14d421c51a46f1e67d86537e80
+    translation:
+      language: en
+      sentenceID: '8355304'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/8355304
+      publishedText: I think that three years is a long time.
+      publishedTextSHA256: c9dce0757de6a768c4dc1fb3872795890f80c569e1bf95d578764e50ef86c743
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000291.jsonl
+      line: 438
+      occurrenceID: sent_0848f84b4b14e7df151038ddc88c263b
+      translationID: tr_824f3be6749312e9e8726ff7efaccd08
+- sentence: 彼が怪物を見たというのは本当だ。
+  translations:
+    en: It's true that he saw a monster.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '120528'
+      currentOwner: huizi99
+      url: https://tatoeba.org/en/sentences/show/120528
+      publishedText: 彼が怪物を見たというのは本当だ。
+      publishedTextSHA256: 25fb2f782931b3e09c1249050d251a96e13cd9754111dca20cb187119179d74f
+    translation:
+      language: en
+      sentenceID: '283481'
+      currentOwner: CH
+      url: https://tatoeba.org/en/sentences/show/283481
+      publishedText: It's true that he saw a monster.
+      publishedTextSHA256: 8302d93fc6fb5c7766eb6a5692dd7290223eccba409a35c6034b88aec850338b
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000091.jsonl
+      line: 430
+      occurrenceID: sent_e7593af2c6b63e220820c5e8fe4bcbbe
+      translationID: tr_c30c30c108347eeee0531b0111b3a3ec

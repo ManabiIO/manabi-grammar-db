@@ -1,4 +1,3 @@
-headword: "させられる"
 ruleID: "grammar.ja.saserareru.causative-passive"
 ruleVersion: 1
 jmdictMappings:
@@ -8,7 +7,123 @@ examples: []
 alternativeForms:
 - せられる
 exampleSentences:
-- sentence: 毎日残業させられる。
-- sentence: 子供のころ、野菜を食べさせられた。
-- sentence: 校庭を十周走らせられた。
-- sentence: 急な変更に対応させられました。
+- sentence: 彼は無理やり残業させられた。
+  translations:
+    en: He was forced to work overtime.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '99688'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/99688
+      publishedText: 彼は無理やり残業させられた。
+      publishedTextSHA256: 2d2d6afb64c1ba501cfd568e97f465bbab8894bd0f9708d6ac45afbd53933796
+    translation:
+      language: en
+      sentenceID: '304009'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/304009
+      publishedText: He was forced to work overtime.
+      publishedTextSHA256: 5812609c70bba0d3e51f86463fcda4a462d00d52a2a284d3d96fd5a73dc151e1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000051.jsonl
+      line: 334
+      occurrenceID: sent_fb80adf68c1e569f5261787d54c476ad
+      translationID: tr_ac38d4e9ed40289571fb0f3a0461f96f
+- sentence: 子供の頃、毎日母に青野菜を食べさせられた。
+  translations:
+    en: When I was a child, my mother made me eat green vegetables every day.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9149390'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/9149390
+      publishedText: 子供の頃、毎日母に青野菜を食べさせられた。
+      publishedTextSHA256: a73bb08deaea042c00f39822191d32b012dea19cada95b2d535bdbf6a2107607
+    translation:
+      language: en
+      sentenceID: '245841'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/245841
+      publishedText: When I was a child, my mother made me eat green vegetables every day.
+      publishedTextSHA256: faf53645e5ae1d9a56db14609565e7d9de64d545f0c6b355efce31a53573bfbb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000391.jsonl
+      line: 225
+      occurrenceID: sent_e1af0455906bd72bf88ddb0c1116a073
+      translationID: tr_26b33800386ddd21dd3219309d22c53a
+- sentence: 無理やりその用紙に署名させられたんだ。
+  translations:
+    en: I was forced to sign the form.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9773628'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/9773628
+      publishedText: 無理やりその用紙に署名させられたんだ。
+      publishedTextSHA256: 83fdd6092c0a95c3ca370ff1649156a2b7f682a965c71dda03cedc67caeb09fe
+    translation:
+      language: en
+      sentenceID: '436018'
+      currentOwner: aliene
+      url: https://tatoeba.org/en/sentences/show/436018
+      publishedText: I was forced to sign the form.
+      publishedTextSHA256: 5296a04737b50554d4ed27a09e80e63754384d2f8f9649e0f908117af8a830d2
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000403.jsonl
+      line: 113
+      occurrenceID: sent_81a3f7328a31aef59efa92e03e9378a7
+      translationID: tr_010ff091d09a262c39d7a0910dab4c36
+- sentence: 彼女の発言にイライラさせられた。
+  translations:
+    en: Her remark got on my nerves.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1470739'
+      currentOwner: may
+      url: https://tatoeba.org/en/sentences/show/1470739
+      publishedText: 彼女の発言にイライラさせられた。
+      publishedTextSHA256: bd03a8572d4c934e242f546ea77b4370c606fe22a91b9ef4ac88e778cba93a6a
+    translation:
+      language: en
+      sentenceID: '966035'
+      currentOwner: sacredceltic
+      url: https://tatoeba.org/en/sentences/show/966035
+      publishedText: Her remark got on my nerves.
+      publishedTextSHA256: 8e621d3da5e4b6e1258da0507a705dfdd1e470a50f6ab89864993cdcba8f2d4d
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000319.jsonl
+      line: 490
+      occurrenceID: sent_1686edef717d95fceb6e5fb8fcd0049a
+      translationID: tr_5180b43dacd078a04af0067bba645d1c

@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from audit_coverage import coverage
 from audit_guide_fragments import PDF_PINS, targets
-from content import (PROVISIONAL_CORE_RULE_IDS, example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections,
+from content import (example_digest, collect_rows, collect_public_rows, public_catalog, parse_markdown_sections,
                      validate_guides, validate_source_content)
 from create_stub_entry import build_markdown_stub
 
@@ -94,7 +94,10 @@ class LearnerContentTests(unittest.TestCase):
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
             self.assertEqual(set(pdfs[url]), {""})
         for _, _, _, data in rows:
-            validate_guides(data, allow_missing=data["ruleID"] in PROVISIONAL_CORE_RULE_IDS)
+            validate_guides(data)
+            self.assertTrue(any(b["references"] for b in data.get("referenceBindings", [])), data["ruleID"])
+            for example in data.get("exampleSentences", []):
+                self.assertTrue(example["provenance"]["sentenceDB"], data["ruleID"])
             self.assertFalse(any("Meaning" in section for section in data["info"].values()))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
         for rule, ja_id, en_id in [
@@ -107,6 +110,12 @@ class LearnerContentTests(unittest.TestCase):
             self.assertEqual(pair["translationOrigin"], "source-unknown")
             self.assertEqual(pair["provenance"]["translation"]["sentenceID"], en_id)
             self.assertEqual(pair["translations"]["en"], pair["provenance"]["translation"]["publishedText"])
+
+    def test_core_lessons_cannot_publish_matcher_fixtures_as_examples(self):
+        data = {"ruleID": "grammar.ja.aidani.while", "info": {}, "examples": [],
+                "exampleSentences": [{"sentence": "fixture"}]}
+        with self.assertRaisesRegex(ValueError, "verified Sentence DB source"):
+            validate_source_content([("ja", "あいだに", 1, data)])
 
     def test_public_catalog_rejects_entry_without_a_binding_or_guide(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))

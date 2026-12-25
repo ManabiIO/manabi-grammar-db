@@ -1,4 +1,3 @@
-headword: "のではないか"
 ruleID: "grammar.ja.nodewanaika.rhetorical-conjecture"
 ruleVersion: 1
 jmdictMappings:
@@ -13,8 +12,123 @@ alternativeForms:
 - ではないでしょうか
 - んじゃないかな
 exampleSentences:
-- sentence: 彼はもう知っているのではないか。
-- sentence: 雨が降るんじゃないかな。
-- sentence: 間違いではないでしょうか。
-- sentence: 本当なのではないかと思います。
-- sentence: 難しいんじゃないですか。
+- sentence: 自信はないが、彼女は来るのではないかと思う。
+  translations:
+    en: I am not sure but she may come.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1185750'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1185750
+      publishedText: 自信はないが、彼女は来るのではないかと思う。
+      publishedTextSHA256: 42c66e1f6e6cd5ee661dd4850c36b10648dcdc96d24ee5db0df3cf59a616edca
+    translation:
+      language: en
+      sentenceID: '310776'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/310776
+      publishedText: I am not sure but she may come.
+      publishedTextSHA256: 2c54ba02a808d040da4f4e259f652062ceb6804b1385663f1da7e8360fc0a526
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000315.jsonl
+      line: 338
+      occurrenceID: sent_02e90aa65e5b109df869ad7b1294a2c5
+      translationID: tr_5a12632f78b290b3a2561bd465d55323
+- sentence: 困ったことになるのではないかと心配だ。
+  translations:
+    en: I am afraid there will be trouble.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1207531'
+      currentOwner: bunbuku
+      url: https://tatoeba.org/en/sentences/show/1207531
+      publishedText: 困ったことになるのではないかと心配だ。
+      publishedTextSHA256: 3bc205b2f03eb4cea28ea59e7cde315b142b648b862473f08f4718626c580602
+    translation:
+      language: en
+      sentenceID: '323519'
+      currentOwner: frpzzd
+      url: https://tatoeba.org/en/sentences/show/323519
+      publishedText: I am afraid there will be trouble.
+      publishedTextSHA256: 32ac1c7075ddf17c32ad8c59dba4ff4909bbc5186fe1fefdae179ff127144a00
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000316.jsonl
+      line: 237
+      occurrenceID: sent_a1034b4f6bd22d6b79c715a3dce3292d
+      translationID: tr_f0fb53eace62a9af049d955b90073d39
+- sentence: みんな、腹減ってるんじゃないかな。
+  translations:
+    en: I think everybody's hungry.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '9969924'
+      currentOwner: small_snow
+      url: https://tatoeba.org/en/sentences/show/9969924
+      publishedText: みんな、腹減ってるんじゃないかな。
+      publishedTextSHA256: 0fe20a90b8a48cb1a5f85d8ed690296d769097d77b67b86c5e25b59ccc91bfe5
+    translation:
+      language: en
+      sentenceID: '5166581'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/5166581
+      publishedText: I think everybody's hungry.
+      publishedTextSHA256: f50bf555e8760d9a39840967a44f961e072249382a236fcb0e7e8da0217442eb
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000408.jsonl
+      line: 84
+      occurrenceID: sent_36bc311d1730b4cfd48517ef0752e91d
+      translationID: tr_db4b94af09ea40f42ac8f4f26df91a85
+- sentence: そうしないほうがいいんじゃないかな。
+  translations:
+    en: Maybe you'd better not do that.
+  translationOrigin: source-unknown
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '3563143'
+      currentOwner: arnab
+      url: https://tatoeba.org/en/sentences/show/3563143
+      publishedText: そうしないほうがいいんじゃないかな。
+      publishedTextSHA256: d3330187b1aa9f2da46847d2fb66e8b5d5ca29e7f0d20657346d894261ea3ee0
+    translation:
+      language: en
+      sentenceID: '3563095'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/3563095
+      publishedText: Maybe you'd better not do that.
+      publishedTextSHA256: 8d37a4ac35ad261f7115e24032ba5c5c1b1aa006e6220eaaa093b99617d7c7a4
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000353.jsonl
+      line: 305
+      occurrenceID: sent_e8b2f650b53e9b3197c5a2ed0bfc451f
+      translationID: tr_c4cef6b8bf786b39eac9b4453d0e6573
