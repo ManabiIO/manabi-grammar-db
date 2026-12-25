@@ -105,7 +105,11 @@ def select_blocks(body, selector):
             raw = block[len(start):]
             body = rest.lstrip()
             if operation == "skip":
-                render_inline(raw)  # Reject nested or unsupported markup here too.
+                # A skipped paragraph can cite a dictionary. Never copy external
+                # links into the excerpt or skip past nested markup.
+                raw = re.sub(r'<a href="https://dictionary\.goo\.ne\.jp/word/(?:%[A-F0-9]{2})+/" '
+                             r'rel="nofollow noreferrer">([^<>]+)</a>', r'\1', raw)
+                render_inline(raw)
             elif tag in ("ol", "ul"):
                 result.append(render_list(raw, tag == "ol"))
             else:

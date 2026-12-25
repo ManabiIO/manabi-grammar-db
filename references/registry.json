@@ -24528,6 +24528,28 @@
       "memberSHA256": "4183853d43aaf05826d210651f438f87da0270b02792db7239e8f0fc66e36206",
       "sense": 1,
       "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "jlse:77438.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 77438,
+      "revisionNumber": 1,
+      "revisionGUID": "C2C8EE46-4693-4B25-B698-0F6549551964",
+      "authorID": 7810,
+      "author": "broccoli forest",
+      "bodySHA256": "f48f98c2fc8b28f0098bc0401b5885104fa1c2feb8074229002a6c36caae8ef9",
+      "selector": {
+        "skip": [
+          "p",
+          "p"
+        ],
+        "take": [
+          "p"
+        ]
+      },
+      "reviewedAt": "2026-12-25"
     }
   ],
   "bindings": [
@@ -30906,7 +30928,8 @@
       "ruleVersion": 1,
       "readerLanguage": "en",
       "references": [
-        "jlse:93284.1"
+        "jlse:93284.1",
+        "jlse:77438.1"
       ]
     },
     {

@@ -68,6 +68,17 @@ class AnswerTests(unittest.TestCase):
         self.assertEqual(self.select(f'<p><a href="{url}">links</a></p>', "firstParagraph"),
                          f"links ({url})")
 
+    def test_dictionary_link_is_allowed_only_in_skipped_context(self):
+        body = ('<p><a href="https://dictionary.goo.ne.jp/word/%E7%9B%AE/" '
+                'rel="nofollow noreferrer">目</a></p><p>B</p>')
+        selector = {"skip": ["p"], "take": ["p"]}
+        self.assertEqual(self.select(body, selector), "B")
+        with self.assertRaises(ValueError):
+            self.select(body, "firstParagraph")
+        for bad in (body.replace("目", "<em>目</em>"), body.replace("goo.ne.jp", "example.org")):
+            with self.assertRaises(ValueError):
+                self.select(bad, selector)
+
     def test_reviewed_bilingual_pattern_preserves_line_order_and_rejects_unmatched_slots(self):
         selector = {"skip": [], "take": ["p", "pattern"]}
         body = "<p>Intro</p><blockquote>\n<p>[A] [B] [C]<br />\n[A] &amp; [B] [C]</p>\n</blockquote>"
