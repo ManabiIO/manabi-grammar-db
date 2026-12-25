@@ -45,7 +45,7 @@ mise exec -- python scripts/build_lesson_sources.py \
   --output /path/to/lesson-sources.json
 ```
 
-The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,771 placements, stores 1,638 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
+The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,774 placements, stores 1,641 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
 
 For a private SQLite build, `--lesson-sources` checks the registry digest and the exact order of each lesson’s references. A partial import through `--source-catalog` or the legacy `--reference-catalog` must also match current rule versions and approved references. Keep the web exporter’s `reference-details.json` paired with its original catalog identity. If the builder reports a stale version, regenerate both files from the matching release. An imported graph checks each bound capture against its current Takoboto entry.
 
@@ -145,7 +145,7 @@ For 80 NINJAL sense selections, `getSourceEntry` also exposes `entry.senseEviden
 
 For display, use `entry.formationSegments` from a freshly built catalog. Each position corresponds to the same index in `entry.formations`. Render each segment’s `text` as plain text, applying strikethrough when `strikethrough` is true. Skip empty lists (23 blank source fields) and `null` (the ようもない entry gives a ようがない formation). The original formation strings retain the publisher’s inline notation, including two irregular closing tags. Never insert them as HTML.
 
-Use `getNinjalSenses(ruleID, catalog)` for the 644 reviewed placements across 362 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
+Use `getNinjalSenses(ruleID, catalog)` for the 647 reviewed placements across 362 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
 Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,582 resolved positions with 1,596 destinations, counting repeats.
 
@@ -198,7 +198,7 @@ for (const neighbor of Object.values(view.outgoing.neighbors)) {
 }
 ```
 
-To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 385 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
+To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 382 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
 
 ```sh
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json --reference ninjal:3dc308caa55c4c2e.2 --kind similar
