@@ -383,6 +383,8 @@ if (graph !== undefined) {
 
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
+    const indexedHistory = ManabiGrammarDbClient.prepareCatalog(history);
+    const indexedJapanese = ManabiGrammarDbClient.prepareCatalog(jaWiki);
     const rows = client.all();
     const queryShared = bundle && indexSharedLessonSources(bundle, rows, registrySHA256);
     for (const row of rows) {
@@ -476,6 +478,9 @@ try {
             for (const key of fields) assert.deepEqual(entry[key], ref[key], entry.referenceID + ' ' + key);
         }
         const hits = client.getJGramHistory(ruleID, history);
+        assert.deepEqual(client.getJGramHistory(ruleID, indexedHistory), hits, ruleID + ' indexed history');
+        assert.deepEqual(client.getWiktionaryDefinitions(ruleID, indexedJapanese),
+            client.getWiktionaryDefinitions(ruleID, jaWiki), ruleID + ' indexed Japanese Wiktionary');
         const expectedHits = expectedHistory.get(ruleID);
         assert.deepEqual(hits.map(h => h.capture.captureKey), [...expectedHits.keys()].map(c => c.captureKey), ruleID);
         for (const hit of hits) {

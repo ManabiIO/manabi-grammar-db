@@ -153,9 +153,10 @@ export interface WiktionaryCatalogEntry {
     pageTitle: string;
     revision: number;
     wikitextSHA256: string;
-    selector: { sectionPath: string[]; definitionPath: number[] };
+    selector: { sectionPath: string[]; definitionPath: number[]; usageLines?: number[] };
+    usageNotes?: Array<{ line: number; text: string }>;
     reviewedAt: string;
-    contentLanguage: 'en';
+    contentLanguage: 'en' | 'ja';
     targetLanguage: string;
     excerpt: string;
     sourceURL: string;
@@ -286,6 +287,7 @@ export interface JGramHistoryCapture {
     notes: Array<{ position: number; text: string; credits: string }>;
     relationships: Array<Record<string, unknown>>;
     noteLinks: Array<Record<string, unknown>>;
+    commentLinks?: Array<Record<string, unknown>>;
 }
 
 export interface JGramHistoryCatalog {
@@ -300,6 +302,7 @@ export interface JGramHistoryHit {
     direct: boolean;
     relationships: Array<Record<string, unknown>>;
     noteLinks: Array<Record<string, unknown>>;
+    commentLinks?: Array<Record<string, unknown>>;
 }
 
 export interface GrammarJmdictMapping {

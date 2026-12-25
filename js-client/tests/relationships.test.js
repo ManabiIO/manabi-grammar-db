@@ -78,12 +78,16 @@ describe('directed JGram relationship graph', () => {
         const read = () => client.getJGramHistory(ruleID, { ...catalog, captures: [discussion] });
         expect(read()).toEqual([{ source, capture: discussion, direct: false,
             relationships: [], noteLinks: [], commentLinks: [mention] }]);
+        const prepare = () => ManabiGrammarDbClient.prepareCatalog({ ...catalog, captures: [discussion] });
+        expect(client.getJGramHistory(ruleID, prepare())).toEqual(read());
         for (const value of [null, {}, [{ ...mention, credits: '' }], [{ ...mention, targetLabel: 'other' }],
             [{ ...mention, commentPosition: -1 }], [{ ...mention, targetPageURL: 'https://example.org' }]]) {
             discussion.commentLinks = value;
+            expect(prepare).toThrow(/discussion reference/);
             expect(read).toThrow(/discussion reference/);
         }
         discussion.commentLinks = [{ ...mention, targetBinding: { ...binding, ruleVersion: 0 } }];
+        expect(() => client.getJGramHistory(ruleID, prepare())).toThrow(/Stale/);
         expect(read).toThrow(/Stale/);
         expect(hit.source).toEqual(source);
         expect(client.getJGramHistory('missing', catalog)).toEqual([]);

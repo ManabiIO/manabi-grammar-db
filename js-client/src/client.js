@@ -147,12 +147,29 @@ function deepCloneFreeze(value, active = new WeakSet()) {
     }
 }
 
+function validateCapture(capture, seen) {
+    if (!capture || typeof capture !== 'object' ||
+        !/^[a-f0-9]{64}$/.test(capture.captureKey) || seen.has(capture.captureKey) ||
+        !/^\d{14}$/.test(capture.archiveTimestamp) ||
+        !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/.test(capture.sourceURL) ||
+        capture.archiveURL !== 'https://web.archive.org/web/' + capture.archiveTimestamp + 'id_/' + capture.sourceURL ||
+        !Array.isArray(capture.notes) || !Array.isArray(capture.relationships) || !Array.isArray(capture.noteLinks)) {
+        throw new Error('Invalid or duplicate JGram capture');
+    }
+    seen.add(capture.captureKey);
+    const comments = capture.commentLinks;
+    if (comments !== undefined && (!Array.isArray(comments) ||
+        comments.some(link => !validCommentLink(link, capture)))) {
+        throw new Error('Invalid JGram discussion reference');
+    }
+}
+
 function validateAndIndexCatalog(catalog) {
     if (catalog?.schemaVersion !== 1 || !catalog.source || typeof catalog.source !== 'object') {
         throw new Error('Invalid or unsupported grammar catalog');
     }
     const id = catalog.source.id;
-    if (id === 'takoboto' || id === 'wiktionary' || id === 'jlse') {
+    if (id === 'takoboto' || id === 'wiktionary' || id === 'jawiktionary' || id === 'jlse') {
         if (!Array.isArray(catalog.entries)) throw new Error('Invalid catalog entries');
         const byRuleID = new Map();
         for (const entry of catalog.entries) {
@@ -199,18 +216,11 @@ function validateAndIndexCatalog(catalog) {
             if (list[list.length - 1] !== capture) list.push(capture);
         };
         for (const capture of catalog.captures) {
-            if (!capture || typeof capture !== 'object' ||
-                !/^[a-f0-9]{64}$/.test(capture.captureKey) || seen.has(capture.captureKey) ||
-                !/^\d{14}$/.test(capture.archiveTimestamp) ||
-                !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/.test(capture.sourceURL) ||
-                capture.archiveURL !== 'https://web.archive.org/web/' + capture.archiveTimestamp + 'id_/' + capture.sourceURL ||
-                !Array.isArray(capture.notes) || !Array.isArray(capture.relationships) || !Array.isArray(capture.noteLinks)) {
-                throw new Error('Invalid or duplicate JGram capture');
-            }
-            seen.add(capture.captureKey);
+            validateCapture(capture, seen);
             addRule(capture.currentBinding?.ruleID, capture);
             for (const link of capture.relationships) addRule(link?.targetBinding?.ruleID, capture);
             for (const link of capture.noteLinks) addRule(link?.targetBinding?.ruleID, capture);
+            for (const link of capture.commentLinks ?? []) addRule(link.targetBinding?.ruleID, capture);
         }
         return { kind: 'jgram-wayback', byRuleID };
     }
@@ -504,7 +514,7 @@ export class ManabiGrammarDbClient {
             .filter(b => b.readerLanguage === 'en' && b.ruleVersion === row.data.ruleVersion)
             .flatMap(b => b.references.filter(id => id.startsWith(source.id + ':')));
         const prepared = CATALOG_INDEXES.get(catalog);
-        const matches = prepared?.kind === 'wiktionary'
+        const matches = prepared?.kind === source.id
             ? (prepared.byRuleID.get(ruleID) ?? [])
             : catalog.entries.filter(entry => entry?.ruleID === ruleID);
         const byID = new Map(matches.map(entry => [entry.referenceID, entry]));
@@ -658,41 +668,15 @@ export class ManabiGrammarDbClient {
         };
         const prepared = CATALOG_INDEXES.get(catalog);
         const result = [];
-        if (prepared?.kind === 'jgram-wayback') {
-            for (const capture of prepared.byRuleID.get(ruleID) ?? []) {
-                const direct = matches(capture.currentBinding);
-                const relationships = capture.relationships.filter(link => matches(link.targetBinding));
-                const noteLinks = capture.noteLinks.filter(link => matches(link.targetBinding));
-                if (direct || relationships.length || noteLinks.length) {
-                    if ((direct && capture.sourceEntryID !== capture.currentBinding.entryID) ||
-                        capture.notes.some(note => !note.credits?.trim() || !note.text?.trim())) {
-                        throw new Error('Uncredited or mismatched JGram capture');
-                    }
-                    result.push({ source, capture, direct, relationships, noteLinks });
-                }
-            }
-            return result;
-        }
+        const captures = prepared?.kind === 'jgram-wayback'
+            ? (prepared.byRuleID.get(ruleID) ?? []) : catalog.captures;
         const seen = new Set();
-        for (const capture of catalog.captures) {
-            if (!capture || typeof capture !== 'object' ||
-                !/^[a-f0-9]{64}$/.test(capture.captureKey) || seen.has(capture.captureKey) ||
-                !/^\d{14}$/.test(capture.archiveTimestamp) ||
-                !/^http:\/\/(?:www\.)?jgram\.org(?::80)?\/pages\/viewOne\.php\?tagE=[^&#\s]+(?:&date=2015-2-24)?$/.test(capture.sourceURL) ||
-                capture.archiveURL !== 'https://web.archive.org/web/' + capture.archiveTimestamp + 'id_/' + capture.sourceURL ||
-                !Array.isArray(capture.notes) || !Array.isArray(capture.relationships) || !Array.isArray(capture.noteLinks)) {
-                throw new Error('Invalid or duplicate JGram capture');
-            }
-            seen.add(capture.captureKey);
+        for (const capture of captures) {
+            validateCapture(capture, seen);
             const direct = matches(capture.currentBinding);
             const relationships = capture.relationships.filter(link => matches(link.targetBinding));
             const noteLinks = capture.noteLinks.filter(link => matches(link.targetBinding));
-            const comments = capture.commentLinks;
-            if (comments !== undefined && (!Array.isArray(comments) ||
-                comments.some(link => !validCommentLink(link, capture)))) {
-                throw new Error('Invalid JGram discussion reference');
-            }
-            const commentLinks = comments?.filter(link => matches(link.targetBinding));
+            const commentLinks = capture.commentLinks?.filter(link => matches(link.targetBinding));
             if (direct || relationships.length || noteLinks.length || commentLinks?.length) {
                 if ((direct && capture.sourceEntryID !== capture.currentBinding.entryID) ||
                     capture.notes.some(note => !note.credits?.trim() || !note.text?.trim())) {
