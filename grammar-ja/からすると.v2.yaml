@@ -3,74 +3,36 @@ ruleVersion: 3
 jmdictId: 2028250
 examples: []
 exampleSentences:
-- sentence: このことからすると、久政は優れた外交能力を持っていたのではないかと思われる。
+- sentence: 買い手の立場からするとこれらのＣＤプレーヤーの値段は高すぎる。
   translations:
-    en: Taking this into account, Hisamasa seems to have had superior ability in diplomacy.
-  translationOrigin: human
-  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
-  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02634
-  provenance:
-    provider: NICT Kyoto
-    original:
-      language: ja
-      sentenceID: '39'
-      url: https://ja.wikipedia.org/w/index.php?curid=102938
-      publishedText: このことからすると、久政は優れた外交能力を持っていたのではないかと思われる。
-      publishedTextSHA256: 77ca5ee2a83bbf7e1858101baea3cbfb9c7f000ba727c45d0b88d0ddc357f7cb
-    translation:
-      language: en
-      sentenceID: '39'
-      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
-      publishedText: Taking this into account, Hisamasa seems to have had superior ability in diplomacy.
-      publishedTextSHA256: 8983faedf89f8820be20a1272ceb7d35683622f903ec92933f17c9d851295007
-    translationRelation: direct
-    license:
-      id: CC-BY-SA-3.0
-      url: https://creativecommons.org/licenses/by-sa/3.0/
-    article:
-      member: PNM/PNM02634.xml
-      sha256: c58c4f4ae0b6fbed95bc1e7fe52649c6c0c5affa3e5b327fa56aefd9c2f406a3
-      title: 浅井久政
-      pageID: '102938'
-      dump: jawiki-20090527-pages-articles.xml
-      primaryTranslatorID: MY_6634
-      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Ayakey(id:115486), Reggaeman(id:6214), Cprobot(id:97843), 麝香(id:89874), CommonsDelinker(id:84593), Sakurako h(id:80733), Yanahan(id:2437), 味っ子(id:17086), Bakira(id:184047), ブレイズマン(id:183852), Giniro(id:39859), GAVVA(id:47103), Kagetudo(id:163875), Kurz(id:1601), Loafer(id:270948), Kazukiokumura(id:142935), Kangoshiyouichi(id:100531), 海衛士(id:19229), Loveless(id:129239), こぶまき(id:38278), Yas(id:739), U.S.S.Momotaro(id:646), NDR(id:5500), Louperibot(id:128971), 浅井久政(id:27407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
-    historyURL: https://ja.wikipedia.org/w/index.php?curid=102938&action=history
-    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Izayohi(id:13095), Ayakey(id:115486), Reggaeman(id:6214), Cprobot(id:97843), 麝香(id:89874), CommonsDelinker(id:84593), Sakurako h(id:80733), Yanahan(id:2437), 味っ子(id:17086), Bakira(id:184047), ブレイズマン(id:183852), Giniro(id:39859), GAVVA(id:47103), Kagetudo(id:163875), Kurz(id:1601), Loafer(id:270948), Kazukiokumura(id:142935), Kangoshiyouichi(id:100531), 海衛士(id:19229), Loveless(id:129239), こぶまき(id:38278), Yas(id:739), U.S.S.Momotaro(id:646), NDR(id:5500), Louperibot(id:128971), 浅井久政(id:27407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
-
-      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
-    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
-    sentenceDB:
-      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
-      occurrenceID: sent_bb1a114c34f89a96d480b3f18509d24f
-      translationID: tr_4d66819d5c0ea99d6facf3abe9e8b434
-- sentence: "この空模様からすると、雨になりそうだ。"
-  translations:
-    en: "Judging from the look of the sky, it is likely to rain."
+    en: From the buyer's point of view, the prices of these CD players are too high.
   translationOrigin: source-unknown
   provenance:
     provider: Tatoeba
     original:
       language: ja
-      sentenceID: "222272"
-      currentOwner: "small_snow"
-      url: https://tatoeba.org/en/sentences/show/222272
-      publishedText: "この空模様からすると、雨になりそうだ。"
-      publishedTextSHA256: d11355cf9ccd974de5854e9089568d4d28145bde155fc9f2762b96c6540e4e38
+      sentenceID: '121507'
+      attribution: Tatoeba contributors, sentence 121507 (no current owner in export)
+      corpus: Tanaka Corpus
+      corpusID: '107526'
+      corpusURL: https://www.edrdg.org/wiki/Tanaka_Corpus.html
+      url: https://tatoeba.org/en/sentences/show/121507
+      publishedText: 買い手の立場からするとこれらのＣＤプレーヤーの値段は高すぎる。
+      publishedTextSHA256: 7c3ff341868a19ca8c4a5f4f144df57ab1b885d8da7593d8897452e5d96f0c84
     translation:
       language: en
-      sentenceID: "18150"
-      currentOwner: "mamat"
-      url: https://tatoeba.org/en/sentences/show/18150
-      publishedText: "Judging from the look of the sky, it is likely to rain."
-      publishedTextSHA256: 64ac75f9309e4f199ca4d1d8e4fc257d827206d927caecedf1be94bbfb5842ec
+      sentenceID: '282498'
+      currentOwner: CK
+      url: https://tatoeba.org/en/sentences/show/282498
+      publishedText: From the buyer's point of view, the prices of these CD players are too high.
+      publishedTextSHA256: 92fc0bc0ef1f0982b0f0a4e6afae10bf3f716735b09d678b4e55fa4cdc3cfb84
     translationRelation: direct
     license:
       id: CC BY 2.0 FR
       url: https://creativecommons.org/licenses/by/2.0/fr/
     sentenceDB:
       snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
-      shard: "jsonl/ja/tatoeba-ja/000266.jsonl"
-      line: 324
-      occurrenceID: sent_725aed9e48d9f9bc51cd0a6e486f9dd6
-      translationID: tr_47f5d2f368979c268de5ecf03920293e
+      shard: jsonl/ja/tatoeba-ja/000093.jsonl
+      line: 378
+      occurrenceID: sent_dda4a448c4624946e531543bc1bbec70
+      translationID: tr_bafe78946c45d474f820eed70d95060a
