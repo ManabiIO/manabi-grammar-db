@@ -2,6 +2,7 @@ export interface GrammarResourceLink {
     name: string;
     url: string;
     recommended?: boolean;
+    exampleLink?: boolean;
     description?: string;
 }
 
@@ -11,6 +12,7 @@ export interface GrammarGuideRow {
     name: string;
     url: string;
     recommended: boolean;
+    exampleLink: boolean;
 }
 
 export interface GrammarLocaleSections {
@@ -40,7 +42,7 @@ export interface GrammarExampleSentence {
     sentence: string;
     translations?: Record<string, string>;
     sourceUrl?: string;
-    translationOrigin?: 'source-unknown' | 'human' | 'human-reviewed' | 'ai';
+    translationOrigin?: 'source-unknown' | 'human' | 'human-reviewed' | 'human-original' | 'ai';
     translationEvidence?: string;
     illustratedVariant?: GrammarIllustratedVariant;
     provenance?: Record<string, unknown>;
@@ -378,3 +380,134 @@ export class ManabiJmdictLexiconClient {
     getCandidates(expression: string, reading?: string): JmdictCandidate[];
     close(): void;
 }
+
+export default ManabiGrammarDbClient;
+
+export type GraphKind =
+    | 'related' | 'archived-related' | 'comment-link' | 'note-link'
+    | 'synonym' | 'antonym' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
+
+export interface CreditedSource {
+    id: string;
+    name: string;
+    licenseID: string;
+    licenseURL: string;
+    attribution: string;
+    modifications: string;
+    [key: string]: unknown;
+}
+
+export type LessonIdentity = Pick<RelationshipNode, 'ruleID' | 'ruleVersion'>;
+
+export interface GraphReference {
+    sourceID: string;
+    title?: string | null;
+    sourceURL?: string;
+    category?: string;
+    bindings: LessonIdentity[];
+    alternativeForm?: string;
+    usageCitation?: {
+        text: string;
+        field: 'usage' | 'usageNotes';
+        quotePosition: number;
+        sha256: string;
+        reviewedAt: string;
+    };
+    [key: string]: unknown;
+}
+
+export interface GraphPosition {
+    sourceID: string;
+    originReferenceID: string;
+    kind: GraphKind;
+    position: number;
+    targetReferenceIDs: string[];
+    candidateReferenceIDs?: string[];
+    resolution?: string;
+    label?: string;
+    notePosition?: number;
+    commentPosition?: number;
+    sourceLine?: number;
+    [key: string]: unknown;
+}
+
+export interface GraphRecords {
+    sources: Record<string, CreditedSource & { attributionURL: string }>;
+    references: Record<string, GraphReference>;
+    positions: Record<string, GraphPosition>;
+}
+
+export type GraphLesson = Pick<GrammarData, 'ruleVersion' | 'targetLanguage' | 'headword' | 'variant'>;
+
+export interface PortableRelationshipGraph extends GraphRecords {
+    schemaVersion: 1;
+    rules: Record<string, GraphLesson & { referenceIDs: string[]; outgoing: string[]; incoming: string[] }>;
+}
+
+export interface GraphDirection {
+    neighbors: Record<string, GraphLesson & { positions: string[] }>;
+    withoutNeighbor: string[];
+}
+
+export interface CitationGroup {
+    originReferenceID: string;
+    kind: GraphKind;
+    notePosition?: number;
+    commentPosition?: number;
+    sourceLine?: number;
+    positions: string[];
+    targets: Record<string, string[]>;
+}
+
+export function lookupRelationshipGraph(
+    graph: PortableRelationshipGraph, ruleID: string, kind?: GraphKind | null
+): GraphRecords & { ruleID: string; lesson: GraphLesson; outgoing: GraphDirection; incoming: GraphDirection };
+
+export function indexReferenceGraph(
+    graph: PortableRelationshipGraph
+): (referenceID: string, kind?: GraphKind | null) => GraphRecords & {
+    referenceID: string;
+    outgoing: string[];
+    incoming: string[];
+};
+
+export function indexCitationGroups(
+    graph: PortableRelationshipGraph
+): (ruleID: string, kind?: GraphKind | null) => GraphRecords & {
+    ruleID: string;
+    groups: CitationGroup[];
+    lessons: Record<string, GraphLesson>;
+};
+
+export interface LessonSourceEntry {
+    referenceID: string;
+    sourceID: 'takoboto' | 'wiktionary' | 'jawiktionary' | 'jlse' | 'ninjal';
+    targetLanguage: string;
+    contentLanguage: string;
+    sourceURL?: string;
+    excerpt?: string;
+    meaning?: string;
+    usage?: string;
+    [key: string]: unknown;
+}
+
+export interface LessonSourceBundle {
+    schemaVersion: 1;
+    registrySHA256: string;
+    sources: Record<string, CreditedSource>;
+    entries: Record<string, LessonSourceEntry>;
+    lessons: Record<string, GrammarReferenceBinding & { readerLanguage: 'en' }>;
+}
+
+export interface LessonSourceHit {
+    source: CreditedSource;
+    entry: LessonSourceEntry;
+}
+
+export function lookupLessonSources(
+    bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string
+): LessonSourceHit[];
+
+export function indexSharedLessonSources(
+    bundle: LessonSourceBundle, rows: Iterable<GrammarRow>, registrySHA256: string
+): (ruleID: string) => Array<LessonSourceHit & { others: LessonIdentity[] }>;

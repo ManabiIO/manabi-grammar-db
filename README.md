@@ -17,7 +17,7 @@ WHERE ruleID = ?
 ORDER BY contentLocale, guideIndex;
 ```
 
-In the JS client, read `client.getByRuleID(ruleID)?.data.info.en?.Guides` for the English companion. Check the variant when linking by headword. A publisher can cover different senses on different pages or in different sections of the same article.
+In the JS client, call `client.getGuides(ruleID, 'en')` for the English companion, including the `exampleLink` flag. Check the variant when linking by headword. A publisher can cover different senses on different pages or in different sections of the same article.
 
 When `exampleLink` is true, the guide opens at an example of this lesson’s sense. Offer a link to the publisher and keep the fragment intact. For 〜まじき and と伝えていただけませんか these links are the only example source. The coverage audit’s `--missing examples` lists lessons without a Sentence DB selection. Use `--missing exampleAccess` to find lessons that also lack a reviewed example link. Only embedded sentences count toward `examplePlacements`.
 

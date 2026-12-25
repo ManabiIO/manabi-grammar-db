@@ -125,6 +125,11 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(dts).toContain('getNinjalSenses(ruleID: string, catalog: Readonly<NinjalCatalog>)');
         expect(dts).toContain('getNinjalComparisons(ruleID: string, catalog: Readonly<NinjalCatalog>)');
         expect(dts).toContain('getStackExchangeAnswers(ruleID: string, catalog: Readonly<StackExchangeCatalog>)');
+        expect(dts).toContain('export default ManabiGrammarDbClient;');
+        for (const name of ['lookupRelationshipGraph', 'indexReferenceGraph', 'indexCitationGroups',
+            'lookupLessonSources', 'indexSharedLessonSources']) {
+            expect(dts).toContain('export function ' + name + '(');
+        }
         expect(dts).toContain('export function indexNinjalComparisons(');
         const distPkg = JSON.parse(readFileSync(join(distDir, 'package.json'), 'utf8'));
         expect(distPkg.types).toBe('./index.d.ts');
@@ -276,6 +281,13 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
     });
 
     it('returns ordered guide rows and resolves entries by external reference ID', () => {
+        for (const id of ['grammar.ja.source.takoboto.1345', 'grammar.ja.source.takoboto.1598']) {
+            const guides = client.getGuides(id);
+            expect(guides.some(g => g.exampleLink)).toBe(true);
+            expect(guides).toEqual(client.getGuides(id, 'en'));
+            expect(guides.map(g => g.exampleLink)).toEqual(
+                client.getByRuleID(id).data.info.en.Guides.map(g => Boolean(g.exampleLink)));
+        }
         const gaGuides = client.getGuides('grammar.ja.ga.subject', 'en');
         expect(gaGuides.length).toBeGreaterThan(0);
         expect(gaGuides[0]).toMatchObject({

@@ -39,14 +39,14 @@ const SELECT_INCOMING_RELATIONSHIPS = `
 `;
 
 const SELECT_GUIDES_BY_RULE = `
-    SELECT contentLocale, guideIndex, name, url, recommended
+    SELECT contentLocale, guideIndex, name, url, recommended, exampleLink
     FROM grammar_guides
     WHERE ruleID = ?
     ORDER BY contentLocale, guideIndex
 `;
 
 const SELECT_GUIDES_BY_RULE_AND_LOCALE = `
-    SELECT contentLocale, guideIndex, name, url, recommended
+    SELECT contentLocale, guideIndex, name, url, recommended, exampleLink
     FROM grammar_guides
     WHERE ruleID = ? AND contentLocale = ?
     ORDER BY guideIndex
@@ -367,7 +367,7 @@ export class ManabiGrammarDbClient {
         try {
             stmt = this.#statement(sql);
         } catch (error) {
-            if (/no such table: grammar_guides/i.test(error.message)) {
+            if (/no such (?:table: grammar_guides|column: exampleLink)/i.test(error.message)) {
                 const row = this.getByRuleID(ruleID);
                 if (!row) return [];
                 const locales = contentLocale === undefined
@@ -375,7 +375,7 @@ export class ManabiGrammarDbClient {
                     : (row.data.info?.[contentLocale] ? [contentLocale] : []);
                 return locales.flatMap(locale => (row.data.info[locale]?.Guides ?? []).map((guide, guideIndex) => ({
                     contentLocale: locale, guideIndex, name: guide.name, url: guide.url,
-                    recommended: Boolean(guide.recommended)
+                    recommended: Boolean(guide.recommended), exampleLink: Boolean(guide.exampleLink)
                 })));
             }
             throw error;
@@ -384,8 +384,9 @@ export class ManabiGrammarDbClient {
             stmt.bind(contentLocale === undefined ? [ruleID] : [ruleID, contentLocale]);
             const guides = [];
             while (stmt.step()) {
-                const [locale, guideIndex, name, url, recommended] = stmt.get([]);
-                guides.push({ contentLocale: locale, guideIndex, name, url, recommended: Boolean(recommended) });
+                const [locale, guideIndex, name, url, recommended, exampleLink] = stmt.get([]);
+                guides.push({ contentLocale: locale, guideIndex, name, url,
+                    recommended: Boolean(recommended), exampleLink: Boolean(exampleLink) });
             }
             return guides;
         } finally { stmt.reset(true); }

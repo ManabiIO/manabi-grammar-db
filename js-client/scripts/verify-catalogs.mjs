@@ -433,6 +433,11 @@ try {
             'Missing or stale binding for ' + ruleID);
         const expected = bindings.map(({ ruleID: _, ...binding }) => binding);
         assert.deepEqual(data.referenceBindings, expected, 'Registry and database disagree for ' + ruleID);
+        assert.deepEqual(client.getGuides(ruleID), Object.keys(data.info).sort().flatMap(contentLocale =>
+            (data.info[contentLocale].Guides ?? []).map((guide, guideIndex) => ({
+                contentLocale, guideIndex, name: guide.name, url: guide.url,
+                recommended: Boolean(guide.recommended), exampleLink: Boolean(guide.exampleLink),
+            }))), 'Guide rows disagree for ' + ruleID);
         const guides = Object.values(data.info).flatMap(info => info.Guides ?? []).map(g => new URL(g.url));
         assert.ok(guides.some(u => u.protocol === 'https:' && !/(^|\.)takoboto\.jp$/.test(u.hostname)),
             'Missing independent guide for ' + ruleID);
