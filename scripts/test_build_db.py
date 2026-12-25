@@ -198,5 +198,45 @@ class DatabasePublicationTests(unittest.TestCase):
             self.assertEqual(connection.execute("SELECT explanationLocale, referenceID FROM grammar_reference_bindings").fetchall(), [("zh-Hant", "wiktionary:synthetic")])
 
 
+class DistributionCopyTests(unittest.TestCase):
+    def setUp(self):
+        self.work = Path(tempfile.mkdtemp(prefix="manabi-distribution-copy-")).resolve()
+        self.output = self.work / "dist"
+        self.output.mkdir()
+        self.source = self.work / "source.zip"
+        self.target = self.output / "asset.zip"
+        self.source.write_bytes(b"new complete asset")
+        self.target.write_bytes(b"old complete asset")
+
+    def tearDown(self):
+        shutil.rmtree(self.work)
+
+    def test_atomic_copy_publishes_complete_bytes(self):
+        build_db.copy_file_atomically(self.source, self.target)
+        self.assertEqual(self.target.read_bytes(), self.source.read_bytes())
+        self.assertEqual(list(self.output.glob(".distribution-*")), [])
+
+    def test_interrupted_copy_preserves_previous_asset(self):
+        original = self.target.read_bytes()
+
+        def interrupted(source, staged):
+            Path(staged).write_bytes(b"partial")
+            raise OSError("copy interrupted")
+
+        with patch.object(build_db.shutil, "copy2", side_effect=interrupted), self.assertRaises(OSError):
+            build_db.copy_file_atomically(self.source, self.target)
+        self.assertEqual(self.target.read_bytes(), original)
+        self.assertEqual(list(self.output.glob(".distribution-*")), [])
+
+    def test_symlink_target_is_rejected_without_touching_link_target(self):
+        unrelated = self.work / "unrelated.zip"
+        unrelated.write_bytes(b"preserve")
+        self.target.unlink()
+        self.target.symlink_to(unrelated)
+        with self.assertRaisesRegex(ValueError, "Unexpected distribution output target"):
+            build_db.copy_file_atomically(self.source, self.target)
+        self.assertEqual(unrelated.read_bytes(), b"preserve")
+
+
 if __name__ == "__main__":
     unittest.main()
