@@ -312,6 +312,22 @@ class CompanionDatabaseTests(unittest.TestCase):
         self.assertEqual(merged["lessons"]["grammar.ja.nitaru"]["references"], ["takoboto:1332"])
         self.assertEqual(merged["entries"]["takoboto:1332"]["sourceJLPTLevel"], 1)
 
+    def test_standalone_catalog_does_not_relabel_shared_entries(self):
+        first = {"referenceID": "s:1", "ruleID": "a", "ruleVersion": 3, "excerpt": "X"}
+        second = dict(first, ruleID="b", ruleVersion=5)
+        catalog = {"schemaVersion": 1, "source": {"id": "s"}, "entries": [first, second]}
+        merged = merge_source_catalogs_into_lesson_sources([catalog])
+        self.assertEqual(merged["entries"]["s:1"], {"sourceID": "s", "referenceID": "s:1", "excerpt": "X"})
+        self.assertEqual({k: v["ruleVersion"] for k, v in merged["lessons"].items()}, {"a": 3, "b": 5})
+        for changed in (first, dict(second, excerpt="Y"), dict(first, ruleVersion=4, referenceID="s:2")):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                merge_source_catalogs_into_lesson_sources([dict(catalog, entries=[first, changed])])
+        rows = [("ja", "甲", 1, {"ruleID": "a", "ruleVersion": 3, "referenceBindings": [
+            {"readerLanguage": "en", "references": ["s:2"]},
+        ]})]
+        with closing(sqlite3.connect(":memory:")) as db, self.assertRaisesRegex(ValueError, "Unapproved"):
+            populate_companion_tables(db, rows=rows, lesson_sources=merged)
+
     def test_binary_jmdict_matcher_format_and_checksum(self):
         records = [
             {"ruleID": "grammar.ja.nitaru", "ruleVersion": 8, "mappingIndex": 0, "ids": [2028990, 1404750], "form": "に + 足る"},

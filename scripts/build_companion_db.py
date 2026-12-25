@@ -498,27 +498,34 @@ def merge_source_catalogs_into_lesson_sources(catalogs: list[dict]) -> dict:
         sid = source.get("id")
         if not sid:
             raise ValueError("Source catalog missing source.id")
+        if sid in sources:
+            raise ValueError(f"Duplicate source catalog: {sid}")
         sources[sid] = source
         for entry in catalog.get("entries") or ():
             ref_id = entry.get("referenceID")
-            if not ref_id:
-                continue
-            entries[ref_id] = {"sourceID": sid, **entry}
-            bindings = entry.get("bindings") if isinstance(entry.get("bindings"), list) else (
-                [{"ruleID": entry["ruleID"], "ruleVersion": entry["ruleVersion"]}] if "ruleID" in entry else []
-            )
+            if not ref_id or entry.get("sourceID", sid) != sid or not ref_id.startswith(sid + ":"):
+                raise ValueError(f"Invalid reference for {sid}: {ref_id}")
+            # One record can appear under several lessons. A single placement's
+            # rule ID must never become part of the shared citation.
+            record = {"sourceID": sid, **{k: v for k, v in entry.items() if k not in ("ruleID", "ruleVersion")}}
+            if entries.setdefault(ref_id, record) != record:
+                raise ValueError(f"Conflicting content for shared reference: {ref_id}")
+            bindings = entry.get("bindings", [entry])
+            if not isinstance(bindings, list):
+                raise ValueError(f"Invalid bindings for {ref_id}")
             for b in bindings:
                 rule_id = b.get("ruleID")
                 rule_version = b.get("ruleVersion")
-                if not rule_id or rule_version is None:
-                    continue
+                if not rule_id or type(rule_version) is not int:
+                    raise ValueError(f"Invalid binding for {ref_id}")
                 lesson = lessons.setdefault(rule_id, {
-                    "ruleVersion": int(rule_version),
+                    "ruleVersion": rule_version,
                     "readerLanguage": "en",
                     "references": [],
                 })
-                if ref_id not in lesson["references"]:
-                    lesson["references"].append(ref_id)
+                if lesson["ruleVersion"] != rule_version or ref_id in lesson["references"]:
+                    raise ValueError(f"Duplicate or inconsistent binding for {rule_id}: {ref_id}")
+                lesson["references"].append(ref_id)
     return {"schemaVersion": 1, "sources": sources, "entries": entries, "lessons": lessons}
 
 
@@ -531,6 +538,11 @@ def _check_bindings(rows, lesson_sources, graph):
             raise ValueError(f"Unknown or stale {context} binding: {rule_id} version {version}")
 
     if lesson_sources is not None:
+        approved = {
+            data["ruleID"]: {(binding["readerLanguage"], ref_id)
+                             for binding in data["referenceBindings"] for ref_id in binding["references"]}
+            for *_, data in rows if "referenceBindings" in data
+        }
         entries = lesson_sources.get("entries") or {}
         sources = lesson_sources.get("sources") or {}
         for ref_id, entry in entries.items():
@@ -542,6 +554,8 @@ def _check_bindings(rows, lesson_sources, graph):
             for ref_id in lesson.get("references") or ():
                 if ref_id not in entries:
                     raise ValueError(f"Unknown lesson reference for {rule_id}: {ref_id}")
+                if rule_id in approved and (lesson.get("readerLanguage", "en"), ref_id) not in approved[rule_id]:
+                    raise ValueError(f"Unapproved lesson reference for {rule_id}: {ref_id}")
 
     if graph is None:
         return
