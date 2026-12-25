@@ -1,5 +1,6 @@
 """Unit tests for build_companion_db and validate_jmdict_mappings."""
 from contextlib import closing
+import argparse
 import json
 from pathlib import Path
 import sqlite3
@@ -8,6 +9,8 @@ import unittest
 
 from build_companion_db import (
     _clean_summary_preview,
+    add_companion_arguments,
+    load_companion_inputs,
     build_companion_database,
     clean_display_title,
     compress_json_blob,
@@ -343,6 +346,44 @@ class CompanionDatabaseTests(unittest.TestCase):
         self.assertEqual(raw_stats["rawBytes"], comp_stats["rawBytes"])
         self.assertEqual(fnv1a_64(raw_blob[24:]), int.from_bytes(raw_blob[16:24], "little"))
 
+    def test_rejects_stale_or_invalid_legacy_placements_before_merging(self):
+        link = {"ruleID": "a", "ruleVersion": 3, "references": ["s:1"]}
+        for changed in ({"ruleVersion": 2}, {"ruleVersion": True}, {"ruleVersion": "3"},
+                        {"ruleVersion": None}, {"ruleID": "missing"}, {"readerLanguage": "ja"}):
+            catalog = {"schemaVersion": 2, "ruleLinks": [link, dict(link, **changed)]}
+            with self.subTest(changed=changed), self.assertRaisesRegex(ValueError, "reference-catalog"):
+                merge_reference_catalog_and_details(catalog, row_versions={"a": 3})
+
+    def test_portable_bundle_needs_registry_digest_and_exact_order(self):
+        parser = argparse.ArgumentParser()
+        add_companion_arguments(parser)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bundle.json"
+            path.write_text('{"schemaVersion":1}')
+            with self.assertRaisesRegex(ValueError, "registrySHA256"):
+                load_companion_inputs(parser.parse_args(["--lesson-sources", str(path)]), {})
+        link = {"ruleVersion": 1, "readerLanguage": "en", "references": ["s:1", "s:2"]}
+        rows = [("ja", "甲", 1, {"ruleID": "a", "referenceBindings": [link]})]
+        bundle = {"schemaVersion": 1, "registrySHA256": "a" * 64,
+                  "lessons": {"a": dict(link, references=["s:2", "s:1"])}}
+        with closing(sqlite3.connect(":memory:")) as db, self.assertRaisesRegex(ValueError, "reordered"):
+            populate_companion_tables(db, rows=rows, registry_sha256="a" * 64, lesson_sources=bundle)
+
+    def test_graph_only_import_cannot_move_current_or_archived_references(self):
+        rows = [("ja", name, 1, {"ruleID": name, "ruleVersion": 1, "referenceBindings": [
+            {"readerLanguage": "en", "ruleVersion": 1, "references": [ref]},
+        ]}) for name, ref in [("a", "takoboto:1"), ("b", "takoboto:2")]]
+        graph = {"schemaVersion": 1, "sources": {"takoboto": {}, "jgram-wayback": {}},
+                 "rules": {key: {"ruleVersion": 1} for key in ("a", "b")}, "positions": {}}
+        for key in ["takoboto:1", "jgram-wayback:archive"]:
+            graph["references"] = {key: {"sourceID": key.partition(":")[0], "sourceEntryID": 1,
+                                         "bindings": [{"ruleID": "b", "ruleVersion": 1}]}}
+            with self.subTest(key=key), closing(sqlite3.connect(":memory:")) as db:
+                with self.assertRaisesRegex(ValueError, "disagree with approved"):
+                    populate_companion_tables(db, rows=rows, graph=graph)
+                graph["references"][key]["bindings"][0]["ruleID"] = "a"
+                populate_companion_tables(db, rows=rows, graph=graph)
+
     def test_merge_reference_catalog_and_details_builds_sources_and_graph(self):
         catalog = {
             "schemaVersion": 2,
@@ -370,9 +411,9 @@ class CompanionDatabaseTests(unittest.TestCase):
         ls, graph = merge_reference_catalog_and_details(
             catalog,
             details,
-            row_versions={"grammar.ja.okagede": 3, "grammar.ja.seide": 2},
+            row_versions={"grammar.ja.okagede": 4, "grammar.ja.seide": 2},
         )
-        self.assertEqual(ls["lessons"]["grammar.ja.okagede"]["ruleVersion"], 3)
+        self.assertEqual(ls["lessons"]["grammar.ja.okagede"]["ruleVersion"], 4)
         self.assertEqual(ls["entries"]["takoboto:55"]["level"], 3)
         self.assertEqual(ls["entries"]["takoboto:55"]["excerpt"], "thanks to")
         self.assertIsNotNone(graph)

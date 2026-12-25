@@ -47,6 +47,8 @@ mise exec -- python scripts/build_lesson_sources.py \
 
 The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,771 placements, stores 1,638 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
 
+For a private SQLite build, `--lesson-sources` checks the registry digest and the exact order of each lesson’s references. A partial import through `--source-catalog` or the legacy `--reference-catalog` must also match current rule versions and approved references. If the builder reports a stale version, regenerate the catalog from the matching release. An imported graph checks each bound capture against its current Takoboto entry.
+
 Read `lessons[ruleID].references` in order. Each ID selects an `entries` record and its `sourceID` selects the matching `sources` header. Keep both records together, including the author, contributor history, source and revision links, license and modification notice where applicable. The English reader binding can lead to a Japanese source. JGram’s English gloss and Japanese notes retain their separate fields. NINJAL includes display segments for formations. Use the separate graph for comparisons and the historical catalog for archived observations.
 
 ```js

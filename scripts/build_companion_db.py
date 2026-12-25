@@ -418,10 +418,13 @@ def merge_reference_catalog_and_details(
     for rl in catalog.get("ruleLinks") or ():
         rule_id = rl.get("ruleID")
         if not isinstance(rule_id, str) or not rule_id:
-            continue
-        if row_versions is not None and rule_id not in row_versions:
-            continue
-        rule_ver = row_versions[rule_id] if (row_versions is not None and rule_id in row_versions) else int(rl["ruleVersion"])
+            raise ValueError("Missing ruleID in reference-catalog ruleLinks")
+        rule_ver = rl.get("ruleVersion")
+        if type(rule_ver) is not int or rule_ver < 1:
+            raise ValueError(f"Invalid reference-catalog ruleVersion for {rule_id}: {rule_ver!r}")
+        if row_versions is not None and row_versions.get(rule_id) != rule_ver:
+            raise ValueError(f"Unknown or stale reference-catalog binding for {rule_id}: "
+                             f"catalog={rule_ver}, current={row_versions.get(rule_id)}")
         lang = rl.get("readerLanguage") or "en"
         refs = [r for r in (rl.get("references") or ()) if isinstance(r, str) and r]
         if not refs:
@@ -434,6 +437,8 @@ def merge_reference_catalog_and_details(
                 "references": list(dict.fromkeys(refs)),
             }
         else:
+            if existing["ruleVersion"] != rule_ver or existing["readerLanguage"] != lang:
+                raise ValueError(f"Conflicting reference-catalog bindings for {rule_id}")
             for r in refs:
                 if r not in existing["references"]:
                     existing["references"].append(r)
@@ -537,12 +542,18 @@ def _check_bindings(rows, lesson_sources, graph):
         if rule_id not in versions or type(version) is not int or version != versions[rule_id]:
             raise ValueError(f"Unknown or stale {context} binding: {rule_id} version {version}")
 
+    approved = {
+        data["ruleID"]: {(binding["readerLanguage"], ref_id)
+                         for binding in data["referenceBindings"] for ref_id in binding["references"]}
+        for *_, data in rows if "referenceBindings" in data
+    }
     if lesson_sources is not None:
-        approved = {
-            data["ruleID"]: {(binding["readerLanguage"], ref_id)
-                             for binding in data["referenceBindings"] for ref_id in binding["references"]}
-            for *_, data in rows if "referenceBindings" in data
-        }
+        if approved and "registrySHA256" in lesson_sources:
+            for *_, data in rows:
+                rule_id = data["ruleID"]
+                expected = data.get("referenceBindings", [])
+                if expected != [lesson_sources["lessons"].get(rule_id)]:
+                    raise ValueError(f"Missing, stale or reordered lesson sources for {rule_id}")
         entries = lesson_sources.get("entries") or {}
         sources = lesson_sources.get("sources") or {}
         for ref_id, entry in entries.items():
@@ -566,12 +577,33 @@ def _check_bindings(rows, lesson_sources, graph):
             raise ValueError("Expected a version 1 relationship graph covering the current rules")
         for rule_id, rule in graph["rules"].items():
             check_version(rule_id, rule.get("ruleVersion"), "graph rule")
+    approved_rules = defaultdict(set)
+    for rule_id, placements in approved.items():
+        for _, ref_id in placements:
+            approved_rules[ref_id].add(rule_id)
     refs = graph.get("references") or {}
     for ref_id, ref in refs.items():
-        if combined and ref.get("sourceID") not in graph["sources"]:
-            raise ValueError(f"Missing graph source for {ref_id}")
+        source = ref.get("sourceID")
+        if combined and (source not in graph["sources"] or ref_id.partition(":")[0] != source):
+            raise ValueError(f"Missing or mismatched graph source for {ref_id}")
+        actual = set()
         for binding in ref.get("bindings") or ():
-            check_version(binding.get("ruleID"), binding.get("ruleVersion"), ref_id)
+            rule_id = binding.get("ruleID")
+            check_version(rule_id, binding.get("ruleVersion"), ref_id)
+            if rule_id in actual:
+                raise ValueError(f"Duplicate graph binding for {ref_id}: {rule_id}")
+            actual.add(rule_id)
+        if combined and approved:
+            # Historical captures can be unbound. A bound capture must agree
+            # with its current Takoboto entry, including reviewed label changes.
+            if source == "jgram-wayback":
+                if not actual:
+                    continue
+                key = f"takoboto:{ref.get('sourceEntryID')}"
+            else:
+                key = ref_id
+            if actual != approved_rules.get(key, set()):
+                raise ValueError(f"Graph bindings disagree with approved lessons for {ref_id}")
     if combined:
         for key, pos in graph["positions"].items():
             origin = pos.get("originReferenceID")
@@ -1105,6 +1137,8 @@ def load_companion_inputs(args: argparse.Namespace, row_versions: dict[str, int]
         raw = args.lesson_sources.read_bytes()
         lesson_sha = hashlib.sha256(raw).hexdigest()
         lesson_sources = json.loads(raw.decode("utf-8"))
+        if not re.fullmatch(r"[0-9a-f]{64}", str(lesson_sources.get("registrySHA256", ""))):
+            raise ValueError("--lesson-sources requires a registrySHA256 digest")
     elif args.source_catalog:
         catalogs = [json.loads(p.read_text(encoding="utf-8")) for p in args.source_catalog]
         lesson_sources = merge_source_catalogs_into_lesson_sources(catalogs)
