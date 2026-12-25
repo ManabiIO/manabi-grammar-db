@@ -74,6 +74,10 @@ class RelationshipGraphTests(unittest.TestCase):
         review = {"reviewedAt": "2026-12-12", "lists": {"A": pin}}
         self.assertNotIn("usageCitation", self.graph()["references"]["A"])
         result = lookup(self.graph(usage=review), "a", "usage-link")
+        self.assertEqual(result["references"]["A"]["usageCitation"]["reviewedAt"], "2026-12-12")
+        pin["reviewedAt"] = "2026-12-25"
+        updated = self.graph(usage=review)
+        self.assertEqual(updated["references"]["A"]["usageCitation"]["reviewedAt"], "2026-12-25")
         self.assertEqual(result["references"]["A"]["usageCitation"]["text"], text)
         self.assertEqual(result["outgoing"]["neighbors"]["b"]["positions"], ["A/usage-link/0"])
         self.assertEqual(result["outgoing"]["withoutNeighbor"], ["A/usage-link/1", "A/usage-link/2"])

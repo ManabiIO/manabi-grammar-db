@@ -181,10 +181,10 @@ if (graph !== undefined) {
         assert.deepEqual(citations.map(([id]) => id).sort(), Object.keys(review.lists).sort());
         let total = 0;
         for (const [id, { usageCitation: citation }] of citations) {
-            const { field, quotePosition, sha256, targets } = review.lists[id];
+            const { field, quotePosition, sha256, targets, reviewedAt = review.reviewedAt } = review.lists[id];
             const text = ninjal.entries.find(e => e.referenceID === id)[field];
             assert.equal(createHash('sha256').update(text).digest('hex'), sha256);
-            assert.deepEqual(citation, { text, field, sha256, quotePosition, reviewedAt: review.reviewedAt });
+            assert.deepEqual(citation, { text, field, sha256, quotePosition, reviewedAt });
             const labels = Array.from(text.matchAll(/「([^「」]+)」/g))[quotePosition][1].split(/[・、]/);
             assert.equal(labels.length, targets.length);
             for (const [position, label] of labels.entries()) {

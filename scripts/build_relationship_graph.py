@@ -30,7 +30,7 @@ def annotation_reviews(root, history):
     return review
 
 
-USAGE_SHA256 = "a2527579af951b3f60996e3caacb82c41dd4eec15d5f8780342cb9b447d40bf2"
+USAGE_SHA256 = "23a5357902fc36d34009fe833ff51daafc96d64fec2884c679b1a7bb269af350"
 USAGE_NOTICE = (" Indexed selected quoted lists in Japanese usage fields. Retained each complete field "
                 "and linked reviewed terms to senses. Unassigned terms retain their original labels.")
 
@@ -65,7 +65,7 @@ def usage_lists(ninjal, review):
                     entries[target]["title"].replace("～", "〜") != label.replace("～", "〜")):
                 raise ValueError(f"Invalid NINJAL usage destination: {origin}/{label}")
         citation = {"field": field, "text": text, "sha256": pin["sha256"],
-                    "quotePosition": index, "reviewedAt": review["reviewedAt"]}
+                    "quotePosition": index, "reviewedAt": pin.get("reviewedAt", review["reviewedAt"])}
         yield origin, citation, list(zip(terms, pin["targets"]))
 
 

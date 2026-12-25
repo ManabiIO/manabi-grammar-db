@@ -555,6 +555,7 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
                 if (
                     not isinstance(pin, dict)
                     or pin.get("field") not in ("usage", "usageNotes")
+                    or not ISO_DATE_RE.fullmatch(str(pin.get("reviewedAt", usage.get("reviewedAt", ""))))
                     or type(pin.get("quotePosition")) is not int
                     or pin["quotePosition"] < 0
                     or not SHA256_RE.fullmatch(str(pin.get("sha256", "")))

@@ -24550,6 +24550,28 @@
         ]
       },
       "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:e1b2f9e74b07b9cd.1",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～でも",
+      "member": "〜でも.xml",
+      "memberSHA256": "e1b2f9e74b07b9cd85b3a9fe2f1dc7dd3b38a0836242b3b8f8cf083de5ce7d22",
+      "sense": 1,
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "ninjal:e1b2f9e74b07b9cd.2",
+      "sourceID": "ninjal",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "title": "～でも",
+      "member": "〜でも.xml",
+      "memberSHA256": "e1b2f9e74b07b9cd85b3a9fe2f1dc7dd3b38a0836242b3b8f8cf083de5ce7d22",
+      "sense": 2,
+      "reviewedAt": "2026-12-25"
     }
   ],
   "bindings": [
@@ -28678,7 +28700,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1487",
-        "jawiktionary:48665.3"
+        "jawiktionary:48665.3",
+        "ninjal:917640ba82334251.1"
       ]
     },
     {
@@ -29793,7 +29816,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1662",
-        "wiktionary:ja-dasu-begin"
+        "wiktionary:ja-dasu-begin",
+        "ninjal:22d8f7b14fbbbd31.1"
       ]
     },
     {
@@ -30903,7 +30927,9 @@
       "readerLanguage": "en",
       "references": [
         "ninjal:ddfdad4e5e676d2b.1",
-        "ninjal:ddfdad4e5e676d2b.2"
+        "ninjal:ddfdad4e5e676d2b.2",
+        "ninjal:e1b2f9e74b07b9cd.1",
+        "ninjal:e1b2f9e74b07b9cd.2"
       ]
     },
     {

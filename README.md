@@ -45,7 +45,7 @@ mise exec -- python scripts/build_lesson_sources.py \
   --output /path/to/lesson-sources.json
 ```
 
-The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,767 placements, stores 1,636 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
+The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,771 placements, stores 1,638 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
 
 Read `lessons[ruleID].references` in order. Each ID selects an `entries` record and its `sourceID` selects the matching `sources` header. Keep both records together, including the author, contributor history, source and revision links, license and modification notice where applicable. The English reader binding can lead to a Japanese source. JGram’s English gloss and Japanese notes retain their separate fields. NINJAL includes display segments for formations. Use the separate graph for comparisons and the historical catalog for archived observations.
 
@@ -143,7 +143,7 @@ For 80 NINJAL sense selections, `getSourceEntry` also exposes `entry.senseEviden
 
 For display, use `entry.formationSegments` from a freshly built catalog. Each position corresponds to the same index in `entry.formations`. Render each segment’s `text` as plain text, applying strikethrough when `strikethrough` is true. Skip empty lists (23 blank source fields) and `null` (the ようもない entry gives a ようがない formation). The original formation strings retain the publisher’s inline notation, including two irregular closing tags. Never insert them as HTML.
 
-Use `getNinjalSenses(ruleID, catalog)` for the 640 reviewed placements across 360 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
+Use `getNinjalSenses(ruleID, catalog)` for the 644 reviewed placements across 362 current variants. Each result contains the source, entry and versioned binding. Unbound entries remain available in the separate catalog for lookup by `referenceID`. The 1,559 similar and 135 contrasting expression positions preserve the original order, including self-references. The builder treats the two wave dash characters as equivalent for lookup.
 
 Use `getNinjalComparisons(ruleID, catalog)` with a freshly built catalog. Each result includes the original sense and binding, source credit, comparison link and matching candidates. Follow the entries in `targets`, which is empty for an unresolved label. The singular `target` is set only when one destination is confirmed. For a group, `link.targetReferenceIDs` records all confirmed IDs in publisher order. The 1,694 comparison positions include 1,582 resolved positions with 1,596 destinations, counting repeats.
 
@@ -196,7 +196,7 @@ for (const neighbor of Object.values(view.outgoing.neighbors)) {
 }
 ```
 
-To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 387 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
+To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 385 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
 
 ```sh
 mise exec -- python scripts/query_relationship_graph.py /path/to/graph.json --reference ninjal:3dc308caa55c4c2e.2 --kind similar
@@ -241,7 +241,7 @@ Of these positions, 145 have one exact title in the same category and 47 have a 
 
 #### NINJAL usage citations
 
-Build with `--include-usage-links` to include 22 [reviewed lists](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 69 quoted forms. Of those, 34 have a confirmed NINJAL sense and 35 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
+Build with `--include-usage-links` to include 49 [reviewed quotations](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 96 quoted forms. Of those, 61 have a confirmed NINJAL sense and 35 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
 
 ```sh
 mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --include-usage-links --output /path/to/usage.json
