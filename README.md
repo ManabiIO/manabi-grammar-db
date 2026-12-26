@@ -243,7 +243,7 @@ Of these positions, 145 have one exact title in the same category and 47 have a 
 
 #### NINJAL usage citations
 
-Build with `--include-usage-links` to include 49 [reviewed quotations](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 96 quoted forms. Of those, 61 have a confirmed NINJAL sense and 35 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
+Build with `--include-usage-links` to include 59 [reviewed quotations](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 114 quoted forms. Of those, 71 have a confirmed NINJAL sense and 43 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
 
 ```sh
 mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --include-usage-links --output /path/to/usage.json
