@@ -17,7 +17,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "853ca3b620b48b052ea6c3fc7ea3b8d8b5b789bd47d3ebfbd36c4b559bbe8d45"
-WORKBOOKS_SHA256 = "4452d2c65758072134d6ad9e0ccf4d54acba419c2ffecf5eff3b1678191b2d38"
+WORKBOOKS_SHA256 = "3d048dacac866cded4bf82e8535032dc2d7c45e1fb5447e4d8bb44fdd595f9e9"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
     "mazii.net": "Mazii",
@@ -171,19 +171,59 @@ def workbook_url(edition, level, *, page=None):
     return f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={1 if page is None else page}"
 
 
+def _workbook_group(level, number):
+    first, *ranges = _WORKBOOK_LAYOUT[level]
+    group = next(i for i, (low, high) in enumerate(ranges) if low <= number <= high)
+    return first + group, _QUESTION_TYPES[group]
+
+
+def workbook_location(edition, level, number):
+    """Locate the choices and, for passage questions, the page with the numbered blanks."""
+    page = workbook_page(edition, level, number)
+    mondai, question_type = _workbook_group(level, number)
+
+    def location(n):
+        return {"url": workbook_url(edition, level, page=n), "pdfPage": n,
+                "printedPage": n + _PRINT_OFFSETS[edition][level]}
+
+    result = {"edition": edition, "level": level, "questionID": number, "mondai": mondai,
+              "questionType": question_type, "questionPDF": location(page)}
+    if question_type == "textGrammar":
+        result["passagePDF"] = location(page - 1)
+    return result
+
+
+def workbook_question_index(appearances):
+    """Index every question in each represented booklet, including those with no lesson."""
+    booklets = {}
+    matches = {}
+    for item in appearances:
+        booklet = item["edition"], item["level"]
+        docs = item["source"], item["questionPDF"]["sha256"], item["answerKeyPDF"]
+        if booklets.setdefault(booklet, docs) != docs:
+            raise ValueError(f"Conflicting JLPT booklet sources for {booklet}")
+        matches.setdefault((*booklet, item["questionID"]), []).append(item["ruleID"])
+    for edition, level, number in sorted(workbook_questions()):
+        if (edition, level) not in booklets:
+            continue
+        source, digest, key = booklets[edition, level]
+        item = workbook_location(edition, level, number)
+        item["questionPDF"]["sha256"] = digest
+        if "passagePDF" in item:
+            item["passagePDF"]["sha256"] = digest
+        yield {**item, "source": source, "section": "grammar", "answerKeyPDF": dict(key),
+               "ruleIDs": sorted(matches.get((edition, level, number), ()))}
+
+
 def _valid_question(item):
     if (set(item) != _APPEARANCE_FIELDS or item["section"] != "grammar"
             or item["source"] != "Japanese-Language Proficiency Test Official Practice Workbook"
             or any(type(item[k]) is not int for k in ("edition", "mondai", "questionID", "correctOption", "ruleVersion"))
-            or item["edition"] not in _PRINT_OFFSETS or item["level"] not in _WORKBOOK_LAYOUT
+            or not isinstance(item["level"], str)
+            or (item["edition"], item["level"], item["questionID"]) not in workbook_questions()
             or item["correctOption"] not in range(1, 5)):
         return False
-    first, *ranges = _WORKBOOK_LAYOUT[item["level"]]
-    index = item["mondai"] - first
-    if not 0 <= index < len(ranges) or item["questionType"] != _QUESTION_TYPES[index]:
-        return False
-    low, high = ranges[index]
-    return low <= item["questionID"] <= high
+    return (item["mondai"], item["questionType"]) == _workbook_group(item["level"], item["questionID"])
 
 
 def workbook_appearances(rows, *, root=ROOT, complete=False):

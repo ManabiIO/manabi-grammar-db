@@ -783,6 +783,17 @@ def populate_companion_tables(
         data TEXT NOT NULL,
         PRIMARY KEY (ruleID, edition, level, mondai, questionID)
     ) STRICT, WITHOUT ROWID""")
+    conn.execute("""CREATE INDEX jlpt_workbook_matches
+        ON grammar_jlpt_workbooks (edition, level, questionID, ruleID)""")
+    conn.execute("""CREATE TABLE grammar_jlpt_questions (
+        edition INTEGER NOT NULL,
+        level TEXT NOT NULL,
+        questionID INTEGER NOT NULL,
+        mondai INTEGER NOT NULL,
+        questionType TEXT NOT NULL,
+        data TEXT NOT NULL CHECK (json_valid(data)),
+        PRIMARY KEY (edition, level, questionID)
+    ) STRICT, WITHOUT ROWID""")
 
     # Keep graph credits separate. The same publisher can have different modification
     # notices for lesson excerpts and comparisons, even under the same source ID.
@@ -948,6 +959,12 @@ def populate_companion_tables(
          json.dumps(item, ensure_ascii=False, separators=(",", ":"))) for item in appearances
     ])
     counts["workbookAppearances"] = len(appearances)
+    questions = list(jlpt_levels.workbook_question_index(appearances))
+    conn.executemany("INSERT INTO grammar_jlpt_questions VALUES (?, ?, ?, ?, ?, ?)", [
+        (item["edition"], item["level"], item["questionID"], item["mondai"], item["questionType"],
+         json.dumps(item, ensure_ascii=False, separators=(",", ":"))) for item in questions
+    ])
+    counts["workbookQuestions"] = len(questions)
     counts["classifiedRules"] = len(evidence)
     counts["levelCitations"] = sum(map(len, evidence.values()))
     search_blob, search_stats = build_binary_search_index(search_docs, compress=True)

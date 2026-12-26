@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_coverage import add_workbook_coverage, coverage, quality_audit
+from audit_coverage import add_workbook_coverage, coverage, quality_audit, unlinked_workbook_question
 
 
 class AuditCoverageQualityTests(unittest.TestCase):
@@ -110,6 +110,15 @@ class AuditCoverageQualityTests(unittest.TestCase):
         self.assertEqual(summary["workbookAppearancesByType"], {"formSelection": 3})
         self.assertEqual(summary["workbookAppearancesByLevel"], {"N1": 1, "N2": 2})
         self.assertEqual([(p["jlptLevel"], p["jlptWorkbook"]) for p in points], [(None, 2), (5, 1)])
+
+    def test_workbook_review_links_distinguish_passage_and_choices(self):
+        question = unlinked_workbook_question(2012, "N2", 50)
+        self.assertEqual((question["questionType"], question["mondai"], question["printedPage"]),
+                         ("textGrammar", 9, 17))
+        self.assertTrue(question["passageURL"].endswith("N2G.pdf#page=6"))
+        self.assertTrue(question["questionURL"].endswith("N2G.pdf#page=7"))
+        self.assertTrue(question["answerKeyURL"].endswith("N2answer.pdf#page=1"))
+        self.assertNotIn("passageURL", unlinked_workbook_question(2012, "N2", 49))
 
     def test_coverage_tracks_jmdict_id_and_alternative_forms(self):
         rows = [

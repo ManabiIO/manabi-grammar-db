@@ -145,6 +145,25 @@ class LevelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jlpt_levels.workbook_page(*coord)
 
+    def test_question_index_uses_only_the_represented_booklets_and_cited_pins(self):
+        row = {"ruleID": "grammar.ja.saserareru.causative-passive", "ruleVersion": 1}
+        items = list(jlpt_levels.workbook_appearances([("ja", "させられる", 1, row)]))
+        n2 = next(x for x in items if x["level"] == "N2")
+        questions = list(jlpt_levels.workbook_question_index([n2]))
+        self.assertEqual([x["questionID"] for x in questions], list(range(33, 55)))
+        self.assertEqual([x["ruleIDs"] for x in questions if x["ruleIDs"]], [[row["ruleID"]]])
+        self.assertEqual(questions[2]["questionPDF"], n2["questionPDF"])
+        self.assertNotIn("passagePDF", questions[2])
+        self.assertNotIn("correctOption", questions[2])
+        self.assertEqual(questions[-1]["answerKeyPDF"], n2["answerKeyPDF"])
+        self.assertEqual(questions[-1]["passagePDF"]["pdfPage"], 6)
+        self.assertEqual(questions[-1]["passagePDF"]["sha256"], n2["questionPDF"]["sha256"])
+        self.assertEqual(questions[-1]["ruleIDs"], [])
+        for field in ("questionPDF", "answerKeyPDF"):
+            changed = {**n2, field: dict(n2[field], sha256="a" * 64)}
+            with self.assertRaisesRegex(ValueError, "Conflicting JLPT booklet"):
+                list(jlpt_levels.workbook_question_index([n2, changed]))
+
     def test_workbook_review_rejects_unverified_fields_and_inconsistent_coordinates(self):
         ledger = json.loads((ROOT / "references/jlpt-workbooks.json").read_bytes())
         item = next(x for x in ledger["appearances"] if x["edition"] == 2018 and x["level"] == "N4"

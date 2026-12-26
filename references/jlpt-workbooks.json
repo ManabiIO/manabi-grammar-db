@@ -122,6 +122,75 @@
       "edition": 2012,
       "level": "N1",
       "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 5,
+      "questionID": 33,
+      "correctOption": 4,
+      "ruleID": "grammar.ja.source.takoboto.1595",
+      "ruleVersion": 8,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=2",
+        "sha256": "32ed971bda7ba60859125e2cc78a0e34f5b5f730410d63fd624a5cf2a15a2d89",
+        "pdfPage": 2,
+        "printedPage": 11
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf#page=1",
+        "sha256": "472c8d77fa193d5a4dea1c2ce2da34a76ef94509c982d4d14d4d52e6d32f147d",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N1",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 5,
+      "questionID": 35,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.1483",
+      "ruleVersion": 9,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=2",
+        "sha256": "32ed971bda7ba60859125e2cc78a0e34f5b5f730410d63fd624a5cf2a15a2d89",
+        "pdfPage": 2,
+        "printedPage": 11
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf#page=1",
+        "sha256": "472c8d77fa193d5a4dea1c2ce2da34a76ef94509c982d4d14d4d52e6d32f147d",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N1",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 5,
+      "questionID": 35,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.879",
+      "ruleVersion": 6,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=2",
+        "sha256": "32ed971bda7ba60859125e2cc78a0e34f5b5f730410d63fd624a5cf2a15a2d89",
+        "pdfPage": 2,
+        "printedPage": 11
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf#page=1",
+        "sha256": "472c8d77fa193d5a4dea1c2ce2da34a76ef94509c982d4d14d4d52e6d32f147d",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N1",
+      "section": "grammar",
       "questionType": "sentenceComposition",
       "mondai": 6,
       "questionID": 36,
@@ -490,6 +559,52 @@
       "edition": 2012,
       "level": "N2",
       "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 7,
+      "questionID": 44,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.1595",
+      "ruleVersion": 8,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N2G.pdf#page=2",
+        "sha256": "54e8adda3364c0aa3f9c015c932abeb0ad2511d7d98a4d60134befdfb932b213",
+        "pdfPage": 2,
+        "printedPage": 12
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N2answer.pdf#page=1",
+        "sha256": "788125e58ad0f1a2e9e8ff5d1452247b9e5799c1ddf10ea55073150647c038a2",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N2",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 8,
+      "questionID": 46,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.1606",
+      "ruleVersion": 6,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N2G.pdf#page=3",
+        "sha256": "54e8adda3364c0aa3f9c015c932abeb0ad2511d7d98a4d60134befdfb932b213",
+        "pdfPage": 3,
+        "printedPage": 13
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N2answer.pdf#page=1",
+        "sha256": "788125e58ad0f1a2e9e8ff5d1452247b9e5799c1ddf10ea55073150647c038a2",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N2",
+      "section": "grammar",
       "questionType": "sentenceComposition",
       "mondai": 8,
       "questionID": 47,
@@ -607,6 +722,29 @@
       "section": "grammar",
       "questionType": "formSelection",
       "mondai": 1,
+      "questionID": 2,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.1721",
+      "ruleVersion": 4,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N3G.pdf#page=3",
+        "sha256": "2739ba38b98ba697f5a16a1a99eef59b25b9ac0cf573b7730a87c6d6f41e00e8",
+        "pdfPage": 3,
+        "printedPage": 13
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N3answer.pdf#page=1",
+        "sha256": "56ef2377e68e2c4565b976cb45375cb07e35f6931de1ccea360af80b124296b7",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N3",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
       "questionID": 6,
       "correctOption": 1,
       "ruleID": "grammar.ja.source.takoboto.1606",
@@ -639,6 +777,29 @@
         "sha256": "2739ba38b98ba697f5a16a1a99eef59b25b9ac0cf573b7730a87c6d6f41e00e8",
         "pdfPage": 3,
         "printedPage": 13
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N3answer.pdf#page=1",
+        "sha256": "56ef2377e68e2c4565b976cb45375cb07e35f6931de1ccea360af80b124296b7",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N3",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
+      "questionID": 8,
+      "correctOption": 3,
+      "ruleID": "grammar.ja.temoiidesuka.permission",
+      "ruleVersion": 7,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N3G.pdf#page=4",
+        "sha256": "2739ba38b98ba697f5a16a1a99eef59b25b9ac0cf573b7730a87c6d6f41e00e8",
+        "pdfPage": 4,
+        "printedPage": 14
       },
       "answerKeyPDF": {
         "url": "https://www.jlpt.jp/samples/sample2012/pdf/N3answer.pdf#page=1",
@@ -1044,6 +1205,52 @@
       "section": "grammar",
       "questionType": "formSelection",
       "mondai": 1,
+      "questionID": 10,
+      "correctOption": 4,
+      "ruleID": "grammar.ja.atode.after",
+      "ruleVersion": 1,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=4",
+        "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
+        "pdfPage": 4,
+        "printedPage": 18
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
+        "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
+      "questionID": 11,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.1537",
+      "ruleVersion": 17,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=4",
+        "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
+        "pdfPage": 4,
+        "printedPage": 18
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
+        "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
       "questionID": 13,
       "correctOption": 3,
       "ruleID": "grammar.ja.source.takoboto.1596",
@@ -1053,6 +1260,29 @@
         "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
         "pdfPage": 4,
         "printedPage": 18
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
+        "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
+      "questionID": 14,
+      "correctOption": 4,
+      "ruleID": "grammar.ja.source.takoboto.846",
+      "ruleVersion": 6,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=5",
+        "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
+        "pdfPage": 5,
+        "printedPage": 19
       },
       "answerKeyPDF": {
         "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
@@ -1157,6 +1387,29 @@
       "edition": 2012,
       "level": "N4",
       "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
+      "questionID": 20,
+      "correctOption": 3,
+      "ruleID": "grammar.ja.source.takoboto.624",
+      "ruleVersion": 13,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=7",
+        "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
+        "pdfPage": 7,
+        "printedPage": 21
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
+        "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N4",
+      "section": "grammar",
       "questionType": "textGrammar",
       "mondai": 3,
       "questionID": 21,
@@ -1186,6 +1439,29 @@
       "correctOption": 3,
       "ruleID": "grammar.ja.source.takoboto.1400",
       "ruleVersion": 7,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=9",
+        "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
+        "pdfPage": 9,
+        "printedPage": 23
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4answer.pdf#page=1",
+        "sha256": "54e544eea090e89bc824b516dc5b99d9d102c94514342dde0a2b07979569655c",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "textGrammar",
+      "mondai": 3,
+      "questionID": 23,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.687",
+      "ruleVersion": 4,
       "questionPDF": {
         "url": "https://www.jlpt.jp/samples/sample2012/pdf/N4G.pdf#page=9",
         "sha256": "26a1d87cd5292a64ed121d7db20fdd4ba1479eb70682e1f8e0d14f471ad664c3",
@@ -1550,10 +1826,56 @@
       "section": "grammar",
       "questionType": "sentenceComposition",
       "mondai": 2,
+      "questionID": 18,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.574",
+      "ruleVersion": 19,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N5G.pdf#page=7",
+        "sha256": "16fe39e16455c658a2095bfa44313b2259c8ea273bdd9660af7f12ea49bb5332",
+        "pdfPage": 7,
+        "printedPage": 19
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N5answer.pdf#page=1",
+        "sha256": "107272e5ade22676331dd27c61d58263a74ba2908c0227024aa552f6aa97cf33",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N5",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
       "questionID": 19,
       "correctOption": 4,
       "ruleID": "grammar.ja.source.takoboto.624",
       "ruleVersion": 13,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N5G.pdf#page=7",
+        "sha256": "16fe39e16455c658a2095bfa44313b2259c8ea273bdd9660af7f12ea49bb5332",
+        "pdfPage": 7,
+        "printedPage": 19
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2012/pdf/N5answer.pdf#page=1",
+        "sha256": "107272e5ade22676331dd27c61d58263a74ba2908c0227024aa552f6aa97cf33",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2012,
+      "level": "N5",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
+      "questionID": 20,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.725",
+      "ruleVersion": 7,
       "questionPDF": {
         "url": "https://www.jlpt.jp/samples/sample2012/pdf/N5G.pdf#page=7",
         "sha256": "16fe39e16455c658a2095bfa44313b2259c8ea273bdd9660af7f12ea49bb5332",
@@ -1931,6 +2253,29 @@
       "answerKeyPDF": {
         "url": "https://www.jlpt.jp/samples/sample2018/pdf/N1answer.pdf#page=1",
         "sha256": "0c0e59695dd00bf0a05f2fbaa1bac0f164eb9bf5e5d242a39383febeda2c99c3",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N2",
+      "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 7,
+      "questionID": 33,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.801",
+      "ruleVersion": 5,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N2G.pdf#page=1",
+        "sha256": "b48d6e9002c981ca3d4250db4d0961a97d53145402b5eca058c2eb6fe75185e6",
+        "pdfPage": 1,
+        "printedPage": 8
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N2answer.pdf#page=1",
+        "sha256": "68265ccb1d63179c77809e4d89d787ccaea1bd083e02e1d6e780d2fb92b67cf8",
         "pdfPage": 1
       }
     },
@@ -2583,6 +2928,52 @@
       "edition": 2018,
       "level": "N3",
       "section": "grammar",
+      "questionType": "formSelection",
+      "mondai": 1,
+      "questionID": 13,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.718",
+      "ruleVersion": 10,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=5",
+        "sha256": "fe4e17dec0eae246839a7a32423e9e9fc3beaca3a2c693bd5445cafd6f0bfc06",
+        "pdfPage": 5,
+        "printedPage": 3
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3answer.pdf#page=1",
+        "sha256": "c4f1acc6b53add298bb28f8f4759e96242516b96546625c49c75d090d0913d2b",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N3",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
+      "questionID": 15,
+      "correctOption": 4,
+      "ruleID": "grammar.ja.source.takoboto.1199",
+      "ruleVersion": 8,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=6",
+        "sha256": "fe4e17dec0eae246839a7a32423e9e9fc3beaca3a2c693bd5445cafd6f0bfc06",
+        "pdfPage": 6,
+        "printedPage": 4
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3answer.pdf#page=1",
+        "sha256": "c4f1acc6b53add298bb28f8f4759e96242516b96546625c49c75d090d0913d2b",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N3",
+      "section": "grammar",
       "questionType": "sentenceComposition",
       "mondai": 2,
       "questionID": 17,
@@ -2700,10 +3091,56 @@
       "section": "grammar",
       "questionType": "textGrammar",
       "mondai": 3,
+      "questionID": 21,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.609",
+      "ruleVersion": 7,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=9",
+        "sha256": "fe4e17dec0eae246839a7a32423e9e9fc3beaca3a2c693bd5445cafd6f0bfc06",
+        "pdfPage": 9,
+        "printedPage": 7
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3answer.pdf#page=1",
+        "sha256": "c4f1acc6b53add298bb28f8f4759e96242516b96546625c49c75d090d0913d2b",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N3",
+      "section": "grammar",
+      "questionType": "textGrammar",
+      "mondai": 3,
       "questionID": 22,
       "correctOption": 3,
       "ruleID": "grammar.ja.kamoshirenai.possibility",
       "ruleVersion": 1,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=9",
+        "sha256": "fe4e17dec0eae246839a7a32423e9e9fc3beaca3a2c693bd5445cafd6f0bfc06",
+        "pdfPage": 9,
+        "printedPage": 7
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3answer.pdf#page=1",
+        "sha256": "c4f1acc6b53add298bb28f8f4759e96242516b96546625c49c75d090d0913d2b",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N3",
+      "section": "grammar",
+      "questionType": "textGrammar",
+      "mondai": 3,
+      "questionID": 23,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.580",
+      "ruleVersion": 2,
       "questionPDF": {
         "url": "https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=9",
         "sha256": "fe4e17dec0eae246839a7a32423e9e9fc3beaca3a2c693bd5445cafd6f0bfc06",
@@ -2907,6 +3344,52 @@
       "section": "grammar",
       "questionType": "sentenceComposition",
       "mondai": 2,
+      "questionID": 16,
+      "correctOption": 1,
+      "ruleID": "grammar.ja.source.takoboto.626",
+      "ruleVersion": 7,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=6",
+        "sha256": "da3bec0d70fef11aa9291b12d56a964b99064c77d1bac4dbe9f17d01c92f08a7",
+        "pdfPage": 6,
+        "printedPage": 4
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4answer.pdf#page=1",
+        "sha256": "72b4e72cab02780f82653a3e1f08766f11ce698f77df8557d7971a2f48f452c1",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
+      "questionID": 17,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.693",
+      "ruleVersion": 5,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=6",
+        "sha256": "da3bec0d70fef11aa9291b12d56a964b99064c77d1bac4dbe9f17d01c92f08a7",
+        "pdfPage": 6,
+        "printedPage": 4
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4answer.pdf#page=1",
+        "sha256": "72b4e72cab02780f82653a3e1f08766f11ce698f77df8557d7971a2f48f452c1",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
       "questionID": 20,
       "correctOption": 4,
       "ruleID": "grammar.ja.source.takoboto.1217",
@@ -2957,6 +3440,29 @@
       "correctOption": 1,
       "ruleID": "grammar.ja.source.takoboto.660",
       "ruleVersion": 3,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=9",
+        "sha256": "da3bec0d70fef11aa9291b12d56a964b99064c77d1bac4dbe9f17d01c92f08a7",
+        "pdfPage": 9,
+        "printedPage": 7
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4answer.pdf#page=1",
+        "sha256": "72b4e72cab02780f82653a3e1f08766f11ce698f77df8557d7971a2f48f452c1",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N4",
+      "section": "grammar",
+      "questionType": "textGrammar",
+      "mondai": 3,
+      "questionID": 23,
+      "correctOption": 4,
+      "ruleID": "grammar.ja.source.takoboto.846",
+      "ruleVersion": 6,
       "questionPDF": {
         "url": "https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=9",
         "sha256": "da3bec0d70fef11aa9291b12d56a964b99064c77d1bac4dbe9f17d01c92f08a7",
@@ -3256,6 +3762,29 @@
       "correctOption": 3,
       "ruleID": "grammar.ja.ga.subject",
       "ruleVersion": 5,
+      "questionPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N5G.pdf#page=7",
+        "sha256": "cba53d2111eec8b33adb85641e5fd41b4c3f775ef4553448b59aa15d638b040a",
+        "pdfPage": 7,
+        "printedPage": 5
+      },
+      "answerKeyPDF": {
+        "url": "https://www.jlpt.jp/samples/sample2018/pdf/N5answer.pdf#page=1",
+        "sha256": "7cf913bf1ed87c90ed7120319a171ca79cf4ab164a3b1aff74c461f9aa7857c4",
+        "pdfPage": 1
+      }
+    },
+    {
+      "source": "Japanese-Language Proficiency Test Official Practice Workbook",
+      "edition": 2018,
+      "level": "N5",
+      "section": "grammar",
+      "questionType": "sentenceComposition",
+      "mondai": 2,
+      "questionID": 20,
+      "correctOption": 2,
+      "ruleID": "grammar.ja.source.takoboto.626",
+      "ruleVersion": 7,
       "questionPDF": {
         "url": "https://www.jlpt.jp/samples/sample2018/pdf/N5G.pdf#page=7",
         "sha256": "cba53d2111eec8b33adb85641e5fd41b4c3f775ef4553448b59aa15d638b040a",

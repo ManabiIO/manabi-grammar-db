@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -122,6 +123,7 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(dts).toContain('getGuides(ruleID: string, contentLocale?: string)');
         expect(dts).toContain('getJLPTLevel(ruleID: string): GrammarJLPTLevel | null');
         expect(dts).toContain('getJLPTWorkbookMatches(edition: number,');
+        expect(dts).toContain('getJLPTWorkbookQuestions(edition: number,');
         expect(dts).toContain('getByReferenceID(referenceID: string)');
         expect(dts).toContain('getByJmdictID(jmdictId: number)');
         expect(dts).toContain('getByJmdictCombo(jmdictIds: number[])');
@@ -325,7 +327,70 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         for (const args of [['2018', 'N3'], [2018, 'N6'], [2018, 'N1 OR 1=1'], [2012, 'N2', 0],
             [2018, ['N3']], [2018, 'N3', null], [2018, 'N3', 1.5], [2018, 'N4', '1']]) {
             expect(() => client.getJLPTWorkbookMatches(...args)).toThrow(RangeError);
+            expect(() => client.getJLPTWorkbookQuestions(...args)).toThrow(RangeError);
         }
+    });
+
+    it('keeps reviewed matches usable in snapshots predating the question index', async () => {
+        const matches = client.getJLPTWorkbookMatches(2018, 'N3', 17);
+        const bytes = execFileSync('python3', ['-c', `
+import json, sqlite3, sys
+db = sqlite3.connect(':memory:')
+db.executescript('''
+CREATE TABLE grammar(targetLanguage, headword, variant, data);
+CREATE TABLE grammar_jlpt_workbooks(edition, level, questionID, ruleID, data);
+''')
+for row in json.load(sys.stdin):
+    db.execute('INSERT INTO grammar_jlpt_workbooks VALUES (?, ?, ?, ?, ?)',
+               (row['edition'], row['level'], row['questionID'], row['ruleID'], json.dumps(row)))
+sys.stdout.buffer.write(db.serialize())
+`], { input: JSON.stringify(matches) });
+        const legacy = await ManabiGrammarDbClient.fromUint8Array(bytes);
+        try {
+            expect(legacy.getJLPTWorkbookQuestions(2018, 'N3')).toEqual([]);
+            expect(legacy.getJLPTWorkbookMatches(2018, 'N3', 17)).toEqual(matches);
+        } finally {
+            legacy.close();
+        }
+    });
+
+    it('indexes every workbook question once and keeps unlinked locations distinct from matches', () => {
+        const all = [];
+        for (const edition of [2012, 2018]) {
+            for (const level of ['N1', 'N2', 'N3', 'N4', 'N5']) {
+                const questions = client.getJLPTWorkbookQuestions(edition, level);
+                const matches = client.getJLPTWorkbookMatches(edition, level);
+                for (const [i, q] of questions.entries()) {
+                    expect(q.questionID).toBe(questions[0].questionID + i);
+                    const hits = matches.filter(hit => hit.questionID === q.questionID);
+                    expect(q.ruleIDs).toEqual(hits.map(hit => hit.ruleID));
+                    expect(q).not.toHaveProperty('correctOption');
+                    for (const hit of hits) {
+                        expect(q.questionPDF).toEqual(hit.questionPDF);
+                        expect(q.answerKeyPDF).toEqual(hit.answerKeyPDF);
+                        expect(q.questionType).toBe(hit.questionType);
+                        expect(q.mondai).toBe(hit.mondai);
+                    }
+                    if (q.questionType === 'textGrammar') {
+                        expect(q.passagePDF.pdfPage).toBe(q.questionPDF.pdfPage - 1);
+                        expect(q.passagePDF.sha256).toBe(q.questionPDF.sha256);
+                    } else expect(q.passagePDF).toBeUndefined();
+                }
+                all.push(...questions);
+            }
+        }
+        expect(all).toHaveLength(232);
+        expect(all.filter(q => q.questionType === 'textGrammar')).toHaveLength(50);
+        expect(all.some(q => q.ruleIDs.length === 0)).toBe(true);
+        const [passage] = client.getJLPTWorkbookQuestions(2018, 'N4', 23);
+        expect(passage.passagePDF.url).toBe('https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=8');
+        expect(passage.ruleIDs).toContain('grammar.ja.source.takoboto.846');
+        const [shared] = client.getJLPTWorkbookQuestions(2018, 'N3', 17);
+        expect(shared.ruleIDs).toHaveLength(2);
+        shared.ruleIDs.length = 0;
+        expect(client.getJLPTWorkbookQuestions(2018, 'N3', 17)[0].ruleIDs).toHaveLength(2);
+        expect(client.getJLPTWorkbookQuestions(2012, 'N1', 17)).toEqual([]);
+        expect(client.getJLPTWorkbookQuestions(2099, 'N3')).toEqual([]);
     });
 
     it('keeps a useful guide without treating conflicting publisher labels as a rating', () => {

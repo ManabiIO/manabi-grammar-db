@@ -260,6 +260,15 @@ def add_workbook_coverage(summary, points, appearances):
     return all_questions - questions
 
 
+def unlinked_workbook_question(edition, level, number):
+    item = jlpt_levels.workbook_location(edition, level, number)
+    question = item.pop("questionPDF")
+    if passage := item.pop("passagePDF", None):
+        item["passageURL"] = passage["url"]
+    return {**item, "questionURL": question["url"], "printedPage": question["printedPage"],
+            "answerKeyURL": jlpt_levels.workbook_url(edition, level)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--missing", choices=["references", "guides", "secondGuideHost", "examples", "humanTranslations", "humanOriginals",
@@ -297,11 +306,7 @@ def main():
     if args.quality:
         report["quality"] = quality_audit(rows, relationships)
         report["quality"]["unlinkedWorkbookQuestions"] = [
-            {"edition": edition, "level": level, "questionID": number,
-             "questionURL": jlpt_levels.workbook_url(edition, level,
-                                                     page=jlpt_levels.workbook_page(edition, level, number)),
-             "answerKeyURL": jlpt_levels.workbook_url(edition, level)}
-            for edition, level, number in sorted(unlinked)
+            unlinked_workbook_question(*coord) for coord in sorted(unlinked)
         ]
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
 

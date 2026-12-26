@@ -169,6 +169,15 @@ export interface JLPTWorkbookAppearance {
     reviewedAt: string;
 }
 
+export type JLPTWorkbookQuestion = Pick<JLPTWorkbookAppearance,
+    'source' | 'edition' | 'level' | 'section' | 'mondai' | 'questionID' | 'questionPDF' | 'answerKeyPDF'> & {
+    questionType: NonNullable<JLPTWorkbookAppearance['questionType']>;
+    /** Present for text grammar. The choices are on questionPDF. */
+    passagePDF?: JLPTWorkbookPDF & { printedPage: number };
+    /** Empty when this snapshot has no reviewed lesson for the question. */
+    ruleIDs: string[];
+};
+
 export type GrammarJLPTLevel = {
     ruleID: string;
     ruleVersion: number;
@@ -410,6 +419,8 @@ export class ManabiGrammarDbClient {
     getJLPTWorkbookAppearances(ruleID: string): JLPTWorkbookAppearance[];
     /** Reviewed answer matches in question and rule ID order. One question may match several lessons. */
     getJLPTWorkbookMatches(edition: number, level: JLPTWorkbookAppearance['level'], questionID?: number): JLPTWorkbookAppearance[];
+    /** One entry per question, including questions with no match. Older snapshots return an empty array. */
+    getJLPTWorkbookQuestions(edition: number, level: JLPTWorkbookAppearance['level'], questionID?: number): JLPTWorkbookQuestion[];
     getJLPTLevels(ruleID: string): GrammarJLPTLevel[];
     getJLPTLevel(ruleID: string): GrammarJLPTLevel | null;
     getByReferenceID(referenceID: string): GrammarRow[];
