@@ -8,12 +8,24 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from audit_citations import _audit_claim_ledgers, audit_citations, load_trusted_sources
+from audit_citations import _answer_guide_errors, _audit_claim_ledgers, audit_citations, load_trusted_sources
 from audit_guide_fragments import targets
 from content import ROOT
 
 
 class AuditCitationsTests(unittest.TestCase):
+    def test_imported_answers_require_the_credited_guide_in_each_reader_locale(self):
+        refs = {"jlse:1.1": {"sourceID": "jlse", "answerID": 1, "author": "Lee"}}
+        link = {"url": "https://japanese.stackexchange.com/a/1",
+                "name": "Japanese Language Stack Exchange · Lee · からして"}
+        row = {"ruleID": "lesson", "referenceBindings": [{"readerLanguage": "en", "references": list(refs)}],
+               "info": {"en": {"Guides": [link]}, "ja": {"Guides": [link]}}}
+        self.assertFalse(list(_answer_guide_errors(row, refs)))
+        for links in ([], [dict(link, name="Japanese Language Stack Exchange · Lee2 · Lee")],
+                      [dict(link, url=link["url"] + "2")]):
+            row["info"]["en"]["Guides"] = links
+            self.assertIn("missing answer guide credit", next(_answer_guide_errors(row, refs)))
+
     def test_exact_url_approval_does_not_cover_another_video_or_an_extra_parameter(self):
         from audit_citations import check_trusted_url
 

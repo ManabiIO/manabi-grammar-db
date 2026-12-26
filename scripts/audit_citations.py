@@ -262,6 +262,22 @@ HOST_TO_REGISTRY_SOURCE = {
 HIGH_AUTHORITY_TIERS = frozenset({"academic_institutional", "reference_lexicon", "community_qa"})
 
 
+def _answer_guide_errors(data, refs_by_id):
+    """Every imported answer needs its own credited link in the same lesson and locale."""
+    for binding in data.get("referenceBindings", ()):
+        for key in binding["references"]:
+            ref = refs_by_id.get(key)
+            if not ref or ref["sourceID"] != "jlse":
+                continue
+            locale = binding["readerLanguage"]
+            guides = data["info"].get(locale, {}).get("Guides", ())
+            url = f"https://japanese.stackexchange.com/a/{ref.get('answerID')}"
+            author = ref.get("author")
+            prefix = f"Japanese Language Stack Exchange · {author} · "
+            if not any(g["url"] == url and g.get("name", "").startswith(prefix) for g in guides):
+                yield f"{data['ruleID']}/{locale}: missing answer guide credit for {author} ({url})"
+
+
 def _audit_external_links(
     root: Path, rows: list, trusted_hosts: dict[str, dict], registry: dict
 ) -> tuple[list[str], dict]:
@@ -278,6 +294,7 @@ def _audit_external_links(
 
     for *_, data in rows:
         rule_id = data["ruleID"]
+        errors.extend(_answer_guide_errors(data, refs_by_id))
         bound_refs = [
             refs_by_id[rid]
             for binding in data.get("referenceBindings", ())

@@ -24574,6 +24574,34 @@
       "reviewedAt": "2026-12-25"
     },
     {
+      "id": "jlse:106267.4",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 106267,
+      "revisionNumber": 4,
+      "revisionGUID": "012DF115-FC11-44D4-A457-25364E8700D8",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "85260187d4d381bdd4d51d9d388dc02fcc9bb3158e3303efdfd09a1527c6daac",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-26"
+    },
+    {
+      "id": "jlse:59592.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 59592,
+      "revisionNumber": 1,
+      "revisionGUID": "0B5E60B8-278B-4BE1-AE1B-9C7E5A0EBCE5",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "1daba5f901287d45b0799c51431fccb3f34f9cb77361453fed2e5c8ec7c734cb",
+      "selector": "firstParagraph",
+      "reviewedAt": "2026-12-26"
+    },
+    {
       "id": "ninjal:e1b2f9e74b07b9cd.1",
       "sourceID": "ninjal",
       "targetLanguage": "ja",
@@ -25624,7 +25652,9 @@
       "references": [
         "takoboto:502",
         "ninjal:76d3965c9f031b7e.1",
-        "ninjal:fcd4cc17ed77caa8.1"
+        "ninjal:fcd4cc17ed77caa8.1",
+        "jlse:106267.4",
+        "jlse:59592.1"
       ]
     },
     {
@@ -25970,7 +26000,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:614",
-        "ninjal:dbfb4ba6528cb979.1"
+        "ninjal:dbfb4ba6528cb979.1",
+        "jlse:59592.1"
       ]
     },
     {
