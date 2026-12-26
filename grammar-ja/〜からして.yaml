@@ -3,6 +3,47 @@ ruleVersion: 2
 jmdictId: 2201610
 examples: []
 exampleSentences:
+- sentence: まずその出発点からして、日興から重須を譲られた日代は、一山大衆の手によって追放の憂き目に遭っている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00048
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=71227
+      publishedText: まずその出発点からして、日興から重須を譲られた日代は、一山大衆の手によって追放の憂き目に遭っている。
+      publishedTextSHA256: 72b305ffa31d18307d7bd8f3b0c023721bc57960e9e900e7af38574357606ebb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00048.xml
+      sha256: a5c6104338c42a1b25887ad4359c188aa3fc6b9813be5962eab31663e89f8bec
+      title: 血脈相承 (日蓮正宗)
+      pageID: '71227'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TN_4975
+      copyright: copyright (c) 2010 Kstigarbha(id:13376), Cprobot(id:97843), Petrov(id:13070), Authority(id:10737), Kane(id:6812), Hogué(id:18263), 杉山真大(id:2297), はま(id:93561), Tetralemma(id:11903), まるゆ(id:4371), Oddmake(id:29591), 毎月60万円(id:136235), Falcosapiens(id:221), バナナ売り(id:93369), Aðalstjórn(id:26381), Dobby(id:5361), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=71227&action=history
+    attribution: 'copyright (c) 2010 Kstigarbha(id:13376), Cprobot(id:97843), Petrov(id:13070), Authority(id:10737), Kane(id:6812), Hogué(id:18263), 杉山真大(id:2297), はま(id:93561), Tetralemma(id:11903), まるゆ(id:4371), Oddmake(id:29591), 毎月60万円(id:136235), Falcosapiens(id:221), バナナ売り(id:93369), Aðalstjórn(id:26381), Dobby(id:5361), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4e37f172eb15e934e8acda6ee3bd6282
+      translationID: tr_86141f26fac81da512712577e2707bd6
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: From the very beginning, Nichidai, who was ceded Omosu by Nikko, was expelled by the people adherent to Omosu.
+      publishedTextSHA256: e26d75d061a80bcc1bce8dacf6f094bcbac3ed169f53c7f501e1a49bacff5a90
+  translations:
+    en: From the very beginning, Nichidai, who was ceded Omosu by Nikko, was expelled by the people adherent to Omosu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: その発生時期からして不明であり、西山松之助によればこれが芸事に応用されるようになるのは江戸時代初期からとされている。
   translations:
     en: 'AI translation: Even the date when it originated is unclear. According to Matsunosuke Nishiyama, it first came to be applied to the traditional arts in the early Edo period.'

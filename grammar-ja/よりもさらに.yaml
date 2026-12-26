@@ -5,6 +5,47 @@ jmdictMappings:
   form: "よりも + さらに"
 examples: []
 exampleSentences:
+- sentence: 天武天皇は天智天皇よりもさらに中央集権制を進めていったのである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01005
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '27'
+      url: https://ja.wikipedia.org/w/index.php?curid=85018
+      publishedText: 天武天皇は天智天皇よりもさらに中央集権制を進めていったのである。
+      publishedTextSHA256: 8ec0c0ca4c56799cd53113cffef428c14552b4fde7d46502e024d531c4a7f831
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01005.xml
+      sha256: ed2d88eb3ad6b2eeb9e28f4544964adf3f6e6cdb7ca56a2210d31dd3c1e35b75
+      title: 壬申の乱
+      pageID: '85018'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_6656
+      copyright: copyright (c) 2010 田英(id:85936), ドラムスコ(id:40234), Non-stop24(id:10471), 講師(id:71860), 経済準学士(id:22656), Reggaeman(id:6214), Extrahitz(id:26245), Aibot(id:104981), Charon(id:9162), 武蔵野武蔵(id:7343), Kamakura(id:472), Robert De Smith(id:28533), 明治(id:110234), らりた(id:1327), NoriBeat(id:2074), Redattore(id:30931), Kinori(id:443), IwaimBot(id:190695), 怪蘇(id:45514), 素手(id:175724), Loveless(id:129239), こぶまき(id:38278), Shimoxx(id:9332), Chao35(id:34986), Guretaro(id:163381), Mamasaid(id:2903), Higashi(id:8842), デーモン博士(id:99293), Shishin(id:22312), Izayohi(id:13095), Kitsune.info(id:1423), STBot(id:137943), 葉月(id:25674), ごまふあざ(id:36855), Frozen-mikan(id:6130), Carkuni(id:79281), Kokada jnet(id:84730), SilvonenBot(id:190970), Miketsukunibito(id:10208), Nidarin(id:6420), Kujiranami(id:133930), ＮｉＫｅ(id:7512), 伏儀(id:142093), Ha～Ha(id:36403), Kanbun(id:37114), Cpro(id:28341), Zippin(id:9885), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=85018&action=history
+    attribution: 'copyright (c) 2010 田英(id:85936), ドラムスコ(id:40234), Non-stop24(id:10471), 講師(id:71860), 経済準学士(id:22656), Reggaeman(id:6214), Extrahitz(id:26245), Aibot(id:104981), Charon(id:9162), 武蔵野武蔵(id:7343), Kamakura(id:472), Robert De Smith(id:28533), 明治(id:110234), らりた(id:1327), NoriBeat(id:2074), Redattore(id:30931), Kinori(id:443), IwaimBot(id:190695), 怪蘇(id:45514), 素手(id:175724), Loveless(id:129239), こぶまき(id:38278), Shimoxx(id:9332), Chao35(id:34986), Guretaro(id:163381), Mamasaid(id:2903), Higashi(id:8842), デーモン博士(id:99293), Shishin(id:22312), Izayohi(id:13095), Kitsune.info(id:1423), STBot(id:137943), 葉月(id:25674), ごまふあざ(id:36855), Frozen-mikan(id:6130), Carkuni(id:79281), Kokada jnet(id:84730), SilvonenBot(id:190970), Miketsukunibito(id:10208), Nidarin(id:6420), Kujiranami(id:133930), ＮｉＫｅ(id:7512), 伏儀(id:142093), Ha～Ha(id:36403), Kanbun(id:37114), Cpro(id:28341), Zippin(id:9885), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_aa52598b492503b19ac8a44f87a9495d
+      translationID: tr_eb3a0e3663851db50833bc06d28358b5
+    translation:
+      language: en
+      sentenceID: '27'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Emperor Tenmu proceeded with the centralized system more than Emperor Tenchi did.
+      publishedTextSHA256: d17ab03382b5b19e67ca9f087ff3deecff2e3b7f0a2ec8cc050a492daf3e8a92
+  translations:
+    en: Emperor Tenmu proceeded with the centralized system more than Emperor Tenchi did.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "「こちらの席は空いていますか？」は「ここの席座ってもいいですか？」よりもさらに自然で丁寧な表現だと私は思います。"
   translations:
     en: "I think that the expression \"Is this seat taken?\" is even more natural sounding and polite than \"May I sit here?\"."

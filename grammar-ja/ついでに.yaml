@@ -3,6 +3,47 @@ ruleVersion: 8
 jmdictId: 1008050
 examples: []
 exampleSentences:
+- sentence: 罪を許され京へ帰参するついでに邪魔な与兵衛をも始末に来たのだ。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt02004
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '101'
+      url: https://ja.wikipedia.org/w/index.php?curid=1446850
+      publishedText: 罪を許され京へ帰参するついでに邪魔な与兵衛をも始末に来たのだ。
+      publishedTextSHA256: b35b12ad602d34b6e954405fe0dfef83b2a25d24638af9485b9e2736a987cc4f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT02004.xml
+      sha256: 743f16c0b55873293fe72137d7ec9e480b9da23cfb379069d1a1373ab20cc19a
+      title: 絵本合法衢
+      pageID: '1446850'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6025
+      copyright: copyright (c) 2010 白拍子花子(id:244805), 春秋君(id:174988), ととりん(id:31982), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1446850&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), 春秋君(id:174988), ととりん(id:31982), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_21dd9864f01779faac1c842ad33c89ec
+      translationID: tr_23c1429814436753b4174b56feb1b217
+    translation:
+      language: en
+      sentenceID: '101'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He has come to kill Yohei, a nuisance for him, on the way back to Kyoto after having been forgiven.
+      publishedTextSHA256: b050cd8e6fdd48f610365c2e5eb347ccab85fbd8a654547ea7c8aaa385edad74
+  translations:
+    en: He has come to kill Yohei, a nuisance for him, on the way back to Kyoto after having been forgiven.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "ついでに、私にもコーヒーを淹れてください。"
   translations:
     en: "While you are about it, please make some coffee for me."

@@ -16,6 +16,47 @@ alternativeForms:
 - うが〜まい
 - ようが〜まい
 exampleSentences:
+- sentence: 特にこの柳都の若手は上記の通り労働と賃金の格差が激しく月にどれだけ出ようが出まいが賃金は一律である。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00051
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '102'
+      url: https://ja.wikipedia.org/w/index.php?curid=127971
+      publishedText: 特にこの柳都の若手は上記の通り労働と賃金の格差が激しく月にどれだけ出ようが出まいが賃金は一律である。
+      publishedTextSHA256: 516b3ba912a4fd16fa5464d159f2e8a8f4857b7bfcad4dd18f8a424d34235e12
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00051.xml
+      sha256: 9072749253635061f508a8c7406453ef492e78433501b7750a3789faa8200897
+      title: 芸妓
+      pageID: '127971'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 コシデマサト(id:145060), HASIDATE(id:181052), AlleborgoBot(id:119729), JAnDbot(id:66507), 月下薄氷(id:47743), 田無稲子(id:63575), Nnh(id:474), Eskimbot(id:29676), D.h(id:79056), もけけんぬ(id:150821), Satone(id:102222), Mosesofmason(id:17402), 暗殺者の夜(id:116115), Opponent(id:720), Ichikoma1(id:178933), AlnoktaBOT(id:135808), Y-yuji(id:24048), Ancotin(id:111878), Misola(id:36747), BotMultichill(id:132395), Loveless(id:129239), こぶまき(id:38278), Korokoro(id:42329), Kyoww(id:126965), とんちゃん2(id:39111), Ki-palm(id:28338), Lemon(id:11234), Mikomaid(id:56139), WIPE(id:173578), Kazov(id:9237), Transpassive(id:12204), YonaBot(id:125006), Yanahan(id:2437), Phaedriel(id:150960), Komatta(id:52309), Robbot(id:3063), Zwobot(id:23873), Escarbot(id:59151), 龍伯(id:100705), Akaloli(id:141644), Vina-iwbot(id:56449), 竃馬(id:102733), Tietew(id:4054), SuisuiBot(id:10165), Totti(id:35433), Sagamihara(id:185106), 今紫(id:9521), LeonardoRob0t(id:25875), SieBot(id:126695), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=127971&action=history
+    attribution: 'copyright (c) 2010 コシデマサト(id:145060), HASIDATE(id:181052), AlleborgoBot(id:119729), JAnDbot(id:66507), 月下薄氷(id:47743), 田無稲子(id:63575), Nnh(id:474), Eskimbot(id:29676), D.h(id:79056), もけけんぬ(id:150821), Satone(id:102222), Mosesofmason(id:17402), 暗殺者の夜(id:116115), Opponent(id:720), Ichikoma1(id:178933), AlnoktaBOT(id:135808), Y-yuji(id:24048), Ancotin(id:111878), Misola(id:36747), BotMultichill(id:132395), Loveless(id:129239), こぶまき(id:38278), Korokoro(id:42329), Kyoww(id:126965), とんちゃん2(id:39111), Ki-palm(id:28338), Lemon(id:11234), Mikomaid(id:56139), WIPE(id:173578), Kazov(id:9237), Transpassive(id:12204), YonaBot(id:125006), Yanahan(id:2437), Phaedriel(id:150960), Komatta(id:52309), Robbot(id:3063), Zwobot(id:23873), Escarbot(id:59151), 龍伯(id:100705), Akaloli(id:141644), Vina-iwbot(id:56449), 竃馬(id:102733), Tietew(id:4054), SuisuiBot(id:10165), Totti(id:35433), Sagamihara(id:185106), 今紫(id:9521), LeonardoRob0t(id:25875), SieBot(id:126695), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c87180ae85c178cc914587408b4c22b6
+      translationID: tr_0a2b94fe21b850cd41c94fb729aaf201
+    translation:
+      language: en
+      sentenceID: '102'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: As mentioned earlier, the younger geisha at Ryuto, in particular, are subjected to a huge discrepancy between labor and pay and they are paid the same amount of money regardless of how many banquets they work a month.
+      publishedTextSHA256: 389c3fa68be3fb662e57d5c2066f5e757d6bfe58caf14499f5dcc00a2983505a
+  translations:
+    en: As mentioned earlier, the younger geisha at Ryuto, in particular, are subjected to a huge discrepancy between labor and pay and they are paid the same amount of money regardless of how many banquets they work a month.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "電車が遅れようと遅れまいと問題ではない。"
   translations:
     en: "It makes no difference whether the train is delayed or not."

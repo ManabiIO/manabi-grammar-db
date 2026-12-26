@@ -5,6 +5,47 @@ jmdictMappings:
   form: "上 + で"
 examples: []
 exampleSentences:
+- sentence: フィクション上では、しばしば武蔵と結び付けられる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00100
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '47'
+      url: https://ja.wikipedia.org/w/index.php?curid=173276
+      publishedText: フィクション上では、しばしば武蔵と結び付けられる。
+      publishedTextSHA256: cdd6d99be3a0e1e917949afd60bed4b2056dc0f524458b2956131f815e33dc46
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00100.xml
+      sha256: d23b36580a2e97c1bfee08c80ff88216d2be4032a5d5420ad44e219adc95100f
+      title: 沢庵宗彭
+      pageID: '173276'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TN_4975
+      copyright: copyright (c) 2010 Brave7(id:129379), M-sho-gun(id:88956), Ugur Basak Bot(id:46087), Mnd(id:15140), Izayohi(id:13095), Yoshipie nofear1983(id:31609), Tomzo(id:16777), Kstigarbha(id:13376), Cprobot(id:97843), Gogoteastraight(id:73122), Aphaia(id:3132), Escarbot(id:59151), 遠藤(id:30275), 堀五郎右衛門(id:84263), Hatsune(id:26654), Aboshi(id:9318), Kurz(id:1601), でここ(id:9565), Rusk(id:9895), Yonoemon(id:55450), Miketsukunibito(id:10208), Myopia(id:9335), Gakuinryou(id:9665), R28Bot(id:177951), 663highland(id:18755), Shimoxx(id:9332), Yas(id:739), Aloha-vodka(id:22493), Louperibot(id:128971), Tomino(id:13673), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=173276&action=history
+    attribution: 'copyright (c) 2010 Brave7(id:129379), M-sho-gun(id:88956), Ugur Basak Bot(id:46087), Mnd(id:15140), Izayohi(id:13095), Yoshipie nofear1983(id:31609), Tomzo(id:16777), Kstigarbha(id:13376), Cprobot(id:97843), Gogoteastraight(id:73122), Aphaia(id:3132), Escarbot(id:59151), 遠藤(id:30275), 堀五郎右衛門(id:84263), Hatsune(id:26654), Aboshi(id:9318), Kurz(id:1601), でここ(id:9565), Rusk(id:9895), Yonoemon(id:55450), Miketsukunibito(id:10208), Myopia(id:9335), Gakuinryou(id:9665), R28Bot(id:177951), 663highland(id:18755), Shimoxx(id:9332), Yas(id:739), Aloha-vodka(id:22493), Louperibot(id:128971), Tomino(id:13673), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_91b23f0c35861f94ca49285dcf7201af
+      translationID: tr_405732f8758453f74b6135db58a8cf00
+    translation:
+      language: en
+      sentenceID: '47'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Takuan is often connected with Musashi in fiction.
+      publishedTextSHA256: d4f5da4eab0bbfb8c9752307782d6f22ca7f112cab38e04416e8838f62b495c7
+  translations:
+    en: Takuan is often connected with Musashi in fiction.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私は地球上で一番幸せな男だ。"
   translations:
     en: "I am the happiest man on earth."

@@ -11,6 +11,47 @@ alternativeForms:
 - 途端
 - 途端に
 exampleSentences:
+- sentence: また井伊直弼は茶湯一会集において、客が退出した途端に大声で話し始めたり、扉をばたばたと閉めたり、急いで中に戻ってさっさと片付け始めたりすべきではないと諭している。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00871
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '34'
+      url: https://ja.wikipedia.org/w/index.php?curid=1360228
+      publishedText: また井伊直弼は茶湯一会集において、客が退出した途端に大声で話し始めたり、扉をばたばたと閉めたり、急いで中に戻ってさっさと片付け始めたりすべきではないと諭している。
+      publishedTextSHA256: ac3508505dcc65b30afcea8a5b9d7490a935e8b16614f9ee41ba0a0623a18faa
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00871.xml
+      sha256: 07abe6c88a39dfe64d03b1720573978b02fd272d441174dbaff7bf5bcb7a03db
+      title: 残心
+      pageID: '1360228'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: FD_3775
+      copyright: copyright (c) 2010 CommonsDelinker(id:84593), Chiew(id:39745), らりた(id:1327), Hideki1976(id:106957), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1360228&action=history
+    attribution: 'copyright (c) 2010 CommonsDelinker(id:84593), Chiew(id:39745), らりた(id:1327), Hideki1976(id:106957), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d7b1b631927b1ac868880c5a5156eb4c
+      translationID: tr_3d401ed07cfffddd716cf13a0b2cd220
+    translation:
+      language: en
+      sentenceID: '34'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Also, Naosuke II teaches that one should not talk loudly, slam doors, or hurry into the house and quickly clear up, as soon as the visitor leaves.
+      publishedTextSHA256: 02a99fecb58aab3764851eda49c3a9b3934b840e10fc6cc89dae520a5eb6fe0e
+  translations:
+    en: Also, Naosuke II teaches that one should not talk loudly, slam doors, or hurry into the house and quickly clear up, as soon as the visitor leaves.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "家に着いたとたん嵐になった。"
   translations:
     en: "I had barely got home when the storm broke."

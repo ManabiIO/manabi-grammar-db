@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2136660
 examples: []
 exampleSentences:
+- sentence: これは本来盆にのせてさしだすところを扇子で代用するという意味をもつ。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00032
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '129'
+      url: https://ja.wikipedia.org/w/index.php?curid=68224
+      publishedText: これは本来盆にのせてさしだすところを扇子で代用するという意味をもつ。
+      publishedTextSHA256: 4ac999d7434fd105282c8fc96457ba8f5845952642eabc33ac5ba3f18f93d5ba
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00032.xml
+      sha256: 0027d16e1cb012893b4834a8aebef56572648db6c5dadf737f0a6efae650ec12
+      title: 扇子
+      pageID: '68224'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: IS_4939
+      copyright: copyright (c) 2010 Suguri F(id:11127), Ypacaraí(id:11031), Nnh(id:474), MIsogi(id:20599), Kstigarbha(id:13376), Tgmsito(id:15714), おすぽん(id:16560), Sina(id:10021), Ftaka(id:141046), Charon(id:9162), Halfd(id:145364), Mishika(id:276), ムカイ(id:72972), Toto-tarou(id:16648), Fxcxt(id:21803), Tomomarusan(id:17060), NoriBeat(id:2074), Blad(id:104439), 日本一弱い男(id:92046), Bit(id:2197), 竹麦魚(id:11012), Aska27(id:9690), Nopira(id:29335), 白糸(id:47025), Kzhr(id:131), Toki-ho(id:10691), Sin-man(id:18399), GENMEI(id:31879), 拳王(id:22115), Zzzwik(id:144215), Ro-(id:36890), Soramine(id:15940), Miketsukunibito(id:10208), Crystaltear(id:72425), Chikumaya(id:26499), U.S.S.Momotaro(id:646), けんち(id:5147), Corwin(id:973), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=68224&action=history
+    attribution: 'copyright (c) 2010 Suguri F(id:11127), Ypacaraí(id:11031), Nnh(id:474), MIsogi(id:20599), Kstigarbha(id:13376), Tgmsito(id:15714), おすぽん(id:16560), Sina(id:10021), Ftaka(id:141046), Charon(id:9162), Halfd(id:145364), Mishika(id:276), ムカイ(id:72972), Toto-tarou(id:16648), Fxcxt(id:21803), Tomomarusan(id:17060), NoriBeat(id:2074), Blad(id:104439), 日本一弱い男(id:92046), Bit(id:2197), 竹麦魚(id:11012), Aska27(id:9690), Nopira(id:29335), 白糸(id:47025), Kzhr(id:131), Toki-ho(id:10691), Sin-man(id:18399), GENMEI(id:31879), 拳王(id:22115), Zzzwik(id:144215), Ro-(id:36890), Soramine(id:15940), Miketsukunibito(id:10208), Crystaltear(id:72425), Chikumaya(id:26499), U.S.S.Momotaro(id:646), けんち(id:5147), Corwin(id:973), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_752dfb2aa8687be7f1132e44451cb3c7
+      translationID: tr_042ec6dcee46a967f40b6506ed82d27d
+    translation:
+      language: en
+      sentenceID: '129'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It means that a Sensu substitutes for a tray although originally, a tray should be used to offer a Kimpu.
+      publishedTextSHA256: cf36c28f9b6e5eaa6a4ad43091ca9b25fbded38bb5903bfe2b5d0e09f4ef6c06
+  translations:
+    en: It means that a Sensu substitutes for a tray although originally, a tray should be used to offer a Kimpu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "遠いところを、わざわざおいでくださってありがとうございます。"
   translations:
     en: "Thank you very much for coming all the way to see me."

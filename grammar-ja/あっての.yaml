@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 2136630
 examples: []
 exampleSentences:
+- sentence: 意次が大胆な重商主義政策を推進し得たのも家治の後援あってのことであり、後述する通り家治の死によって意次は失脚する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02479
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=24371
+      publishedText: 意次が大胆な重商主義政策を推進し得たのも家治の後援あってのことであり、後述する通り家治の死によって意次は失脚する。
+      publishedTextSHA256: 953eb080eaa04b3da54fda74179ff6c9f07cc94bafe938edee8bd947789baa93
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02479.xml
+      sha256: 15744b2a106081ad8265714373ed68c6fd45d7b2d7b865dcbea8b350f1c7cf77
+      title: 徳川家治
+      pageID: '24371'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_2241
+      copyright: copyright (c) 2010 ドルチェット(id:46458), Immergruen(id:53578), Nnh(id:474), KMT(id:1772), Reggaeman(id:6214), PATMAN(id:145791), Pgdk(id:81209), Doskoi 8(id:1070), TXiKiBoT(id:107492), Rai koku(id:1661), Kogane(id:28186), 飲んでも飲まれるな(id:120588), Robert De Smith(id:28533), Alex K(id:86829), Hhst(id:13720), でここ(id:9565), Azusayumi7(id:21082), A-Taul(id:41790), 代言人(id:33675), Loveless(id:129239), Chobot(id:20846), 大橋光一(id:236132), マルタイ(id:196078), こぶまき(id:38278), 大黒屋(id:125605), Yas(id:739), 葉村史陽(id:15735), Kouko0515(id:100370), Kzhr(id:131), YOUJI(id:172173), LERK(id:4460), M-sho-gun(id:88956), Lonicera(id:20638), やりたこ(id:113528), 松茸(id:27535), Wallaby(id:156579), 前図書頭(id:134750), Sorrysorry(id:102591), Escarbot(id:59151), 小者(id:172526), Kagetudo(id:163875), 彩華1226(id:64711), Sanmari(id:1707), MDR-SK(id:192066), VolkovBot(id:105371), シャさん(id:43303), KSKS(id:97637), トホホ川(id:50502), Suisui(id:69), きまま(id:183217), TibetFreedom(id:196334), Jade0416(id:104181), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24371&action=history
+    attribution: 'copyright (c) 2010 ドルチェット(id:46458), Immergruen(id:53578), Nnh(id:474), KMT(id:1772), Reggaeman(id:6214), PATMAN(id:145791), Pgdk(id:81209), Doskoi 8(id:1070), TXiKiBoT(id:107492), Rai koku(id:1661), Kogane(id:28186), 飲んでも飲まれるな(id:120588), Robert De Smith(id:28533), Alex K(id:86829), Hhst(id:13720), でここ(id:9565), Azusayumi7(id:21082), A-Taul(id:41790), 代言人(id:33675), Loveless(id:129239), Chobot(id:20846), 大橋光一(id:236132), マルタイ(id:196078), こぶまき(id:38278), 大黒屋(id:125605), Yas(id:739), 葉村史陽(id:15735), Kouko0515(id:100370), Kzhr(id:131), YOUJI(id:172173), LERK(id:4460), M-sho-gun(id:88956), Lonicera(id:20638), やりたこ(id:113528), 松茸(id:27535), Wallaby(id:156579), 前図書頭(id:134750), Sorrysorry(id:102591), Escarbot(id:59151), 小者(id:172526), Kagetudo(id:163875), 彩華1226(id:64711), Sanmari(id:1707), MDR-SK(id:192066), VolkovBot(id:105371), シャさん(id:43303), KSKS(id:97637), トホホ川(id:50502), Suisui(id:69), きまま(id:183217), TibetFreedom(id:196334), Jade0416(id:104181), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9fd909e9e3a57e60ca2b6d885913ec39
+      translationID: tr_b434a72bd45f1d3ae2a74e4c4cab40f1
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Okitsugu was able to promote a daring mercantilism policy due entirely to Ieharu's support and, as mentioned later, Okitsugu lost his position upon the death of Ieharu.
+      publishedTextSHA256: 491d3cac8818fb784c8f58bc22e41d3466ab72d6d5f9ca9e59be2fbec5e9e8ad
+  translations:
+    en: Okitsugu was able to promote a daring mercantilism policy due entirely to Ieharu's support and, as mentioned later, Okitsugu lost his position upon the death of Ieharu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "事故で車は全損って嘆いているけどさ、怪我がなくてなにより、命あっての物種だよ。"
   translations:
     en: "I know you're upset about your car being totaled, but you weren't injured and you should be thankful to be alive."

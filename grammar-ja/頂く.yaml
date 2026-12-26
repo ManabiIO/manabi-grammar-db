@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1587290
 examples: []
 exampleSentences:
+- sentence: 神社から餅などを頂く場合、直らうと言う場合がある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00213
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=434807
+      publishedText: 神社から餅などを頂く場合、直らうと言う場合がある。
+      publishedTextSHA256: 5e932db86ffa65b39c1e36372830febd1d35f587b92118bc79f6135bd6ddc548
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00213.xml
+      sha256: 09aedc3ec9758a375e2065ccf31128a9eac5f1a84adbcfae9f4cc86bc808f4b8
+      title: 直会
+      pageID: '434807'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SK_2072
+      copyright: copyright (c) 2010 Opponent(id:720), Memosa(id:131221), 竹麦魚(id:11012), Nnh(id:474), Miketsukunibito(id:10208), Stanislaus(id:1806), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=434807&action=history
+    attribution: 'copyright (c) 2010 Opponent(id:720), Memosa(id:131221), 竹麦魚(id:11012), Nnh(id:474), Miketsukunibito(id:10208), Stanislaus(id:1806), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2498b1a78f7f79b7307f958214e45b73
+      translationID: tr_da66a2afda65fde6a8e486b3f47dc19b
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The word "naorau" is used as a verb when a person receives mochi or other food from a shrine.
+      publishedTextSHA256: 4c289817000d97945d39f6162dc553044b4ab1cf96c0576e5129ecc550ae07ea
+  translations:
+    en: The word "naorau" is used as a verb when a person receives mochi or other food from a shrine.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "この本をいただいてもいいですか。"
   translations:
     en: "May I have this book?"

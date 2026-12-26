@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1190720
 examples: []
 exampleSentences:
+- sentence: １　諸法・諸宗ともにこれを誹謗すべからず。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00362
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=504545
+      publishedText: １　諸法・諸宗ともにこれを誹謗すべからず。
+      publishedTextSHA256: 5c4ace9f5fb979ee5130d4de5e1e4304cd8e70e86770faae919e2bada0d9bb47
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00362.xml
+      sha256: 3908a45b13082f4a408b37da5e758ce501b4ad6c45a2f75d16281cfad1a3e960
+      title: 門徒物知らず
+      pageID: '504545'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: NN_4975
+      copyright: copyright (c) 2010 Lonicera(id:20638), Resto1578(id:168692), 浩(id:70121), Etopirica(id:32491), Backflip(id:135197), Dome2000(id:15142), 武嶋(id:89475), Toto-tarou(id:16648), Kurz(id:1601), 文姫(id:66661), Yukichi99(id:29402), Opponent(id:720), Ks aka 98(id:35909), R28Bot(id:177951), Hidekiyo(id:145338), 梅澤 威志(id:17353), Kanoe(id:17203), こぶまき(id:38278), Kenryu(id:181554), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=504545&action=history
+    attribution: 'copyright (c) 2010 Lonicera(id:20638), Resto1578(id:168692), 浩(id:70121), Etopirica(id:32491), Backflip(id:135197), Dome2000(id:15142), 武嶋(id:89475), Toto-tarou(id:16648), Kurz(id:1601), 文姫(id:66661), Yukichi99(id:29402), Opponent(id:720), Ks aka 98(id:35909), R28Bot(id:177951), Hidekiyo(id:145338), 梅澤 威志(id:17353), Kanoe(id:17203), こぶまき(id:38278), Kenryu(id:181554), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_52b35ccc8ec1dffb8a1671fe040c0e33
+      translationID: tr_44caef8f9687f45938be22d1821c658d
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: 1. Monto must not slander other doctrines and other sects.
+      publishedTextSHA256: 6c0d3ab61750137049549e5fb3094268e79ae36571fb6995fce8556f08589f0a
+  translations:
+    en: 1. Monto must not slander other doctrines and other sects.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "ここにゴミを捨てるべからず。"
   translations:
     en: "Don't throw trash here."

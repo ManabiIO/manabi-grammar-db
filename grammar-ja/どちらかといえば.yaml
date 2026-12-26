@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 2136170
 examples: []
 exampleSentences:
+- sentence: また琵琶の音色の持つ渋さや重厚感、劇的表現力などを、本来どちらかといえば軽妙な音色を持つ三味線に加えるために様々な工夫がなされたものと思われる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00969
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '94'
+      url: https://ja.wikipedia.org/w/index.php?curid=19199
+      publishedText: また琵琶の音色の持つ渋さや重厚感、劇的表現力などを、本来どちらかといえば軽妙な音色を持つ三味線に加えるために様々な工夫がなされたものと思われる。
+      publishedTextSHA256: fb57a6cb179d76afb1fdc362652061da8583936ea57933f92dd177410539201a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00969.xml
+      sha256: 3f852e6e00982316c582676858aed2f58df0d4df70f70aa5de387b9299db266b
+      title: 三味線
+      pageID: '19199'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EY_5289
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Blackdragon(id:10976), Haguii(id:1313), Kstigarbha(id:13376), A perfect fool(id:895), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Charlesy(id:137799), Tokyo Watcher(id:95142), TXiKiBoT(id:107492), Superzerocool(id:62840), O^tsuka(id:31537), CasinoKat(id:43789), 秀の介(id:490), Adriano(id:12894), 日本一弱い男(id:92046), Loveless(id:129239), スミス16号(id:189050), Point136(id:211299), Yas(id:739), Hermes(id:21387), FlaBot(id:30804), 詠狸庵(id:41048), Shishido(id:22060), Balmung0731(id:99201), TS(id:481), Nallimbot(id:230812), 伊藤範昭(id:188058), PixelBot(id:166734), 及川圭一(id:31678), Butabara(id:203302), Seibuabina(id:37532), D903(id:170435), Karakara(id:22182), JunK(id:14563), MDR-SK(id:192066), Ucheniitza(id:32811), L26(id:119681), Xqbot(id:273540), VolkovBot(id:105371), ゐ(id:795), Fromm(id:71291), プリン寿司(id:199038), 本屋(id:125948), Thijssie!bot(id:111619), Nekosuki600(id:21263), Fievarsty(id:201483), Alexbot(id:157199), けんち(id:5147), Ryukei(id:71385), Hoistsail(id:149433), Louperibot(id:128971), Yoyuuu!(id:18690), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=19199&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Blackdragon(id:10976), Haguii(id:1313), Kstigarbha(id:13376), A perfect fool(id:895), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Charlesy(id:137799), Tokyo Watcher(id:95142), TXiKiBoT(id:107492), Superzerocool(id:62840), O^tsuka(id:31537), CasinoKat(id:43789), 秀の介(id:490), Adriano(id:12894), 日本一弱い男(id:92046), Loveless(id:129239), スミス16号(id:189050), Point136(id:211299), Yas(id:739), Hermes(id:21387), FlaBot(id:30804), 詠狸庵(id:41048), Shishido(id:22060), Balmung0731(id:99201), TS(id:481), Nallimbot(id:230812), 伊藤範昭(id:188058), PixelBot(id:166734), 及川圭一(id:31678), Butabara(id:203302), Seibuabina(id:37532), D903(id:170435), Karakara(id:22182), JunK(id:14563), MDR-SK(id:192066), Ucheniitza(id:32811), L26(id:119681), Xqbot(id:273540), VolkovBot(id:105371), ゐ(id:795), Fromm(id:71291), プリン寿司(id:199038), 本屋(id:125948), Thijssie!bot(id:111619), Nekosuki600(id:21263), Fievarsty(id:201483), Alexbot(id:157199), けんち(id:5147), Ryukei(id:71385), Hoistsail(id:149433), Louperibot(id:128971), Yoyuuu!(id:18690), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c238413213255667639d2fe6a7f4566f
+      translationID: tr_50ccd9df05bba27e1789102e3798d219
+    translation:
+      language: en
+      sentenceID: '94'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is believed that various measures were tried for adding biwa's subdued, massive, and dramatic tone to the shamisen, which originally had a rather light tone.
+      publishedTextSHA256: db900668ea896e3eee64f50fd8f6128753de7f68ee2f33d94108ddbb678e47ba
+  translations:
+    en: It is believed that various measures were tried for adding biwa's subdued, massive, and dramatic tone to the shamisen, which originally had a rather light tone.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "どちらかといえば木造住宅に住みたい。"
   translations:
     en: "I'd rather live in a wooden house."

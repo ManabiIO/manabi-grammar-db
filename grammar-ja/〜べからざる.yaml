@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2018300
 examples: []
 exampleSentences:
+- sentence: とくにオランダ東インド会社（略称VOC）の根拠地であったバタヴィア（現インドネシアの一部）では、日本酒は定期的に入荷され、人々の暮らしの一部として欠くべからざるものとなった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00725
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '140'
+      url: https://ja.wikipedia.org/w/index.php?curid=630683
+      publishedText: とくにオランダ東インド会社（略称VOC）の根拠地であったバタヴィア（現インドネシアの一部）では、日本酒は定期的に入荷され、人々の暮らしの一部として欠くべからざるものとなった。
+      publishedTextSHA256: b96918a69e3589593150152ac88ba20ed257db7cab3f5095164a56d39e063d6d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00725.xml
+      sha256: 3baf432e37e07969e76a9e3521e8729d1f13c5fbaf58636cf2754d0b981527be
+      title: 日本酒の歴史
+      pageID: '630683'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 พริกขี้หนู(id:131976), 森 康哲(id:145993), いろはにほへと(id:89648), ZassouTori(id:136771), 0null0(id:582), Tiyoringo(id:70026), Yanahan(id:2437), ブレイズマン(id:183852), Kamitani(id:30757), Samacat(id:133386), Call Tenderas(id:169753), Janus01(id:69663), Green(id:24154), A-Taul(id:41790), Kangoshiyouichi(id:100531), Amatellus(id:178152), 相央暇人(id:91014), Point136(id:211299), Mcem(id:126474), Ponsaku(id:31417), Iwai.masaharu(id:50663), YukkeBot2(id:251491), Hetareguma(id:102862), Yoyuuu!(id:18690), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=630683&action=history
+    attribution: 'copyright (c) 2010 พริกขี้หนู(id:131976), 森 康哲(id:145993), いろはにほへと(id:89648), ZassouTori(id:136771), 0null0(id:582), Tiyoringo(id:70026), Yanahan(id:2437), ブレイズマン(id:183852), Kamitani(id:30757), Samacat(id:133386), Call Tenderas(id:169753), Janus01(id:69663), Green(id:24154), A-Taul(id:41790), Kangoshiyouichi(id:100531), Amatellus(id:178152), 相央暇人(id:91014), Point136(id:211299), Mcem(id:126474), Ponsaku(id:31417), Iwai.masaharu(id:50663), YukkeBot2(id:251491), Hetareguma(id:102862), Yoyuuu!(id:18690), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d0ae542a172825baaf380649e27c304d
+      translationID: tr_4d0d1ff161e04bb9f61cd04b06d1e741
+    translation:
+      language: en
+      sentenceID: '140'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Especially in Batavia (a part of Indonesia at present), the base of Dutch East India Company (abbr. VOC), sake was regularly imported and became a necessity of people's lives.
+      publishedTextSHA256: c86875dc7900fc6e7ac52a83ecb11932ee4b0d921ed8573fc252b7ab45239946
+  translations:
+    en: Especially in Batavia (a part of Indonesia at present), the base of Dutch East India Company (abbr. VOC), sake was regularly imported and became a necessity of people's lives.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "彼は、このチームには欠くべからざる選手であると思わないか。"
   translations:
     en: "Don't you think he's an indispensable player for this team?"

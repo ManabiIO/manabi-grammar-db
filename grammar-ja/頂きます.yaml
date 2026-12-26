@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1587290
 examples: []
 exampleSentences:
+- sentence: 五つ目には、この食事を、仏様の教えを正しく成し遂げるために頂きます。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00617
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=176497
+      publishedText: 五つ目には、この食事を、仏様の教えを正しく成し遂げるために頂きます。
+      publishedTextSHA256: 6eec13c98ef795a0c6a980af27f3f4c42788516452ac36ca80b7023ec79fbc56
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00617.xml
+      sha256: 21335915b88387db3798c9dfbaf39560397ba3796fbc17995c468892e4384796
+      title: 五観の偈
+      pageID: '176497'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 Point136(id:211299), 無空(id:17049), Dome2000(id:15142), 9月11日は自民党をよろしく!!(id:28017), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=176497&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), 無空(id:17049), Dome2000(id:15142), 9月11日は自民党をよろしく!!(id:28017), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bcc4ffa7fa4afb1810f6ce8df972b1a3
+      translationID: tr_a03d88f54ad3b8a0f4d03d631e66a728
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Fifthly, I will have this meal to carry out the Buddha's teachings rightly.
+      publishedTextSHA256: a4f6ed0e5df16076368dd133eb7d8f271594f80f41a0622e0b55e98afa4b651c
+  translations:
+    en: Fifthly, I will have this meal to carry out the Buddha's teachings rightly.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "お言葉に甘えてもう一杯頂きます。"
   translations:
     en: "If you insist, I'll have another drink."

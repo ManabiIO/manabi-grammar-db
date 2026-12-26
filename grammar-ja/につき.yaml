@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1009850
 examples: []
 exampleSentences:
+- sentence: 読み札・取り札ともに、五十音に対応しており、一音につき一セットの読み札・取り札が用意されている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00270
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=7652
+      publishedText: 読み札・取り札ともに、五十音に対応しており、一音につき一セットの読み札・取り札が用意されている。
+      publishedTextSHA256: 71f150279aee401d52a6f584ddf42227c57fe06673cf9c8a9e14d68068a08aeb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00270.xml
+      sha256: 23e190fd56037dc922aefc224019c224a3e7d7026ad40e8d07adf012617f1622
+      title: かるた
+      pageID: '7652'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 Modeha(id:1276), 加藤輝夫(id:171593), Hhaithait(id:37092), 0null0(id:582), Ideal(id:236), Sheepech(id:111676), Lupinoid(id:68), Tjan(id:17305), Tomo suzuki(id:11928), Tsk(id:1153), 毒草宴(id:6977), PuzzleBachelor(id:14073), 日陰猫Joga(id:9749), あんとらば(id:267560), Goki(id:7107), Loveless(id:129239), Yas(id:739), Owle(id:222), Tatsujin28(id:9300), GENMEI(id:31879), Ceridwen(id:36889), Satohiro(id:3977), R-pro(id:7329), L III (N)(id:72793), Cyber-It(id:6232), Ronko(id:209960), 磯キリン(id:64770), Futy(id:195), SuisuiBot(id:10165), Boca samba(id:137526), ＮｉＫｅ(id:7512), Alexbot(id:157199), BBB(id:112), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=7652&action=history
+    attribution: 'copyright (c) 2010 Modeha(id:1276), 加藤輝夫(id:171593), Hhaithait(id:37092), 0null0(id:582), Ideal(id:236), Sheepech(id:111676), Lupinoid(id:68), Tjan(id:17305), Tomo suzuki(id:11928), Tsk(id:1153), 毒草宴(id:6977), PuzzleBachelor(id:14073), 日陰猫Joga(id:9749), あんとらば(id:267560), Goki(id:7107), Loveless(id:129239), Yas(id:739), Owle(id:222), Tatsujin28(id:9300), GENMEI(id:31879), Ceridwen(id:36889), Satohiro(id:3977), R-pro(id:7329), L III (N)(id:72793), Cyber-It(id:6232), Ronko(id:209960), 磯キリン(id:64770), Futy(id:195), SuisuiBot(id:10165), Boca samba(id:137526), ＮｉＫｅ(id:7512), Alexbot(id:157199), BBB(id:112), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1cb16bbcbcb2526674d8f25c344d43a6
+      translationID: tr_87622eec5928cc05479d1ea10458bd81
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Both yomifuda and torifuda correspond to the Japanese syllabary, and there exists one pair of yomifuda and torifuda for each syllable.
+      publishedTextSHA256: 5b7891d05ef61538258e14d90a3b03f472c332ab237095bc17d70e7dedfc3776
+  translations:
+    en: Both yomifuda and torifuda correspond to the Japanese syllabary, and there exists one pair of yomifuda and torifuda for each syllable.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "１ページにつき、３枚ずつコピーして下さい。"
   translations:
     en: "Please make three copies of each page."
