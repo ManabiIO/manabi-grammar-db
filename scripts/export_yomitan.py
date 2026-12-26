@@ -8,6 +8,7 @@ with structured-content cards linking back to the Manabi Grammar Library.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import urllib.parse
@@ -15,6 +16,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from audit_coverage import with_source_examples
 from content import ROOT as DBROOT, collect_public_rows, web_url
 
 PRIVATE_FIELDS = {
@@ -131,6 +133,10 @@ def extract_lookup_terms(
             if term not in seen and _is_standalone_single_char_headword(headword, term):
                 seen.add(term)
                 terms.append(term)
+    # A discontinuous pattern may have no safe contiguous alias. Keep the full
+    # dictionary headword searchable without indexing isolated particles.
+    if not terms and re.fullmatch(r"〜?[ぁ-ゖ](?:〜[ぁ-ゖ])+", headword):
+        terms.append(headword)
     return terms
 
 
@@ -182,6 +188,10 @@ def _example_credit(example: dict[str, Any]) -> dict[str, Any] | None:
     if example.get("translationOrigin") == "ai":
         notes.append("Manabi supplied the AI translation. Source credits apply to Japanese.")
     add_link("Source", example.get("sourceUrl"))
+    add_link("Credits", provenance.get("attributionURL"))
+    add_link("Source archive", (provenance.get("archive") or {}).get("url"))
+    add_link("Transcription", (provenance.get("transcription") or {}).get("historyURL"))
+    add_link("Scan", (provenance.get("scan") or {}).get("recordURL"))
     add_link("History", provenance.get("historyURL") or article.get("historyURL"))
     add_link("Earlier revision", article.get("earlierRevisionURL"))
     add_link("Translation evidence", example.get("translationEvidence"))
@@ -267,12 +277,12 @@ def _build_structured_card(
                     }
                 )
 
-    # Example sentences (up to 3; fall back to enrichment examples when authored examples are absent)
+    # Keep all credited placements. Show the first three immediately.
     examples = [
         ex
         for ex in data.get("exampleSentences", ())
         if isinstance(ex, dict) and isinstance(ex.get("sentence"), str) and ex["sentence"].strip()
-    ][:3]
+    ]
     if not examples and enrichment:
         examples = [
             ex
@@ -295,9 +305,15 @@ def _build_structured_card(
             if credit := _example_credit(ex):
                 line.append(credit)
             ex_items.append({"tag": "li", "content": line})
-        blocks.append({"tag": "ul", "style": {"marginTop": "0.3em", "paddingLeft": "1.2em"}, "content": ex_items})
+        style = {"marginTop": "0.3em", "paddingLeft": "1.2em"}
+        blocks.append({"tag": "ul", "style": style, "content": ex_items[:3]})
+        if len(ex_items) > 3:
+            blocks.append({"tag": "details", "content": [
+                {"tag": "summary", "content": f"More examples ({len(ex_items) - 3})"},
+                {"tag": "ul", "style": style, "content": ex_items[3:]},
+            ]})
 
-    # Curated study guides (up to 3) + canonical Manabi Grammar Library link
+    # Preserve focused links and text fragments in their original order.
     guides = info_locale.get("Guides", []) if isinstance(info_locale, dict) else []
     link_items: list[Any] = [
         {
@@ -306,11 +322,16 @@ def _build_structured_card(
             "content": "Manabi Grammar Library",
         }
     ]
-    for guide in guides[:3]:
-        if isinstance(guide, dict) and isinstance(guide.get("name"), str) and isinstance(guide.get("url"), str):
-            link_items.append(" · ")
-            link_items.append({"tag": "a", "href": guide["url"], "content": guide["name"]})
+    links = [{"tag": "a", "href": guide["url"], "content": guide["name"]} for guide in guides
+             if isinstance(guide, dict) and isinstance(guide.get("name"), str) and web_url(guide.get("url"))]
+    for link in links[:3]:
+        link_items.extend([" · ", link])
     blocks.append({"tag": "div", "style": {"marginTop": "0.3em", "fontSize": "85%"}, "content": link_items})
+    if len(links) > 3:
+        blocks.append({"tag": "details", "content": [
+            {"tag": "summary", "content": f"More guides ({len(links) - 3})"},
+            *({"tag": "div", "content": link} for link in links[3:]),
+        ]})
 
     return {"type": "structured-content", "content": blocks}
 
@@ -423,9 +444,13 @@ def export_yomitan_zip(
     locale: str = "en",
     enrichment_by_rule: dict[str, dict[str, Any]] | None = None,
     extra_attributions: list[str] | None = None,
+    lesson_sources: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build a deterministic Yomitan v3 ZIP dictionary from public grammar rows."""
     rows = collect_public_rows(db_root)
+    if lesson_sources is not None:
+        digest = hashlib.sha256((db_root / "references/registry.json").read_bytes()).hexdigest()
+        rows = with_source_examples(rows, lesson_sources, digest)
     registry_aliases = _load_registry_aliases(db_root)
     entries = build_yomitan_entries(
         rows,
@@ -433,6 +458,9 @@ def export_yomitan_zip(
         enrichment_by_rule=enrichment_by_rule,
         locale=locale,
     )
+
+    if len({entry[6] for entry in entries}) != sum(target == "ja" for target, *_ in rows):
+        raise ValueError("Yomitan export omitted a Japanese lesson without a lookup term")
 
     attribution_parts = [
         "Manabi Grammar Database (https://github.com/ManabiIO/manabi-grammar-db).",
@@ -509,6 +537,8 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional public enrichment JSON ({byRuleID, attributions}) with meanings/JLPT/formations",
     )
+    parser.add_argument("--lesson-sources", type=Path,
+                        help="verified lesson bundle with publisher examples (imports only the examples)")
     args = parser.parse_args(argv)
     enrichment_by_rule = None
     extra_attributions = None
@@ -520,6 +550,7 @@ def main(argv: list[str] | None = None) -> int:
         locale=args.locale,
         enrichment_by_rule=enrichment_by_rule,
         extra_attributions=extra_attributions,
+        lesson_sources=json.loads(args.lesson_sources.read_bytes()) if args.lesson_sources else None,
     )
     if enrichment_by_rule is not None:
         summary["enrichedRules"] = len(enrichment_by_rule)

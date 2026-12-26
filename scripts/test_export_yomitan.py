@@ -117,6 +117,8 @@ class ExportYomitanTests(unittest.TestCase):
                 self.assertEqual(idx["sourceLanguage"], "ja")
                 bank = json.loads(zf.read("term_bank_1.json"))
                 self.assertEqual(len(bank), s1["termEntries"])
+                self.assertEqual(len({e[6] for e in bank}), s1["publicRows"])
+                self.assertTrue({"〜つ〜つ", "も〜ば", "も〜ば〜も"}.issubset(e[0] for e in bank))
                 # A single term can appear under aliases. Check individual list items, not the ZIP index.
                 examples = {}
                 for entry in bank:
@@ -209,7 +211,25 @@ class ExportYomitanTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_enrichment_file(bad_path)
 
+    def test_more_examples_and_guides_survive_in_expandable_sections(self):
+        data = load_yaml((ROOT / "grammar-ja/あいだに.yaml").read_text())
+        items = data["exampleSentences"]
+        self.assertGreater(len(items), 3)
+        guides = [{"name": str(i), "url": f"https://example.org/#{i}"} for i in range(5)]
+        data["info"] = {"en": {"Guides": guides}}
+        entry = build_yomitan_entries([("ja", "あいだに", 1, data)])[0]
+        blocks = entry[5][0]["content"]
+        visible, = [b["content"] for b in blocks if b["tag"] == "ul"]
+        extra, links = [b["content"] for b in blocks if b["tag"] == "details"]
+        self.assertEqual(len(visible), 3)
+        lines = visible + extra[1]["content"]
+        self.assertEqual([li["content"][0]["content"] for li in lines], [i["sentence"] for i in items])
+        self.assertTrue(all(li["content"][-1]["tag"] == "details" for li in lines))
+        self.assertEqual([n["content"]["href"] for n in links[1:]], [g["url"] for g in guides[3:]])
+
     def test_no_single_char_fragments_from_multipart_headwords(self):
+        for headword in ("〜つ〜つ", "も〜ば", "も〜ば〜も"):
+            self.assertEqual(extract_lookup_terms(headword), [headword])
         self.assertNotIn("か", extract_lookup_terms("か〜ないかのうちに"))
         self.assertNotIn("に", extract_lookup_terms("あまりの〜に"))
         self.assertNotIn("も", extract_lookup_terms("今ごろになって〜も"))

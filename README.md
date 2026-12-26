@@ -6,6 +6,12 @@ The [AI Text Archive](https://github.com/ManabiIO/manabi-grammar-db/tree/AI-Text
 
 Executable matching rules, compiler tooling, matching schemas and regression corpora live in the private Manabi Grammar implementation repository. They are not included in this repository or its SQLite/releases. `ruleID` and `ruleVersion` remain public identifiers for associating a private match with its explanation page; neither contains detection logic.
 
+## Yomitan
+
+Run `python scripts/export_yomitan.py --output /path/to/grammar.zip` to create a local dictionary. Pass `--lesson-sources /path/to/lesson-sources.json` to include the [verified supplemental examples](#supplemental-examples). This option imports only the checked examples and their credits. It leaves the explanation catalogs out of the ZIP.
+
+The dictionary includes all 660 lessons. Search for 〜つ〜つ, も〜ば and も〜ば〜も by the full pattern. These lookup keys do not match arbitrary intervening words in running text. Expand an example’s source to see its contributor notices, links, license and modifications. Additional examples and guides after the first three appear in expandable lists.
+
 ## External guides
 
 All 660 lessons link to guides on at least two hosts. Some links cover one part of a longer construction. For example, the これ以上〜ば lesson links to a dictionary entry for これ以上 and a separate guide to the conditional 〜ば.
