@@ -6,6 +6,40 @@ from audit_coverage import add_workbook_coverage, coverage, quality_audit, unlin
 
 
 class AuditCoverageQualityTests(unittest.TestCase):
+    def test_flags_previews_that_hide_documented_human_english(self):
+        def lesson(key, origins):
+            return ("ja", key, 1, {"ruleID": key, "info": {}, "exampleSentences": [
+                {"sentence": str(i), "translationOrigin": origin} for i, origin in enumerate(origins)]})
+
+        rows = [lesson("hidden", ["source-unknown", "ai", "human-original"]),
+                lesson("visible", ["human-reviewed", "source-unknown", "human"]),
+                lesson("none", ["source-unknown", "ai"]), lesson("empty", [])]
+        self.assertEqual(quality_audit(rows, root=None)["humanEnglishNotFirst"], [
+            {"ruleID": "hidden", "exampleIndex": 2, "previewOrigin": "source-unknown"},
+        ])
+
+    def test_human_english_combines_origins_once_per_lesson(self):
+        def lesson(key, *origins):
+            examples = []
+            for i, origin in enumerate(origins):
+                provenance = {"provider": "fixture", "original": {"sentenceID": str(i)},
+                              "translation": {"sentenceID": str(i)}}
+                example = {"provenance": provenance}
+                if origin:
+                    example["translationOrigin"] = origin
+                examples.append(example)
+            return ("ja", key, 1, {"ruleID": key, "ruleVersion": 1, "info": {},
+                                  "exampleSentences": examples})
+
+        rows = [lesson("both", "human", "human-reviewed", "human-original"),
+                lesson("original", "human-original"), lesson("other", "source-unknown", "ai", None),
+                lesson("empty")]
+        summary, points = coverage(rows, [])
+        self.assertEqual([p["humanEnglish"] for p in points], [3, 1, 0, 0])
+        self.assertEqual(summary["coveredPoints"]["humanEnglish"], 2)
+        self.assertEqual(summary["coveredPoints"]["humanTranslations"], 1)
+        self.assertEqual(summary["coveredPoints"]["humanOriginals"], 2)
+
     def test_second_guide_host_excludes_examples_fragments_and_www_aliases(self):
         guides = [{"url": "https://example.org/a#one"}, {"url": "https://example.org/a#two"},
                   {"url": "https://www.example.org/b"}, {"url": "https://other.org/e", "exampleLink": True}]

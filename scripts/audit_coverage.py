@@ -12,6 +12,9 @@ import jlpt_levels
 import source_examples
 from content import LANG_DIR_RE, ROOT, effective_jmdict_mappings, load_registry, load_yaml, public_catalog
 
+HUMAN_TRANSLATIONS = {"human", "human-reviewed"}
+HUMAN_ENGLISH = HUMAN_TRANSLATIONS | {"human-original"}
+
 
 def coverage(rows, relationships):
     targets = defaultdict(set)
@@ -47,7 +50,7 @@ def coverage(rows, relationships):
                 continue
             origin = example["translationOrigin"]
             methods[origin] += 1
-            human += origin in {"human", "human-reviewed"}
+            human += origin in HUMAN_TRANSLATIONS
             originals += origin == "human-original"
             if origin == "ai":
                 ai_originals.add((provenance["provider"], provenance.get("article", {}).get("member"),
@@ -63,7 +66,7 @@ def coverage(rows, relationships):
             "guides": len(guides), "examples": len(examples), "humanTranslations": human,
             "guideHosts": guide_hosts, "secondGuideHost": len(guide_hosts) >= 2,
             "linkedExamples": linked, "exampleAccess": bool(examples or linked),
-            "humanOriginals": originals,
+            "humanOriginals": originals, "humanEnglish": human + originals,
             "variantExamples": sum("illustratedVariant" in e for e in examples),
             "outgoingTargets": len(targets.get(data["ruleID"], ())),
             "jmdictId": data.get("jmdictId") is not None,
@@ -76,7 +79,7 @@ def coverage(rows, relationships):
         "points": len(points),
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
                           for field in ("references", "guides", "secondGuideHost", "examples", "humanTranslations",
-                                        "humanOriginals", "outgoingTargets",
+                                        "humanOriginals", "humanEnglish", "outgoingTargets",
                                         "linkedExamples", "exampleAccess", "jmdictId", "jmdictMapped", "jmdictComboMapped", "alternativeForms")},
         "jmdictMappings": sum(p["jmdictMappingCount"] for p in points),
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
@@ -114,6 +117,7 @@ def quality_audit(rows, relationships=(), *, root=ROOT, registry=None):
     duplicate_alt_forms = []
     self_headword_alt_forms = []
     non_nfc_examples = []
+    human_english_not_first = []
     duplicate_guide_base_urls = []
     duplicate_guide_names = []
     non_ascii_guide_urls = []
@@ -151,7 +155,14 @@ def quality_audit(rows, relationships=(), *, root=ROOT, registry=None):
                     duplicate_guide_names.append({
                         "ruleID": rule_id, "headword": headword, "locale": locale, "name": name, "urls": urls,
                     })
-        for index, example in enumerate(data.get("exampleSentences", ())):
+        examples = data.get("exampleSentences", ())
+        first_human = next((i for i, e in enumerate(examples) if e.get("translationOrigin") in HUMAN_ENGLISH), None)
+        if first_human is not None and first_human > 0:
+            human_english_not_first.append({
+                "ruleID": rule_id, "exampleIndex": first_human,
+                "previewOrigin": examples[0].get("translationOrigin"),
+            })
+        for index, example in enumerate(examples):
             sentence = example["sentence"]
             sentence_rules[sentence].append({"ruleID": rule_id, "headword": headword, "variant": variant})
             if unicodedata.normalize("NFC", sentence) != sentence or sentence != sentence.strip():
@@ -206,6 +217,7 @@ def quality_audit(rows, relationships=(), *, root=ROOT, registry=None):
         "sharedGuideUrls": shared_guides,
         "reusedExampleSentenceCount": len(reused_sentences),
         "reusedExampleSentences": reused_sentences,
+        "humanEnglishNotFirst": human_english_not_first,
         "variantGaps": variant_gaps,
         "redundantYamlIdentityFields": redundant_yaml,
         "unusedRegistryReferences": unused_refs,
@@ -271,7 +283,8 @@ def unlinked_workbook_question(edition, level, number):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--missing", choices=["references", "guides", "secondGuideHost", "examples", "humanTranslations", "humanOriginals",
+    parser.add_argument("--missing", choices=["references", "guides", "secondGuideHost", "examples",
+                                               "humanTranslations", "humanOriginals", "humanEnglish",
                                                "outgoingTargets", "linkedExamples", "exampleAccess", "jlptLevel", "jlptWorkbook"],
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",

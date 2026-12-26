@@ -1,4 +1,4 @@
-import { validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
+import { lessonExamplesForRow, validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
 import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
@@ -134,6 +134,10 @@ const SELECT_JGRAM_ARCHIVE = `
     LIMIT 1
 `;
 
+const SELECT_PUBLISHER_EXAMPLE = `
+    SELECT ruleVersion, data FROM lesson_source_examples WHERE ruleID = ?
+`;
+
 const SELECT_EXAMPLE_VARIANTS = `
     SELECT exampleIndex, form, guideURLs
     FROM grammar_example_variants
@@ -255,6 +259,7 @@ export class ManabiGrammarDbClient {
     #db;
     #stmts = new Map();
     #rowCache = new Map();
+    #noPublisherTable = false;
     #jgramArchive;
 
     constructor(db) {
@@ -345,6 +350,32 @@ export class ManabiGrammarDbClient {
         const row = this.getByRuleID(ruleID);
         this.#rowCache.set(ruleID, row);
         return row;
+    }
+
+    getLessonExamples(ruleID, options) {
+        const row = this.getByRuleID(ruleID);
+        if (!row || this.#noPublisherTable) return lessonExamplesForRow(row, undefined, options);
+        let stmt;
+        try {
+            stmt = this.#statement(SELECT_PUBLISHER_EXAMPLE);
+        } catch (error) {
+            if (/no such table: lesson_source_examples\b/i.test(error.message)) {
+                // The snapshot is immutable. Avoid failing a prepare on every base lesson.
+                this.#noPublisherTable = true;
+                return lessonExamplesForRow(row, undefined, options);
+            }
+            throw error;
+        }
+        try {
+            stmt.bind([ruleID]);
+            let placement;
+            if (stmt.step()) {
+                const [ruleVersion, data] = stmt.get([]);
+                placement = { ruleVersion, example: JSON.parse(data) };
+                if (stmt.step()) throw new Error('Ambiguous publisher example for ' + ruleID);
+            }
+            return lessonExamplesForRow(row, placement, options);
+        } finally { stmt.reset(true); }
     }
 
     getExampleVariants(ruleID) {

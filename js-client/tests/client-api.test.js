@@ -130,6 +130,7 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(dts).toContain('getByAnyJmdictID(jmdictId: number, options?: { includeCombos?: boolean })');
         expect(dts).toContain('getJmdictMappings(ruleID: string)');
         expect(dts).toContain('getExampleVariants(ruleID: string)');
+        expect(dts).toContain('getLessonExamples(ruleID: string, options?: LessonExampleOptions)');
         expect(dts).toContain('getNinjalSenses(ruleID: string, catalog: Readonly<NinjalCatalog>)');
         expect(dts).toContain('getNinjalComparisons(ruleID: string, catalog: Readonly<NinjalCatalog>)');
         expect(dts).toContain('getStackExchangeAnswers(ruleID: string, catalog: Readonly<StackExchangeCatalog>)');
@@ -142,6 +143,27 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         const distPkg = JSON.parse(readFileSync(join(distDir, 'package.json'), 'utf8'));
         expect(distPkg.types).toBe('./index.d.ts');
         expect(distPkg.exports['.']).toEqual({ types: './index.d.ts', default: './index.js' });
+    });
+
+    it('returns complete lesson examples and preserves source order, provenance and translation direction', () => {
+        const options = { humanEnglishOnly: true };
+        for (const ruleID of ['grammar.ja.source.takoboto.846', 'grammar.ja.kamoshirenai.possibility',
+            'grammar.ja.source.takoboto.1796', 'grammar.ja.source.takoboto.1677']) {
+            const examples = client.getByRuleID(ruleID).data.exampleSentences;
+            expect(client.getLessonExamples(ruleID)).toEqual(examples);
+            expect(client.getLessonExamples(ruleID, options)).toEqual(examples.filter(item =>
+                ['human', 'human-reviewed', 'human-original'].includes(item.translationOrigin)));
+        }
+        const id = 'grammar.ja.source.takoboto.846';
+        const [first] = client.getLessonExamples(id, options);
+        first.provenance.original.sentenceID = 'changed';
+        expect(client.getLessonExamples(id)[0].provenance.original.sentenceID).not.toBe('changed');
+        expect(client.getLessonExamples('grammar.ja.missing')).toEqual([]);
+        expect(() => client.getLessonExamples(null)).toThrow(TypeError);
+        for (const bad of [false, null, [], { humanEnglishOnly: 'false' }]) {
+            expect(() => client.getLessonExamples(id, bad)).toThrow(TypeError);
+            expect(() => client.getLessonExamples('grammar.ja.missing', bad)).toThrow(TypeError);
+        }
     });
 
     it('returns documented example variants and rejects malformed catalog entries cleanly', () => {

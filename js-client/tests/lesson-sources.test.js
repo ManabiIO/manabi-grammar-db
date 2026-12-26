@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources } from '../dist/index.js';
+import { execFileSync } from 'node:child_process';
+import { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, ManabiGrammarDbClient } from '../dist/index.js';
 
 const sha = 'a'.repeat(64);
 const binding = { readerLanguage: 'en', ruleVersion: 3, references: ['jawiktionary:1.1'] };
@@ -105,6 +106,68 @@ describe('portable publisher examples', () => {
             { id: 'CC-BY-SA-2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' }, 'source-unknown');
         return { copy, rare, phrase };
     }
+
+    it('uses the same publisher checks in SQLite, even when filtering out the example', async () => {
+        const { copy, rare, phrase } = fixture();
+        const options = { humanEnglishOnly: true };
+        const database = async placements => ManabiGrammarDbClient.fromUint8Array(execFileSync('python3', ['-c', `
+import json, sqlite3, sys
+rows, placements = json.load(sys.stdin)
+db = sqlite3.connect(':memory:')
+db.execute('CREATE TABLE grammar(targetLanguage, headword, variant, data)')
+for row in rows:
+    db.execute("INSERT INTO grammar VALUES ('ja', ?, 1, ?)", (row['ruleID'], json.dumps(row)))
+if placements is not None:
+    db.execute('CREATE TABLE lesson_source_examples(ruleID, ruleVersion, data)')
+    for key, entry in placements.items():
+        db.execute('INSERT INTO lesson_source_examples VALUES (?, ?, ?)',
+                   (key, entry['ruleVersion'], json.dumps(entry['example'])))
+sys.stdout.buffer.write(db.serialize())
+`], { input: JSON.stringify([[rare.data, phrase.data, { ...row.data, exampleSentences: [{ sentence: '文' }] }], placements]) }));
+        const client = await database(copy.sourceExamples);
+        try {
+            for (const lesson of [rare, phrase]) {
+                const id = lesson.data.ruleID;
+                expect(client.getLessonExamples(id)).toEqual(lookupLessonExamples(copy, lesson, sha));
+                expect(client.getLessonExamples(id, options)).toEqual([]);
+                expect(lookupLessonExamples(copy, lesson, sha, options)).toEqual([]);
+            }
+        } finally { client.close(); }
+        const legacy = await database(null);
+        try {
+            expect(legacy.getLessonExamples('r')).toEqual([{ sentence: '文' }]);
+            expect(legacy.getLessonExamples(genji)).toEqual([]);
+        } finally { legacy.close(); }
+        copy.sourceExamples[genji].ruleVersion++;
+        const stale = await database(copy.sourceExamples);
+        try {
+            expect(() => stale.getLessonExamples(genji, options)).toThrow(/stale publisher example/);
+        } finally { stale.close(); }
+    });
+
+    it('requires evidence and English text for human-only results, including on older bundles', () => {
+        const base = { sentence: '文', translations: { en: 'Text' }, translationEvidence: 'https://example.org/credit',
+            provenance: { provider: 'Tatoeba', translationRelation: 'direct',
+                original: { language: 'ja', sentenceID: '1', url: 'https://example.org/1', publishedText: '文' },
+                translation: { language: 'en', sentenceID: '2', url: 'https://example.org/2', publishedText: 'Text' } } };
+        const reviewed = { ...base, translationOrigin: 'human-reviewed' };
+        const host = { ...reviewed, translationEvidence: 'https://example.org' };
+        const exampleSentences = [reviewed, host, { ...reviewed, translationEvidence: undefined },
+            { ...reviewed, translations: {} }, { ...reviewed, provenance: undefined },
+            { ...reviewed, sentence: '別' },
+            { ...reviewed, provenance: { ...base.provenance, translationRelation: 'alternative' } },
+            { ...reviewed, provenance: { ...base.provenance, translationRelation: 'original-only' } },
+            { ...reviewed, provenance: { ...base.provenance, original: { language: 'ja' } } },
+            { ...reviewed, translations: { en: 'Edited' } }, { ...reviewed, translationOrigin: 'human-original' },
+            { ...reviewed, translationEvidence: 'https://' },
+            { ...reviewed, translationEvidence: 'https://example.org:bogus/credit' },
+            { ...reviewed, translationEvidence: 'https://a@b.org/credit' },
+            { ...reviewed, translationEvidence: 'https://example.org/has whitespace' },
+            { ...reviewed, translations: { en: 'AI translation: Text' } }, { ...base, translationOrigin: 'source-unknown' }];
+        const corpus = { ...row, data: { ...row.data, exampleSentences } };
+        expect(lookupLessonExamples(bundle, corpus, sha, { humanEnglishOnly: true })).toEqual([reviewed, host]);
+        expect(lookupLessonExamples(bundle, corpus, sha)).toEqual(exampleSentences);
+    });
 
     it('preserves publisher provenance and the corpus fallback for older bundles', () => {
         const { copy, rare, phrase } = fixture();

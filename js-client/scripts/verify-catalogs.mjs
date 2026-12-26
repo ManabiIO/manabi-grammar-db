@@ -568,6 +568,7 @@ try {
         }
     }
     const queryShared = bundle && indexSharedLessonSources(bundle, rows, registrySHA256);
+    counts.lessonsWithHumanEnglish = 0;
     for (const row of rows) {
         const { data } = row;
         const { ruleID, ruleVersion } = data;
@@ -587,6 +588,11 @@ try {
                 contentLocale, guideIndex, name: guide.name, url: guide.url,
                 recommended: Boolean(guide.recommended), exampleLink: Boolean(guide.exampleLink),
             }))), 'Guide rows disagree for ' + ruleID);
+        const humanEnglish = (data.exampleSentences ?? []).filter(example =>
+            ['human', 'human-reviewed', 'human-original'].includes(example.translationOrigin));
+        assert.deepEqual(client.getLessonExamples(ruleID, { humanEnglishOnly: true }), humanEnglish,
+            'Human English examples disagree for ' + ruleID);
+        if (humanEnglish.length) counts.lessonsWithHumanEnglish++;
         const appearances = client.getJLPTWorkbookAppearances(ruleID);
         assert.deepEqual(appearances, workbooks.appearances.filter(item => item.ruleID === ruleID)
             .map(item => ({ ...item, reviewedAt: workbooks.reviewedAt })), ruleID);
@@ -642,6 +648,8 @@ try {
         assert.deepEqual(results.map(r => r.entry.referenceID).sort(), bindings.flatMap(b => b.references).sort(), ruleID);
         if (bundle) {
             const examples = lookupLessonExamples(bundle, row, registrySHA256);
+            assert.deepEqual(lookupLessonExamples(bundle, row, registrySHA256, { humanEnglishOnly: true }),
+                humanEnglish, 'Portable human English examples disagree for ' + ruleID);
             const placement = bundle.sourceExamples?.[ruleID];
             if (placement) {
                 const review = exampleReview[ruleID];

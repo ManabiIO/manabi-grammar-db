@@ -135,11 +135,73 @@ function validPublisherExample(example, expected) {
         example.sourceUrl === 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
 }
 
-export function lookupLessonExamples(bundle, row, registrySHA256) {
-    lookupLessonSources(bundle, row, registrySHA256);
+function checkPublisherPlacement(id, placement, ruleVersion) {
+    const expected = Object.hasOwn(publisherExamples, id) && publisherExamples[id];
+    if (!expected || placement?.ruleVersion !== expected.ruleVersion || ruleVersion !== expected.ruleVersion ||
+        !Object.hasOwn(placement, 'example') || Object.keys(placement).length !== 2 ||
+        !validPublisherExample(placement.example, expected)) {
+        throw new Error('Invalid or stale publisher example for ' + id);
+    }
+}
+
+function validEvidence(value) {
+    if (!nonempty(value) || !/^https:\/\/[^/?#]/i.test(value) || /[\s\\\x00-\x1f\x7f]/.test(value)) return false;
+    try {
+        const url = new URL(value);
+        return Boolean(url.hostname) && !url.username && !url.password && url.port !== '0';
+    } catch {
+        return false;
+    }
+}
+
+function hasHumanEnglish(example) {
+    const origin = example?.translationOrigin;
+    const english = example?.translations?.en;
+    if (!['human', 'human-reviewed', 'human-original'].includes(origin) ||
+        !nonempty(english) || english.trimStart().startsWith(aiPrefix) ||
+        !validEvidence(example.translationEvidence)) {
+        return false;
+    }
+    const { provider, original, translation, translationRelation } = example.provenance ?? {};
+    const isOriginal = origin === 'human-original';
+    if (!nonempty(provider) || translationRelation !== (isOriginal ? 'english-original' : 'direct')) return false;
+    const [en, ja] = isOriginal ? [original, translation] : [translation, original];
+    if (ja?.language !== 'ja' || en?.language !== 'en' ||
+        ![ja, en].every(c => nonempty(c.sentenceID) && nonempty(c.publishedText) && validEvidence(c.url))) {
+        return false;
+    }
+    // TALPCo annotates Japanese phrase boundaries with spaces in its source file.
+    const japanese = provider === 'TALPCo' ? ja.publishedText.replaceAll(' ', '') : ja.publishedText;
+    return japanese.trim().normalize('NFC') === example.sentence &&
+        en.publishedText.trim().normalize('NFC') === english;
+}
+
+// Both SQLite and portable bundles go through the same checks before filtering.
+export function lessonExamplesForRow(row, placement, options = {}) {
+    if (!options || typeof options !== 'object' || Array.isArray(options) ||
+        (options.humanEnglishOnly !== undefined && typeof options.humanEnglishOnly !== 'boolean')) {
+        throw new TypeError('Expected an options object with optional boolean humanEnglishOnly');
+    }
+    if (!row) return [];
     const { ruleID, ruleVersion, exampleSentences, info } = row.data;
+    let examples = exampleSentences ?? [];
+    if (placement !== undefined) {
+        checkPublisherPlacement(ruleID, placement, ruleVersion);
+        const linked = Object.values(info ?? {}).some(sections =>
+            sections.Guides?.some(guide => guide.exampleLink === true && guide.url === placement.example.sourceUrl));
+        if (examples.length || !linked) {
+            throw new Error('Conflicting, stale or unlinked publisher example for ' + ruleID);
+        }
+        examples = [placement.example];
+    }
+    return options.humanEnglishOnly ? examples.filter(hasHumanEnglish) : examples;
+}
+
+export function lookupLessonExamples(bundle, row, registrySHA256, options) {
+    lookupLessonSources(bundle, row, registrySHA256);
+    const { ruleID } = row.data;
     const placements = bundle.sourceExamples;
-    if (placements === undefined) return exampleSentences ?? [];
+    if (placements === undefined) return lessonExamplesForRow(row, undefined, options);
     const expectedIDs = Object.keys(publisherExamples);
     if (!placements || typeof placements !== 'object' || Array.isArray(placements) ||
         Object.keys(placements).length !== expectedIDs.length ||
@@ -147,23 +209,9 @@ export function lookupLessonExamples(bundle, row, registrySHA256) {
         throw new Error('Invalid publisher example coverage');
     }
     for (const id of expectedIDs) {
-        const expected = publisherExamples[id];
-        const placement = placements[id];
-        if (placement?.ruleVersion !== expected.ruleVersion || !Object.hasOwn(placement, 'example') ||
-            Object.keys(placement).length !== 2 ||
-            bundle.lessons[id]?.ruleVersion !== expected.ruleVersion ||
-            !validPublisherExample(placement.example, expected)) {
-            throw new Error('Invalid or stale publisher example for ' + id);
-        }
+        checkPublisherPlacement(id, placements[id], bundle.lessons[id]?.ruleVersion);
     }
-    if (!Object.hasOwn(placements, ruleID)) return exampleSentences ?? [];
-    const placement = placements[ruleID];
-    const linked = Object.values(info ?? {}).some(sections =>
-        sections.Guides?.some(guide => guide.exampleLink === true && guide.url === placement.example.sourceUrl));
-    if (exampleSentences?.length || placement.ruleVersion !== ruleVersion || !linked) {
-        throw new Error('Conflicting, stale or unlinked publisher example for ' + ruleID);
-    }
-    return [placement.example];
+    return lessonExamplesForRow(row, Object.hasOwn(placements, ruleID) ? placements[ruleID] : undefined, options);
 }
 
 // Shared citations identify other lessons covered by the same exact passage.

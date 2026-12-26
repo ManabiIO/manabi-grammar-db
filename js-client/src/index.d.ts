@@ -38,6 +38,11 @@ export interface GrammarExampleVariantRow {
     guideURLs: string[];
 }
 
+export interface LessonExampleOptions {
+    /** Keep documented human translations, reviewed translations and original English transcripts. */
+    humanEnglishOnly?: boolean;
+}
+
 export interface GrammarExampleSentence {
     sentence: string;
     translations?: Record<string, string>;
@@ -414,6 +419,8 @@ export class ManabiGrammarDbClient {
     get(targetLanguage: string, headword: string, variant?: number): GrammarRow | null;
     search(predicate: (row: GrammarRow) => boolean): GrammarRow[];
     getByRuleID(ruleID: string): GrammarRow | null;
+    /** Complete example records in lesson order, including any credited publisher supplement. */
+    getLessonExamples(ruleID: string, options?: LessonExampleOptions): GrammarExampleSentence[];
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
     getJLPTWorkbookAppearances(ruleID: string): JLPTWorkbookAppearance[];
@@ -630,7 +637,7 @@ export function lookupLessonSources(
 ): LessonSourceHit[];
 
 export function lookupLessonExamples(
-    bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string
+    bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string, options?: LessonExampleOptions
 ): GrammarExampleSentence[];
 
 export function indexSharedLessonSources(
