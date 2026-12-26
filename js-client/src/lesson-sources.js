@@ -227,11 +227,22 @@ export function lessonExamplesForRow(row, placement, options = {}) {
     return options.humanEnglishOnly ? examples.filter(hasHumanEnglish) : examples;
 }
 
-export function lookupLessonExamples(bundle, row, registrySHA256, options) {
+export function lessonExamplePreviewForRow(row, placement, options) {
+    const eligible = lessonExamplesForRow(row, placement, options);
+    if (eligible.length === 0) return null;
+    const corpus = row.data.exampleSentences ?? [];
+    if (placement && eligible.at(-1) === placement.example) {
+        return { sourceKind: 'publisher', exampleIndex: corpus.length, example: placement.example };
+    }
+    const example = eligible[0];
+    return { sourceKind: 'sentence-db', exampleIndex: corpus.indexOf(example), example };
+}
+
+function publisherPlacement(bundle, row, registrySHA256) {
     lookupLessonSources(bundle, row, registrySHA256);
     const { ruleID } = row.data;
     const placements = bundle.sourceExamples;
-    if (placements === undefined) return lessonExamplesForRow(row, undefined, options);
+    if (placements === undefined) return undefined;
     if (!placements || typeof placements !== 'object' || Array.isArray(placements)) {
         throw new Error('Invalid publisher example coverage');
     }
@@ -243,7 +254,15 @@ export function lookupLessonExamples(bundle, row, registrySHA256, options) {
     for (const id of expectedIDs) {
         checkPublisherPlacement(id, placements[id], bundle.lessons[id]?.ruleVersion);
     }
-    return lessonExamplesForRow(row, Object.hasOwn(placements, ruleID) ? placements[ruleID] : undefined, options);
+    return Object.hasOwn(placements, ruleID) ? placements[ruleID] : undefined;
+}
+
+export function lookupLessonExamples(bundle, row, registrySHA256, options) {
+    return lessonExamplesForRow(row, publisherPlacement(bundle, row, registrySHA256), options);
+}
+
+export function lookupLessonExamplePreview(bundle, row, registrySHA256, options) {
+    return lessonExamplePreviewForRow(row, publisherPlacement(bundle, row, registrySHA256), options);
 }
 
 // Shared citations identify other lessons covered by the same exact passage.

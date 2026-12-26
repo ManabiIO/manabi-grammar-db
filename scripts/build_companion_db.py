@@ -111,10 +111,8 @@ def extract_example_preview(data: dict) -> tuple[str | None, str | None]:
     if not examples:
         return None, None
     first = examples[0]
-    sentence = _compact_preview(first.get("sentence"), max_len=140)
-    translations = first.get("translations") or {}
-    en = _compact_preview(translations.get("en"), max_len=160)
-    return sentence, en
+    # Clients can clip visually. Keep the cited text and any translation label intact.
+    return first.get("sentence"), (first.get("translations") or {}).get("en")
 
 
 def normalized_duplicate_key(headword: str) -> str:

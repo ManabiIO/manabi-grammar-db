@@ -88,8 +88,37 @@ class SupplementalExamplesTests(unittest.TestCase):
                                            ("publisher", 1, key)])
                 self.assertEqual(db.execute("SELECT exampleIndex FROM grammar_example_variants WHERE ruleID=?",
                                             (key,)).fetchall(), [(0,)])
+                self.assertEqual(db.execute(
+                    "SELECT sourceKind, exampleIndex, sentence, illustratedVariant FROM grammar_lesson_previews "
+                    "WHERE ruleID=?", (key,)).fetchall(), [("publisher", 1, key, None)])
                 self.assertEqual(db.execute("SELECT exampleSentencePreview FROM display_metadata WHERE ruleID=?",
                                             (key,)).fetchone(), (key,))
+
+    def test_corpus_previews_are_complete_and_bound_to_the_displayed_record(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        out = Path(directory).resolve()
+        db_path = out / "preview.sqlite"
+        rows = []
+        for head in ("なくちゃ", "と言ったらない"):
+            data = load_yaml((ROOT / "grammar-ja" / f"{head}.yaml").read_text())
+            guide = ROOT / "grammar-ja" / f"{head}.en.md"
+            data["info"] = {"en": parse_markdown_sections(guide.read_text(), head, guide)}
+            rows.append(("ja", head, 1, data))
+        self.assertGreater(len(rows[0][-1]["exampleSentences"][0]["translations"]["en"]), 160)
+        with patch.multiple(build_db, OUTDIR=out, DBFILE=db_path):
+            build_db.create_database(rows, [])
+        with closing(sqlite3.connect(db_path)) as db:
+            for *_, row in rows:
+                record = row["exampleSentences"][0]
+                result, = db.execute(
+                    "SELECT sourceKind, exampleIndex, sentence, translations, provenance, illustratedVariant, "
+                    "exampleSentencePreview, exampleTranslationEN FROM grammar_lesson_previews "
+                    "JOIN display_metadata USING (ruleID, ruleVersion) WHERE ruleID=?", (row["ruleID"],))
+                self.assertEqual(result[:3], ("sentence-db", 0, record["sentence"]))
+                self.assertEqual(json.loads(result[3]), record["translations"])
+                self.assertEqual(json.loads(result[4]), record["provenance"])
+                self.assertEqual(json.loads(result[5] or "null"), record.get("illustratedVariant"))
+                self.assertEqual(result[6:], (record["sentence"], record["translations"]["en"]))
 
     def test_only_reviewed_words_credits_and_placements_pass(self):
         source.validate(self.rows, self.items)

@@ -1,4 +1,4 @@
-import { lessonExamplesForRow, validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
+import { lessonExamplePreviewForRow, lessonExamplesForRow, validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
 import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
@@ -354,7 +354,16 @@ export class ManabiGrammarDbClient {
 
     getLessonExamples(ruleID, options) {
         const row = this.getByRuleID(ruleID);
-        if (!row || this.#noPublisherTable) return lessonExamplesForRow(row, undefined, options);
+        return lessonExamplesForRow(row, row && this.#publisherPlacement(ruleID), options);
+    }
+
+    getLessonExamplePreview(ruleID, options) {
+        const row = this.getByRuleID(ruleID);
+        return lessonExamplePreviewForRow(row, row && this.#publisherPlacement(ruleID), options);
+    }
+
+    #publisherPlacement(ruleID) {
+        if (this.#noPublisherTable) return undefined;
         let stmt;
         try {
             stmt = this.#statement(SELECT_PUBLISHER_EXAMPLE);
@@ -362,7 +371,7 @@ export class ManabiGrammarDbClient {
             if (/no such table: lesson_source_examples\b/i.test(error.message)) {
                 // The snapshot is immutable. Avoid failing a prepare on every base lesson.
                 this.#noPublisherTable = true;
-                return lessonExamplesForRow(row, undefined, options);
+                return undefined;
             }
             throw error;
         }
@@ -374,7 +383,7 @@ export class ManabiGrammarDbClient {
                 placement = { ruleVersion, example: JSON.parse(data) };
                 if (stmt.step()) throw new Error('Ambiguous publisher example for ' + ruleID);
             }
-            return lessonExamplesForRow(row, placement, options);
+            return placement;
         } finally { stmt.reset(true); }
     }
 
@@ -907,6 +916,6 @@ export class ManabiGrammarDbClient {
     }
 }
 
-export { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources } from './lesson-sources.js';
+export { indexSharedLessonSources, lookupLessonExamplePreview, lookupLessonExamples, lookupLessonSources } from './lesson-sources.js';
 export { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, lookupRelationshipGraph } from './relationship-graph.js';
 export default ManabiGrammarDbClient;

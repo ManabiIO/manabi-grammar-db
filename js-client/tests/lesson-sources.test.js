@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexSharedLessonSources, lookupLessonExamplePreview, lookupLessonExamples, lookupLessonSources, ManabiGrammarDbClient } from '../dist/index.js';
 
 const sha = 'a'.repeat(64);
 const binding = { readerLanguage: 'en', ruleVersion: 3, references: ['jawiktionary:1.1'] };
@@ -167,11 +167,17 @@ sys.stdout.buffer.write(db.serialize())
         try {
             expect(legacy.getLessonExamples('r')).toEqual([{ sentence: '文' }]);
             expect(legacy.getLessonExamples(genji)).toEqual([]);
+            expect(legacy.getLessonExamplePreview(genji)).toBeNull();
+            expect(legacy.getLessonExamplePreview('r')).toEqual({
+                sourceKind: 'sentence-db', exampleIndex: 0, example: { sentence: '文' },
+            });
         } finally { legacy.close(); }
         copy.sourceExamples[genji].ruleVersion++;
         const stale = await database(lessons, copy.sourceExamples);
         try {
             expect(() => stale.getLessonExamples(genji, options)).toThrow(/stale publisher example/);
+            expect(() => stale.getLessonExamplePreview(genji, options)).toThrow(/stale publisher example/);
+            expect(() => lookupLessonExamplePreview(copy, rare, sha, options)).toThrow(/publisher example/);
         } finally { stale.close(); }
     });
 
@@ -188,6 +194,14 @@ sys.stdout.buffer.write(db.serialize())
                 expect(client.getLessonExamples(ruleID)).toEqual(expected);
                 expect(lookupLessonExamples(copy, lesson, sha, options)).toEqual(exampleSentences);
                 expect(client.getLessonExamples(ruleID, options)).toEqual(exampleSentences);
+                const preview = { sourceKind: 'publisher', exampleIndex: exampleSentences.length,
+                    example: copy.sourceExamples[ruleID].example };
+                expect(client.getLessonExamplePreview(ruleID)).toEqual(preview);
+                expect(lookupLessonExamplePreview(copy, lesson, sha)).toEqual(preview);
+                const filtered = exampleSentences.length
+                    ? { sourceKind: 'sentence-db', exampleIndex: 0, example: exampleSentences[0] } : null;
+                expect(client.getLessonExamplePreview(ruleID, options)).toEqual(filtered);
+                expect(lookupLessonExamplePreview(copy, lesson, sha, options)).toEqual(filtered);
             }
         } finally { client.close(); }
         const legacy = fixture().copy;
@@ -264,6 +278,11 @@ sys.stdout.buffer.write(db.serialize())
         const corpus = { ...row, data: { ...row.data, exampleSentences } };
         expect(lookupLessonExamples(bundle, corpus, sha, { humanEnglishOnly: true })).toEqual([reviewed, host]);
         expect(lookupLessonExamples(bundle, corpus, sha)).toEqual(exampleSentences);
+        const reordered = { ...row, data: { ...row.data, exampleSentences: [exampleSentences.at(-1), host] } };
+        expect(lookupLessonExamplePreview(bundle, reordered, sha, { humanEnglishOnly: true })).toEqual({
+            sourceKind: 'sentence-db', exampleIndex: 1, example: host,
+        });
+        expect(() => lookupLessonExamplePreview(bundle, reordered, 'b'.repeat(64))).toThrow(/registry/);
     });
 
     it('preserves publisher provenance and the corpus fallback for older bundles', () => {

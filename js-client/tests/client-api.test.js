@@ -159,9 +159,15 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         first.provenance.original.sentenceID = 'changed';
         expect(client.getLessonExamples(id)[0].provenance.original.sentenceID).not.toBe('changed');
         expect(client.getLessonExamples('grammar.ja.missing')).toEqual([]);
+        expect(client.getLessonExamplePreview('grammar.ja.missing')).toBeNull();
+        const story = client.getLessonExamplePreview('grammar.ja.source.takoboto.1589', options);
+        expect(story.example.translations.en.length).toBeGreaterThan(160);
+        expect(story.example.translations.en).toBe(story.example.provenance.original.publishedText);
+        expect(story.example.provenance.provider).toBe('Storybooks Japan');
         expect(() => client.getLessonExamples(null)).toThrow(TypeError);
         for (const bad of [false, null, [], { humanEnglishOnly: 'false' }]) {
             expect(() => client.getLessonExamples(id, bad)).toThrow(TypeError);
+            expect(() => client.getLessonExamplePreview(id, bad)).toThrow(TypeError);
             expect(() => client.getLessonExamples('grammar.ja.missing', bad)).toThrow(TypeError);
         }
     });

@@ -43,6 +43,13 @@ export interface LessonExampleOptions {
     humanEnglishOnly?: boolean;
 }
 
+export interface LessonExamplePreview {
+    sourceKind: 'sentence-db' | 'publisher';
+    /** Zero-based position in the complete, unfiltered lesson. */
+    exampleIndex: number;
+    example: GrammarExampleSentence;
+}
+
 export interface GrammarExampleSentence {
     sentence: string;
     translations?: Record<string, string>;
@@ -421,6 +428,8 @@ export class ManabiGrammarDbClient {
     getByRuleID(ruleID: string): GrammarRow | null;
     /** Complete example records in lesson order with any credited publisher supplement appended. */
     getLessonExamples(ruleID: string, options?: LessonExampleOptions): GrammarExampleSentence[];
+    /** Prefer an eligible publisher headword example, then the first eligible corpus example. */
+    getLessonExamplePreview(ruleID: string, options?: LessonExampleOptions): LessonExamplePreview | null;
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
     getJLPTWorkbookAppearances(ruleID: string): JLPTWorkbookAppearance[];
@@ -649,6 +658,10 @@ export function lookupLessonSources(
 export function lookupLessonExamples(
     bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string, options?: LessonExampleOptions
 ): GrammarExampleSentence[];
+
+export function lookupLessonExamplePreview(
+    bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string, options?: LessonExampleOptions
+): LessonExamplePreview | null;
 
 export function indexSharedLessonSources(
     bundle: LessonSourceBundle, rows: Iterable<GrammarRow>, registrySHA256: string

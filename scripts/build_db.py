@@ -261,6 +261,17 @@ def create_database(
                 FROM lesson_source_examples e JOIN display_metadata d USING (ruleID, ruleVersion)
                 JOIN grammar g USING (targetLanguage, headword, variant)"""
         connection.execute("CREATE VIEW grammar_lesson_examples AS " + examples_view)
+        # Supplements preview the headword but keep their appended index in the lesson.
+        preview_filter = "e.exampleIndex = 0"
+        if include_companion:
+            preview_filter = """e.sourceKind = 'publisher' OR (e.exampleIndex = 0 AND NOT EXISTS (
+                SELECT 1 FROM lesson_source_examples p WHERE p.ruleID = e.ruleID AND p.ruleVersion = e.ruleVersion
+            ))"""
+        connection.execute("""CREATE VIEW grammar_lesson_previews AS
+            SELECT e.*, json_extract(g.data, '$.exampleSentences[' || e.exampleIndex || '].illustratedVariant')
+                   AS illustratedVariant
+            FROM grammar_lesson_examples e JOIN grammar g USING (targetLanguage, headword, variant)
+            WHERE """ + preview_filter)
         connection.commit()
         connection.execute("VACUUM;")
         if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
