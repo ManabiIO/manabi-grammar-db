@@ -263,6 +263,41 @@ function lesson(graph, id) {
     return { ruleVersion, targetLanguage, headword, variant };
 }
 
+// Browse the publisher's exact sense categories, independently of directed links.
+export function indexNinjalCategories(graph) {
+    const validated = graphView(graph, null);
+    const labels = new Map(Object.keys(graph.rules).map(id => [id, new Set()]));
+    const byCategory = new Map();
+    for (const [id, ref] of Object.entries(graph.references)) {
+        if (ref.sourceID !== 'ninjal') continue;
+        validated.reference(id);
+        const { category } = ref;
+        if (typeof category !== 'string' || !category.trim()) throw new Error('Missing NINJAL category: ' + id);
+        if (!byCategory.has(category)) byCategory.set(category, { references: [], lessons: new Set() });
+        const group = byCategory.get(category);
+        group.references.push(id);
+        const seen = new Set();
+        for (const { ruleID } of ref.bindings) {
+            if (seen.has(ruleID)) throw new Error('Duplicate NINJAL binding: ' + id);
+            seen.add(ruleID);
+            labels.get(ruleID).add(category);
+            group.lessons.add(ruleID);
+        }
+    }
+    return ruleID => {
+        const categories = [], references = new Map(), lessons = new Map([[ruleID, lesson(graph, ruleID)]]);
+        for (const category of [...labels.get(ruleID)].sort()) {
+            const group = byCategory.get(category);
+            const referenceIDs = [...group.references].sort(), ruleIDs = [...group.lessons].sort();
+            categories.push({ category, referenceIDs, ruleIDs });
+            for (const key of referenceIDs) references.set(key, graph.references[key]);
+            for (const key of ruleIDs) lessons.set(key, lesson(graph, key));
+        }
+        return { ruleID, categories, references: Object.fromEntries(references), lessons: Object.fromEntries(lessons),
+            sources: categories.length ? { ninjal: graph.sources.ninjal } : {} };
+    };
+}
+
 // Index co-citations by the actual source list. A list may have no lesson
 // of its own. Its targets are not necessarily related to one another.
 export function indexCitationGroups(graph) {

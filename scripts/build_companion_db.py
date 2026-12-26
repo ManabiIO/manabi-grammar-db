@@ -795,6 +795,18 @@ def populate_companion_tables(
         data TEXT NOT NULL
     ) STRICT, WITHOUT ROWID""")
 
+    # Retain unbound senses. A shared category never becomes a relationship edge.
+    conn.execute("""CREATE VIEW ninjal_sense_categories AS
+        SELECT json_extract(r.data, '$.category') AS category, r.referenceID,
+               json_extract(r.data, '$.title') AS title,
+               json_extract(b.value, '$.ruleID') AS ruleID,
+               json_extract(b.value, '$.ruleVersion') AS ruleVersion,
+               r.data AS referenceData, s.data AS sourceData
+        FROM relationship_references r JOIN relationship_sources s USING (sourceID)
+        LEFT JOIN json_each(r.data, '$.bindings') b ON true
+        WHERE r.sourceID = 'ninjal' AND json_type(r.data, '$.category') = 'text'
+              AND trim(json_extract(r.data, '$.category')) <> ''""")
+
     conn.execute("""CREATE TABLE relationship_edges (
         edgeID INTEGER PRIMARY KEY AUTOINCREMENT,
         originRuleID TEXT,

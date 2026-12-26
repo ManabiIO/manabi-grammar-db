@@ -87,6 +87,48 @@ def index_references(graph):
     return query
 
 
+def index_ninjal_categories(graph):
+    """Index NINJAL's exact sense labels without deriving relationships from them."""
+    if graph.get("schemaVersion") != 1:
+        raise ValueError("Expected a version 1 relationship graph")
+    rules, refs = graph["rules"], graph["references"]
+    by_category = {}
+    labels = {key: set() for key in rules}
+    for key, ref in refs.items():
+        if ref["sourceID"] != "ninjal":
+            continue
+        category = ref.get("category")
+        if not isinstance(category, str) or not category.strip():
+            raise ValueError(f"Missing NINJAL category: {key}")
+        by_category.setdefault(category, []).append(key)
+        seen = set()
+        for binding in ref["bindings"]:
+            rule_id = binding["ruleID"]
+            rule = rules.get(rule_id)
+            if (rule_id in seen or not rule or binding["ruleVersion"] != rule["ruleVersion"]
+                    or key not in rule["referenceIDs"]):
+                raise ValueError(f"Stale or duplicate NINJAL binding: {key}")
+            seen.add(rule_id)
+            labels[rule_id].add(category)
+
+    def query(rule_id):
+        if rule_id not in rules:
+            raise ValueError(f"Unknown lesson: {rule_id}")
+        groups, records, members = [], {}, {rule_id}
+        for category in sorted(labels[rule_id]):
+            keys = sorted(by_category[category])
+            ids = {b["ruleID"] for key in keys for b in refs[key]["bindings"]}
+            groups.append({"category": category, "referenceIDs": keys, "ruleIDs": sorted(ids)})
+            records.update((key, refs[key]) for key in keys)
+            members.update(ids)
+        fields = ("ruleVersion", "targetLanguage", "headword", "variant")
+        lessons = {key: {k: rules[key][k] for k in fields} for key in sorted(members)}
+        return {"ruleID": rule_id, "categories": groups, "lessons": lessons, "references": records,
+                "sources": {"ninjal": graph["sources"]["ninjal"]} if groups else {}}
+
+    return query
+
+
 def index_citation_groups(graph):
     """Find lessons cited in the same source list without inferring pairwise links."""
     if graph.get("schemaVersion") != 1:
@@ -188,6 +230,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("rule_id", nargs="?", help="stable lesson ID")
     mode.add_argument("--reference", help="source reference ID, including an unbound sense or capture")
+    mode.add_argument("--categories", metavar="RULE_ID", help="browse exact NINJAL sense categories")
     mode.add_argument("--groups", metavar="RULE_ID", help="find source lists citing this and other lessons")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
     parser.add_argument("--kind", choices=["related", "gloss-mention", "similar", "contrasting", "archived-related", "note-link", "comment-link",
@@ -197,6 +240,10 @@ def main():
         graph = json.loads(args.graph.read_bytes())
         if args.reference is not None:
             result = index_references(graph)(args.reference, args.kind)
+        elif args.categories is not None:
+            if args.kind:
+                raise ValueError("NINJAL categories have no relationship kind")
+            result = index_ninjal_categories(graph)(args.categories)
         elif args.groups is not None:
             result = index_citation_groups(graph)(args.groups, args.kind)
         elif args.summary:

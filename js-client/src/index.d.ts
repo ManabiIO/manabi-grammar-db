@@ -466,6 +466,14 @@ export interface GraphDirection {
     withoutNeighbor: string[];
 }
 
+export function indexNinjalCategories(
+    graph: PortableRelationshipGraph
+): (ruleID: string) => Pick<GraphRecords, 'references' | 'sources'> & {
+    ruleID: string;
+    categories: Array<{ category: string; referenceIDs: string[]; ruleIDs: string[] }>;
+    lessons: Record<string, GraphLesson>;
+};
+
 export interface CitationGroup {
     originReferenceID: string;
     kind: GraphKind;

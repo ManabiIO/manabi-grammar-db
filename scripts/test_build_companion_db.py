@@ -86,6 +86,26 @@ class CompanionDatabaseTests(unittest.TestCase):
         self.assertEqual(extract_sense_hint("grammar.ja.kotoninaru.arrangement-outcome"), "arrangement outcome")
         self.assertIsNone(extract_sense_hint("grammar.ja.source.takoboto.1332"))
 
+    def test_ninjal_categories_keep_unbound_senses_and_original_credit(self):
+        rows = [("ja", "甲", 1, {"ruleID": "a", "ruleVersion": 1, "jmdictId": 2017560})]
+        graph = {
+            "schemaVersion": 1, "rules": {"a": {"ruleVersion": 1}}, "positions": {},
+            "sources": {"ninjal": {"attribution": "test"}},
+            "references": {
+                "ninjal:1": {"sourceID": "ninjal", "category": "時｜期間", "title": "甲",
+                             "bindings": [{"ruleID": "a", "ruleVersion": 1}]},
+                "ninjal:2": {"sourceID": "ninjal", "category": "時｜期間", "title": "乙", "bindings": []},
+            },
+        }
+        with closing(sqlite3.connect(":memory:")) as db:
+            populate_companion_tables(db, rows=rows, graph=graph)
+            records = db.execute("""
+                SELECT referenceID, title, ruleID, ruleVersion, json_extract(sourceData, '$.attribution')
+                FROM ninjal_sense_categories WHERE category = '時｜期間' ORDER BY referenceID
+            """).fetchall()
+            self.assertEqual(records, [("ninjal:1", "甲", "a", 1, "test"), ("ninjal:2", "乙", None, None, "test")])
+            self.assertEqual(db.execute("SELECT count(*) FROM relationship_edges").fetchone(), (0,))
+
     def test_builds_indexed_companion_sqlite_with_sources_graph_and_editorial(self):
         rows = [
             ("ja", "〜たい", 1, {"ruleID": "grammar.ja.tai.1", "ruleVersion": 2, "jmdictId": 2017560}),

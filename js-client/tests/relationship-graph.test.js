@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
+import { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
 import wikiUsage from '../../references/wiktionary-usage-links.json' with { type: 'json' };
 import wikiSeeAlso from '../../references/wiktionary-see-also.json' with { type: 'json' };
@@ -376,4 +376,23 @@ it('requires attribution and the original destination for discussion mentions', 
         graph.positions[key] = { ...link, ...changes };
         expect(read).toThrow(/discussion reference/);
     }
+});
+
+it('browses exact NINJAL categories with unbound senses and no inferred links', () => {
+    const graph = fixture();
+    for (const [i, label] of ['時｜直後', '時｜期間', '時｜直後', '時｜直後'].entries()) {
+        graph.references['ninjal:' + (i + 1)].category = label;
+    }
+    const before = structuredClone(graph);
+    const query = indexNinjalCategories(graph);
+    const view = query('a');
+    expect(view.categories).toEqual([{ category: '時｜直後', referenceIDs: ['ninjal:1', 'ninjal:3', 'ninjal:4'],
+        ruleIDs: ['a', 'b'] }]);
+    expect(view.references['ninjal:4'].bindings).toEqual([]);
+    expect(view.sources.ninjal).toEqual(graph.sources.ninjal);
+    expect(query('b').categories).toHaveLength(2);
+    expect(graph).toEqual(before);
+    expect(() => query('missing')).toThrow();
+    graph.references['ninjal:1'].bindings[0].ruleVersion++;
+    expect(() => indexNinjalCategories(graph)).toThrow(/Stale/);
 });

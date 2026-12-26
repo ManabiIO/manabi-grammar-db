@@ -4,7 +4,7 @@ import unittest
 import jgram_glosses
 from content import ROOT, load_registry
 from build_relationship_graph import build_graph, index_graph
-from query_relationship_graph import index_citation_groups, index_references, lookup, summarize
+from query_relationship_graph import index_citation_groups, index_ninjal_categories, index_references, lookup, summarize
 
 
 class RelationshipGraphTests(unittest.TestCase):
@@ -65,6 +65,24 @@ class RelationshipGraphTests(unittest.TestCase):
     def graph(self, history=None, **options):
         catalog = {"source": {"id": "ninjal", "licenseID": "CC-BY-4.0", "modifications": "test"}, "entries": self.entries}
         return index_graph(self.rows, self.links, self.registry, catalog, history, **options)
+
+    def test_categories_preserve_senses_and_do_not_assert_new_positions(self):
+        for entry, label in zip(self.entries, ("時｜直後", "時｜期間", "時｜直後", "時｜直後")):
+            entry["category"] = label
+        graph = self.graph()
+        before = summarize(graph)
+        query = index_ninjal_categories(graph)
+        self.assertEqual(query("a")["categories"], [
+            {"category": "時｜直後", "referenceIDs": ["A", "C", "D"], "ruleIDs": ["a", "b", "c"]}])
+        self.assertEqual(query("a")["references"]["D"]["bindings"], [])
+        self.assertEqual(query("a")["sources"]["ninjal"], graph["sources"]["ninjal"])
+        self.assertEqual(len(query("b")["categories"]), 2)
+        self.assertEqual(summarize(graph), before)
+        with self.assertRaisesRegex(ValueError, "Unknown lesson"):
+            query("missing")
+        graph["references"]["A"]["bindings"][0]["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "binding"):
+            index_ninjal_categories(graph)
 
     def test_gloss_review_pins_the_intended_senses(self):
         review = jgram_glosses.load_review(ROOT, load_registry(ROOT / "references/registry.json"))

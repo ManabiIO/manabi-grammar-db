@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { indexCitationGroups, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
@@ -235,7 +235,24 @@ if (graph !== undefined) {
     }
     assert.deepEqual(graph.sources.ninjal, source, 'Graph NINJAL release');
     assert.deepEqual(graph.sources.takoboto.release, jgram.source.release, 'Graph JGram release');
+    const categoriesFor = indexNinjalCategories(graph);
+    counts.lessonsWithCategoryPeers = 0;
+    for (const id of Object.keys(graph.rules)) {
+        const view = categoriesFor(id);
+        const labels = new Set(ninjal.entries.filter(e => e.bindings.some(b => b.ruleID === id)).map(e => e.category));
+        const expected = [...labels].sort().map(category => {
+            const entries = ninjal.entries.filter(e => e.category === category);
+            const referenceIDs = entries.map(e => e.referenceID).sort();
+            const ruleIDs = [...new Set(entries.flatMap(e => e.bindings.map(b => b.ruleID)))].sort();
+            return { category, referenceIDs, ruleIDs };
+        });
+        assert.deepEqual(view.categories, expected, id);
+        assert.deepEqual(Object.keys(view.references).sort(), expected.flatMap(g => g.referenceIDs).sort());
+        if (labels.size) assert.deepEqual(view.sources.ninjal, graph.sources.ninjal);
+        if (expected.some(group => group.ruleIDs.length > 1)) counts.lessonsWithCategoryPeers++;
+    }
     for (const entry of ninjal.entries) {
+        assert.equal(graph.references[entry.referenceID].category, entry.category, entry.referenceID);
         assert.deepEqual(graph.references[entry.referenceID].bindings, entry.bindings, entry.referenceID);
         for (const link of entry.relationships) {
             const id = [entry.referenceID, link.kind, link.position].join('/');

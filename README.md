@@ -210,6 +210,10 @@ for (const neighbor of Object.values(view.outgoing.neighbors)) {
 }
 ```
 
+To browse NINJAL’s own sense categories, run `python scripts/query_relationship_graph.py /path/to/graph.json --categories grammar.ja.aidani.while` or call `indexNinjalCategories(graph)(ruleID)`. Each group preserves the full `category` label, including the distinction between 時｜期間 and 時｜直後. Its `referenceIDs` include unbound senses. The `ruleIDs` list includes each current lesson once, including the requested lesson. Read the source header and display NINJAL’s credit, license, DOI and modification notice with the labels.
+
+The SQLite view `ninjal_sense_categories` exposes the same categories when importing a graph. It retains unbound senses with a null `ruleID`. There are 109 categories with multiple current lessons, covering 294 lessons. Sharing a category adds no relationship to the graph.
+
 To explore an individual source sense or archive capture, use its exact reference ID. This also reaches 382 NINJAL senses and 347 historical JGram captures without current lesson bindings in the full graph.
 
 ```sh

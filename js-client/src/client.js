@@ -782,5 +782,5 @@ export class ManabiGrammarDbClient {
 }
 
 export { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources } from './lesson-sources.js';
-export { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from './relationship-graph.js';
+export { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, lookupRelationshipGraph } from './relationship-graph.js';
 export default ManabiGrammarDbClient;
