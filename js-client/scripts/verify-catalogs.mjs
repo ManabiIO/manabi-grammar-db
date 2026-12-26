@@ -538,6 +538,10 @@ if (exampleReview) {
     counts.lessonsWithExamples = 0;
     counts.publisherExamples = 0;
 }
+const levelReviews = read(new URL('../../references/guide-levels.json', import.meta.url));
+const archiveRatings = new Map(jgram.entries.map(entry => [entry.ruleID, entry]));
+counts.levelCitations = 0;
+counts.classifiedLessons = 0;
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
     const indexedHistory = ManabiGrammarDbClient.prepareCatalog(history);
@@ -563,6 +567,29 @@ try {
                 contentLocale, guideIndex, name: guide.name, url: guide.url,
                 recommended: Boolean(guide.recommended), exampleLink: Boolean(guide.exampleLink),
             }))), 'Guide rows disagree for ' + ruleID);
+        const expectedRatings = [];
+        const archiveRating = archiveRatings.get(ruleID);
+        if (archiveRating?.sourceJLPTLevel != null) {
+            const { referenceID, sourceJLPTLevel, sourceURL, credits } = archiveRating;
+            expectedRatings.push({ kind: 'archive', ruleID, ruleVersion, referenceID, sourceJLPTLevel,
+                sourceURL, credits, source: jgram.source });
+        }
+        const review = levelReviews.lessons[ruleID];
+        if (review) {
+            assert.equal(review.ruleVersion, ruleVersion, ruleID);
+            for (const item of review.citations) {
+                const id = new URL(item.sourceURL).hostname;
+                const rating = client.getJLPTLevels(ruleID)[expectedRatings.length];
+                assert.ok(rating.source.name && client.getGuides(ruleID).some(g => g.url === item.sourceURL), ruleID);
+                expectedRatings.push({ ...item, kind: 'guide', ruleID, ruleVersion,
+                    referenceID: 'guide:' + createHash('sha256').update(item.sourceURL).digest('hex'),
+                    source: { id, name: rating.source.name }, reviewedAt: review.reviewedAt ?? levelReviews.reviewedAt });
+            }
+        }
+        assert.deepEqual(client.getJLPTLevels(ruleID), expectedRatings, ruleID);
+        assert.deepEqual(client.getJLPTLevel(ruleID), expectedRatings[0] ?? null, ruleID);
+        counts.levelCitations += expectedRatings.length;
+        if (expectedRatings.length) counts.classifiedLessons++;
         const guides = Object.values(data.info).flatMap(info => info.Guides ?? []).map(g => new URL(g.url));
         assert.ok(guides.some(u => u.protocol === 'https:' && !/(^|\.)takoboto\.jp$/.test(u.hostname)),
             'Missing independent guide for ' + ruleID);

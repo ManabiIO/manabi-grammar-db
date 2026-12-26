@@ -52,6 +52,13 @@ const SELECT_GUIDES_BY_RULE_AND_LOCALE = `
     ORDER BY guideIndex
 `;
 
+const SELECT_JLPT_LEVEL = `
+    SELECT ruleID, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
+           reviewedAt, titleSHA256, jmdictId
+    FROM grammar_jlpt_levels
+    WHERE ruleID = ? ORDER BY citationIndex
+`;
+
 const SELECT_BY_REFERENCE_ID = `
     SELECT DISTINCT g.targetLanguage, g.headword, g.variant, g.data
     FROM grammar_reference_bindings AS b
@@ -389,6 +396,34 @@ export class ManabiGrammarDbClient {
                     recommended: Boolean(recommended), exampleLink: Boolean(exampleLink) });
             }
             return guides;
+        } finally { stmt.reset(true); }
+    }
+
+    getJLPTLevel(ruleID) {
+        return this.getJLPTLevels(ruleID)[0] ?? null;
+    }
+
+    getJLPTLevels(ruleID) {
+        if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
+        let stmt;
+        try {
+            stmt = this.#statement(SELECT_JLPT_LEVEL);
+        } catch (error) {
+            if (/no such table: grammar_jlpt_levels\b/i.test(error.message)) return [];
+            throw error;
+        }
+        try {
+            stmt.bind([ruleID]);
+            const levels = [];
+            while (stmt.step()) {
+                const [id, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
+                    reviewedAt, titleSHA256, jmdictId] = stmt.get([]);
+                const source = JSON.parse(sourceData);
+                const common = { ruleID: id, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, source };
+                levels.push(source.id === 'takoboto' ? { ...common, kind: 'archive', credits }
+                    : { ...common, kind: 'guide', reviewedAt, titleSHA256, ...(jmdictId ? { jmdictId } : {}) });
+            }
+            return levels;
         } finally { stmt.reset(true); }
     }
 

@@ -116,6 +116,7 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(dts).toContain('export class ManabiGrammarDbClient');
         expect(dts).toContain('getIncomingRelatedEntries(ruleID: string)');
         expect(dts).toContain('getGuides(ruleID: string, contentLocale?: string)');
+        expect(dts).toContain('getJLPTLevel(ruleID: string): GrammarJLPTLevel | null');
         expect(dts).toContain('getByReferenceID(referenceID: string)');
         expect(dts).toContain('getByJmdictID(jmdictId: number)');
         expect(dts).toContain('getByJmdictCombo(jmdictIds: number[])');
@@ -278,6 +279,26 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(hits).toHaveLength(1);
         expect(hits[0].target).toBeNull();
         expect(hits[0].targets.map(e => e.referenceID)).toEqual(groupIds);
+    });
+
+    it('distinguishes archive ratings, reviewed guide ratings and unclassified lessons', () => {
+        const id = 'grammar.ja.source.takoboto.1538';
+        const archive = client.getJLPTLevel(id);
+        expect(archive).toMatchObject({ kind: 'archive', ruleID: id, referenceID: 'takoboto:1538',
+            ruleVersion: client.getByRuleID(id).data.ruleVersion, sourceJLPTLevel: 5, credits: 'Parul',
+            sourceURL: 'https://takoboto.jp/bunpo/1538/', source: { id: 'takoboto', licenseID: 'CC-BY-SA-2.0' } });
+        archive.source.attribution = 'Changed';
+        expect(client.getJLPTLevel(id).source.attribution).not.toBe('Changed');
+        const key = 'grammar.ja.nakerebanaranai.obligation';
+        const levels = client.getJLPTLevels(key);
+        expect(levels.map(x => [x.kind, x.source.id, x.sourceJLPTLevel])).toEqual([
+            ['guide', 'nihongokyoshi-net.com', 5], ['guide', 'bunpro.jp', 4],
+        ]);
+        expect(levels.every(x => client.getGuides(key).some(g => g.url === x.sourceURL))).toBe(true);
+        expect(client.getJLPTLevel(key)).toEqual(levels[0]);
+        expect(client.getJLPTLevel('grammar.ja.source.takoboto.1677')).toBeNull();
+        expect(client.getJLPTLevels("grammar.ja.sample' OR 1=1 --")).toEqual([]);
+        expect(() => client.getJLPTLevel(42)).toThrow(TypeError);
     });
 
     it('returns ordered guide rows and resolves entries by external reference ID', () => {

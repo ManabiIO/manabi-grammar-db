@@ -146,6 +146,32 @@ export interface SourceCatalog {
     relatedEntries?: Array<Record<string, unknown>>;
 }
 
+export type GrammarJLPTLevel = {
+    ruleID: string;
+    ruleVersion: number;
+    referenceID: string;
+    sourceJLPTLevel: 1 | 2 | 3 | 4 | 5;
+    sourceURL: string;
+} & ({
+    kind: 'archive';
+    credits: string;
+    source: SourceCatalog['source'] & {
+        id: 'takoboto';
+        name: string;
+        attribution: string;
+        attributionURL: string;
+        licenseID: string;
+        licenseURL: string;
+        modifications: string;
+    };
+} | {
+    kind: 'guide';
+    reviewedAt: string;
+    titleSHA256: string;
+    jmdictId?: number;
+    source: { id: string; name: string };
+});
+
 export interface WiktionaryCatalogEntry {
     ruleID: string;
     ruleVersion: number;
@@ -357,6 +383,8 @@ export class ManabiGrammarDbClient {
     getByRuleID(ruleID: string): GrammarRow | null;
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
+    getJLPTLevels(ruleID: string): GrammarJLPTLevel[];
+    getJLPTLevel(ruleID: string): GrammarJLPTLevel | null;
     getByReferenceID(referenceID: string): GrammarRow[];
     getByJmdictID(jmdictId: number): GrammarRow[];
     getByJmdictCombo(jmdictIds: number[]): GrammarRow[];
