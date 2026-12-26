@@ -284,7 +284,12 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
     it('keeps repeated official workbook appearances independent of a publisher rating', () => {
         const rule = 'grammar.ja.saserareru.causative-passive';
         const items = client.getJLPTWorkbookAppearances(rule);
-        expect(items.map(x => [x.edition, x.level, x.questionID])).toEqual([[2012, 'N1', 29], [2012, 'N2', 35]]);
+        expect(items.map(x => [x.edition, x.level, x.questionID, x.questionType])).toEqual([
+            [2012, 'N1', 29, 'formSelection'], [2012, 'N2', 35, 'formSelection'], [2018, 'N1', 45, 'textGrammar'],
+        ]);
+        expect(client.getJLPTWorkbookAppearances('grammar.ja.source.takoboto.1692')).toContainEqual(
+            expect.objectContaining({ edition: 2012, level: 'N1', questionID: 40,
+                questionType: 'sentenceComposition', correctOption: 3 }));
         expect(items[0].questionPDF.url).toBe('https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=1');
         expect(items[0].answerKeyPDF.url).toBe('https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf#page=1');
         expect(client.getJLPTLevel(rule).sourceJLPTLevel).toBe(4);

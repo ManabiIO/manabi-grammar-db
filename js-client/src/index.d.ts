@@ -159,6 +159,8 @@ export interface JLPTWorkbookAppearance {
     edition: number;
     level: 'N1' | 'N2' | 'N3' | 'N4' | 'N5';
     section: 'grammar';
+    /** Absent in snapshots built before the question formats were recorded. */
+    questionType?: 'formSelection' | 'sentenceComposition' | 'textGrammar';
     mondai: number;
     questionID: number;
     correctOption: number;

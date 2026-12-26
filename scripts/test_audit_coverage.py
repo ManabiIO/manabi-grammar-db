@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_coverage import coverage, quality_audit
+from audit_coverage import add_workbook_coverage, coverage, quality_audit
 
 
 class AuditCoverageQualityTests(unittest.TestCase):
@@ -74,6 +74,19 @@ class AuditCoverageQualityTests(unittest.TestCase):
         self.assertEqual(len(report["duplicateGuideBaseUrls"]), 1)
         self.assertEqual(len(report["duplicateGuideNames"]), 1)
         self.assertEqual(len(report["nonAsciiGuideUrls"]), 1)
+
+    def test_workbook_counts_do_not_fill_missing_ratings(self):
+        summary = {"coveredPoints": {"jlptLevel": 1}}
+        points = [{"ruleID": "a", "jlptLevel": None}, {"ruleID": "b", "jlptLevel": 5}]
+        add_workbook_coverage(summary, points, [
+            {"ruleID": "a", "level": "N1", "questionType": "formSelection"},
+            {"ruleID": "a", "level": "N2", "questionType": "formSelection"},
+        ])
+        self.assertEqual(summary["coveredPoints"], {"jlptLevel": 1, "jlptWorkbook": 1})
+        self.assertEqual(summary["workbookAppearances"], 2)
+        self.assertEqual(summary["workbookAppearancesByType"], {"formSelection": 2})
+        self.assertEqual(summary["workbookAppearancesByLevel"], {"N1": 1, "N2": 1})
+        self.assertEqual([(p["jlptLevel"], p["jlptWorkbook"]) for p in points], [(None, 2), (5, 0)])
 
     def test_coverage_tracks_jmdict_id_and_alternative_forms(self):
         rows = [

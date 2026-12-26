@@ -15,7 +15,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "dd04a406c7a44c088c5ef28386c436a0d2cdc1b482bffa3a3bb8282709789e14"
-WORKBOOKS_SHA256 = "f0423fdb9511ac34709af3ccd0ab394e8ca853bca525e76b91f98a401439a852"
+WORKBOOKS_SHA256 = "a7707df4ab39c67d651943864678390cc4f11be30b78055e3319fdc04d90941b"
 PUBLISHERS = {
     "bunpro.jp": "Bunpro",
     "jisho.org": "Jisho",
@@ -97,25 +97,68 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
     return result
 
 
+# Both reviewed editions use these grammar sections. Each row gives the first
+# problem group and the inclusive question ranges in answer-key order.
+_WORKBOOK_LAYOUT = {
+    "N1": (5, (26, 35), (36, 40), (41, 45)),
+    "N2": (7, (33, 44), (45, 49), (50, 54)),
+    "N3": (1, (1, 13), (14, 18), (19, 23)),
+    "N4": (1, (1, 15), (16, 20), (21, 25)),
+    "N5": (1, (1, 16), (17, 21), (22, 26)),
+}
+_QUESTION_TYPES = ("formSelection", "sentenceComposition", "textGrammar")
+_APPEARANCE_FIELDS = {
+    "source", "edition", "level", "section", "questionType", "mondai", "questionID", "correctOption",
+    "ruleID", "ruleVersion", "questionPDF", "answerKeyPDF",
+}
+
+
+def _valid_question(item):
+    if (set(item) != _APPEARANCE_FIELDS or item["section"] != "grammar"
+            or item["source"] != "Japanese-Language Proficiency Test Official Practice Workbook"
+            or any(type(item[k]) is not int for k in ("edition", "mondai", "questionID", "correctOption", "ruleVersion"))
+            or item["edition"] not in (2012, 2018) or item["level"] not in _WORKBOOK_LAYOUT
+            or item["correctOption"] not in range(1, 5)):
+        return False
+    first, *ranges = _WORKBOOK_LAYOUT[item["level"]]
+    index = item["mondai"] - first
+    if not 0 <= index < len(ranges) or item["questionType"] != _QUESTION_TYPES[index]:
+        return False
+    low, high = ranges[index]
+    return low <= item["questionID"] <= high
+
+
 def workbook_appearances(rows, *, root=ROOT, complete=False):
     """Keep answer evidence out of publisher ratings, even for a one-level appearance."""
     ledger = _pinned(root / "references/jlpt-workbooks.json", WORKBOOKS_SHA256)
+    if ledger.get("schemaVersion") != 1:
+        raise ValueError("Unknown JLPT workbook schema")
     versions = {row["ruleID"]: row.get("ruleVersion", 1) for *_, row in rows}
     seen = set()
+    answers = {}
     for item in ledger["appearances"]:
         rid = item["ruleID"]
         if not complete and rid not in versions:
             continue
-        edition, level = item["edition"], item["level"]
-        key = (rid, edition, level, item["mondai"], item["questionID"])
-        if (key in seen or versions.get(rid) != item["ruleVersion"] or item["section"] != "grammar"
-                or not re.fullmatch("N[1-5]", level) or item["correctOption"] not in range(1, 5)):
+        if not _valid_question(item) or versions.get(rid) != item["ruleVersion"]:
             raise ValueError(f"Stale or invalid JLPT workbook question for {rid}")
+        edition, level = item["edition"], item["level"]
+        question = (edition, level, item["questionID"])
+        key = (rid, question)
+        answer = (item["correctOption"], item["questionPDF"], item["answerKeyPDF"])
+        if key in seen or answers.setdefault(question, answer) != answer:
+            raise ValueError(f"Duplicate or conflicting JLPT workbook question for {rid}")
         seen.add(key)
         for field, suffix in (("questionPDF", "G"), ("answerKeyPDF", "answer")):
             doc = item[field]
+            fields = {"url", "sha256", "pdfPage"}
+            if field == "questionPDF":
+                fields.add("printedPage")
+            if (set(doc) != fields or any(type(doc[k]) is not int or doc[k] < 1
+                                          for k in fields - {"url", "sha256"})):
+                raise ValueError(f"Invalid official JLPT workbook page for {rid}")
             url = f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={doc['pdfPage']}"
-            if (doc["url"] != url or doc["pdfPage"] < 1 or not re.fullmatch("[a-f0-9]{64}", doc["sha256"])):
+            if doc["url"] != url or not re.fullmatch("[a-f0-9]{64}", doc["sha256"]):
                 raise ValueError(f"Invalid official JLPT workbook citation for {rid}")
         yield {**item, "reviewedAt": ledger["reviewedAt"]}
 

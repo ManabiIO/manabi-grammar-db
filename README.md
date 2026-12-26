@@ -114,9 +114,13 @@ To reproduce [the archive metadata](references/jgram-levels.json), append `--lev
 
 #### Official JLPT practice workbooks
 
-The [workbook citations](references/jlpt-workbooks.json) document nine occurrences of seven constructions in correct answers in the 2012 and 2018 editions. Both [2012 N1 question 29](https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=1) and [2012 N2 question 35](https://www.jlpt.jp/samples/sample2012/pdf/N2G.pdf#page=1) use the same question involving させられる. An appearance tells you where a form was tested. It does not establish its minimum difficulty or an official syllabus level.
+The [workbook citations](references/jlpt-workbooks.json) document 104 correct-answer appearances across 73 lessons in the 2012 and 2018 editions, covering N1 through N5. The index is selective. An absent entry means we have no reviewed match for that lesson. Both [2012 N1 question 29](https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=1) and [2012 N2 question 35](https://www.jlpt.jp/samples/sample2012/pdf/N2G.pdf#page=1) use the same question involving させられる. An appearance tells you where a form was tested. It does not establish its minimum difficulty or an official syllabus level.
 
-Use `client.getJLPTWorkbookAppearances(ruleID)` or read `grammar_jlpt_workbooks.data` as JSON. Each citation includes the rule version, edition, level, section, problem group, question, answer option, page numbers and SHA-256 pins for both official PDFs. The level verifier checks all twelve documents. A human reading the cited pages can review the grammatical interpretation. Keep question text and answer text out of the distribution.
+Use `client.getJLPTWorkbookAppearances(ruleID)` or read `grammar_jlpt_workbooks.data` as JSON. Each citation includes the rule version, edition, level, section, problem group, question, answer option, page numbers and SHA-256 pins for both official PDFs. The level verifier checks the hashes of all 20 documents and validates the question coordinates against the grammar sections. Review the cited question and answer key together to check the interpretation.
+
+The `questionType` field distinguishes selecting a form (`formSelection`), ordering a sentence (`sentenceComposition`) and filling a passage blank (`textGrammar`). For ordering, `correctOption` identifies the starred fragment. Read it with the other pieces in their completed order. Passage links point to the answer choices. The preceding page contains the passage. The database omits question and answer text.
+
+Run `python scripts/audit_coverage.py --missing jlptWorkbook` to find lessons without a reviewed appearance. The summary counts covered lessons once and reports appearances separately by level and question type. For example, [2018 N4 question 6](https://www.jlpt.jp/samples/sample2018/pdf/N4G.pdf#page=3) and its [answer key](https://www.jlpt.jp/samples/sample2018/pdf/N4answer.pdf#page=1) support an occurrence of question-word でも. [Bunpro’s rating](https://bunpro.jp/grammar_points/%E3%81%A7%E3%82%82) supplies the search level.
 
 ### Historical JGram lessons and comparisons
 

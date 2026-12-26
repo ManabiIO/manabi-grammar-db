@@ -233,10 +233,27 @@ def with_source_examples(rows, bundle, registry_sha256):
     return result
 
 
+def add_workbook_coverage(summary, points, appearances):
+    """Count official answer placements independently of credited search ratings."""
+    counted = Counter()
+    by_level = Counter()
+    by_type = Counter()
+    for item in appearances:
+        counted[item["ruleID"]] += 1
+        by_level[item["level"]] += 1
+        by_type[item["questionType"]] += 1
+    summary["coveredPoints"]["jlptWorkbook"] = len(counted)
+    summary["workbookAppearances"] = counted.total()
+    summary["workbookAppearancesByLevel"] = dict(by_level)
+    summary["workbookAppearancesByType"] = dict(by_type)
+    for point in points:
+        point["jlptWorkbook"] = counted[point["ruleID"]]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "humanOriginals",
-                                               "outgoingTargets", "linkedExamples", "exampleAccess", "jlptLevel"],
+                                               "outgoingTargets", "linkedExamples", "exampleAccess", "jlptLevel", "jlptWorkbook"],
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
@@ -252,6 +269,7 @@ def main():
             parser.error(str(error))
     summary, points = coverage(rows, relationships)
     levels = jlpt_levels.load_evidence(rows, complete=True)
+    add_workbook_coverage(summary, points, jlpt_levels.workbook_appearances(rows, complete=True))
     summary["coveredPoints"]["jlptLevel"] = len(levels)
     summary["levelCitations"] = sum(map(len, levels.values()))
     summary["differentLevelRatings"] = sorted(k for k, records in levels.items()

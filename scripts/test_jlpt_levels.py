@@ -74,7 +74,8 @@ class LevelTests(unittest.TestCase):
         row = {"ruleID": "grammar.ja.saserareru.causative-passive", "ruleVersion": 1}
         rows = [("ja", "させられる", 1, row)]
         items = list(jlpt_levels.workbook_appearances(rows))
-        self.assertEqual([(x["level"], x["questionID"]) for x in items], [("N1", 29), ("N2", 35)])
+        self.assertEqual([(x["edition"], x["level"], x["questionID"]) for x in items],
+                         [(2012, "N1", 29), (2012, "N2", 35), (2018, "N1", 45)])
         row["ruleVersion"] += 1
         with self.assertRaisesRegex(ValueError, "Stale"):
             list(jlpt_levels.workbook_appearances(rows))
@@ -87,6 +88,27 @@ class LevelTests(unittest.TestCase):
             items[0]["answerKeyPDF"]["sha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "workbook PDF"):
                 jlpt_levels.verify_documents(items[:1], [], None)
+
+    def test_workbook_review_rejects_unverified_fields_and_inconsistent_coordinates(self):
+        ledger = json.loads((ROOT / "references/jlpt-workbooks.json").read_bytes())
+        item = next(x for x in ledger["appearances"] if x["edition"] == 2018 and x["level"] == "N4"
+                    and x["questionID"] == 6)
+        row = {"ruleID": item["ruleID"], "ruleVersion": item["ruleVersion"]}
+        rows = [("ja", "Q~でも", 1, row)]
+        self.assertEqual((item["correctOption"], item["questionType"]), (1, "formSelection"))
+        for changes in (dict(questionType="textGrammar"), dict(questionID=16), dict(mondai=2),
+                        dict(correctOption=True), dict(correctOption=5), dict(answerText="unexpected"),
+                        dict(questionPDF=dict(item["questionPDF"], printedPage=0)),
+                        dict(answerKeyPDF=dict(item["answerKeyPDF"], text="unexpected"))):
+            amended = dict(ledger, appearances=[dict(item, **changes)])
+            with self.subTest(changes=changes), patch.object(jlpt_levels, "_pinned", return_value=amended):
+                with self.assertRaises(ValueError):
+                    list(jlpt_levels.workbook_appearances(rows))
+
+        other = {"ruleID": "other", "ruleVersion": 1}
+        amended = dict(ledger, appearances=[item, dict(item, **other, correctOption=2)])
+        with patch.object(jlpt_levels, "_pinned", return_value=amended), self.assertRaisesRegex(ValueError, "conflicting"):
+            list(jlpt_levels.workbook_appearances(rows + [("ja", "other", 1, other)]))
 
     def test_archive_projection_omits_text_and_requires_credit(self):
         entry = {"referenceID": "takoboto:42", "credits": "Editor", "meaning": "private", "sourceJLPTLevel": 3}
