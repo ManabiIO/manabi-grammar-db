@@ -11,6 +11,7 @@ import sys
 from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 
 import jgram_glosses
+import wiktionary_relationships
 from audit_coverage import _guide_page_key
 from content import (
     ROOT,
@@ -574,6 +575,15 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
                     or any(t is not None and not NINJAL_ID_RE.fullmatch(str(t)) for t in pin["targets"])
                 ):
                     errors.append(f"references/ninjal-usage-links.json: invalid usage list record for {origin}")
+
+    if root == ROOT or (root / "references/wiktionary-usage-links.json").exists():
+        try:
+            review = wiktionary_relationships.usage_review(root, registry)
+            if not ISO_DATE_RE.fullmatch(review["reviewedAt"]):
+                raise ValueError("missing ISO reviewedAt date")
+            checked["wiktionary-usage-links.json"] = True
+        except (ValueError, OSError) as error:
+            errors.append(f"references/wiktionary-usage-links.json: {error}")
 
     wikt = load_ledger("wiktionary-relationships.json")
     if isinstance(wikt, dict):

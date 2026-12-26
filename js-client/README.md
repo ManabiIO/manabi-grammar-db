@@ -22,6 +22,8 @@ For graphs built with `--include-alternative-forms`, pass `'alternative-form'` t
 
 For NINJAL graphs built with `--include-usage-links`, filter by `usage-link`. Read `view.references[position.originReferenceID].usageCitation` for the full Japanese field, SHA-256 and quotation index. Use the original context, NINJAL attribution and CC BY 4.0 notice for display. An empty target list preserves a quoted form whose sense has yet to be identified.
 
+When the builder also receives `--include-wiktionary-usage` with `--wiktionary-cache`, query `indexReferenceGraph(graph)('wiktionary:ja-kiri-only', 'usage-mention')`. Read `view.references[position.originReferenceID].usageNote.text` for the full note. The position’s `mentionStart` counts Unicode code points from zero. Keep the revision and contributor history links, CC BY-SA 4.0 license, attribution and modification notice with the note. These links identify terms mentioned in context and carry no automatic synonym or antonym label.
+
 With a graph built using `--wiktionary-cache`, filter by `synonym` or `antonym`. Use `indexReferenceGraph(graph)('wiktionary:ja-dake-limit', 'synonym')` for a single sense. Preserve the term’s label, qualifiers and register, including on positions without a confirmed target. Display both the revision and contributor history URLs with the Wiktionary attribution, license and modification notice.
 
 ## Shared sources

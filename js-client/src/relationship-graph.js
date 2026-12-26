@@ -1,9 +1,10 @@
 // Query a trusted, separately built relationship graph without opening SQLite.
 // Keep the result shape and ordering in sync with query_relationship_graph.py.
+import wikiUsage from '../../references/wiktionary-usage-links.json' with { type: 'json' };
 import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
 
 const kinds = new Map([
-    ['synonym', 'wiktionary'], ['antonym', 'wiktionary'],
+    ['synonym', 'wiktionary'], ['antonym', 'wiktionary'], ['usage-mention', 'wiktionary'],
     ['related', 'takoboto'], ['gloss-mention', 'takoboto'],
     ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'], ['alternative-form', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
@@ -86,6 +87,21 @@ function checkWikiPosition(key, link, targets) {
             !link[k].trim() || /[<>{}\[\]|\x00-\x1f]/.test(link[k]))) ||
         targets.length > 1 || (target && target.pageTitle !== link.label && !kana)) {
         throw new Error('Invalid Wiktionary declaration: ' + key);
+    }
+}
+
+function checkWikiMention(key, link, origin, targets) {
+    const note = origin.usageNote;
+    const pin = wikiUsage.notes[link.originReferenceID];
+    const span = pin?.mentions[link.position];
+    if (!span || targets.length !== 1 || !targets[0].bindings.length || !origin.bindings.length ||
+        link.targetReferenceIDs[0] !== span.target || link.mentionStart !== span.start ||
+        link.sourceLine !== pin.line || link.reviewedAt !== wikiUsage.reviewedAt ||
+        !Array.isArray(origin.selector.usageLines) || !origin.selector.usageLines.includes(pin.line) ||
+        note?.line !== pin.line || note.sha256 !== pin.sha256 || note.reviewedAt !== link.reviewedAt ||
+        typeof note.text !== 'string' || /[<>\x00-\x1f\x7f\ufffd]/.test(note.text) ||
+        Array.from(note.text).slice(span.start, span.start + Array.from(link.label).length).join('') !== link.label) {
+        throw new Error('Invalid Wiktionary usage mention: ' + key);
     }
 }
 
@@ -189,7 +205,10 @@ function graphView(graph, kind) {
         if (link.kind === 'gloss-mention') checkGloss(key, link, origin, targets, graph.sources.takoboto);
         if (link.kind === 'alternative-form') checkAlternative(key, link, origin, targets, candidates);
         if (link.kind === 'usage-link') checkUsage(key, link, origin, targets);
-        if (link.sourceID === 'wiktionary') checkWikiPosition(key, link, targets);
+        if (link.sourceID === 'wiktionary') {
+            checkWikiPosition(key, link, targets);
+            if (link.kind === 'usage-mention') checkWikiMention(key, link, origin, targets);
+        }
         checkAnnotation(key, link, origin, targets);
         if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
         positions.set(key, link);
@@ -235,7 +254,7 @@ function lesson(graph, id) {
 export function indexCitationGroups(graph) {
     if (graph?.schemaVersion !== 1) throw new Error('Unsupported relationship graph version');
     const scopes = new Map([['note-link', 'notePosition'], ['comment-link', 'commentPosition'],
-        ['synonym', 'sourceLine'], ['antonym', 'sourceLine']]);
+        ['synonym', 'sourceLine'], ['antonym', 'sourceLine'], ['usage-mention', 'sourceLine']]);
     const lists = new Map();
     for (const [key, link] of Object.entries(graph.positions)) {
         const { originReferenceID, kind } = link;

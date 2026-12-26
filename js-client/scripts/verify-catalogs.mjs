@@ -294,8 +294,44 @@ if (graph !== undefined) {
         const entries = Map.groupBy(wiki.entries, entry => entry.referenceID);
         const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
         const ids = Object.keys(graph.references).filter(id => graph.references[id].sourceID === 'wiktionary');
-        assert.deepEqual(ids.sort(), Object.keys(review.senses).sort());
-        for (const [id, pin] of Object.entries(review.senses)) {
+        const pins = { ...review.senses };
+        const mentions = Object.values(graph.positions).filter(p => p.kind === 'usage-mention');
+        const origins = ids.filter(id => graph.references[id].usageNote);
+        if (mentions.length || origins.length) {
+            const usage = read(new URL('../../references/wiktionary-usage-links.json', import.meta.url));
+            assert.ok(source.modifications.includes('usage notes'));
+            assert.deepEqual(origins.sort(), Object.keys(usage.notes).sort());
+            for (const [id, pin] of Object.entries(usage.senses)) {
+                if (id in pins) assert.equal(pin, pins[id], id);
+                pins[id] = pin;
+            }
+            let total = 0;
+            for (const id of origins) {
+                const { line, sha256, mentions: spans } = usage.notes[id];
+                const reviewedAt = usage.reviewedAt;
+                for (const entry of entries.get(id)) {
+                    const note = entry.usageNotes.find(n => n.line === line);
+                    assert.equal(createHash('sha256').update(note.text).digest('hex'), sha256, id);
+                    assert.deepEqual(graph.references[id].usageNote, { ...note, sha256, reviewedAt }, id);
+                }
+                for (const [position, { start, target }] of spans.entries()) {
+                    const key = [id, 'usage-mention', position].join('/');
+                    const label = entries.get(target)[0].pageTitle;
+                    const text = Array.from(graph.references[id].usageNote.text);
+                    assert.equal(text.slice(start, start + Array.from(label).length).join(''), label, key);
+                    assert.deepEqual(graph.positions[key], {
+                        sourceID: 'wiktionary', originReferenceID: id, kind: 'usage-mention', position,
+                        targetReferenceIDs: [target], mentionStart: start, label, sourceLine: line, reviewedAt,
+                    }, key);
+                    total++;
+                }
+            }
+            assert.equal(total, mentions.length);
+            counts.wiktionaryUsageMentions = total;
+            expectedPositions += total;
+        }
+        assert.deepEqual(ids.sort(), Object.keys(pins).sort());
+        for (const [id, pin] of Object.entries(pins)) {
             const ref = graph.references[id];
             const placements = entries.get(id);
             assert.deepEqual(ref.bindings.map(b => [b.ruleID, b.ruleVersion]).sort(),

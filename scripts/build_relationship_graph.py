@@ -331,7 +331,9 @@ def index_graph(rows, links, registry, ninjal, history=None, *, annotations=None
 
 def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links=False, include_annotations=False,
                 wiktionary_cache=None, include_usage_links=False, include_alternative_forms=False,
-                include_gloss_mentions=False):
+                include_gloss_mentions=False, include_wiktionary_usage=False):
+    if include_wiktionary_usage and wiktionary_cache is None:
+        raise ValueError("--include-wiktionary-usage requires --wiktionary-cache")
     if include_gloss_mentions and jgram_archive is None:
         raise ValueError("--include-gloss-mentions requires --jgram-archive")
     if include_annotations and jgram_archive is None:
@@ -344,7 +346,9 @@ def build_graph(archive, root=ROOT, *, jgram_archive=None, include_comment_links
     if jgram_archive is not None:
         history = build_history(jgram_archive, root, include_comment_links=include_comment_links)
     annotations = annotation_reviews(root, history) if include_annotations else None
-    wiki = reviewed_graph(registry, wiktionary_cache, root) if wiktionary_cache is not None else None
+    wiki = None
+    if wiktionary_cache is not None:
+        wiki = reviewed_graph(registry, wiktionary_cache, root, include_usage=include_wiktionary_usage)
     glosses = None
     if include_gloss_mentions:
         review = jgram_glosses.load_review(root, registry)
@@ -359,6 +363,8 @@ def main():
     parser.add_argument("archive", type=Path, help="pinned NINJAL XML ZIP")
     parser.add_argument("--wiktionary-cache", type=Path,
                         help="include reviewed synonym and antonym lists from the offline English Wiktionary cache")
+    parser.add_argument("--include-wiktionary-usage", action="store_true",
+                        help="include reviewed mentions in English Wiktionary usage notes")
     parser.add_argument("--jgram-archive", type=Path, help="include historical links from pinned grammar.sqlite")
     parser.add_argument("--include-gloss-mentions", action="store_true",
                         help="include credited JGram Japanese glosses and reviewed links to source senses")
@@ -377,7 +383,8 @@ def main():
                             include_comment_links=args.include_comment_links, include_annotations=args.include_annotations,
                             wiktionary_cache=args.wiktionary_cache, include_usage_links=args.include_usage_links,
                             include_alternative_forms=args.include_alternative_forms,
-                            include_gloss_mentions=args.include_gloss_mentions)
+                            include_gloss_mentions=args.include_gloss_mentions,
+                            include_wiktionary_usage=args.include_wiktionary_usage)
         write_catalog(args.output, graph)
     except (OSError, ValueError, sqlite3.Error, ET.ParseError) as error:
         parser.error(str(error))

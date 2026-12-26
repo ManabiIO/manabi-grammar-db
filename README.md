@@ -235,6 +235,19 @@ Each `sourceLine` counts from one in the cited revision. The zero-based `positio
 
 Manabi matched 22 positions to specific dictionary senses. The remaining 28 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The comparison from は to も also remains unbound. The reciprocal declaration on [も](https://en.wiktionary.org/w/index.php?title=も&oldid=92457513#Japanese) belongs to the broader topic marker heading, one level above the “also” sense. The graph adds no reverse links. This option combines with the JGram archive options below.
 
+#### Mentions in English Wiktionary usage notes
+
+Add `--include-wiktionary-usage` alongside `--wiktionary-cache` to include 18 selected mentions in 17 complete usage notes. The [review file](references/wiktionary-usage-links.json) pins both senses and the location of each mention. The builder checks the revision, section, line, rendered text digest and exact target spelling. For example, the note for きり points to the limitation sense of だけ.
+
+```sh
+mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip \
+  --wiktionary-cache /path/to/wiki-cache --include-wiktionary-usage --output /path/to/notes.json
+mise exec -- python scripts/query_relationship_graph.py /path/to/notes.json \
+  --reference wiktionary:ja-kiri-only --kind usage-mention
+```
+
+Use `usageNote.text` on the origin reference for the source’s explanation. Each position’s `mentionStart` is a zero-based Unicode code point offset within that text. The one-based `sourceLine` identifies the line of wikitext. Show the complete note as plain text with the revision and history links, attribution, CC BY-SA 4.0 license and modification notice. Manabi selected the target senses. A mention may indicate contrast or co-occurrence and implies no synonymy. Two senses can belong to the same lesson, in which case the reference lookup preserves the link without adding a lesson neighbor.
+
 #### NINJAL alternative forms
 
 Add `--include-alternative-forms` and filter queries with `--kind alternative-form`. The graph preserves all 230 labels in 188 NINJAL `AlternativeForm` fields. Read the original field on the origin reference. Positions follow the publisher’s order, starting at zero. A Japanese comma separates forms. A middle dot can belong to one title.

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "sourceID": "wiktionary",
+  "reviewedAt": "2026-12-25",
+  "senses": {
+    "wiktionary:ja-are": "a35917b6d074c4a8770e1c060699fcd851ca122710df4d2c943b006cd1b6709a",
+    "wiktionary:ja-dake-limit": "f9fb739640e5dfe6e8096033e4bd6edc7a2a6b3cf0a52fe84b5ab6812c2d0d16",
+    "wiktionary:ja-darou-supposition": "aa8eb40e42cc282b66fd574f51ebc4fcd6077a01f266145b97e586fa1570f2ad",
+    "wiktionary:ja-de-location-duration": "33df6aaaaa33dc32e49e1285eea741c0564a72fa67cfaa1ce8c586d7643cb5ae",
+    "wiktionary:ja-he-direction": "351dd950c37027742d0ec5dba538438661aee97cef355bdefefff4a58c909777",
+    "wiktionary:ja-kanarazushimo": "e2c19d8f15b22da382b58208c7717bfd8e55046c930febe1329674a5ce7e3901",
+    "wiktionary:ja-kara-reason": "1484af41ee2ca546f4aeb738741a9c779ead331994d9ac266bdceb161006da15",
+    "wiktionary:ja-kiri-only": "a2056aba0b9022256a1f3f6b549d45f96cadd3a87cae67fa02594c8c6f71b71a",
+    "wiktionary:ja-mai-denial": "271ec4c074af55ab8d31865c947604ca5fcdbe3487630e41de94214983fd6496",
+    "wiktionary:ja-maji-negative-surmise": "1d7cdc34a6699776e2d74016f5d2091a8ec0728d7bacd9832b5fbdd99ca4915d",
+    "wiktionary:ja-na-emphasis": "86ee167b99f0391e53542c0ed524b0a847d2ec51e3a98ac8754111010ac300d5",
+    "wiktionary:ja-nara-conditional": "9f0f4b1edc1193824e832e63cf25f8a8b6ed5c3fcbac82598a426adc2dd6e347",
+    "wiktionary:ja-nazenara": "7d428041a19d0e282767adc005fb1f37b19535f488c5130dd8cdc91771e40748",
+    "wiktionary:ja-ne-confirmation": "688c5b265c3b7503cabf6423f4022be4e37de61e3a599e8f93b3dd1261a0e38b",
+    "wiktionary:ja-ni-destination": "6acd584da3aa0b4e245919518548e0216b33bedf09252289f1ce68b480249bd6",
+    "wiktionary:ja-ni-location": "72ec8299e3227ad88877d5db7c4cf3b43e3f2ef74663cda3a244718ab70c4278",
+    "wiktionary:ja-no-sentence-ending": "41be964baa9d7bd96a35d4212512c34caad569207ffa90475b83273d831b79bc",
+    "wiktionary:ja-node-reason": "ee3bbf4833de559b3cf243b96932d1193684f2a12534d1f0511b5fee395b082e",
+    "wiktionary:ja-rareru-passive": "4381e46a76eccf10ad7fb3ac23b47e409bf461c793b953a9f92dea2a075286b7",
+    "wiktionary:ja-rashii-inference": "d33549306c33a5accf9b56bdbb70009f008064787697de6885bfcbd5f7d1ae6d",
+    "wiktionary:ja-reru-passive": "d1557a51c40034ce2c2364ae5df9b02228a3f0430d9478b493df7c49aef0b75f",
+    "wiktionary:ja-sore": "644f9fd028a45669849473a7fd685c195d7bafba8972aadca28585f03c890475",
+    "wiktionary:ja-tara-if": "8b53b5ea14b93b9706732af03c7f243ae3f3d6c849a14d8861254856c11867a9",
+    "wiktionary:ja-tewa-conditional": "5fa7107b653c69ea6912aed15933379967e7c97c035f9af7f9209dad9a393ccc",
+    "wiktionary:ja-towakagiranai": "fb4de2ce0498948d02552320835474bd26c62f0dfbf28cd34c7cd3570348fded",
+    "wiktionary:ja-wa-final": "c90a9125c27a1eda36862886aa2e0c877f44bc2fb8b2fb7cd45073c81ad2afbb"
+  },
+  "notes": {
+    "wiktionary:ja-are": {
+      "line": 26,
+      "sha256": "25b8cb36e2647e2750088f46fc7937abdfb2cd2ded23362597ddd1e3a52832b0",
+      "mentions": [
+        {
+          "start": 84,
+          "target": "wiktionary:ja-sore"
+        }
+      ]
+    },
+    "wiktionary:ja-he-direction": {
+      "line": 49,
+      "sha256": "0576a9adbb15cb37c8ee52f385db31e045b5fade376701ed17edf696c772b81d",
+      "mentions": [
+        {
+          "start": 59,
+          "target": "wiktionary:ja-ni-destination"
+        }
+      ]
+    },
+    "wiktionary:ja-kanarazushimo": {
+      "line": 18,
+      "sha256": "9b67df44fabd18370b75ce077b6712039470da23dfd2f528a9005d0ea0bd85fb",
+      "mentions": [
+        {
+          "start": 22,
+          "target": "wiktionary:ja-towakagiranai"
+        }
+      ]
+    },
+    "wiktionary:ja-kiri-only": {
+      "line": 15,
+      "sha256": "dddcc4751b57d894e86f1fd14ce7306bc551b056401db15aa7041183223ce432",
+      "mentions": [
+        {
+          "start": 21,
+          "target": "wiktionary:ja-dake-limit"
+        }
+      ]
+    },
+    "wiktionary:ja-mai-denial": {
+      "line": 38,
+      "sha256": "361bf9bbd1b02a7a3951c840bb4aae94d61685170251d5567ab1689d48502000",
+      "mentions": [
+        {
+          "start": 39,
+          "target": "wiktionary:ja-darou-supposition"
+        }
+      ]
+    },
+    "wiktionary:ja-maji-negative-surmise": {
+      "line": 29,
+      "sha256": "939f0f46ab9ca3ad06267789ef1698ae9ec38b45ddc033e5f1210e59d853c717",
+      "mentions": [
+        {
+          "start": 94,
+          "target": "wiktionary:ja-mai-denial"
+        }
+      ]
+    },
+    "wiktionary:ja-na-emphasis": {
+      "line": 43,
+      "sha256": "1aab96931944b93754d593986803cf1e4132c122ff88282b0ec53440676e457d",
+      "mentions": [
+        {
+          "start": 115,
+          "target": "wiktionary:ja-ne-confirmation"
+        }
+      ]
+    },
+    "wiktionary:ja-nazenara": {
+      "line": 16,
+      "sha256": "3db7cb98466c75a10ac023966889da5b42f73ae4f6b00df0ea511155e214d661",
+      "mentions": [
+        {
+          "start": 197,
+          "target": "wiktionary:ja-kara-reason"
+        },
+        {
+          "start": 201,
+          "target": "wiktionary:ja-node-reason"
+        }
+      ]
+    },
+    "wiktionary:ja-ni-destination": {
+      "line": 73,
+      "sha256": "a3e483e660c059316cc8b5cc25f1e555dc3389ca7a75214479f23502be00463d",
+      "mentions": [
+        {
+          "start": 51,
+          "target": "wiktionary:ja-he-direction"
+        }
+      ]
+    },
+    "wiktionary:ja-ni-location": {
+      "line": 72,
+      "sha256": "0521a22063b6d74af30015b59411317901cedbe3350fcaa817f242a046399b02",
+      "mentions": [
+        {
+          "start": 22,
+          "target": "wiktionary:ja-de-location-duration"
+        }
+      ]
+    },
+    "wiktionary:ja-no-sentence-ending": {
+      "line": 118,
+      "sha256": "33bf153feea3e76b07680805cd59f2167b28a629f3178955a335be7718831e28",
+      "mentions": [
+        {
+          "start": 105,
+          "target": "wiktionary:ja-wa-final"
+        }
+      ]
+    },
+    "wiktionary:ja-node-reason": {
+      "line": 13,
+      "sha256": "401d37dcca474a47e15b7ec3d57e7bdc5237febbe4d6efedfe4cf9c68f3d3bc2",
+      "mentions": [
+        {
+          "start": 13,
+          "target": "wiktionary:ja-kara-reason"
+        }
+      ]
+    },
+    "wiktionary:ja-rareru-passive": {
+      "line": 43,
+      "sha256": "e9d4f7ecf058a9bf9eef84a1f875512181251086fb7566b315d0e062370a7240",
+      "mentions": [
+        {
+          "start": 74,
+          "target": "wiktionary:ja-reru-passive"
+        }
+      ]
+    },
+    "wiktionary:ja-rashii-inference": {
+      "line": 56,
+      "sha256": "5b011617c6ae2514b3ddb3ac610581b3e7128d2b951bf18d0c283627a5335887",
+      "mentions": [
+        {
+          "start": 98,
+          "target": "wiktionary:ja-nara-conditional"
+        }
+      ]
+    },
+    "wiktionary:ja-tara-if": {
+      "line": 19,
+      "sha256": "13433037f6bcb1a8b0c200d08497e2a4b049eb97386387e96fa9fd7ca025e85b",
+      "mentions": [
+        {
+          "start": 35,
+          "target": "wiktionary:ja-nara-conditional"
+        }
+      ]
+    },
+    "wiktionary:ja-tewa-conditional": {
+      "line": 51,
+      "sha256": "f2c55a24e56737fb891cbc1c53d3bef01d3e77d15e1b93d78f993fde885e37ba",
+      "mentions": [
+        {
+          "start": 8,
+          "target": "wiktionary:ja-tara-if"
+        }
+      ]
+    },
+    "wiktionary:ja-towakagiranai": {
+      "line": 13,
+      "sha256": "cfefd0e945ac3dfd64b1a2bc181f621c8f9849f0dd2ec8e7d6d33c091753ac7b",
+      "mentions": [
+        {
+          "start": 22,
+          "target": "wiktionary:ja-kanarazushimo"
+        }
+      ]
+    }
+  }
+}

@@ -15,7 +15,7 @@ export default {
     {
       name: 'reviewed-relationship-ids',
       transform(code, id) {
-        const reviews = ['ninjal-comparisons.json', 'jgram-gloss-mentions.json'];
+        const reviews = ['ninjal-comparisons.json', 'jgram-gloss-mentions.json', 'wiktionary-usage-links.json'];
         if (!reviews.some(name => id === fileURLToPath(new URL('../references/' + name, import.meta.url)))) return null;
         return { code: 'export default ' + JSON.stringify(JSON.parse(code)), map: null };
       }

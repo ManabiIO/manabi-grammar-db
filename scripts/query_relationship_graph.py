@@ -96,7 +96,7 @@ def index_citation_groups(graph):
     for key, link in graph["positions"].items():
         origin, kind = link["originReferenceID"], link["kind"]
         scope = {"note-link": "notePosition", "comment-link": "commentPosition",
-                 "synonym": "sourceLine", "antonym": "sourceLine"}.get(kind)
+                 "synonym": "sourceLine", "antonym": "sourceLine", "usage-mention": "sourceLine"}.get(kind)
         number = link[scope] if scope else None
         if scope and (type(number) is not int or number < 0):
             raise ValueError(f"Invalid citation scope: {key}")
@@ -190,7 +190,7 @@ def main():
     mode.add_argument("--groups", metavar="RULE_ID", help="find source lists citing this and other lessons")
     mode.add_argument("--summary", action="store_true", help="count directed pairs and list isolated lessons")
     parser.add_argument("--kind", choices=["related", "gloss-mention", "similar", "contrasting", "archived-related", "note-link", "comment-link",
-                                           "synonym", "antonym", "usage-link", "alternative-form"])
+                                           "synonym", "antonym", "usage-mention", "usage-link", "alternative-form"])
     args = parser.parse_args()
     try:
         graph = json.loads(args.graph.read_bytes())

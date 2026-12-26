@@ -2,8 +2,9 @@ import hashlib
 import json
 import unittest
 
+from build_relationship_graph import build_graph
 from content import ROOT, load_registry
-from wiktionary_relationships import REVIEW_SHA256, extract, parse_terms, sense_digest
+from wiktionary_relationships import REVIEW_SHA256, extract, parse_terms, sense_digest, usage_mentions, usage_review
 
 
 class DictionaryRelationships(unittest.TestCase):
@@ -22,6 +23,45 @@ class DictionaryRelationships(unittest.TestCase):
         self.assertEqual(groups["wiktionary:ja-niyotte-agent"]["targets"], [None])
         self.assertEqual(groups["wiktionary:ja-keredomo-contrast"]["targets"], ["wiktionary:ja-ga-but"])
         self.assertEqual(groups["wiktionary:ja-ga-but"]["targets"], ["wiktionary:ja-keredomo-contrast"])
+
+    def test_usage_requires_a_pinned_cache_and_reviewed_senses(self):
+        with self.assertRaisesRegex(ValueError, "requires --wiktionary-cache"):
+            build_graph(None, include_wiktionary_usage=True)
+        registry = load_registry(ROOT / "references/registry.json")
+        review = usage_review(ROOT, registry)
+        origin = "wiktionary:ja-kiri-only"
+        target = review["notes"][origin]["mentions"][0]["target"]
+        self.assertEqual(target, "wiktionary:ja-dake-limit")
+        refs = {r["id"]: r for r in registry["references"]}
+        refs[target]["selector"]["definitionPath"] = [99]
+        with self.assertRaisesRegex(ValueError, "Changed Wiktionary usage sense"):
+            usage_review(ROOT, registry)
+        refs[origin]["selector"].pop("usageLines")
+        with self.assertRaisesRegex(ValueError, "Unselected"):
+            usage_review(ROOT, registry)
+
+    def test_usage_keeps_each_span_in_order_and_rejects_stale_context(self):
+        text = "A 𠮷 乙 and 丙."
+        body = "==Japanese==\n===Particle===\n# A\n====Usage notes====\n* " + text
+        refs = {"a": {"selector": {"sectionPath": ["Japanese", "Particle"], "usageLines": [5]}},
+                "b": {"pageTitle": "乙"}, "c": {"pageTitle": "丙"}}
+        spans = [{"start": text.index("乙"), "target": "b"}, {"start": text.index("丙"), "target": "c"}]
+        pin = {"line": 5, "sha256": hashlib.sha256(text.encode()).hexdigest(), "mentions": spans}
+
+        def extract_note(**changes):
+            review = {"reviewedAt": "2026-12-25", "notes": {"a": {**pin, **changes}}}
+            return list(usage_mentions(refs, {"a": body}, review))
+
+        (origin, note, links), = extract_note()
+        self.assertEqual(origin, "a")
+        self.assertEqual(note["text"], text)
+        self.assertEqual([(p["label"], p["mentionStart"], p["sourceLine"], p["targets"]) for p in links],
+                         [("乙", 4, 5, ["b"]), ("丙", 10, 5, ["c"])])
+        for change in [dict(sha256="a"*64), dict(line=4), dict(mentions=spans[::-1]),
+                       dict(mentions=[spans[0], spans[0]]), dict(mentions=[dict(start=5, target="b")]),
+                       dict(mentions=[dict(start=True, target="c")]), dict(mentions=[dict(start=4, target="a")])]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "Wiktionary usage"):
+                extract_note(**change)
 
     def test_term_order_readings_and_qualifiers(self):
         self.assertEqual(parse_terms("#: {{syn|ja|甲<tr:a>|乙|tr2=b|pos2=formal|q1=dialectal}}", 1, "synonym"),

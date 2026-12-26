@@ -1,6 +1,7 @@
 import { it, expect } from 'vitest';
 import { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
+import wikiUsage from '../../references/wiktionary-usage-links.json' with { type: 'json' };
 import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
 
 function fixture() {
@@ -188,6 +189,47 @@ it('validates quoted usage terms against the exact field and resolved title', ()
     graph.references['ninjal:1'].usageCitation = citation;
     graph.references['ninjal:2'].title = '丙';
     expect(view).toThrow(/usage citation/);
+});
+
+it('keeps the complete usage note, rejects a substituted sense and counts Unicode code points', () => {
+    const g = fixture();
+    const source = {
+        id: 'wiktionary', licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        attribution: 'contributors', modifications: 'selected usage notes', attributionURL: 'https://en.wiktionary.org/',
+    };
+    g.sources.wiktionary = source;
+    const origin = 'wiktionary:ja-kiri-only';
+    const pin = wikiUsage.notes[origin], [{ start, target }] = pin.mentions;
+    const key = origin + '/usage-mention/0';
+    const reviewedAt = wikiUsage.reviewedAt;
+    for (const [id, ruleID, pageTitle] of [[origin, 'a', 'きり'], [target, 'b', 'だけ'],
+        ['wiktionary:ja-dake-amount', 'b', 'だけ']]) {
+        const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(pageTitle);
+        g.references[id] = { sourceID: source.id, bindings: [{ ruleID, ruleVersion: g.rules[ruleID].ruleVersion }],
+            pageTitle, title: pageTitle, pageID: 1, revision: 42, wikitextSHA256: 'a'.repeat(64),
+            selector: { sectionPath: ['Japanese', 'Particle'], definitionPath: [1] },
+            sourceURL: base + '&oldid=42#Japanese', historyURL: base + '&action=history' };
+        g.rules[ruleID].referenceIDs.push(id);
+    }
+    g.references[origin].selector.usageLines = [pin.line];
+    const note = { text: '𠮷'.repeat(start) + 'だけ', sha256: pin.sha256, line: pin.line, reviewedAt };
+    g.references[origin].usageNote = note;
+    const link = { sourceID: source.id, originReferenceID: origin, kind: 'usage-mention', position: 0,
+        sourceLine: pin.line, label: 'だけ', mentionStart: start, targetReferenceIDs: [target], reviewedAt };
+    g.positions[key] = link;
+    g.rules.a.outgoing.push(key);
+    g.rules.b.incoming.push(key);
+    const lookup = () => lookupRelationshipGraph(g, 'b', 'usage-mention');
+    expect(lookup().incoming.neighbors.a.positions).toEqual([key]);
+    expect(lookup().references[origin].usageNote).toEqual(note);
+    expect(indexReferenceGraph(g)(target, 'usage-mention').incoming).toEqual([key]);
+    for (const change of [{ mentionStart: 0 }, { sourceLine: pin.line + 1 }, { targetReferenceIDs: ['wiktionary:ja-dake-amount'] }]) {
+        g.positions[key] = { ...link, ...change };
+        expect(lookup).toThrow(/usage mention/);
+    }
+    g.positions[key] = link;
+    note.text = '乙';
+    expect(lookup).toThrow(/usage mention/);
 });
 
 it('requires attributed Wiktionary senses and retains unbound terms without guessing', () => {

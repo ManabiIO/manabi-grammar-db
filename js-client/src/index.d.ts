@@ -385,7 +385,7 @@ export default ManabiGrammarDbClient;
 
 export type GraphKind =
     | 'related' | 'gloss-mention' | 'archived-related' | 'comment-link' | 'note-link'
-    | 'synonym' | 'antonym' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
+    | 'synonym' | 'antonym' | 'usage-mention' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
 
 export interface CreditedSource {
     id: string;
@@ -406,6 +406,13 @@ export interface GraphReference {
     category?: string;
     bindings: LessonIdentity[];
     alternativeForm?: string;
+    historyURL?: string;
+    usageNote?: {
+        line: number;
+        text: string;
+        sha256: string;
+        reviewedAt: string;
+    };
     glossCitation?: {
         text: string;
         language: 'ja';
