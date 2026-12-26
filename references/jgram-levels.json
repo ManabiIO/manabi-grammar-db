@@ -1,0 +1,2368 @@
+{
+  "schemaVersion": 1,
+  "archiveSHA256": "9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190",
+  "source": {
+    "id": "takoboto",
+    "name": "JGram via Takoboto",
+    "licenseID": "CC-BY-SA-2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "JGram — The Japanese Grammar database, its contributors, and Takoboto. Archive by Alex Ehlke.",
+    "modifications": "Selected plain-text grammar fields and declared related-entry links from the Takoboto archive. The archive removed HTML formatting. The catalog preserves the selected wording, omits example sets and adds Manabi rule IDs. The registry includes title lookup aliases without leading placeholder marks.",
+    "release": {
+      "tag": "v0.6.0",
+      "commit": "b0e874fc6a8fb0e662d158da39ad639de684f215",
+      "repository": "https://github.com/aehlke/takoboto-grammar-db",
+      "assets": {
+        "grammar.sqlite": "9a99c418147a88d42f2e45b2ae2a6a2677f66476d26e8babd3597934e8be1190",
+        "release-manifest.json": "223541440dda01cdf664989f5f68cea7a838f0fbfa0febe10037ac6b1c104231",
+        "ATTRIBUTION.md": "fdb54a7c4d6bb5217094059c89796c6da3c8a480f3b1fcffa286f24aa1e75ed5",
+        "LICENSE": "c39f28b11c7fc4355c1c156e245139d9a0293b1d0bbce3fc0ef5744da0704a38",
+        "LICENSE-DATA.md": "e9a2d0800db89790bc46a784e366db12235c299d46f3706e8415a1bbbeb3e8af",
+        "PERMISSION.md": "da1b692461ad346d2b9832ff6af69734aac6549590d2babb25233846c4357468"
+      }
+    },
+    "attributionURL": "https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/ATTRIBUTION.md"
+  },
+  "levels": {
+    "takoboto:55": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:57": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:59": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:69": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:100": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc2"
+    },
+    "takoboto:112": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:113": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:117": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:124": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:127": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:138": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:143": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:144": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:152": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:169": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:209": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:220": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:223": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:225": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:237": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:239": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:244": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:246": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:247": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:249": {
+      "sourceJLPTLevel": 5,
+      "credits": "dc"
+    },
+    "takoboto:253": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:256": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:259": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:260": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:264": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:275": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:293": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:297": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:303": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:307": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:308": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:309": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:310": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:312": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:317": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:319": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:341": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:343": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:346": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:348": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:352": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:363": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, 富田"
+    },
+    "takoboto:366": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:372": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:373": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:375": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:376": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:380": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:382": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:386": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:397": {
+      "sourceJLPTLevel": 4,
+      "credits": "zero"
+    },
+    "takoboto:399": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:403": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:410": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, bishnu"
+    },
+    "takoboto:411": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:413": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc, 白夜"
+    },
+    "takoboto:414": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:415": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:416": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:418": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:419": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:420": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:424": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:425": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:430": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:449": {
+      "sourceJLPTLevel": 2,
+      "credits": "Godzilla"
+    },
+    "takoboto:470": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:474": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:475": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:476": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:478": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:479": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:480": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:482": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:490": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:496": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:498": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:500": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:502": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:506": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:508": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:509": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:513": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:516": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:518": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:522": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:523": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:527": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:533": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:535": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:536": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:537": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:538": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:540": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, Raghu Raj"
+    },
+    "takoboto:541": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:543": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:544": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:546": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:551": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:552": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:554": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:556": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:562": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:563": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:568": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka, Sabino"
+    },
+    "takoboto:574": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka, Kebob"
+    },
+    "takoboto:576": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka, 魔悪"
+    },
+    "takoboto:577": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:580": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:585": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka, bishnu"
+    },
+    "takoboto:589": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:609": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:614": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:616": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:618": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc, Kuval Anand"
+    },
+    "takoboto:619": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:622": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:623": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:624": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:626": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:628": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:629": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:631": {
+      "sourceJLPTLevel": 2,
+      "credits": "ludo"
+    },
+    "takoboto:633": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:638": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:640": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:641": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:644": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:645": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:649": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:652": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:658": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:659": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:660": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:663": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:668": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:669": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:670": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:671": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:672": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:673": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:674": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:675": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:679": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:681": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:684": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:687": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:693": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:694": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:696": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:699": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:703": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:705": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:707": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, perezalvarezhi"
+    },
+    "takoboto:711": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:714": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:715": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:718": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:719": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:721": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:723": {
+      "sourceJLPTLevel": 4,
+      "credits": "funfactory"
+    },
+    "takoboto:724": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:725": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka, Raza"
+    },
+    "takoboto:726": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:727": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:728": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:729": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:732": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:733": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka, Sabino"
+    },
+    "takoboto:737": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:740": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:749": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:750": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:752": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:753": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:754": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:756": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:757": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:759": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:760": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:761": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:765": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:766": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:767": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:771": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:775": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:776": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:777": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:778": {
+      "sourceJLPTLevel": 4,
+      "credits": "Rich"
+    },
+    "takoboto:779": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:780": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:781": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:783": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:784": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:786": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:788": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:789": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:792": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:793": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:800": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:801": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc, Chad M."
+    },
+    "takoboto:813": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:816": {
+      "sourceJLPTLevel": 2,
+      "credits": "d9"
+    },
+    "takoboto:823": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:824": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:830": {
+      "sourceJLPTLevel": 2,
+      "credits": "d9"
+    },
+    "takoboto:832": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:835": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:838": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:842": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:846": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:852": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:854": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:856": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:859": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:861": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:868": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, Uniheld"
+    },
+    "takoboto:879": {
+      "sourceJLPTLevel": 3,
+      "credits": "bamboo4"
+    },
+    "takoboto:880": {
+      "sourceJLPTLevel": 2,
+      "credits": "bamboo4"
+    },
+    "takoboto:882": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:886": {
+      "sourceJLPTLevel": 3,
+      "credits": "bamboo4"
+    },
+    "takoboto:888": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:890": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:893": {
+      "sourceJLPTLevel": 3,
+      "credits": "Cacawate"
+    },
+    "takoboto:901": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:902": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:905": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:913": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:917": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:918": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:933": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:937": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:942": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:944": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:946": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:947": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:948": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:959": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:960": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:961": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:965": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:966": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:970": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:971": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:972": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:974": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:975": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:976": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:977": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc, Kuval Anand"
+    },
+    "takoboto:983": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:984": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:985": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:988": {
+      "sourceJLPTLevel": 3,
+      "credits": "drgon76"
+    },
+    "takoboto:990": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:992": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:994": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:996": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:1001": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1089": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1092": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1093": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1094": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1095": {
+      "sourceJLPTLevel": 1,
+      "credits": "bamboo4"
+    },
+    "takoboto:1096": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1100": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, Savta"
+    },
+    "takoboto:1107": {
+      "sourceJLPTLevel": 2,
+      "credits": "bamboo4"
+    },
+    "takoboto:1110": {
+      "sourceJLPTLevel": 1,
+      "credits": "watashi5000"
+    },
+    "takoboto:1112": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1114": {
+      "sourceJLPTLevel": 2,
+      "credits": "bamboo4"
+    },
+    "takoboto:1117": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1123": {
+      "sourceJLPTLevel": 2,
+      "credits": "watashi5000"
+    },
+    "takoboto:1127": {
+      "sourceJLPTLevel": 3,
+      "credits": "bi-ru"
+    },
+    "takoboto:1130": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:1131": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1138": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1139": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1141": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1145": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1154": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:1155": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1162": {
+      "sourceJLPTLevel": 3,
+      "credits": "newt"
+    },
+    "takoboto:1163": {
+      "sourceJLPTLevel": 3,
+      "credits": "newt"
+    },
+    "takoboto:1164": {
+      "sourceJLPTLevel": 2,
+      "credits": "newt"
+    },
+    "takoboto:1167": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1170": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:1172": {
+      "sourceJLPTLevel": 2,
+      "credits": "bi-ru"
+    },
+    "takoboto:1175": {
+      "sourceJLPTLevel": 3,
+      "credits": "bamboo4"
+    },
+    "takoboto:1178": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1188": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1199": {
+      "sourceJLPTLevel": 3,
+      "credits": "zero"
+    },
+    "takoboto:1203": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1207": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:1210": {
+      "sourceJLPTLevel": 2,
+      "credits": "Jonathan Salatan"
+    },
+    "takoboto:1211": {
+      "sourceJLPTLevel": 2,
+      "credits": "watashi5000"
+    },
+    "takoboto:1213": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1214": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:1215": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1216": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:1217": {
+      "sourceJLPTLevel": 4,
+      "credits": "Amatuka"
+    },
+    "takoboto:1220": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1226": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1235": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1238": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1241": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1243": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1244": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1245": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1247": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1248": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:1249": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1252": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1255": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1256": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:1257": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1258": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1259": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1261": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1262": {
+      "sourceJLPTLevel": 1,
+      "credits": "bamboo4"
+    },
+    "takoboto:1265": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1266": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1267": {
+      "sourceJLPTLevel": 2,
+      "credits": "Amatuka"
+    },
+    "takoboto:1269": {
+      "sourceJLPTLevel": 5,
+      "credits": "Amatuka"
+    },
+    "takoboto:1270": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1271": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1272": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1273": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1274": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1275": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1276": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1277": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:1279": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1281": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1283": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1288": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1289": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1291": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1295": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1296": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1297": {
+      "sourceJLPTLevel": 1,
+      "credits": "bamboo4"
+    },
+    "takoboto:1298": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1299": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1300": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc, Jamie McMahon"
+    },
+    "takoboto:1301": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:1302": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1303": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:1304": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1305": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1306": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1309": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1312": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1313": {
+      "sourceJLPTLevel": 4,
+      "credits": "dc"
+    },
+    "takoboto:1314": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amatuka"
+    },
+    "takoboto:1315": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1316": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1319": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1320": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1321": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1322": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1323": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1326": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1327": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1328": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1330": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1332": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1333": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1336": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1339": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1340": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1341": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1342": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1343": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1345": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1347": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc, DP"
+    },
+    "takoboto:1348": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1350": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1352": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1355": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1358": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1360": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1361": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1366": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1367": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1368": {
+      "sourceJLPTLevel": 3,
+      "credits": "Amatuka"
+    },
+    "takoboto:1369": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1371": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1377": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1381": {
+      "sourceJLPTLevel": 2,
+      "credits": "ninja_k"
+    },
+    "takoboto:1386": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1387": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1400": {
+      "sourceJLPTLevel": 3,
+      "credits": "sanskritip"
+    },
+    "takoboto:1408": {
+      "sourceJLPTLevel": 4,
+      "credits": "tigert"
+    },
+    "takoboto:1474": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1481": {
+      "sourceJLPTLevel": 3,
+      "credits": "PaulO, Krishna"
+    },
+    "takoboto:1482": {
+      "sourceJLPTLevel": 3,
+      "credits": "ramu"
+    },
+    "takoboto:1483": {
+      "sourceJLPTLevel": 4,
+      "credits": "赤毛"
+    },
+    "takoboto:1484": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1485": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1486": {
+      "sourceJLPTLevel": 3,
+      "credits": "pan"
+    },
+    "takoboto:1487": {
+      "sourceJLPTLevel": 1,
+      "credits": "Pan"
+    },
+    "takoboto:1488": {
+      "sourceJLPTLevel": 2,
+      "credits": "Pan"
+    },
+    "takoboto:1489": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1490": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1491": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1492": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1493": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1495": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1496": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1498": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1499": {
+      "sourceJLPTLevel": 3,
+      "credits": "dc"
+    },
+    "takoboto:1501": {
+      "sourceJLPTLevel": 3,
+      "credits": "Miki"
+    },
+    "takoboto:1502": {
+      "sourceJLPTLevel": 3,
+      "credits": "Brahdelt, priyanka pandey"
+    },
+    "takoboto:1504": {
+      "sourceJLPTLevel": 3,
+      "credits": "rushyne"
+    },
+    "takoboto:1506": {
+      "sourceJLPTLevel": 2,
+      "credits": "kumar"
+    },
+    "takoboto:1507": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1508": {
+      "sourceJLPTLevel": 3,
+      "credits": "sir_sky"
+    },
+    "takoboto:1509": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1511": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1512": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1513": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1514": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1515": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1517": {
+      "sourceJLPTLevel": 3,
+      "credits": "Xephyer"
+    },
+    "takoboto:1523": {
+      "sourceJLPTLevel": 3,
+      "credits": "Xephyer"
+    },
+    "takoboto:1524": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1525": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1526": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1527": {
+      "sourceJLPTLevel": 2,
+      "credits": "dc"
+    },
+    "takoboto:1528": {
+      "sourceJLPTLevel": 2,
+      "credits": "赤毛"
+    },
+    "takoboto:1529": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1530": {
+      "sourceJLPTLevel": 3,
+      "credits": "bi-ru"
+    },
+    "takoboto:1537": {
+      "sourceJLPTLevel": 4,
+      "credits": "ness"
+    },
+    "takoboto:1538": {
+      "sourceJLPTLevel": 5,
+      "credits": "Parul"
+    },
+    "takoboto:1540": {
+      "sourceJLPTLevel": 2,
+      "credits": "ninja_k"
+    },
+    "takoboto:1541": {
+      "sourceJLPTLevel": 2,
+      "credits": "Stephen"
+    },
+    "takoboto:1543": {
+      "sourceJLPTLevel": 1,
+      "credits": "claytonian"
+    },
+    "takoboto:1546": {
+      "sourceJLPTLevel": 1,
+      "credits": "dc"
+    },
+    "takoboto:1547": {
+      "sourceJLPTLevel": 1,
+      "credits": "Paul"
+    },
+    "takoboto:1548": {
+      "sourceJLPTLevel": 2,
+      "credits": "bamboo4"
+    },
+    "takoboto:1550": {
+      "sourceJLPTLevel": 2,
+      "credits": "leslie"
+    },
+    "takoboto:1551": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1552": {
+      "sourceJLPTLevel": 2,
+      "credits": "alexeiS"
+    },
+    "takoboto:1553": {
+      "sourceJLPTLevel": 2,
+      "credits": "alexeiS"
+    },
+    "takoboto:1554": {
+      "sourceJLPTLevel": 1,
+      "credits": "blabby"
+    },
+    "takoboto:1555": {
+      "sourceJLPTLevel": 2,
+      "credits": "Meghana"
+    },
+    "takoboto:1556": {
+      "sourceJLPTLevel": 2,
+      "credits": "Meghana"
+    },
+    "takoboto:1557": {
+      "sourceJLPTLevel": 1,
+      "credits": "誠"
+    },
+    "takoboto:1558": {
+      "sourceJLPTLevel": 1,
+      "credits": "誠"
+    },
+    "takoboto:1559": {
+      "sourceJLPTLevel": 3,
+      "credits": "jayupuro"
+    },
+    "takoboto:1560": {
+      "sourceJLPTLevel": 1,
+      "credits": "誠"
+    },
+    "takoboto:1561": {
+      "sourceJLPTLevel": 3,
+      "credits": "Meghana"
+    },
+    "takoboto:1562": {
+      "sourceJLPTLevel": 2,
+      "credits": "Meghana"
+    },
+    "takoboto:1563": {
+      "sourceJLPTLevel": 2,
+      "credits": "mahoujin tsukai"
+    },
+    "takoboto:1565": {
+      "sourceJLPTLevel": 3,
+      "credits": "ninja_k, Jacob"
+    },
+    "takoboto:1566": {
+      "sourceJLPTLevel": 2,
+      "credits": "Meghana, Ben"
+    },
+    "takoboto:1583": {
+      "sourceJLPTLevel": 3,
+      "credits": "ziaz"
+    },
+    "takoboto:1584": {
+      "sourceJLPTLevel": 2,
+      "credits": "ziaz, ディシャ"
+    },
+    "takoboto:1588": {
+      "sourceJLPTLevel": 2,
+      "credits": "quanjpn"
+    },
+    "takoboto:1589": {
+      "sourceJLPTLevel": 2,
+      "credits": "ziaz"
+    },
+    "takoboto:1590": {
+      "sourceJLPTLevel": 2,
+      "credits": "ziaz"
+    },
+    "takoboto:1591": {
+      "sourceJLPTLevel": 2,
+      "credits": "ziaz"
+    },
+    "takoboto:1592": {
+      "sourceJLPTLevel": 2,
+      "credits": "ziaz"
+    },
+    "takoboto:1594": {
+      "sourceJLPTLevel": 2,
+      "credits": "The General"
+    },
+    "takoboto:1595": {
+      "sourceJLPTLevel": 3,
+      "credits": "rubyhatchet"
+    },
+    "takoboto:1596": {
+      "sourceJLPTLevel": 3,
+      "credits": "Gren"
+    },
+    "takoboto:1597": {
+      "sourceJLPTLevel": 3,
+      "credits": "ziaz, bishnu"
+    },
+    "takoboto:1602": {
+      "sourceJLPTLevel": 2,
+      "credits": "rubyhatchet"
+    },
+    "takoboto:1603": {
+      "sourceJLPTLevel": 1,
+      "credits": "naimononedari"
+    },
+    "takoboto:1604": {
+      "sourceJLPTLevel": 1,
+      "credits": "hicks"
+    },
+    "takoboto:1605": {
+      "sourceJLPTLevel": 2,
+      "credits": "rubyhatchet"
+    },
+    "takoboto:1606": {
+      "sourceJLPTLevel": 3,
+      "credits": "rubyhatchet"
+    },
+    "takoboto:1607": {
+      "sourceJLPTLevel": 1,
+      "credits": "kadoka66"
+    },
+    "takoboto:1608": {
+      "sourceJLPTLevel": 1,
+      "credits": "godfrey"
+    },
+    "takoboto:1609": {
+      "sourceJLPTLevel": 1,
+      "credits": "Amanda"
+    },
+    "takoboto:1610": {
+      "sourceJLPTLevel": 2,
+      "credits": "rakki"
+    },
+    "takoboto:1611": {
+      "sourceJLPTLevel": 1,
+      "credits": "kadoka66"
+    },
+    "takoboto:1613": {
+      "sourceJLPTLevel": 1,
+      "credits": "kadoka66"
+    },
+    "takoboto:1617": {
+      "sourceJLPTLevel": 2,
+      "credits": "kadoka66"
+    },
+    "takoboto:1618": {
+      "sourceJLPTLevel": 1,
+      "credits": "kadoka66"
+    },
+    "takoboto:1619": {
+      "sourceJLPTLevel": 4,
+      "credits": "sw"
+    },
+    "takoboto:1620": {
+      "sourceJLPTLevel": 2,
+      "credits": "rubyhatchet"
+    },
+    "takoboto:1621": {
+      "sourceJLPTLevel": 3,
+      "credits": "Nihonjin"
+    },
+    "takoboto:1625": {
+      "sourceJLPTLevel": 2,
+      "credits": "claytonian"
+    },
+    "takoboto:1626": {
+      "sourceJLPTLevel": 3,
+      "credits": "Daryn"
+    },
+    "takoboto:1627": {
+      "sourceJLPTLevel": 3,
+      "credits": "pingpongpaddle"
+    },
+    "takoboto:1628": {
+      "sourceJLPTLevel": 2,
+      "credits": "maikeru"
+    },
+    "takoboto:1629": {
+      "sourceJLPTLevel": 3,
+      "credits": "Aes"
+    },
+    "takoboto:1630": {
+      "sourceJLPTLevel": 2,
+      "credits": "Groove"
+    },
+    "takoboto:1632": {
+      "sourceJLPTLevel": 3,
+      "credits": "chadxtiman"
+    },
+    "takoboto:1635": {
+      "sourceJLPTLevel": 2,
+      "credits": "chadxtiman"
+    },
+    "takoboto:1636": {
+      "sourceJLPTLevel": 1,
+      "credits": "tieuacui"
+    },
+    "takoboto:1638": {
+      "sourceJLPTLevel": 2,
+      "credits": "makara"
+    },
+    "takoboto:1639": {
+      "sourceJLPTLevel": 3,
+      "credits": "wing"
+    },
+    "takoboto:1640": {
+      "sourceJLPTLevel": 2,
+      "credits": "makara"
+    },
+    "takoboto:1641": {
+      "sourceJLPTLevel": 1,
+      "credits": "claytonian"
+    },
+    "takoboto:1642": {
+      "sourceJLPTLevel": 2,
+      "credits": "Fritz"
+    },
+    "takoboto:1643": {
+      "sourceJLPTLevel": 2,
+      "credits": "hana"
+    },
+    "takoboto:1644": {
+      "sourceJLPTLevel": 2,
+      "credits": "tigert"
+    },
+    "takoboto:1645": {
+      "sourceJLPTLevel": 3,
+      "credits": "tigert"
+    },
+    "takoboto:1647": {
+      "sourceJLPTLevel": 1,
+      "credits": "crlane"
+    },
+    "takoboto:1648": {
+      "sourceJLPTLevel": 3,
+      "credits": "tigert"
+    },
+    "takoboto:1652": {
+      "sourceJLPTLevel": 3,
+      "credits": "tigert"
+    },
+    "takoboto:1656": {
+      "sourceJLPTLevel": 2,
+      "credits": "taunt"
+    },
+    "takoboto:1657": {
+      "sourceJLPTLevel": 3,
+      "credits": "tigert"
+    },
+    "takoboto:1660": {
+      "sourceJLPTLevel": 2,
+      "credits": "赤毛"
+    },
+    "takoboto:1661": {
+      "sourceJLPTLevel": 3,
+      "credits": "赤毛"
+    },
+    "takoboto:1663": {
+      "sourceJLPTLevel": 2,
+      "credits": "deeana"
+    },
+    "takoboto:1664": {
+      "sourceJLPTLevel": 2,
+      "credits": "deeana"
+    },
+    "takoboto:1665": {
+      "sourceJLPTLevel": 2,
+      "credits": "deeana"
+    },
+    "takoboto:1666": {
+      "sourceJLPTLevel": 2,
+      "credits": "aoiaki"
+    },
+    "takoboto:1668": {
+      "sourceJLPTLevel": 1,
+      "credits": "rajeshindojin"
+    },
+    "takoboto:1671": {
+      "sourceJLPTLevel": 3,
+      "credits": "geon"
+    },
+    "takoboto:1674": {
+      "sourceJLPTLevel": 2,
+      "credits": "cosby kid"
+    },
+    "takoboto:1675": {
+      "sourceJLPTLevel": 3,
+      "credits": "aline"
+    },
+    "takoboto:1676": {
+      "sourceJLPTLevel": 2,
+      "credits": "COUNTFUNKULA"
+    },
+    "takoboto:1680": {
+      "sourceJLPTLevel": 2,
+      "credits": "ZekkDistor"
+    },
+    "takoboto:1683": {
+      "sourceJLPTLevel": 2,
+      "credits": "va_tei"
+    },
+    "takoboto:1684": {
+      "sourceJLPTLevel": 2,
+      "credits": "va_tei"
+    },
+    "takoboto:1691": {
+      "sourceJLPTLevel": 1,
+      "credits": "Sasato"
+    },
+    "takoboto:1692": {
+      "sourceJLPTLevel": 1,
+      "credits": "Sasato"
+    },
+    "takoboto:1693": {
+      "sourceJLPTLevel": 1,
+      "credits": "Sasato"
+    },
+    "takoboto:1696": {
+      "sourceJLPTLevel": 2,
+      "credits": "sureshnihon"
+    },
+    "takoboto:1697": {
+      "sourceJLPTLevel": 2,
+      "credits": "sureshnihon"
+    },
+    "takoboto:1699": {
+      "sourceJLPTLevel": 2,
+      "credits": "Sasato"
+    },
+    "takoboto:1701": {
+      "sourceJLPTLevel": 2,
+      "credits": "Kenny"
+    },
+    "takoboto:1702": {
+      "sourceJLPTLevel": 1,
+      "credits": "inukokoro"
+    },
+    "takoboto:1703": {
+      "sourceJLPTLevel": 1,
+      "credits": "mdobrin"
+    },
+    "takoboto:1704": {
+      "sourceJLPTLevel": 1,
+      "credits": "IMABI"
+    },
+    "takoboto:1712": {
+      "sourceJLPTLevel": 3,
+      "credits": "Dom"
+    },
+    "takoboto:1716": {
+      "sourceJLPTLevel": 3,
+      "credits": "pedro_cristian"
+    },
+    "takoboto:1725": {
+      "sourceJLPTLevel": 4,
+      "credits": "Dom"
+    },
+    "takoboto:1727": {
+      "sourceJLPTLevel": 2,
+      "credits": "PurpleMoose"
+    },
+    "takoboto:1728": {
+      "sourceJLPTLevel": 3,
+      "credits": "Maru1"
+    },
+    "takoboto:1729": {
+      "sourceJLPTLevel": 2,
+      "credits": "Maru1"
+    },
+    "takoboto:1730": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1731": {
+      "sourceJLPTLevel": 3,
+      "credits": "Stefanie"
+    },
+    "takoboto:1732": {
+      "sourceJLPTLevel": 3,
+      "credits": "Stefanie"
+    },
+    "takoboto:1734": {
+      "sourceJLPTLevel": 3,
+      "credits": "Ashishjoshi, Uniheld"
+    },
+    "takoboto:1735": {
+      "sourceJLPTLevel": 2,
+      "credits": "leviathon"
+    },
+    "takoboto:1736": {
+      "sourceJLPTLevel": 2,
+      "credits": "ashishjoshi"
+    },
+    "takoboto:1737": {
+      "sourceJLPTLevel": 3,
+      "credits": "Chad"
+    },
+    "takoboto:1738": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1739": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1742": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1743": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1744": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1745": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1746": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1747": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1748": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1749": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1750": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1751": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1752": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1753": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1754": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1755": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1756": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1757": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1758": {
+      "sourceJLPTLevel": 1,
+      "credits": "LR"
+    },
+    "takoboto:1759": {
+      "sourceJLPTLevel": 2,
+      "credits": "Bartek"
+    },
+    "takoboto:1760": {
+      "sourceJLPTLevel": 3,
+      "credits": "lenzras"
+    },
+    "takoboto:1761": {
+      "sourceJLPTLevel": 2,
+      "credits": "komainu"
+    },
+    "takoboto:1762": {
+      "sourceJLPTLevel": 2,
+      "credits": "expandover"
+    },
+    "takoboto:1763": {
+      "sourceJLPTLevel": 2,
+      "credits": "expandover"
+    },
+    "takoboto:1764": {
+      "sourceJLPTLevel": 2,
+      "credits": "Linka"
+    },
+    "takoboto:1766": {
+      "sourceJLPTLevel": 1,
+      "credits": "poderesx"
+    },
+    "takoboto:1768": {
+      "sourceJLPTLevel": 3,
+      "credits": "abbymae111"
+    },
+    "takoboto:1772": {
+      "sourceJLPTLevel": 3,
+      "credits": "american57"
+    },
+    "takoboto:1773": {
+      "sourceJLPTLevel": 3,
+      "credits": "american57"
+    },
+    "takoboto:1774": {
+      "sourceJLPTLevel": 3,
+      "credits": "american57"
+    },
+    "takoboto:1775": {
+      "sourceJLPTLevel": 1,
+      "credits": "vis"
+    },
+    "takoboto:1776": {
+      "sourceJLPTLevel": 3,
+      "credits": "cletcher"
+    },
+    "takoboto:1777": {
+      "sourceJLPTLevel": 2,
+      "credits": "raoulduke813"
+    },
+    "takoboto:1788": {
+      "sourceJLPTLevel": 3,
+      "credits": "miamimo8"
+    },
+    "takoboto:1790": {
+      "sourceJLPTLevel": 1,
+      "credits": "danielredgate"
+    },
+    "takoboto:1791": {
+      "sourceJLPTLevel": 2,
+      "credits": "masakitenchi"
+    },
+    "takoboto:1792": {
+      "sourceJLPTLevel": 1,
+      "credits": "masakitenchi"
+    },
+    "takoboto:1795": {
+      "sourceJLPTLevel": 3,
+      "credits": "lacana"
+    },
+    "takoboto:1796": {
+      "sourceJLPTLevel": 2,
+      "credits": "bgaskin"
+    },
+    "takoboto:1797": {
+      "sourceJLPTLevel": 1,
+      "credits": "beno"
+    }
+  }
+}

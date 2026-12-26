@@ -104,6 +104,14 @@ The optional offline step exports 643 English glosses, 150 Japanese notes, 360 f
 
 `references/jgram-relationships.json` records only directed source IDs and positions. The build checks the pinned digest and resolves 788 positions to 784 distinct ordered pairs from 382 entries in `grammar_relationships`. `getRelatedEntries(ruleID)` groups repeated targets and preserves positions and attribution. Related links make no claim of synonymy, contrast, prerequisites or reverse links.
 
+### Cited JLPT levels
+
+The public build has a credited search level for 638 of 660 lessons. JGram via Takoboto supplies 585 ratings. A further 53 lessons have 72 reviewed ratings from linked publications. The ratings are the publishers’ estimates. Nine lessons have different ratings across sources or forms. For example, 日本語NET assigns なければならない to N5 and Bunpro assigns it to N4. The filter follows the archive first, then the first citation in the [guide review](references/guide-levels.json). All ratings remain visible. Neither URL text nor a private editorial override sets the search level.
+
+Use `client.getJLPTLevels(ruleID)` for the ordered list, or `client.getJLPTLevel(ruleID)` for the first rating or `null`. In SQLite, query `grammar_jlpt_levels` by `ruleID` and order by `citationIndex`. Keep the source header in `sourceData`, `sourceURL` and contributor `credits` with the value. Archive classifications retain JGram’s CC BY-SA 2.0 terms. The external guide review stores factual ratings, URLs and hashes. Jisho’s three word ratings require a single JLPT badge and the same JMdict entry as the lesson.
+
+To reproduce [the archive metadata](references/jgram-levels.json), append `--levels-only` to the JGram build command and compare the new file byte for byte. To review the linked sources, run `python scripts/jlpt_levels.py --fetch-missing /path/to/private-cache`. Pass existing cache directories as positional arguments to repeat the check offline. The verifier checks each normalized HTML title and explicit rating. Review any changed pages for sense and level before updating the pins. Use `python scripts/audit_coverage.py --missing jlptLevel` to list the unclassified lessons.
+
 ### Historical JGram lessons and comparisons
 
 ```sh

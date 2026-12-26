@@ -26,6 +26,7 @@ import struct
 import tempfile
 import zlib
 
+import jlpt_levels
 import source_examples
 from build_search_index import build_binary_jmdict_matcher, build_binary_search_index
 from content import ROOT, effective_jmdict_mappings, public_catalog
@@ -232,24 +233,6 @@ def load_jmdict_entries(jmdict_path: Path) -> tuple[dict[int, list[str]], dict[i
         raise ValueError(f"Unrecognized JMdict SQLite schema in {jmdict_path}: {sorted(tables)}")
     finally:
         conn.close()
-
-
-_GUIDE_JLPT_URL_RE = re.compile(r"(?:jlpt[_-]?|grammar[_-])n([1-5])(?:[_/-]|$)", re.IGNORECASE)
-
-
-def _extract_guide_jlpt_level(data: dict) -> int | None:
-    """Extract an explicit JLPT level (1..5) from pinned guide URLs (e.g. nihongokyoshi-net jlptn4-grammar-*)
-    as a fallback only when the reference catalog itself has no JLPT level."""
-    guides = ((data.get("info") or {}).get("en") or {}).get("Guides") or ()
-    levels: set[int] = set()
-    for g in guides:
-        url = g.get("url")
-        if not isinstance(url, str):
-            continue
-        m = _GUIDE_JLPT_URL_RE.search(url)
-        if m:
-            levels.add(int(m.group(1)))
-    return max(levels) if len(levels) == 1 else None
 
 
 def _extract_guide_keywords(data: dict) -> list[str]:
@@ -670,26 +653,14 @@ def populate_companion_tables(
     for _, headword, _, _ in rows:
         by_norm_count[normalized_duplicate_key(clean_display_title(headword))] += 1
 
-    # Extract sourceJLPTLevel and summary text from lesson_sources when available
-    source_jlpt_by_rule: dict[str, int] = {}
+    # A search rating must resolve to a credited placement, even without private catalogs.
+    evidence = jlpt_levels.load_evidence(rows)
     source_summary_by_rule: dict[str, str] = {}
     source_search_chunks_by_rule: dict[str, list[str]] = defaultdict(list)
     if lesson_sources is not None:
         entries_map = lesson_sources.get("entries") or {}
         for rule_id, lesson in (lesson_sources.get("lessons") or {}).items():
             refs = lesson.get("references") or ()
-            # Prefer Takoboto JLPT level first, then any other reference carrying a JLPT level.
-            for prefer_takoboto in (True, False):
-                if rule_id in source_jlpt_by_rule:
-                    break
-                for ref_id in refs:
-                    if prefer_takoboto and not ref_id.startswith("takoboto:"):
-                        continue
-                    rec = entries_map.get(ref_id) or {}
-                    lvl = parse_jlpt_level(rec.get("sourceJLPTLevel") if "sourceJLPTLevel" in rec else rec.get("level"))
-                    if lvl is not None:
-                        source_jlpt_by_rule[rule_id] = lvl
-                        break
             for ref_id in refs:
                 rec = entries_map.get(ref_id) or {}
                 for field in ("excerpt", "meaning", "english", "usage"):
@@ -783,6 +754,26 @@ def populate_companion_tables(
     ) STRICT, WITHOUT ROWID""")
     conn.execute("CREATE INDEX lesson_source_placements_ref ON lesson_source_placements(referenceID, ruleID)")
 
+    conn.execute("""CREATE TABLE jlpt_sources (
+        sourceID TEXT PRIMARY KEY, data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+    conn.execute("""CREATE TABLE jlpt_citations (
+        ruleID TEXT NOT NULL REFERENCES display_metadata(ruleID),
+        citationIndex INTEGER NOT NULL CHECK (citationIndex >= 0),
+        referenceID TEXT NOT NULL,
+        sourceID TEXT NOT NULL REFERENCES jlpt_sources(sourceID),
+        sourceJLPTLevel INTEGER NOT NULL CHECK (sourceJLPTLevel BETWEEN 1 AND 5),
+        sourceURL TEXT NOT NULL,
+        credits TEXT, reviewedAt TEXT, titleSHA256 TEXT, jmdictId INTEGER,
+        PRIMARY KEY (ruleID, citationIndex)
+    ) STRICT, WITHOUT ROWID""")
+    conn.execute("""CREATE VIEW grammar_jlpt_levels AS
+        SELECT c.ruleID, d.ruleVersion, c.citationIndex, c.referenceID, c.sourceID,
+               c.sourceJLPTLevel, c.sourceURL, c.credits, c.reviewedAt, c.titleSHA256, c.jmdictId,
+               s.data AS sourceData
+        FROM jlpt_citations c JOIN display_metadata d USING (ruleID)
+             JOIN jlpt_sources s USING (sourceID)""")
+
     # Keep graph credits separate. The same publisher can have different modification
     # notices for lesson excerpts and comparisons, even under the same source ID.
     conn.execute("""CREATE TABLE relationship_sources (
@@ -872,8 +863,8 @@ def populate_companion_tables(
             or source_summary_by_rule.get(rule_id)
             or jm_preview
         )
-        source_jlpt = source_jlpt_by_rule.get(rule_id) or _extract_guide_jlpt_level(data)
-        effective_jlpt = parse_jlpt_level(ed_rec.get("jlptLevel")) or source_jlpt
+        ratings = evidence.get(rule_id)
+        source_jlpt = ratings[0]["sourceJLPTLevel"] if ratings else None
         display_rows.append((
             rule_id, rule_version, target, headword, variant,
             title, norm, dup_cluster, sense_hint,
@@ -921,7 +912,7 @@ def populate_companion_tables(
             "primaryMeaning": " ; ".join(primary_parts),
             "summaryText": " ; ".join(summary_parts),
             "exampleText": " ".join(example_parts),
-            "jlptLevel": effective_jlpt,
+            "jlptLevel": source_jlpt,
         })
     conn.executemany(
         """INSERT INTO display_metadata
@@ -932,6 +923,17 @@ def populate_companion_tables(
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         display_rows,
     )
+    headers = {item["source"]["id"]: item["source"] for records in evidence.values() for item in records}
+    conn.executemany("INSERT INTO jlpt_sources VALUES (?, ?)", [
+        (key, json.dumps(header, ensure_ascii=False, separators=(",", ":"))) for key, header in headers.items()
+    ])
+    conn.executemany("INSERT INTO jlpt_citations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [
+        (rule, index, item["referenceID"], item["source"]["id"], item["sourceJLPTLevel"],
+         item["sourceURL"], item["credits"], item["reviewedAt"], item["titleSHA256"], item.get("jmdictId"))
+        for rule, records in evidence.items() for index, item in enumerate(records)
+    ])
+    counts["classifiedRules"] = len(evidence)
+    counts["levelCitations"] = sum(map(len, evidence.values()))
     search_blob, search_stats = build_binary_search_index(search_docs, compress=True)
     jmdict_blob, jmdict_stats = build_binary_jmdict_matcher(jmdict_matcher_records, compress=True)
     conn.executemany(

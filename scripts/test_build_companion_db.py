@@ -203,7 +203,8 @@ class CompanionDatabaseTests(unittest.TestCase):
                     "SELECT displayTitle, duplicateCluster, sourceJLPTLevel, summaryPreview, hasSingleJmdict, hasComboJmdict "
                     "FROM display_metadata WHERE ruleID = 'grammar.ja.tai.1'"
                 ).fetchone()
-                self.assertEqual(tai_meta, ("〜たい", "たい", 5, "want to", 1, 0))
+                # Fixture-only metadata cannot establish the actual source binding.
+                self.assertEqual(tai_meta, ("〜たい", "たい", None, "want to", 1, 0))
                 blob = conn.execute("SELECT data FROM companion_blobs WHERE key = 'searchIndex'").fetchone()[0]
                 self.assertTrue(blob.startswith(b"MBGFTS01"))
                 jm_blob = conn.execute("SELECT data FROM companion_blobs WHERE key = 'jmdictMatcher'").fetchone()[0]

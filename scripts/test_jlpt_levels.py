@@ -1,0 +1,90 @@
+"""Exercise the source boundary in the public and enriched SQLite builds."""
+from contextlib import closing
+from hashlib import sha256
+import json
+import sqlite3
+import unittest
+from unittest.mock import patch
+import zlib
+
+from build_companion_db import populate_companion_tables
+from build_source_catalog import level_snapshot
+from content import ROOT
+import jlpt_levels
+
+
+class LevelTests(unittest.TestCase):
+    def test_public_levels_and_filter_use_only_bound_sources(self):
+        archive = "grammar.ja.source.takoboto.1538"
+        guide = "grammar.ja.nakerebanaranai.obligation"
+        ledger = json.loads((ROOT / "references/guide-levels.json").read_bytes())["lessons"][guide]
+        links = [{"url": x["sourceURL"]} for x in ledger["citations"]]
+        registry = json.loads((ROOT / "references/registry.json").read_bytes())
+        binding = next(b for b in registry["bindings"] if b["ruleID"] == archive)
+        rows = [
+            ("ja", "〜たい", 1, dict(ruleID=archive, ruleVersion=binding["ruleVersion"],
+                               referenceBindings=[binding])),
+            ("ja", "なければならない", 1, dict(ruleID=guide, ruleVersion=ledger["ruleVersion"],
+                                     info={"en": {"Guides": links}})),
+            ("ja", "乙", 1, dict(ruleID="other", ruleVersion=1,
+                                info={"en": {"Guides": [{"url": "https://example.org/jlptn3-grammar-other/"}]}})),
+        ]
+        imported = {"schemaVersion": 1, "sources": {"misc": {}},
+                    "entries": {"misc:1": {"sourceJLPTLevel": 2, "level": 2}},
+                    "lessons": {"other": {"ruleVersion": 1, "references": ["misc:1"]}}}
+        for bundle in (None, imported):
+            with self.subTest(enriched=bool(bundle)), closing(sqlite3.connect(":memory:")) as db:
+                populate_companion_tables(db, rows=rows, lesson_sources=bundle,
+                                          editorial={"entries": {"other": {"ruleVersion": 1, "jlptLevel": 1}}})
+                evidence = db.execute("SELECT sourceID, sourceJLPTLevel, credits FROM grammar_jlpt_levels "
+                                      "ORDER BY ruleID DESC, citationIndex").fetchall()
+                self.assertEqual(evidence, [("takoboto", 5, "Parul"), ("nihongokyoshi-net.com", 5, None),
+                                            ("bunpro.jp", 4, None)])
+                self.assertEqual(dict(db.execute("SELECT ruleID, sourceJLPTLevel FROM display_metadata")),
+                                 {archive: 5, guide: 5, "other": None})
+                blob = db.execute("SELECT data FROM companion_blobs WHERE key = 'searchIndex'").fetchone()[0]
+                self.assertEqual(blob[:8], b"MBGFTS01")
+                self.assertEqual(list(zlib.decompress(blob[24:], -15)[20:23]), [5, 5, 0])
+        with self.assertRaisesRegex(ValueError, "Unbound"):
+            jlpt_levels.load_evidence(rows, complete=True)
+        rows[0][3]["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            jlpt_levels.load_evidence(rows)
+        rows[1][3]["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            jlpt_levels.load_evidence(rows[1:])
+        rows[1][3]["ruleVersion"] -= 1
+        links.pop()
+        with self.assertRaisesRegex(ValueError, "guide citation"):
+            jlpt_levels.load_evidence(rows[1:])
+
+    def test_title_level_must_be_explicit_unique_and_unchanged(self):
+        def check(title, expected, candidate=None):
+            raw = f"<title>{title}</title><p>JLPT N4</p>".encode()
+            jlpt_levels.verify_title(raw, dict(sourceJLPTLevel=expected,
+                                               titleSHA256=sha256((candidate or title).encode()).hexdigest()))
+        check("甲 (JLPT N４)", 4, "甲 (JLPT N4)")
+        for title, candidate in [("甲", None), ("甲 N3", None), ("甲 N4", "乙 N4"), ("甲 N4 N4", None)]:
+            with self.assertRaises(ValueError):
+                check(title, 4, candidate)
+        with patch.object(jlpt_levels, "GUIDES_SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
+            jlpt_levels.load_evidence([])
+
+    def test_archive_projection_omits_text_and_requires_credit(self):
+        entry = {"referenceID": "takoboto:42", "credits": "Editor", "meaning": "private", "sourceJLPTLevel": 3}
+        catalog = {"source": {"release": {"assets": {"grammar.sqlite": "a" * 64}}}, "entries": [entry]}
+        self.assertEqual(level_snapshot(catalog)["levels"],
+                         {"takoboto:42": {"sourceJLPTLevel": 3, "credits": "Editor"}})
+        for field, value in [("credits", " "), ("sourceJLPTLevel", True), ("sourceJLPTLevel", 6)]:
+            with self.assertRaises(ValueError):
+                level_snapshot(dict(catalog, entries=[dict(entry, **{field: value})]))
+
+    def test_jisho_word_badge_must_agree_with_the_exact_jmdict_id(self):
+        page = (b'<title>Word</title><div class="concept_light clearfix">'
+                b'<span class="concept_light-tag label">JLPT N3</span>'
+                b'<a href="https://www.edrdg.org/jmwsgi/edform.py?svc=jmdict&amp;sid=&amp;q=123&amp;a=2">Edit</a></div>')
+        citation = dict(jmdictId=123, titleSHA256=sha256(b"Word").hexdigest(), sourceJLPTLevel=3)
+        jlpt_levels.verify_title(page, citation)
+        for bad in (page + page, page.replace(b"123", b"234"), page.replace(b"N3", b"N4")):
+            with self.assertRaises(ValueError):
+                jlpt_levels.verify_title(bad, citation)

@@ -10,6 +10,7 @@ import re
 import sys
 from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 
+import jlpt_levels
 import jgram_glosses
 import wiktionary_relationships
 from audit_guide_fragments import PDF_PAGE
@@ -683,6 +684,14 @@ def audit_citations(
     link_errors, link_summary = _audit_external_links(root, rows, trusted_hosts, registry)
     example_errors, example_summary = _audit_examples(root, rows, trusted_hosts)
     ledger_errors, ledger_summary = _audit_claim_ledgers(root, registry)
+    if root == ROOT or (root / "references/jgram-levels.json").exists():
+        try:
+            levels = jlpt_levels.load_evidence(rows, registry=registry, root=root, complete=True)
+            ledger_summary["verifiedLedgers"].extend(["jgram-levels.json", "guide-levels.json"])
+            ledger_summary["classifiedLessons"] = len(levels)
+            ledger_summary["levelCitations"] = sum(map(len, levels.values()))
+        except (ValueError, OSError) as error:
+            ledger_errors.append(f"JLPT levels: {error}")
     meaning_errors = validate_meaning_evidence(root=root, manifest_path=root / "docs/meaning-evidence.json")
 
     unmapped_jmdict = [

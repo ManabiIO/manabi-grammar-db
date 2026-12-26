@@ -188,6 +188,23 @@ def build_source_catalog(path, root=ROOT):
     return {"schemaVersion": 1, "source": header, "entries": list(entries.values()), "relatedEntries": relationships}
 
 
+def level_snapshot(catalog):
+    """Project the publisher's classifications and contributor credits without any lesson text."""
+    source = catalog["source"]
+    levels = {}
+    for item in catalog["entries"]:
+        level = item["sourceJLPTLevel"]
+        if level is None:
+            continue
+        key = item["referenceID"]
+        if (type(level) is not int or not 1 <= level <= 5 or key in levels
+                or not isinstance(item["credits"], str) or not item["credits"].strip()):
+            raise ValueError(f"Invalid Takoboto level or credit for {key}")
+        levels[key] = {"sourceJLPTLevel": level, "credits": item["credits"]}
+    return {"schemaVersion": 1, "archiveSHA256": source["release"]["assets"]["grammar.sqlite"],
+            "source": source, "levels": levels}
+
+
 def write_catalog(path, catalog):
     path = path.absolute()
     parent = path.parent.resolve()
@@ -208,9 +225,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="local copy of the pinned grammar.sqlite")
     parser.add_argument("--output", type=Path, required=True, help="new UTF-8 JSON output path")
+    parser.add_argument("--levels-only", action="store_true",
+                        help="extract the public level and contributor snapshot without explanations")
     args = parser.parse_args()
     try:
-        write_catalog(args.output, build_source_catalog(args.archive))
+        catalog = build_source_catalog(args.archive)
+        write_catalog(args.output, level_snapshot(catalog) if args.levels_only else catalog)
     except (OSError, ValueError, sqlite3.Error) as error:
         parser.error(str(error))
 

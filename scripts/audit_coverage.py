@@ -8,6 +8,7 @@ import re
 import unicodedata
 from urllib.parse import unquote, urldefrag, urlsplit
 
+import jlpt_levels
 import source_examples
 from content import LANG_DIR_RE, ROOT, effective_jmdict_mappings, load_registry, load_yaml, public_catalog
 
@@ -235,7 +236,7 @@ def with_source_examples(rows, bundle, registry_sha256):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "humanOriginals",
-                                               "outgoingTargets", "linkedExamples", "exampleAccess"],
+                                               "outgoingTargets", "linkedExamples", "exampleAccess", "jlptLevel"],
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
@@ -250,6 +251,14 @@ def main():
         except (OSError, ValueError) as error:
             parser.error(str(error))
     summary, points = coverage(rows, relationships)
+    levels = jlpt_levels.load_evidence(rows, complete=True)
+    summary["coveredPoints"]["jlptLevel"] = len(levels)
+    summary["levelCitations"] = sum(map(len, levels.values()))
+    summary["differentLevelRatings"] = sorted(k for k, records in levels.items()
+                                              if len({r["sourceJLPTLevel"] for r in records}) > 1)
+    for point in points:
+        ratings = levels.get(point["ruleID"], [])
+        point["jlptLevel"] = ratings[0]["sourceJLPTLevel"] if ratings else None
     if args.lesson_sources:
         summary["publisherExamplePlacements"] = sum(
             "sentenceDB" not in item["provenance"] for *_, row in rows for item in row.get("exampleSentences", ())
