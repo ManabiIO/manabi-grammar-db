@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "source_id": "wikipedia-ja",
+  "snapshot_id": "568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0",
+  "page_ids": [
+    "386951",
+    "577402",
+    "2829720",
+    "3803094"
+  ],
+  "examples": {
+    "386951": {
+      "revision_id": "105345843",
+      "sentences": [
+        [
+          38,
+          "c40efca53de39fdde37f95e0d2670c0bade187bb56e62ed37daaeb24b94f1e56"
+        ]
+      ]
+    },
+    "577402": {
+      "revision_id": "104794765",
+      "sentences": [
+        [
+          34,
+          "9b9c363223c6f2d72a3ff3bac217bfe354be19cd0b5b97ba87fa91ffd60ca395"
+        ]
+      ]
+    },
+    "2829720": {
+      "revision_id": "110314852",
+      "sentences": [
+        [
+          342,
+          "169a913933ab4e29e241ac5be8e9e93f827ac16d0e04d8b9f4549a4e3bcbab5d"
+        ]
+      ]
+    },
+    "3803094": {
+      "revision_id": "108643241",
+      "sentences": [
+        [
+          26,
+          "5b3d6b7e2e8e2eaed48e8140dd0876ce62bfc491a9414cd019ec8efe88eb88e9"
+        ]
+      ]
+    }
+  }
+}

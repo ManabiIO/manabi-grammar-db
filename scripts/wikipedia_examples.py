@@ -1,13 +1,14 @@
 """Select credited prose from Manabi Sentence DB with an earlier, verbatim revision."""
 from collections import defaultdict
 from datetime import datetime
+from pathlib import Path
 import hashlib
 import io
 import json
 import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from local_translation import source_only
 from sentence_shards import verified_bytes
@@ -16,16 +17,11 @@ PROVIDER = "Japanese Wikipedia"
 SNAPSHOT = "568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0"
 FURTHER = "corpus-wikipedia-further-2026-11-04"
 EXPANDED = "corpus-wikipedia-expanded-2026-11-04"
-# Local Sentence DB research builds have no public release tag. Pin the
-# normalized archive index and keep the upstream build identity in each row.
-SCALE = "build_199b7f4c4ca2fc4d6f9ff37cca4ec741"
-MORE = "build_1de6decc951a63c7d41de25290870f29"
-TEN = "build_e8686e4ae8c43e79cee044d24134bf18"
-BUILDS = {
-    TEN: ("wiki-ten-20261212-39VujE", "8168f89ad32654ca64a80a05844eef96c88ff43af6b9885cdcbb60b566e43a27"),
-    SCALE: ("wiki-scale-20261212-lQL7PT", "00b4a2b07f712887b5cfa22fc4b038981da247bedeba6eaa4ec86bc27de365a9"),
-    MORE: ("wiki-more-20261212-xECkEe", "d8e083f3030dd02f3604bfc14b83c19f8e9d3980703b305e6186e022c051ed64"),
-}
+# A reproducible four-occurrence subset of the same dump, without a public release tag.
+EXACT = "build_00a0675d0928acf77d6dd2eb31d5de78"
+EXACT_ZIP = "corpus-0000.normalized.zip"
+SELECTION = Path(__file__).resolve().parents[1] / "references/wikipedia-selection.json"
+CONTENT_SHA256 = "aa749778681c059979bd354a5fc698c483843418643ae01e923d64f6d718df9f"
 INDEXES = {
     EXPANDED: "8f3be7926ed04966e0ebc66490d0512ed4805b7dbd552fe8ce6b5bb515b6b9da",
     FURTHER: "9cf9f8d5bf8741341db5f24516eb0a55a6c5a5a38f463470766f48cd880307b7",
@@ -37,8 +33,8 @@ NOTICE = ("Manabi Sentence DB extracted prose, excluded quotations, segmented se
           "normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.")
 # Each occurrence in the pinned release was also found verbatim in this earlier revision.
 REVIEWED = {
-    "sent_e4afb80f448a7e9045e72bed035d5b82": (TEN, "82672679"),
-    "sent_c839b53676a96334127f84913d81ceb2": (TEN, "86515054"),
+    "sent_e4afb80f448a7e9045e72bed035d5b82": (EXACT, "82672679"),
+    "sent_c839b53676a96334127f84913d81ceb2": (EXACT, "86515054"),
     "sent_f6b6b150d95065580c0ebaddc7a6db88": (FURTHER, "85601350"),
     "sent_c8d0f01959ad1d31eec20d67dc8bf996": (FURTHER, "86840409"),
     "sent_13200401fb99d0a29ddcfcd10bcb96e6": (FURTHER, "82422931"),
@@ -58,8 +54,8 @@ REVIEWED = {
     "sent_e1ace3af60481d3df3cfc2fd9d8ff6ce": (EXPANDED, "87002604"),
     "sent_9ec933a5c8299550abd07ef58947d561": (EXPANDED, "83738178"),
     "sent_2a061b4d5a92b4d9e3bffd6de106c18c": (FURTHER, "85781532"),
-    "sent_8cefd254a9e6f6850d218844f1f45196": (MORE, "86582120"),
-    "sent_664fc4ec72f1e0cc835f98c7d4eba861": (SCALE, "84766609"),
+    "sent_8cefd254a9e6f6850d218844f1f45196": (EXACT, "86582120"),
+    "sent_664fc4ec72f1e0cc835f98c7d4eba861": (EXACT, "84766609"),
     "sent_7e131d7b7fd6c3126fef1d8ff74c973c": (EXPANDED, "86978729"),
 }
 
@@ -68,7 +64,9 @@ def example(archive, occurrence, page, title, revision, text):
     if occurrence not in REVIEWED or not text.strip() or not title.strip():
         raise ValueError("Expected a reviewed Wikipedia occurrence, title and sentence")
     tag, earlier = REVIEWED[occurrence]
-    origin = {"buildID": tag} if tag in BUILDS else {"release": tag}
+    if tag == EXACT and archive != EXACT_ZIP:
+        raise ValueError("Unexpected Wikipedia subset archive")
+    origin = {"buildID": tag} if tag == EXACT else {"release": tag}
     url = BASE + "index.php?oldid=" + revision
     return {
         "sentence": text, "sourceUrl": url,
@@ -131,21 +129,69 @@ def admitted(name, work, occurrence, sentence):
     return item
 
 
+def selection_digest(index, archive, selection):
+    """Pin the complete export, excluding only build time and ZIP transport metadata."""
+    names = archive.namelist()
+    if len(names) != len(set(names)) or sum(i.file_size for i in archive.infolist()) > LIMIT:
+        raise ValueError("Duplicate or oversized Wikipedia subset members")
+    if "catalog.json" not in names:
+        raise ValueError("Missing Wikipedia subset catalog")
+    catalog = json.loads(archive.read("catalog.json"))
+    if (not isinstance(catalog, dict) or catalog.get("build_id") != EXACT
+            or not isinstance(catalog.get("options"), dict)
+            or catalog["options"].get("document_selection") != selection
+            or not re.fullmatch(r"[0-9-]+T[0-9:.]+\+00:00", str(catalog.get("built_at")))):
+        raise ValueError("Mismatched Wikipedia selection, build or timestamp")
+    datetime.fromisoformat(catalog.pop("built_at"))
+    hashes = {name: hashlib.sha256(archive.read(name)).hexdigest()
+              for name in names if name != "catalog.json"}
+    asset, = index["archives"]
+    stable = {**index, "archives": [{k: v for k, v in asset.items() if k not in ("sha256", "bytes")}]}
+    content = json.dumps([stable, catalog, hashes], sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(content.encode()).hexdigest()
+
+
+def exact_archive(directory):
+    # The index binds the actual ZIP. The independent content pin below makes
+    # changing data and regenerating the index insufficient to pass admission.
+    index_path = directory / "normalized-buckets.json"
+    if index_path.is_symlink() or not index_path.is_file() or index_path.stat().st_size > LIMIT:
+        raise ValueError("Missing or oversized Wikipedia subset index")
+    index = json.loads(index_path.read_bytes())
+    if (not isinstance(index, dict) or index.get("build_id") != EXACT
+            or index.get("kind") != "normalized-corpus-buckets"
+            or index.get("complete") is not True or index.get("schema_version") != 1
+            or not isinstance(index.get("archives"), list) or len(index["archives"]) != 1):
+        raise ValueError("Unexpected Wikipedia subset build")
+    asset, = index["archives"]
+    path = directory / EXACT_ZIP
+    if (not isinstance(asset, dict) or not isinstance(asset.get("sha256"), str)
+            or asset.get("name") != EXACT_ZIP or path.is_symlink() or not path.is_file()
+            or type(asset.get("bytes")) is not int or asset["bytes"] > LIMIT
+            or path.stat().st_size != asset["bytes"]):
+        raise ValueError("Unexpected Wikipedia subset archive")
+    payload = verified_bytes(directory, EXACT_ZIP, asset["sha256"])
+    try:
+        with ZipFile(io.BytesIO(payload)) as archive:
+            selection = json.loads(SELECTION.read_bytes())
+            if selection_digest(index, archive, selection) != CONTENT_SHA256:
+                raise ValueError("Wikipedia subset content SHA-256 mismatch")
+    except BadZipFile as error:
+        raise ValueError("Invalid Wikipedia subset ZIP") from error
+    return payload
+
+
 def select(release, tag, keys):
     release = release.resolve(strict=True)
-    if tag in BUILDS:
-        index = json.loads(verified_bytes(release, "normalized-buckets.json", BUILDS[tag][1]))
-        if (index.get("build_id") != tag or index.get("kind") != "normalized-corpus-buckets"
-                or index.get("complete") is not True or index.get("schema_version") != 1):
-            raise ValueError("Unexpected Wikipedia research build")
-        files = index["archives"]
+    if tag == EXACT:
+        assets = {EXACT_ZIP: None}
     elif tag in INDEXES:
         files = json.loads(verified_bytes(release, "additions.json", INDEXES[tag]))["assets"]
+        assets = {a["name"]: a["sha256"] for a in files}
+        if len(assets) != len(files):
+            raise ValueError("Duplicate Wikipedia archive name")
     else:
         raise ValueError("Unknown Wikipedia release")
-    assets = {a["name"]: a["sha256"] for a in files}
-    if len(assets) != len(files):
-        raise ValueError("Duplicate Wikipedia archive name")
     grouped = defaultdict(set)
     for name, occurrence in keys:
         if name not in assets or occurrence not in REVIEWED or REVIEWED[occurrence][0] != tag:
@@ -153,7 +199,8 @@ def select(release, tag, keys):
         grouped[name].add(occurrence)
     selected = {}
     for name, ids in grouped.items():
-        with ZipFile(io.BytesIO(verified_bytes(release, name, assets[name]))) as archive:
+        payload = exact_archive(release) if tag == EXACT else verified_bytes(release, name, assets[name])
+        with ZipFile(io.BytesIO(payload)) as archive:
             occurrences = records(archive, "occurrences", ids)
             works = records(archive, "works", {o["work_id"] for o in occurrences.values()})
             sentences = records(archive, "sentences", {o["sentence_id"] for o in occurrences.values()})

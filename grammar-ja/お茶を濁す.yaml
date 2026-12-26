@@ -26,8 +26,8 @@ exampleSentences:
     modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
     sentenceDB:
       snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
-      buildID: build_1de6decc951a63c7d41de25290870f29
-      archive: corpus-0010.normalized.zip
+      buildID: build_00a0675d0928acf77d6dd2eb31d5de78
+      archive: corpus-0000.normalized.zip
       occurrenceID: sent_8cefd254a9e6f6850d218844f1f45196
   translationOrigin: ai
   translations:
@@ -55,8 +55,8 @@ exampleSentences:
     modifications: Manabi Sentence DB extracted prose, excluded quotations, segmented sentences, normalized NFC and trimmed outer whitespace. Manabi selected the Japanese sentence.
     sentenceDB:
       snapshotID: 568d86489a4548dd848d6e703bb14e3948d612d79e6b5bbaf65512a1c7f721c0
-      buildID: build_199b7f4c4ca2fc4d6f9ff37cca4ec741
-      archive: corpus-0017.normalized.zip
+      buildID: build_00a0675d0928acf77d6dd2eb31d5de78
+      archive: corpus-0000.normalized.zip
       occurrenceID: sent_664fc4ec72f1e0cc835f98c7d4eba861
   translationOrigin: ai
   translations:

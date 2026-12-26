@@ -8,7 +8,7 @@ import wikipedia_examples as wiki
 
 class RevisionAuditTests(unittest.TestCase):
     def setUp(self):
-        oid = next(k for k, (tag, _) in wiki.REVIEWED.items() if tag == wiki.TEN)
+        oid = next(k for k, (tag, _) in wiki.REVIEWED.items() if tag == wiki.EXACT)
         self.earlier = wiki.REVIEWED[oid][1]
         self.item = wiki.example("corpus-0000.normalized.zip", oid, "12", "A", "123", "甲。")
         self.rows = [("ja", "A", 1, {"ruleID": "a", "exampleSentences": [self.item]})]

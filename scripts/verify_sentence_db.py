@@ -238,7 +238,7 @@ def main():
     parser.add_argument("--chat-build", type=Path, help="Sentence DB build with human RealPersonaChat dialogues")
     parser.add_argument("--wikipedia-release", type=Path, help="Sentence DB Further Wikipedia prose release")
     parser.add_argument("--wikipedia-expanded-release", type=Path, help="Sentence DB Japanese Wikipedia expansion")
-    parser.add_argument("--wikipedia-research", type=Path, help="Sentence DB data/research directory")
+    parser.add_argument("--wikipedia-research", type=Path, help="parent of wiki-exact/archives")
     parser.add_argument("--check-wikipedia-history", action="store_true",
                         help="also check verbatim Japanese against the earlier revisions online")
     output = parser.add_mutually_exclusive_group()
@@ -267,7 +267,7 @@ def main():
         releases = args.build.resolve().parent.parent / "releases"
         research = args.wikipedia_research or releases.parent / "research"
         wiki_count = wikipedia.verify(rows, {
-            **{key: research / name / "archives" for key, (name, _) in wikipedia.BUILDS.items()},
+            wikipedia.EXACT: research / "wiki-exact/archives",
             wikipedia.FURTHER: args.wikipedia_release or releases / "wikipedia-further-20261104",
             wikipedia.EXPANDED: args.wikipedia_expanded_release or releases / "wikipedia-expanded-20261104",
         }, online=args.check_wikipedia_history)

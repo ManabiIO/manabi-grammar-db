@@ -93,22 +93,59 @@ class WikipediaTests(unittest.TestCase):
         with patch.dict(self.item["provenance"]["sentenceDB"], release=wiki.EXPANDED), self.assertRaises(ValueError):
             validate_example_provenance(self.data, "ja", "fixture")
 
-    def test_research_indexes_cannot_be_relabelled_or_mixed_with_releases(self):
+    def test_exact_build_pins_all_members_but_allows_a_new_export_time(self):
+        from hashlib import sha256
         from pathlib import Path
-        index = {"build_id": wiki.MORE, "kind": "normalized-corpus-buckets", "schema_version": 1,
-                 "complete": True, "archives": [{"name": self.archive, "sha256": "abc"}]}
-        for changes in ({"build_id": wiki.SCALE}, {"complete": False}, {"schema_version": 2},
-                        {"kind": "release"}, {"archives": index["archives"] * 2}):
-            with self.subTest(changes=changes), patch.object(
-                wiki, "verified_bytes", return_value=json.dumps({**index, **changes}).encode()
-            ) as read, self.assertRaisesRegex(ValueError, "research build|Duplicate"):
-                wiki.select(Path.cwd(), wiki.MORE, [])
-            read.assert_called_once_with(Path.cwd(), "normalized-buckets.json", wiki.BUILDS[wiki.MORE][1])
+        from tempfile import TemporaryDirectory
+        directory = Path(self.enterContext(TemporaryDirectory())).resolve()
+        selection = json.loads(wiki.SELECTION.read_bytes())
+        catalog = {"build_id": wiki.EXACT, "options": {"document_selection": selection},
+                   "built_at": "2026-12-01T14:00:00+00:00"}
+        asset = {"name": wiki.EXACT_ZIP}
+        index = {"build_id": wiki.EXACT, "kind": "normalized-corpus-buckets", "schema_version": 1,
+                 "complete": True, "archives": [asset]}
 
-        oid = next(key for key, pin in wiki.REVIEWED.items() if pin[0] == wiki.MORE)
+        def export(**updates):
+            buf = io.BytesIO()
+            with ZipFile(buf, "w") as archive:
+                archive.writestr("catalog.json", json.dumps(catalog))
+                archive.writestr("sentences.jsonl", updates.get("text", b"{}"))
+                archive.writestr("licenses.json", updates.get("license", b"{}"))
+            payload = buf.getvalue()
+            asset.update(bytes=len(payload), sha256=sha256(payload).hexdigest())
+            (directory / wiki.EXACT_ZIP).write_bytes(payload)
+            (directory / "normalized-buckets.json").write_text(json.dumps(index))
+            return payload
+
+        first = export()
+        with ZipFile(io.BytesIO(first)) as archive:
+            pin = wiki.selection_digest(index, archive, selection)
+        self.enterContext(patch.object(wiki, "CONTENT_SHA256", pin))
+        self.assertEqual(wiki.exact_archive(directory), first)
+        catalog["built_at"] = "2026-12-02T09:12:34.123456+00:00"
+        second = export()
+        self.assertNotEqual(first, second)
+        self.assertEqual(wiki.exact_archive(directory), second)
+        (directory / wiki.EXACT_ZIP).write_bytes(first)
+        with self.assertRaises(ValueError):
+            wiki.exact_archive(directory)
+        for changes in (dict(text=b"changed"), dict(license=b"changed")):
+            export(**changes)
+            with self.assertRaisesRegex(ValueError, "content SHA-256"):
+                wiki.exact_archive(directory)
+        for target, changes in ((index, {"complete": False}), (index, {"build_id": "another"}),
+                                (index, {"archives": [asset, asset]}), (asset, {"name": "other.zip"}),
+                                (catalog, {"options": {}}), (catalog, {"built_at": "invalid"}),
+                                (catalog, {"git_revision": "another"})):
+            with patch.dict(target, changes), self.assertRaises(ValueError):
+                export()
+                wiki.exact_archive(directory)
+
+    def test_subset_locator_is_exclusive_and_pinned(self):
+        oid = next(key for key, pin in wiki.REVIEWED.items() if pin[0] == wiki.EXACT)
         item = wiki.example(self.archive, oid, "12", "A B", "123", "C")
         loc = item["provenance"]["sentenceDB"]
-        self.assertEqual(loc["buildID"], wiki.MORE)
+        self.assertEqual(loc["buildID"], wiki.EXACT)
         self.assertNotIn("release", loc)
         schema = YAML_SCHEMA["$defs"]["wikipediaProvenance"]["properties"]["sentenceDB"]
         validate(loc, schema, "fixture")
@@ -116,8 +153,9 @@ class WikipediaTests(unittest.TestCase):
                     {k: v for k, v in loc.items() if k != "buildID"}):
             with self.assertRaises(ValueError):
                 validate(bad, schema, "fixture")
-        with patch.dict(loc, buildID=wiki.SCALE), self.assertRaises(ValueError):
-            wiki.validate(item, "ja", "fixture")
+        for changes in ({"buildID": "another"}, {"archive": "corpus-0007.normalized.zip"}):
+            with patch.dict(loc, changes), self.assertRaises(ValueError):
+                wiki.validate(item, "ja", "fixture")
 
     def test_credits_and_ai_wording_are_separate(self):
         original = copy.deepcopy(self.item)

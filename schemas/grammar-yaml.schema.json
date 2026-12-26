@@ -233,7 +233,7 @@
           "additionalProperties": false,
           "properties": {
             "snapshotID": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-            "buildID": {"enum": ["build_199b7f4c4ca2fc4d6f9ff37cca4ec741", "build_1de6decc951a63c7d41de25290870f29", "build_e8686e4ae8c43e79cee044d24134bf18"]},
+            "buildID": {"const": "build_00a0675d0928acf77d6dd2eb31d5de78"},
             "release": {"enum": ["corpus-wikipedia-further-2026-11-04", "corpus-wikipedia-expanded-2026-11-04"]},
             "archive": {"type": "string", "pattern": "^corpus-[0-9]{4}[.]normalized[.]zip$"},
             "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"}
