@@ -192,6 +192,8 @@ def render_usage(line):
     text = re.sub(r"\{\{(?:m|l)\|ja\|([ぁ-ゖ一-龯]+)\|tr=([a-z]+(?: [a-z]+)*)\}\}", r"\1 (\2)", text)
     text = re.sub(r"\{\{(?:m|l|lang)\|ja\|([ぁ-ゖ一-龯]+)\}\}", r"\1", text)
 
+    text = re.sub(r"'{3}([ぁ-ゖ一-龯]+)'{3}", r"\1", text)
+
     def reading(match):
         term, kana, gloss, romanization, meaning = match.groups()
         term = term.replace("%", "").replace(" ", "").replace(".", "")

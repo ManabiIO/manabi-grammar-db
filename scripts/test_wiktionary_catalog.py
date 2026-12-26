@@ -38,6 +38,13 @@ class WiktionaryCatalogTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 select_usage_notes(body.replace("See {{ja-r|連%体%形|れん%たい%けい}} and [[term]]s.", bad), selector)
 
+    def test_usage_preserves_a_bold_japanese_term_without_its_markup(self):
+        body = "==Japanese==\n===Particle===\n# A\n====Usage notes====\n* A '''{{lang|ja|甲}}''' B."
+        selector = {**self.selector, "usageLines": [5]}
+        self.assertEqual(select_usage_notes(body, selector), [{"line": 5, "text": "A 甲 B."}])
+        with self.assertRaisesRegex(ValueError, "Unsupported"):
+            select_usage_notes(body.replace("甲}}'''", "甲}}''"), selector)
+
     def test_distinct_japanese_lexical_sections(self):
         body = ("=={{L|ja}}==\n==={{noun}}：波===\n#甲\n==={{noun}}：並===\n#乙\n"
                 "==={{etym}}1===\n===={{adverb}}====\n#丙\n==={{adj}}===\n#丁")

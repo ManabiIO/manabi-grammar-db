@@ -8730,7 +8730,7 @@
       "pageID": 44790,
       "pageTitle": "の",
       "revision": 96029087,
-      "reviewedAt": "2026-12-11",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "c58f97061eda13ab6add149ffd8473b2220d3bc12731df8aa328967f1553b24e",
       "selector": {
         "sectionPath": [
@@ -8740,6 +8740,9 @@
         ],
         "definitionPath": [
           3
+        ],
+        "usageLines": [
+          118
         ]
       }
     },
@@ -9234,7 +9237,7 @@
       "pageID": 1037453,
       "pageTitle": "られる",
       "revision": 87238111,
-      "reviewedAt": "2026-12-11",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "94c94ee26047059dfee183e96e87424259cc6d5d1f25febbf8d391cbd36b681a",
       "selector": {
         "sectionPath": [
@@ -9243,6 +9246,9 @@
         ],
         "definitionPath": [
           1
+        ],
+        "usageLines": [
+          43
         ]
       }
     },
@@ -9282,7 +9288,7 @@
       "pageID": 2916340,
       "pageTitle": "たろう",
       "revision": 95985074,
-      "reviewedAt": "2026-12-11",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "3a5c70f6f0e7a535ccd4a82d177bfc9161182f6d6a549b6f1cfb4c88c265d431",
       "selector": {
         "sectionPath": [
@@ -9292,6 +9298,9 @@
         ],
         "definitionPath": [
           1
+        ],
+        "usageLines": [
+          15
         ]
       }
     },
@@ -17240,7 +17249,7 @@
       "pageID": 221081,
       "pageTitle": "まい",
       "revision": 91848239,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "bde4398aeea6553a255a5748e70d8d7d7b097778c0aa3643896aab7560642353",
       "selector": {
         "sectionPath": [
@@ -17250,6 +17259,9 @@
         ],
         "definitionPath": [
           1
+        ],
+        "usageLines": [
+          38
         ]
       }
     },
@@ -20280,7 +20292,7 @@
       "pageID": 7108443,
       "pageTitle": "ては",
       "revision": 95931074,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "2d7a55379d83765250cee32f26c24daf162c148ec080885baad36d90aea37c7f",
       "selector": {
         "sectionPath": [
@@ -20291,7 +20303,8 @@
           1
         ],
         "usageLines": [
-          50
+          50,
+          51
         ]
       }
     },
@@ -23989,7 +24002,7 @@
       "pageID": 3826127,
       "pageTitle": "まじ",
       "revision": 92286234,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "d09ae378c2080a6147b3db80b6cc0bf84d5cfd3eb06f2ee37e529dffd6bafd56",
       "selector": {
         "sectionPath": [
@@ -24000,6 +24013,9 @@
         "definitionPath": [
           1,
           2
+        ],
+        "usageLines": [
+          29
         ]
       }
     },
@@ -24197,7 +24213,7 @@
       "pageID": 479233,
       "pageTitle": "たら",
       "revision": 92275250,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "ca438526cab66d7965dff5aeabf4946bef92834dfc19b20a5af936ac5a5920ef",
       "selector": {
         "sectionPath": [
@@ -24207,6 +24223,9 @@
         ],
         "definitionPath": [
           1
+        ],
+        "usageLines": [
+          19
         ]
       }
     },
@@ -24288,7 +24307,7 @@
       "pageID": 1959435,
       "pageTitle": "ので",
       "revision": 95805428,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-25",
       "wikitextSHA256": "f918baf72cc139c5b0b9c5910e1a1b74a28b68ac0fcf064722f969019aa05d5f",
       "selector": {
         "sectionPath": [
@@ -24297,6 +24316,9 @@
         ],
         "definitionPath": [
           1
+        ],
+        "usageLines": [
+          13
         ]
       }
     },
