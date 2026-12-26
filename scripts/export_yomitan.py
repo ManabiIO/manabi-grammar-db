@@ -15,7 +15,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-from content import ROOT as DBROOT, collect_public_rows
+from content import ROOT as DBROOT, collect_public_rows, web_url
 
 PRIVATE_FIELDS = {
     "pattern",
@@ -139,6 +139,65 @@ def _manabi_page_url(target_language: str, headword: str, variant: int, locale: 
     return f"https://manabi.io/{locale}/grammar/{target_language}/{encoded}/{variant}"
 
 
+def _example_credit(example: dict[str, Any]) -> dict[str, Any] | None:
+    """Keep each source's notices with its own sentence, including in offline dictionaries."""
+    provenance = example.get("provenance") or {}
+    license_info = provenance.get("license") or {}
+    notes = []
+    links = []
+    urls = set()
+
+    def add_link(label, url):
+        if (isinstance(url, str) and url.startswith("https://") and "\\" not in url
+                and web_url(url) and url not in urls):
+            urls.add(url)
+            if links:
+                links.append(" · ")
+            links.append({"tag": "a", "href": url, "content": label})
+
+    article = provenance.get("article") or {}
+    if article.get("primaryTranslatorID"):
+        notes.append(f'{article["title"]} · {article["member"]} · {article["dump"]} · '
+                     f'Article translator {article["primaryTranslatorID"]}')
+    loc = provenance.get("sentenceDB") or {}
+    if loc.get("meetingID"):
+        notes.append(f'{loc["split"]} · {loc["meetingID"]} · Turn {provenance["original"]["sentenceID"]}')
+    for field in ("original", "translation"):
+        citation = provenance.get(field) or {}
+        if not citation:
+            continue
+        language = citation["language"].upper()
+        label = f'{language} {citation["sentenceID"]}'
+        if citation.get("currentOwner"):
+            notes.append(f'{label} · Current owner {citation["currentOwner"]}')
+        if citation.get("attribution"):
+            notes.append(citation["attribution"])
+        add_link("EN / JA transcript" if loc.get("meetingID") else label, citation.get("url"))
+        if citation.get("corpusURL"):
+            add_link(f'{citation["corpus"]} {citation["corpusID"]}', citation["corpusURL"])
+    for field in ("attribution", "modifications"):
+        note = provenance.get(field)
+        if note and not any(note in existing for existing in notes):
+            notes.append(note)
+    if example.get("translationOrigin") == "ai":
+        notes.append("Manabi supplied the AI translation. Source credits apply to Japanese.")
+    add_link("Source", example.get("sourceUrl"))
+    add_link("History", provenance.get("historyURL") or article.get("historyURL"))
+    add_link("Earlier revision", article.get("earlierRevisionURL"))
+    add_link("Translation evidence", example.get("translationEvidence"))
+    add_link(license_info.get("id", "License"), license_info.get("url"))
+    if not notes and not links:
+        return None
+    if not provenance and len(links) == 1:
+        return links[0]
+    title = " · ".join(filter(None, [provenance.get("provider"), license_info.get("id")])) or "Sources"
+    sections = [{"tag": "summary", "content": title}]
+    if links:
+        sections.append({"tag": "div", "content": links})
+    sections.extend({"tag": "div", "content": note} for note in notes)
+    return {"tag": "details", "style": {"fontSize": "85%"}, "content": sections}
+
+
 def _build_structured_card(
     target_language: str,
     headword: str,
@@ -229,6 +288,12 @@ def _build_structured_card(
             line: list[Any] = [{"tag": "div", "content": sentence}]
             if isinstance(en_tr, str) and en_tr.strip():
                 line.append({"tag": "div", "style": {"fontSize": "90%"}, "content": en_tr.strip()})
+            if variant_info := ex.get("illustratedVariant"):
+                for url in variant_info["guideURLs"]:
+                    if web_url(url) and url.startswith("https://"):
+                        line.append({"tag": "a", "href": url, "content": variant_info["form"]})
+            if credit := _example_credit(ex):
+                line.append(credit)
             ex_items.append({"tag": "li", "content": line})
         blocks.append({"tag": "ul", "style": {"marginTop": "0.3em", "paddingLeft": "1.2em"}, "content": ex_items})
 
@@ -371,7 +436,7 @@ def export_yomitan_zip(
 
     attribution_parts = [
         "Manabi Grammar Database (https://github.com/ManabiIO/manabi-grammar-db).",
-        "Example sentences include attributions to Tatoeba (CC BY 2.0 FR), TALPCo (CC BY 4.0), and AMI Meeting Parallel Corpus (CC BY 4.0).",
+        "Expand each example’s source credit for contributor notices, original links, licenses and changes.",
     ]
     for extra in extra_attributions or ():
         if extra and extra not in attribution_parts:

@@ -4,7 +4,9 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from content import ROOT, load_yaml
 from export_yomitan import (
+    _example_credit,
     build_yomitan_entries,
     export_yomitan_zip,
     extract_lookup_terms,
@@ -115,12 +117,46 @@ class ExportYomitanTests(unittest.TestCase):
                 self.assertEqual(idx["sourceLanguage"], "ja")
                 bank = json.loads(zf.read("term_bank_1.json"))
                 self.assertEqual(len(bank), s1["termEntries"])
+                # A single term can appear under aliases. Check individual list items, not the ZIP index.
+                examples = {}
+                for entry in bank:
+                    for block in entry[5][0]["content"]:
+                        if block.get("tag") == "ul":
+                            for li in block["content"]:
+                                line = li["content"]
+                                examples[line[0]["content"]] = line
+                for filename in ("〜かな", "てもいいですか", "たものだ"):
+                    data = load_yaml((ROOT / f"grammar-ja/{filename}.yaml").read_text())
+                    for example in data["exampleSentences"][:3]:
+                        line = examples[example["sentence"]]
+                        self.assertEqual(line[1]["content"], example["translations"]["en"])
+                        self.assertEqual(line[-1]["tag"], "details")
+                        self.assertEqual(line[-1]["content"][0]["tag"], "summary")
+                        prov = example["provenance"]
+                        notes = [node["content"] for node in line[-1]["content"][2:]]
+                        links = {link["href"] for link in line[-1]["content"][1]["content"] if isinstance(link, dict)}
+                        self.assertIn(prov["license"]["url"], links)
+                        if "attribution" in prov:
+                            self.assertIn(prov["attribution"], notes)
+                        for field in ("original", "translation"):
+                            if field in prov:
+                                self.assertIn(prov[field]["url"], links)
+                all_credits = [line[-1] for line in examples.values()]
+                self.assertTrue(any("NICT Kyoto" in c["content"][0]["content"] and
+                                    any("copyright (c) 2010" in n["content"] for n in c["content"][2:])
+                                    for c in all_credits if c.get("tag") == "details"))
                 for entry in bank:
                     self.assertEqual(len(entry), 8)
                     self.assertIsInstance(entry[0], str)
                     self.assertTrue(entry[0])
                     self.assertNotRegex(entry[0], r"[A-Za-z0-9()（）\[\]「」]")
                     self.assertEqual(entry[5][0]["type"], "structured-content")
+
+    def test_legacy_source_and_untrusted_links(self):
+        url = "https://example.org/credit"
+        self.assertEqual(_example_credit({"sourceUrl": url}), {"tag": "a", "href": url, "content": "Source"})
+        for bad in ["javascript:alert(1)", "https://user@example.org", "https://bad path", "https://"]:
+            self.assertIsNone(_example_credit({"sourceUrl": bad}))
 
     def test_enrichment_file_and_privacy_guard(self):
         with tempfile.TemporaryDirectory() as tmp:
