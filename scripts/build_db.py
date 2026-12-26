@@ -251,13 +251,15 @@ def create_database(
         if include_companion:
             examples_view += """
                 UNION ALL
-                SELECT 'publisher', d.targetLanguage, d.headword, d.variant, e.ruleID, e.ruleVersion, 0,
+                SELECT 'publisher', d.targetLanguage, d.headword, d.variant, e.ruleID, e.ruleVersion,
+                       coalesce(json_array_length(g.data, '$.exampleSentences'), 0),
                        json_extract(e.data, '$.sentence'), json_extract(e.data, '$.translations'),
                        json_extract(e.data, '$.translationOrigin'), json_extract(e.data, '$.provenance'),
                        json_extract(e.data, '$.translationEvidence'), json_extract(e.data, '$.sourceUrl'),
                        json_extract(e.data, '$.provenance.provider'), json_extract(e.data, '$.provenance.license.id'),
                        json_extract(e.data, '$.provenance.license.url')
-                FROM lesson_source_examples e JOIN display_metadata d USING (ruleID, ruleVersion)"""
+                FROM lesson_source_examples e JOIN display_metadata d USING (ruleID, ruleVersion)
+                JOIN grammar g USING (targetLanguage, headword, variant)"""
         connection.execute("CREATE VIEW grammar_lesson_examples AS " + examples_view)
         connection.commit()
         connection.execute("VACUUM;")

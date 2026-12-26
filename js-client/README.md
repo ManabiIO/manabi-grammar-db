@@ -34,7 +34,7 @@ With a graph built using `--wiktionary-cache`, filter by `synonym` or `antonym`.
 
 Use `indexSharedLessonSources(bundle, client.all(), registrySHA256)` with a verified export from `scripts/build_lesson_sources.py` and the digest of its reference registry. Call the returned function with a rule ID. Each result contains the credited `source`, the exact `entry` and the other lessons that cite it under `others`. A shared reference can reflect two uses discussed in one passage. Keep it separate from the publisher’s relationship declarations.
 
-Use `lookupLessonExamples(bundle, row, registrySHA256)` after verifying the lesson bundle digest. It returns the row’s corpus examples, or the credited publisher quotation when the portable bundle supplies one for that lesson. Older bundles still return the row’s corpus examples or an empty array. Keep the supplied provenance and translation labels when displaying publisher quotations.
+Use `lookupLessonExamples(bundle, row, registrySHA256)` after verifying the lesson bundle digest. It returns the row’s corpus examples in their original order and appends a credited publisher example when supplied. Portable bundles support the two original publisher examples or the full set of six. Bundles without publisher examples return the corpus examples or an empty array. Keep the supplied provenance and translation labels when displaying publisher examples.
 
 ## Usage
 
@@ -61,7 +61,7 @@ If you already have the SQLite file loaded as a `Uint8Array`, call `ManabiGramma
 - `all(): Array<Row>` – return every grammar row. `Row` includes `targetLanguage`, `headword`, `variant`, and parsed JSON `data`.
 - `get(targetLanguage: string, headword: string, variant = 1): Row | null` – fetch a single row.
 - `getByRuleID(ruleID: string): Row | null` – resolve a grammar match's explanation by stable identity. Uses a bound indexed query; rejects ambiguous IDs in older catalogs. Use the same catalog snapshot as the matcher and verify `data.ruleVersion`.
-- `getLessonExamples(ruleID)` returns full examples and credits in lesson order. It includes a linked publisher example if the SQLite build contains one. Older snapshots without the supplement table return the corpus examples. An unknown lesson returns `[]`.
+- `getLessonExamples(ruleID)` returns full examples and credits in lesson order. A linked publisher example appears after any corpus examples, so corpus example indices stay stable. Older snapshots without the supplement table return the corpus examples. An unknown lesson returns `[]`.
 - `getLessonExamples(ruleID, { humanEnglishOnly: true })` keeps documented human translations, human-reviewed translations and original English transcripts. It excludes AI translations, unknown methods and missing evidence. Use the same option as the fourth argument to `lookupLessonExamples` for a portable bundle. The filtered records retain their provenance and any `illustratedVariant` annotation.
 - `getExampleVariants(ruleID: string): Array<GrammarExampleVariantRow>` returns documented variant-form examples (`exampleIndex`, `form`, `guideURLs`) via the `grammar_example_variants` view. The indexes refer to the unfiltered list.
 - `getGuides(ruleID: string, contentLocale?: string): Array<GrammarGuideRow>` – return ordered external guide links for a rule (optionally filtered to one companion locale) via the `grammar_guides` view, preserving `guideIndex`, fragments, and boolean `recommended`.

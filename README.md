@@ -87,14 +87,21 @@ Build the index once per verified bundle and complete set of rows. Each result k
 
 ### Supplemental examples
 
-The command above includes `--example-cache` to select two credited examples for the lessons without a Sentence DB match. This brings example access in the combined build to 660 lessons with 1,145 placements. The 1,143 corpus placements stay in the base rows. The supplemental texts are extracted at build time and kept in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
+The command above includes `--example-cache` to extract six credited examples at build time. Two fill lessons without a Sentence DB match. Four show the headword where the corpus illustrates a variant. The combined build covers 660 lessons with 1,149 placements. The 1,143 corpus placements stay in the base rows. The supplemental texts live in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
 
 - **〜まじき** uses the utterance in 紫式部『源氏物語』「夕顔」, 國文大觀, printed p. 78, [scan leaf 81](https://commons.wikimedia.org/wiki/File:Kokubun_taikan_01.pdf#page=81). The Japanese text reproduces the public-domain print edition. The selector checks the [Wikisource transcription](https://ja.wikisource.org/w/index.php?oldid=152341) against its pinned revision and the quotation against a scan-reviewed text hash. Display the edition and transcription credits. The public domain mark covers the printed text. Keep `translationOrigin: ai` and the visible English prefix `AI translation: ` with Manabi’s translation.
-- **と伝えていただけませんか** uses [JGram example 6159](https://takoboto.jp/bunpo/1598/#editable_Phrase_6159) from the pinned Takoboto archive. Retain julz’s credit, attribution link, source URL, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) terms and modification notice. The archive supplies the English wording. Its translation method is unspecified, so `translationOrigin` is `source-unknown`.
+- **と伝えていただけませんか** uses [JGram example 6159 by julz](https://takoboto.jp/bunpo/1598/#editable_Phrase_6159) from the pinned Takoboto archive. The same archive supplies the four examples below. Retain each contributor’s credit, attribution link, source URL, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) terms and modification notice. The archive supplies the English wording. Its translation method is unspecified, so `translationOrigin` is `source-unknown`.
 
-After checking the bundle digest, call `lookupLessonExamples(bundle, row, registrySHA256)` to retrieve the lesson’s examples with provenance. The private SQLite import stores the two complete records in `lesson_source_examples`. Query `grammar_lesson_examples` for both sources, distinguished by `sourceKind` (`sentence-db` or `publisher`). `grammar_examples` and the Sentence DB selection lock continue to cover corpus records only. Without the supplemental build, retain the example links as fallbacks.
+| Headword | Corpus variant | JGram example and contributors |
+|---|---|---|
+| 今ごろになって ~も | 今頃〜ても | [3003 · dc, bamboo4](https://takoboto.jp/bunpo/1167/#editable_Phrase_3003) |
+| いかんによらず | いかんにかかわらず | [5472 · ogtob](https://takoboto.jp/bunpo/1226/#editable_Phrase_5472) |
+| ようではないか | ようじゃないか | [897 · Amatuka](https://takoboto.jp/bunpo/1267/#editable_Phrase_897) |
+| と言ったらない | ったらありゃしない | [8734 · masakitenchi](https://takoboto.jp/bunpo/1792/#editable_Phrase_8734) |
 
-Run `python scripts/audit_coverage.py --lesson-sources /path/to/lesson-sources.json --missing examples` to check combined coverage. The audit verifies each supplemental digest, binding and example guide before including the two placements. Omit `--lesson-sources` to measure Sentence DB coverage alone.
+After checking the bundle digest, call `lookupLessonExamples(bundle, row, registrySHA256)` to retrieve the lesson’s examples with provenance. The private SQLite import stores the complete records in `lesson_source_examples`. Query `grammar_lesson_examples` ordered by `ruleID, exampleIndex` for both sources, distinguished by `sourceKind` (`sentence-db` or `publisher`). Publisher examples follow corpus examples so existing variant indexes stay stable. The combined SQLite preview shows the headword example. `grammar_examples` and the Sentence DB selection lock continue to cover corpus records only. Without the supplemental build, retain the example links as fallbacks.
+
+Run `python scripts/audit_coverage.py --lesson-sources /path/to/lesson-sources.json --missing examples` to check combined coverage. The audit verifies each supplemental digest, binding and guide. It accepts the original two-example bundle or the complete six-example set. Omit `--lesson-sources` to measure Sentence DB coverage alone.
 
 ### JGram via Takoboto
 

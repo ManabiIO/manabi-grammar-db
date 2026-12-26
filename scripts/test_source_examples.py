@@ -1,11 +1,14 @@
 from contextlib import closing
 from copy import deepcopy
 import json
+from pathlib import Path
 import sqlite3
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from audit_coverage import with_source_examples
+import build_db
 from build_companion_db import populate_companion_tables
 from content import ROOT, load_yaml, parse_markdown_sections
 import source_examples as source
@@ -15,7 +18,7 @@ class SupplementalExamplesTests(unittest.TestCase):
     def setUp(self):
         self.rows = []
         self.items = {}
-        pins = {}
+        self.pins = json.loads(source.REVIEW.read_bytes())
         for key, headword in ((source.GENJI, "〜まじき"), (source.JGRAM, "と伝えていただけませんか")):
             # These real lesson IDs also bind publisher ratings during the SQLite import.
             lesson = ROOT / "grammar-ja" / f"{headword}.yaml"
@@ -29,10 +32,64 @@ class SupplementalExamplesTests(unittest.TestCase):
             if key == source.GENJI:
                 item = source.genji_translation(item)
             self.items[key] = {"example": item, "ruleVersion": version}
-            pins[key] = {"sha256": source.example_digest(item), "ruleVersion": version}
+            self.pins[key] = {"sha256": source.example_digest(item), "ruleVersion": version}
             self.rows.append(("ja", headword, 1, {**row, "info": {"en": sections}}))
         review = self.enterContext(patch.object(source, "REVIEW"))
-        review.read_bytes.return_value = json.dumps(pins).encode()
+        review.read_bytes.side_effect = lambda: json.dumps(self.pins).encode()
+
+    def add_variant_lessons(self):
+        for head in ("今ごろになって ~も", "いかんによらず", "ようではないか", "と言ったらない"):
+            lesson = ROOT / "grammar-ja" / f"{head}.yaml"
+            row = load_yaml(lesson.read_text(encoding="utf-8"), lesson)
+            key = row["ruleID"]
+            entry = int(key.rsplit(".", 1)[1])
+            example_id = source.JGRAM_PAIRS[entry][0]
+            path = lesson.with_suffix(".en.md")
+            row["info"] = {"en": parse_markdown_sections(path.read_text(encoding="utf-8"), head, path)}
+            item = {"sentence": key, "sourceUrl": f"https://takoboto.jp/bunpo/{entry}/#editable_Phrase_{example_id}",
+                    "translations": {"en": key}, "translationOrigin": "source-unknown"}
+            self.pins[key]["sha256"] = source.example_digest(item)
+            self.items[key] = {"ruleVersion": row["ruleVersion"], "example": item}
+            self.rows.append(("ja", head, 1, row))
+
+    def test_expansion_is_complete_and_requires_documented_variants(self):
+        original = deepcopy(self.items)
+        self.add_variant_lessons()
+        source.validate(self.rows, original)
+        source.validate(self.rows, self.items)
+        row = self.rows[-1][-1]
+        key = row["ruleID"]
+        partial = {k: v for k, v in self.items.items() if k != key}
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            source.validate(self.rows, partial)
+        with patch.dict(row, exampleSentences=[{"sentence": key}]), self.assertRaisesRegex(ValueError, "variant"):
+            source.validate(self.rows, self.items)
+        with patch.dict(row["info"]["en"], Guides=[]), self.assertRaisesRegex(ValueError, "guide"):
+            source.validate(self.rows, self.items)
+        with patch.dict(self.items[key]["example"], sentence="changed"), self.assertRaisesRegex(ValueError, "changed"):
+            source.validate(self.rows, self.items)
+
+    def test_variant_indices_survive_supplements_and_previews_use_headword(self):
+        self.add_variant_lessons()
+        bundle = {"schemaVersion": 1, "registrySHA256": "a" * 64, "sourceExamples": self.items}
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        out = Path(directory).resolve()
+        db_path = out / "test.sqlite"
+        with patch.multiple(build_db, OUTDIR=out, DBFILE=db_path):
+            build_db.create_database(self.rows, [], companion_kwargs={
+                "lesson_sources": bundle, "registry_sha256": bundle["registrySHA256"]})
+        with closing(sqlite3.connect(db_path)) as db:
+            for *_, row in self.rows[2:]:
+                key = row["ruleID"]
+                records = db.execute(
+                    "SELECT sourceKind, exampleIndex, sentence FROM grammar_lesson_examples "
+                    "WHERE ruleID=? ORDER BY exampleIndex", (key,)).fetchall()
+                self.assertEqual(records, [("sentence-db", 0, row["exampleSentences"][0]["sentence"]),
+                                           ("publisher", 1, key)])
+                self.assertEqual(db.execute("SELECT exampleIndex FROM grammar_example_variants WHERE ruleID=?",
+                                            (key,)).fetchall(), [(0,)])
+                self.assertEqual(db.execute("SELECT exampleSentencePreview FROM display_metadata WHERE ruleID=?",
+                                            (key,)).fetchone(), (key,))
 
     def test_only_reviewed_words_credits_and_placements_pass(self):
         source.validate(self.rows, self.items)
@@ -56,6 +113,7 @@ class SupplementalExamplesTests(unittest.TestCase):
             source.validate(self.rows, self.items)
 
     def test_combined_audit_preserves_base_rows_and_requires_matching_references(self):
+        self.add_variant_lessons()
         lessons = {}
         for *_, row in self.rows:
             key = row["ruleID"]
@@ -63,9 +121,12 @@ class SupplementalExamplesTests(unittest.TestCase):
             row["referenceBindings"] = [lessons[key]]
         bundle = {"schemaVersion": 1, "registrySHA256": "a" * 64, "lessons": lessons, "sourceExamples": self.items}
         result = with_source_examples(self.rows, bundle, "a" * 64)
-        for *_, row in result:
-            self.assertEqual(row["exampleSentences"], [self.items[row["ruleID"]]["example"]])
-        self.assertTrue(all("exampleSentences" not in row for *_, row in self.rows))
+        for base, combined in zip(self.rows, result, strict=True):
+            row = combined[-1]
+            self.assertEqual(row["exampleSentences"], [*base[-1].get("exampleSentences", ()),
+                                                       self.items[row["ruleID"]]["example"]])
+        self.assertTrue(all("exampleSentences" not in row for *_, row in self.rows[:2]))
+        self.assertTrue(all(len(row["exampleSentences"]) == 1 for *_, row in self.rows[2:]))
         with self.assertRaisesRegex(ValueError, "registry"):
             with_source_examples(self.rows, bundle, "b" * 64)
         with patch.dict(lessons, {source.GENJI: {}}), self.assertRaisesRegex(ValueError, "Stale"):

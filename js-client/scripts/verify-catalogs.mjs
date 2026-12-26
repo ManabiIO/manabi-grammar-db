@@ -7,6 +7,7 @@ import { indexNinjalComparisons } from '../src/ninjal.js';
 import { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
+const enrichedPath = paths.at(-2) === '--enriched-db' ? paths.splice(-2)[1] : undefined;
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
 assert.ok(paths.length === 6 || paths.length === 7,
     'Expected JGram, history, English Wiktionary, NINJAL, Stack Exchange, Japanese Wiktionary and optionally a relationship graph');
@@ -531,10 +532,15 @@ function canonicalJSON(value) {
     return JSON.stringify(value);
 }
 
-const exampleReview = bundle?.sourceExamples === undefined ? undefined :
-    read(new URL('../../references/source-examples.json', import.meta.url));
-if (exampleReview) {
-    assert.deepEqual(Object.keys(bundle.sourceExamples).sort(), Object.keys(exampleReview).sort());
+let exampleReview;
+if (bundle?.sourceExamples !== undefined) {
+    const pins = read(new URL('../../references/source-examples.json', import.meta.url));
+    const placementIDs = Object.keys(bundle.sourceExamples).sort();
+    const legacyIDs = ['grammar.ja.source.takoboto.1345', 'grammar.ja.source.takoboto.1598'];
+    assert.deepEqual(placementIDs, placementIDs.length === legacyIDs.length ? legacyIDs : Object.keys(pins).sort(),
+        'Unexpected publisher example coverage');
+    assert.ok(placementIDs.every(id => Object.hasOwn(pins, id)), 'Unpinned publisher example');
+    exampleReview = Object.fromEntries(placementIDs.map(id => [id, pins[id]]));
     counts.lessonsWithExamples = 0;
     counts.publisherExamples = 0;
 }
@@ -545,7 +551,9 @@ const publishers = read(new URL('../../references/trusted-sources.json', import.
 const archiveRatings = new Map(jgram.entries.map(entry => [entry.ruleID, entry]));
 counts.levelCitations = 0;
 counts.classifiedLessons = 0;
-const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
+if (enrichedPath) assert.ok(exampleReview, 'Expected --lessons with publisher examples before --enriched-db');
+const client = await ManabiGrammarDbClient.fromFile(enrichedPath ??
+    fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
     const indexedHistory = ManabiGrammarDbClient.prepareCatalog(history);
     const indexedJapanese = ManabiGrammarDbClient.prepareCatalog(jaWiki);
@@ -651,19 +659,34 @@ try {
             assert.deepEqual(lookupLessonExamples(bundle, row, registrySHA256, { humanEnglishOnly: true }),
                 humanEnglish, 'Portable human English examples disagree for ' + ruleID);
             const placement = bundle.sourceExamples?.[ruleID];
+            const corpus = data.exampleSentences ?? [];
             if (placement) {
                 const review = exampleReview[ruleID];
+                const { example } = placement;
+                const { original, translation, archive } = example.provenance;
                 assert.equal(placement.ruleVersion, review.ruleVersion, ruleID);
-                assert.equal(createHash('sha256').update(canonicalJSON(placement.example), 'utf8').digest('hex'),
+                assert.equal(createHash('sha256').update(canonicalJSON(example), 'utf8').digest('hex'),
                     review.sha256, ruleID + ' publisher example digest');
-                assert.equal(createHash('sha256').update(placement.example.sentence, 'utf8').digest('hex'),
-                    placement.example.provenance.original.publishedTextSHA256, ruleID + ' published text digest');
-                assert.deepEqual(examples, [placement.example], ruleID);
+                assert.equal(createHash('sha256').update(example.sentence, 'utf8').digest('hex'),
+                    original.publishedTextSHA256, ruleID + ' published text digest');
+                if (translation) {
+                    const release = jgram.source.release;
+                    assert.equal(createHash('sha256').update(example.translations.en, 'utf8').digest('hex'),
+                        translation.publishedTextSHA256, ruleID + ' published translation digest');
+                    assert.deepEqual([archive.release, archive.repository, archive.commit, archive.sha256],
+                        [release.tag, release.repository, release.commit, release.assets['grammar.sqlite']],
+                        ruleID + ' publisher archive');
+                }
+                assert.deepEqual(examples, [...corpus, example], ruleID);
                 counts.publisherExamples++;
             } else {
-                assert.deepEqual(examples, data.exampleSentences ?? [], ruleID);
+                assert.deepEqual(examples, corpus, ruleID);
             }
-            if (exampleReview && examples.length) counts.lessonsWithExamples++;
+            if (exampleReview) {
+                assert.deepEqual(client.getLessonExamples(ruleID), enrichedPath ? examples : corpus,
+                    'Unexpected SQLite lesson examples for ' + ruleID);
+                if (examples.length) counts.lessonsWithExamples++;
+            }
             const hits = lookupLessonSources(bundle, row, registrySHA256);
             assert.deepEqual(hits.map(h => h.entry.referenceID), expected[0].references, ruleID);
             const indexed = new Map(results.map(r => [r.entry.referenceID, r]));

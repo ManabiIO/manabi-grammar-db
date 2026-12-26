@@ -89,7 +89,7 @@ def main():
     parser.add_argument("--wiki-cache", type=Path, required=True, help="both Wiktionary editions")
     parser.add_argument("--answer-cache", type=Path, required=True, help="Stack Exchange revisions")
     parser.add_argument("--example-cache", type=Path,
-                        help="also select the two separately credited examples using a Wikisource cache")
+                        help="also select credited JGram and Wikisource examples using a Wikisource cache")
     parser.add_argument("--offline", action="store_true", help="require all requested caches to be populated")
     parser.add_argument("--output", type=Path, required=True, help="new JSON path outside the repository")
     args = parser.parse_args()

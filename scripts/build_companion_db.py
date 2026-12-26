@@ -863,7 +863,8 @@ def populate_companion_tables(
         sense_hint = extract_sense_hint(rule_id)
         examples = data.get("exampleSentences") or ()
         if rule_id in supplements:
-            examples = [supplements[rule_id]["example"]]
+            # Preview the headword itself. Index the published English and all variant translations.
+            examples = [supplements[rule_id]["example"], *examples]
         ex_sent, ex_en = extract_example_preview({"exampleSentences": examples})
         mappings = effective_jmdict_mappings(data)
         for m_idx, m in enumerate(mappings):

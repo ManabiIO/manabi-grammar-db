@@ -72,45 +72,69 @@ describe('portable publisher examples', () => {
     const jgram = 'grammar.ja.source.takoboto.1598';
     const genjiUrl = 'https://ja.wikisource.org/w/index.php?title=Page%3AKokubun+taikan+01.pdf%2F81&oldid=152341#:~:text=example';
     const jgramUrl = 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
+    const jgramLicense = { id: 'CC-BY-SA-2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' };
+    const variantGuide = 'https://example.org/variant';
 
-    function fixture() {
+    function fixture(extended = false) {
         const copy = structuredClone(bundle);
         copy.sourceExamples = {};
-        function add(id, ruleVersion, sourceUrl, provider, license, translationOrigin) {
+        function add(id, ruleVersion, sourceUrl, provider, license, translationOrigin, archive, credits) {
             const localBinding = { ...binding, ruleVersion };
             copy.lessons[id] = localBinding;
             const sentence = '文';
             const english = translationOrigin === 'ai' ? 'AI translation: A sentence.' : 'A sentence.';
+            const sentenceID = archive ? String(archive.exampleID) : 'wikisource:152341:233-255';
             const example = { sentence, sourceUrl, translationOrigin, translations: { en: english },
                 provenance: { provider, license, attribution: 'Contributor', modifications: 'Verbatim excerpt',
                     original: { language: 'ja', publishedText: sentence, publishedTextSHA256: sha,
-                        sentenceID: id === genji ? 'wikisource:152341:233-255' : '6159', url: sourceUrl } } };
+                        sentenceID, url: sourceUrl } } };
             if (id === genji) {
                 const revisionURL = genjiUrl.split('#')[0];
                 example.provenance.transcription = { revisionID: 152341, revisionURL,
                     historyURL: revisionURL.replace('oldid=152341', 'action=history') };
                 example.provenance.scan = { leaf: 81, printedPage: 78, recordURL: 'https://example.org/scan' };
             } else {
-                Object.assign(example.provenance, { credits: 'julz', attributionURL: 'https://example.org/credits',
-                    archive: { entryID: 1598, exampleID: 6159 },
-                    translation: { language: 'en', sentenceID: '6159', url: sourceUrl,
+                Object.assign(example.provenance, { credits, attributionURL: 'https://example.org/credits', archive,
+                    translation: { language: 'en', sentenceID, url: sourceUrl,
                         publishedText: english, publishedTextSHA256: sha } });
             }
             copy.sourceExamples[id] = { ruleVersion, example };
+            const guide = archive?.entryID === 1167 ? { url: sourceUrl } : { url: sourceUrl, exampleLink: true };
             return { ...row, data: { ...row.data, ruleID: id, ruleVersion, referenceBindings: [localBinding],
-                info: { en: { Guides: [{ url: sourceUrl, exampleLink: true }] } } } };
+                info: { en: { Guides: [guide] } } } };
         }
         const rare = add(genji, 3, genjiUrl, 'Japanese Wikisource',
             { id: 'PDM-1.0', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }, 'ai');
-        const phrase = add(jgram, 10, jgramUrl, 'JGram via Takoboto',
-            { id: 'CC-BY-SA-2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' }, 'source-unknown');
-        return { copy, rare, phrase };
+        const phrase = add(jgram, 10, jgramUrl, 'JGram via Takoboto', jgramLicense, 'source-unknown',
+            { entryID: 1598, exampleID: 6159 }, 'julz');
+        const appended = extended ? [
+            [1167, 3, 3003, 3, 'dc, bamboo4'],
+            [1226, 3, 5472, 0, 'ogtob'],
+            [1267, 5, 897, 1, 'Amatuka'],
+            [1792, 3, 8734, 0, 'masakitenchi'],
+        ].map(([entryID, ruleVersion, exampleID, examplePosition, credits]) => {
+            const lesson = add('grammar.ja.source.takoboto.' + entryID, ruleVersion,
+                `https://takoboto.jp/bunpo/${entryID}/#editable_Phrase_${exampleID}`, 'JGram via Takoboto',
+                jgramLicense, 'source-unknown', { entryID, exampleID, examplePosition, translationPosition: 0,
+                    release: 'v1.0.0', repository: 'https://example.org/archive', commit: 'b'.repeat(40), sha256: sha },
+                credits);
+            lesson.data.info.en.Guides.push({ url: variantGuide });
+            lesson.data.exampleSentences = [{
+                sentence: '元の文', translations: { en: 'Corpus text.' }, translationOrigin: 'human',
+                translationEvidence: 'https://example.org/evidence',
+                provenance: { provider: 'Tatoeba', translationRelation: 'direct',
+                    original: { language: 'ja', sentenceID: '1', url: 'https://example.org/1', publishedText: '元の文' },
+                    translation: { language: 'en', sentenceID: '2', url: 'https://example.org/2',
+                        publishedText: 'Corpus text.' } },
+                illustratedVariant: { form: '元の', guideURLs: [variantGuide] },
+            }];
+            return lesson;
+        }) : [];
+        return { copy, rare, phrase, appended };
     }
 
-    it('uses the same publisher checks in SQLite, even when filtering out the example', async () => {
-        const { copy, rare, phrase } = fixture();
-        const options = { humanEnglishOnly: true };
-        const database = async placements => ManabiGrammarDbClient.fromUint8Array(execFileSync('python3', ['-c', `
+    function database(lessons, placements) {
+        return ManabiGrammarDbClient.fromUint8Array(execFileSync('python3', ['-c', `
 import json, sqlite3, sys
 rows, placements = json.load(sys.stdin)
 db = sqlite3.connect(':memory:')
@@ -123,8 +147,14 @@ if placements is not None:
         db.execute('INSERT INTO lesson_source_examples VALUES (?, ?, ?)',
                    (key, entry['ruleVersion'], json.dumps(entry['example'])))
 sys.stdout.buffer.write(db.serialize())
-`], { input: JSON.stringify([[rare.data, phrase.data, { ...row.data, exampleSentences: [{ sentence: '文' }] }], placements]) }));
-        const client = await database(copy.sourceExamples);
+`], { input: JSON.stringify([lessons.map(lesson => lesson.data), placements]) }));
+    }
+
+    it('uses the same publisher checks in SQLite, even when filtering out the example', async () => {
+        const { copy, rare, phrase } = fixture();
+        const options = { humanEnglishOnly: true };
+        const lessons = [rare, phrase, { ...row, data: { ...row.data, exampleSentences: [{ sentence: '文' }] } }];
+        const client = await database(lessons, copy.sourceExamples);
         try {
             for (const lesson of [rare, phrase]) {
                 const id = lesson.data.ruleID;
@@ -133,16 +163,83 @@ sys.stdout.buffer.write(db.serialize())
                 expect(lookupLessonExamples(copy, lesson, sha, options)).toEqual([]);
             }
         } finally { client.close(); }
-        const legacy = await database(null);
+        const legacy = await database(lessons, null);
         try {
             expect(legacy.getLessonExamples('r')).toEqual([{ sentence: '文' }]);
             expect(legacy.getLessonExamples(genji)).toEqual([]);
         } finally { legacy.close(); }
         copy.sourceExamples[genji].ruleVersion++;
-        const stale = await database(copy.sourceExamples);
+        const stale = await database(lessons, copy.sourceExamples);
         try {
             expect(() => stale.getLessonExamples(genji, options)).toThrow(/stale publisher example/);
         } finally { stale.close(); }
+    });
+
+    it('appends the full set without moving corpus positions in SQLite or portable bundles', async () => {
+        const { copy, rare, phrase, appended } = fixture(true);
+        const lessons = [rare, phrase, ...appended];
+        const client = await database(lessons, copy.sourceExamples);
+        const options = { humanEnglishOnly: true };
+        try {
+            for (const lesson of lessons) {
+                const { ruleID, exampleSentences = [] } = lesson.data;
+                const expected = [...exampleSentences, copy.sourceExamples[ruleID].example];
+                expect(lookupLessonExamples(copy, lesson, sha)).toEqual(expected);
+                expect(client.getLessonExamples(ruleID)).toEqual(expected);
+                expect(lookupLessonExamples(copy, lesson, sha, options)).toEqual(exampleSentences);
+                expect(client.getLessonExamples(ruleID, options)).toEqual(exampleSentences);
+            }
+        } finally { client.close(); }
+        const legacy = fixture().copy;
+        for (const lesson of appended) {
+            legacy.lessons[lesson.data.ruleID] = copy.lessons[lesson.data.ruleID];
+            expect(lookupLessonExamples(legacy, lesson, sha)).toEqual(lesson.data.exampleSentences);
+        }
+    });
+
+    it('rejects partial, mixed or invalid extended publisher placements', () => {
+        for (const change of [
+            ({ copy, appended }) => { delete copy.sourceExamples[appended[3].data.ruleID]; },
+            ({ copy }) => { delete copy.sourceExamples[jgram]; },
+            ({ copy, appended }) => {
+                copy.sourceExamples.extra = copy.sourceExamples[appended[3].data.ruleID];
+                delete copy.sourceExamples[appended[3].data.ruleID];
+            },
+            ({ copy, appended }) => { copy.sourceExamples[appended[3].data.ruleID].ruleVersion++; },
+            ({ copy, appended }) => { copy.sourceExamples[appended[3].data.ruleID].example.provenance.credits = 'Other'; },
+            ({ copy, appended }) => { copy.sourceExamples[appended[3].data.ruleID].example.provenance.archive.examplePosition++; },
+            ({ copy, appended }) => { delete copy.sourceExamples[appended[3].data.ruleID].example.provenance.archive.sha256; },
+            ({ copy, appended }) => { copy.sourceExamples[appended[3].data.ruleID].example.sourceUrl = jgramUrl; },
+        ]) {
+            const input = fixture(true);
+            change(input);
+            expect(() => lookupLessonExamples(input.copy, input.rare, sha)).toThrow(/publisher example/);
+        }
+    });
+
+    it('requires annotated corpus examples and the exact guide before appending', async () => {
+        for (const change of [
+            lesson => { delete lesson.data.exampleSentences; },
+            lesson => { delete lesson.data.exampleSentences[0].illustratedVariant; },
+            lesson => { lesson.data.exampleSentences[0].illustratedVariant.guideURLs = []; },
+            (lesson, supplement) => { lesson.data.exampleSentences[0].sentence = supplement.sentence; },
+            lesson => { lesson.data.info.en.Guides[0].url = jgramUrl; },
+            lesson => { delete lesson.data.info.en.Guides[0].exampleLink; },
+        ]) {
+            const { copy, appended } = fixture(true);
+            const lesson = appended[2];
+            const { ruleID } = lesson.data;
+            change(lesson, copy.sourceExamples[ruleID].example);
+            expect(() => lookupLessonExamples(copy, lesson, sha, { humanEnglishOnly: true })).toThrow(/publisher example/);
+        }
+        const { copy, appended } = fixture(true);
+        const lesson = appended[2];
+        delete lesson.data.exampleSentences[0].illustratedVariant;
+        const client = await database([lesson], copy.sourceExamples);
+        try {
+            expect(() => client.getLessonExamples(lesson.data.ruleID, { humanEnglishOnly: true }))
+                .toThrow(/publisher example/);
+        } finally { client.close(); }
     });
 
     it('requires evidence and English text for human-only results, including on older bundles', () => {

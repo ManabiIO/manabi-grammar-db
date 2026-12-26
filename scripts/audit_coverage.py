@@ -244,7 +244,7 @@ def with_source_examples(rows, bundle, registry_sha256):
         if key in extra:
             if [bundle.get("lessons", {}).get(key)] != row.get("referenceBindings"):
                 raise ValueError(f"Stale lesson source binding for {key}")
-            row = {**row, "exampleSentences": [extra[key]["example"]]}
+            row = {**row, "exampleSentences": [*row.get("exampleSentences", ()), extra[key]["example"]]}
         result.append((lang, head, variant, row))
     return result
 
@@ -290,7 +290,7 @@ def main():
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
     parser.add_argument("--lesson-sources", type=Path,
-                        help="include the two credited examples from a lesson bundle built with --example-cache")
+                        help="include credited publisher examples from a lesson bundle built with --example-cache")
     args = parser.parse_args()
     rows, relationships = public_catalog(allow_missing_guides=True)
     if args.lesson_sources:

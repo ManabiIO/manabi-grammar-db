@@ -419,7 +419,7 @@ export class ManabiGrammarDbClient {
     get(targetLanguage: string, headword: string, variant?: number): GrammarRow | null;
     search(predicate: (row: GrammarRow) => boolean): GrammarRow[];
     getByRuleID(ruleID: string): GrammarRow | null;
-    /** Complete example records in lesson order, including any credited publisher supplement. */
+    /** Complete example records in lesson order with any credited publisher supplement appended. */
     getLessonExamples(ruleID: string, options?: LessonExampleOptions): GrammarExampleSentence[];
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
@@ -615,16 +615,26 @@ export interface PublisherExamplePlacement {
     example: PublisherExampleSentence;
 }
 
+type AdditionalPublisherExamplePlacements = {
+    'grammar.ja.source.takoboto.1167': PublisherExamplePlacement & { ruleVersion: 3 };
+    'grammar.ja.source.takoboto.1226': PublisherExamplePlacement & { ruleVersion: 3 };
+    'grammar.ja.source.takoboto.1267': PublisherExamplePlacement & { ruleVersion: 5 };
+    'grammar.ja.source.takoboto.1792': PublisherExamplePlacement & { ruleVersion: 3 };
+};
+
+/** Portable supplements may contain the two original placements or all six. */
+export type PublisherExamplePlacements = {
+    'grammar.ja.source.takoboto.1345': PublisherExamplePlacement & { ruleVersion: 3 };
+    'grammar.ja.source.takoboto.1598': PublisherExamplePlacement & { ruleVersion: 10 };
+} & (AdditionalPublisherExamplePlacements | Partial<Record<keyof AdditionalPublisherExamplePlacements, never>>);
+
 export interface LessonSourceBundle {
     schemaVersion: 1;
     registrySHA256: string;
     sources: Record<string, CreditedSource>;
     entries: Record<string, LessonSourceEntry>;
     lessons: Record<string, GrammarReferenceBinding & { readerLanguage: 'en' }>;
-    sourceExamples?: {
-        'grammar.ja.source.takoboto.1345': PublisherExamplePlacement & { ruleVersion: 3 };
-        'grammar.ja.source.takoboto.1598': PublisherExamplePlacement & { ruleVersion: 10 };
-    };
+    sourceExamples?: PublisherExamplePlacements;
 }
 
 export interface LessonSourceHit {

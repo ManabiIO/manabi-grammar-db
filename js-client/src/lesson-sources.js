@@ -87,19 +87,32 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
     });
 }
 
+const genjiID = 'grammar.ja.source.takoboto.1345';
+const legacyPublisherIDs = [genjiID, 'grammar.ja.source.takoboto.1598'];
 const publisherExamples = {
-    'grammar.ja.source.takoboto.1345': {
+    [genjiID]: {
         ruleVersion: 3, provider: 'Japanese Wikisource', license: ['PDM-1.0', 'publicdomain/mark/1.0'],
         translationOrigin: 'ai', sentenceID: 'wikisource:152341:233-255',
     },
-    'grammar.ja.source.takoboto.1598': {
-        ruleVersion: 10, provider: 'JGram via Takoboto', license: ['CC-BY-SA-2.0', 'licenses/by-sa/2.0'],
-        translationOrigin: 'source-unknown', sentenceID: '6159',
-    },
+    ...Object.fromEntries([
+        [1598, 10, 6159, 0, 'julz'],
+        [1167, 3, 3003, 3, 'dc, bamboo4'],
+        [1226, 3, 5472, 0, 'ogtob'],
+        [1267, 5, 897, 1, 'Amatuka'],
+        [1792, 3, 8734, 0, 'masakitenchi'],
+    ].map(([entryID, ruleVersion, exampleID, examplePosition, credits]) => [
+        'grammar.ja.source.takoboto.' + entryID, {
+            entryID, ruleVersion, exampleID, examplePosition, credits,
+            provider: 'JGram via Takoboto', license: ['CC-BY-SA-2.0', 'licenses/by-sa/2.0'],
+            translationOrigin: 'source-unknown', sentenceID: String(exampleID),
+            append: entryID !== 1598, focusedGuide: entryID === 1167,
+        },
+    ])),
 };
 
 const aiPrefix = 'AI translation: ';
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
+const isSHA256 = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
 
 function validPublisherExample(example, expected) {
     const provenance = example?.provenance;
@@ -112,7 +125,7 @@ function validPublisherExample(example, expected) {
         !nonempty(provenance.modifications) || license?.id !== expected.license[0] ||
         license.url !== 'https://creativecommons.org/' + expected.license[1] + '/' ||
         original?.language !== 'ja' || original.publishedText !== example.sentence ||
-        !/^[0-9a-f]{64}$/.test(original.publishedTextSHA256) ||
+        !isSHA256(original.publishedTextSHA256) ||
         original.sentenceID !== expected.sentenceID || original.url !== example.sourceUrl) {
         return false;
     }
@@ -126,13 +139,20 @@ function validPublisherExample(example, expected) {
             nonempty(provenance.scan.recordURL) && !provenance.translation &&
             example.sourceUrl.startsWith(provenance.transcription.revisionURL + '#:~:text=');
     }
-    const translation = provenance.translation;
-    return !english.trimStart().startsWith(aiPrefix) && provenance.credits === 'julz' &&
-        nonempty(provenance.attributionURL) && provenance.archive?.entryID === 1598 &&
-        provenance.archive.exampleID === 6159 && translation?.language === 'en' &&
+    const { archive, translation } = provenance;
+    if (expected.append && (!archive || archive.examplePosition !== expected.examplePosition ||
+        archive.translationPosition !== 0 || !nonempty(archive.release) ||
+        !validEvidence(archive.repository) || typeof archive.commit !== 'string' ||
+        !/^[0-9a-f]{40}$/.test(archive.commit) || !isSHA256(archive.sha256))) {
+        return false;
+    }
+    return !english.trimStart().startsWith(aiPrefix) && provenance.credits === expected.credits &&
+        nonempty(provenance.attributionURL) && archive?.entryID === expected.entryID &&
+        archive.exampleID === expected.exampleID &&
+        translation?.language === 'en' &&
         translation.sentenceID === expected.sentenceID && translation.url === example.sourceUrl &&
-        translation.publishedText === english && /^[0-9a-f]{64}$/.test(translation.publishedTextSHA256) &&
-        example.sourceUrl === 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
+        translation.publishedText === english && isSHA256(translation.publishedTextSHA256) &&
+        example.sourceUrl === `https://takoboto.jp/bunpo/${expected.entryID}/#editable_Phrase_${expected.exampleID}`;
 }
 
 function checkPublisherPlacement(id, placement, ruleVersion) {
@@ -142,6 +162,7 @@ function checkPublisherPlacement(id, placement, ruleVersion) {
         !validPublisherExample(placement.example, expected)) {
         throw new Error('Invalid or stale publisher example for ' + id);
     }
+    return expected;
 }
 
 function validEvidence(value) {
@@ -186,13 +207,22 @@ export function lessonExamplesForRow(row, placement, options = {}) {
     const { ruleID, ruleVersion, exampleSentences, info } = row.data;
     let examples = exampleSentences ?? [];
     if (placement !== undefined) {
-        checkPublisherPlacement(ruleID, placement, ruleVersion);
+        const { append, focusedGuide } = checkPublisherPlacement(ruleID, placement, ruleVersion);
+        const { example } = placement;
         const linked = Object.values(info ?? {}).some(sections =>
-            sections.Guides?.some(guide => guide.exampleLink === true && guide.url === placement.example.sourceUrl));
-        if (examples.length || !linked) {
+            sections.Guides?.some(guide => guide.url === example.sourceUrl &&
+                (focusedGuide || guide.exampleLink === true)));
+        // A publisher supplement may follow reviewed variants, whose corpus indices remain unchanged.
+        const compatible = Array.isArray(examples) && (append
+            ? examples.length > 0 && Array.from(examples).every(item =>
+                nonempty(item?.sentence) && item.sentence !== example.sentence && item.sourceUrl !== example.sourceUrl &&
+                nonempty(item.illustratedVariant?.form) && Array.isArray(item.illustratedVariant.guideURLs) &&
+                item.illustratedVariant.guideURLs.length > 0 && Array.from(item.illustratedVariant.guideURLs).every(nonempty))
+            : examples.length === 0);
+        if (!compatible || !linked) {
             throw new Error('Conflicting, stale or unlinked publisher example for ' + ruleID);
         }
-        examples = [placement.example];
+        examples = [...examples, example];
     }
     return options.humanEnglishOnly ? examples.filter(hasHumanEnglish) : examples;
 }
@@ -202,10 +232,12 @@ export function lookupLessonExamples(bundle, row, registrySHA256, options) {
     const { ruleID } = row.data;
     const placements = bundle.sourceExamples;
     if (placements === undefined) return lessonExamplesForRow(row, undefined, options);
-    const expectedIDs = Object.keys(publisherExamples);
-    if (!placements || typeof placements !== 'object' || Array.isArray(placements) ||
-        Object.keys(placements).length !== expectedIDs.length ||
-        !expectedIDs.every(id => Object.hasOwn(placements, id))) {
+    if (!placements || typeof placements !== 'object' || Array.isArray(placements)) {
+        throw new Error('Invalid publisher example coverage');
+    }
+    const count = Object.keys(placements).length;
+    const expectedIDs = count === legacyPublisherIDs.length ? legacyPublisherIDs : Object.keys(publisherExamples);
+    if (count !== expectedIDs.length || !expectedIDs.every(id => Object.hasOwn(placements, id))) {
         throw new Error('Invalid publisher example coverage');
     }
     for (const id of expectedIDs) {

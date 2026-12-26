@@ -1,4 +1,16 @@
 {
+  "grammar.ja.source.takoboto.1167": {
+    "ruleVersion": 3,
+    "sha256": "c6190a433a6eb43ccb6a956b1db89ec0e9f4e5dfd4561678ae16f69487bf57de"
+  },
+  "grammar.ja.source.takoboto.1226": {
+    "ruleVersion": 3,
+    "sha256": "827acc960bf71e4c6c04c976400aff32d4dc3281f7d1698f69e11d4e1fec68f6"
+  },
+  "grammar.ja.source.takoboto.1267": {
+    "ruleVersion": 5,
+    "sha256": "36f1b9b5cfc0b9a826625ac23e6038243aa8a678d11a5abd51d569d66db14821"
+  },
   "grammar.ja.source.takoboto.1345": {
     "ruleVersion": 3,
     "sha256": "a5ba33c72063d55e4b07476a6a289eb0fb5689ddb5f1d83f9efb16649d72742d"
@@ -6,5 +18,9 @@
   "grammar.ja.source.takoboto.1598": {
     "ruleVersion": 10,
     "sha256": "ff2febb73b2105559f83daa9d4a1264ed5eae81c6ad162507aa80ade224276dc"
+  },
+  "grammar.ja.source.takoboto.1792": {
+    "ruleVersion": 3,
+    "sha256": "b76693a01569d42fff297ccb6795f2ea94e20681f2fbb5f163d2f6f49df13ad1"
   }
 }
