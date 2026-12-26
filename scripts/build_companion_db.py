@@ -26,6 +26,7 @@ import struct
 import tempfile
 import zlib
 
+import source_examples
 from build_search_index import build_binary_jmdict_matcher, build_binary_search_index
 from content import ROOT, effective_jmdict_mappings, public_catalog
 
@@ -656,6 +657,12 @@ def populate_companion_tables(
         if registry_sha256 and lesson_sources.get("registrySHA256") and lesson_sources["registrySHA256"] != registry_sha256:
             raise ValueError("lesson-sources registrySHA256 does not match current reference-registry.json")
 
+    supplements = {}
+    if lesson_sources is not None and "sourceExamples" in lesson_sources:
+        if not registry_sha256 or lesson_sources.get("registrySHA256") != registry_sha256:
+            raise ValueError("Supplemental examples require the current reference registry digest")
+        supplements = lesson_sources["sourceExamples"]
+        source_examples.validate(rows, supplements)
     _check_bindings(rows, lesson_sources, graph)
 
     # Compute duplicate / multi-sense clusters (any normalized cleaned-title key shared by 2+ entries)
@@ -699,6 +706,7 @@ def populate_companion_tables(
     counts = {
         "displayMetadata": 0,
         "lessonSources": 0,
+        "lessonSourceExamples": len(supplements),
         "lessonSourceEntries": 0,
         "lessonSourcePlacements": 0,
         "relationshipEdges": 0,
@@ -748,6 +756,12 @@ def populate_companion_tables(
         licenseURL TEXT,
         attribution TEXT,
         data TEXT NOT NULL
+    ) STRICT, WITHOUT ROWID""")
+
+    conn.execute("""CREATE TABLE lesson_source_examples (
+        ruleID TEXT PRIMARY KEY REFERENCES display_metadata(ruleID),
+        ruleVersion INTEGER NOT NULL,
+        data TEXT NOT NULL CHECK (json_valid(data))
     ) STRICT, WITHOUT ROWID""")
 
     conn.execute("""CREATE TABLE lesson_source_entries (
@@ -823,7 +837,10 @@ def populate_companion_tables(
         norm = normalized_duplicate_key(cleaned_headword)
         dup_cluster = norm if by_norm_count[norm] > 1 else None
         sense_hint = extract_sense_hint(rule_id)
-        ex_sent, ex_en = extract_example_preview(data)
+        examples = data.get("exampleSentences") or ()
+        if rule_id in supplements:
+            examples = [supplements[rule_id]["example"]]
+        ex_sent, ex_en = extract_example_preview({"exampleSentences": examples})
         mappings = effective_jmdict_mappings(data)
         for m_idx, m in enumerate(mappings):
             jmdict_matcher_records.append({
@@ -879,7 +896,7 @@ def populate_companion_tables(
         summary_parts.extend(jm_gloss_list)
         summary_parts.extend(_extract_guide_keywords(data))
         example_parts = []
-        for ex in data.get("exampleSentences") or ():
+        for ex in examples:
             for tr in (ex.get("translations") or {}).values():
                 if isinstance(tr, str):
                     example_parts.append(tr)
@@ -912,6 +929,11 @@ def populate_companion_tables(
     counts["displayMetadata"] = len(display_rows)
     counts["searchIndex"] = search_stats
     counts["jmdictMatcher"] = jmdict_stats
+
+    conn.executemany("INSERT INTO lesson_source_examples VALUES (?, ?, ?)", [
+        (key, item["ruleVersion"], json.dumps(item["example"], ensure_ascii=False, separators=(",", ":")))
+        for key, item in sorted(supplements.items())
+    ])
 
     # Populate lesson_sources if supplied
     if lesson_sources is not None:

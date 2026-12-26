@@ -92,6 +92,14 @@
       "requireRevisionParam": "oldid",
       "rationale": "Revision-pinned Japanese Wikipedia articles and primary usage quotations."
     },
+    "ja.wikisource.org": {
+      "name": "Japanese Wikisource",
+      "tier": "primary_attestation",
+      "humanMade": true,
+      "exampleLinkOnly": true,
+      "requireRevisionParam": "oldid",
+      "rationale": "Revision-pinned transcriptions of public-domain Japanese literature checked against the cited printed edition."
+    },
     "ja.wiktionary.org": {
       "name": "Japanese Wiktionary",
       "tier": "reference_lexicon",

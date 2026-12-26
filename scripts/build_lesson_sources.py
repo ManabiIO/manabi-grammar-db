@@ -4,6 +4,7 @@ import hashlib
 from pathlib import Path
 import sqlite3
 
+import source_examples
 from build_jlse_catalog import build_catalog as answers
 from build_ninjal_catalog import build_catalog as ninjal
 from build_source_catalog import build_source_catalog, write_catalog
@@ -62,7 +63,7 @@ def project(registry, rows, catalogs):
     return {"schemaVersion": 1, "sources": sources, "entries": entries, "lessons": lessons}
 
 
-def build(takoboto, archive, wiki_cache, answer_cache, offline):
+def build(takoboto, archive, wiki_cache, answer_cache, offline, *, example_cache=None):
     path = ROOT / "references/registry.json"
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     registry = load_registry(path)
@@ -74,6 +75,8 @@ def build(takoboto, archive, wiki_cache, answer_cache, offline):
         ninjal(archive),
         answers(answer_cache, offline),
     ])
+    if example_cache is not None:
+        result["sourceExamples"] = source_examples.build(rows, registry, takoboto, example_cache, offline)
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("Reference registry changed during build")
     return {**result, "registrySHA256": digest}
@@ -85,16 +88,20 @@ def main():
     parser.add_argument("--ninjal", type=Path, required=True, help="pinned XML ZIP")
     parser.add_argument("--wiki-cache", type=Path, required=True, help="both Wiktionary editions")
     parser.add_argument("--answer-cache", type=Path, required=True, help="Stack Exchange revisions")
-    parser.add_argument("--offline", action="store_true", help="require both caches to be populated")
+    parser.add_argument("--example-cache", type=Path,
+                        help="also select the two separately credited examples using a Wikisource cache")
+    parser.add_argument("--offline", action="store_true", help="require all requested caches to be populated")
     parser.add_argument("--output", type=Path, required=True, help="new JSON path outside the repository")
     args = parser.parse_args()
     try:
         if args.output.resolve().is_relative_to(ROOT):
             raise ValueError("Keep licensed catalogs outside the repository")
-        result = build(args.takoboto, args.ninjal, args.wiki_cache, args.answer_cache, args.offline)
+        result = build(args.takoboto, args.ninjal, args.wiki_cache, args.answer_cache, args.offline,
+                       example_cache=args.example_cache)
         write_catalog(args.output, result)
         print(f"{len(result['lessons'])} lessons, {len(result['entries'])} references, "
-              f"{len(result['sources'])} sources, SHA-256 {hashlib.sha256(args.output.read_bytes()).hexdigest()}")
+              f"{len(result['sources'])} sources, {len(result.get('sourceExamples', {}))} supplemental examples, "
+              f"SHA-256 {hashlib.sha256(args.output.read_bytes()).hexdigest()}")
     except (OSError, ValueError, EOFError, sqlite3.Error) as error:
         parser.error(str(error))
 

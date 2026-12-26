@@ -509,12 +509,41 @@ export interface LessonSourceEntry {
     [key: string]: unknown;
 }
 
+export interface PublisherExampleSentence extends GrammarExampleSentence {
+    translations: Record<string, string> & { en: string };
+    sourceUrl: string;
+    translationOrigin: 'ai' | 'source-unknown';
+    provenance: {
+        [key: string]: unknown;
+        provider: 'Japanese Wikisource' | 'JGram via Takoboto';
+        original: {
+            language: 'ja';
+            publishedText: string;
+            publishedTextSHA256: string;
+            url: string;
+            sentenceID: string;
+        };
+        license: GrammarExampleLicense;
+        attribution: string;
+        modifications: string;
+    };
+}
+
+export interface PublisherExamplePlacement {
+    ruleVersion: number;
+    example: PublisherExampleSentence;
+}
+
 export interface LessonSourceBundle {
     schemaVersion: 1;
     registrySHA256: string;
     sources: Record<string, CreditedSource>;
     entries: Record<string, LessonSourceEntry>;
     lessons: Record<string, GrammarReferenceBinding & { readerLanguage: 'en' }>;
+    sourceExamples?: {
+        'grammar.ja.source.takoboto.1345': PublisherExamplePlacement & { ruleVersion: 3 };
+        'grammar.ja.source.takoboto.1598': PublisherExamplePlacement & { ruleVersion: 10 };
+    };
 }
 
 export interface LessonSourceHit {
@@ -525,6 +554,10 @@ export interface LessonSourceHit {
 export function lookupLessonSources(
     bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string
 ): LessonSourceHit[];
+
+export function lookupLessonExamples(
+    bundle: LessonSourceBundle, row: GrammarRow, registrySHA256: string
+): GrammarExampleSentence[];
 
 export function indexSharedLessonSources(
     bundle: LessonSourceBundle, rows: Iterable<GrammarRow>, registrySHA256: string

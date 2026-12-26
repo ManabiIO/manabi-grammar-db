@@ -19,7 +19,7 @@ ORDER BY contentLocale, guideIndex;
 
 In the JS client, call `client.getGuides(ruleID, 'en')` for the English companion, including the `exampleLink` flag. Check the variant when linking by headword. A publisher can cover different senses on different pages or in different sections of the same article.
 
-When `exampleLink` is true, the guide opens at an example of this lesson’s sense. Offer a link to the publisher and keep the fragment intact. For 〜まじき and と伝えていただけませんか these links are the only example source. The coverage audit’s `--missing examples` lists lessons without a Sentence DB selection. Use `--missing exampleAccess` to find lessons that also lack a reviewed example link. Only embedded sentences count toward `examplePlacements`.
+When `exampleLink` is true, the guide opens at an example of this lesson’s sense. Offer a link to the publisher and keep the fragment intact. The public SQLite build uses example links for 〜まじき and と伝えていただけませんか. The [lesson source build](#supplemental-examples) can supply their full credited Japanese text and English translations. The coverage audit’s `--missing examples` lists lessons without a Sentence DB selection. Use `--missing exampleAccess` to find lessons that also lack a reviewed example link. Only embedded sentences count toward `examplePlacements`.
 
 ### Checking guide destinations
 
@@ -42,10 +42,11 @@ mise exec -- python scripts/build_lesson_sources.py \
   --takoboto /path/to/grammar.sqlite \
   --ninjal /path/to/nihongo_bunkei_database20260126.zip \
   --wiki-cache .cache/wiktionary --answer-cache .cache/jlse \
+  --example-cache .cache/wikisource \
   --output /path/to/lesson-sources.json
 ```
 
-The command runs the pinned builders described below. The first run can download the reviewed Wiktionary and Stack Exchange revisions. Add `--offline` to require both caches. It verifies all 660 lesson versions and 1,774 placements, stores 1,641 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
+The command runs the pinned builders described below. The first run can download the reviewed Wiktionary, Stack Exchange and Wikisource revisions. Add `--offline` to require the requested caches. Omit `--example-cache` for the five explanation sources alone. It verifies all 660 lesson versions and 1,774 placements, stores 1,641 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
 
 For a private SQLite build, `--lesson-sources` checks the registry digest and the exact order of each lesson’s references. A partial import through `--source-catalog` or the legacy `--reference-catalog` must also match current rule versions and approved references. Keep the web exporter’s `reference-details.json` paired with its original catalog identity. If the builder reports a stale version, regenerate both files from the matching release. An imported graph checks each bound capture against its current Takoboto entry.
 
@@ -79,6 +80,15 @@ const passages = shared('grammar.ja.source.takoboto.522');
 ```
 
 Build the index once per verified bundle and complete set of rows. Each result keeps `source` and `entry` together with `others`, an array of rule IDs and versions. Results follow the lesson’s reference order. The same two lessons can share several distinct passages.
+
+### Supplemental examples
+
+The command above includes `--example-cache` to select two credited examples for the lessons without a Sentence DB match. This brings example access in the combined build to 660 lessons with 1,093 placements. The 1,091 corpus placements stay in the base rows. The supplemental texts are extracted at build time and kept in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
+
+- **〜まじき** uses the utterance in 紫式部『源氏物語』「夕顔」, 國文大觀, printed p. 78, [scan leaf 81](https://commons.wikimedia.org/wiki/File:Kokubun_taikan_01.pdf#page=81). The Japanese text reproduces the public-domain print edition. The selector checks the [Wikisource transcription](https://ja.wikisource.org/w/index.php?oldid=152341) against its pinned revision and the quotation against a scan-reviewed text hash. Display the edition and transcription credits. The public domain mark covers the printed text. Keep `translationOrigin: ai` and the visible English prefix `AI translation: ` with Manabi’s translation.
+- **と伝えていただけませんか** uses [JGram example 6159](https://takoboto.jp/bunpo/1598/#editable_Phrase_6159) from the pinned Takoboto archive. Retain julz’s credit, attribution link, source URL, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) terms and modification notice. The archive supplies the English wording. Its translation method is unspecified, so `translationOrigin` is `source-unknown`.
+
+After checking the bundle digest, call `lookupLessonExamples(bundle, row, registrySHA256)` to retrieve the lesson’s examples with provenance. The private SQLite import stores the two complete records in `lesson_source_examples`. Query `grammar_lesson_examples` for both sources, distinguished by `sourceKind` (`sentence-db` or `publisher`). `grammar_examples` and the Sentence DB selection lock continue to cover corpus records only. Without the supplemental build, retain the example links as fallbacks.
 
 ### JGram via Takoboto
 
@@ -327,7 +337,7 @@ This offline check resolves every versioned binding through the client and compa
 
 ## Examples and translations
 
-We use existing Japanese examples from Manabi Sentence DB. Check each sentence and its English translation against the intended sense. When several providers supply a suitable example, the human translation comes first.
+The base rows use existing Japanese examples from Manabi Sentence DB. Two [supplemental examples](#supplemental-examples) are available with the optional source build. Check each sentence and its English translation against the intended sense. When several providers supply a suitable example, the human translation comes first.
 
 - [TALPCo](docs/talpco.md) pairs Japanese teaching examples with original British English under CC BY 4.0. `translationOrigin: human` is backed by the authors’ published description of the translation process. The cited Japanese row preserves annotation spaces that the display text removes. Preserve the authors, both source links, license and modification notice.
 - [NICT Kyoto](docs/kyoto.md) pairs Japanese Wikipedia text with NICT’s final checked English translations under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain the article title, contributor notice, history link, translator ID, NICT notice, license and modification statement. Sentence numbers are local to each XML member. The [publisher’s translation process](https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf) supports `translationOrigin: human` for published English. For `original-only` selections the translator ID identifies the corpus article. Manabi supplies the visibly labeled AI English under CC BY-SA 3.0. Credit the Japanese contributors and keep the modification notice. The original authorship language of the Japanese article is unknown.

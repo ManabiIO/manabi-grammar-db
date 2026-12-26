@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { indexSharedLessonSources, lookupLessonSources } from '../dist/index.js';
+import { indexSharedLessonSources, lookupLessonExamples, lookupLessonSources } from '../dist/index.js';
 
 const sha = 'a'.repeat(64);
 const binding = { readerLanguage: 'en', ruleVersion: 3, references: ['jawiktionary:1.1'] };
@@ -62,6 +62,72 @@ describe('portable lesson sources', () => {
             const copy = structuredClone(bundle);
             mutate(copy);
             expect(() => lookupLessonSources(copy, row, sha)).toThrow();
+        }
+    });
+});
+
+describe('portable publisher examples', () => {
+    const genji = 'grammar.ja.source.takoboto.1345';
+    const jgram = 'grammar.ja.source.takoboto.1598';
+    const genjiUrl = 'https://ja.wikisource.org/w/index.php?title=Page%3AKokubun+taikan+01.pdf%2F81&oldid=152341#:~:text=example';
+    const jgramUrl = 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
+
+    function fixture() {
+        const copy = structuredClone(bundle);
+        copy.sourceExamples = {};
+        function add(id, ruleVersion, sourceUrl, provider, license, translationOrigin) {
+            const localBinding = { ...binding, ruleVersion };
+            copy.lessons[id] = localBinding;
+            const sentence = '文';
+            const english = translationOrigin === 'ai' ? 'AI translation: A sentence.' : 'A sentence.';
+            const example = { sentence, sourceUrl, translationOrigin, translations: { en: english },
+                provenance: { provider, license, attribution: 'Contributor', modifications: 'Verbatim excerpt',
+                    original: { language: 'ja', publishedText: sentence, publishedTextSHA256: sha,
+                        sentenceID: id === genji ? 'wikisource:152341:233-255' : '6159', url: sourceUrl } } };
+            copy.sourceExamples[id] = { ruleVersion, example };
+            return { ...row, data: { ...row.data, ruleID: id, ruleVersion, referenceBindings: [localBinding],
+                info: { en: { Guides: [{ url: sourceUrl, exampleLink: true }] } } } };
+        }
+        const rare = add(genji, 3, genjiUrl, 'Japanese Wikisource',
+            { id: 'PDM-1.0', url: 'https://creativecommons.org/publicdomain/mark/1.0/' }, 'ai');
+        const phrase = add(jgram, 10, jgramUrl, 'JGram via Takoboto',
+            { id: 'CC-BY-SA-2.0', url: 'https://creativecommons.org/licenses/by-sa/2.0/' }, 'source-unknown');
+        return { copy, rare, phrase };
+    }
+
+    it('preserves publisher provenance and the corpus fallback for older bundles', () => {
+        const { copy, rare, phrase } = fixture();
+        expect(lookupLessonExamples(copy, rare, sha)).toEqual([copy.sourceExamples[genji].example]);
+        expect(lookupLessonExamples(copy, phrase, sha)).toEqual([copy.sourceExamples[jgram].example]);
+        const corpusRow = { ...row, data: { ...row.data, exampleSentences: [{ sentence: '文' }] } };
+        expect(lookupLessonExamples(copy, corpusRow, sha)).toEqual(corpusRow.data.exampleSentences);
+        delete copy.sourceExamples;
+        expect(lookupLessonExamples(copy, corpusRow, sha)).toEqual(corpusRow.data.exampleSentences);
+        expect(lookupLessonExamples(copy, rare, sha)).toEqual([]);
+        expect(lookupLessonExamples(copy, phrase, sha)).toEqual([]);
+        expect(() => lookupLessonExamples(copy, rare, 'b'.repeat(64))).toThrow(/registry/);
+        rare.data.ruleVersion++;
+        expect(() => lookupLessonExamples(copy, rare, sha)).toThrow(/stale/);
+    });
+
+    it('rejects incomplete, stale, mislabeled or unlinked publisher placements', () => {
+        for (const change of [
+            ({ copy }) => { delete copy.sourceExamples[jgram]; },
+            ({ copy }) => { copy.sourceExamples.extra = copy.sourceExamples[genji]; },
+            ({ copy }) => { copy.sourceExamples[jgram].ruleVersion++; },
+            ({ copy }) => { copy.sourceExamples[genji].example.translations.en = 'A sentence.'; },
+            ({ copy }) => { copy.sourceExamples[genji].example.translations.en = 'AI translation: '; },
+            ({ copy }) => { copy.sourceExamples[genji].example.provenance.license.id = 'CC0'; },
+            ({ copy }) => { copy.sourceExamples[genji].example.provenance.original.publishedText += '。'; },
+            ({ copy }) => { copy.sourceExamples[genji].example.provenance.attribution = ''; },
+            ({ copy }) => { copy.sourceExamples[jgram].example.provenance.provider = 'Unknown'; },
+            ({ rare }) => { rare.data.exampleSentences = [{ sentence: '既存の文' }]; },
+            ({ rare }) => { rare.data.info.en.Guides[0].exampleLink = false; },
+            ({ rare }) => { rare.data.info.en.Guides[0].url = jgramUrl; },
+        ]) {
+            const input = fixture();
+            change(input);
+            expect(() => lookupLessonExamples(input.copy, input.rare, sha)).toThrow(/publisher example/);
         }
     });
 });

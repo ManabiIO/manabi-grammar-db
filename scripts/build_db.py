@@ -247,6 +247,18 @@ def create_database(
                 if reg_path.is_file():
                     extra["registry_sha256"] = hashlib.sha256(reg_path.read_bytes()).hexdigest()
             populate_companion_tables(connection, rows=rows, **extra)
+        examples_view = "SELECT 'sentence-db' AS sourceKind, * FROM grammar_examples"
+        if include_companion:
+            examples_view += """
+                UNION ALL
+                SELECT 'publisher', d.targetLanguage, d.headword, d.variant, e.ruleID, e.ruleVersion, 0,
+                       json_extract(e.data, '$.sentence'), json_extract(e.data, '$.translations'),
+                       json_extract(e.data, '$.translationOrigin'), json_extract(e.data, '$.provenance'),
+                       json_extract(e.data, '$.translationEvidence'), json_extract(e.data, '$.sourceUrl'),
+                       json_extract(e.data, '$.provenance.provider'), json_extract(e.data, '$.provenance.license.id'),
+                       json_extract(e.data, '$.provenance.license.url')
+                FROM lesson_source_examples e JOIN display_metadata d USING (ruleID, ruleVersion)"""
+        connection.execute("CREATE VIEW grammar_lesson_examples AS " + examples_view)
         connection.commit()
         connection.execute("VACUUM;")
         if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":

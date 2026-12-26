@@ -81,6 +81,78 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
     });
 }
 
+const publisherExamples = {
+    'grammar.ja.source.takoboto.1345': {
+        ruleVersion: 3, provider: 'Japanese Wikisource', license: ['PDM-1.0', 'publicdomain/mark/1.0'],
+        translationOrigin: 'ai', sentenceID: 'wikisource:152341:233-255',
+    },
+    'grammar.ja.source.takoboto.1598': {
+        ruleVersion: 10, provider: 'JGram via Takoboto', license: ['CC-BY-SA-2.0', 'licenses/by-sa/2.0'],
+        translationOrigin: 'source-unknown', sentenceID: '6159',
+    },
+};
+
+const aiPrefix = 'AI translation: ';
+const nonempty = value => typeof value === 'string' && Boolean(value.trim());
+
+function validPublisherExample(example, expected) {
+    const provenance = example?.provenance;
+    const original = provenance?.original;
+    const license = provenance?.license;
+    const english = example?.translations?.en;
+    if (!nonempty(example?.sentence) || !nonempty(example.sourceUrl) || !nonempty(english) ||
+        example.translationOrigin !== expected.translationOrigin ||
+        provenance?.provider !== expected.provider || !nonempty(provenance.attribution) ||
+        !nonempty(provenance.modifications) || license?.id !== expected.license[0] ||
+        license.url !== 'https://creativecommons.org/' + expected.license[1] + '/' ||
+        original?.language !== 'ja' || original.publishedText !== example.sentence ||
+        !/^[0-9a-f]{64}$/.test(original.publishedTextSHA256) ||
+        original.sentenceID !== expected.sentenceID || original.url !== example.sourceUrl) {
+        return false;
+    }
+    if (expected.translationOrigin === 'ai') {
+        const url = URL.canParse(example.sourceUrl) && new URL(example.sourceUrl);
+        return english.startsWith(aiPrefix) && nonempty(english.slice(aiPrefix.length)) &&
+            url?.origin === 'https://ja.wikisource.org' && !url.username && !url.password &&
+            url.pathname === '/w/index.php' && url.searchParams.get('oldid') === '152341' &&
+            url.searchParams.get('title') === 'Page:Kokubun taikan 01.pdf/81' &&
+            url.hash.startsWith('#:~:text=');
+    }
+    return !english.trimStart().startsWith(aiPrefix) &&
+        example.sourceUrl === 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
+}
+
+export function lookupLessonExamples(bundle, row, registrySHA256) {
+    lookupLessonSources(bundle, row, registrySHA256);
+    const { ruleID, ruleVersion, exampleSentences, info } = row.data;
+    const placements = bundle.sourceExamples;
+    if (placements === undefined) return exampleSentences ?? [];
+    const expectedIDs = Object.keys(publisherExamples);
+    if (!placements || typeof placements !== 'object' || Array.isArray(placements) ||
+        Object.keys(placements).length !== expectedIDs.length ||
+        !expectedIDs.every(id => Object.hasOwn(placements, id))) {
+        throw new Error('Invalid publisher example coverage');
+    }
+    for (const id of expectedIDs) {
+        const expected = publisherExamples[id];
+        const placement = placements[id];
+        if (placement?.ruleVersion !== expected.ruleVersion || !Object.hasOwn(placement, 'example') ||
+            Object.keys(placement).length !== 2 ||
+            bundle.lessons[id]?.ruleVersion !== expected.ruleVersion ||
+            !validPublisherExample(placement.example, expected)) {
+            throw new Error('Invalid or stale publisher example for ' + id);
+        }
+    }
+    if (!Object.hasOwn(placements, ruleID)) return exampleSentences ?? [];
+    const placement = placements[ruleID];
+    const linked = Object.values(info ?? {}).some(sections =>
+        sections.Guides?.some(guide => guide.exampleLink === true && guide.url === placement.example.sourceUrl));
+    if (exampleSentences?.length || placement.ruleVersion !== ruleVersion || !linked) {
+        throw new Error('Conflicting, stale or unlinked publisher example for ' + ruleID);
+    }
+    return [placement.example];
+}
+
 // Shared citations identify other lessons covered by the same exact passage.
 // They do not add publisher declarations to the relationship graph.
 export function indexSharedLessonSources(bundle, rows, registrySHA256) {

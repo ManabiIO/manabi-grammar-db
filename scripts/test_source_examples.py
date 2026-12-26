@@ -1,0 +1,66 @@
+from contextlib import closing
+from copy import deepcopy
+import json
+import sqlite3
+import unittest
+from unittest.mock import patch
+
+from build_companion_db import populate_companion_tables
+import source_examples as source
+
+
+class SupplementalExamplesTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = []
+        self.items = {}
+        pins = {}
+        for key, version in ((source.GENJI, 3), (source.JGRAM, 10)):
+            url = "https://example.org/#" + key
+            item = {"sentence": key, "sourceUrl": url, "provenance": {"modifications": "fixture"}}
+            if key == source.GENJI:
+                item = source.genji_translation(item)
+            self.items[key] = {"example": item, "ruleVersion": version}
+            pins[key] = {"sha256": source.example_digest(item), "ruleVersion": version}
+            self.rows.append(("ja", key, 1, {
+                "ruleID": key, "ruleVersion": version, "jmdictId": 2017560,
+                "info": {"en": {"Guides": [{"url": url, "exampleLink": True}]}},
+            }))
+        review = self.enterContext(patch.object(source, "REVIEW"))
+        review.read_bytes.return_value = json.dumps(pins).encode()
+
+    def test_only_reviewed_words_credits_and_placements_pass(self):
+        source.validate(self.rows, self.items)
+        for mutate in (
+            lambda r: r.pop(source.JGRAM),
+            lambda r: r.update(extra={}),
+            lambda r: r[source.GENJI].update(ruleVersion=4),
+            lambda r: r[source.GENJI]["example"].update(translationOrigin="human"),
+            lambda r: r[source.GENJI]["example"]["translations"].update(en="unlabeled"),
+            lambda r: r[source.JGRAM]["example"].update(sentence="changed"),
+            lambda r: r[source.JGRAM]["example"]["provenance"].clear(),
+        ):
+            record = deepcopy(self.items)
+            mutate(record)
+            with self.assertRaises(ValueError):
+                source.validate(self.rows, record)
+        row = self.rows[0][-1]
+        with patch.dict(row, exampleSentences=[{}]), self.assertRaises(ValueError):
+            source.validate(self.rows, self.items)
+        with patch.dict(row["info"]["en"], Guides=[]), self.assertRaises(ValueError):
+            source.validate(self.rows, self.items)
+
+    def test_import_preserves_the_complete_records_and_ai_label(self):
+        bundle = {"schemaVersion": 1, "sourceExamples": self.items}
+        with closing(sqlite3.connect(":memory:")) as db:
+            with self.assertRaisesRegex(ValueError, "registry digest"):
+                populate_companion_tables(db, rows=self.rows, lesson_sources=bundle, registry_sha256="a" * 64)
+            bundle["registrySHA256"] = "a" * 64
+            with patch.dict(self.items[source.GENJI], ruleVersion=5), self.assertRaisesRegex(ValueError, "Stale"):
+                populate_companion_tables(db, rows=self.rows, lesson_sources=bundle, registry_sha256="a" * 64)
+            counts = populate_companion_tables(db, rows=self.rows, lesson_sources=bundle, registry_sha256="a" * 64)
+            self.assertEqual(counts["lessonSourceExamples"], 2)
+            restored = {key: {"ruleVersion": version, "example": json.loads(data)}
+                        for key, version, data in db.execute("SELECT * FROM lesson_source_examples")}
+            self.assertEqual(restored, self.items)
+            en, = db.execute("SELECT exampleTranslationEN FROM display_metadata WHERE ruleID=?", (source.GENJI,)).fetchone()
+            self.assertTrue(en.startswith("AI translation: "))

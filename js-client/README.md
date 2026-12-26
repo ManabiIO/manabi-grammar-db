@@ -32,6 +32,8 @@ With a graph built using `--wiktionary-cache`, filter by `synonym` or `antonym`.
 
 Use `indexSharedLessonSources(bundle, client.all(), registrySHA256)` with a verified export from `scripts/build_lesson_sources.py` and the digest of its reference registry. Call the returned function with a rule ID. Each result contains the credited `source`, the exact `entry` and the other lessons that cite it under `others`. A shared reference can reflect two uses discussed in one passage. Keep it separate from the publisher’s relationship declarations.
 
+Use `lookupLessonExamples(bundle, row, registrySHA256)` after verifying the lesson bundle digest. It returns the row’s corpus examples, or the credited publisher quotation when the portable bundle supplies one for that lesson. Older bundles still return the row’s corpus examples or an empty array. Keep the supplied provenance and translation labels when displaying publisher quotations.
+
 ## Usage
 
 ```js

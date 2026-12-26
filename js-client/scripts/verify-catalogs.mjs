@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { indexCitationGroups, indexReferenceGraph, indexSharedLessonSources, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexCitationGroups, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const bundlePath = paths.at(-2) === '--lessons' ? paths.splice(-2)[1] : undefined;
@@ -505,6 +505,22 @@ if (graph !== undefined) {
     assert.equal(counts.graphPositions, expectedPositions, 'Unexpected graph positions');
 }
 
+function canonicalJSON(value) {
+    if (Array.isArray(value)) return '[' + value.map(canonicalJSON).join(',') + ']';
+    if (value !== null && typeof value === 'object') {
+        return '{' + Object.keys(value).sort().map(key =>
+            JSON.stringify(key) + ':' + canonicalJSON(value[key])).join(',') + '}';
+    }
+    return JSON.stringify(value);
+}
+
+const exampleReview = bundle?.sourceExamples === undefined ? undefined :
+    read(new URL('../../references/source-examples.json', import.meta.url));
+if (exampleReview) {
+    assert.deepEqual(Object.keys(bundle.sourceExamples).sort(), Object.keys(exampleReview).sort());
+    counts.lessonsWithExamples = 0;
+    counts.publisherExamples = 0;
+}
 const client = await ManabiGrammarDbClient.fromFile(fileURLToPath(new URL('../../dist/manabi-grammar.sqlite', import.meta.url)));
 try {
     const indexedHistory = ManabiGrammarDbClient.prepareCatalog(history);
@@ -555,6 +571,21 @@ try {
         ].filter(Boolean);
         assert.deepEqual(results.map(r => r.entry.referenceID).sort(), bindings.flatMap(b => b.references).sort(), ruleID);
         if (bundle) {
+            const examples = lookupLessonExamples(bundle, row, registrySHA256);
+            const placement = bundle.sourceExamples?.[ruleID];
+            if (placement) {
+                const review = exampleReview[ruleID];
+                assert.equal(placement.ruleVersion, review.ruleVersion, ruleID);
+                assert.equal(createHash('sha256').update(canonicalJSON(placement.example), 'utf8').digest('hex'),
+                    review.sha256, ruleID + ' publisher example digest');
+                assert.equal(createHash('sha256').update(placement.example.sentence, 'utf8').digest('hex'),
+                    placement.example.provenance.original.publishedTextSHA256, ruleID + ' published text digest');
+                assert.deepEqual(examples, [placement.example], ruleID);
+                counts.publisherExamples++;
+            } else {
+                assert.deepEqual(examples, data.exampleSentences ?? [], ruleID);
+            }
+            if (exampleReview && examples.length) counts.lessonsWithExamples++;
             const hits = lookupLessonSources(bundle, row, registrySHA256);
             assert.deepEqual(hits.map(h => h.entry.referenceID), expected[0].references, ruleID);
             const indexed = new Map(results.map(r => [r.entry.referenceID, r]));
@@ -623,6 +654,11 @@ try {
         }
         counts.placements += results.length;
         counts.rules++;
+    }
+    if (exampleReview) {
+        assert.equal(counts.publisherExamples, Object.keys(exampleReview).length, 'Unverified publisher examples');
+        assert.equal(counts.lessonsWithExamples, rows.length, 'Missing lesson examples');
+        assert.equal(counts.lessonsWithExamples, 660, 'Unexpected example coverage');
     }
     assert.equal(counts.rules, rules.size, 'Unresolved registry rules');
     assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + jaWiki.entries.length + answers.entries.length +
