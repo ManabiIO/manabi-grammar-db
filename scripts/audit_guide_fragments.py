@@ -156,6 +156,7 @@ def snapshot(url, caches, fetch):
 
 
 ANSWER = re.compile(r"https://japanese\.stackexchange\.com/a/([1-9][0-9]*)")
+PDF_PAGE = re.compile(r"page=[1-9][0-9]*")
 PDF_PINS = Path(__file__).resolve().parents[1] / "references/guide-pdfs.json"
 
 
@@ -208,10 +209,16 @@ def audit(pages, caches, fetch=None, *, all_guides=False):
         try:
             raw = snapshot(url, caches, fetch)
             if url in pdfs:
-                if set(fragments) != {""}:
-                    raise ValueError("expected a whole PDF guide without fragments")
-                if not raw.startswith(b"%PDF-") or sha256(raw).hexdigest() != pins.get(url):
-                    raise ValueError("missing or mismatched PDF guide pin")
+                digest = sha256(raw).hexdigest()
+                for fragment, rules in sorted(fragments.items()):
+                    target = url + ("#" + fragment if fragment else "")
+                    if fragment and not PDF_PAGE.fullmatch(fragment):
+                        error = "unsupported PDF page fragment"
+                    elif not raw.startswith(b"%PDF-") or digest != pins.get(target):
+                        error = "missing or mismatched PDF guide pin"
+                    else:
+                        continue
+                    issues.append({"url": target, "error": error, "rules": sorted(rules)})
                 continue
             page = Page(raw)
             if all_guides:

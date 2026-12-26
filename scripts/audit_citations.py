@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 
 import jgram_glosses
 import wiktionary_relationships
+from audit_guide_fragments import PDF_PAGE
 from audit_coverage import _guide_page_key
 from content import (
     ROOT,
@@ -332,9 +333,9 @@ def _audit_external_links(
                             )
                     base_url, fragment = urldefrag(url)
                     if urlsplit(base_url).path.lower().endswith(".pdf"):
-                        if fragment:
-                            errors.append(f"{rule_id}/{locale}/{section_name}: PDF link must not use a fragment: {url}")
-                        used_pdfs.add(base_url)
+                        if fragment and not PDF_PAGE.fullmatch(fragment):
+                            errors.append(f"{rule_id}/{locale}/{section_name}: unsupported PDF page fragment: {url}")
+                        used_pdfs.add(url)
                     if section_name == "Guides":
                         by_page[_guide_page_key(url)].append(url)
                         name = link.get("name")
@@ -368,7 +369,9 @@ def _audit_external_links(
         pinned_pdfs = len(pins)
         for url, digest in sorted(pins.items()):
             err, _ = check_trusted_url(url, trusted_hosts, allowed_tiers=EXTERNAL_LINK_TIERS)
-            if err or not urlsplit(url).path.lower().endswith(".pdf"):
+            parsed = urlsplit(url)
+            if (err or not parsed.path.lower().endswith(".pdf")
+                    or (parsed.fragment and not PDF_PAGE.fullmatch(parsed.fragment))):
                 errors.append(f"references/guide-pdfs.json: invalid PDF URL key: {url}")
             if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
                 errors.append(f"references/guide-pdfs.json: invalid SHA-256 pin for {url}")

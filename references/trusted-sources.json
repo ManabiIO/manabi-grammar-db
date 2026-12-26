@@ -195,6 +195,12 @@
       "humanMade": true,
       "rationale": "Human-authored JLPT grammar reference."
     },
+    "www.bunka.go.jp": {
+      "name": "文化庁 (Agency for Cultural Affairs)",
+      "tier": "academic_institutional",
+      "humanMade": true,
+      "rationale": "Government archive of Japanese language teaching materials from funded education projects."
+    },
     "www.coelang.tufs.ac.jp": {
       "name": "Tokyo University of Foreign Studies (TUFS Language Modules)",
       "tier": "academic_institutional",

@@ -211,6 +211,19 @@ class AuditCitationsTests(unittest.TestCase):
         errors, _ = audit_citations(root)
         self.assertTrue(any("stale unused PDF pin" in e for e in errors), errors)
 
+    def test_pdf_pins_bind_the_reviewed_page(self):
+        root = self._make_minimal_repo()
+        base = "https://www2.ninjal.ac.jp/papers/cat.pdf"
+        (root / "references/guide-pdfs.json").write_text(json.dumps({base + "#page=8": "c" * 64}))
+        for suffix, expected in (("#page=8", None), ("#page=9", "unpinned PDF"), ("", "unpinned PDF"),
+                                 ("#page=0", "unsupported PDF"), ("#arbitrary", "unsupported PDF")):
+            (root / "grammar-ja/猫.en.md").write_text(f"# 猫\n\n## Guides\n- [Paper]({base}{suffix})\n")
+            errors, _ = audit_citations(root)
+            if expected:
+                self.assertTrue(any(expected in e for e in errors), errors)
+            else:
+                self.assertEqual(errors, [])
+
     def test_claim_ledger_archive_mismatch_is_rejected(self):
         root = self._make_minimal_repo()
         (root / "references/ninjal-usage-links.json").write_text(json.dumps({

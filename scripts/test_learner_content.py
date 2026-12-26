@@ -89,10 +89,9 @@ class LearnerContentTests(unittest.TestCase):
         pdfs = {url: fragments for url, fragments in targets(rows, all_guides=True).items()
                 if urlsplit(url).path.lower().endswith(".pdf")}
         pins = json.loads(PDF_PINS.read_text(encoding="utf-8"))
-        self.assertEqual(set(pdfs), set(pins))
-        for url, digest in pins.items():
+        self.assertEqual({url + ("#" + f if f else "") for url in pdfs for f in pdfs[url]}, set(pins))
+        for digest in pins.values():
             self.assertRegex(digest, r"^[0-9a-f]{64}$")
-            self.assertEqual(set(pdfs[url]), {""})
         for _, _, _, data in rows:
             validate_guides(data)
             self.assertTrue(any(b["references"] for b in data.get("referenceBindings", [])), data["ruleID"])

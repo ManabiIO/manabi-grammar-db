@@ -76,7 +76,7 @@ class GuideFragmentTests(unittest.TestCase):
                 read.return_value = doc
                 self.assertEqual(audit(pages, [], all_guides=True)["issues"][0]["rules"], ["rule"])
 
-    def test_pdf_requires_reviewed_bytes_and_a_whole_document_link(self):
+    def test_pdf_requires_reviewed_bytes_and_exact_page_target(self):
         import json
         url = "https://example.org/article.pdf"
         pages = {url: {"": {"second", "first"}}}
@@ -92,7 +92,14 @@ class GuideFragmentTests(unittest.TestCase):
                 self.assertEqual(issue["rules"], ["first", "second"])
                 self.assertIn("PDF guide pin", issue["error"])
             read.return_value = pdf
-            self.assertIn("without fragments", audit({url: {"here": {"first"}}}, [])["issues"][0]["error"])
+            for fragment in ("here", "page=0", "page=01", "page=1&zoom=10", "page=-1"):
+                issues = audit({url: {fragment: {"first"}}}, [])["issues"]
+                self.assertIn("unsupported PDF", issues[0]["error"])
+            pins.read_text.return_value = json.dumps({url + "#page=8": sha256(pdf).hexdigest()})
+            issues = audit({url: {"page=8": {"first"}, "page=9": {"second"}}}, [])["issues"]
+            self.assertEqual(issues, [{"url": url + "#page=9", "error": "missing or mismatched PDF guide pin",
+                                       "rules": ["second"]}])
+            self.assertIn("PDF guide pin", audit(pages, [])["issues"][0]["error"])
             pins.read_text.return_value = "{}"
             self.assertIn("PDF guide pin", audit(pages, [], all_guides=True)["issues"][0]["error"])
 
