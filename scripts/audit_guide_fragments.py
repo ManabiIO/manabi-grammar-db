@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 import json
 import os
@@ -12,7 +13,7 @@ import tempfile
 import time
 from urllib.parse import unquote, urldefrag, urlsplit
 
-from content import public_catalog
+from content import ROOT, load_registry, public_catalog
 
 
 def normalize(text):
@@ -251,7 +252,21 @@ PDF_PAGE = re.compile(r"page=[1-9][0-9]*")
 PDF_PINS = Path(__file__).resolve().parents[1] / "references/guide-pdfs.json"
 
 
-def audit_answers(answers, caches, fetch):
+def answer_metadata_error(item, ref):
+    """Flag snapshot changes for review without replacing the credited revision."""
+    if item.get("is_accepted") is not True:
+        return "imported answer is no longer marked accepted"
+    if item.get("content_license") != "CC BY-SA 4.0":
+        return "unexpected license on imported answer"
+    owner = item.get("owner")
+    if (not isinstance(owner, dict) or type(owner.get("user_id")) is not int
+            or owner["user_id"] != ref["authorID"] or not isinstance(owner.get("display_name"), str)
+            or unescape(owner["display_name"]) != ref["author"]):
+        return "imported answer author differs from pinned credit"
+    return None
+
+
+def audit_answers(answers, caches, fetch, answer_refs):
     # Stack Exchange can challenge HTML requests. Check public answer identities
     # through the official API in a single request per hundred answers instead.
     ids = sorted(answers)
@@ -263,13 +278,13 @@ def audit_answers(answers, caches, fetch):
             data = json.loads(snapshot(url, caches, fetch))
             if not isinstance(data, dict) or not isinstance(data.get("items"), list) or data.get("has_more"):
                 raise ValueError("invalid or incomplete Stack Exchange response")
-            found = set()
+            found = {}
             for item in data["items"]:
                 key = item.get("answer_id") if isinstance(item, dict) else None
                 if (type(key) is not int or key not in batch or key in found
                         or type(item.get("question_id")) is not int or item["question_id"] <= 0):
                     raise ValueError("invalid Stack Exchange answer identity")
-                found.add(key)
+                found[key] = item
             if start + 100 < len(ids) and data.get("backoff") and fetch:
                 delay = data["backoff"]
                 if type(delay) is not int or not 0 < delay <= 120:
@@ -281,12 +296,17 @@ def audit_answers(answers, caches, fetch):
             yield {"url": url, "error": str(exc), "rules": sorted(set.union(*(answers[k][1] for k in batch)))}
             continue
         for key in batch:
+            error = None
             if key not in found:
+                error = "missing public answer"
+            elif key in answer_refs:
+                error = answer_metadata_error(found[key], answer_refs[key])
+            if error:
                 target, rules = answers[key]
-                yield {"url": target, "error": "missing public answer", "rules": sorted(rules)}
+                yield {"url": target, "error": error, "rules": sorted(rules)}
 
 
-def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None):
+def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None, answer_refs=None):
     issues = []
     answers = {}
     pdfs = {url for url in pages if urlsplit(url).path.lower().endswith(".pdf")}
@@ -331,11 +351,13 @@ def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None):
                 errors = [str(exc)]
             if errors:
                 issues.append({"url": url + "#" + fragment, "error": ", ".join(errors), "rules": sorted(rules)})
-    issues.extend(audit_answers(answers, caches, fetch))
+    issues.extend(audit_answers(answers, caches, fetch, answer_refs or {}))
     report = {"pages": len(pages), "targets": sum(map(len, pages.values())), "issues": issues}
     if all_guides:
         report.update(htmlPages=len(pages) - len(answers) - len(pdfs), pdfDocuments=len(pdfs),
                       answerLinks=len(answers))
+        if answer_refs:
+            report["importedAnswers"] = len(answers.keys() & answer_refs.keys())
     return report
 
 
@@ -346,6 +368,8 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--word-guides", action="store_true",
                        help="check only direct dictionary guides that identify a JMdict entry")
+    modes.add_argument("--answer-guides", action="store_true",
+                       help="check direct Stack Exchange answers and imported answer credits")
     modes.add_argument("--all-guides", action="store_true",
                         help="also check whole pages and direct Japanese Stack Exchange answer IDs")
     args = parser.parse_args()
@@ -353,17 +377,24 @@ def main():
         parser.error("provide a snapshot directory or --fetch-missing")
     rows, _ = public_catalog()
     word_ids = {row["ruleID"]: row.get("jmdictId") for *_, row in rows}
-    whole_pages = args.all_guides or args.word_guides
+    whole_pages = args.all_guides or args.word_guides or args.answer_guides
     pages = targets(rows, all_guides=whole_pages)
     if args.word_guides:
         pages = {url: refs for url, refs in pages.items() if is_word_guide(url)}
+    if args.answer_guides:
+        pages = {url: refs for url, refs in pages.items() if ANSWER.fullmatch(url) and set(refs) == {""}}
+    answer_refs = {}
+    if args.all_guides or args.answer_guides:
+        registry = load_registry(ROOT / "references/registry.json")
+        answer_refs = {ref["answerID"]: ref for ref in registry["references"] if ref["sourceID"] == "jlse"}
     if args.fetch_missing:
         fetch_path = Path(os.path.abspath(args.fetch_missing))
         if fetch_path.resolve() != fetch_path:
             parser.error(f"Unexpected symlink target: {args.fetch_missing}")
         fetch_path.mkdir(parents=True, exist_ok=True)
         args.fetch_missing = fetch_path
-    report = audit(pages, args.cache, args.fetch_missing, all_guides=whole_pages, word_ids=word_ids)
+    report = audit(pages, args.cache, args.fetch_missing, all_guides=whole_pages, word_ids=word_ids,
+                   answer_refs=answer_refs)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return int(bool(report["issues"]))
 

@@ -122,6 +122,28 @@ class GuideFragmentTests(unittest.TestCase):
             self.assertEqual(report["answerLinks"], 0)
             self.assertEqual(report["issues"][0]["error"], "missing anchor")
 
+    def test_answer_audit_checks_attribution_and_acceptance_only_for_imported_answers(self):
+        import json
+        base = "https://japanese.stackexchange.com/a/"
+        pages = {base + str(n): {"": {str(n)}} for n in (7, 8)}
+        refs = {7: {"authorID": 3, "author": "A & B"}}
+        imported = {"answer_id": 7, "question_id": 2, "is_accepted": True, "content_license": "CC BY-SA 4.0",
+                    "owner": {"user_id": 3, "display_name": "A &amp; B"}}
+        linked = {"answer_id": 8, "question_id": 2, "is_accepted": False}
+        with patch("audit_guide_fragments.snapshot") as read:
+            def issues(**changes):
+                read.return_value = json.dumps({"items": [dict(imported, **changes), linked]})
+                return audit(pages, [], all_guides=True, answer_refs=refs)["issues"]
+
+            self.assertFalse(issues())
+            for field, change in [("accepted", {"is_accepted": 1}), ("license", {"content_license": "CC BY-SA 3.0"}),
+                                  ("author", {"owner": None}), ("author", {"owner": {"user_id": 4, "display_name": "A & B"}}),
+                                  ("author", {"owner": {"user_id": 3, "display_name": "X"}})]:
+                issue, = issues(**change)
+                self.assertIn(field, issue["error"])
+                self.assertEqual(issue["rules"], ["7"])
+                self.assertEqual(issue["url"], base + "7")
+
     def test_answer_batches_honor_api_backoff(self):
         import json
         pages = {f"https://japanese.stackexchange.com/a/{n}": {"": {"rule"}} for n in range(1, 102)}
