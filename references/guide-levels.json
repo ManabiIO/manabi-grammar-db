@@ -328,11 +328,6 @@
       "reviewedAt": "2026-12-26",
       "citations": [
         {
-          "sourceURL": "https://nihongokyoshi-net.com/2020/06/10/jlptn5-grammar-kara/",
-          "sourceJLPTLevel": 5,
-          "titleSHA256": "3ce308dd13f11b94b23f862dc0c3119f498c0a52a4c1bb222e8dbb7e13f04237"
-        },
-        {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%8B%E3%82%89-because",
           "sourceJLPTLevel": 5,
           "titleSHA256": "4f1ac87c535e297c3d5ab908424fd70ab342e68231c844303fbd428b8e3133ab"
@@ -2503,7 +2498,7 @@
       "reviewedAt": "2026-12-26",
       "citations": [
         {
-          "sourceURL": "https://nihongokyoshi-net.com/2019/04/16/jlptn2-grammar-karasuruto/#i:~:text=%E3%81%82%E3%81%AE%E6%9C%8D%E8%A3%85%E3%81%8B%E3%82%89%E3%81%99%E3%82%8B%E3%81%A8",
+          "sourceURL": "https://nihongokyoshi-net.com/2019/04/16/jlptn2-grammar-karasuruto/#:~:text=%E3%81%82%E3%81%AE%E6%9C%8D%E8%A3%85%E3%81%8B%E3%82%89%E3%81%99%E3%82%8B%E3%81%A8",
           "sourceJLPTLevel": 2,
           "titleSHA256": "4b01524736f6651caeb620657c708d7e01a9e07f812501daf70e7efa7e9e5fa0"
         },

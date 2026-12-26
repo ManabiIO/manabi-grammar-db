@@ -1,4 +1,5 @@
 from hashlib import sha256
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -9,6 +10,48 @@ from audit_guide_fragments import Page, audit, targets
 
 
 class GuideFragmentTests(unittest.TestCase):
+    def test_numbered_heading_pins_follow_nested_ids_and_section_boundaries(self):
+        url = "https://nihongokyoshi-net.com/lesson/"
+        target = "i-3:~:text=meaning"
+        pages = {url: {target: {"rule"}}}
+        doc = ('<title>Lesson N2</title><h1>まい</h1><h2><span id="i-3">2. 推量</span></h2>'
+               '<h3>Examples</h3><p>meaning</p><h2>Next</h2>')
+        digest = Page(doc.encode()).heading_digest(target)
+        pins = Path(self.enterContext(tempfile.TemporaryDirectory())) / "headings.json"
+        pins.write_text(json.dumps({url + "#i-3": digest}))
+        with patch("audit_guide_fragments.HEADING_PINS", pins), patch("audit_guide_fragments.snapshot") as read:
+            def check(body):
+                read.return_value = body.encode()
+                return audit(pages, [], all_guides=True)["issues"]
+
+            self.assertEqual(check(doc.replace("2. 推量", "2. &nbsp; <b>推量</b>")), [])
+            for changed, error in (
+                (doc.replace("推量", "意志"), "heading pin"),
+                (doc.replace("まい", "たい"), "heading pin"),
+                (doc.replace("h3", "h2"), "outside the anchored section"),
+                (doc.replace("<h3>", "<h2>2. 推量</h2><h3>"), "outside the anchored section"),
+                (doc.replace("h2", "div"), "one anchored heading"),
+                (doc + '<p id="i-3">Other</p>', "ambiguous anchor"),
+                (doc.replace("i-3", "i-4"), "missing anchor"),
+            ):
+                issue, = check(changed)
+                self.assertIn(error, issue["error"])
+                self.assertEqual(issue["rules"], ["rule"])
+
+    def test_text_only_pins_track_each_snippets_section(self):
+        url = "https://nihongokyoshi-net.com/lesson/#:~:text=first&text=second"
+        doc = "<h1>Lesson</h1><h2>A</h2><p>first</p><h2>B</h2><p>second</p>"
+        page = Page(doc.encode())
+        digest = page.heading_digest(url.split("#")[1])
+        pins = Path(self.enterContext(tempfile.TemporaryDirectory())) / "headings.json"
+        pins.write_text(json.dumps({url: digest}))
+        with patch("audit_guide_fragments.HEADING_PINS", pins):
+            page.check_target(url)
+            with self.assertRaisesRegex(ValueError, "heading pin"):
+                Page(doc.replace("<h2>B</h2>", "<h2>C</h2>").encode()).check_target(url)
+            with self.assertRaisesRegex(ValueError, "containing heading"):
+                Page(b"first<h1>Lesson</h1><p>second</p>").check_target(url)
+
     def test_checks_anchor_and_each_exact_text_directive(self):
         page = Page('<a name="甲"></a><h2 id="section">A &amp; <b>B</b></h2><p>甲、乙</p>'.encode())
         self.assertEqual(list(page.check("section:~:text=a%20%26%20b&text=" + quote("甲、乙"))), [])

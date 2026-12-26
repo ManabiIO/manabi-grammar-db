@@ -13,7 +13,7 @@ from urllib.parse import parse_qsl, unquote, urldefrag, urlsplit
 import jlpt_levels
 import jgram_glosses
 import wiktionary_relationships
-from audit_guide_fragments import PDF_PAGE
+from audit_guide_fragments import PDF_PAGE, heading_key
 from audit_coverage import _guide_page_key
 from content import (
     ROOT,
@@ -285,6 +285,7 @@ def _audit_external_links(
     tier_counts = Counter()
     section_counts = Counter()
     used_pdfs: set[str] = set()
+    used_headings: set[str] = set()
     used_hosts: set[str] = set()
     refs_by_id = {ref["id"]: ref for ref in registry["references"]}
     wikt_pinned = 0
@@ -337,6 +338,8 @@ def _audit_external_links(
                     used_hosts.add(host)
                     tier_counts[meta["tier"]] += 1
                     if section_name == "Guides":
+                        if key := heading_key(url):
+                            used_headings.add(key)
                         normalized_guide_sources.add(HOST_TO_REGISTRY_SOURCE.get(host, host))
                         point_guide_tiers.add(meta["tier"])
                     if host in ("en.wiktionary.org", "ja.wiktionary.org"):
@@ -386,6 +389,18 @@ def _audit_external_links(
         if (reg_sources - {"takoboto"}) or (point_guide_tiers & HIGH_AUTHORITY_TIERS):
             high_authority_points += 1
 
+    heading_file = root / "references/guide-headings.json"
+    headings = json.loads(heading_file.read_bytes()) if heading_file.exists() else {}
+    if not isinstance(headings, dict):
+        errors.append("references/guide-headings.json: expected URL to heading SHA-256 mapping")
+        headings = {}
+    for key in sorted(used_headings):
+        digest = headings.get(key)
+        if not isinstance(digest, str) or not SHA256_RE.fullmatch(digest):
+            errors.append(f"references/guide-headings.json: missing or invalid heading pin for {key}")
+    for key in sorted(set(headings) - used_headings):
+        errors.append(f"references/guide-headings.json: stale unused heading pin for {key}")
+
     pdf_pins_path = root / "references/guide-pdfs.json"
     pinned_pdfs = 0
     if pdf_pins_path.exists():
@@ -416,6 +431,7 @@ def _audit_external_links(
         "byTrustTier": dict(tier_counts),
         "distinctHostsUsed": len(used_hosts),
         "pinnedPDFs": pinned_pdfs,
+        "pinnedHeadings": len(headings),
         "usedPDFs": len(used_pdfs),
         "wiktionaryGuidesPinned": wikt_pinned,
         "wiktionaryGuidesUnpinned": wikt_unpinned,
@@ -769,7 +785,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{report['registry']['references']} pinned human references, "
             f"{report['externalLinks']['totalLinks']} external links across "
             f"{report['externalLinks']['distinctHostsUsed']} trusted hosts "
-            f"({report['externalLinks']['pinnedPDFs']} pinned PDFs), "
+            f"({report['externalLinks']['pinnedPDFs']} pinned PDFs, "
+            f"{report['externalLinks']['pinnedHeadings']} pinned headings), "
             f"{report['examples']['totalExamples']} provenance-checked examples, "
             f"and {len(report['claimLedgers']['verifiedLedgers'])} pinned claim ledgers."
         )

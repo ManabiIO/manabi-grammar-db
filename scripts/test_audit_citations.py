@@ -217,6 +217,25 @@ class AuditCitationsTests(unittest.TestCase):
         errors, _ = audit_citations(root)
         self.assertEqual(errors, [])
 
+    def test_generated_heading_ids_require_exact_pins_without_stale_entries(self):
+        root = self._make_minimal_repo()
+        hosts = root / "references/trusted-sources.json"
+        doc = json.loads(hosts.read_bytes())
+        doc["hosts"]["nihongokyoshi-net.com"] = load_trusted_sources(
+            ROOT / "references/trusted-sources.json")["nihongokyoshi-net.com"]
+        hosts.write_text(json.dumps(doc))
+        url = "https://nihongokyoshi-net.com/lesson/#i-3"
+        (root / "grammar-ja/猫.en.md").write_text(f"# 猫\n\n## Guides\n- [日本語NET]({url}:~:text=word)\n")
+        for pins, expected in (({}, "missing or invalid"), ({url: "bad"}, "missing or invalid"),
+                               ({url: "a" * 64, url + "4": "b" * 64}, "stale unused"), ({url: "a" * 64}, None)):
+            (root / "references/guide-headings.json").write_text(json.dumps(pins))
+            errors, report = audit_citations(root)
+            if expected:
+                self.assertTrue(any(expected in error for error in errors), errors)
+            else:
+                self.assertEqual(errors, [])
+                self.assertEqual(report["externalLinks"]["pinnedHeadings"], 1)
+
     def test_unpinned_and_orphan_pdfs_are_rejected(self):
         root = self._make_minimal_repo()
         pdf_url = "https://www2.ninjal.ac.jp/papers/cat.pdf"

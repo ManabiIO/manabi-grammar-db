@@ -8,15 +8,15 @@ from pathlib import Path
 import re
 import subprocess
 import unicodedata
-from urllib.parse import urldefrag, urlsplit
+from urllib.parse import unquote, urldefrag, urlsplit
 
-from audit_guide_fragments import Page, field_levels, is_word_guide, snapshot, word_levels
+from audit_guide_fragments import Page, bunpro_entry, field_levels, is_word_guide, snapshot, word_levels
 from content import ROOT, load_registry, public_catalog
 from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "4568118ddf9b2112101fcf4599ac86e9feae3b5dd94988d3f7d782ab2c817437"
+GUIDES_SHA256 = "b39c60e6e63e4423e6dd5bc3fd715defa3f04fae414c4eef1a03579943ef0fb9"
 WORKBOOKS_SHA256 = "4452d2c65758072134d6ad9e0ccf4d54acba419c2ffecf5eff3b1678191b2d38"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
@@ -79,11 +79,14 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
                 raise ValueError(f"Stale JLPT guide review for {rid}")
             guides = {g["url"]: g.get("name") for section in row.get("info", {}).values()
                       for g in section.get("Guides", [])}
+            reviewed_pages = set()
             for citation in review["citations"]:
                 url = citation["sourceURL"]
                 parsed = urlsplit(url)
                 host = parsed.hostname
-                if (not guides.get(url) or parsed.scheme != "https" or parsed.netloc not in PUBLISHERS
+                page_url = urldefrag(url).url
+                if (not guides.get(url) or page_url in reviewed_pages
+                        or parsed.scheme != "https" or parsed.netloc not in PUBLISHERS
                         or not re.fullmatch("[a-f0-9]{64}", citation["titleSHA256"])
                         or type(citation["sourceJLPTLevel"]) is not int
                         or not 1 <= citation["sourceJLPTLevel"] <= 5):
@@ -93,7 +96,8 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
                         or (host in {"jisho.org", "openjlpt.com"} and not is_word)
                         or (is_word and (not citation["jmdictId"] or citation["jmdictId"] != row.get("jmdictId")))):
                     raise ValueError(f"JLPT word citation disagrees with JMdict mapping for {rid}")
-                guide_name = guides.pop(url)
+                reviewed_pages.add(page_url)
+                guide_name = guides[url]
                 records.append(dict(citation, guideName=guide_name, referenceID="guide:" + sha256(url.encode()).hexdigest(),
                                     source={"id": host, "name": PUBLISHERS[host]}, credits=None,
                                     reviewedAt=review.get("reviewedAt", reviews["reviewedAt"])))
@@ -308,6 +312,19 @@ def verify_title(raw, citation):
         if parsed.hostname == "bunpro.jp" and labels != matches:
             raise ValueError("Changed Bunpro word rating or title")
         matches = labels
+    elif parsed.hostname == "bunpro.jp":
+        entry = bunpro_entry(raw)
+        if (entry.get("type_snake") != "grammar_point" or not entry.get("slug")
+                or unquote(parsed.path, errors="strict") != "/grammar_points/" + str(entry["slug"])
+                or entry.get("level") != f"JLPT{citation['sourceJLPTLevel']}"):
+            raise ValueError("Changed Bunpro grammar entry or rating")
+    elif parsed.hostname == "nihongokyoshi-net.com":
+        # One document may have a separate level field for every usage.
+        body = unicodedata.normalize("NFKC", page.text)
+        fields = re.split(r"\[jl(?:pt|\. pt)\s*レベル\]", body)[1:]
+        expected = rf"\s*n{citation['sourceJLPTLevel']}(?![a-z0-9]|\s*[/・、,〜~–-]?\s*n[1-5])"
+        if not fields or any(not re.match(expected, s) for s in fields):
+            raise ValueError("Missing or conflicting 日本語NET lesson level")
     elif parsed.hostname == "meshclass.com":
         matches = field_levels(page, "タグ")
     elif parsed.hostname == "mazii.net":
@@ -326,6 +343,8 @@ def verify_title(raw, citation):
         if (not isinstance(details, dict) or details.get("channelId") != "UCjzJwPRImRoUUM1eCKE1Bwg"
                 or details.get("videoId") != "o5ooKDfo87k" or parsed.query != "v=o5ooKDfo87k"):
             raise ValueError("Changed teacher video or channel")
+    if parsed.fragment:
+        page.check_target(source_url)
     if (not page.text or sha256(title.encode()).hexdigest() != citation["titleSHA256"]
             or matches != [str(citation["sourceJLPTLevel"])]):
         raise ValueError("Changed page title or JLPT classification")

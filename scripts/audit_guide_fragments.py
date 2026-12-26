@@ -20,6 +20,15 @@ def normalize(text):
     return " ".join(text.casefold().split())
 
 
+def heading_key(url):
+    """日本語NET reuses generated IDs such as i-3 across very different senses."""
+    parsed = urlsplit(url)
+    anchor = parsed.fragment.partition(":~:")[0]
+    if parsed.hostname == "nihongokyoshi-net.com" and parsed.fragment:
+        return urldefrag(url).url + "#" + (anchor or parsed.fragment)
+    return None
+
+
 class Page(HTMLParser):
     """Approximate document text without executing scripts or loading assets."""
 
@@ -35,6 +44,7 @@ class Page(HTMLParser):
         super().__init__()
         self.anchors = Counter()
         self.headings = {}
+        self._sections = []
         self._heading = None
         self.parts = []
         self.title = ""
@@ -58,23 +68,29 @@ class Page(HTMLParser):
         if self.skip:
             return
         # An old-style name and id may refer to the same anchor element.
-        self.anchors.update({value for key, value in attrs
-                             if value and (key == "id" or (key == "name" and tag == "a"))})
+        anchors = {value for key, value in attrs
+                   if value and (key == "id" or (key == "name" and tag == "a"))}
+        self.anchors.update(anchors)
         if tag in self.BLOCKS:
             self.parts.append("\0")
             self._heading = None
-            if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and (anchor := dict(attrs).get("id")):
-                self._heading = (tag, anchor, len(self.parts))
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+                self._heading = (tag, anchors, len(self.parts))
         elif tag == "br":
             self.parts.append(" ")
+        elif self._heading:
+            # Some publishers put the ID on an inline span inside the heading.
+            self._heading[1].update(anchors)
 
     def handle_endtag(self, tag):
         if self.skip and tag == self.skip[-1]:
             self.skip.pop()
         elif not self.skip and tag in self.BLOCKS:
             if self._heading and tag == self._heading[0]:
-                _, anchor, start = self._heading
-                self.headings[anchor] = normalize("".join(self.parts[start:]))
+                _, anchors, start = self._heading
+                text = normalize("".join(self.parts[start:]))
+                self.headings.update(dict.fromkeys(anchors, text))
+                self._sections.append((int(tag[1]), start, anchors, text))
             self._heading = None
             self.parts.append("\0")
 
@@ -90,6 +106,49 @@ class Page(HTMLParser):
         if parsed.hostname == "bunpro.jp" and parsed.path.startswith("/grammar_points/"):
             if [unquote(link) for link in self.canonicals] != [unquote(urldefrag(url).url)]:
                 raise ValueError("Changed Bunpro grammar entry")
+
+    def _heading_paths(self):
+        path = []
+        for i, (rank, start, ids, text) in enumerate(self._sections):
+            while path and path[-1][0] >= rank:
+                path.pop()
+            path.append((rank, text, ids))
+            end = self._sections[i + 1][1] if i + 1 < len(self._sections) else len(self.parts)
+            yield tuple(path), normalize("".join(self.parts[start:end]).replace("\0", " "))
+
+    def heading_digest(self, fragment):
+        """Bind an anchor or each unique text target to its heading hierarchy."""
+        anchor, _, directives = fragment.partition(":~:")
+        anchor = unquote(anchor, errors="strict")
+        sections = list(self._heading_paths())
+        def labels(path):
+            return [(rank, text) for rank, text, _ in path]
+
+        heading = None
+        if anchor:
+            if self.anchors[anchor] != 1 or not self.headings.get(anchor):
+                raise ValueError("expected one anchored heading")
+            heading = next(labels(path) for path, _ in sections if anchor in path[-1][2])
+        paths = []
+        for directive in directives.split("&") if directives else ():
+            snippet = normalize(unquote(directive.partition("=")[2], errors="strict"))
+            path = next((path for path, text in sections if snippet and snippet in text), None)
+            if path is None:
+                raise ValueError("text without a containing heading")
+            if heading and not any(anchor in ids for _, _, ids in path):
+                raise ValueError("text outside the anchored section")
+            paths.append(labels(path))
+        return sha256(json.dumps(heading or paths, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+    def check_target(self, url):
+        fragment = urlsplit(url).fragment
+        errors = list(self.check(fragment))
+        if errors:
+            raise ValueError(", ".join(errors))
+        if key := heading_key(url):
+            pins = json.loads(HEADING_PINS.read_bytes())
+            if not isinstance(pins, dict) or self.heading_digest(fragment) != pins.get(key):
+                raise ValueError("missing or changed guide heading pin")
 
     def check(self, fragment):
         if re.search(r"%(?![a-fA-F0-9]{2})", fragment):
@@ -197,15 +256,25 @@ def word_levels(raw, url, jmdict_id):
         if urldefrag(url).url != expected or links != [expected]:
             raise ValueError("Changed OpenJLPT entry or JMdict identity")
         return field_levels(Page(raw), "jlpt level")
-    # The Bunpro page can also describe related terms. Only the main record is evidence.
+    word = bunpro_entry(raw)
+    if (word.get("type_snake") != "vocab" or type(word.get("jmdict_id")) is not int
+            or word["jmdict_id"] != jmdict_id):
+        raise ValueError("Changed Bunpro entry or JMdict identity")
+    if not isinstance(word.get("jlpt_level"), str):
+        raise ValueError("Invalid Bunpro word rating field")
+    return re.findall(r"^N([1-5])$", word["jlpt_level"])
+
+
+def bunpro_entry(raw):
+    """Both vocabulary and grammar pages include other entries with their own ratings."""
     payloads = re.findall(rb'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
     if len(payloads) != 1:
         raise ValueError("Missing or ambiguous Bunpro entry data")
     try:
-        word = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
-        if word["type_snake"] != "vocab" or word["jmdict_id"] != jmdict_id:
-            raise ValueError("Changed Bunpro entry or JMdict identity")
-        return re.findall(r"^N([1-5])$", word["jlpt_level"])
+        record = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
+        if not isinstance(record, dict):
+            raise ValueError("Invalid Bunpro entry data")
+        return record
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         raise ValueError("Invalid Bunpro entry data") from exc
 
@@ -262,6 +331,7 @@ def snapshot(url, caches, fetch):
 ANSWER = re.compile(r"https://japanese\.stackexchange\.com/a/([1-9][0-9]*)")
 PDF_PAGE = re.compile(r"page=[1-9][0-9]*")
 PDF_PINS = Path(__file__).resolve().parents[1] / "references/guide-pdfs.json"
+HEADING_PINS = ROOT / "references/guide-headings.json"
 
 
 def answer_metadata_error(item, ref):
@@ -362,12 +432,11 @@ def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None, answer_
             issues.append({"url": url, "error": str(exc), "rules": sorted(set.union(*fragments.values()))})
             continue
         for fragment, rules in sorted(fragments.items()):
+            target = url + "#" + fragment if fragment else url
             try:
-                errors = list(page.check(fragment))
-            except UnicodeError as exc:
-                errors = [str(exc)]
-            if errors:
-                issues.append({"url": url + "#" + fragment, "error": ", ".join(errors), "rules": sorted(rules)})
+                page.check_target(target)
+            except (OSError, ValueError) as exc:
+                issues.append({"url": target, "error": str(exc), "rules": sorted(rules)})
     issues.extend(audit_answers(answers, caches, fetch, answer_refs or {}))
     report = {"pages": len(pages), "targets": sum(map(len, pages.values())), "issues": issues}
     if all_guides:

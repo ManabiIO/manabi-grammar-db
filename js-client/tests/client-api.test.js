@@ -328,6 +328,16 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         }
     });
 
+    it('keeps a useful guide without treating conflicting publisher labels as a rating', () => {
+        const cause = 'grammar.ja.source.takoboto.1216';
+        const host = 'nihongokyoshi-net.com';
+        expect(client.getGuides(cause).some(g => new URL(g.url).hostname === host)).toBe(true);
+        const levels = client.getJLPTLevels(cause);
+        expect(levels.some(x => x.source.id === host)).toBe(false);
+        expect(levels.find(x => x.source.id === 'bunpro.jp').sourceURL).toMatch(/-because$/);
+        expect(client.getJLPTLevel(cause)).toMatchObject({ kind: 'archive', sourceJLPTLevel: 5 });
+    });
+
     it('distinguishes archive ratings, reviewed guide ratings and unclassified lessons', () => {
         const id = 'grammar.ja.source.takoboto.1538';
         const archive = client.getJLPTLevel(id);

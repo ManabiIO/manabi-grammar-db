@@ -73,6 +73,20 @@ class LevelTests(unittest.TestCase):
         with patch.object(jlpt_levels, "GUIDES_SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             jlpt_levels.load_evidence([])
 
+    def test_multiple_fragments_do_not_multiply_one_page_rating(self):
+        rid = "grammar.ja.nakerebanaranai.obligation"
+        archive = json.loads((ROOT / "references/jgram-levels.json").read_bytes())
+        reviews = json.loads((ROOT / "references/guide-levels.json").read_bytes())
+        review = reviews["lessons"][rid]
+        first = review["citations"][0]
+        second = dict(first, sourceURL=first["sourceURL"].split("#")[0] + "#examples")
+        review["citations"] = [first, second]
+        links = [{"url": c["sourceURL"], "name": "Guide"} for c in review["citations"]]
+        row = dict(ruleID=rid, ruleVersion=review["ruleVersion"], info={"en": {"Guides": links}})
+        with (patch.object(jlpt_levels, "_pinned", side_effect=[archive, reviews]),
+              self.assertRaisesRegex(ValueError, "guide citation")):
+            jlpt_levels.load_evidence([("ja", "なければならない", 1, row)])
+
     def test_answer_key_selects_complete_grammar_table_and_rejects_ambiguous_rows(self):
         # Synthetic options. Both vocabulary and grammar restart at question 1.
         vocab = "問題 1 1 2 3\n2 2 2\n問題 2 4 5\n1 2\n"
@@ -178,6 +192,21 @@ class LevelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)
 
+    def test_nihongonet_level_must_agree_with_every_explicit_field(self):
+        citation = dict(sourceURL="https://nihongokyoshi-net.com/lesson/",
+                        titleSHA256=sha256(b"JLPT N5").hexdigest(), sourceJLPTLevel=5)
+
+        def verify(body):
+            jlpt_levels.verify_title(("<title>JLPT N5</title><nav>N4</nav>" + body).encode(), citation)
+
+        field = "<p>［JLPT レベル］</p><p>Ｎ５</p>"
+        verify(field + "<p>[JLPTレベル] N5</p>")
+        for body in ("", "<script>[JLPT レベル] N5</script>", "[JLPT レベル] N4",
+                     field + "[JLPT レベル] N4", field + "[JLPT レベル] ?", "[JLPT レベル] N50",
+                     "[JLPT レベル] N5 / N4", "[JLPT レベル] N5、N4"):
+            with self.assertRaisesRegex(ValueError, "lesson level"):
+                verify(body)
+
     def test_same_title_and_level_cannot_substitute_another_bunpro_sense(self):
         title = "から (JLPT N5) | Bunpro"
         url = "https://bunpro.jp/grammar_points/%E3%81%8B%E3%82%89-because"
@@ -185,10 +214,20 @@ class LevelTests(unittest.TestCase):
                         titleSHA256=sha256(title.encode()).hexdigest())
         link = '<link href="https://bunpro.jp/grammar_points/から-because" rel="canonical">'
 
-        def doc(tags):
-            return f"<head><title>{title}</title>{tags}</head><p>text</p>".encode()
+        def doc(tags, **changes):
+            entry = dict(type_snake="grammar_point", slug="から-because", level="JLPT5")
+            data = {"props": {"pageProps": {"reviewable": {**entry, **changes}, "related": [entry]}}}
+            return (f'<head><title>{title}</title>{tags}</head><p id="meaning">text</p>'
+                    f'<script id="__NEXT_DATA__">{json.dumps(data)}</script>').encode()
 
         jlpt_levels.verify_title(doc(link), citation)
+        for changes in (dict(level="JLPT4"), dict(slug="から"), dict(type_snake="vocab")):
+            with self.assertRaisesRegex(ValueError, "Bunpro grammar entry"):
+                jlpt_levels.verify_title(doc(link, **changes), citation)
+        with self.assertRaisesRegex(ValueError, "missing anchor"):
+            jlpt_levels.verify_title(doc(link).replace(b'meaning', b'other'), citation)
+        with self.assertRaisesRegex(ValueError, "missing text"):
+            jlpt_levels.verify_title(doc(link), dict(citation, sourceURL=url + "#:~:text=changed"))
         for tags in ("", link + link, link.replace("-because", ""), f"<template>{link}</template>"):
             with self.assertRaisesRegex(ValueError, "Bunpro grammar entry"):
                 jlpt_levels.verify_title(doc(tags), citation)
