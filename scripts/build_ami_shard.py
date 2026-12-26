@@ -14,7 +14,7 @@ from ami_examples import read_pairs
 
 ADAPTER_REVISION = "ebad518537ce79c6f5df6ce5162db5921a8e0a79"
 SELECTION = Path(__file__).resolve().parents[1] / "references/ami-selection.json"
-SELECTION_SHA256 = "25c695ff5ca21fa9d9e92fe215b81d2a193ae719fa8ee320af3f85239a09efd7"
+SELECTION_SHA256 = "087bcb7cc88215286bb4be633552f3f5540c859c822c99fa291ffadb540da13a"
 ADAPTER_SELECTION = "src/manabi_sentence_db/ami_selection.json"
 
 

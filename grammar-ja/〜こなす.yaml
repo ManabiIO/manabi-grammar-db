@@ -3,6 +3,41 @@ ruleVersion: 5
 jmdictId: 1612850
 examples: []
 exampleSentences:
+- sentence: 皆さん見る限りこのホワイトボードを何とか使いこなしたようですね。
+  translations:
+    en: I think we've all managed to master the whiteboard there by looks of it, so, on to it.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '93'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: I think we've all managed to master the whiteboard there by looks of it, so, on to it.
+      publishedTextSHA256: ff2fe8caa0a5175f1a08a98f9f010e231dee76cd47d445f6067011a6e25c5372
+    translation:
+      language: ja
+      sentenceID: '93'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/test.json
+      publishedText: 皆さん見る限りこのホワイトボードを何とか使いこなしたようですね。
+      publishedTextSHA256: 4470441637a0e05182852429c29305c937472dfbbcd5276f97e33ed58f0d3187
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 36
+      split: test
+      meetingID: ES2003a
+      occurrenceID: sent_db398a8ce68b8dc44f84a072bf4ae138
+      translationID: tr_f51f93075215598b8ad18e850f701db0
+      reviewState: unreviewed
 - sentence: 英語を使いこなせるようになりたいです。
   translations:
     en: I'd like to master English.
