@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1449880
 examples: []
 exampleSentences:
+- sentence: よって、この事件に関しては、薩長の人間が関与していたとは到底考えられない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02979
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '45'
+      url: https://ja.wikipedia.org/w/index.php?curid=292149
+      publishedText: よって、この事件に関しては、薩長の人間が関与していたとは到底考えられない。
+      publishedTextSHA256: 1d7f8c97dce57e02b81007c9896093287d2046e991b7065b5ddb4529d1cb63b2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02979.xml
+      sha256: 154da3fd1adb65feedf74fdfcf1d28d2db6b6abfe9357224e5caa46590e218a0
+      title: 広沢真臣
+      pageID: '292149'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TE_5526
+      copyright: copyright (c) 2010 PANYNJ(id:38638), Reggaeman(id:6214), 水野白楓(id:22811), 松茸(id:27535), Cprobot(id:97843), 陽一(id:92099), Hddsd(id:99893), Greenland4(id:114494), Arpeggio(id:9385), パの字(id:34188), WingsRadar(id:213443), Dr jimmy(id:111486), Boa(id:20845), 上田隼人(id:23104), 代言人(id:33675), BBG(id:124711), Point136(id:211299), 竹麦魚(id:11012), トホホ川(id:50502), Maakun(id:16735), 10cm(id:147838), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=292149&action=history
+    attribution: 'copyright (c) 2010 PANYNJ(id:38638), Reggaeman(id:6214), 水野白楓(id:22811), 松茸(id:27535), Cprobot(id:97843), 陽一(id:92099), Hddsd(id:99893), Greenland4(id:114494), Arpeggio(id:9385), パの字(id:34188), WingsRadar(id:213443), Dr jimmy(id:111486), Boa(id:20845), 上田隼人(id:23104), 代言人(id:33675), BBG(id:124711), Point136(id:211299), 竹麦魚(id:11012), トホホ川(id:50502), Maakun(id:16735), 10cm(id:147838), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c81b5d1b9d2fdc5a23a2635fa1b2a9e2
+      translationID: tr_a015290ed593b24c8f87f4a18a36ef54
+    translation:
+      language: en
+      sentenceID: '45'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Therefore, it is impossible to think that someone of Saccho was involved in this case.
+      publishedTextSHA256: a0809e52ad92f6976b528b4634620f150a2e42c790c2182089555fd822126cec
+  translations:
+    en: Therefore, it is impossible to think that someone of Saccho was involved in this case.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "そんなことをする気には到底なれないね。"
   translations:
     en: "I can't bring myself to do such a thing."

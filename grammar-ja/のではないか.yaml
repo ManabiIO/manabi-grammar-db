@@ -12,6 +12,47 @@ alternativeForms:
 - ではないでしょうか
 - んじゃないかな
 exampleSentences:
+- sentence: 内藤五郎の居館があったのではないかと思われている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00311
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '121'
+      url: https://ja.wikipedia.org/w/index.php?curid=1627152
+      publishedText: 内藤五郎の居館があったのではないかと思われている。
+      publishedTextSHA256: e01598e7ff2afb2d25a45ca1c5e34209851ed09a85b6833a4aafcd2151731f3c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00311.xml
+      sha256: 6c496de2049d3c91260f81a22336db40e939ccb8e41e63c389f0c9a7f4bd8f01
+      title: 八木城 (丹波国)
+      pageID: '1627152'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HM_4567
+      copyright: copyright (c) 2010 Caviler(id:256245), 子パンダ(id:178397), クモハモハ大王(id:185685), Aotake(id:34929), 水野白楓(id:22811), 越中掾(id:149423), ブレイズマン(id:183852), Dvorak2008(id:254100), Volfgang(id:98768), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1627152&action=history
+    attribution: 'copyright (c) 2010 Caviler(id:256245), 子パンダ(id:178397), クモハモハ大王(id:185685), Aotake(id:34929), 水野白楓(id:22811), 越中掾(id:149423), ブレイズマン(id:183852), Dvorak2008(id:254100), Volfgang(id:98768), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_075f051453d97910467e61faeebf655a
+      translationID: tr_a6369a2cacaebc4bd909cf8642a856dd
+    translation:
+      language: en
+      sentenceID: '121'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is thought that the residence of Goro NAITO may have been located here.
+      publishedTextSHA256: 63a0174e94b959736d0826350adc88162aeb85e8ab94b380407fd6a783527d62
+  translations:
+    en: It is thought that the residence of Goro NAITO may have been located here.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 自信はないが、彼女は来るのではないかと思う。
   translations:
     en: I am not sure but she may come.

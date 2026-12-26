@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1588760
 examples: []
 exampleSentences:
+- sentence: この二人の功績なくして今日の本願寺は存在し得なかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01523
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '63'
+      url: https://ja.wikipedia.org/w/index.php?curid=790827
+      publishedText: この二人の功績なくして今日の本願寺は存在し得なかった。
+      publishedTextSHA256: 746c348b6d68dd7d22ac4de2f81d8c95f449071090dce3b81f75f00b4baf9b27
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01523.xml
+      sha256: 8e63ac35c8ad1dbe300d4a41a676f5a1527905463f593220fbd5b21f8feb7fdf
+      title: 享禄・天文の乱
+      pageID: '790827'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MW_6654
+      copyright: copyright (c) 2010 赤井彗星(id:18381), 与左衛門(id:159462), ZassouTori(id:136771), Sarusaru(id:52747), Kangoshiyouichi(id:100531), 経済準学士(id:22656), 水野白楓(id:22811), 日本一弱い男(id:92046), Point136(id:211299), ブレイズマン(id:183852), Comyu(id:58135), Toki-ho(id:10691), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=790827&action=history
+    attribution: 'copyright (c) 2010 赤井彗星(id:18381), 与左衛門(id:159462), ZassouTori(id:136771), Sarusaru(id:52747), Kangoshiyouichi(id:100531), 経済準学士(id:22656), 水野白楓(id:22811), 日本一弱い男(id:92046), Point136(id:211299), ブレイズマン(id:183852), Comyu(id:58135), Toki-ho(id:10691), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_60385e8be1a745fc02bd354ef4e188b0
+      translationID: tr_68c1b8b1e4e4de6e730ed07bcb5b59c4
+    translation:
+      language: en
+      sentenceID: '63'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The present Hongan-ji Temple could not exist without the cooperation of these two priests.
+      publishedTextSHA256: b072ca37785fc1be2461a410e12fab4695d538d1d54f0e7aa47b026495657607
+  translations:
+    en: The present Hongan-ji Temple could not exist without the cooperation of these two priests.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "今日なし得る事を明日まで延ばすな。"
   translations:
     en: "Never put off to tomorrow what you can do today."

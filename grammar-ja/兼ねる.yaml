@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1256520
 examples: []
 exampleSentences:
+- sentence: 秋田城司介良岑近は防戦しかねて逃亡した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00285
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=361149
+      publishedText: 秋田城司介良岑近は防戦しかねて逃亡した。
+      publishedTextSHA256: 74f4003c43d848b2e2233fc4f256807c8c7dd00258cb749ad1dbb031a29db07f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00285.xml
+      sha256: b5b1df8e2da95a8803bee64342f90c419ee9cae375bc21d4db61fec5d0f66141
+      title: 元慶の乱
+      pageID: '361149'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 Kiyok(id:76023), FCTR3(id:246533), Cyuuritsu Na Shitenn(id:102276), Reggaeman(id:6214), Law soma(id:45202), 怪蘇(id:45514), 味っ子(id:17086), YOSHI438(id:174755), らんで(id:58934), 小者(id:172526), Hotsuregua(id:99069), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=361149&action=history
+    attribution: 'copyright (c) 2010 Kiyok(id:76023), FCTR3(id:246533), Cyuuritsu Na Shitenn(id:102276), Reggaeman(id:6214), Law soma(id:45202), 怪蘇(id:45514), 味っ子(id:17086), YOSHI438(id:174755), らんで(id:58934), 小者(id:172526), Hotsuregua(id:99069), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2282abc9cb09db81c0b3e1b7123d7c62
+      translationID: tr_08112abd1df7c1f6604dfbd1172e6394
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Chikashi YOSHIMINE, the lord of Akita-jo Castle, had difficulty defending the castle and was forced to escape.
+      publishedTextSHA256: 3cf43c7e3055e07616b3e2b4bfe3df6c51a4121803d09633b083e09373f5bc2e
+  translations:
+    en: Chikashi YOSHIMINE, the lord of Akita-jo Castle, had difficulty defending the castle and was forced to escape.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "早速には返事をしかねます。"
   translations:
     en: "I can not give you an immediate answer."

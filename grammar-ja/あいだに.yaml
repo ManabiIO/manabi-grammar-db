@@ -10,6 +10,47 @@ alternativeForms:
 - ている間に
 - の間に
 exampleSentences:
+- sentence: 熊坂は樺戸にいる間に村人に絵を教えていたという。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03434
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '24'
+      url: https://ja.wikipedia.org/w/index.php?curid=479443
+      publishedText: 熊坂は樺戸にいる間に村人に絵を教えていたという。
+      publishedTextSHA256: 0797b85ca25fd8f928678af70b60ef22ef7168da9b332ca9f6c2d33aa33fb48b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03434.xml
+      sha256: 6f43b9576687ad36d9e25483d153d9e93d38b2530e3ff259d8ea8b0ffa2fab71
+      title: 月形潔
+      pageID: '479443'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YY_6632
+      copyright: copyright (c) 2010 パの字(id:34188), 海亀(id:48936), ZassouTori(id:136771), BBG(id:124711), 代言人(id:33675), Prism11 VYB05736(id:171949), Complex01(id:10454), BitBucket(id:30999), Him56(id:137349), としぴい(id:161011), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=479443&action=history
+    attribution: 'copyright (c) 2010 パの字(id:34188), 海亀(id:48936), ZassouTori(id:136771), BBG(id:124711), 代言人(id:33675), Prism11 VYB05736(id:171949), Complex01(id:10454), BitBucket(id:30999), Him56(id:137349), としぴい(id:161011), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ecfd3a7500ca4ccfe5c846ff694b1dd9
+      translationID: tr_04206e9c4bef278e6ff942e2f6a2c415
+    translation:
+      language: en
+      sentenceID: '24'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: KUMASAKA is said to have taught painting to village people while he was in Kabato.
+      publishedTextSHA256: 5780199483aba1010eeb4f2d032b4fe159d03d1608a183eaa1844580a07a2218
+  translations:
+    en: KUMASAKA is said to have taught painting to village people while he was in Kabato.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 私は彼が日本にいるあいだに会いました。
   translations:
     en: I met him while he was in Japan.

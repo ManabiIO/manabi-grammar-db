@@ -7,6 +7,41 @@ alternativeForms:
 - かもしれません
 - かも
 exampleSentences:
+- sentence: それは良いアイデアかもしれません。
+  translations:
+    en: That could be a good idea.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '218'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: That could be a good idea.
+      publishedTextSHA256: 5806127530b938959bff5bb78fbc11f43db57960f033603510d966f3ca7d1cf5
+    translation:
+      language: ja
+      sentenceID: '218'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: それは良いアイデアかもしれません。
+      publishedTextSHA256: 8de97a3ae92e626c4daf2d646894fa36d3c203ad455884a8d8e47cedb458ebfb
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 4
+      split: train
+      meetingID: ES2004c
+      occurrenceID: sent_939505cd42ca1faad029b6402953f9c6
+      translationID: tr_17cd8aa19ffc69e53507b57f4b83416f
+      reviewState: unreviewed
 - sentence: 彼の言ったことは本当かもしれない。
   translations:
     en: What he said may well be true.
@@ -97,38 +132,3 @@ exampleSentences:
       line: 391
       occurrenceID: sent_fb00cadae43461f5e54134d131d72d49
       translationID: tr_44c9cda6498c20c200e522a5a50586ef
-- sentence: それは良いアイデアかもしれません。
-  translations:
-    en: That could be a good idea.
-  translationOrigin: human-original
-  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
-  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
-  provenance:
-    provider: AMI Meeting Parallel Corpus
-    original:
-      language: en
-      sentenceID: '218'
-      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
-      publishedText: That could be a good idea.
-      publishedTextSHA256: 5806127530b938959bff5bb78fbc11f43db57960f033603510d966f3ca7d1cf5
-    translation:
-      language: ja
-      sentenceID: '218'
-      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
-      publishedText: それは良いアイデアかもしれません。
-      publishedTextSHA256: 8de97a3ae92e626c4daf2d646894fa36d3c203ad455884a8d8e47cedb458ebfb
-    translationRelation: english-original
-    license:
-      id: CC-BY-4.0
-      url: https://creativecommons.org/licenses/by/4.0/
-    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
-    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
-    sentenceDB:
-      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
-      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
-      line: 4
-      split: train
-      meetingID: ES2004c
-      occurrenceID: sent_939505cd42ca1faad029b6402953f9c6
-      translationID: tr_17cd8aa19ffc69e53507b57f4b83416f
-      reviewState: unreviewed

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1007340
 examples: []
 exampleSentences:
+- sentence: これは中でシテが装束を替えられるだけの大きさがある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00026
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '167'
+      url: https://ja.wikipedia.org/w/index.php?curid=56152
+      publishedText: これは中でシテが装束を替えられるだけの大きさがある。
+      publishedTextSHA256: ba37a08d3ff6fea27d69a0a8120871ed9198837e1ce07747877c805c087468d4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00026.xml
+      sha256: 27f35d30d4e48a950bd4cdd0f5386ad94ad0209beaa80955480787dd33cedaf0
+      title: 能
+      pageID: '56152'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: HL_1414
+      copyright: copyright (c) 2010 Sat666(id:127263), Ex Lion Tamer(id:48550), Nnh(id:474), Eskimbot(id:29676), Sina(id:10021), Kaihsu(id:219), Jazzy(id:3202), Mosesofmason(id:17402), ＋－(id:17104), でここ(id:9565), ファービィ(id:129184), TY(id:1386), BotMultichill(id:132395), Shadow ump(id:112836), ゴーヤーズ(id:65897), FlaBot(id:30804), Toki-ho(id:10691), Pacifico(id:64929), Mikomaid(id:56139), Starbacks(id:1018), Memosa(id:131221), NekoJaNekoJa(id:23311), BOT-Superzerocool(id:65015), Escarbot(id:59151), Tsujigiri(id:30242), ウランボルグ(id:133757), Shota(id:10854), Petty(id:43013), 辻朋季(id:118399), Rusk(id:9895), Rtdujtu(id:88932), SuisuiBot(id:10165), R28Bot(id:177951), Thearin(id:41941), Alexbot(id:157199), NDR(id:5500), Bot-Schafter(id:94967), 海の家(id:26045), Suisui(id:69), 権田原(id:11079), Jade0416(id:104181), 釣ちごちゅが(id:22605), ノルゲイ(id:165463), Caicai(id:107989), Eno(id:18745), Exi2(id:96795), D.h(id:79056), Chun-hian(id:17933), もけけんぬ(id:150821), Tjan(id:17305), Toto-tarou(id:16648), Etwas(id:186009), Murayamashi(id:73084), さららゆら(id:12274), Penpen(id:18815), 宝塚ファミリーランド(id:161197), Azucar(id:20348), Daich(id:202626), Rei-bot(id:94097), くっちゃめ(id:86793), Chobot(id:20846), Ficbot(id:156903), 竹麦魚(id:11012), Izayohi(id:13095), Hanabi123(id:10476), 水野白楓(id:22811), Iwatake(id:32921), 逃亡者(id:14864), MH(id:1586), Peachkiller(id:99202), はった(id:100885), クロックロン(id:102654), 竃馬(id:102733), Shouden(id:38327), アニメ編集部部長(id:169521), Miya(id:1881), Kangoshiyouichi(id:100531), Ponsaku(id:31417), Seelee(id:149131), U.S.S.Momotaro(id:646), Louperibot(id:128971), LeonardoRob0t(id:25875), Saaki(id:43602), SieBot(id:126695), Binh Giang(id:79801), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=56152&action=history
+    attribution: 'copyright (c) 2010 Sat666(id:127263), Ex Lion Tamer(id:48550), Nnh(id:474), Eskimbot(id:29676), Sina(id:10021), Kaihsu(id:219), Jazzy(id:3202), Mosesofmason(id:17402), ＋－(id:17104), でここ(id:9565), ファービィ(id:129184), TY(id:1386), BotMultichill(id:132395), Shadow ump(id:112836), ゴーヤーズ(id:65897), FlaBot(id:30804), Toki-ho(id:10691), Pacifico(id:64929), Mikomaid(id:56139), Starbacks(id:1018), Memosa(id:131221), NekoJaNekoJa(id:23311), BOT-Superzerocool(id:65015), Escarbot(id:59151), Tsujigiri(id:30242), ウランボルグ(id:133757), Shota(id:10854), Petty(id:43013), 辻朋季(id:118399), Rusk(id:9895), Rtdujtu(id:88932), SuisuiBot(id:10165), R28Bot(id:177951), Thearin(id:41941), Alexbot(id:157199), NDR(id:5500), Bot-Schafter(id:94967), 海の家(id:26045), Suisui(id:69), 権田原(id:11079), Jade0416(id:104181), 釣ちごちゅが(id:22605), ノルゲイ(id:165463), Caicai(id:107989), Eno(id:18745), Exi2(id:96795), D.h(id:79056), Chun-hian(id:17933), もけけんぬ(id:150821), Tjan(id:17305), Toto-tarou(id:16648), Etwas(id:186009), Murayamashi(id:73084), さららゆら(id:12274), Penpen(id:18815), 宝塚ファミリーランド(id:161197), Azucar(id:20348), Daich(id:202626), Rei-bot(id:94097), くっちゃめ(id:86793), Chobot(id:20846), Ficbot(id:156903), 竹麦魚(id:11012), Izayohi(id:13095), Hanabi123(id:10476), 水野白楓(id:22811), Iwatake(id:32921), 逃亡者(id:14864), MH(id:1586), Peachkiller(id:99202), はった(id:100885), クロックロン(id:102654), 竃馬(id:102733), Shouden(id:38327), アニメ編集部部長(id:169521), Miya(id:1881), Kangoshiyouichi(id:100531), Ponsaku(id:31417), Seelee(id:149131), U.S.S.Momotaro(id:646), Louperibot(id:128971), LeonardoRob0t(id:25875), Saaki(id:43602), SieBot(id:126695), Binh Giang(id:79801), 栗花落(id:96208), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3dfe6a2bb4feb3dc118f4b033375be0d
+      translationID: tr_2560ea6227d7b73da1406da55f693cfd
+    translation:
+      language: en
+      sentenceID: '167'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This is big enough for the protagonist (shite) to change costumes inside.
+      publishedTextSHA256: e20ec44587009bd23ed425b189362299f3778f312efe636e88bdbfa28b5b3125
+  translations:
+    en: This is big enough for the protagonist (shite) to change costumes inside.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "彼に必要なだけのお金を貸してやりなさい。"
   translations:
     en: "Lend him as much money as he needs."

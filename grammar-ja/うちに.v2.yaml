@@ -5,6 +5,47 @@ jmdictMappings:
   form: "内 + に"
 examples: []
 exampleSentences:
+- sentence: 鮮度の良い材料を使用して調理をし、鮮度の良いうちに提供される。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01909
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=831418
+      publishedText: 鮮度の良い材料を使用して調理をし、鮮度の良いうちに提供される。
+      publishedTextSHA256: a6b7a4a23d90fd4fe61889e1b87c7a6da09972b1d2be57b2bbd545270b7c6055
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01909.xml
+      sha256: 4ce81148598c57779d5cab1a0ee9e5bbf54a436b3f52fba85666ef4243ef2924
+      title: 寿司屋
+      pageID: '831418'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_5965
+      copyright: copyright (c) 2010 Monaneko(id:28864), 妖精書士(id:101212), Papamaruchan22(id:71152), ととりん(id:31982), J8takagi(id:20409), （あ）(id:81659), Mishika(id:276), No Barnstar Required(id:102665), Yatobi(id:9686), 00ykj00(id:104284), Himetv(id:21833), Opponent(id:720), Fryed-peach(id:63402), 氷鷺(id:73707), 竃馬(id:102733), たまけん(id:117243), 306E(id:132257), Knua(id:66861), Point136(id:211299), 獅子の鬣(id:147190), わたあめひみつ(id:81640), やすとし(id:63220), Totti(id:35433), Comyu(id:58135), Peek-poke(id:68004), Excavator(id:25917), Remington(id:98835), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=831418&action=history
+    attribution: 'copyright (c) 2010 Monaneko(id:28864), 妖精書士(id:101212), Papamaruchan22(id:71152), ととりん(id:31982), J8takagi(id:20409), （あ）(id:81659), Mishika(id:276), No Barnstar Required(id:102665), Yatobi(id:9686), 00ykj00(id:104284), Himetv(id:21833), Opponent(id:720), Fryed-peach(id:63402), 氷鷺(id:73707), 竃馬(id:102733), たまけん(id:117243), 306E(id:132257), Knua(id:66861), Point136(id:211299), 獅子の鬣(id:147190), わたあめひみつ(id:81640), やすとし(id:63220), Totti(id:35433), Comyu(id:58135), Peek-poke(id:68004), Excavator(id:25917), Remington(id:98835), っ(id:4481), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a472535546836d8b81dc5e7998f62253
+      translationID: tr_c640dafeecc69f8c5c217eb1c16aa515
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Fresh materials are used and cooked and served while fresh.
+      publishedTextSHA256: c37b957dac8264e339317dd804f85ef04ffac22f050cd405da1da55d963b336e
+  translations:
+    en: Fresh materials are used and cooked and served while fresh.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私は、若いうちに禿げたくない。"
   translations:
     en: "I don't want to go bald when I'm still young."

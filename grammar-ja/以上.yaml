@@ -3,6 +3,47 @@ ruleVersion: 15
 jmdictId: 1155120
 examples: []
 exampleSentences:
+- sentence: ナンバープレートがある以上、車検の対象となる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00147
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '39'
+      url: https://ja.wikipedia.org/w/index.php?curid=375089
+      publishedText: ナンバープレートがある以上、車検の対象となる。
+      publishedTextSHA256: 27982e448465ef1e4c328df3ca5702d0badc553132f8595c36a67c0b43239882
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00147.xml
+      sha256: e84d7e6c4782b36f9b1c1a7d8c1a677aa2f88937fcc9da0654e1ee858e72ba5e
+      title: 御料車
+      pageID: '375089'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 JunK(id:14563), NKEISK(id:17523), 合歓(id:86256), Dream100(id:41924), Kasiv(id:15653), Rusk(id:9895), Cmc(id:47775), 橄欖岩(id:24996), Misola(id:36747), Kropsoq(id:10072), 306E(id:132257), Kone(id:377), Hatsukari715(id:34087), Muyo(id:14948), Komodo(id:45868), ウミユスリカ(id:9504), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=375089&action=history
+    attribution: 'copyright (c) 2010 JunK(id:14563), NKEISK(id:17523), 合歓(id:86256), Dream100(id:41924), Kasiv(id:15653), Rusk(id:9895), Cmc(id:47775), 橄欖岩(id:24996), Misola(id:36747), Kropsoq(id:10072), 306E(id:132257), Kone(id:377), Hatsukari715(id:34087), Muyo(id:14948), Komodo(id:45868), ウミユスリカ(id:9504), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3b66fa1bb6d2dd4d1f734031b6002c84
+      translationID: tr_875b30d8769b3d34409795f8196a0d5f
+    translation:
+      language: en
+      sentenceID: '39'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Because it has a number plate, a goryosha is also subjected to car safety inspections.
+      publishedTextSHA256: 38ad56e733ff330b75513c7d93b1a8e9b0c57e5987fd47d24a4a0d5a471e2099
+  translations:
+    en: Because it has a number plate, a goryosha is also subjected to car safety inspections.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "公僕も人間であること、また、人間である以上過ちを犯す可能性があることを、彼は認識している。"
   translations:
     en: "He realizes that public officials are human, and that as human beings they are capable of misjudgement."

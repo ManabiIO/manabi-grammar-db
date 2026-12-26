@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1008340
 examples: []
 exampleSentences:
+- sentence: 周辺は住宅地である。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00138
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=77108
+      publishedText: 周辺は住宅地である。
+      publishedTextSHA256: d6a1f9e4ba49e879b501e485fc98883512d2ea1c2c4fd6cb13a2624ea7a03a74
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00138.xml
+      sha256: b8f1166db8f0f709190f853a8a1e7b2f118b5789323e66c78a321586a78158d9
+      title: 太秦駅
+      pageID: '77108'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 Rsa(id:38453), Tigers0022(id:59186), 霧木諒二(id:9795), 城山(id:104901), Etopirica(id:32491), Hikichimin Jr.(id:147077), Yuta415(id:149253), Wikipedianet(id:9608), Goncyan(id:92158), Utsuda(id:605), Highexpress(id:48556), Rusk(id:9895), Sunen(id:10700), Matsukaze(id:51778), 継之助(id:39352), Hidama(id:73276), R28Bot(id:177951), Chobot(id:20846), Naka64(id:5050), CC(id:4162), Hirotaro(id:1437), Ogeshi(id:80487), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=77108&action=history
+    attribution: 'copyright (c) 2010 Rsa(id:38453), Tigers0022(id:59186), 霧木諒二(id:9795), 城山(id:104901), Etopirica(id:32491), Hikichimin Jr.(id:147077), Yuta415(id:149253), Wikipedianet(id:9608), Goncyan(id:92158), Utsuda(id:605), Highexpress(id:48556), Rusk(id:9895), Sunen(id:10700), Matsukaze(id:51778), 継之助(id:39352), Hidama(id:73276), R28Bot(id:177951), Chobot(id:20846), Naka64(id:5050), CC(id:4162), Hirotaro(id:1437), Ogeshi(id:80487), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c25d103dd4d68dc65cc44ab23e8f81d3
+      translationID: tr_820a97a85862fc2fd891d199551907e8
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The neighborhood is a residential area.
+      publishedTextSHA256: 4465f486b0f62ed42ef98555fffe7631e02fb8dd856b2a203e6652ecb73fc154
+  translations:
+    en: The neighborhood is a residential area.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "電話はひとつの通信手段である。"
   translations:
     en: "The telephone is a means of communication."

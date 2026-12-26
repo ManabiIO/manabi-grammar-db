@@ -3,6 +3,47 @@ ruleVersion: 7
 jmdictId: 1264610
 examples: []
 exampleSentences:
+- sentence: 実際に都城制が導入された初めての都は、確認できる限り、694年の藤原京が最初であろうといわれている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01697
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1233746
+      publishedText: 実際に都城制が導入された初めての都は、確認できる限り、694年の藤原京が最初であろうといわれている。
+      publishedTextSHA256: 37aa6d4807e7b40d358f8e01a6a1515f400e08ef75bd63fd554bc1fab0e48d5b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01697.xml
+      sha256: 79d022d75ca029fa51599e676b86380b4aef6ed5b6dc7ca8b7a80acd37177162
+      title: 都城制
+      pageID: '1233746'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TN_6710
+      copyright: copyright (c) 2010 うぃき野郎(id:53567), Point136(id:211299), 竃馬(id:102733), 江口磐世☆(id:168037), Ganman(id:96316), IwaimBot(id:190695), Uraios(id:72687), Kaboyose-DSD(id:123658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1233746&action=history
+    attribution: 'copyright (c) 2010 うぃき野郎(id:53567), Point136(id:211299), 竃馬(id:102733), 江口磐世☆(id:168037), Ganman(id:96316), IwaimBot(id:190695), Uraios(id:72687), Kaboyose-DSD(id:123658), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_df35d812ed48d3c3ba3907b9adf00f1e
+      translationID: tr_0830b7ff079957cbd6b874f6d5059b9a
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The first capital that actually adopted Tojo system, as far as we can ascertain, was Fujiwara-kyo, which was established in 694.
+      publishedTextSHA256: 88af6ad81a325601018e7be09a1250098a001be50b72dd05120fe80c6f84908f
+  translations:
+    en: The first capital that actually adopted Tojo system, as far as we can ascertain, was Fujiwara-kyo, which was established in 694.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "生きているかぎり彼女は彼の親切を忘れなかった。"
   translations:
     en: "She did not forget his kindness as long as she lived."

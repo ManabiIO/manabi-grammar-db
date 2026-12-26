@@ -3,6 +3,47 @@ ruleVersion: 1
 jmdictId: 2847488
 examples: []
 exampleSentences:
+- sentence: それから時間が経って、意休が三浦屋から出てくる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01709
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '370'
+      url: https://ja.wikipedia.org/w/index.php?curid=208417
+      publishedText: それから時間が経って、意休が三浦屋から出てくる。
+      publishedTextSHA256: 9e8b5b840c07b2642da74dc3e06b7c74e0f1b92a43b707ce2afd3c5dca6a00ae
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01709.xml
+      sha256: eecdb7b8744d7c45d877f3c71322daea6bd233862db1a375a255a368ac479e3f
+      title: 助六
+      pageID: '208417'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 Ligar(id:12623), Amot(id:54957), PANYNJ(id:38638), ととりん(id:31982), Makiri(id:148187), 江口磐世☆(id:168037), Charenji(id:7908), Nighthawks(id:36125), D.h(id:79056), Extrahitz(id:26245), Yanahan(id:2437), Tribot(id:186681), Yhiroyuki(id:84500), ShikiH(id:181574), 白拍子花子(id:244805), ＋－(id:17104), Upsa(id:126256), ΑΩ(id:197298), MB500SLC(id:73218), R28Bot(id:177951), Point136(id:211299), Number4(id:205983), TANUKI(id:28527), 白糸(id:47025), Toki-ho(id:10691), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=208417&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Amot(id:54957), PANYNJ(id:38638), ととりん(id:31982), Makiri(id:148187), 江口磐世☆(id:168037), Charenji(id:7908), Nighthawks(id:36125), D.h(id:79056), Extrahitz(id:26245), Yanahan(id:2437), Tribot(id:186681), Yhiroyuki(id:84500), ShikiH(id:181574), 白拍子花子(id:244805), ＋－(id:17104), Upsa(id:126256), ΑΩ(id:197298), MB500SLC(id:73218), R28Bot(id:177951), Point136(id:211299), Number4(id:205983), TANUKI(id:28527), 白糸(id:47025), Toki-ho(id:10691), Tak1701d(id:109054), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d532efed7d2e0966c32b37456e18cdbf
+      translationID: tr_8468e148bd68203cfc1f1da4e0ebdfdc
+    translation:
+      language: en
+      sentenceID: '370'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After a while, Ikyu comes out of Miuraya.
+      publishedTextSHA256: 815ef4068b68bab6a55a2b0f24630b1b17a9df044df9ad26d9c94761260e5f9d
+  translations:
+    en: After a while, Ikyu comes out of Miuraya.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "時間がたつのを忘れてしまった。"
   translations:
     en: "I lost track of time."

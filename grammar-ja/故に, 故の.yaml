@@ -6,6 +6,47 @@ alternativeForms:
 - 故に
 - 故の
 exampleSentences:
+- sentence: 故に尊王志士達から憎まれた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02511
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '47'
+      url: https://ja.wikipedia.org/w/index.php?curid=43547
+      publishedText: 故に尊王志士達から憎まれた。
+      publishedTextSHA256: 76418efd4e50464a4d225f86ed12f5cc344130652e69f04994ea8ea61a29efd5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02511.xml
+      sha256: 2f49cbfc54f70a729eab8faa6c5444a29c833726947544625548805578480f4e
+      title: 井伊直弼
+      pageID: '43547'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CA_6434
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Trudi3194(id:283128), Papamaruchan22(id:71152), 大塚愛(id:46184), 紀州太政大臣(id:42479), 0null0(id:582), Tast(id:29478), Kamakura(id:472), Greenland4(id:114494), Easyman(id:86871), Boa(id:20845), 新芽(id:50924), 日陰猫Joga(id:9749), Kanoe(id:17203), Point136(id:211299), Yas(id:739), Maakun(id:16735), Kouko0515(id:100370), Blackhouse(id:65078), M-sho-gun(id:88956), Mnd(id:15140), Carbuncle(id:346), Woyzzeck(id:8923), GoGoDoll(id:131511), 松茸(id:27535), Authority(id:10737), Himazin(id:22034), Captain76(id:213414), Hatsune(id:26654), SilvonenBot(id:190970), 完璧主義(id:24971), ドルチェット(id:46458), K66星雲(id:16609), Reggaeman(id:6214), 鹿両性証明(id:71252), 陽一(id:92099), Extrahitz(id:26245), Yen80(id:6146), 武蔵野武蔵(id:7343), Sgi1962(id:80778), Uraios(id:72687), 竜馬(id:14477), Kwjbot(id:191419), こぶまき(id:38278), 寂華(id:83725), 野草(id:110313), Izayohi(id:13095), Pinball1973(id:33613), やりたこ(id:113528), J-ishikawa(id:74471), 水野白楓(id:22811), Takuan-Osyou(id:67158), Aboshi(id:9318), Carkuni(id:79281), Tanuki Z(id:612), 左近将監(id:169081), Kyube(id:9866), Geogie(id:143809), Nobchim(id:21792), 上田隼人(id:23104), きゅうり(id:2182), シャさん(id:43303), Baffclan(id:499), WhiteWing(id:135913), Ponsaku(id:31417), Okippa(id:120238), Kuma83(id:31177), 羊鶴(id:7557), Louperibot(id:128971), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=43547&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Trudi3194(id:283128), Papamaruchan22(id:71152), 大塚愛(id:46184), 紀州太政大臣(id:42479), 0null0(id:582), Tast(id:29478), Kamakura(id:472), Greenland4(id:114494), Easyman(id:86871), Boa(id:20845), 新芽(id:50924), 日陰猫Joga(id:9749), Kanoe(id:17203), Point136(id:211299), Yas(id:739), Maakun(id:16735), Kouko0515(id:100370), Blackhouse(id:65078), M-sho-gun(id:88956), Mnd(id:15140), Carbuncle(id:346), Woyzzeck(id:8923), GoGoDoll(id:131511), 松茸(id:27535), Authority(id:10737), Himazin(id:22034), Captain76(id:213414), Hatsune(id:26654), SilvonenBot(id:190970), 完璧主義(id:24971), ドルチェット(id:46458), K66星雲(id:16609), Reggaeman(id:6214), 鹿両性証明(id:71252), 陽一(id:92099), Extrahitz(id:26245), Yen80(id:6146), 武蔵野武蔵(id:7343), Sgi1962(id:80778), Uraios(id:72687), 竜馬(id:14477), Kwjbot(id:191419), こぶまき(id:38278), 寂華(id:83725), 野草(id:110313), Izayohi(id:13095), Pinball1973(id:33613), やりたこ(id:113528), J-ishikawa(id:74471), 水野白楓(id:22811), Takuan-Osyou(id:67158), Aboshi(id:9318), Carkuni(id:79281), Tanuki Z(id:612), 左近将監(id:169081), Kyube(id:9866), Geogie(id:143809), Nobchim(id:21792), 上田隼人(id:23104), きゅうり(id:2182), シャさん(id:43303), Baffclan(id:499), WhiteWing(id:135913), Ponsaku(id:31417), Okippa(id:120238), Kuma83(id:31177), 羊鶴(id:7557), Louperibot(id:128971), きまま(id:183217), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b31bf24ff87fe19f082b0eaf775a1633
+      translationID: tr_6b075feb7511e24a180374f8fa959e78
+    translation:
+      language: en
+      sentenceID: '47'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Therefore, supporters of imperial rule detested him.
+      publishedTextSHA256: 42f32c4941d3baa84c2b0ddea65fae053ce68295191dcdc1fd464684e34969b9
+  translations:
+    en: Therefore, supporters of imperial rule detested him.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "その起源ゆえに、カナダ英語にはアメリカ英語とイギリス英語の両方の特徴がある。"
   translations:
     en: "Because of its origins, Canadian English has features of both American and British English."

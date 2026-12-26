@@ -11,6 +11,47 @@ alternativeForms:
 - やっぱり
 - やはり
 exampleSentences:
+- sentence: しかし、やはり圧力釜で炊いた方が良い。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01630
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '48'
+      url: https://ja.wikipedia.org/w/index.php?curid=24253
+      publishedText: しかし、やはり圧力釜で炊いた方が良い。
+      publishedTextSHA256: 9819f2816a921874a3a1432eb658e4dfcac7f1fbe304147e0202b107b19e0472
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01630.xml
+      sha256: af28008a1283da49a1886141ced638204a4c75546701513c0c71f3b34d1bb83b
+      title: 飯
+      pageID: '24253'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 Five-toed-sloth(id:85878), 大西洋鲑(id:267197), Roger(id:9883), Hokahoka(id:37244), Yanagi774(id:15206), Taurus(id:27580), Opponent(id:720), Michey.M(id:906), 橄欖岩(id:24996), くっちゃめ(id:86793), ポッポ・ピジョン(id:47079), Loveless(id:129239), Tamago915(id:11009), うぃき野郎(id:53567), Point136(id:211299), Yas(id:739), PuzzletChung(id:13816), Kozawa(id:672), 江口磐世☆(id:168037), マクガイア(id:33346), 毛抜き(id:45433), とろろ(id:88076), Fryed-peach(id:63402), Doratea(id:37080), 竃馬(id:102733), トトト(id:235842), Miketsukunibito(id:10208), Gamy-Gamy-Gamy(id:287400), 每日飞龙(id:263976), シャさん(id:43303), 上(id:14148), Nerimaman(id:61206), TTNN(id:99360), Alexbot(id:157199), ウミユスリカ(id:9504), Ptbotgourou(id:229657), Naripotter523(id:48588), Louperibot(id:128971), 1029man(id:93235), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24253&action=history
+    attribution: 'copyright (c) 2010 Five-toed-sloth(id:85878), 大西洋鲑(id:267197), Roger(id:9883), Hokahoka(id:37244), Yanagi774(id:15206), Taurus(id:27580), Opponent(id:720), Michey.M(id:906), 橄欖岩(id:24996), くっちゃめ(id:86793), ポッポ・ピジョン(id:47079), Loveless(id:129239), Tamago915(id:11009), うぃき野郎(id:53567), Point136(id:211299), Yas(id:739), PuzzletChung(id:13816), Kozawa(id:672), 江口磐世☆(id:168037), マクガイア(id:33346), 毛抜き(id:45433), とろろ(id:88076), Fryed-peach(id:63402), Doratea(id:37080), 竃馬(id:102733), トトト(id:235842), Miketsukunibito(id:10208), Gamy-Gamy-Gamy(id:287400), 每日飞龙(id:263976), シャさん(id:43303), 上(id:14148), Nerimaman(id:61206), TTNN(id:99360), Alexbot(id:157199), ウミユスリカ(id:9504), Ptbotgourou(id:229657), Naripotter523(id:48588), Louperibot(id:128971), 1029man(id:93235), ホイップ(id:44812), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2938471f2d7e77a34c0cee90e802436a
+      translationID: tr_b8252ecd163bb4f78daf0493492a79e5
+    translation:
+      language: en
+      sentenceID: '48'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, it is still better to cook it in a pressure cooker.
+      publishedTextSHA256: ae3d879ceb045686e287daf654829c6f9953c6c1d7d1254904f84934a6ad2941
+  translations:
+    en: However, it is still better to cook it in a pressure cooker.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "和菓子にはやっぱり日本茶が合う。"
   translations:
     en: "Indeed, Japanese sweets go well with Japanese tea."

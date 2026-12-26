@@ -5,6 +5,47 @@ jmdictMappings:
   form: "に + する"
 examples: []
 exampleSentences:
+- sentence: 米、ムギ、ダイズ、アズキ、ゴマを粉にしてこねる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01071
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '61'
+      url: https://ja.wikipedia.org/w/index.php?curid=163781
+      publishedText: 米、ムギ、ダイズ、アズキ、ゴマを粉にしてこねる。
+      publishedTextSHA256: 3e813762c0c296e8644d3b69af6a2f4d2b577a0d669a289216422cb8125eb8f5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01071.xml
+      sha256: 0319b17c1376de573cc10b8aae3bb862f38cd5919d4537390fc9aec438b3bb46
+      title: 唐菓子
+      pageID: '163781'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_4746
+      copyright: copyright (c) 2010 Point136(id:211299), 桜井悠士(id:72420), 竃馬(id:102733), どんどん(id:172259), Okapia2(id:98589), 宝塚ファミリーランド(id:161197), Nighthawks(id:36125), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=163781&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), 桜井悠士(id:72420), 竃馬(id:102733), どんどん(id:172259), Okapia2(id:98589), 宝塚ファミリーランド(id:161197), Nighthawks(id:36125), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_03e7fd4264c9d7a022f4be28e32b7c05
+      translationID: tr_09994bb6cd1dd51f756e5d476f99ff4e
+    translation:
+      language: en
+      sentenceID: '61'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: To make this, grind rice, wheat, soy beans, azuki beans, sesame into powder, and knead it.
+      publishedTextSHA256: 3e45dc1412c5a9a34e3f391de34b1fb5be7567a236285b50fc4faaecdf9dc3ec
+  translations:
+    en: To make this, grind rice, wheat, soy beans, azuki beans, sesame into powder, and knead it.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私たちは小麦をひいて粉にする。"
   translations:
     en: "We grind wheat into flour."

@@ -3,6 +3,47 @@ ruleVersion: 2
 jmdictId: 2138260
 examples: []
 exampleSentences:
+- sentence: 単なる諮問機関であって議会ではないためその議決は拘束力を持たなかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00948
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '118'
+      url: https://ja.wikipedia.org/w/index.php?curid=41648
+      publishedText: 単なる諮問機関であって議会ではないためその議決は拘束力を持たなかった。
+      publishedTextSHA256: f37120d312726852f41df6a1e0e89f2a3c5ffdf04e622d38377d1bf1101e6c68
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00948.xml
+      sha256: 8e4695c2575d788ba12647b1d2cb4e89f8c20b9e62744ed1e8431f4d3858bb03
+      title: 朝鮮総督府
+      pageID: '41648'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Laurenceming(id:231726), R-h(id:46562), Yasumi(id:44933), K122(id:17357), Topact(id:216492), 経済準学士(id:22656), 22010515528(id:43149), おはぐろ蜻蛉(id:8405), Gedz(id:14192), 時名(id:133589), Boomy(id:190121), Takeler(id:51437), 赤井彗星(id:18381), Commonsenses(id:11185), カイの迷宮(id:72682), Katze Fleischer(id:264990), Lulusuke(id:44392), Point136(id:211299), Shimoxx(id:9332), Gogogo123(id:257224), ロリ(id:613), いろはにほへと(id:89648), Haeha(id:9372), Carp1(id:174572), Stanislaus(id:1806), Cinnamon(id:11208), Memosa(id:131221), YODAFON(id:161109), Date7.1(id:224116), Amaki bo(id:13580), Hufc(id:215188), MDR-SK(id:192066), じじい50(真の伯父)(id:195174), Tietew(id:4054), Otraff(id:97860), 石田不成(id:45815), ＮｉＫｅ(id:7512), JongGuk(id:26258), Myokoyado(id:160551), Suisui(id:69), 一粒(id:144649), Iosif(id:31044), Seiginow(id:251179), Kawai(id:5634), Tom-spring(id:42457), ゲシュタポ(id:180925), Woodport(id:26192), Qazzx(id:8772), ムカイ(id:72972), Johncapistrano(id:969), パンスト(id:45717), Dondokken(id:246411), SRIA(id:56609), Chobot(id:20846), Kone(id:377), Loveless(id:129239), Clinamen(id:42894), Bankokuya(id:91191), LERK(id:4460), あばさー(id:95106), Poe(id:16973), Oyoyoyo(id:196287), 武者小路(id:180493), わんこそば(id:43404), Cuaxdon(id:217395), Omodaka(id:17013), Shinkansen(id:13703), 榎(id:91458), Prefecture(id:26164), ΑΩ(id:197298), Stormbringer001(id:213295), Corwin(id:973), Akimoto(id:6951), Trek011(id:7105), Meat ball(id:19377), Tokugawa(id:61656), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=41648&action=history
+    attribution: 'copyright (c) 2010 Laurenceming(id:231726), R-h(id:46562), Yasumi(id:44933), K122(id:17357), Topact(id:216492), 経済準学士(id:22656), 22010515528(id:43149), おはぐろ蜻蛉(id:8405), Gedz(id:14192), 時名(id:133589), Boomy(id:190121), Takeler(id:51437), 赤井彗星(id:18381), Commonsenses(id:11185), カイの迷宮(id:72682), Katze Fleischer(id:264990), Lulusuke(id:44392), Point136(id:211299), Shimoxx(id:9332), Gogogo123(id:257224), ロリ(id:613), いろはにほへと(id:89648), Haeha(id:9372), Carp1(id:174572), Stanislaus(id:1806), Cinnamon(id:11208), Memosa(id:131221), YODAFON(id:161109), Date7.1(id:224116), Amaki bo(id:13580), Hufc(id:215188), MDR-SK(id:192066), じじい50(真の伯父)(id:195174), Tietew(id:4054), Otraff(id:97860), 石田不成(id:45815), ＮｉＫｅ(id:7512), JongGuk(id:26258), Myokoyado(id:160551), Suisui(id:69), 一粒(id:144649), Iosif(id:31044), Seiginow(id:251179), Kawai(id:5634), Tom-spring(id:42457), ゲシュタポ(id:180925), Woodport(id:26192), Qazzx(id:8772), ムカイ(id:72972), Johncapistrano(id:969), パンスト(id:45717), Dondokken(id:246411), SRIA(id:56609), Chobot(id:20846), Kone(id:377), Loveless(id:129239), Clinamen(id:42894), Bankokuya(id:91191), LERK(id:4460), あばさー(id:95106), Poe(id:16973), Oyoyoyo(id:196287), 武者小路(id:180493), わんこそば(id:43404), Cuaxdon(id:217395), Omodaka(id:17013), Shinkansen(id:13703), 榎(id:91458), Prefecture(id:26164), ΑΩ(id:197298), Stormbringer001(id:213295), Corwin(id:973), Akimoto(id:6951), Trek011(id:7105), Meat ball(id:19377), Tokugawa(id:61656), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_734ce767252c38bdb7b102d0ce56a27f
+      translationID: tr_1886ff501d45d4c0a4ebb07d62286a43
+    translation:
+      language: en
+      sentenceID: '118'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Since it was just a consultative body, not a parliament, its vote had no binding force.
+      publishedTextSHA256: 187c616cbcd40c9c654d0f436b6475b5ea918b282ffb6fd8f312b5a90cf405b8
+  translations:
+    en: Since it was just a consultative body, not a parliament, its vote had no binding force.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私はそれは単なる偶然だと思う。"
   translations:
     en: "I think it is a mere coincidence."

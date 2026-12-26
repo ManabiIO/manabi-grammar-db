@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 1008590
 examples: []
 exampleSentences:
+- sentence: 夫が戸を開けようとしても堅く閉ざされて開かない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00177
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=1203563
+      publishedText: 夫が戸を開けようとしても堅く閉ざされて開かない。
+      publishedTextSHA256: a79ae398e04859175208934a7dd9c9c38de44108d1ff83a84c43e7331cad1c39
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00177.xml
+      sha256: 0fce606e4762b54c950925a17dc0dccd85f6b95a63027cb0671c4b58151527b7
+      title: 河原院
+      pageID: '1203563'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Nnh(id:474), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1203563&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_10e687093703834b8119d8c79e0c7a7e
+      translationID: tr_8bb99cb18c9d32536f4abc85547e3470
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The husband tried to open the door, but it refused to open, being firmly closed.
+      publishedTextSHA256: abb700afac9386a19e20257597840e5603d29c1d2829427bdd14a31b85ee7126
+  translations:
+    en: The husband tried to open the door, but it refused to open, being firmly closed.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "２つのことを一度にしようとしてはいけません。"
   translations:
     en: "Don't try to do two things at a time."

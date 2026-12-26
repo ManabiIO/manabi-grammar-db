@@ -3,6 +3,41 @@ ruleVersion: 5
 jmdictId: 1007040
 examples: []
 exampleSentences:
+- sentence: それに、窓が2つある3人部屋も1つあります。
+  translations:
+    en: And you also have one three person room with two windows.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '85'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: And you also have one three person room with two windows.
+      publishedTextSHA256: 310fe27cead550b8f1936437f9c8e881678995147669ac3bbb2eba7be28ea755
+    translation:
+      language: ja
+      sentenceID: '85'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: それに、窓が2つある3人部屋も1つあります。
+      publishedTextSHA256: 5cb671c3a9b85417b4dc3d6e3d903b7e6d549374c47f65a05c09141dc16d2d29
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 35
+      split: dev
+      meetingID: IB4002
+      occurrenceID: sent_a27aee2ba87abe357e370060974b4a6f
+      translationID: tr_82d06b426339b87564155e63a63e98d0
+      reviewState: unreviewed
 - sentence: "それに、どうしてこのトピックが面白くないんだい。"
   translations:
     en: "And why isn't this an interesting topic?"

@@ -3,6 +3,41 @@ ruleVersion: 12
 jmdictId: 2612990
 examples: []
 exampleSentences:
+- sentence: では、追加機能に焦点を当てるということですか？
+  translations:
+    en: So we're just gonna focus on the extras?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '415'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: So we're just gonna focus on the extras?
+      publishedTextSHA256: 1703f1e235a3480c7f8574764744463f80cc2c714d4301375488a1a46f746c84
+    translation:
+      language: ja
+      sentenceID: '415'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: では、追加機能に焦点を当てるということですか？
+      publishedTextSHA256: 1f6396958d1167b55f9fb772d66d9cb356386817dc8522e1be18199a68985b82
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 25
+      split: train
+      meetingID: TS3003b
+      occurrenceID: sent_cf1efa0aef1ab824395ca911ba037f4a
+      translationID: tr_b643f7687e47231f77017824e2a104f0
+      reviewState: unreviewed
 - sentence: "これらの数字が示すのは、大学１年生の５人中３人が政治に無関心だということだ。"
   translations:
     en: "These figures indicate three in five college first-year students are indifferent to politics."

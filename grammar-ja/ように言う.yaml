@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 2215400
 examples: []
 exampleSentences:
+- sentence: 大国主は、自分が答える前に息子の事代主に訊ねるようにと言った。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00594
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '41'
+      url: https://ja.wikipedia.org/w/index.php?curid=172636
+      publishedText: 大国主は、自分が答える前に息子の事代主に訊ねるようにと言った。
+      publishedTextSHA256: 8d98496116dcf581d1a6c68f7957ae9bb34922697940b8fdd72d323f688a1a22
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00594.xml
+      sha256: 96c6a79d08361c7ee02cc0961d85d3a96516430b6a758d5a2b65ae8762d6fc01
+      title: 葦原中国平定
+      pageID: '172636'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 SKD(id:16685), まほろ(id:129151), Nnh(id:474), Aduma(id:32899), Gktwofkscnec(id:71290), Gërausch(id:104226), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=172636&action=history
+    attribution: 'copyright (c) 2010 SKD(id:16685), まほろ(id:129151), Nnh(id:474), Aduma(id:32899), Gktwofkscnec(id:71290), Gërausch(id:104226), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_447dbd1ea4010774afb754386c4a715b
+      translationID: tr_d6f4080690b8a0449b51f6ef5f5ff00f
+    translation:
+      language: en
+      sentenceID: '41'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Okuninushi told him to ask his son, Kotoshironushi, before he answered.
+      publishedTextSHA256: 6f21a148ca6783ec75d606f881be2c7d25d4e8b223eb7a4048e8ad831e1bd3e7
+  translations:
+    en: Okuninushi told him to ask his son, Kotoshironushi, before he answered.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 彼に待つように言って下さい。
   translations:
     en: Please tell him to wait.

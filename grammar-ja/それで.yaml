@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 1007000
 examples: []
 exampleSentences:
+- sentence: それでその地を須賀という。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00555
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '24'
+      url: https://ja.wikipedia.org/w/index.php?curid=35820
+      publishedText: それでその地を須賀という。
+      publishedTextSHA256: 9f42eabba14a11830bb89db2586f5111e976508d93370e752c347b49770d9150
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00555.xml
+      sha256: ab46a68e285f4c5cd2c322109158855fd9fb09f767f48a3feba2cf95a34b5e35
+      title: ヤマタノオロチ
+      pageID: '35820'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Los688(id:12316), AlleborgoBot(id:119729), 霧木諒二(id:9795), Nnh(id:474), かがみ(id:137074), BMX(id:165458), GCN(id:268552), Cprobot(id:97843), Isaonaka(id:141015), Eskimbot(id:29676), Co.kyoto(id:79296), Mercurius(id:57130), ベルゼブブ(id:184141), Tribot(id:186681), Greenland4(id:114494), Gombe(id:27), Riku(id:16088), Samuraiorochi(id:238409), 名無し(id:7386), Point136(id:211299), Susume80(id:84372), あなひろ(id:45821), Ｋｓ(id:15319), Lemon(id:11234), マクガイア(id:33346), Zwobot(id:23873), Shota(id:10854), Pattio(id:59449), 恢徳野人(id:50207), Michey.M-test(id:3537), Hamichan(id:4829), Iokseng(id:92490), ヘルベル(id:70625), 伏儀(id:142093), 1000-mm-59(id:118719), みょうじ(id:124419), ガリュウ(id:47379), Suguri F(id:11127), Eno(id:18745), Goiuyo(id:244140), Charon(id:9162), Inami(id:40363), Jason1208(id:101327), E mouse(id:286897), やきとり(id:126941), Imog(id:110565), ゴンベッサ(id:139923), 暗黒な方(id:44101), Goki(id:7107), Kadzuwo(id:3701), Loveless(id:129239), SassoBot(id:285258), かける(id:58174), Elvenscout742(id:21375), Toroia(id:31889), Izayohi(id:13095), ちねばいいのに(id:183537), Hvn0413(id:38818), ポピュラーポプラ(id:157724), 逃亡者(id:14864), ウィキシー(id:270242), Zerozeroman00(id:13101), 怪盗蓬月(id:132496), Shinkansen(id:13703), あるふぁるふぁ(id:209526), Kamitani(id:30757), VolkovBot(id:105371), らんたん(id:131466), 神を超える者(id:238525), Corwin(id:973), LeonardoRob0t(id:25875), Saaki(id:43602), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=35820&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), AlleborgoBot(id:119729), 霧木諒二(id:9795), Nnh(id:474), かがみ(id:137074), BMX(id:165458), GCN(id:268552), Cprobot(id:97843), Isaonaka(id:141015), Eskimbot(id:29676), Co.kyoto(id:79296), Mercurius(id:57130), ベルゼブブ(id:184141), Tribot(id:186681), Greenland4(id:114494), Gombe(id:27), Riku(id:16088), Samuraiorochi(id:238409), 名無し(id:7386), Point136(id:211299), Susume80(id:84372), あなひろ(id:45821), Ｋｓ(id:15319), Lemon(id:11234), マクガイア(id:33346), Zwobot(id:23873), Shota(id:10854), Pattio(id:59449), 恢徳野人(id:50207), Michey.M-test(id:3537), Hamichan(id:4829), Iokseng(id:92490), ヘルベル(id:70625), 伏儀(id:142093), 1000-mm-59(id:118719), みょうじ(id:124419), ガリュウ(id:47379), Suguri F(id:11127), Eno(id:18745), Goiuyo(id:244140), Charon(id:9162), Inami(id:40363), Jason1208(id:101327), E mouse(id:286897), やきとり(id:126941), Imog(id:110565), ゴンベッサ(id:139923), 暗黒な方(id:44101), Goki(id:7107), Kadzuwo(id:3701), Loveless(id:129239), SassoBot(id:285258), かける(id:58174), Elvenscout742(id:21375), Toroia(id:31889), Izayohi(id:13095), ちねばいいのに(id:183537), Hvn0413(id:38818), ポピュラーポプラ(id:157724), 逃亡者(id:14864), ウィキシー(id:270242), Zerozeroman00(id:13101), 怪盗蓬月(id:132496), Shinkansen(id:13703), あるふぁるふぁ(id:209526), Kamitani(id:30757), VolkovBot(id:105371), らんたん(id:131466), 神を超える者(id:238525), Corwin(id:973), LeonardoRob0t(id:25875), Saaki(id:43602), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6f55135f09cb370f37d675f601415124
+      translationID: tr_43e7ccfac4d6cb0447bedd6babac3813
+    translation:
+      language: en
+      sentenceID: '24'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: That is why the place is called Suga.
+      publishedTextSHA256: e08fe285e786ffa15e0bb2d4ad46182331ad74fa9dcacf63a661301ebd38b14b
+  translations:
+    en: That is why the place is called Suga.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "それで、私は彼をそのポストに推薦するのです。"
   translations:
     en: "That's why I recommend him for the post."

@@ -3,6 +3,47 @@ ruleVersion: 11
 jmdictId: 1004590
 examples: []
 exampleSentences:
+- sentence: この決定が後の会津戦争に繋がることになる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01916
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '235'
+      url: https://ja.wikipedia.org/w/index.php?curid=1661801
+      publishedText: この決定が後の会津戦争に繋がることになる。
+      publishedTextSHA256: 69d8624ee3f6164a47e4de733423360b5958e381f120425bbd6317ad267b05bc
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01916.xml
+      sha256: e24e12689aab7796856d954d28e0c9de56c05ebb66581c059723bfccb4fc5a53
+      title: 江戸開城
+      pageID: '1661801'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: OR_6541
+      copyright: copyright (c) 2010 Lupinoid(id:68), トホホ川(id:50502), 曾禰越後守(id:183605), 彩華1226(id:64711), Kizer(id:251325), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1661801&action=history
+    attribution: 'copyright (c) 2010 Lupinoid(id:68), トホホ川(id:50502), 曾禰越後守(id:183605), 彩華1226(id:64711), Kizer(id:251325), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_98c7d207f0ca2c5ca3603b26d7beab4b
+      translationID: tr_c6ddabe7353c9b685cd618181818cc1b
+    translation:
+      language: en
+      sentenceID: '235'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This decision eventually led to the Battle of Aizu.
+      publishedTextSHA256: 6d117a73ee45fa13e62293f0cec28fc9526ade0b087d84cc3842c92003741615
+  translations:
+    en: This decision eventually led to the Battle of Aizu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "５時に駅で会うことになっている。"
   translations:
     en: "I am to meet him at five at the station."

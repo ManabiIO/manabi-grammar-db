@@ -6,6 +6,47 @@ alternativeForms:
 - と言う
 - っていう
 exampleSentences:
+- sentence: 作者は上田秋成という人物。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00012
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '66'
+      url: https://ja.wikipedia.org/w/index.php?curid=17076
+      publishedText: 作者は上田秋成という人物。
+      publishedTextSHA256: 879b83ee34ca9d889cb5f8b51e8e17986e3ddd18f1dc329c2bdfed961d761970
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00012.xml
+      sha256: f0fc3988c40f90704cbefe16213d6fd34ae7ca3764aed1da93461bdb3738c6cb
+      title: 保元の乱
+      pageID: '17076'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 Lonicera(id:20638), Shishin(id:22312), Reggaeman(id:6214), Kawai(id:5634), 味っ子(id:17086), 武蔵野武蔵(id:7343), 葉月(id:25674), Andee(id:20421), 大樹(id:20473), Mintleaf(id:2216), Ash Crow(id:26765), Tomokazu(id:311), 沢田(id:40580), 彩華1226(id:64711), Kamitani(id:30757), Tanuki Z(id:612), SilvonenBot(id:190970), NoriBeat(id:2074), Miketsukunibito(id:10208), NPD(id:58640), Loveless(id:129239), Peregrine falcon(id:53947), Kanoe(id:17203), Shimoxx(id:9332), Yas(id:739), Yosemite(id:5808), Junger(id:10282), Louperibot(id:128971), Kozawa(id:672), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=17076&action=history
+    attribution: 'copyright (c) 2010 Lonicera(id:20638), Shishin(id:22312), Reggaeman(id:6214), Kawai(id:5634), 味っ子(id:17086), 武蔵野武蔵(id:7343), 葉月(id:25674), Andee(id:20421), 大樹(id:20473), Mintleaf(id:2216), Ash Crow(id:26765), Tomokazu(id:311), 沢田(id:40580), 彩華1226(id:64711), Kamitani(id:30757), Tanuki Z(id:612), SilvonenBot(id:190970), NoriBeat(id:2074), Miketsukunibito(id:10208), NPD(id:58640), Loveless(id:129239), Peregrine falcon(id:53947), Kanoe(id:17203), Shimoxx(id:9332), Yas(id:739), Yosemite(id:5808), Junger(id:10282), Louperibot(id:128971), Kozawa(id:672), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_60b64093aa3ee5229e1635a1ff796aa2
+      translationID: tr_407764835a3ade525cabb97217b698cb
+    translation:
+      language: en
+      sentenceID: '66'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Its author was a person called Akinari UEDA.
+      publishedTextSHA256: ea2e03c534cc1d44a501c7088aed22cb2c033ea8b092fc799281fe6afb3d3183
+  translations:
+    en: Its author was a person called Akinari UEDA.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 私はスミスという男性を知っている。
   translations:
     en: I know a guy named Smith.

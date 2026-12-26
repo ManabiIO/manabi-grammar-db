@@ -3,6 +3,47 @@ ruleVersion: 9
 jmdictId: 2791230
 examples: []
 exampleSentences:
+- sentence: このため、これを境に転居生活はやめにしたとのことである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02528
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '51'
+      url: https://ja.wikipedia.org/w/index.php?curid=49678
+      publishedText: このため、これを境に転居生活はやめにしたとのことである。
+      publishedTextSHA256: 5829a5ba4e3ab356fb6a0924f172ee0fe2422d7af6be1317fc93763ed311123a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02528.xml
+      sha256: 7c86f0444240882ec0d1eca77f9f851b60e976aaf940518abee48580d30876c1
+      title: 葛飾北斎
+      pageID: '49678'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), 0null0(id:582), DragonBot(id:161936), Cprobot(id:97843), Eskimbot(id:29676), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), Hide-sp(id:145562), Halfd(id:145364), マイカル(id:67759), Mishika(id:276), Greenland4(id:114494), Alex K(id:86829), Hykw-a4(id:14184), でここ(id:9565), Towersmidland(id:87195), 赤井彗星(id:18381), AlnoktaBOT(id:135808), ARICA(id:40225), Point136(id:211299), Yas(id:739), FlaBot(id:30804), YukkeBot2(id:251491), M-sho-gun(id:88956), いろはにほへと(id:89648), 東都遊(id:211052), Tiyoringo(id:70026), ザンビア河野(id:15073), YukkeBot(id:251107), BOT-Superzerocool(id:65015), Escarbot(id:59151), Rusk(id:9895), Xqbot(id:273540), Thijs!bot(id:69644), Boca samba(id:137526), Beagle(id:45036), SuisuiBot(id:10165), M-Falcon(id:1227), Nakadati(id:26815), ＮｉＫｅ(id:7512), Chlewbot(id:33904), NDR(id:5500), Suisui(id:69), えすぱ(id:12144), Wybot(id:81801), Zippin(id:9885), Cyclops(id:210075), 釣ちごちゅが(id:22605), JAnDbot(id:66507), Tomzo(id:16777), MIsogi(id:20599), Charenji(id:7908), Koba-chan(id:860), Brevam(id:13479), TXiKiBoT(id:107492), BAKU(id:55205), Kam47625(id:64100), Ons(id:21830), SpBot(id:209743), Tnm(id:58695), Rei-bot(id:94097), 竹麦魚(id:11012), りょほう(id:334), はりー氏(id:49071), ♪♪♪(id:27942), U3002(id:66126), Transpassive(id:12204), 水野白楓(id:22811), サテツ(id:4106), Shinkansen(id:13703), Kaizo(id:91446), かなべえコバトン(id:15491), Jotterbot(id:236723), VolkovBot(id:105371), TaBOT-zerem(id:257085), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=49678&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), 0null0(id:582), DragonBot(id:161936), Cprobot(id:97843), Eskimbot(id:29676), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), Hide-sp(id:145562), Halfd(id:145364), マイカル(id:67759), Mishika(id:276), Greenland4(id:114494), Alex K(id:86829), Hykw-a4(id:14184), でここ(id:9565), Towersmidland(id:87195), 赤井彗星(id:18381), AlnoktaBOT(id:135808), ARICA(id:40225), Point136(id:211299), Yas(id:739), FlaBot(id:30804), YukkeBot2(id:251491), M-sho-gun(id:88956), いろはにほへと(id:89648), 東都遊(id:211052), Tiyoringo(id:70026), ザンビア河野(id:15073), YukkeBot(id:251107), BOT-Superzerocool(id:65015), Escarbot(id:59151), Rusk(id:9895), Xqbot(id:273540), Thijs!bot(id:69644), Boca samba(id:137526), Beagle(id:45036), SuisuiBot(id:10165), M-Falcon(id:1227), Nakadati(id:26815), ＮｉＫｅ(id:7512), Chlewbot(id:33904), NDR(id:5500), Suisui(id:69), えすぱ(id:12144), Wybot(id:81801), Zippin(id:9885), Cyclops(id:210075), 釣ちごちゅが(id:22605), JAnDbot(id:66507), Tomzo(id:16777), MIsogi(id:20599), Charenji(id:7908), Koba-chan(id:860), Brevam(id:13479), TXiKiBoT(id:107492), BAKU(id:55205), Kam47625(id:64100), Ons(id:21830), SpBot(id:209743), Tnm(id:58695), Rei-bot(id:94097), 竹麦魚(id:11012), りょほう(id:334), はりー氏(id:49071), ♪♪♪(id:27942), U3002(id:66126), Transpassive(id:12204), 水野白楓(id:22811), サテツ(id:4106), Shinkansen(id:13703), Kaizo(id:91446), かなべえコバトン(id:15491), Jotterbot(id:236723), VolkovBot(id:105371), TaBOT-zerem(id:257085), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c9a2a9de66ee2bc9f1461dee61c60059
+      translationID: tr_ae36597ff1ceb6fb6afea695c7a549dd
+    translation:
+      language: en
+      sentenceID: '51'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is said that he stopped moving after that.
+      publishedTextSHA256: 5fbf4f66105c457a8f74fd8a714f7578bb2103ddb87fd01342934e4d7627933a
+  translations:
+    en: It is said that he stopped moving after that.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "兄があなたによろしくとのことです。"
   translations:
     en: "My brother sends you his regards."

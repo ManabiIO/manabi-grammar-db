@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1009330
 examples: []
 exampleSentences:
+- sentence: どんな小曲でも、たいていは曲中に部分的な転調がある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00298
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '161'
+      url: https://ja.wikipedia.org/w/index.php?curid=16875
+      publishedText: どんな小曲でも、たいていは曲中に部分的な転調がある。
+      publishedTextSHA256: 84a4236a180e3d4d2f204ca379c6753bbf85e6ee334074a85c3e4ac857d5e322
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00298.xml
+      sha256: 2fd9613bd3e1f469b2efd2c71afbb7c71e90a73fc8bee9e7825c2bef988d983c
+      title: 地歌
+      pageID: '16875'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 HASIDATE(id:181052), TS(id:481), Bellcricket(id:37640), Kumatora(id:16941), NekoJaNekoJa(id:23311), KAWASAKI Hiroyuki(id:1514), Yukichin(id:725), Sonido86(id:117353), Mymelo(id:122034), Mulukhiyya(id:710), Point136(id:211299), Yas(id:739), Seelee(id:149131), U.S.S.Momotaro(id:646), Hermes(id:21387), 詠狸庵(id:41048), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=16875&action=history
+    attribution: 'copyright (c) 2010 HASIDATE(id:181052), TS(id:481), Bellcricket(id:37640), Kumatora(id:16941), NekoJaNekoJa(id:23311), KAWASAKI Hiroyuki(id:1514), Yukichin(id:725), Sonido86(id:117353), Mymelo(id:122034), Mulukhiyya(id:710), Point136(id:211299), Yas(id:739), Seelee(id:149131), U.S.S.Momotaro(id:646), Hermes(id:21387), 詠狸庵(id:41048), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2d151bf5175750dc077424d555532969
+      translationID: tr_14b2c376e5c090dee6eb140537aaebcf
+    translation:
+      language: en
+      sentenceID: '161'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Any little piece usually contains a sectional key change.
+      publishedTextSHA256: 1a3acb31c7f3486ac56ad49c1319338060afb2d433daefc6299b5be14dcf095d
+  translations:
+    en: Any little piece usually contains a sectional key change.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: どんな仕事でもします。
   translations:
     en: I'll do any kind of work.

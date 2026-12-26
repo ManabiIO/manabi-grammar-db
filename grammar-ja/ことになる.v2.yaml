@@ -3,6 +3,47 @@ ruleVersion: 8
 jmdictId: 1004590
 examples: []
 exampleSentences:
+- sentence: 実則が家督をつぐことになった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00801
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=1179968
+      publishedText: 実則が家督をつぐことになった。
+      publishedTextSHA256: 04a219c079af3a281b0e05062615e438a7fa6cb73682ff356c67464ae8a47f60
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00801.xml
+      sha256: df64a1591141fb69e8052309433875f41167ab5296507f9fd7474dc7cf6e5c91
+      title: 住友友純
+      pageID: '1179968'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 Lupinoid(id:68), Point136(id:211299), U3002(id:66126), 伊(id:146699), GoGoDoll(id:131511), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1179968&action=history
+    attribution: 'copyright (c) 2010 Lupinoid(id:68), Point136(id:211299), U3002(id:66126), 伊(id:146699), GoGoDoll(id:131511), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_111992486659a8f3615bf39ac3b7196a
+      translationID: tr_1660e5048b1c52d0cb433c3f2f57b468
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It was decided that Sanetsune would take over as head of the family.
+      publishedTextSHA256: d96957c3877da95a77545e4622efaa8d77ee59c32c9a88f239fcf2a474366b05
+  translations:
+    en: It was decided that Sanetsune would take over as head of the family.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私は今夜話すことになっている。"
   translations:
     en: "I am due to speak tonight."

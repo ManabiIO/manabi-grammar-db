@@ -3,6 +3,64 @@ ruleVersion: 3
 jmdictId: 1631750
 examples: []
 exampleSentences:
+- sentence: 子供がお菓子を欲しがっています。
+  translations:
+    en: The children want snacks.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3832'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1290
+      publishedText: 子供が お菓子を 欲しがって います。
+      publishedTextSHA256: 5c7dc27e6ea6fd35296c7f023443767709ab9ed1159c6028657b59bb3cf7007c
+    translation:
+      language: en
+      sentenceID: '3832'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1290
+      publishedText: The children want snacks.
+      publishedTextSHA256: c907c13517519b69ed7ede978878625aef5e6f20930ee3db89374542ef27f98d
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1290
+- sentence: イさんはテニスをやりたがっています。
+  translations:
+    en: Mr Lee wants to play tennis.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3831'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1289
+      publishedText: イさんは テニスを やりたがって います。
+      publishedTextSHA256: fce92660d92ff8d4d3545c7e11e037c6dd5359e3da5c0441774f60862eed3474
+    translation:
+      language: en
+      sentenceID: '3831'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1289
+      publishedText: Mr Lee wants to play tennis.
+      publishedTextSHA256: f0effc5aecfce206d55225658976a956f7c46e708d3028f892c51ca344d1b140
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1289
 - sentence: "彼は犬を非常に怖がっています。"
   translations:
     en: "He is especially frightened of dogs."

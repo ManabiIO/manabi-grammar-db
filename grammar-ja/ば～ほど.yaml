@@ -5,6 +5,47 @@ jmdictMappings:
   form: "ば + ほど"
 examples: []
 exampleSentences:
+- sentence: このとき火が高くなればなるほど豊漁になるという。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01705
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=198922
+      publishedText: このとき火が高くなればなるほど豊漁になるという。
+      publishedTextSHA256: c980bef90b9e163c1d1b19a38d7162360dcf64899fe1037da85528adf86d5823
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01705.xml
+      sha256: f4ef53fbf3185f1b00efc6b880e1cfe8871fcd9effa8bbe7a512030391d1eee3
+      title: 名のり・注連縄切り・火祭り
+      pageID: '198922'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CN_5253
+      copyright: copyright (c) 2010 かなべえコバトン(id:15491), Nnh(id:474), Miketsukunibito(id:10208), N yotarou(id:60870), MlolM(id:24777), Aomuna(id:44720), S kitahashi(id:10307), Red Snake(id:45806), 満月(id:82772), ハエ叩き(id:71380), Greenland4(id:114494), 三日月(id:19540), 弥(id:61590), Excavator(id:25917), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=198922&action=history
+    attribution: 'copyright (c) 2010 かなべえコバトン(id:15491), Nnh(id:474), Miketsukunibito(id:10208), N yotarou(id:60870), MlolM(id:24777), Aomuna(id:44720), S kitahashi(id:10307), Red Snake(id:45806), 満月(id:82772), ハエ叩き(id:71380), Greenland4(id:114494), 三日月(id:19540), 弥(id:61590), Excavator(id:25917), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_194d3e06994f6031e154719518a8a44f
+      translationID: tr_1e768ad05122caeee4a22288606dba9e
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is believed that the higher the flame flares up, the more fish will be caught.
+      publishedTextSHA256: 03b2d63b328ad46cba0a9e0b6d07103dbc9ca84dbdb40f21ffc9ce2a5f3d7f28
+  translations:
+    en: It is believed that the higher the flame flares up, the more fish will be caught.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "持てば持つほど、欲しくなるんだよ。"
   translations:
     en: "The more you have, the more you want."

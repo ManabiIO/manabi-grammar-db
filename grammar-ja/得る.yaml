@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1588760
 examples: []
 exampleSentences:
+- sentence: これが好評を得たという。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01900
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '62'
+      url: https://ja.wikipedia.org/w/index.php?curid=797539
+      publishedText: これが好評を得たという。
+      publishedTextSHA256: 6a2e1683121625941f6a4e12ee7ba48a9d02e7008bd42093ac35948c260c68af
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01900.xml
+      sha256: dd862282ad6096505bf983bcf0fb286c195a80059f6adbe92c42fb089289b346
+      title: 小袖曾我薊色縫
+      pageID: '797539'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_6436
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Trashwriter(id:79181), Noir(id:45654), ととりん(id:31982), Onething(id:65263), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=797539&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Trashwriter(id:79181), Noir(id:45654), ととりん(id:31982), Onething(id:65263), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a3dfec7cdcc821083f1cecaa41551c76
+      translationID: tr_e65f7590197119e334f75ad323126f5e
+    translation:
+      language: en
+      sentenceID: '62'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This received favorable reviews.
+      publishedTextSHA256: c18f59d62c2d0303706efeb2337203ddcd38b49d3fa488815a8842356a7e3a20
+  translations:
+    en: This received favorable reviews.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "この建物に入るには当局の許可を得る必要がある。"
   translations:
     en: "It is necessary to obtain the sanction of the authorities to enter this building."

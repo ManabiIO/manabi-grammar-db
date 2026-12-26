@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1436510
 examples: []
 exampleSentences:
+- sentence: 成人男性でも50分ほどかかる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#sat00003
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '117'
+      url: https://ja.wikipedia.org/w/index.php?curid=20246
+      publishedText: 成人男性でも50分ほどかかる。
+      publishedTextSHA256: f71b701af0c2653791b3b7c625b27d588d25dc771f7934898965a5d7aa2798d1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SAT/SAT00003.xml
+      sha256: ab94dfb7a3e24e5505e65ea3762516065ad05db309461cc1645b2b7100b3e288
+      title: 鞍馬寺
+      pageID: '20246'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MS_5502
+      copyright: copyright (c) 2010 Tommy6-bot(id:171289), 風俗王(id:87296), Si-take.(id:91094), KMT(id:1772), Nnh(id:474), Bergmann(id:85282), たね(id:10372), Reggaeman(id:6214), Kstigarbha(id:13376), 二八(id:10408), Urania(id:7213), D.h(id:79056), Andee(id:20421), Utsuda(id:605), Fuyu(id:16591), Ｈｉｒｏ２００６(id:59115), Rusk(id:9895), よしえもん(id:59920), Ｍ．Ｇ(id:27945), Goki(id:7107), 663highland(id:18755), 210.(id:9838), Potty(id:32434), Tamtam33(id:126241), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=20246&action=history
+    attribution: 'copyright (c) 2010 Tommy6-bot(id:171289), 風俗王(id:87296), Si-take.(id:91094), KMT(id:1772), Nnh(id:474), Bergmann(id:85282), たね(id:10372), Reggaeman(id:6214), Kstigarbha(id:13376), 二八(id:10408), Urania(id:7213), D.h(id:79056), Andee(id:20421), Utsuda(id:605), Fuyu(id:16591), Ｈｉｒｏ２００６(id:59115), Rusk(id:9895), よしえもん(id:59920), Ｍ．Ｇ(id:27945), Goki(id:7107), 663highland(id:18755), 210.(id:9838), Potty(id:32434), Tamtam33(id:126241), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0c1f34d404972fa3ce376ae65bc63def
+      translationID: tr_c175a3d4b4da5053a222066355d27caf
+    translation:
+      language: en
+      sentenceID: '117'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It will take about 50 minutes on foot, even for a grown man.
+      publishedTextSHA256: c41f5fe2e36bbf394fe17de253bc404ad94ea06690f4c527e31ff3887975cebd
+  translations:
+    en: It will take about 50 minutes on foot, even for a grown man.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "彼は使いきれないほどの金を稼ぐ。"
   translations:
     en: "He earns more money than he can spend."

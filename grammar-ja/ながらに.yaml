@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2136670
 examples: []
 exampleSentences:
+- sentence: 生まれながらにして明達にして、強い意志を持っていた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00397
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=10141
+      publishedText: 生まれながらにして明達にして、強い意志を持っていた。
+      publishedTextSHA256: 5f6c901139d946da9924fc7f6c1b1284a81c839473c4009e72feacc439d479f6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00397.xml
+      sha256: 8e5e41589419f3ef9ee7e7bdcd1fdf35592200086925e434951a4b9cd228c893
+      title: 神武天皇
+      pageID: '10141'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_4412
+      copyright: copyright (c) 2010 Los688(id:12316), 霧木諒二(id:9795), Nnh(id:474), Kazuhiro Amano(id:133530), Eskimbot(id:29676), Aibot(id:104981), OKBot(id:143139), 行動で挽回するしかない(id:31799), Gombe(id:27), AlnoktaBOT(id:135808), (A)(id:38196), 代言人(id:33675), 眠(id:82369), 一宮(id:182029), Lincoln Town Car(id:32492), BotMultichill(id:132395), Gbr3(id:6539), Yas(id:739), Gowish(id:11130), FlaBot(id:30804), Kouko0515(id:100370), Chao35(id:34986), Sumaru(id:20609), YukkeBot2(id:251491), Qrsk075(id:86723), Shishin(id:22312), ArthurBot(id:265089), Fujikko(id:62756), いろはにほへと(id:89648), Carbuncle(id:346), Bergmann(id:85282), Stanislaus(id:1806), Woyzzeck(id:8923), Complex01(id:10454), MIO(id:31681), Nallimbot(id:230812), 2ch(id:213), やっぱこれでしょ(id:7798), Escarbot(id:59151), ごまふあざ(id:36855), BodhisattvaBot(id:185411), MDR-SK(id:192066), Jihi(id:261170), Thijs!bot(id:69644), SuisuiBot(id:10165), Chlewbot(id:33904), じんむう(id:222264), Mikihiko(id:89510), 水平芳(id:203583), Alexbot(id:157199), 唐棣色(id:64681), Hatukanezumi(id:74377), Suisui(id:69), Jade0416(id:104181), TT(id:46431), 倦怠キョン(id:182090), Idioma-bot(id:129667), Wiki0825(id:34646), Aotake(id:34929), MIsogi(id:20599), Charenji(id:7908), 鹿両性証明(id:71252), 黄金もち(id:102311), TXiKiBoT(id:107492), Im224(id:57113), 味っ子(id:17086), Katekate(id:95362), アスカ(id:9205), ずもも(id:40267), Ohura(id:5986), ML JIN(id:140817), Johncapistrano(id:969), 御子(id:109950), ゲーム天皇(id:95989), Kinori(id:443), Goki(id:7107), 16toki(id:60127), Rei-bot(id:94097), エントンカリア(id:148538), Chobot(id:20846), Rekishi(id:13885), Loveless(id:129239), Clinamen(id:42894), 倭太郎(id:87388), KASAGI(id:24405), Kozawa(id:672), 羽柴豊臣朝臣秀吉(id:64609), Higashi(id:8842), Izayohi(id:13095), พริกขี้หนู(id:131976), Hvn0413(id:38818), 可怜(id:206074), Race(id:131322), 水野白楓(id:22811), Ofuku(id:52105), 愛国の歌人(id:173428), Koh-etsu(id:55555), Web.dweller(id:153933), 俊平太郎(id:34056), VolkovBot(id:105371), Saki-mirai(id:227384), YurikBot(id:18605), TaBOT-zerem(id:257085), Geogie(id:143809), Safkan(id:423), Louperibot(id:128971), 一騎当千(id:56448), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=10141&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), 霧木諒二(id:9795), Nnh(id:474), Kazuhiro Amano(id:133530), Eskimbot(id:29676), Aibot(id:104981), OKBot(id:143139), 行動で挽回するしかない(id:31799), Gombe(id:27), AlnoktaBOT(id:135808), (A)(id:38196), 代言人(id:33675), 眠(id:82369), 一宮(id:182029), Lincoln Town Car(id:32492), BotMultichill(id:132395), Gbr3(id:6539), Yas(id:739), Gowish(id:11130), FlaBot(id:30804), Kouko0515(id:100370), Chao35(id:34986), Sumaru(id:20609), YukkeBot2(id:251491), Qrsk075(id:86723), Shishin(id:22312), ArthurBot(id:265089), Fujikko(id:62756), いろはにほへと(id:89648), Carbuncle(id:346), Bergmann(id:85282), Stanislaus(id:1806), Woyzzeck(id:8923), Complex01(id:10454), MIO(id:31681), Nallimbot(id:230812), 2ch(id:213), やっぱこれでしょ(id:7798), Escarbot(id:59151), ごまふあざ(id:36855), BodhisattvaBot(id:185411), MDR-SK(id:192066), Jihi(id:261170), Thijs!bot(id:69644), SuisuiBot(id:10165), Chlewbot(id:33904), じんむう(id:222264), Mikihiko(id:89510), 水平芳(id:203583), Alexbot(id:157199), 唐棣色(id:64681), Hatukanezumi(id:74377), Suisui(id:69), Jade0416(id:104181), TT(id:46431), 倦怠キョン(id:182090), Idioma-bot(id:129667), Wiki0825(id:34646), Aotake(id:34929), MIsogi(id:20599), Charenji(id:7908), 鹿両性証明(id:71252), 黄金もち(id:102311), TXiKiBoT(id:107492), Im224(id:57113), 味っ子(id:17086), Katekate(id:95362), アスカ(id:9205), ずもも(id:40267), Ohura(id:5986), ML JIN(id:140817), Johncapistrano(id:969), 御子(id:109950), ゲーム天皇(id:95989), Kinori(id:443), Goki(id:7107), 16toki(id:60127), Rei-bot(id:94097), エントンカリア(id:148538), Chobot(id:20846), Rekishi(id:13885), Loveless(id:129239), Clinamen(id:42894), 倭太郎(id:87388), KASAGI(id:24405), Kozawa(id:672), 羽柴豊臣朝臣秀吉(id:64609), Higashi(id:8842), Izayohi(id:13095), พริกขี้หนู(id:131976), Hvn0413(id:38818), 可怜(id:206074), Race(id:131322), 水野白楓(id:22811), Ofuku(id:52105), 愛国の歌人(id:173428), Koh-etsu(id:55555), Web.dweller(id:153933), 俊平太郎(id:34056), VolkovBot(id:105371), Saki-mirai(id:227384), YurikBot(id:18605), TaBOT-zerem(id:257085), Geogie(id:143809), Safkan(id:423), Louperibot(id:128971), 一騎当千(id:56448), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bca725abe24c459301e123a69784e96a
+      translationID: tr_0e03c6083ca0202166ec8d5ca8bbbea3
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was born with wisdom and strong will.
+      publishedTextSHA256: 19bd05ceda0067074989d15130ddc669d0741dfef22cd180652fead53e890b14
+  translations:
+    en: He was born with wisdom and strong will.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "すべての人は生まれながらに平等である。"
   translations:
     en: "All men are created equal."
