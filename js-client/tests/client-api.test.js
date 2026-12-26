@@ -31,6 +31,10 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         const gaRows = client.getByJmdictID(2028930);
         expect(gaRows.map(row => row.headword)).toEqual(['〜が', 'が']);
         expect(gaRows.every(row => row.data.jmdictId === 2028930)).toBe(true);
+        expect(client.getByJmdictID(1587290).map(row => row.data.ruleID).sort()).toEqual([
+            'grammar.ja.source.takoboto.1141', 'grammar.ja.source.takoboto.1207',
+        ]);
+        expect(client.getByJmdictID(1410800)).toEqual([]);
         expect(client.getByJmdictID(99999999)).toEqual([]);
         for (const bad of [0, -1, 1.5, Number.NaN, 2147483648, '2028930', null]) {
             expect(() => client.getByJmdictID(bad)).toThrow(RangeError);

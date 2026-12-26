@@ -38,6 +38,7 @@ class Page(HTMLParser):
         self._heading = None
         self.parts = []
         self.title = ""
+        self.canonicals = []
         self.skip = []
         # Aozora Bunko declares Shift_JIS, including Windows extensions.
         charset = "cp932" if re.search(rb'charset\s*=\s*["\']?shift[-_]jis', raw[:4096], re.I) else "utf-8-sig"
@@ -47,6 +48,10 @@ class Page(HTMLParser):
         self.text = " ".join(filter(None, self.blocks))
 
     def handle_starttag(self, tag, attrs):
+        if tag == "link" and self.skip == ["head"]:
+            link = dict(attrs)
+            if "canonical" in (link.get("rel") or "").casefold().split():
+                self.canonicals.append(link.get("href") or "")
         if tag in ("head", "title", "script", "style", "template", "noscript"):
             self.skip.append(tag)
             return
@@ -78,6 +83,13 @@ class Page(HTMLParser):
             self.title += data
         elif not self.skip:
             self.parts.append(data.replace("\0", "\ufffd"))
+
+    def verify_grammar_entry(self, url):
+        # Bunpro's から for cause and から for origin have the same title and level.
+        parsed = urlsplit(url)
+        if parsed.hostname == "bunpro.jp" and parsed.path.startswith("/grammar_points/"):
+            if [unquote(link) for link in self.canonicals] != [unquote(urldefrag(url).url)]:
+                raise ValueError("Changed Bunpro grammar entry")
 
     def check(self, fragment):
         if re.search(r"%(?![a-fA-F0-9]{2})", fragment):
@@ -332,6 +344,7 @@ def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None, answer_
                     issues.append({"url": target, "error": error, "rules": sorted(rules)})
                 continue
             page = Page(raw)
+            page.verify_grammar_entry(url)
             if is_word_guide(url):
                 for rid in sorted(set.union(*fragments.values())):
                     word_levels(raw, url, (word_ids or {}).get(rid))
@@ -341,6 +354,10 @@ def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None, answer_
                     raise ValueError("missing HTML title or document text")
                 if re.match(r"404\b|page not found|access denied|just a moment\.{3}|ページが見つかりません", title):
                     raise ValueError("possible error or challenge page")
+                if (url.startswith("https://www.kanshudo.com/grammar/")
+                        and (title.startswith("grammar-poi search")
+                             or "no grammar points were found matching search" in page.text)):
+                    raise ValueError("Kanshudo returned search results instead of the linked grammar entry")
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:
             issues.append({"url": url, "error": str(exc), "rules": sorted(set.union(*fragments.values()))})
             continue

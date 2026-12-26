@@ -6,6 +6,23 @@ from audit_coverage import add_workbook_coverage, coverage, quality_audit
 
 
 class AuditCoverageQualityTests(unittest.TestCase):
+    def test_second_guide_host_excludes_examples_fragments_and_www_aliases(self):
+        guides = [{"url": "https://example.org/a#one"}, {"url": "https://example.org/a#two"},
+                  {"url": "https://www.example.org/b"}, {"url": "https://other.org/e", "exampleLink": True}]
+        rows = [("ja", "猫", 1, {"ruleID": "grammar.ja.cat", "ruleVersion": 1,
+                                "info": {"en": {"Guides": guides}}})]
+        summary, (point,) = coverage(rows, [])
+        self.assertEqual(point["guideHosts"], ["example.org"])
+        self.assertEqual(point["linkedExamples"], 1)
+        self.assertFalse(point["secondGuideHost"])
+        self.assertEqual(summary["coveredPoints"]["secondGuideHost"], 0)
+
+        guides.append({"url": "https://other.org/lesson"})
+        summary, (point,) = coverage(rows, [])
+        self.assertEqual(point["guideHosts"], ["example.org", "other.org"])
+        self.assertTrue(point["secondGuideHost"])
+        self.assertEqual(summary["coveredPoints"]["secondGuideHost"], 1)
+
     def test_quality_audit_flags_takoboto_only_shared_guides_reused_examples_gaps_and_redundant_yaml(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         directory = root / "grammar-ja"

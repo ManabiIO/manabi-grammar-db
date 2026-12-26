@@ -217,10 +217,14 @@
       "tier": "reference_lexicon",
       "humanMade": true,
       "allowedURLs": [
+        "https://openjlpt.com/en/vocabulary/1002950#:~:text=cannot%20stand%3B%20cannot%20bear",
         "https://openjlpt.com/en/vocabulary/1288910",
+        "https://openjlpt.com/en/vocabulary/1394710",
+        "https://openjlpt.com/en/vocabulary/2787170#:~:text=at%20the%20thought%20of%3B%20when%20I%20think%20about",
+        "https://openjlpt.com/en/vocabulary/2846738",
         "https://openjlpt.com/en/vocabulary/2847488"
       ],
-      "rationale": "English JMdict-based dictionary entries. Only the linked records with matching JMdict IDs and explicit publisher ratings are approved. The tutor is outside this scope."
+      "rationale": "English JMdict-based dictionary entries. Approval covers the listed records with matching JMdict IDs. Only an explicit JLPT level field supports a rating. The tutor is outside this scope."
     },
     "repository.ninjal.ac.jp": {
       "name": "NINJAL Repository",

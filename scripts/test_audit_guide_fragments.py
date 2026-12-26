@@ -76,6 +76,17 @@ class GuideFragmentTests(unittest.TestCase):
                 read.return_value = doc
                 self.assertEqual(audit(pages, [], all_guides=True)["issues"][0]["rules"], ["rule"])
 
+    def test_kanshudo_search_fallback_is_not_a_focused_guide(self):
+        pages = {"https://www.kanshudo.com/grammar/" + quote("まして"): {"": {"rule"}}}
+        with patch("audit_guide_fragments.snapshot") as read:
+            for doc in (b"<title>Grammar-POI Search - Kanshudo</title><p>Results</p>",
+                        b"<title>Kanshudo</title><p>No grammar points were found matching search</p>"):
+                read.return_value = doc
+                issue, = audit(pages, [], all_guides=True)["issues"]
+                self.assertIn("Kanshudo returned search results", issue["error"])
+            read.return_value = "<title>まして - Kanshudo</title><p>まして</p>".encode()
+            self.assertEqual(audit(pages, [], all_guides=True)["issues"], [])
+
     def test_pdf_requires_reviewed_bytes_and_exact_page_target(self):
         import json
         url = "https://example.org/article.pdf"

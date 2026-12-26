@@ -30,6 +30,8 @@ def coverage(rows, relationships):
         resources = [link for sections in data["info"].values() for link in sections.get("Guides", ())]
         guides = [link["url"] for link in resources]
         linked = sum(bool(link.get("exampleLink")) for link in resources)
+        guide_hosts = sorted({urlsplit(link["url"]).hostname.removeprefix("www.")
+                              for link in resources if not link.get("exampleLink")})
         hosts.update(urlsplit(url).hostname for url in guides)
         fragments += sum(":~:text=" in urlsplit(url).fragment for url in guides)
         references = sorted({ref for binding in data.get("referenceBindings", ()) for ref in binding["references"]})
@@ -59,6 +61,7 @@ def coverage(rows, relationships):
             "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "targetLanguage": language,
             "headword": headword, "variant": variant, "references": references,
             "guides": len(guides), "examples": len(examples), "humanTranslations": human,
+            "guideHosts": guide_hosts, "secondGuideHost": len(guide_hosts) >= 2,
             "linkedExamples": linked, "exampleAccess": bool(examples or linked),
             "humanOriginals": originals,
             "variantExamples": sum("illustratedVariant" in e for e in examples),
@@ -72,7 +75,8 @@ def coverage(rows, relationships):
     summary = {
         "points": len(points),
         "coveredPoints": {field: sum(bool(p[field]) for p in points)
-                          for field in ("references", "guides", "examples", "humanTranslations", "humanOriginals", "outgoingTargets",
+                          for field in ("references", "guides", "secondGuideHost", "examples", "humanTranslations",
+                                        "humanOriginals", "outgoingTargets",
                                         "linkedExamples", "exampleAccess", "jmdictId", "jmdictMapped", "jmdictComboMapped", "alternativeForms")},
         "jmdictMappings": sum(p["jmdictMappingCount"] for p in points),
         "examplePlacements": sum(credits.values()), "distinctSourcePairs": len(distinct_pairs),
@@ -258,7 +262,7 @@ def add_workbook_coverage(summary, points, appearances):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "humanOriginals",
+    parser.add_argument("--missing", choices=["references", "guides", "secondGuideHost", "examples", "humanTranslations", "humanOriginals",
                                                "outgoingTargets", "linkedExamples", "exampleAccess", "jlptLevel", "jlptWorkbook"],
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",
