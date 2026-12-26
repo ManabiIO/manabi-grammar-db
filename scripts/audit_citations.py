@@ -107,6 +107,13 @@ def load_trusted_sources(path: Path) -> dict[str, dict]:
             raise ValueError(f"{path}: host needs a non-empty name: {host}")
         if not isinstance(meta.get("rationale"), str) or not meta["rationale"].strip():
             raise ValueError(f"{path}: host needs a non-empty rationale: {host}")
+        allowed = meta.get("allowedURLs")
+        if allowed is not None and (
+            not isinstance(allowed, list) or not allowed
+            or any(not is_https_ascii_url(url) or urlsplit(url).netloc != host for url in allowed)
+            or len(set(allowed)) != len(allowed)
+        ):
+            raise ValueError(f"{path}: allowedURLs must list unique HTTPS URLs on {host}")
         prefixes = meta.get("allowedPathPrefixes")
         if prefixes is not None:
             if (
@@ -143,6 +150,8 @@ def check_trusted_url(
     if meta["tier"] not in allowed_tiers:
         return f"source host {host!r} (tier {meta['tier']!r}) is not allowed in this citation role ({url})", meta
     prefixes = meta.get("allowedPathPrefixes")
+    if "allowedURLs" in meta and url not in meta["allowedURLs"]:
+        return f"URL on {host!r} is outside reviewed allowedURLs ({url})", meta
     if prefixes is not None and not any(path_matches_prefix(parsed.path, prefix) for prefix in prefixes):
         return f"URL path on {host!r} is outside pinned allowedPathPrefixes ({url})", meta
     if enforce_revision_param:

@@ -53,6 +53,15 @@
       "humanMade": true,
       "rationale": "Revision-pinned multilingual dictionary with full contributor edit histories."
     },
+    "enuncia.online": {
+      "name": "Enuncia",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://enuncia.online/ja/2025/12/02/blog367-ja-2/#c"
+      ],
+      "rationale": "Japanese-language instruction from Enuncia. The cited comparison labels the polite request in its own section."
+    },
     "github.com": {
       "name": "GitHub",
       "tier": "corpus_provenance",
@@ -144,6 +153,29 @@
       "humanMade": true,
       "rationale": "Native Japanese teacher grammar explanations authored by Yukari (Maggie Sensei)."
     },
+    "mazii.net": {
+      "name": "Mazii",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://mazii.net/ja-JP/search/grammar_details/14173b57123b47178872fb612f8d691a/jaen",
+        "https://mazii.net/ja-JP/search/grammar_details/49a43965c060400e91ef1502ef93fa63/jaen",
+        "https://mazii.net/ja-JP/search/grammar_details/7ad344c0724f42749e11500143c270a9/jaen",
+        "https://mazii.net/ja-JP/search/grammar_details/abbd05c7d1bf41f5ab8be3d9f7457c38/jaen",
+        "https://mazii.net/ja-JP/search/grammar_details/f7ff14dae05876cac58b413693545062/jaen"
+      ],
+      "rationale": "Japanese–English grammar dictionary published by Mazii. Only the reviewed entries and their explicit JLPT fields are cited."
+    },
+    "meshclass.com": {
+      "name": "Meshclass",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://meshclass.com/ja/vocabulary/detail/597767693071423832466e633333556e4c44314f70773d3d",
+        "https://meshclass.com/ja/vocabulary/detail/77676633304f657a515258506377355434616c6738513d3d"
+      ],
+      "rationale": "Japanese vocabulary entries published by Meshclass株式会社. The entry tag identifies its level independently of courses and AI practice activities."
+    },
     "nihon5-bunka.net": {
       "name": "日本の言葉と文化",
       "tier": "human_authored_guide",
@@ -169,7 +201,7 @@
       "rationale": "Japanese-teacher lesson design and文型 explanation site."
     },
     "nihongokyoshi-net.com": {
-      "name": "日本語教師のN1/N2/N3/N4/N5文法解説 (絵でわかる・日本語ネット)",
+      "name": "日本語NET",
       "tier": "human_authored_guide",
       "humanMade": true,
       "rationale": "Widely cited Japanese-teacher grammar reference authored by practicing Japanese educators."
@@ -179,6 +211,16 @@
       "tier": "human_authored_guide",
       "humanMade": true,
       "rationale": "Japanese classical-grammar study reference citing classical literary texts."
+    },
+    "openjlpt.com": {
+      "name": "OpenJLPT",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://openjlpt.com/en/vocabulary/1288910",
+        "https://openjlpt.com/en/vocabulary/2847488"
+      ],
+      "rationale": "English JMdict-based dictionary entries. Only the linked records with matching JMdict IDs and explicit publisher ratings are approved. The tutor is outside this scope."
     },
     "repository.ninjal.ac.jp": {
       "name": "NINJAL Repository",
@@ -289,6 +331,15 @@
       "tier": "reference_lexicon",
       "humanMade": true,
       "rationale": "Published Japanese dictionaries hosted on Weblio."
+    },
+    "www.youtube.com": {
+      "name": "絵里子塾 (Eriko Juku)",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://www.youtube.com/watch?v=o5ooKDfo87k"
+      ],
+      "rationale": "Japanese grammar video by teacher Eriko, published on 2022-10-17 by channel UCjzJwPRImRoUUM1eCKE1Bwg. Only the reviewed video is approved."
     },
     "www2.ninjal.ac.jp": {
       "name": "National Institute for Japanese Language and Linguistics (NINJAL)",

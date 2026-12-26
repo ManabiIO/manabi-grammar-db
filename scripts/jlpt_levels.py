@@ -8,15 +8,20 @@ import subprocess
 import unicodedata
 from urllib.parse import urldefrag, urlsplit
 
-from audit_guide_fragments import Page, snapshot
+from audit_guide_fragments import Page, field_levels, is_word_guide, snapshot, word_levels
 from content import ROOT, load_registry, public_catalog
 from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "dd04a406c7a44c088c5ef28386c436a0d2cdc1b482bffa3a3bb8282709789e14"
+GUIDES_SHA256 = "86b1c1f53ef2b7638c3ca44ed218ccb0a4adc959fa5e75845956db910565c5dc"
 WORKBOOKS_SHA256 = "a7707df4ab39c67d651943864678390cc4f11be30b78055e3319fdc04d90941b"
 PUBLISHERS = {
+    "enuncia.online": "Enuncia",
+    "mazii.net": "Mazii",
+    "meshclass.com": "Meshclass",
+    "openjlpt.com": "OpenJLPT",
+    "www.youtube.com": "絵里子塾 (Eriko Juku)",
     "bunpro.jp": "Bunpro",
     "jisho.org": "Jisho",
     "jlptsensei.com": "JLPT Sensei",
@@ -81,9 +86,9 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
                         or type(citation["sourceJLPTLevel"]) is not int
                         or not 1 <= citation["sourceJLPTLevel"] <= 5):
                     raise ValueError(f"Invalid JLPT guide citation for {rid}: {url}")
-                is_word = host == "jisho.org" or (host == "bunpro.jp" and parsed.path.startswith("/vocabs/"))
+                is_word = is_word_guide(url)
                 if (is_word != ("jmdictId" in citation)
-                        or (host == "jisho.org" and not parsed.path.startswith("/word/"))
+                        or (host in {"jisho.org", "openjlpt.com"} and not is_word)
                         or (is_word and (not citation["jmdictId"] or citation["jmdictId"] != row.get("jmdictId")))):
                     raise ValueError(f"JLPT word citation disagrees with JMdict mapping for {rid}")
                 guide_name = guides.pop(url)
@@ -183,25 +188,31 @@ def verify_title(raw, citation):
     page = Page(raw)
     title = " ".join(unicodedata.normalize("NFKC", page.title).split())
     matches = re.findall(r"(?<![a-zA-Z0-9])N([1-5])(?![0-9])", title)
-    if "jmdictId" in citation and urlsplit(citation["sourceURL"]).hostname == "bunpro.jp":
-        # Match the entry itself. Related terms on the same page can have other IDs and levels.
-        payloads = re.findall(rb'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
-        if len(payloads) != 1:
-            raise ValueError("Missing or ambiguous Bunpro entry data")
-        try:
-            word = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
-            if (word["type_snake"] != "vocab" or word["jmdict_id"] != citation["jmdictId"]
-                    or word["jlpt_level"] != f'N{citation["sourceJLPTLevel"]}'):
-                raise ValueError("Changed Bunpro entry or classification")
-        except (KeyError, TypeError, json.JSONDecodeError) as exc:
-            raise ValueError("Invalid Bunpro entry data") from exc
-    elif "jmdictId" in citation:
-        # Only a unique badge on a direct word page, with the exact JMdict editor link.
-        text = raw.decode("utf-8")
-        matches = re.findall(r'<span class="concept_light-tag label">JLPT N([1-5])</span>', text)
-        ids = re.findall(r'edform[.]py[?]svc=jmdict&amp;sid=&amp;q=([0-9]+)&amp;', text)
-        if ids != [str(citation["jmdictId"])] or text.count('class="concept_light clearfix"') != 1:
-            raise ValueError("Changed Jisho entry or JMdict identity")
+    source_url = citation.get("sourceURL", "")
+    parsed = urlsplit(source_url)
+    if "jmdictId" in citation:
+        labels = word_levels(raw, source_url, citation["jmdictId"])
+        if parsed.hostname == "bunpro.jp" and labels != matches:
+            raise ValueError("Changed Bunpro word rating or title")
+        matches = labels
+    elif parsed.hostname == "meshclass.com":
+        matches = field_levels(page, "タグ")
+    elif parsed.hostname == "mazii.net":
+        if field_levels(page, "jlpt") != matches:
+            raise ValueError("Changed Mazii classification")
+    elif parsed.hostname == "enuncia.online":
+        if (parsed.fragment != "c" or page.anchors["c"] != 1
+                or page.headings.get("c") != "〜てくださいませんか (jlpt n5)"):
+            raise ValueError("Changed Enuncia request section")
+    elif parsed.hostname == "www.youtube.com":
+        marker = '"videoDetails":'
+        payload = raw.decode("utf-8")
+        if marker not in payload:
+            raise ValueError("Missing teacher video details")
+        details, _ = json.JSONDecoder().raw_decode(payload.split(marker, 1)[1].lstrip())
+        if (not isinstance(details, dict) or details.get("channelId") != "UCjzJwPRImRoUUM1eCKE1Bwg"
+                or details.get("videoId") != "o5ooKDfo87k" or parsed.query != "v=o5ooKDfo87k"):
+            raise ValueError("Changed teacher video or channel")
     if (not page.text or sha256(title.encode()).hexdigest() != citation["titleSHA256"]
             or matches != [str(citation["sourceJLPTLevel"])]):
         raise ValueError("Changed page title or JLPT classification")

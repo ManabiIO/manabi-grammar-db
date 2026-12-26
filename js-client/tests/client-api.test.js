@@ -321,6 +321,21 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(() => client.getJLPTLevel(42)).toThrow(TypeError);
     });
 
+    it('retains each publisher’s rating, entry ID and request form', () => {
+        const now = 'grammar.ja.source.takoboto.1585';
+        const ratings = client.getJLPTLevels(now);
+        expect(ratings.map(x => [x.source.id, x.sourceJLPTLevel, x.jmdictId])).toEqual([
+            ['meshclass.com', 3, undefined], ['openjlpt.com', 4, 1288910],
+        ]);
+        expect(client.getJLPTLevel(now)).toEqual(ratings[0]);
+        const requests = client.getJLPTLevels('grammar.ja.source.takoboto.1720');
+        expect(requests.map(x => [x.guideName, x.sourceJLPTLevel])).toEqual([
+            ['Mazii「Vて＋くださいませんか」', 4],
+            ['Enuncia「〜てくださいませんか」', 5],
+            ['Mazii「Nをくださいませんか」', 5],
+        ]);
+    });
+
     it('returns ordered guide rows and resolves entries by external reference ID', () => {
         for (const id of ['grammar.ja.source.takoboto.1345', 'grammar.ja.source.takoboto.1598']) {
             const guides = client.getGuides(id);

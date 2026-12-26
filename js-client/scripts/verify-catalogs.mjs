@@ -541,6 +541,7 @@ if (exampleReview) {
 const workbooks = read(new URL('../../references/jlpt-workbooks.json', import.meta.url));
 counts.workbookAppearances = 0;
 const levelReviews = read(new URL('../../references/guide-levels.json', import.meta.url));
+const publishers = read(new URL('../../references/trusted-sources.json', import.meta.url)).hosts;
 const archiveRatings = new Map(jgram.entries.map(entry => [entry.ruleID, entry]));
 counts.levelCitations = 0;
 counts.classifiedLessons = 0;
@@ -585,12 +586,13 @@ try {
             assert.equal(review.ruleVersion, ruleVersion, ruleID);
             for (const item of review.citations) {
                 const id = new URL(item.sourceURL).hostname;
-                const rating = client.getJLPTLevels(ruleID)[expectedRatings.length];
+                const publisher = publishers[id];
                 const guide = client.getGuides(ruleID).find(g => g.url === item.sourceURL);
-                assert.ok(rating.source.name && guide?.name, ruleID);
+                assert.ok(publisher?.name && guide?.name, ruleID);
+                if (publisher.allowedURLs) assert.ok(publisher.allowedURLs.includes(item.sourceURL), ruleID);
                 expectedRatings.push({ ...item, kind: 'guide', ruleID, ruleVersion, guideName: guide.name,
                     referenceID: 'guide:' + createHash('sha256').update(item.sourceURL).digest('hex'),
-                    source: { id, name: rating.source.name }, reviewedAt: review.reviewedAt ?? levelReviews.reviewedAt });
+                    source: { id, name: publisher.name }, reviewedAt: review.reviewedAt ?? levelReviews.reviewedAt });
             }
         }
         assert.deepEqual(client.getJLPTLevels(ruleID), expectedRatings, ruleID);

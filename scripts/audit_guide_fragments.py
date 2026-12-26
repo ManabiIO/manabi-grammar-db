@@ -33,6 +33,8 @@ class Page(HTMLParser):
     def __init__(self, raw):
         super().__init__()
         self.anchors = Counter()
+        self.headings = {}
+        self._heading = None
         self.parts = []
         self.title = ""
         self.skip = []
@@ -54,6 +56,9 @@ class Page(HTMLParser):
                              if value and (key == "id" or (key == "name" and tag == "a"))})
         if tag in self.BLOCKS:
             self.parts.append("\0")
+            self._heading = None
+            if tag in ("h1", "h2", "h3", "h4", "h5", "h6") and (anchor := dict(attrs).get("id")):
+                self._heading = (tag, anchor, len(self.parts))
         elif tag == "br":
             self.parts.append(" ")
 
@@ -61,6 +66,10 @@ class Page(HTMLParser):
         if self.skip and tag == self.skip[-1]:
             self.skip.pop()
         elif not self.skip and tag in self.BLOCKS:
+            if self._heading and tag == self._heading[0]:
+                _, anchor, start = self._heading
+                self.headings[anchor] = normalize("".join(self.parts[start:]))
+            self._heading = None
             self.parts.append("\0")
 
     def handle_data(self, data):
@@ -104,6 +113,88 @@ class Page(HTMLParser):
                     if ((first and re.fullmatch("[a-z0-9]{2}", self.text[first - 1:first + 1]))
                             or re.fullmatch("[a-z0-9]{2}", self.text[end - 1:end + 1])):
                         yield "partial word"
+
+
+def is_word_guide(url):
+    parsed = urlsplit(url)
+    return ((parsed.hostname == "jisho.org" and parsed.path.startswith("/word/"))
+            or (parsed.hostname == "openjlpt.com" and parsed.path.startswith("/en/vocabulary/"))
+            or (parsed.hostname == "bunpro.jp" and parsed.path.startswith("/vocabs/")))
+
+
+class _JishoPage(Page):
+    """Read only visible entry identities and badges, excluding templates and scripts."""
+
+    def __init__(self, raw):
+        self.entries = 0
+        self.ids = []
+        self.levels = []
+        self.badge = False
+        super().__init__(raw)
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.skip:
+            return
+        attrs = dict(attrs)
+        classes = (attrs.get("class") or "").split()
+        if tag == "div" and "concept_light" in classes:
+            self.entries += 1
+        if tag == "a":
+            match = re.fullmatch(r"https://www\.edrdg\.org/jmwsgi/edform\.py\?svc=jmdict&sid=&q=(\d+)&a=2",
+                                 attrs.get("href") or "")
+            if match:
+                self.ids.append(int(match[1]))
+        if tag == "span" and "concept_light-tag" in classes and "label" in classes:
+            self.badge = True
+
+    def handle_endtag(self, tag):
+        if tag == "span" and not self.skip:
+            self.badge = False
+        super().handle_endtag(tag)
+
+    def handle_data(self, data):
+        if self.badge and not self.skip and (label := re.fullmatch(r"JLPT N([1-5])", data.strip())):
+            self.levels.append(label[1])
+        super().handle_data(data)
+
+
+def field_levels(page, label):
+    """Match only the value block immediately following the publisher's field label."""
+    blocks = [s for s in page.blocks if s]
+    values = [value for key, value in zip(blocks, blocks[1:]) if key == label]
+    if len(values) != 1:
+        return []
+    match = re.fullmatch(r"(?:jlpt )?n([1-5])", values[0])
+    return [match[1]] if match else []
+
+
+def word_levels(raw, url, jmdict_id):
+    """Verify the word before using any rating. Unrated dictionary guides are valid."""
+    if not is_word_guide(url) or type(jmdict_id) is not int or jmdict_id <= 0:
+        raise ValueError("Expected a direct word guide and a lesson JMdict ID")
+    if urlsplit(url).hostname == "jisho.org":
+        page = _JishoPage(raw)
+        if page.ids != [jmdict_id] or page.entries != 1:
+            raise ValueError("Changed Jisho entry or JMdict identity")
+        return page.levels
+    if urlsplit(url).hostname == "openjlpt.com":
+        expected = f"https://openjlpt.com/en/vocabulary/{jmdict_id}"
+        links = re.findall(r'<link\s+rel="canonical"\s+href="([^"]+)"', raw.decode("utf-8"))
+        if urldefrag(url).url != expected or links != [expected]:
+            raise ValueError("Changed OpenJLPT entry or JMdict identity")
+        return field_levels(Page(raw), "jlpt level")
+    # The Bunpro page can also describe related terms. Only the main record is evidence.
+    payloads = re.findall(rb'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
+    if len(payloads) != 1:
+        raise ValueError("Missing or ambiguous Bunpro entry data")
+    try:
+        word = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
+        if word["type_snake"] != "vocab" or word["jmdict_id"] != jmdict_id:
+            raise ValueError("Changed Bunpro entry or JMdict identity")
+        return re.findall(r"^N([1-5])$", word["jlpt_level"])
+    except (KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError("Invalid Bunpro entry data") from exc
 
 
 def targets(rows, *, all_guides=False):
@@ -195,7 +286,7 @@ def audit_answers(answers, caches, fetch):
                 yield {"url": target, "error": "missing public answer", "rules": sorted(rules)}
 
 
-def audit(pages, caches, fetch=None, *, all_guides=False):
+def audit(pages, caches, fetch=None, *, all_guides=False, word_ids=None):
     issues = []
     answers = {}
     pdfs = {url for url in pages if urlsplit(url).path.lower().endswith(".pdf")}
@@ -221,6 +312,9 @@ def audit(pages, caches, fetch=None, *, all_guides=False):
                     issues.append({"url": target, "error": error, "rules": sorted(rules)})
                 continue
             page = Page(raw)
+            if is_word_guide(url):
+                for rid in sorted(set.union(*fragments.values())):
+                    word_levels(raw, url, (word_ids or {}).get(rid))
             if all_guides:
                 title = normalize(page.title)
                 if not page.text or not title:
@@ -249,19 +343,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path, nargs="*", help="existing snapshot directories")
     parser.add_argument("--fetch-missing", type=Path, help="download missing pages with curl into a new directory")
-    parser.add_argument("--all-guides", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--word-guides", action="store_true",
+                       help="check only direct dictionary guides that identify a JMdict entry")
+    modes.add_argument("--all-guides", action="store_true",
                         help="also check whole pages and direct Japanese Stack Exchange answer IDs")
     args = parser.parse_args()
     if not (args.cache or args.fetch_missing):
         parser.error("provide a snapshot directory or --fetch-missing")
-    pages = targets(public_catalog()[0], all_guides=args.all_guides)
+    rows, _ = public_catalog()
+    word_ids = {row["ruleID"]: row.get("jmdictId") for *_, row in rows}
+    whole_pages = args.all_guides or args.word_guides
+    pages = targets(rows, all_guides=whole_pages)
+    if args.word_guides:
+        pages = {url: refs for url, refs in pages.items() if is_word_guide(url)}
     if args.fetch_missing:
         fetch_path = Path(os.path.abspath(args.fetch_missing))
         if fetch_path.resolve() != fetch_path:
             parser.error(f"Unexpected symlink target: {args.fetch_missing}")
         fetch_path.mkdir(parents=True, exist_ok=True)
         args.fetch_missing = fetch_path
-    report = audit(pages, args.cache, args.fetch_missing, all_guides=args.all_guides)
+    report = audit(pages, args.cache, args.fetch_missing, all_guides=whole_pages, word_ids=word_ids)
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return int(bool(report["issues"]))
 

@@ -240,6 +240,34 @@
         }
       ]
     },
+    "grammar.ja.source.takoboto.1520": {
+      "ruleVersion": 2,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://www.youtube.com/watch?v=o5ooKDfo87k",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "e98c07e2b0c74d66e0f576333896400399b0a1f25bebe96aa222c5b4a655c919"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1585": {
+      "ruleVersion": 2,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://meshclass.com/ja/vocabulary/detail/597767693071423832466e633333556e4c44314f70773d3d",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "85e932b8f9288ea19dbbc53ee377d5872381eeb4a81bfb88239b851c178befd4"
+        },
+        {
+          "sourceURL": "https://openjlpt.com/en/vocabulary/1288910",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "b3b23678819c9a509a6d9ff6b9fc43999852e63857cabf635c878876b4257de4",
+          "jmdictId": 1288910
+        }
+      ]
+    },
     "grammar.ja.source.takoboto.1593": {
       "ruleVersion": 3,
       "citations": [
@@ -252,6 +280,17 @@
           "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%b0%ef%bd%9e%e3%81%ae%e3%81%ab-ba-noni-meaning/",
           "sourceJLPTLevel": 3,
           "titleSHA256": "b3677728d662e2f9026d0b39c836cc1f7de15764b48c74836680fdbe64a45464"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1598": {
+      "ruleVersion": 10,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mazii.net/ja-JP/search/grammar_details/abbd05c7d1bf41f5ab8be3d9f7457c38/jaen",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "629f4b14a8f1d091b00dd520038b5f78583de3eeb6b40d6cdef2a367b250f10d"
         }
       ]
     },
@@ -272,6 +311,17 @@
           "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%be%e3%81%a0-mada-meaning/",
           "sourceJLPTLevel": 5,
           "titleSHA256": "555c8f605d50f9e580ca56bba489c536399f192af1c5bd2861c2880634c31666"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1631": {
+      "ruleVersion": 3,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://meshclass.com/ja/vocabulary/detail/77676633304f657a515258506377355434616c6738513d3d",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "c23ef53c3cce7a7694b57948f4251c27c7a5ca9bbd205dd0fc64b294c557316f"
         }
       ]
     },
@@ -508,6 +558,39 @@
         }
       ]
     },
+    "grammar.ja.source.takoboto.1719": {
+      "ruleVersion": 1,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://openjlpt.com/en/vocabulary/2847488",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "38337faf48735fafa03c251934dabf6f303a1e1ec094cc08aad5b11ed8dfac2d",
+          "jmdictId": 2847488
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1720": {
+      "ruleVersion": 7,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mazii.net/ja-JP/search/grammar_details/7ad344c0724f42749e11500143c270a9/jaen",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "4f9bded7e40d673d3b6ff90c92319cb94f41096d6e45d65edd42aeb688dbd778"
+        },
+        {
+          "sourceURL": "https://enuncia.online/ja/2025/12/02/blog367-ja-2/#c",
+          "sourceJLPTLevel": 5,
+          "titleSHA256": "4dd907d344bb26786c7cc996faa170f5ab1d91d2d0c673f4fbacc0a6de181651"
+        },
+        {
+          "sourceURL": "https://mazii.net/ja-JP/search/grammar_details/49a43965c060400e91ef1502ef93fa63/jaen",
+          "sourceJLPTLevel": 5,
+          "titleSHA256": "bd7e5b301c184bf07cacc05f063ef5f6265bc3b785338b4e3eb735438ecfa302"
+        }
+      ]
+    },
     "grammar.ja.source.takoboto.1721": {
       "ruleVersion": 4,
       "citations": [
@@ -582,6 +665,17 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-deare/",
           "sourceJLPTLevel": 1,
           "titleSHA256": "beee2b5d698fd89a3f63f4d68fa58aa1eb9d34aae4b04a1d71df5cb4a854df4d"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1783": {
+      "ruleVersion": 11,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mazii.net/ja-JP/search/grammar_details/f7ff14dae05876cac58b413693545062/jaen",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "791a22d27d84ddec1073b31867a0ab21f3415b5d425c5e148356f329f8be5860"
         }
       ]
     },
@@ -688,6 +782,17 @@
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A8%E3%81%84%E3%81%86%E3%81%AE%E3%81%AF",
           "sourceJLPTLevel": 3,
           "titleSHA256": "1528cf64baf7354fc28ff250b0a581b8d6566dd6ef0553e3ac8e249bf36918c1"
+        }
+      ]
+    },
+    "grammar.ja.tomirareru.assessment": {
+      "ruleVersion": 9,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mazii.net/ja-JP/search/grammar_details/14173b57123b47178872fb612f8d691a/jaen",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "23cca4e9e678cffb9324170fcf786147eba71af2ed29a7d66eda3569d54e9ca9"
         }
       ]
     },

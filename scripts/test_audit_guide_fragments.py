@@ -167,3 +167,28 @@ class GuideFragmentTests(unittest.TestCase):
             self.assertEqual(list(cache.glob(".snapshot-*")), [])
             saved = cache / sha256(url.encode()).hexdigest()
             self.assertEqual(saved.stat().st_mode & 0o777, 0o644)
+
+    def test_unrated_dictionary_links_still_require_one_correct_entry(self):
+        url = "https://jisho.org/word/test"
+        pages = {url: {"": {"lesson"}}}
+        ok = (b'<title>Word</title><div class="concept_light clearfix">'
+              b'<a href="https://www.edrdg.org/jmwsgi/edform.py?svc=jmdict&amp;sid=&amp;q=123&amp;a=2">Edit</a></div>')
+
+        def check(raw, entry_id):
+            with patch("audit_guide_fragments.snapshot", return_value=raw):
+                return audit(pages, [], all_guides=True, word_ids={"lesson": entry_id})["issues"]
+
+        self.assertEqual(check(ok, 123), [])
+        for raw, entry in ((ok, 124), (ok, None), (ok + ok, 123), (b"<template>" + ok + b"</template>", 123),
+                           (ok.replace(b"www.edrdg.org", b"example.org"), 123)):
+            self.assertTrue(check(raw, entry))
+
+    def test_openjlpt_dictionary_requires_the_entry_in_both_link_and_canonical(self):
+        url = "https://openjlpt.com/en/vocabulary/123"
+        pages = {url: {"": {"lesson"}}}
+        doc = f'<title>Word</title><link rel="canonical" href="{url}"/><p>Word</p>'.encode()
+        with patch("audit_guide_fragments.snapshot", return_value=doc) as fetch:
+            self.assertFalse(audit(pages, [], word_ids={"lesson": 123})["issues"])
+            self.assertTrue(audit(pages, [], word_ids={"lesson": 456})["issues"])
+            fetch.return_value = doc.replace(b"123", b"456")
+            self.assertTrue(audit(pages, [], word_ids={"lesson": 123})["issues"])

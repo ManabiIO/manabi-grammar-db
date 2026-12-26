@@ -14,6 +14,15 @@ from content import ROOT
 
 
 class AuditCitationsTests(unittest.TestCase):
+    def test_exact_url_approval_does_not_cover_another_video_or_an_extra_parameter(self):
+        from audit_citations import check_trusted_url
+
+        hosts = load_trusted_sources(ROOT / "references/trusted-sources.json")
+        url = "https://www.youtube.com/watch?v=o5ooKDfo87k"
+        self.assertIsNone(check_trusted_url(url, hosts)[0])
+        for other in (url + "&list=123", url.replace("o5oo", "other"), "https://www.youtube.com/"):
+            self.assertIn("allowedURLs", check_trusted_url(other, hosts)[0])
+
     def _make_minimal_repo(self) -> Path:
         root = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="audit-citations-")))
         (root / "grammar-ja").mkdir()

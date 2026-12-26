@@ -146,3 +146,44 @@ class LevelTests(unittest.TestCase):
                     page() + page(), page().split(b"<script")[0], page().replace(b"N1)", b"N2)")):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)
+
+    def test_publisher_fields_must_match_without_borrowing_a_course_level(self):
+        examples = [
+            ("https://meshclass.com/ja/vocabulary/detail/1", "語彙", "<h3>タグ</h3><div>JLPT N3</div>", {}),
+            ("https://mazii.net/ja-JP/search/grammar_details/1/jaen", "【N3文法】", "<h2>JLPT</h2><div>N3</div>", {}),
+            ("https://openjlpt.com/en/vocabulary/123", "Word", '<link rel="canonical" '
+             'href="https://openjlpt.com/en/vocabulary/123"/><table><tr><th>JLPT level</th><td>N3</td></tr></table>',
+             {"jmdictId": 123}),
+        ]
+        for url, title, field, extra in examples:
+            citation = dict(sourceURL=url, titleSHA256=sha256(title.encode()).hexdigest(), sourceJLPTLevel=3, **extra)
+
+            def verify(body):
+                jlpt_levels.verify_title(f"<title>{title}</title>{body}<p>Course JLPT N3</p>".encode(), citation)
+
+            verify(field)
+            for value in ("", field.replace("N3", "N4"), field * 2, f"<script>{field}</script>"):
+                with self.subTest(source=url, field=value), self.assertRaises(ValueError):
+                    verify(value)
+
+    def test_request_level_is_bound_to_the_linked_heading(self):
+        citation = dict(sourceURL="https://enuncia.online/ja/2025/12/02/blog367-ja-2/#c",
+                        titleSHA256=sha256(b"JLPT N5").hexdigest(), sourceJLPTLevel=5)
+        page = ('<title>JLPT N5</title><h3 id="b">〜てください (JLPT N5)</h3>'
+                '<h3 id="c"><strong>〜てくださいませんか (JLPT N5)</strong></h3>')
+        jlpt_levels.verify_title(page.encode(), citation)
+        for bad in (page.replace('id="c"', '').replace('id="b"', 'id="c"'),
+                    page.replace('id="b"', 'id="c"'), page.replace('h3', 'p'),
+                    page.replace('か (JLPT N5)', 'か (JLPT N4)')):
+            with self.assertRaisesRegex(ValueError, "Enuncia"):
+                jlpt_levels.verify_title(bad.encode(), citation)
+
+    def test_video_rating_is_bound_to_the_reviewed_teacher_and_video(self):
+        citation = dict(sourceURL="https://www.youtube.com/watch?v=o5ooKDfo87k",
+                        titleSHA256=sha256(b"JLPT N1").hexdigest(), sourceJLPTLevel=1)
+        page = (b'<title>JLPT N1</title><p>Video</p><script>{"videoDetails":{"videoId":"o5ooKDfo87k",'
+                b'"channelId":"UCjzJwPRImRoUUM1eCKE1Bwg"}}</script>')
+        jlpt_levels.verify_title(page, citation)
+        for bad in (page.replace(b"UCjz", b"other"), page.replace(b"o5oo", b"other"), page.split(b"<script>")[0]):
+            with self.assertRaises(ValueError):
+                jlpt_levels.verify_title(bad, citation)

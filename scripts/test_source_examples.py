@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from audit_coverage import with_source_examples
 from build_companion_db import populate_companion_tables
+from content import ROOT, load_yaml, parse_markdown_sections
 import source_examples as source
 
 
@@ -15,17 +16,21 @@ class SupplementalExamplesTests(unittest.TestCase):
         self.rows = []
         self.items = {}
         pins = {}
-        for key, version in ((source.GENJI, 3), (source.JGRAM, 10)):
-            url = "https://example.org/#" + key
+        for key, headword in ((source.GENJI, "〜まじき"), (source.JGRAM, "と伝えていただけませんか")):
+            # These real lesson IDs also bind publisher ratings during the SQLite import.
+            lesson = ROOT / "grammar-ja" / f"{headword}.yaml"
+            row = load_yaml(lesson.read_text(encoding="utf-8"), lesson)
+            self.assertEqual(row["ruleID"], key)
+            version = row["ruleVersion"]
+            path = ROOT / "grammar-ja" / f"{headword}.en.md"
+            sections = parse_markdown_sections(path.read_text(encoding="utf-8"), headword, path)
+            url = next(guide["url"] for guide in sections["Guides"] if guide.get("exampleLink"))
             item = {"sentence": key, "sourceUrl": url, "provenance": {"modifications": "fixture"}}
             if key == source.GENJI:
                 item = source.genji_translation(item)
             self.items[key] = {"example": item, "ruleVersion": version}
             pins[key] = {"sha256": source.example_digest(item), "ruleVersion": version}
-            self.rows.append(("ja", key, 1, {
-                "ruleID": key, "ruleVersion": version, "jmdictId": 2017560,
-                "info": {"en": {"Guides": [{"url": url, "exampleLink": True}]}},
-            }))
+            self.rows.append(("ja", headword, 1, {**row, "info": {"en": sections}}))
         review = self.enterContext(patch.object(source, "REVIEW"))
         review.read_bytes.return_value = json.dumps(pins).encode()
 
@@ -79,5 +84,8 @@ class SupplementalExamplesTests(unittest.TestCase):
             restored = {key: {"ruleVersion": version, "example": json.loads(data)}
                         for key, version, data in db.execute("SELECT * FROM lesson_source_examples")}
             self.assertEqual(restored, self.items)
+            rating = db.execute("SELECT sourceID, sourceJLPTLevel FROM grammar_jlpt_levels "
+                                "WHERE ruleID=? AND citationIndex=0", (source.JGRAM,)).fetchone()
+            self.assertEqual(rating, ("mazii.net", 4))
             en, = db.execute("SELECT exampleTranslationEN FROM display_metadata WHERE ruleID=?", (source.GENJI,)).fetchone()
             self.assertTrue(en.startswith("AI translation: "))
