@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 1591050
 examples: []
 exampleSentences:
+- sentence: えー、1つ気が付いたのですが。
+  translations:
+    en: Um I just realised one thing.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '387'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: Um I just realised one thing.
+      publishedTextSHA256: 25d08be977e47ed1a3780ae787ffae4c166b10ff2b33a56da810c8e6197570b5
+    translation:
+      language: ja
+      sentenceID: '387'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: えー、1つ気が付いたのですが。
+      publishedTextSHA256: 322363aaba984e8e852a8419115effd26d319d1ce5d22c19700a3dccb0e8bf69
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 24
+      split: train
+      meetingID: IS1009d
+      occurrenceID: sent_17b7ac1538757a79d5f2266baa5a6728
+      translationID: tr_14122e3ba09611cfd681b5e816aa5262
+      reviewState: unreviewed
 - sentence: "家に着いて初めて財布が無いのに気が付いた。"
   translations:
     en: "It was not until I reached home that I missed my purse."

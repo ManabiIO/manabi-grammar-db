@@ -3,6 +3,41 @@ ruleVersion: 5
 jmdictId: 1005120
 examples: []
 exampleSentences:
+- sentence: 点滅の前に確実に始めてさえいれば、大丈夫です。
+  translations:
+    en: As long as you make sure you start 'em before the flash then you're fine.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '1524'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: As long as you make sure you start 'em before the flash then you're fine.
+      publishedTextSHA256: 0344c8fc6d16ca501835e344ae0666295e5ae19cb55aa37c17dff280b6bf915c
+    translation:
+      language: ja
+      sentenceID: '1524'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 点滅の前に確実に始めてさえいれば、大丈夫です。
+      publishedTextSHA256: 2d9e1f82f5332e4303ed4138c52f8780812d4b1ee4cf74e7e547b1f3a1235e82
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 3
+      split: train
+      meetingID: EN2009d
+      occurrenceID: sent_2e7a4040b6e20d8cd680c21ec464c5d3
+      translationID: tr_42740e85bb0a4a9374377ac4ff33c17b
+      reviewState: unreviewed
 - sentence: "雨がやみさえすればいいのになあ。"
   translations:
     en: "If only it would stop raining!"

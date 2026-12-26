@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 1343110
 examples: []
 exampleSentences:
+- sentence: ところで、いつ格納されるのか知らないのですが。
+  translations:
+    en: I don't know when they'll bank these by the way.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '822'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: I don't know when they'll bank these by the way.
+      publishedTextSHA256: 549f91aab65243a0d71c081c1751d37c26a3059edcd0dd9f35c1df3c4a3576c9
+    translation:
+      language: ja
+      sentenceID: '822'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: ところで、いつ格納されるのか知らないのですが。
+      publishedTextSHA256: 1f6e729b0f8bd7b96018b643d8a918a5156d57328a6d17d981e09c47655ffe07
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 2
+      split: train
+      meetingID: EN2005a
+      occurrenceID: sent_9ff111eff16db08252f181a3c5ba27eb
+      translationID: tr_9ce847416e2bf3aaf943a7870705cd7a
+      reviewState: unreviewed
 - sentence: "ところで、予備の電池はあるの？"
   translations:
     en: "By the way, do you have any spare batteries?"

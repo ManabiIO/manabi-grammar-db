@@ -8,6 +8,41 @@ alternativeForms:
 - ということですね
 - と言う事ですね
 exampleSentences:
+- sentence: では、問題は、どの段階で入れるべきかということですね？
+  translations:
+    en: So the question is at what stage should we put that in?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '1083'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: So the question is at what stage should we put that in?
+      publishedTextSHA256: 0b29b3f845dc2805878f71ce74a902a8de2a535110160f489f474386e1f20853
+    translation:
+      language: ja
+      sentenceID: '1083'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: では、問題は、どの段階で入れるべきかということですね？
+      publishedTextSHA256: 51cbc6c382d374ced9e943f6d607dd377282337c4a6d33120e654a58b28b4d6f
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 2
+      split: train
+      meetingID: EN2005a
+      occurrenceID: sent_eaf88bffc2f993cb12f8ddbb6d29fd29
+      translationID: tr_b3b2fb7ad6eb3b3d718da4b335f57c14
+      reviewState: unreviewed
 - sentence: 戸棚とか冷蔵庫とか、そういうのには向かないということですね。
   translations:
     en: 'AI translation: So you mean it''s not suitable for things like cupboards or refrigerators.'

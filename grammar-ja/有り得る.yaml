@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 1540970
 examples: []
 exampleSentences:
+- sentence: それをメインのコンファレンスの場に戻し、皆さんに論文発表と展示発表のどちらかを選択させるというのも、あり得る選択肢です。
+  translations:
+    en: One possibility is to put it back in the main conference and let people choose between a paper presentation and a poster.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '249'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: One possibility is to put it back in the main conference and let people choose between a paper presentation and a poster.
+      publishedTextSHA256: 2f5eb64878a24644bc9a406151496a171591b6334086da18a6385a0818656bbe
+    translation:
+      language: ja
+      sentenceID: '249'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: それをメインのコンファレンスの場に戻し、皆さんに論文発表と展示発表のどちらかを選択させるというのも、あり得る選択肢です。
+      publishedTextSHA256: 83e780de4f6c5f0026aea4f5998a759693c7776d64512cc8ba39d8b053dd7470
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 34
+      split: dev
+      meetingID: EN2003a
+      occurrenceID: sent_5d3a05c2303a8332e7ebb8a11df48e40
+      translationID: tr_d417fd3cd49db0904555ef8d09a687da
+      reviewState: unreviewed
 - sentence: "それは大いにありうることだ。"
   translations:
     en: "That is quite possible."

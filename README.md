@@ -87,7 +87,7 @@ Build the index once per verified bundle and complete set of rows. Each result k
 
 ### Supplemental examples
 
-The command above includes `--example-cache` to extract six credited examples at build time. Two fill lessons without a Sentence DB match. Four show the headword where the corpus illustrates a variant. The combined build covers 660 lessons with 1,149 placements. The 1,143 corpus placements stay in the base rows. The supplemental texts live in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
+The command above includes `--example-cache` to extract six credited examples at build time. Two fill lessons without a Sentence DB match. Four show the headword where the corpus illustrates a variant. The combined build covers 660 lessons with 1,167 placements. The 1,161 corpus placements stay in the base rows. The supplemental texts live in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
 
 - **〜まじき** uses the utterance in 紫式部『源氏物語』「夕顔」, 國文大觀, printed p. 78, [scan leaf 81](https://commons.wikimedia.org/wiki/File:Kokubun_taikan_01.pdf#page=81). The Japanese text reproduces the public-domain print edition. The selector checks the [Wikisource transcription](https://ja.wikisource.org/w/index.php?oldid=152341) against its pinned revision and the quotation against a scan-reviewed text hash. Display the edition and transcription credits. The public domain mark covers the printed text. Keep `translationOrigin: ai` and the visible English prefix `AI translation: ` with Manabi’s translation.
 - **と伝えていただけませんか** uses [JGram example 6159 by julz](https://takoboto.jp/bunpo/1598/#editable_Phrase_6159) from the pinned Takoboto archive. The same archive supplies the four examples below. Retain each contributor’s credit, attribution link, source URL, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) terms and modification notice. The archive supplies the English wording. Its translation method is unspecified, so `translationOrigin` is `source-unknown`.
@@ -386,7 +386,7 @@ The base rows use existing Japanese examples from Manabi Sentence DB. Two [suppl
 
 Use `client.getLessonExamples(ruleID)` to retrieve complete examples and credits from SQLite, including any publisher supplement in that build. Pass `{ humanEnglishOnly: true }` as the second argument to keep human translations, human-reviewed translations and original English transcripts. The same filter is available as the fourth argument to `lookupLessonExamples` for portable bundles. Keep the original `translationOrigin` and `provenance` with each pair.
 
-Of the 660 lessons, 439 open with an example that has documented human English. There are 430 lessons with a human translation and 34 with an original English transcript. These groups overlap. The remaining 221 lessons have AI translations or published English whose translation method is unknown.
+Of the 660 lessons, 457 open with an example that has documented human English. There are 430 lessons with a human translation and 52 with an original English transcript. These groups overlap. The remaining 203 lessons have AI translations or published English whose translation method is unknown.
 
 Run `python scripts/audit_coverage.py --missing humanEnglish --quality` to find lessons that lack all three kinds of documented English. The summary counts a lesson once even if it has both translated and original English. Use `humanTranslations` and `humanOriginals` for the separate counts. The `humanEnglishNotFirst` list flags lessons where a documented pair is available but the preview uses another example. Its `exampleIndex` is zero-based in the unfiltered lesson.
 
@@ -408,12 +408,12 @@ mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/bui
 mise exec -- python scripts/talpco_examples.py ../manabi-sentence-db/data/snapshots/talpco-eb474624-20261031 1592
 ```
 
-Build AMI from the full snapshot with Sentence DB at `ebad518537ce79c6f5df6ce5162db5921a8e0a79`. Run the first two commands in that checkout. The selector runs in the grammar checkout.
+The AMI build uses [reviewed meeting and turn IDs](references/ami-selection.json) with the Sentence DB adapter at `ebad518537ce79c6f5df6ce5162db5921a8e0a79`. The builder stages that committed source in a temporary directory, applies the selection there and verifies the normalized shard. The Sentence DB checkout stays unchanged. Use an environment with that revision’s Python dependencies installed. Run the snapshot command in Sentence DB if you need a new copy, then run the last two commands from Grammar DB.
 
 ```sh
 sentence-db snapshot --source ami-meeting-ja --mode full --output /path/to/ami-snapshot
-sentence-db build --snapshot /path/to/ami-snapshot/manifest.json --format jsonl --shard-compression none --output /path/to/ami-build
-mise exec -- python scripts/ami_examples.py /path/to/ami-build ES2008a:195
+python scripts/build_ami_shard.py --sentence-db ../manabi-sentence-db --snapshot /path/to/ami-snapshot/manifest.json --output /path/to/ami-build
+python scripts/ami_examples.py /path/to/ami-build ES2008a:195
 ```
 
 The verifier checks the complete shard digest, credits and language direction before matching each meeting and turn. Sentence DB stores the Japanese occurrence as the primary record and assigns a translation ID to the English companion. The published direction runs from English to Japanese. The upstream review state remains `unreviewed`.

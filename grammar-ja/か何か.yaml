@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 2527140
 examples: []
 exampleSentences:
+- sentence: 手をたたくか何かしてみて下さい。
+  translations:
+    en: You can clap or something.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '501'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: You can clap or something.
+      publishedTextSHA256: 83aa9244ddccd83d8ae51067845d30927a08b1e1b94ff73818920ddcb9b582db
+    translation:
+      language: ja
+      sentenceID: '501'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: 手をたたくか何かしてみて下さい。
+      publishedTextSHA256: 218d8115801777b3059c397b2e30c265ca60a7d73cb027b9a5264f2599e3c631
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 26
+      split: train
+      meetingID: TS3005b
+      occurrenceID: sent_af4eef407468458a5d368c5ab629d70c
+      translationID: tr_2df8937def2c05b41415b85698b892ce
+      reviewState: unreviewed
 - sentence: "メモ用紙か何か貸してくれ。"
   translations:
     en: "Lend me a memo pad or something."
