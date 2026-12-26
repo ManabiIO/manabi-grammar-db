@@ -1,5 +1,6 @@
 """Select credited prose from Manabi Sentence DB with an earlier, verbatim revision."""
 from collections import defaultdict
+from datetime import datetime
 import hashlib
 import io
 import json
@@ -174,20 +175,36 @@ def history_text(content):
     return CITATION_REUSE.sub("", text)
 
 
-def check_history(item, page):
+def check_revision(item, page, *, earlier):
+    """Check the exact revision and page identity. The API gives the current page title."""
     p = item["provenance"]
+    article = p["article"]
+    expected = REVIEWED[p["sentenceDB"]["occurrenceID"]][1] if earlier else article["revisionID"]
     revisions = page.get("revisions") if isinstance(page, dict) else None
     if not isinstance(revisions, list) or len(revisions) != 1 or not isinstance(revisions[0], dict):
         raise ValueError("Wikipedia revision missing from API response")
     revision = revisions[0]
-    content = revision.get("slots", {}).get("main", {}).get("content")
+    slots = revision.get("slots")
+    main = slots.get("main") if isinstance(slots, dict) else None
+    content = main.get("content") if isinstance(main, dict) else None
     timestamp = revision.get("timestamp")
-    if (str(page.get("pageid")) != p["article"]["pageID"]
-            or str(revision.get("revid")) != REVIEWED[p["sentenceDB"]["occurrenceID"]][1]
-            or not isinstance(timestamp, str) or timestamp >= "2022-01-01"
-            or not isinstance(content, str)
-            or item["sentence"] not in history_text(content)):
-        raise ValueError("Wikipedia wording absent from the cited pre-2022 revision")
+    if (type(page.get("pageid")) is not int or str(page["pageid"]) != article["pageID"]
+            or type(revision.get("revid")) is not int or str(revision["revid"]) != expected):
+        raise ValueError(f"Wikipedia page or revision ID mismatch for oldid {expected}")
+    if not isinstance(timestamp, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", timestamp):
+        raise ValueError(f"Invalid Wikipedia revision timestamp for oldid {expected}")
+    date = datetime.strptime(timestamp, "%Y-%m-%dT%H:%M:%SZ")
+    if earlier and date.year >= 2022:
+        raise ValueError(f"Expected a pre-2022 Wikipedia revision for oldid {expected}")
+    if not earlier and page.get("title") != article["title"]:
+        raise ValueError(f"Review Wikipedia title or page move for oldid {expected}")
+    if not isinstance(content, str) or item["sentence"] not in history_text(content):
+        raise ValueError(f"Wikipedia wording absent from oldid {expected}")
+    return date
+
+
+def check_history(item, page):
+    check_revision(item, page, earlier=True)
 
 
 def fetch_history_page(oldid):
