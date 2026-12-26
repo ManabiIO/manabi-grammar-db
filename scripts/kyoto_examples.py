@@ -10,7 +10,7 @@ import tarfile
 import unicodedata
 from xml.etree import ElementTree
 
-from local_translation import AI_PREFIX, source_only
+from local_translation import AI_PREFIX, source_only, without_variant
 
 PROVIDER = "NICT Kyoto"
 SNAPSHOT = "6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b"
@@ -100,7 +100,7 @@ def validate_kyoto(example, target, context):
             raise ValueError(f"{context}: excluded English cannot be relabeled as AI")
     else:
         expected = pair(*args, p["translation"]["publishedText"])
-        actual = example
+        actual = without_variant(example)
     if target != "ja" or actual != expected:
         raise ValueError(f"{context}: Kyoto pair, rights or citation mismatch")
 
@@ -225,7 +225,7 @@ def text_hash(text):
 def check_selection(key, published, example):
     """Bind the excluded English to its source without exporting it as a translation."""
     if key not in EXCLUSIONS:
-        return example == published
+        return without_variant(example) == published
     ja, en, _ = EXCLUSIONS[key]
     if (text_hash(published["sentence"]), text_hash(published["translations"]["en"])) != (ja, en):
         raise ValueError(f"Kyoto exclusion text mismatch for {key}")

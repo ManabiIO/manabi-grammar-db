@@ -8,6 +8,47 @@ alternativeForms:
 - は愚か
 - は疎か
 exampleSentences:
+- sentence: この時すでに体力が衰え、歩くことはおろか立つことさえもままならなかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01264
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '28'
+      url: https://ja.wikipedia.org/w/index.php?curid=599082
+      publishedText: この時すでに体力が衰え、歩くことはおろか立つことさえもままならなかった。
+      publishedTextSHA256: 27c74c67fff25888f484058880a0245a0229179368a9e6e0545b0ee4e325c229
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01264.xml
+      sha256: 8ae7e8050ad7537c079895f32e212949a9aadfec13bc70a9a3014517a17a7e75
+      title: 市川壽海 (3代目)
+      pageID: '599082'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 白拍子花子(id:244805), Rusk(id:9895), 中右(id:50196), Ponta2(id:129030), ととりん(id:31982), Ajcxx(id:103602), やる気man-man(id:36512), ArabianKnight(id:190561), Cprobot(id:97843), ウィキウィ2(id:83093), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=599082&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), Rusk(id:9895), 中右(id:50196), Ponta2(id:129030), ととりん(id:31982), Ajcxx(id:103602), やる気man-man(id:36512), ArabianKnight(id:190561), Cprobot(id:97843), ウィキウィ2(id:83093), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_71d5f4851ab44ed85847b24949d22f12
+      translationID: tr_176d78c20bd842948a4da93dc78266ef
+    translation:
+      language: en
+      sentenceID: '28'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: By this time, he had lost much of his physical strength, and it was a great effort for him to stand, much less walk.
+      publishedTextSHA256: c582a30c2b5f43d00b1a7aae10109112b5815fa64d23157627d2a9759536ae63
+  translations:
+    en: By this time, he had lost much of his physical strength, and it was a great effort for him to stand, much less walk.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "ドイツ語、フランス語はおろか、彼は英語すら分からない。"
   translations:
     en: "He does not know English, not to mention German or French."

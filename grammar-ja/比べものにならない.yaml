@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1640500
 examples: []
 exampleSentences:
+- sentence: しかし、伝来した火縄銃は、マッチロック式で容易に点火出来る銃であり、従来の物とは比べ物にならないほどの速射が可能であった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00278
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=335465
+      publishedText: しかし、伝来した火縄銃は、マッチロック式で容易に点火出来る銃であり、従来の物とは比べ物にならないほどの速射が可能であった。
+      publishedTextSHA256: ebc0eb8e4e930af594f0db278a96d26aecde6f10652bb0192186d6d49d0c6faa
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00278.xml
+      sha256: 69164941a7a22b8723479f39a4eb7c5ae33d3791379d13d1a51789c4cc30122e
+      title: 南蛮貿易
+      pageID: '335465'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 TT(id:46431), Los688(id:12316), HerculeBot(id:238004), AlleborgoBot(id:119729), けふこえて(id:17107), Straysheep(id:42448), Forestfarmer(id:59407), D.h(id:79056), HI(id:72996), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Ash Crow(id:26765), LaaknorBot(id:220851), Greenland4(id:114494), Toto-tarou(id:16648), Hamo73(id:99533), Carkuni(id:79281), SilvonenBot(id:190970), VolkovBot(id:105371), Gakuinryou(id:9665), Abc root(id:219803), Loveless(id:129239), スミス16号(id:189050), 人間学者(id:135122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=335465&action=history
+    attribution: 'copyright (c) 2010 TT(id:46431), Los688(id:12316), HerculeBot(id:238004), AlleborgoBot(id:119729), けふこえて(id:17107), Straysheep(id:42448), Forestfarmer(id:59407), D.h(id:79056), HI(id:72996), 富樫仁(TOGASHI Jin)(id:53524), Yanahan(id:2437), Ash Crow(id:26765), LaaknorBot(id:220851), Greenland4(id:114494), Toto-tarou(id:16648), Hamo73(id:99533), Carkuni(id:79281), SilvonenBot(id:190970), VolkovBot(id:105371), Gakuinryou(id:9665), Abc root(id:219803), Loveless(id:129239), スミス16号(id:189050), 人間学者(id:135122), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_07ff8597bc0b7c8da4fb2702ce3e7fd2
+      translationID: tr_89e9a9648d684d066b6d41308fa369d3
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, the matchlock guns brought to Japan at that time could be ignited easily, and allowed firing quickly at a speed incomparable with previous guns in Japan.
+      publishedTextSHA256: 9092c051bf0fa0864ffe0cf428401fe0f9b2e6cd21ad1ccac63264319a561f96
+  translations:
+    en: However, the matchlock guns brought to Japan at that time could be ignited easily, and allowed firing quickly at a speed incomparable with previous guns in Japan.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "このほうが比べものにならないほど優れている。"
   translations:
     en: "This is superior beyond comparison."

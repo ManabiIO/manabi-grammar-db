@@ -62,6 +62,35 @@ class KyotoTests(unittest.TestCase):
         with patch.object(ky, "SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             ky.read_selected(self.root, {self.key})
 
+    def test_reviewed_variant_is_lesson_metadata_on_a_published_pair(self):
+        self.fixture('<e type="check" ver="1">B</e>')
+        published = ky.read_selected(self.root, {self.key})[self.key]
+        guide = "https://example.org/form"
+        variant = {"form": "A", "guideURLs": [guide]}
+        example = {**published, "illustratedVariant": variant}
+        rows = self.rows(example)
+        lesson = rows[0][-1]
+        lesson.update(alternativeForms=["A"], info={"en": {"Guides": [{"url": guide}]}})
+        validate_example_provenance(lesson, "ja", "fixture")
+        validate_source_content(rows)
+        self.assertEqual(ky.verify_kyoto(rows, self.root), 1)
+        self.assertEqual(example["illustratedVariant"], variant)
+        self.assertEqual(coverage(rows, [])[0]["variantExamplePlacements"], 1)
+        self.assertEqual(ky.credits(rows), ky.credits(self.rows(published)))
+
+        for change in ({"guideURLs": ["https://example.org/other"]}, {"form": "B"}):
+            with patch.dict(variant, change), self.assertRaisesRegex(ValueError, "documented alternative"):
+                validate_source_content(rows)
+        with patch.dict(lesson, alternativeForms=[]), self.assertRaisesRegex(ValueError, "documented alternative"):
+            validate_source_content(rows)
+        for change in ({"translations": {"en": "draft"}}, {"translationOrigin": "ai"},
+                       {"provenance": {**published["provenance"], "attribution": "other"}}, {"extra": 1}):
+            with self.subTest(change=change), patch.dict(example, change):
+                with self.assertRaisesRegex(ValueError, "Kyoto"):
+                    validate_example_provenance(lesson, "ja", "fixture")
+                with self.assertRaisesRegex(ValueError, "pinned publisher"):
+                    ky.verify_kyoto(rows, self.root)
+
     def test_xml_escape_repair_is_member_and_digest_specific_and_preserves_credit(self):
         contributor = "AEONseven&i(id:89677)"
         raw = f"<art><copyright>{contributor}</copyright></art>".encode()

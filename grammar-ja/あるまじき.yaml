@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 2035140
 examples: []
 exampleSentences:
+- sentence: またこの事件に対し天皇が激怒し、自ら近衛部隊を率いて叛乱軍と戦うと言い出した時は、立憲君主制下の君主にあるまじき行動として、激しく諌言している。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00040
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '104'
+      url: https://ja.wikipedia.org/w/index.php?curid=20297
+      publishedText: またこの事件に対し天皇が激怒し、自ら近衛部隊を率いて叛乱軍と戦うと言い出した時は、立憲君主制下の君主にあるまじき行動として、激しく諌言している。
+      publishedTextSHA256: ee28d5626772b9b81e6869f004a7fe7619470e304a55d8a03a71ef200f8db533
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00040.xml
+      sha256: a4ec5a90ff93ae77880ab3056d9582cf900f1cd939059db90827aa0b059c0a5d
+      title: 西園寺公望
+      pageID: '20297'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 Nnh(id:474), Ideal(id:236), March(id:9468), Gakusai(id:20105), Greenland4(id:114494), でここ(id:9565), S0630079(id:214575), Hypno(id:64354), JOKER(id:22180), Knua(id:66861), まったけ(id:130042), Point136(id:211299), Korokoro(id:42329), Shimoxx(id:9332), M-sho-gun(id:88956), Oxhop(id:2551), Peehyoro Acala(id:170), Kkkdc(id:32227), Carbuncle(id:346), Woyzzeck(id:8923), 松茸(id:27535), Complex01(id:10454), LiDaobing(id:14511), 彩華1226(id:64711), ごまふあざ(id:36855), 杉山真大(id:2297), SuisuiBot(id:10165), 総督(id:124846), KSKS(id:97637), Mameneko(id:785), Ikehon129(id:44263), ドラムスコ(id:40234), Goodmoon(id:1219), 松浸史(id:78240), ましまる(id:99950), Kawai(id:5634), MIsogi(id:20599), 鹿両性証明(id:71252), 陽一(id:92099), にごう(id:23317), Sgi1962(id:80778), 明治(id:110234), 無言雀師(id:13124), パの字(id:34188), Gibbon(id:14169), Tomo suzuki(id:11928), Flfl(id:98557), 下総大納言(id:43461), Azusayumi7(id:21082), Ganman(id:96316), Worldtraveler(id:197286), Chobot(id:20846), Loveless(id:129239), Hukidera(id:87796), PANYNJ(id:38638), 水野白楓(id:22811), ひろゆき＠1976(id:96198), Ajtnk(id:18368), VolkovBot(id:105371), Emanon00(id:91143), 上田隼人(id:23104), Geogie(id:143809), Shinya(id:7356), Saaki(id:43602), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=20297&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), Ideal(id:236), March(id:9468), Gakusai(id:20105), Greenland4(id:114494), でここ(id:9565), S0630079(id:214575), Hypno(id:64354), JOKER(id:22180), Knua(id:66861), まったけ(id:130042), Point136(id:211299), Korokoro(id:42329), Shimoxx(id:9332), M-sho-gun(id:88956), Oxhop(id:2551), Peehyoro Acala(id:170), Kkkdc(id:32227), Carbuncle(id:346), Woyzzeck(id:8923), 松茸(id:27535), Complex01(id:10454), LiDaobing(id:14511), 彩華1226(id:64711), ごまふあざ(id:36855), 杉山真大(id:2297), SuisuiBot(id:10165), 総督(id:124846), KSKS(id:97637), Mameneko(id:785), Ikehon129(id:44263), ドラムスコ(id:40234), Goodmoon(id:1219), 松浸史(id:78240), ましまる(id:99950), Kawai(id:5634), MIsogi(id:20599), 鹿両性証明(id:71252), 陽一(id:92099), にごう(id:23317), Sgi1962(id:80778), 明治(id:110234), 無言雀師(id:13124), パの字(id:34188), Gibbon(id:14169), Tomo suzuki(id:11928), Flfl(id:98557), 下総大納言(id:43461), Azusayumi7(id:21082), Ganman(id:96316), Worldtraveler(id:197286), Chobot(id:20846), Loveless(id:129239), Hukidera(id:87796), PANYNJ(id:38638), 水野白楓(id:22811), ひろゆき＠1976(id:96198), Ajtnk(id:18368), VolkovBot(id:105371), Emanon00(id:91143), 上田隼人(id:23104), Geogie(id:143809), Shinya(id:7356), Saaki(id:43602), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c6b9596aec26eaa01d4669895d845d08
+      translationID: tr_f0f7e94310eb986bfb1b9d6cc47dd7d0
+    translation:
+      language: en
+      sentenceID: '104'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Furthermore, the Emperor was enraged by this incident and said that he would lead the Konoe Troops himself to fight against the rebellious troops, Saionji admonished him for taking an action unfit for a ruler under constitutional monarchy.
+      publishedTextSHA256: 51095146fed835053bc8987b3a8e6e04b20779fedfdb796b2abc353f458e011c
+  translations:
+    en: Furthermore, the Emperor was enraged by this incident and said that he would lead the Konoe Troops himself to fight against the rebellious troops, Saionji admonished him for taking an action unfit for a ruler under constitutional monarchy.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "教師にあるまじき行為だ。"
   translations:
     en: "Such conduct is unworthy of a teacher."

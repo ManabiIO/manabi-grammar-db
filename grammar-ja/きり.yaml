@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1383800
 examples: []
 exampleSentences:
+- sentence: その後、義経は徳子と二人きりになると、あの手この手を駆使して、情事に持ち込むことに成功する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00353
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=916735
+      publishedText: その後、義経は徳子と二人きりになると、あの手この手を駆使して、情事に持ち込むことに成功する。
+      publishedTextSHA256: c42c991374907c4e9b6401347720d7ec4a73ef9b2ea14f74419b6c06278ee60c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00353.xml
+      sha256: c05220c27850aa468e33fe5bda191e515c7639a2c7d7658cb11336aa79f14509
+      title: 壇ノ浦夜合戦記
+      pageID: '916735'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 Snow rabbit(id:95634), Bargauge(id:93367), NORN(id:52924), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=916735&action=history
+    attribution: 'copyright (c) 2010 Snow rabbit(id:95634), Bargauge(id:93367), NORN(id:52924), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_35d11e17bad7c3d1552fa7b098f85a2b
+      translationID: tr_573ee862b57b515cc7e30ecd44316969
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After the banquet, Yoshitsune was alone with Tokuko and successfully began an affair with her using his charm.
+      publishedTextSHA256: ef9334cab99246f61ee9e4c49d2965642c1b30d1712751080a01f18720c83aa4
+  translations:
+    en: After the banquet, Yoshitsune was alone with Tokuko and successfully began an affair with her using his charm.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "その家で彼女は赤ん坊と二人きりだった。"
   translations:
     en: "She was alone with her baby in the house."

@@ -5,6 +5,47 @@ jmdictMappings:
   form: "上 + に"
 examples: []
 exampleSentences:
+- sentence: 家康の外孫に当たる上に家康にとっても最年長の男孫であった事（叔父・秀忠よりも年長）から、刀や鷹を与えられるなど、重用された。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01758
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=221785
+      publishedText: 家康の外孫に当たる上に家康にとっても最年長の男孫であった事（叔父・秀忠よりも年長）から、刀や鷹を与えられるなど、重用された。
+      publishedTextSHA256: c210fe1fc26289b1f95472a4894b137d67d5c900e6ef81dc0ef504e51fcc1e4c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01758.xml
+      sha256: d7582a8b869130a8a64d7a141bf86e4c0912cb019f752efb16bca14cd86e04ab
+      title: 奥平家昌
+      pageID: '221785'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KS_5549
+      copyright: copyright (c) 2010 Point136(id:211299), ５１６(id:45205), Sorrysorry(id:102591), FCTR2(id:213046), Cprobot(id:97843), 松茸(id:27535), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=221785&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), ５１６(id:45205), Sorrysorry(id:102591), FCTR2(id:213046), Cprobot(id:97843), 松茸(id:27535), Jmho(id:10472), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e2674d78a8e8b72ada2f08666ed4a106
+      translationID: tr_70cde99cd2eb993b2ba29d6f61c93587
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: For Ieyasu, Iemasa was not only a grandchild from a daughter married into another family, but also the eldest grandson (he was older than his uncle Hidetada), so Ieyasu treated Iemasa preferentially and gave him swords and hawks.
+      publishedTextSHA256: 8aa2ee73c3fb201f1d4266f9aefe6dbb68bc1e16e2b96b29445d034c342dae2e
+  translations:
+    en: For Ieyasu, Iemasa was not only a grandchild from a daughter married into another family, but also the eldest grandson (he was older than his uncle Hidetada), so Ieyasu treated Iemasa preferentially and gave him swords and hawks.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "トムは背が高い上に力も強い。"
   translations:
     en: "Tom is tall and likewise strong."

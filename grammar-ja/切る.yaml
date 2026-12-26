@@ -3,6 +3,47 @@ ruleVersion: 16
 jmdictId: 1384830
 examples: []
 exampleSentences:
+- sentence: 最後は湯を全部飲み切り、器を懐紙で清めて亭主に返す。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00432
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '75'
+      url: https://ja.wikipedia.org/w/index.php?curid=81904
+      publishedText: 最後は湯を全部飲み切り、器を懐紙で清めて亭主に返す。
+      publishedTextSHA256: e97efb9b89fbe314ebbe6c9a8d2f256fb616e1152d4021094a5a014a52bbe628
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00432.xml
+      sha256: ee673c21087c6b92c9391257d8337bbba3f018a08df653091521a068eb4620a8
+      title: 懐石
+      pageID: '81904'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 Izayohi(id:13095), 藤崎景子＠コナ研(id:89741), Kstigarbha(id:13376), Urania(id:7213), 水野白楓(id:22811), 仰天(id:33369), PixelBot(id:166734), Roger(id:9883), Hachikou(id:10676), ＲＪＡＮＫＡ(id:118019), Asahimilk(id:6788), 555accele(id:85185), Qazzx(id:8772), Mishika(id:276), Vina-iwbot(id:56449), Chris 73(id:18325), Rislimric(id:54531), 663highland(id:18755), Point136(id:211299), こぶまき(id:38278), Tomika(id:43050), 赤鉛筆(id:2434), Corwin(id:973), 梅の里(id:15035), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=81904&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), 藤崎景子＠コナ研(id:89741), Kstigarbha(id:13376), Urania(id:7213), 水野白楓(id:22811), 仰天(id:33369), PixelBot(id:166734), Roger(id:9883), Hachikou(id:10676), ＲＪＡＮＫＡ(id:118019), Asahimilk(id:6788), 555accele(id:85185), Qazzx(id:8772), Mishika(id:276), Vina-iwbot(id:56449), Chris 73(id:18325), Rislimric(id:54531), 663highland(id:18755), Point136(id:211299), こぶまき(id:38278), Tomika(id:43050), 赤鉛筆(id:2434), Corwin(id:973), 梅の里(id:15035), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9fe229a334daf5de7e6a4dc70fbedf00
+      translationID: tr_f1f406934dbeb147749d8d8f4d5afe2e
+    translation:
+      language: en
+      sentenceID: '75'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Finally, after the guests drink all the contents they clean up the bowl with kaishi and return it to the host.
+      publishedTextSHA256: acb5428e014f674cbd4d3f213bdcc10447db036ef8cc2d549a35e257be2b33cd
+  translations:
+    en: Finally, after the guests drink all the contents they clean up the bowl with kaishi and return it to the host.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "ハリーはなんとかその川を泳ぎきった。"
   translations:
     en: "Harry managed to swim across the river."

@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1006570
 examples: []
 exampleSentences:
+- sentence: 自害しようと思うが、せめて一矢だけでもと思い、300人ほどが乗る軍船に向けて得意の強弓を射かけた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02664
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '88'
+      url: https://ja.wikipedia.org/w/index.php?curid=115668
+      publishedText: 自害しようと思うが、せめて一矢だけでもと思い、300人ほどが乗る軍船に向けて得意の強弓を射かけた。
+      publishedTextSHA256: 506bc8ce3554628c02bcb01795cf30d27d5abd7ca4567fb75ce0351efbc53450
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02664.xml
+      sha256: c15724c2e8bbff12a56b13e965e9c2c7aa1a8ee9af339de55a85cb5912afc056
+      title: 源為朝
+      pageID: '115668'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6370
+      copyright: copyright (c) 2010 五代雄介(id:67888), 釣ちごちゅが(id:22605), Nnh(id:474), カテゴリ整理専用(id:146185), MIsogi(id:20599), Cprobot(id:97843), Eskimbot(id:29676), Paranoid android(id:9248), 味っ子(id:17086), 武蔵野武蔵(id:7343), Andee(id:20421), Sutou(id:32), 沢田(id:40580), Masyu(id:31065), 赤井彗星(id:18381), Frei(id:12101), Loveless(id:129239), Renjyuman(id:247014), Avxz(id:123412), FlaBot(id:30804), Klesha(id:203751), Sumaru(id:20609), M-sho-gun(id:88956), Izayohi(id:13095), 蒼海牧菜(id:78923), いろはにほへと(id:89648), Carbuncle(id:346), Stanislaus(id:1806), Huemat(id:19503), Okinawan dayo(id:234794), 小者(id:172526), Shota(id:10854), Phew(id:74086), 海衛士(id:19229), R28Bot(id:177951), Nekosuki600(id:21263), のりまき(id:53470), Junger(id:10282), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=115668&action=history
+    attribution: 'copyright (c) 2010 五代雄介(id:67888), 釣ちごちゅが(id:22605), Nnh(id:474), カテゴリ整理専用(id:146185), MIsogi(id:20599), Cprobot(id:97843), Eskimbot(id:29676), Paranoid android(id:9248), 味っ子(id:17086), 武蔵野武蔵(id:7343), Andee(id:20421), Sutou(id:32), 沢田(id:40580), Masyu(id:31065), 赤井彗星(id:18381), Frei(id:12101), Loveless(id:129239), Renjyuman(id:247014), Avxz(id:123412), FlaBot(id:30804), Klesha(id:203751), Sumaru(id:20609), M-sho-gun(id:88956), Izayohi(id:13095), 蒼海牧菜(id:78923), いろはにほへと(id:89648), Carbuncle(id:346), Stanislaus(id:1806), Huemat(id:19503), Okinawan dayo(id:234794), 小者(id:172526), Shota(id:10854), Phew(id:74086), 海衛士(id:19229), R28Bot(id:177951), Nekosuki600(id:21263), のりまき(id:53470), Junger(id:10282), 立志堂(id:132177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_643ad33f74ed0661cbcf6b734ab96b14
+      translationID: tr_7a3218b0ce129fc13e6572717563e719
+    translation:
+      language: en
+      sentenceID: '88'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He considered killing himself right then and there, but wanted to shoot at least one final arrow, so he raised his bow against a warship with about 300 soldiers on board and let his arrow fly.
+      publishedTextSHA256: 32c9da4e97ccbd11561b33e268eda31487b2bbf711f9bf1a64c2840e118142c3
+  translations:
+    en: He considered killing himself right then and there, but wanted to shoot at least one final arrow, so he raised his bow against a warship with about 300 soldiers on board and let his arrow fly.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "せめて日常会話ができるくらいになりたい。"
   translations:
     en: "At the very least, I'd like to be able to have everyday conversations."

@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1259210
 examples: []
 exampleSentences:
+- sentence: 童子は自分が鬼を捕まえて見せると言い、ある夜に鐘楼で待ち構え、未明の頃に鬼が現れるや、その髪の毛を捕えて引きずり回した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01951
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=1077703
+      publishedText: 童子は自分が鬼を捕まえて見せると言い、ある夜に鐘楼で待ち構え、未明の頃に鬼が現れるや、その髪の毛を捕えて引きずり回した。
+      publishedTextSHA256: 3eb582d9fdbff2ccaf59f7a1219f26d2700da6bc34030e645eb46a4cee4bfa23
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01951.xml
+      sha256: af72f328b206213a6989adac02efeaa4c1de74c452f03f54a7eb6fe2050a79fe
+      title: 元興寺 (妖怪)
+      pageID: '1077703'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: FD_3775
+      copyright: copyright (c) 2010 逃亡者(id:14864), Ttkkss(id:119005), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1077703&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), Ttkkss(id:119005), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_db6c2c699d10f54ef4eb5f8898b293a7
+      translationID: tr_929334fabb378f6022030d6a3c92d759
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Saying that he would catch the ogre, the doji waited at shoro one night, and as soon as it appeared in the predawn hours, he caught the ogre by the hair and dragged it about.
+      publishedTextSHA256: 463b2914bd1e832d06df45f6d3dab180c99ff848aab65a17010404c89edd99d9
+  translations:
+    en: Saying that he would catch the ogre, the doji waited at shoro one night, and as soon as it appeared in the predawn hours, he caught the ogre by the hair and dragged it about.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "どんな手を使ってでも勝ちとってみせる。"
   translations:
     en: "I'll win no matter what it takes."

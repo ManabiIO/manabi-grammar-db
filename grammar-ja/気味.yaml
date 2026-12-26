@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 1790980
 examples: []
 exampleSentences:
+- sentence: 2000年代前半から中盤における缶コーヒーの市場規模は推定約3億5000万ケースと横ばい～微減状態で停滞気味に推移している。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01044
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '41'
+      url: https://ja.wikipedia.org/w/index.php?curid=98766
+      publishedText: 2000年代前半から中盤における缶コーヒーの市場規模は推定約3億5000万ケースと横ばい～微減状態で停滞気味に推移している。
+      publishedTextSHA256: 44a7ea32f54b72d2f26da12b9831b5e33cf3bf70f778fe51a165192e80ae1f39
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01044.xml
+      sha256: 0f618e2c55ddbb663c94878722691814b1dd07180b5fed0622679d344c3156a7
+      title: 缶コーヒー
+      pageID: '98766'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_2241
+      copyright: copyright (c) 2010 Ligar(id:12623), AlleborgoBot(id:119729), Tomzo(id:16777), RiceCracker(id:4809), Stay on tab(id:82191), Sillago(id:187189), Shoppe(id:10574), Hokahoka(id:37244), Rio-ver(id:272197), Gonorego2004(id:30859), ITA-ATU(id:90254), Goch(id:17164), Fumipon(id:46816), An-chan(id:14590), デジタルチョコ(id:27299), IwaimBot(id:190695), Point136(id:211299), Red Star Belgrade(id:25968), Starbacks(id:1018), Sat.K(id:3751), ZZZ(id:9462), TEy(id:32722), 茶務(id:48052), 視力0.1以下(id:119355), MDR-SK(id:192066), Interregnum(id:25269), Gleam(id:4760), Kanibaketu(id:147610), Rislimric(id:54531), 曖(id:41245), E257-500(id:9366), やすとし(id:63220), MaxPowr(id:203568), You-kan(id:33117), Mkawam(id:91511), ホイップ(id:44812), Nog(id:53565), Jcoffee(id:13421), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=98766&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), AlleborgoBot(id:119729), Tomzo(id:16777), RiceCracker(id:4809), Stay on tab(id:82191), Sillago(id:187189), Shoppe(id:10574), Hokahoka(id:37244), Rio-ver(id:272197), Gonorego2004(id:30859), ITA-ATU(id:90254), Goch(id:17164), Fumipon(id:46816), An-chan(id:14590), デジタルチョコ(id:27299), IwaimBot(id:190695), Point136(id:211299), Red Star Belgrade(id:25968), Starbacks(id:1018), Sat.K(id:3751), ZZZ(id:9462), TEy(id:32722), 茶務(id:48052), 視力0.1以下(id:119355), MDR-SK(id:192066), Interregnum(id:25269), Gleam(id:4760), Kanibaketu(id:147610), Rislimric(id:54531), 曖(id:41245), E257-500(id:9366), やすとし(id:63220), MaxPowr(id:203568), You-kan(id:33117), Mkawam(id:91511), ホイップ(id:44812), Nog(id:53565), Jcoffee(id:13421), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a34866181375b8a614011fac6649d98d
+      translationID: tr_1973e9450c04f0a2aef3591496aad114
+    translation:
+      language: en
+      sentenceID: '41'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The market size for canned coffee from the beginning to the mid 2000s hovered around an estimated 350 million cases, leveling off or slightly decreasing.
+      publishedTextSHA256: 5e7edb11b60c8d5f0eacc6e88033348512e3e2039956633d8df099195dcbd55d
+  translations:
+    en: The market size for canned coffee from the beginning to the mid 2000s hovered around an estimated 350 million cases, leveling off or slightly decreasing.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "風邪気味だったので、早く寝たよ。"
   translations:
     en: "Having a slight cold, I went to bed early."

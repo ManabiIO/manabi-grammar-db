@@ -3,6 +3,47 @@ ruleVersion: 15
 jmdictId: 2026640
 examples: []
 exampleSentences:
+- sentence: 宗旦にしてもわび茶の追求者であり、千家流においては台子は日常無用のものである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00227
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '44'
+      url: https://ja.wikipedia.org/w/index.php?curid=1014193
+      publishedText: 宗旦にしてもわび茶の追求者であり、千家流においては台子は日常無用のものである。
+      publishedTextSHA256: 72fa402d244c359e2beefa4b6e20a74173a969579642a5763017b451ef1041fe
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00227.xml
+      sha256: cc489738355eb917f5fa1a8d449d5022ed87781aad2b5e568b8de51079146d6f
+      title: 台子
+      pageID: '1014193'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Kangoshiyouichi(id:100531), Mzaki(id:61977), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1014193&action=history
+    attribution: 'copyright (c) 2010 Kangoshiyouichi(id:100531), Mzaki(id:61977), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1189592b1d09ac812b7bf2174abfb523
+      translationID: tr_48277e0f334351ddb29328e8ec5290f6
+    translation:
+      language: en
+      sentenceID: '44'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Sotan, too, was a pursuer of wabi cha (simple and rustic tea ceremony), and daisu was unnecessary in daily use at the Senke School.
+      publishedTextSHA256: 9909a4886a68e01843e77e84992341d09de4cc8c255ffa40915e4b475695c607
+  translations:
+    en: Sotan, too, was a pursuer of wabi cha (simple and rustic tea ceremony), and daisu was unnecessary in daily use at the Senke School.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: また1993年に発足したサンフレッチェ広島ユースにしても、広島市内での練習場の確保すらままならない状況だった。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=109200173
   provenance:

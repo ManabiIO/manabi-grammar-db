@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2208410
 examples: []
 exampleSentences:
+- sentence: それによれば、姥ヶ火は一里（約4キロメートル）をあっという間に飛び去ったといい、姥ヶ火が人の肩をかすめて飛び去ると、その人は3年以内に死んでしまったという。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01387
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=940091
+      publishedText: それによれば、姥ヶ火は一里（約4キロメートル）をあっという間に飛び去ったといい、姥ヶ火が人の肩をかすめて飛び去ると、その人は3年以内に死んでしまったという。
+      publishedTextSHA256: 5f15e151ddf097feaef2a299cc803289dc559839ef6c40c4ae446ce0f6f8093e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01387.xml
+      sha256: 2cbf3cbe77f05dbe0f6c9f16ea8dc805a8caade2c220c124ef5feb7f47af823c
+      title: 姥ヶ火
+      pageID: '940091'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SS_6374
+      copyright: copyright (c) 2010 逃亡者(id:14864), 蒼海牧菜(id:78923), クモハモハ大王(id:185685), Buckstars(id:8767), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=940091&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), 蒼海牧菜(id:78923), クモハモハ大王(id:185685), Buckstars(id:8767), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_333279525a4720b560828e5d652771ab
+      translationID: tr_ecd0e07eb2c11f101c7a0bf40ee6bd8c
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: According to the story, ubagabi flew away for about four kilometers in a flash and people whose shoulders the ubagabi went past died within three years.
+      publishedTextSHA256: 865c986bd89c945d4abad6cdf33b25739833d3c80884e4370f45ab9be87aeb83
+  translations:
+    en: According to the story, ubagabi flew away for about four kilometers in a flash and people whose shoulders the ubagabi went past died within three years.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "あっと言う間の出来事でした。"
   translations:
     en: "It happened in a flash."

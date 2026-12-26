@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1586290
 examples: []
 exampleSentences:
+- sentence: 彼は50年の間、他国を流浪して困窮したあげく、父の邸宅とは知らず門前にたどりついた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00818
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=1330387
+      publishedText: 彼は50年の間、他国を流浪して困窮したあげく、父の邸宅とは知らず門前にたどりついた。
+      publishedTextSHA256: 2560cc580323a4532fa166d620942cf9575917c14ba88d55757d9281b719ef2a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00818.xml
+      sha256: 0f98e2b2e43538f6cbeb082685995718b6ca7b1cdae95db4ba34643cfe7e4272
+      title: 法華七喩
+      pageID: '1330387'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SA_2241
+      copyright: copyright (c) 2010 Boca samba(id:137526), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1330387&action=history
+    attribution: 'copyright (c) 2010 Boca samba(id:137526), ウィキ豊(id:82961), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2555c1b8e700d5b1ef7aabe9d9420da2
+      translationID: tr_e64ce48d09fa47830032f53a827017a7
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After he wandered abroad for 50 years and suffered from dire poverty, he, without knowing it, came to the front of the gate of his father's residence.
+      publishedTextSHA256: b6ef1863b489434ef31545dc7371603d5a25429d733a351384c7b3a8dacbe86a
+  translations:
+    en: After he wandered abroad for 50 years and suffered from dire poverty, he, without knowing it, came to the front of the gate of his father's residence.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "勝手に水質検査を行ったあげく浄水器を売りつけるなど、悪質な訪問販売が多発しています。"
   translations:
     en: "There are frequent instances of malicious door-to-door selling, such as pushing water purifiers on people after carrying out water quality tests without permission."

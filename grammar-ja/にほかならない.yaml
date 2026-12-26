@@ -5,6 +5,47 @@ jmdictMappings:
   form: "に + 他ならない"
 examples: []
 exampleSentences:
+- sentence: こうして軍事貴族や地方の富豪百姓らは武士へと成長していったが、その本質は平安貴族に他ならなかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00119
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '19'
+      url: https://ja.wikipedia.org/w/index.php?curid=1142775
+      publishedText: こうして軍事貴族や地方の富豪百姓らは武士へと成長していったが、その本質は平安貴族に他ならなかった。
+      publishedTextSHA256: f06cebf5b16153f5da357e8aad6f4d2ed8459ecc0287942ec180160b652fbb1f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00119.xml
+      sha256: 9126105638d77991adc8540b72695fa832fc273a854213b7fd214bf73f3bc9a7
+      title: 平安貴族
+      pageID: '1142775'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Fryed-peach(id:63402), Shimoxx(id:9332), Seseragi(id:150723), んどん(id:148105), ととりん(id:31982), 菊地 英仁(id:139139), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1142775&action=history
+    attribution: 'copyright (c) 2010 Fryed-peach(id:63402), Shimoxx(id:9332), Seseragi(id:150723), んどん(id:148105), ととりん(id:31982), 菊地 英仁(id:139139), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e6e2e6b086ed3e16af1b35e422b5ec66
+      translationID: tr_e9ad5add1cf39092e23b8f2946c843f4
+    translation:
+      language: en
+      sentenceID: '19'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The military nobles and rich local farmers developed into samurai like this, but they were none other than Heian nobles in essence.
+      publishedTextSHA256: 4906c3e92496a35a6916241ce0fd3fc6063a3242d7254e50d3f0287c94ea3539
+  translations:
+    en: The military nobles and rich local farmers developed into samurai like this, but they were none other than Heian nobles in essence.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "彼の言ったことは脅しにほかならなかった。"
   translations:
     en: "What he said was nothing less than a threat."

@@ -5,6 +5,47 @@ jmdictMappings:
   form: "ろくに + ない"
 examples: []
 exampleSentences:
+- sentence: この内妻は結核に罹るが、貧しさのためろくに栄養をつけることができず死去。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00925
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=147748
+      publishedText: この内妻は結核に罹るが、貧しさのためろくに栄養をつけることができず死去。
+      publishedTextSHA256: 8b9f9f6ad9d89108fda83a28c029b6ffb27793c7464e0b1c34b20b6cc62fa060
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00925.xml
+      sha256: 0903f286a6cf010307e7439280116516c5030dea91b1062e00c3c2d66a09e924
+      title: 新藤兼人
+      pageID: '147748'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YR_5548
+      copyright: copyright (c) 2010 MD242(id:11277), Straysheep(id:42448), クモハモハ大王(id:185685), E-190(id:74680), 0null0(id:582), 空即是色(id:150251), Charenji(id:7908), Wing09(id:11788), 武蔵野武蔵(id:7343), PipepBot(id:146181), Shikeishu(id:86649), 代言人(id:33675), Crazy柔術(id:3818), IwaimBot(id:190695), Point136(id:211299), 兇状旅(id:137772), Hinonbey(id:56556), 竹麦魚(id:11012), Yas(id:739), Okoku(id:32451), Sayno(id:195698), GENMEI(id:31879), Okc(id:17021), 崎井智縁(id:179536), Juqipedia(id:188816), 江口磐世☆(id:168037), Okozuchi(id:48279), Robbot(id:3063), Norio-abc(id:106785), Sh(id:2707), Hatsune(id:26654), Diogenesis(id:13947), MDR-SK(id:192066), Kyube(id:9866), ゐ(id:795), Hotneko(id:38627), レタス(id:219801), R28Bot(id:177951), Thijssie!bot(id:111619), Ptbotgourou(id:229657), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=147748&action=history
+    attribution: 'copyright (c) 2010 MD242(id:11277), Straysheep(id:42448), クモハモハ大王(id:185685), E-190(id:74680), 0null0(id:582), 空即是色(id:150251), Charenji(id:7908), Wing09(id:11788), 武蔵野武蔵(id:7343), PipepBot(id:146181), Shikeishu(id:86649), 代言人(id:33675), Crazy柔術(id:3818), IwaimBot(id:190695), Point136(id:211299), 兇状旅(id:137772), Hinonbey(id:56556), 竹麦魚(id:11012), Yas(id:739), Okoku(id:32451), Sayno(id:195698), GENMEI(id:31879), Okc(id:17021), 崎井智縁(id:179536), Juqipedia(id:188816), 江口磐世☆(id:168037), Okozuchi(id:48279), Robbot(id:3063), Norio-abc(id:106785), Sh(id:2707), Hatsune(id:26654), Diogenesis(id:13947), MDR-SK(id:192066), Kyube(id:9866), ゐ(id:795), Hotneko(id:38627), レタス(id:219801), R28Bot(id:177951), Thijssie!bot(id:111619), Ptbotgourou(id:229657), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a68b2660ac8f1bf320b3b7201c859421
+      translationID: tr_112e05f060abdb282eee1812e8e1b9c9
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: His common-law wife contracted tuberculosis, and she died because poverty prevented her from getting sufficient nutrition.
+      publishedTextSHA256: 129eea3652261a6c1026469f8895b765c99a662a542250481eb7940cc327e5d7
+  translations:
+    en: His common-law wife contracted tuberculosis, and she died because poverty prevented her from getting sufficient nutrition.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "昨夜はろくに眠れなかった。"
   translations:
     en: "I could not sleep much last night."

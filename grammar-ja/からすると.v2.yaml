@@ -2,7 +2,54 @@ ruleID: grammar.ja.source.takoboto.728
 ruleVersion: 3
 jmdictId: 2028250
 examples: []
+alternativeForms:
+- からすれば
 exampleSentences:
+- sentence: また、当時は医療従事者が少なかったこともあり、現代の医療水準からすれば感染者を隔離するだけの施設という状況にあった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01856
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=1549797
+      publishedText: また、当時は医療従事者が少なかったこともあり、現代の医療水準からすれば感染者を隔離するだけの施設という状況にあった。
+      publishedTextSHA256: d46ab3e8396bf1954eca005aabc0047a5f408e94f0efdb94e40700cb69de8372
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01856.xml
+      sha256: a100b852d681242117b3e732910db77b089d8af640a8e3f92ec3153d51f9086e
+      title: 避病院
+      pageID: '1549797'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_6726
+      copyright: copyright (c) 2010 Takeler(id:51437), Straysheep(id:42448), 橄欖岩(id:24996), Greenland4(id:114494), 0null0(id:582), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1549797&action=history
+    attribution: 'copyright (c) 2010 Takeler(id:51437), Straysheep(id:42448), 橄欖岩(id:24996), Greenland4(id:114494), 0null0(id:582), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fc6cd906510f1074855ff8bf2f6ffce8
+      translationID: tr_b1eb23c6250cf3bb70a7038ee8014b28
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: From the standpoint of today's medical standard, shortage of healthcare professionals at that time also caused Hibyoin to be a facility that only quarantined infected patients.
+      publishedTextSHA256: 8c563196be057c39658ff9a1e9bf137f2ee7a0faaf57dcaa0c0b8edb3807140e
+  translations:
+    en: From the standpoint of today's medical standard, shortage of healthcare professionals at that time also caused Hibyoin to be a facility that only quarantined infected patients.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  illustratedVariant:
+    form: からすれば
+    guideURLs:
+    - https://nihongokyoshi-net.com/2019/04/16/jlptn2-grammar-karasuruto/#i:~:text=%E3%80%9C%E3%81%AE%E7%AB%8B%E5%A0%B4%E3%81%A7%E8%80%83%E3%81%88%E3%82%8B%E3%81%A8
 - sentence: 買い手の立場からするとこれらのＣＤプレーヤーの値段は高すぎる。
   translations:
     en: From the buyer's point of view, the prices of these CD players are too high.

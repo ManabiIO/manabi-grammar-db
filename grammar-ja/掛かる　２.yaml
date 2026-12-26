@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1207590
 examples: []
 exampleSentences:
+- sentence: この男が戦の恐怖に乱心して、突然秀政に背後から切りかかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02688
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '82'
+      url: https://ja.wikipedia.org/w/index.php?curid=124116
+      publishedText: この男が戦の恐怖に乱心して、突然秀政に背後から切りかかった。
+      publishedTextSHA256: fce46337fcbfb826b499acc89c69c64a6c3b43804bd9954302696b5b67958942
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02688.xml
+      sha256: 0116908089033e30b5a27644958769c6a7c5705adf25d8d04874a6d15a66afd4
+      title: 堀秀政
+      pageID: '124116'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AO_6703
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), Flamelai(id:34490), Mnd(id:15140), いいすく(id:136753), ドルチェット(id:46458), 水野白楓(id:22811), Cprobot(id:97843), KurmUmy(id:202680), ポテンシャル0(id:160803), Tiyoringo(id:70026), 大和屋敷(id:304043), Yu-ki-na(id:115957), Kotoito(id:21045), ブレイズマン(id:183852), 蚯蚓(id:254651), ベルゼブブ(id:184141), 小者(id:172526), 堀五郎右衛門(id:84263), らりた(id:1327), Nevylax(id:38464), Point136(id:211299), Yas(id:739), Nalc(id:139567), けんち(id:5147), 210.(id:9838), KASAGI(id:24405), Chao35(id:34986), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=124116&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), Flamelai(id:34490), Mnd(id:15140), いいすく(id:136753), ドルチェット(id:46458), 水野白楓(id:22811), Cprobot(id:97843), KurmUmy(id:202680), ポテンシャル0(id:160803), Tiyoringo(id:70026), 大和屋敷(id:304043), Yu-ki-na(id:115957), Kotoito(id:21045), ブレイズマン(id:183852), 蚯蚓(id:254651), ベルゼブブ(id:184141), 小者(id:172526), 堀五郎右衛門(id:84263), らりた(id:1327), Nevylax(id:38464), Point136(id:211299), Yas(id:739), Nalc(id:139567), けんち(id:5147), 210.(id:9838), KASAGI(id:24405), Chao35(id:34986), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_230d6369a93ca0449560ed0801b04370
+      translationID: tr_14572671f0fe4a56e2272a5348907f68
+    translation:
+      language: en
+      sentenceID: '82'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Jingobei lost his mind because of fear of battle and suddenly attacked Hidemasa with a sword from behind.
+      publishedTextSHA256: 122cdb7d44170ca23521143f03f2ee261a2219d53430c458d3e22015ee57fd84
+  translations:
+    en: Jingobei lost his mind because of fear of battle and suddenly attacked Hidemasa with a sword from behind.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: その犬は、知らない人に吠えかかる。
   translations:
     en: That dog barks at strangers.

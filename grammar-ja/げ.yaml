@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2006580
 examples: []
 exampleSentences:
+- sentence: 伝統的な和風住宅が圧倒的な時代に造られた西洋館には、エキゾチックなイメージと怪しげな雰囲気が醸し出され、しばしば探偵小説などの舞台になった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00209
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=253166
+      publishedText: 伝統的な和風住宅が圧倒的な時代に造られた西洋館には、エキゾチックなイメージと怪しげな雰囲気が醸し出され、しばしば探偵小説などの舞台になった。
+      publishedTextSHA256: bab4cb6c267ce87f5956c94d6157a18c8501cad03b68c3ec3ea5d66f551c600e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00209.xml
+      sha256: f53588080469ee73c967f87d6e8b293f257eea43aad35926cef1b7a165014dcc
+      title: 西洋館
+      pageID: '253166'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Daidouji(id:59718), VolkovBot(id:105371), 朝彦(id:9407), 深志(id:34508), Chiba-pov(id:102072), 花いちもんめ(id:39081), D.h(id:79056), 663highland(id:18755), Onverwacht(id:97976), Nekosuki600(id:21263), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=253166&action=history
+    attribution: 'copyright (c) 2010 Daidouji(id:59718), VolkovBot(id:105371), 朝彦(id:9407), 深志(id:34508), Chiba-pov(id:102072), 花いちもんめ(id:39081), D.h(id:79056), 663highland(id:18755), Onverwacht(id:97976), Nekosuki600(id:21263), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_acc0d1e10ada1cf74eccee4b9e10092b
+      translationID: tr_be1b8ac12fd5fb49cba40500e56f7ead
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In an age when traditional Japanese houses were the majority, seiyo-kan buildings had an exotic image and mysterious atmosphere, and were frequently used as a setting for detective stories.
+      publishedTextSHA256: d763dc3a53f15e5f81d11fae3a2f2546044d039c3f524080286ed430c9fc2a54
+  translations:
+    en: In an age when traditional Japanese houses were the majority, seiyo-kan buildings had an exotic image and mysterious atmosphere, and were frequently used as a setting for detective stories.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "町の人々は物珍しげに私を見た。"
   translations:
     en: "The townspeople looked curiously at me."

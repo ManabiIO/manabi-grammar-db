@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1012440
 examples: []
 exampleSentences:
+- sentence: 尻切れになっている謎めいた遺言である。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02907
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '124'
+      url: https://ja.wikipedia.org/w/index.php?curid=246052
+      publishedText: 尻切れになっている謎めいた遺言である。
+      publishedTextSHA256: c720625bc337d8154a1c835c3e8f4f8c50e907380d52eb529d7d9505f8a59e51
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02907.xml
+      sha256: 77d39e8f1a8e58678dec21591b7f9e145ec52355a82fe252bf1118fa9b39afa7
+      title: 浅野長矩
+      pageID: '246052'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AI_6701
+      copyright: copyright (c) 2010 ネクサー(id:126301), ドルチェット(id:46458), 帝皇(id:112059), Kawai(id:5634), Reggaeman(id:6214), 味っ子(id:17086), 0太郎(id:7375), らりた(id:1327), Tuiteru(id:190209), 怪蘇(id:45514), Point136(id:211299), Rokin(id:209025), Calmlac(id:43189), Klesha(id:203751), LERK(id:4460), しるふぃ(id:11247), Kirikiri(id:179597), Moltke(id:17553), 松茸(id:27535), 水野白楓(id:22811), GoGoDoll(id:131511), 垂耳犬(id:202697), 富樫仁(TOGASHI Jin)(id:53524), Hukurou(id:115254), Seibuabina(id:37532), Kagetudo(id:163875), Carkuni(id:79281), Yonoemon(id:55450), ゐ(id:795), R28Bot(id:177951), さよなら大好きな人(id:31545), Nekosuki600(id:21263), U.S.S.Momotaro(id:646), Suisui(id:69), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=246052&action=history
+    attribution: 'copyright (c) 2010 ネクサー(id:126301), ドルチェット(id:46458), 帝皇(id:112059), Kawai(id:5634), Reggaeman(id:6214), 味っ子(id:17086), 0太郎(id:7375), らりた(id:1327), Tuiteru(id:190209), 怪蘇(id:45514), Point136(id:211299), Rokin(id:209025), Calmlac(id:43189), Klesha(id:203751), LERK(id:4460), しるふぃ(id:11247), Kirikiri(id:179597), Moltke(id:17553), 松茸(id:27535), 水野白楓(id:22811), GoGoDoll(id:131511), 垂耳犬(id:202697), 富樫仁(TOGASHI Jin)(id:53524), Hukurou(id:115254), Seibuabina(id:37532), Kagetudo(id:163875), Carkuni(id:79281), Yonoemon(id:55450), ゐ(id:795), R28Bot(id:177951), さよなら大好きな人(id:31545), Nekosuki600(id:21263), U.S.S.Momotaro(id:646), Suisui(id:69), MiraModreno(id:212669), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_792f28eb40b3bf665397acbd513e25f0
+      translationID: tr_826e6e85e285b520d2eda6a804102fa7
+    translation:
+      language: en
+      sentenceID: '124'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The will is mysterious and left unfinished.
+      publishedTextSHA256: 47b13f8a526ff86de0b7edf4e47d3e7f9ee40b7022c3fb4545a8aa7b043b8aa6
+  translations:
+    en: The will is mysterious and left unfinished.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "もうすっかり秋めいてきました。"
   translations:
     en: "It looks as if autumn is really here."

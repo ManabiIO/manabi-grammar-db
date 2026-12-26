@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1000660
 examples: []
 exampleSentences:
+- sentence: 天照大神を高天原の最高神であるとし、またその子孫であると主張することによって自らの王権を権威付けたい天皇、ひいては朝廷にとって、これはいかにも都合が悪い。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00077
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '13'
+      url: https://ja.wikipedia.org/w/index.php?curid=65674
+      publishedText: 天照大神を高天原の最高神であるとし、またその子孫であると主張することによって自らの王権を権威付けたい天皇、ひいては朝廷にとって、これはいかにも都合が悪い。
+      publishedTextSHA256: 95095deac3e1a68ab66e5f8ec677ce17d1d0e515016bbf025654b7d4884f2b8c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00077.xml
+      sha256: 9544f0a64fb551f8d615463b3637bb947c85f4b075236f2e3332c734d3c489cc
+      title: 別天津神
+      pageID: '65674'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Kafuka1964(id:105407), Izayohi(id:13095), Michey.M(id:906), Nnh(id:474), GCN(id:268552), おはぐろ蜻蛉(id:8405), Charon(id:9162), 守羅(id:193155), Alexbot(id:157199), BOT-Superzerocool(id:65015), Ws227(id:208643), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=65674&action=history
+    attribution: 'copyright (c) 2010 Kafuka1964(id:105407), Izayohi(id:13095), Michey.M(id:906), Nnh(id:474), GCN(id:268552), おはぐろ蜻蛉(id:8405), Charon(id:9162), 守羅(id:193155), Alexbot(id:157199), BOT-Superzerocool(id:65015), Ws227(id:208643), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b62dd8e5fefe05a5294d6213c6c0cc24
+      translationID: tr_d1fce7ad7fc7b9f053305a7757529cfb
+    translation:
+      language: en
+      sentenceID: '13'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This is indeed inconvenient for the Emperors and therefore the Imperial Court, who want to authorize their own crown by regarding Amaterasu Omikami as the top god of Takamanohara and claiming themselves as its descendants.
+      publishedTextSHA256: 0ca6a48c2ab0b100df7b18e5afa8480a15602cfd6e0514119995151d407d1de2
+  translations:
+    en: This is indeed inconvenient for the Emperors and therefore the Imperial Court, who want to authorize their own crown by regarding Amaterasu Omikami as the top god of Takamanohara and claiming themselves as its descendants.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "遅れてやってくるのは、いかにも彼のやりそうなことだった。"
   translations:
     en: "It was typical of him to arrive late."

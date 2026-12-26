@@ -6,6 +6,47 @@ alternativeForms:
 - はかどる
 - 捗る
 exampleSentences:
+- sentence: しかし高次は城を死守し、容易に城攻めは捗らない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00719
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=446498
+      publishedText: しかし高次は城を死守し、容易に城攻めは捗らない。
+      publishedTextSHA256: 4eaeb3a9b177b7b27b4ce1e491f79842e661ea32c520f45039df158c210230e7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00719.xml
+      sha256: 5b8da44d20958c3ce5ed320d273dfd0f2cab286c933025273c4f2f1dd3724167
+      title: 大津城の戦い
+      pageID: '446498'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RO_6373
+      copyright: copyright (c) 2010 Yanahan(id:2437), Kangoshiyouichi(id:100531), Nevylax(id:38464), シェーラ(id:17988), Shostakist(id:54214), 彩華1226(id:64711), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=446498&action=history
+    attribution: 'copyright (c) 2010 Yanahan(id:2437), Kangoshiyouichi(id:100531), Nevylax(id:38464), シェーラ(id:17988), Shostakist(id:54214), 彩華1226(id:64711), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d89e61506ad18c349823590dd33bd9ba
+      translationID: tr_47a140122fb8c8e85b216ea17031181f
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, Takatsugu defended the castle to the last and the siege made poor progress.
+      publishedTextSHA256: 3fab23de3f9658c6ccf79544d06d85ba89eeaccbb19e1bbda23faa0b54068e99
+  translations:
+    en: However, Takatsugu defended the castle to the last and the siege made poor progress.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "研究ははかどりましたか。"
   translations:
     en: "Have you made progress in your studies?"

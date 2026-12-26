@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 2028940
 examples: []
 exampleSentences:
+- sentence: もっとも、油彩画も義務教育では教えられていない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00506
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '38'
+      url: https://ja.wikipedia.org/w/index.php?curid=170650
+      publishedText: もっとも、油彩画も義務教育では教えられていない。
+      publishedTextSHA256: 8e7b00a736a5a8b8944cb5d9faf042cb8f596ce3ff575733a85d1fc0b4526f69
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00506.xml
+      sha256: 003a17aba354ffb94a18624ad2caf57215505d36d529693c6b1c6047b509deeb
+      title: 日本画
+      pageID: '170650'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: DO_4215
+      copyright: copyright (c) 2010 Tommy6-bot(id:171289), クモハモハ大王(id:185685), 江口磐世☆(id:168037), SPR(id:141947), Tantant(id:7195), Martin(id:6394), Xqbot(id:273540), Shinobar(id:42025), VolkovBot(id:105371), Loveless(id:129239), Onyx(id:196961), Avxz(id:123412), Peanut(id:22687), Uryah(id:17871), TeaServer(id:55403), Ws227(id:208643), YukkeBot2(id:251491), Ddaa(id:200501), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=170650&action=history
+    attribution: 'copyright (c) 2010 Tommy6-bot(id:171289), クモハモハ大王(id:185685), 江口磐世☆(id:168037), SPR(id:141947), Tantant(id:7195), Martin(id:6394), Xqbot(id:273540), Shinobar(id:42025), VolkovBot(id:105371), Loveless(id:129239), Onyx(id:196961), Avxz(id:123412), Peanut(id:22687), Uryah(id:17871), TeaServer(id:55403), Ws227(id:208643), YukkeBot2(id:251491), Ddaa(id:200501), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2a9dd344ddf30d92f301b7221e339b28
+      translationID: tr_42e85ce2701b3863ce1415855958ab8f
+    translation:
+      language: en
+      sentenceID: '38'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The oil painting is not taught as part of the compulsory education either.
+      publishedTextSHA256: ce9e7112642c7e71194f2416a463fc5fc11c8afaeee785030ebd9c60c25da6d8
+  translations:
+    en: The oil painting is not taught as part of the compulsory education either.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私も踊れません。"
   translations:
     en: "I can't dance either."

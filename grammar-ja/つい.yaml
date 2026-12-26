@@ -3,6 +3,47 @@ ruleVersion: 7
 jmdictId: 1008030
 examples: []
 exampleSentences:
+- sentence: とはいうものの目は大好物に釘付けで、つい我慢できずにそれを食べてしまった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01505
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=1397165
+      publishedText: とはいうものの目は大好物に釘付けで、つい我慢できずにそれを食べてしまった。
+      publishedTextSHA256: 9cc7c1670091dbfd6e7f4fc204a0b688338c776c5c30e65431b0c252895301df
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01505.xml
+      sha256: 7d6db0da143eb720b0547bb2fac6c3e85692c537b0e04d66ba955490f9e00f22
+      title: 宗旦狐
+      pageID: '1397165'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RK_4723
+      copyright: copyright (c) 2010 逃亡者(id:14864), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1397165&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b90372c4f67fd2150bec07e94a4c4f0a
+      translationID: tr_168aeda5117038b57f0cee9f07338dd1
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Despite saying so, he could not stop staring at his favorite food and ate it since he could not wait.
+      publishedTextSHA256: d41ec26a0689c31698e502ab0f95b2fc8cbe8f2c90ab404b053e893ec1185caa
+  translations:
+    en: Despite saying so, he could not stop staring at his favorite food and ate it since he could not wait.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "甘い物にはつい手が出てしまう。"
   translations:
     en: "I can't resist sweet things."

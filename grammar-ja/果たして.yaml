@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1600780
 examples: []
 exampleSentences:
+- sentence: そこで高倉下が目覚めて倉を調べたところ、はたして本当に倉の中に剣が置いてあったため、それを献上したのである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02166
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=1055661
+      publishedText: そこで高倉下が目覚めて倉を調べたところ、はたして本当に倉の中に剣が置いてあったため、それを献上したのである。
+      publishedTextSHA256: 63c18750e6ce0aec1c5ffefc65e6712a132fecabbd7792774972db6ec3b154d1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02166.xml
+      sha256: 76dadb212e74839eac2871d1ed9848aa80186b6bb09e5aa4dda3c0673ec51b51
+      title: 高倉下
+      pageID: '1055661'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: DV_5467
+      copyright: copyright (c) 2010 Izayohi(id:13095), Nnh(id:474), K. Takeda(id:119013), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1055661&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Nnh(id:474), K. Takeda(id:119013), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1bf9d200927b345b2cdd356ccc17b505
+      translationID: tr_47ed380152eeb283a8afb30a8adb3972
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: At that point Takakuraji awoke, and when he looked in the storehouse, he found the sword was actually there, so he presented it to Emperor Jinmu.
+      publishedTextSHA256: dd1399209a978ea1503231ab6d35ebf3023f998be0c5a47c228390feb80e26b0
+  translations:
+    en: At that point Takakuraji awoke, and when he looked in the storehouse, he found the sword was actually there, so he presented it to Emperor Jinmu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "そのうわさは果たして本当だろうか。"
   translations:
     en: "Can the rumor be true?"

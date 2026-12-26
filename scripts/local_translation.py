@@ -3,11 +3,16 @@
 AI_PREFIX = "AI translation: "
 
 
+def without_variant(item):
+    """Separate the lesson annotation validated by content.validate_source_content."""
+    if "illustratedVariant" not in item:
+        return item
+    return {key: value for key, value in item.items() if key != "illustratedVariant"}
+
+
 def source_only(item):
     """Compare publisher fields after separating locally reviewed variant links and AI English."""
-    # validate_source_content checks the form and guide URLs against the lesson.
-    if "illustratedVariant" in item:
-        item = {key: value for key, value in item.items() if key != "illustratedVariant"}
+    item = without_variant(item)
     if "translations" not in item and "translationOrigin" not in item:
         return item
     translations = item.get("translations", {})

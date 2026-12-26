@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1493240
 examples: []
 exampleSentences:
+- sentence: 宴の後、朧月夜に誘われふと入り込んだ弘徽殿で、源氏は若い姫君と出逢い契りを交わす。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00380
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=1388670
+      publishedText: 宴の後、朧月夜に誘われふと入り込んだ弘徽殿で、源氏は若い姫君と出逢い契りを交わす。
+      publishedTextSHA256: 495e8ed2dfff038ac05da7f54b63aa3bc556f0d9ca5a546f7005c3910b571123
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00380.xml
+      sha256: f00c241b5d94541992a03b189f0d2c89ac7eff970ad13b1504835ebbbc134c57
+      title: 花宴
+      pageID: '1388670'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_5525
+      copyright: copyright (c) 2010 Masyu(id:31065), Robbot(id:3063), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1388670&action=history
+    attribution: 'copyright (c) 2010 Masyu(id:31065), Robbot(id:3063), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_badd0517b36ec789a9096ab028e152f6
+      translationID: tr_e340f6691d8b6084c252eaf8f945260c
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After it ended, Genji happened to enter the Kokiden building due to the alluring night with a hazy spring moon, met a young lady there and had an affair with her.
+      publishedTextSHA256: ce187555f0ae7f783cd4d2e5dbcad4bf7f50c149af83d96f3c6f51945a1622d7
+  translations:
+    en: After it ended, Genji happened to enter the Kokiden building due to the alluring night with a hazy spring moon, met a young lady there and had an affair with her.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "奇抜な考えがふと心に浮かんだ。"
   translations:
     en: "A novel idea occurred to me."

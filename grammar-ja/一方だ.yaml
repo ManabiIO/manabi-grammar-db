@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1166510
 examples: []
 exampleSentences:
+- sentence: だが、応仁の乱後も辛うじて自己の官文庫を維持した壬生官務家との格差は広がる一方であった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01494
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=1641295
+      publishedText: だが、応仁の乱後も辛うじて自己の官文庫を維持した壬生官務家との格差は広がる一方であった。
+      publishedTextSHA256: ea1101f273498a5c911905fdcafe5f0340307839a954e70cb563d4338d0e1746
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01494.xml
+      sha256: 0632a5c89b037669b8e64803bddee348d1a54b5e013deac0e8f34af4759d9efd
+      title: 大宮長興
+      pageID: '1641295'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MO_3825
+      copyright: copyright (c) 2010 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1641295&action=history
+    attribution: 'copyright (c) 2010 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c5a0905faec74f2612cc700ee33a07ab
+      translationID: tr_cfea723bfbec90b8d7b5155e54eb4739
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, the disparities between the Omiya family and the Mibu family, which had managed to reserve their own archives after the Onin War, had widened more and more.
+      publishedTextSHA256: 5c4862af2f33806f15c171667395b6456aa539f8815958fa2d40d8650dbf98b4
+  translations:
+    en: However, the disparities between the Omiya family and the Mibu family, which had managed to reserve their own archives after the Onin War, had widened more and more.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "物価は上がる一方だ。"
   translations:
     en: "Prices go on rising."

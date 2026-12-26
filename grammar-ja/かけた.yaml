@@ -5,6 +5,47 @@ jmdictMappings:
   form: "かける + た"
 examples: []
 exampleSentences:
+- sentence: 気を失いかけた豊雄の前にまろやも姿を見せ、豊雄は恐ろしい思いをしてその夜を過ごした。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00007
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '345'
+      url: https://ja.wikipedia.org/w/index.php?curid=46912
+      publishedText: 気を失いかけた豊雄の前にまろやも姿を見せ、豊雄は恐ろしい思いをしてその夜を過ごした。
+      publishedTextSHA256: ff551b5ff8c7cde865442723fd66f979ac3aa19fb7bd0cfb9ef61e4195eaef4e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00007.xml
+      sha256: 7d32b9864d211d8c0d48d7a6cfd8e0936d57ffd8e413c57a75a9165abaee814f
+      title: 雨月物語
+      pageID: '46912'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 Jerkinhead(id:83360), 釣ちごちゅが(id:22605), Mobnoboka(id:35218), 鶯子(id:187860), 鹿両性証明(id:71252), Eskimbot(id:29676), Russ(id:35472), いたる(id:58536), Tantal(id:74335), Shikine(id:12962), Tomokazu(id:311), Yuming(id:17854), Hatsune(id:26654), 東トウ(id:21350), SilvonenBot(id:190970), ゐ(id:795), Ash(id:15625), 織原美津夫(id:106715), TY(id:1386), 本屋(id:125948), Loveless(id:129239), Hinonbey(id:56556), Yas(id:739), Kzhr(id:131), Louperibot(id:128971), 鈴木早智子(id:120713), Bankokuya(id:91191), Chuta(id:10457), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=46912&action=history
+    attribution: 'copyright (c) 2010 Jerkinhead(id:83360), 釣ちごちゅが(id:22605), Mobnoboka(id:35218), 鶯子(id:187860), 鹿両性証明(id:71252), Eskimbot(id:29676), Russ(id:35472), いたる(id:58536), Tantal(id:74335), Shikine(id:12962), Tomokazu(id:311), Yuming(id:17854), Hatsune(id:26654), 東トウ(id:21350), SilvonenBot(id:190970), ゐ(id:795), Ash(id:15625), 織原美津夫(id:106715), TY(id:1386), 本屋(id:125948), Loveless(id:129239), Hinonbey(id:56556), Yas(id:739), Kzhr(id:131), Louperibot(id:128971), 鈴木早智子(id:120713), Bankokuya(id:91191), Chuta(id:10457), 捕澤(id:23785), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8cb4c803e7b55ee12f932b883319f3b5
+      translationID: tr_eea869026a2b7d1303b8e89c0c0e6e54
+    translation:
+      language: en
+      sentenceID: '345'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Maroya too appears in front of Toyoo, who is about to faint, and he spends the night in terror.
+      publishedTextSHA256: 2173af0dc6e4d8b4dac64a91e98f42cb0a2289e33235306580da19cc8e53d1e8
+  translations:
+    en: Maroya too appears in front of Toyoo, who is about to faint, and he spends the night in terror.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "トムはこの間の夏、死にかけた。"
   translations:
     en: "Tom had a near death experience last summer."
