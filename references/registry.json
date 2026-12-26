@@ -24724,6 +24724,26 @@
       "reviewedAt": "2026-12-26"
     },
     {
+      "id": "jlse:89027.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 89027,
+      "revisionNumber": 1,
+      "revisionGUID": "7A9B6620-6C4F-4C41-A768-6320874448A6",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "e42a1bbced389060022ca447b7b0c2e2fe8293f2190dbe1c1e3a1fc4ba4fe8c5",
+      "selector": {
+        "skip": [],
+        "take": [
+          "p",
+          "p"
+        ]
+      },
+      "reviewedAt": "2026-12-26"
+    },
+    {
       "id": "ninjal:e1b2f9e74b07b9cd.1",
       "sourceID": "ninjal",
       "targetLanguage": "ja",
@@ -24841,7 +24861,8 @@
         "takoboto:1661",
         "ninjal:7f87f736bf2d754b.1",
         "ninjal:76accd8e77da0fc7.1",
-        "jawiktionary:785.11"
+        "jawiktionary:785.11",
+        "jlse:89027.1"
       ]
     },
     {
@@ -29373,7 +29394,8 @@
       "references": [
         "takoboto:1555",
         "ninjal:f474daee5912f968.1",
-        "ninjal:ea9de022e7697640.1"
+        "ninjal:ea9de022e7697640.1",
+        "jlse:89027.1"
       ]
     },
     {
@@ -31133,7 +31155,8 @@
       "ruleVersion": 1,
       "readerLanguage": "en",
       "references": [
-        "ninjal:fe645a9f3183187e.1"
+        "ninjal:fe645a9f3183187e.1",
+        "jlse:89027.1"
       ]
     },
     {
