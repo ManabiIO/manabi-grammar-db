@@ -1,6 +1,7 @@
 """Validate the credited JGram and guide classifications used for lesson search."""
 import argparse
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -15,7 +16,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "86b1c1f53ef2b7638c3ca44ed218ccb0a4adc959fa5e75845956db910565c5dc"
-WORKBOOKS_SHA256 = "a7707df4ab39c67d651943864678390cc4f11be30b78055e3319fdc04d90941b"
+WORKBOOKS_SHA256 = "421c24ecc9224d8023854f304723c64cd3cddac7bdd17fde1b194348e7595ec8"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
     "mazii.net": "Mazii",
@@ -111,6 +112,11 @@ _WORKBOOK_LAYOUT = {
     "N4": (1, (1, 15), (16, 20), (21, 25)),
     "N5": (1, (1, 16), (17, 21), (22, 26)),
 }
+# Printed page minus PDF page, checked against the folios of the pinned booklets.
+_PRINT_OFFSETS = {
+    2012: {"N1": 9, "N2": 10, "N3": 10, "N4": 14, "N5": 12},
+    2018: {"N1": 5, "N2": 7, "N3": -2, "N4": -2, "N5": -2},
+}
 _QUESTION_TYPES = ("formSelection", "sentenceComposition", "textGrammar")
 _APPEARANCE_FIELDS = {
     "source", "edition", "level", "section", "questionType", "mondai", "questionID", "correctOption",
@@ -118,11 +124,20 @@ _APPEARANCE_FIELDS = {
 }
 
 
+def workbook_questions():
+    """All grammar question coordinates in the reviewed editions, including unlinked ones."""
+    return {(edition, level, number)
+            for edition, levels in _PRINT_OFFSETS.items()
+            for level in levels
+            for low, high in _WORKBOOK_LAYOUT[level][1:]
+            for number in range(low, high + 1)}
+
+
 def _valid_question(item):
     if (set(item) != _APPEARANCE_FIELDS or item["section"] != "grammar"
             or item["source"] != "Japanese-Language Proficiency Test Official Practice Workbook"
             or any(type(item[k]) is not int for k in ("edition", "mondai", "questionID", "correctOption", "ruleVersion"))
-            or item["edition"] not in (2012, 2018) or item["level"] not in _WORKBOOK_LAYOUT
+            or item["edition"] not in _PRINT_OFFSETS or item["level"] not in _WORKBOOK_LAYOUT
             or item["correctOption"] not in range(1, 5)):
         return False
     first, *ranges = _WORKBOOK_LAYOUT[item["level"]]
@@ -165,21 +180,82 @@ def workbook_appearances(rows, *, root=ROOT, complete=False):
             url = f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={doc['pdfPage']}"
             if doc["url"] != url or not re.fullmatch("[a-f0-9]{64}", doc["sha256"]):
                 raise ValueError(f"Invalid official JLPT workbook citation for {rid}")
+        pages = item["questionPDF"]
+        if (item["answerKeyPDF"]["pdfPage"] != 1
+                or pages["printedPage"] != pages["pdfPage"] + _PRINT_OFFSETS[edition][level]):
+            raise ValueError(f"Incorrect JLPT workbook page numbering for {rid}")
         yield {**item, "reviewedAt": ledger["reviewedAt"]}
+
+
+def _grammar_key(text, level):
+    """Read one complete grammar section. N3–N5 restart numbering after vocabulary."""
+    first, *ranges = _WORKBOOK_LAYOUT[level]
+    lines = [" ".join(line.split()) for line in unicodedata.normalize("NFKC", text).splitlines() if line.strip()]
+
+    def section(start):
+        key = {}
+        pos = start
+        for group, (low, high) in enumerate(ranges, first):
+            if pos >= len(lines) or not (header := re.fullmatch(r"問題 *(\d+) (\d+(?: \d+)*)", lines[pos])):
+                return None
+            if int(header[1]) != group:
+                return None
+            question = low
+            # Some tables wrap a long group over two pairs of rows.
+            while question <= high:
+                if pos + 1 >= len(lines):
+                    return None
+                numbers = (header[2] if question == low else lines[pos]).split()
+                choices = lines[pos + 1].split()
+                end = question + len(numbers)
+                if (end > high + 1 or numbers != [str(i) for i in range(question, end)]
+                        or len(choices) != len(numbers) or not all(c in {"1", "2", "3", "4"} for c in choices)):
+                    return None
+                key.update(zip(range(question, end), map(int, choices)))
+                question = end
+                pos += 2
+        return key
+
+    tables = [answer for i, line in enumerate(lines) if line.startswith("問題") and (answer := section(i))]
+    if len(tables) != 1:
+        raise ValueError(f"Expected one complete {level} grammar answer table, found {len(tables)}")
+    return tables[0]
+
+
+def _read_answer_key(raw, level):
+    # Parse the pinned PDF in memory. Neither extracted text nor full keys are exported.
+    from pypdf import PdfReader
+    from pypdf.errors import PyPdfError
+
+    try:
+        text = PdfReader(BytesIO(raw)).pages[0].extract_text()
+    except (PyPdfError, IndexError) as exc:
+        raise ValueError(f"Cannot read the {level} answer key") from exc
+    return _grammar_key(text, level)
 
 
 def verify_documents(appearances, caches, fetch):
     documents = {}
+    key_questions = {}
     for appearance in appearances:
         for field in ("questionPDF", "answerKeyPDF"):
             doc = appearance[field]
             url = urldefrag(doc["url"]).url
             if documents.setdefault(url, doc["sha256"]) != doc["sha256"]:
                 raise ValueError(f"Conflicting JLPT PDF pins: {url}")
+        key_url = urldefrag(appearance["answerKeyPDF"]["url"]).url
+        key_questions.setdefault(key_url, []).append(appearance)
     for url, digest in documents.items():
         raw = snapshot(url, caches, fetch)
         if not raw.startswith(b"%PDF-") or sha256(raw).hexdigest() != digest:
             raise ValueError(f"Changed JLPT workbook PDF: {url}")
+        if url in key_questions:
+            questions = key_questions[url]
+            key = _read_answer_key(raw, questions[0]["level"])
+            for item in questions:
+                if key.get(item["questionID"]) != item["correctOption"]:
+                    raise ValueError(f"Wrong keyed option in {item['edition']} {item['level']} "
+                                     f"question {item['questionID']} for {item['ruleID']}: {url}")
     return len(documents)
 
 

@@ -78,15 +78,21 @@ class AuditCoverageQualityTests(unittest.TestCase):
     def test_workbook_counts_do_not_fill_missing_ratings(self):
         summary = {"coveredPoints": {"jlptLevel": 1}}
         points = [{"ruleID": "a", "jlptLevel": None}, {"ruleID": "b", "jlptLevel": 5}]
-        add_workbook_coverage(summary, points, [
-            {"ruleID": "a", "level": "N1", "questionType": "formSelection"},
-            {"ruleID": "a", "level": "N2", "questionType": "formSelection"},
+        unlinked = add_workbook_coverage(summary, points, [
+            {"ruleID": "a", "edition": 2012, "level": "N1", "questionID": 35, "questionType": "formSelection"},
+            {"ruleID": "a", "edition": 2012, "level": "N2", "questionID": 35, "questionType": "formSelection"},
+            {"ruleID": "b", "edition": 2012, "level": "N2", "questionID": 35, "questionType": "formSelection"},
         ])
-        self.assertEqual(summary["coveredPoints"], {"jlptLevel": 1, "jlptWorkbook": 1})
-        self.assertEqual(summary["workbookAppearances"], 2)
-        self.assertEqual(summary["workbookAppearancesByType"], {"formSelection": 2})
-        self.assertEqual(summary["workbookAppearancesByLevel"], {"N1": 1, "N2": 1})
-        self.assertEqual([(p["jlptLevel"], p["jlptWorkbook"]) for p in points], [(None, 2), (5, 0)])
+        self.assertEqual(summary["coveredPoints"], {"jlptLevel": 1, "jlptWorkbook": 2})
+        self.assertEqual(summary["workbookTotalQuestions"], 232)
+        self.assertEqual(summary["workbookDistinctQuestions"], 2)
+        self.assertEqual(len(unlinked), 230)
+        self.assertIn((2018, "N1", 35), unlinked)
+        self.assertNotIn((2012, "N1", 35), unlinked)
+        self.assertEqual(summary["workbookAppearances"], 3)
+        self.assertEqual(summary["workbookAppearancesByType"], {"formSelection": 3})
+        self.assertEqual(summary["workbookAppearancesByLevel"], {"N1": 1, "N2": 2})
+        self.assertEqual([(p["jlptLevel"], p["jlptWorkbook"]) for p in points], [(None, 2), (5, 1)])
 
     def test_coverage_tracks_jmdict_id_and_alternative_forms(self):
         rows = [

@@ -238,16 +238,22 @@ def add_workbook_coverage(summary, points, appearances):
     counted = Counter()
     by_level = Counter()
     by_type = Counter()
+    questions = set()
     for item in appearances:
+        questions.add((item["edition"], item["level"], item["questionID"]))
         counted[item["ruleID"]] += 1
         by_level[item["level"]] += 1
         by_type[item["questionType"]] += 1
     summary["coveredPoints"]["jlptWorkbook"] = len(counted)
+    all_questions = jlpt_levels.workbook_questions()
+    summary["workbookTotalQuestions"] = len(all_questions)
+    summary["workbookDistinctQuestions"] = len(questions)
     summary["workbookAppearances"] = counted.total()
     summary["workbookAppearancesByLevel"] = dict(by_level)
     summary["workbookAppearancesByType"] = dict(by_type)
     for point in points:
         point["jlptWorkbook"] = counted[point["ruleID"]]
+    return all_questions - questions
 
 
 def main():
@@ -269,7 +275,7 @@ def main():
             parser.error(str(error))
     summary, points = coverage(rows, relationships)
     levels = jlpt_levels.load_evidence(rows, complete=True)
-    add_workbook_coverage(summary, points, jlpt_levels.workbook_appearances(rows, complete=True))
+    unlinked = add_workbook_coverage(summary, points, jlpt_levels.workbook_appearances(rows, complete=True))
     summary["coveredPoints"]["jlptLevel"] = len(levels)
     summary["levelCitations"] = sum(map(len, levels.values()))
     summary["differentLevelRatings"] = sorted(k for k, records in levels.items()
@@ -286,6 +292,10 @@ def main():
         report["missing"] = [point for point in points if not point[args.missing]]
     if args.quality:
         report["quality"] = quality_audit(rows, relationships)
+        report["quality"]["unlinkedWorkbookQuestions"] = [
+            {"edition": edition, "level": level, "questionID": number}
+            for edition, level, number in sorted(unlinked)
+        ]
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
 
 

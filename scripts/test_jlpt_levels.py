@@ -70,6 +70,19 @@ class LevelTests(unittest.TestCase):
         with patch.object(jlpt_levels, "GUIDES_SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             jlpt_levels.load_evidence([])
 
+    def test_answer_key_selects_complete_grammar_table_and_rejects_ambiguous_rows(self):
+        # Synthetic options. Both vocabulary and grammar restart at question 1.
+        vocab = "問題 1 1 2 3\n2 2 2\n問題 2 4 5\n1 2\n"
+        table = ("問題１ 1 2 3 4 5 6 7 8 9 10\n1 2 3 4 1 2 3 4 1 2\n11 12 13\n3 4 1\n"
+                 "問題 2 14 15 16 17 18\n2 3 4 1 2\n問題 3 19 20 21 22 23\n3 4 1 2 3\n")
+        key = jlpt_levels._grammar_key(vocab + table, "N3")
+        self.assertEqual(key, {i: (i - 1) % 4 + 1 for i in range(1, 24)})
+        for broken in (vocab, table * 2, table.replace("11 12 13", "11 11 13"),
+                       table.replace("3 4 1\n", "3 4 5\n"), table.replace("問題 3", "問題 4"),
+                       table.replace("14 15 16", "14 15")):
+            with self.assertRaisesRegex(ValueError, "complete N3"):
+                jlpt_levels._grammar_key(broken, "N3")
+
     def test_official_appearances_require_current_versions_and_both_pdf_pins(self):
         row = {"ruleID": "grammar.ja.saserareru.causative-passive", "ruleVersion": 1}
         rows = [("ja", "させられる", 1, row)]
@@ -81,9 +94,13 @@ class LevelTests(unittest.TestCase):
             list(jlpt_levels.workbook_appearances(rows))
         for key in ("questionPDF", "answerKeyPDF"):
             items[0][key]["sha256"] = sha256(b"%PDF-a").hexdigest()
-        with patch("jlpt_levels.snapshot", return_value=b"%PDF-a") as fetch:
+        with (patch("jlpt_levels.snapshot", return_value=b"%PDF-a") as fetch,
+              patch("jlpt_levels._read_answer_key", return_value={29: 4}) as parse):
             self.assertEqual(jlpt_levels.verify_documents(items[:1] * 2, [], None), 2)
             self.assertEqual(fetch.call_count, 2)
+            parse.assert_called_once_with(b"%PDF-a", "N1")
+            with self.assertRaisesRegex(ValueError, "Wrong keyed option in 2012 N1 question 29"):
+                jlpt_levels.verify_documents([dict(items[0], correctOption=1)], [], None)
             self.assertNotIn("#", fetch.call_args.args[0])
             items[0]["answerKeyPDF"]["sha256"] = "0" * 64
             with self.assertRaisesRegex(ValueError, "workbook PDF"):
@@ -99,6 +116,9 @@ class LevelTests(unittest.TestCase):
         for changes in (dict(questionType="textGrammar"), dict(questionID=16), dict(mondai=2),
                         dict(correctOption=True), dict(correctOption=5), dict(answerText="unexpected"),
                         dict(questionPDF=dict(item["questionPDF"], printedPage=0)),
+                        dict(questionPDF=dict(item["questionPDF"], printedPage=2)),
+                        dict(answerKeyPDF=dict(item["answerKeyPDF"], pdfPage=2,
+                                               url=item["answerKeyPDF"]["url"].replace("page=1", "page=2"))),
                         dict(answerKeyPDF=dict(item["answerKeyPDF"], text="unexpected"))):
             amended = dict(ledger, appearances=[dict(item, **changes)])
             with self.subTest(changes=changes), patch.object(jlpt_levels, "_pinned", return_value=amended):
