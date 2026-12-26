@@ -76,7 +76,8 @@ def build(takoboto, archive, wiki_cache, answer_cache, offline, *, example_cache
         answers(answer_cache, offline),
     ])
     if example_cache is not None:
-        result["sourceExamples"] = source_examples.build(rows, registry, takoboto, example_cache, offline)
+        result["sourceExamples"] = source_examples.build(
+            rows, registry, takoboto, example_cache, offline, archive, result["sources"]["ninjal"])
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError("Reference registry changed during build")
     return {**result, "registrySHA256": digest}
@@ -89,7 +90,7 @@ def main():
     parser.add_argument("--wiki-cache", type=Path, required=True, help="both Wiktionary editions")
     parser.add_argument("--answer-cache", type=Path, required=True, help="Stack Exchange revisions")
     parser.add_argument("--example-cache", type=Path,
-                        help="also select credited JGram and Wikisource examples using a Wikisource cache")
+                        help="select JGram, NINJAL and literary examples using a Wikisource and Aozora cache")
     parser.add_argument("--offline", action="store_true", help="require all requested caches to be populated")
     parser.add_argument("--output", type=Path, required=True, help="new JSON path outside the repository")
     args = parser.parse_args()

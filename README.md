@@ -50,7 +50,7 @@ mise exec -- python scripts/build_lesson_sources.py \
   --output /path/to/lesson-sources.json
 ```
 
-The command runs the pinned builders described below. The first run can download the reviewed Wiktionary, Stack Exchange and Wikisource revisions. Add `--offline` to require the requested caches. Omit `--example-cache` for the five explanation sources alone. It verifies all 660 lesson versions and 1,786 placements, stores 1,650 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
+The command runs the pinned builders described below. The first run can download the reviewed Wiktionary, Stack Exchange, Wikisource and Aozora Bunko texts. Add `--offline` to require the requested caches. Omit `--example-cache` for the five explanation sources alone. It verifies all 660 lesson versions and 1,786 placements, stores 1,650 distinct references and prints the output SHA-256. Verify that file digest against your trusted build before parsing it. Compare `registrySHA256` with the SHA-256 of the unmodified `reference-registry.json` from the same SQLite release.
 
 For a private SQLite build, `--lesson-sources` checks the registry digest and the exact order of each lesson’s references. A partial import through `--source-catalog` or the legacy `--reference-catalog` must also match current rule versions and approved references. Keep the web exporter’s `reference-details.json` paired with its original catalog identity. If the builder reports a stale version, regenerate both files from the matching release. An imported graph checks each bound capture against its current Takoboto entry.
 
@@ -87,7 +87,7 @@ Build the index once per verified bundle and complete set of rows. Each result k
 
 ### Supplemental examples
 
-The command above includes `--example-cache` to extract six credited examples at build time. Two fill lessons without a Sentence DB match. Four show the headword where the corpus illustrates a variant. The combined build covers 660 lessons with 1,226 placements. The 1,220 corpus placements stay in the base rows. The supplemental texts live in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
+The command above includes `--example-cache` to extract eight credited examples at build time. Two fill lessons without a Sentence DB match. Six show the headword where the corpus illustrates a variant. The combined build covers 660 lessons with 1,228 placements. The 1,220 corpus placements stay in the base rows. The supplemental texts live in `sourceExamples[ruleID]` alongside the lesson sources. Their [review record](references/source-examples.json) pins the rule version and SHA-256 of the complete example, including its credits and translation.
 
 - **〜まじき** uses the utterance in 紫式部『源氏物語』「夕顔」, 國文大觀, printed p. 78, [scan leaf 81](https://commons.wikimedia.org/wiki/File:Kokubun_taikan_01.pdf#page=81). The Japanese text reproduces the public-domain print edition. The selector checks the [Wikisource transcription](https://ja.wikisource.org/w/index.php?oldid=152341) against its pinned revision and the quotation against a scan-reviewed text hash. Display the edition and transcription credits. The public domain mark covers the printed text. Keep `translationOrigin: ai` and the visible English prefix `AI translation: ` with Manabi’s translation.
 - **と伝えていただけませんか** uses [JGram example 6159 by julz](https://takoboto.jp/bunpo/1598/#editable_Phrase_6159) from the pinned Takoboto archive. The same archive supplies the four examples below. Retain each contributor’s credit, attribution link, source URL, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) terms and modification notice. The archive supplies the English wording. Its translation method is unspecified, so `translationOrigin` is `source-unknown`.
@@ -99,9 +99,16 @@ The command above includes `--example-cache` to extract six credited examples at
 | ようではないか | ようじゃないか | [897 · Amatuka](https://takoboto.jp/bunpo/1267/#editable_Phrase_897) |
 | と言ったらない | ったらありゃしない | [8734 · masakitenchi](https://takoboto.jp/bunpo/1792/#editable_Phrase_8734) |
 
+Two further Japanese selections use Manabi translations marked `translationOrigin: ai` with the visible `AI translation: ` prefix.
+
+- **〜に越したことは無いが** uses the kana spelling にこしたことはないが in [NINJAL’s 日本語文型データベース](https://doi.org/10.15084/0002000610). The selector reads the already bound sense `ninjal:f59d15f9eec04173.1` in `〜に越したことはない.xml`, connection 3, example set 4, counting from one. It removes the reading annotations and focus brackets. Preserve the editors, [contributor credits](https://repository.ninjal.ac.jp/record/2000610/files/readme.txt), ZIP and member identifiers, and CC BY 4.0 terms.
+- **かけると** uses にかけると in 夏目漱石「長谷川君と余」, [first published in 1909](https://www.aozora.gr.jp/cards/000148/card762.html). The selector checks the [Aozora Bunko edition](https://www.aozora.gr.jp/cards/000148/files/762_14960.html) and strips only ruby readings and markup from the selected sentence. Keep the edition, transcription and proofreading credits. The public domain mark applies to Sōseki’s Japanese work.
+
+The remaining variant-only lesson is かどうかのうちに. Its corpus example illustrates か〜ないかのうちに and carries that label.
+
 After checking the bundle digest, call `lookupLessonExamples(bundle, row, registrySHA256)` to retrieve the lesson’s examples with provenance. The private SQLite import stores the complete records in `lesson_source_examples`. Query `grammar_lesson_examples` ordered by `ruleID, exampleIndex` for both sources, distinguished by `sourceKind` (`sentence-db` or `publisher`). Publisher examples follow corpus examples so existing variant indexes stay stable. The combined SQLite preview shows the headword example. `grammar_examples` and the Sentence DB selection lock continue to cover corpus records only. Without the supplemental build, retain the example links as fallbacks.
 
-Run `python scripts/audit_coverage.py --lesson-sources /path/to/lesson-sources.json --missing examples` to check combined coverage. The audit verifies each supplemental digest, binding and guide. It accepts the original two-example bundle or the complete six-example set. Omit `--lesson-sources` to measure Sentence DB coverage alone.
+Run `python scripts/audit_coverage.py --lesson-sources /path/to/lesson-sources.json --missing examples` to check combined coverage. The audit verifies each supplemental digest and lesson binding against a focused guide or the exact NINJAL sense. It accepts only complete sets of two, six or eight. Omit `--lesson-sources` to measure Sentence DB coverage alone.
 
 ### JGram via Takoboto
 
@@ -382,7 +389,7 @@ This offline check resolves every versioned binding through the client and compa
 
 ## Examples and translations
 
-The base rows use existing Japanese examples from Manabi Sentence DB. Six [supplemental examples](#supplemental-examples) are available with the optional source build. Check each sentence and its English translation against the intended sense. Give priority to examples with documented human English when choosing the first pair for the lesson preview.
+The base rows use existing Japanese examples from Manabi Sentence DB. Eight [supplemental examples](#supplemental-examples) are available with the optional source build. Check each sentence and its English translation against the intended sense. Give priority to examples with documented human English when choosing the first pair for the lesson preview.
 
 Use `client.getLessonExamples(ruleID)` to retrieve complete examples and credits from SQLite, including any publisher supplement in that build. Pass `{ humanEnglishOnly: true }` as the second argument to keep human translations, human-reviewed translations and documented English source texts. The same filter is available as the fourth argument to `lookupLessonExamples` for portable bundles. Keep the original `translationOrigin` and `provenance` with each pair.
 

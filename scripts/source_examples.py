@@ -5,6 +5,7 @@ import json
 from build_source_catalog import source_header
 from content import ROOT
 import genji_example
+import headword_examples as headwords
 from local_translation import AI_PREFIX
 from pinned_takoboto import open_pinned_takoboto, takoboto_source
 
@@ -21,7 +22,8 @@ JGRAM_PAIRS = {
     1598: (6159, 0, "julz"),
     1792: (8734, 0, "masakitenchi"),
 }
-REVIEWED = {GENJI, *(f"grammar.ja.source.takoboto.{entry}" for entry in JGRAM_PAIRS)}
+JGRAM_BUNDLE = {GENJI, *(f"grammar.ja.source.takoboto.{entry}" for entry in JGRAM_PAIRS)}
+REVIEWED = JGRAM_BUNDLE | {headwords.NINJAL, headwords.AOZORA}
 
 
 def digest(text):
@@ -84,9 +86,9 @@ def genji_translation(item):
 def validate(rows, placements):
     """Recheck the complete record, rule version and example link at import time."""
     pins = json.loads(REVIEW.read_bytes())
-    # The original two-placement bundle remains readable. Never accept a partial expansion.
+    # Preserve complete earlier bundles. Reject partial expansions.
     if (not isinstance(placements, dict) or set(pins) != REVIEWED
-            or set(placements) not in (GAP_FILLS, REVIEWED)):
+            or set(placements) not in (GAP_FILLS, JGRAM_BUNDLE, REVIEWED)):
         raise ValueError("Incomplete or unexpected supplemental source examples")
     by_id = {data["ruleID"]: data for *_, data in rows}
     for key, placement in placements.items():
@@ -101,6 +103,12 @@ def validate(rows, placements):
                 not e.get("illustratedVariant") or e["sentence"] == placement["example"]["sentence"]
                 for e in examples)):
             raise ValueError(f"Review changed variant coverage for {key}")
+        if key == headwords.NINJAL:
+            # NINJAL publishes a ZIP. Link the precise reviewed sense rather than a generic guide.
+            if not any(headwords.REFERENCE in binding["references"] and binding["ruleVersion"] == row["ruleVersion"]
+                       and binding["readerLanguage"] == "en" for binding in row.get("referenceBindings", ())):
+                raise ValueError(f"Missing NINJAL example sense for {key}")
+            continue
         guides = row["info"]["en"]["Guides"]
         # Entry 1167's focused grammar guide itself opens at the cited phrase.
         if not any(g["url"] == placement["example"]["sourceUrl"]
@@ -110,7 +118,7 @@ def validate(rows, placements):
         raise ValueError("Review the lessons lacking Sentence DB examples")
 
 
-def build(rows, registry, takoboto, cache, offline):
+def build(rows, registry, takoboto, cache, offline, archive, ninjal_source):
     genji = genji_translation(genji_example.select(cache, offline))
     source = takoboto_source(registry)
     pins = json.loads(REVIEW.read_bytes())
@@ -120,5 +128,10 @@ def build(rows, registry, takoboto, cache, offline):
         for entry in JGRAM_PAIRS:
             key = f"grammar.ja.source.takoboto.{entry}"
             placements[key] = {"ruleVersion": pins[key]["ruleVersion"], "example": jgram_example(db, header, entry)}
+    for key, item in (
+        (headwords.NINJAL, headwords.ninjal_example(archive, ninjal_source)),
+        (headwords.AOZORA, headwords.aozora_example(cache, offline)),
+    ):
+        placements[key] = {"ruleVersion": pins[key]["ruleVersion"], "example": item}
     validate(rows, placements)
     return placements

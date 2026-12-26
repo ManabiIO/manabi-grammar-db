@@ -12,6 +12,7 @@ import build_db
 from build_companion_db import populate_companion_tables
 from content import ROOT, load_yaml, parse_markdown_sections
 import source_examples as source
+import headword_examples as headwords
 
 
 class SupplementalExamplesTests(unittest.TestCase):
@@ -51,6 +52,52 @@ class SupplementalExamplesTests(unittest.TestCase):
             self.pins[key]["sha256"] = source.example_digest(item)
             self.items[key] = {"ruleVersion": row["ruleVersion"], "example": item}
             self.rows.append(("ja", head, 1, row))
+
+    def test_new_supplements_require_the_exact_sense_or_focused_guide(self):
+        self.add_variant_lessons()
+        previous = deepcopy(self.items)
+        for head, key in (("〜に越したことは無いが", headwords.NINJAL), ("かけると", headwords.AOZORA)):
+            path = ROOT / "grammar-ja" / f"{head}.yaml"
+            row = load_yaml(path.read_text(), path)
+            version = row["ruleVersion"]
+            guide = path.with_suffix(".en.md")
+            row["info"] = {"en": parse_markdown_sections(guide.read_text(), head, guide)}
+            if key == headwords.NINJAL:
+                row["referenceBindings"] = [{"readerLanguage": "en", "ruleVersion": version,
+                                             "references": [headwords.REFERENCE]}]
+                url = "https://doi.org/10.15084/0002000610"
+            else:
+                url, = [g["url"] for g in row["info"]["en"]["Guides"] if g.get("exampleLink")]
+            item = {"sentence": key, "sourceUrl": url}
+            self.pins[key]["sha256"] = source.example_digest(item)
+            self.items[key] = {"example": item, "ruleVersion": version}
+            self.rows.append(("ja", head, 1, row))
+        source.validate(self.rows, previous)
+        source.validate(self.rows, self.items)
+        for key in (headwords.NINJAL, headwords.AOZORA):
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                source.validate(self.rows, {k: item for k, item in self.items.items() if k != key})
+        with patch.dict(self.rows[-2][-1], referenceBindings=[]), self.assertRaisesRegex(ValueError, "sense"):
+            source.validate(self.rows, self.items)
+        with patch.dict(self.rows[-1][-1]["info"]["en"], Guides=[]), self.assertRaisesRegex(ValueError, "guide"):
+            source.validate(self.rows, self.items)
+
+    def test_aozora_cache_fails_closed_before_any_download_or_write(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        cache = Path(directory).resolve()
+        target = cache / headwords.CACHE_NAME
+        with patch.object(headwords, "urlopen") as fetch:
+            with self.assertRaises(FileNotFoundError):
+                headwords.aozora_example(cache, True)
+            fetch.assert_not_called()
+            fetch.return_value.__enter__.return_value.read.return_value = b"modified"
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                headwords.aozora_example(cache, False)
+            self.assertFalse(target.exists())
+            target.write_bytes(b"modified")
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                headwords.aozora_example(cache, False)
+            self.assertEqual(fetch.call_count, 1)
 
     def test_expansion_is_complete_and_requires_documented_variants(self):
         original = deepcopy(self.items)

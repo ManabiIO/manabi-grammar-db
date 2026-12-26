@@ -19,8 +19,16 @@
     "ruleVersion": 10,
     "sha256": "ff2febb73b2105559f83daa9d4a1264ed5eae81c6ad162507aa80ade224276dc"
   },
+  "grammar.ja.source.takoboto.1618": {
+    "ruleVersion": 4,
+    "sha256": "1c6e9fc5ab26863f800a774a375bd0f607d5da25e423e925d5962be33d7012a2"
+  },
   "grammar.ja.source.takoboto.1792": {
     "ruleVersion": 3,
     "sha256": "b76693a01569d42fff297ccb6795f2ea94e20681f2fbb5f163d2f6f49df13ad1"
+  },
+  "grammar.ja.source.takoboto.1796": {
+    "ruleVersion": 3,
+    "sha256": "0319d80fce7c539e40b8709c65820a0a3bfbe02ef2000d9e9b6de1b0205e836e"
   }
 }

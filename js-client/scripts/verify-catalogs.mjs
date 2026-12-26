@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { indexNinjalComparisons } from '../src/ninjal.js';
-import { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
+import { indexCitationGroups, indexNinjalCategories, indexReferenceGraph, indexSharedLessonSources, lookupLessonExamplePreview, lookupLessonExamples, lookupLessonSources, lookupRelationshipGraph, ManabiGrammarDbClient } from '../dist/index.js';
 
 const paths = process.argv.slice(2);
 const enrichedPath = paths.at(-2) === '--enriched-db' ? paths.splice(-2)[1] : undefined;
@@ -537,7 +537,9 @@ if (bundle?.sourceExamples !== undefined) {
     const pins = read(new URL('../../references/source-examples.json', import.meta.url));
     const placementIDs = Object.keys(bundle.sourceExamples).sort();
     const legacyIDs = ['grammar.ja.source.takoboto.1345', 'grammar.ja.source.takoboto.1598'];
-    assert.deepEqual(placementIDs, placementIDs.length === legacyIDs.length ? legacyIDs : Object.keys(pins).sort(),
+    const previousIDs = [...legacyIDs, ...[1167, 1226, 1267, 1792].map(id => 'grammar.ja.source.takoboto.' + id)].sort();
+    const expectedIDs = { 2: legacyIDs, 6: previousIDs, 8: Object.keys(pins).sort() };
+    assert.deepEqual(placementIDs, expectedIDs[placementIDs.length],
         'Unexpected publisher example coverage');
     assert.ok(placementIDs.every(id => Object.hasOwn(pins, id)), 'Unpinned publisher example');
     exampleReview = Object.fromEntries(placementIDs.map(id => [id, pins[id]]));
@@ -660,6 +662,17 @@ try {
                 humanEnglish, 'Portable human English examples disagree for ' + ruleID);
             const placement = bundle.sourceExamples?.[ruleID];
             const corpus = data.exampleSentences ?? [];
+            const corpusPreview = example => example
+                ? { sourceKind: 'sentence-db', exampleIndex: corpus.indexOf(example), example } : null;
+            const preview = placement
+                ? { sourceKind: 'publisher', exampleIndex: corpus.length, example: placement.example }
+                : corpusPreview(corpus[0]);
+            const humanPreview = corpusPreview(humanEnglish[0]);
+            const onlyHuman = { humanEnglishOnly: true };
+            assert.deepEqual(lookupLessonExamplePreview(bundle, row, registrySHA256), preview, ruleID);
+            assert.deepEqual(lookupLessonExamplePreview(bundle, row, registrySHA256, onlyHuman), humanPreview, ruleID);
+            assert.deepEqual(client.getLessonExamplePreview(ruleID), enrichedPath ? preview : corpusPreview(corpus[0]), ruleID);
+            assert.deepEqual(client.getLessonExamplePreview(ruleID, onlyHuman), humanPreview, ruleID);
             if (placement) {
                 const review = exampleReview[ruleID];
                 const { example } = placement;

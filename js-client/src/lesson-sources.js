@@ -89,7 +89,7 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
 
 const genjiID = 'grammar.ja.source.takoboto.1345';
 const legacyPublisherIDs = [genjiID, 'grammar.ja.source.takoboto.1598'];
-const publisherExamples = {
+const previousPublisherExamples = {
     [genjiID]: {
         ruleVersion: 3, provider: 'Japanese Wikisource', license: ['PDM-1.0', 'publicdomain/mark/1.0'],
         translationOrigin: 'ai', sentenceID: 'wikisource:152341:233-255',
@@ -108,6 +108,21 @@ const publisherExamples = {
             append: entryID !== 1598, focusedGuide: entryID === 1167,
         },
     ])),
+};
+
+const ninjalSense = 'ninjal:f59d15f9eec04173.1';
+const publisherExamples = {
+    ...previousPublisherExamples,
+    'grammar.ja.source.takoboto.1618': {
+        ruleVersion: 4, append: true, referenceID: ninjalSense,
+        provider: '日本語文型データベース (Nihongo Bunkei Database)',
+        license: ['CC-BY-4.0', 'licenses/by/4.0'], translationOrigin: 'ai', sentenceID: ninjalSense + ':3:4',
+    },
+    'grammar.ja.source.takoboto.1796': {
+        ruleVersion: 3, append: true, provider: 'Aozora Bunko',
+        license: ['PDM-1.0', 'publicdomain/mark/1.0'], translationOrigin: 'ai',
+        sentenceID: 'aozora:762:14960:2553-2643',
+    },
 };
 
 const aiPrefix = 'AI translation: ';
@@ -130,13 +145,37 @@ function validPublisherExample(example, expected) {
         return false;
     }
     if (expected.translationOrigin === 'ai') {
+        if (!english.startsWith(aiPrefix) || !nonempty(english.slice(aiPrefix.length)) || provenance.translation) {
+            return false;
+        }
+        if (expected.referenceID === ninjalSense) {
+            const { archive } = provenance;
+            const base = 'https://repository.ninjal.ac.jp/record/2000610/files/';
+            return example.sourceUrl === 'https://doi.org/10.15084/0002000610' &&
+                provenance.attributionURL === base + 'readme.txt' &&
+                archive?.url === base + 'nihongo_bunkei_database20260126.zip' &&
+                archive.sha256 === '21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9' &&
+                archive.memberSHA256 === 'f59d15f9eec041738e9d618072d12f8c36f9acf728dce3dd869ffa957c5063cf' &&
+                archive.member === '〜に越したことはない.xml' && archive.referenceID === ninjalSense &&
+                archive.sense === 1 && archive.connection === 3 && archive.exampleSet === 4;
+        }
+        if (expected.provider === 'Aozora Bunko') {
+            const base = 'https://www.aozora.gr.jp/cards/000148/';
+            const page = base + 'files/762_14960.html';
+            const { transcription } = provenance;
+            return example.sourceUrl === page + '#:~:text=' + encodeURIComponent('この方面にかけると') &&
+                provenance.attributionURL === base + 'card762.html' && transcription?.url === page &&
+                transcription.sha256 === 'bb619709ac4d75c2dc79426db9a4bafd5e861a353180b9670669198f1b564efb' &&
+                transcription.updated === '2004-02-27' && transcription.encoding === 'CP932' &&
+                Array.isArray(transcription.codePointRange) && transcription.codePointRange.length === 2 &&
+                transcription.codePointRange[0] === 2553 && transcription.codePointRange[1] === 2643;
+        }
         const page = 'https://ja.wikisource.org/w/index.php?title=Page%3AKokubun+taikan+01.pdf%2F81&';
-        return english.startsWith(aiPrefix) && nonempty(english.slice(aiPrefix.length)) &&
-            provenance.transcription?.revisionID === 152341 &&
+        return provenance.transcription?.revisionID === 152341 &&
             provenance.transcription.historyURL === page + 'action=history' &&
             provenance.transcription.revisionURL === page + 'oldid=152341' &&
             provenance.scan?.leaf === 81 && provenance.scan.printedPage === 78 &&
-            nonempty(provenance.scan.recordURL) && !provenance.translation &&
+            nonempty(provenance.scan.recordURL) &&
             example.sourceUrl.startsWith(provenance.transcription.revisionURL + '#:~:text=');
     }
     const { archive, translation } = provenance;
@@ -207,11 +246,14 @@ export function lessonExamplesForRow(row, placement, options = {}) {
     const { ruleID, ruleVersion, exampleSentences, info } = row.data;
     let examples = exampleSentences ?? [];
     if (placement !== undefined) {
-        const { append, focusedGuide } = checkPublisherPlacement(ruleID, placement, ruleVersion);
+        const { append, focusedGuide, referenceID } = checkPublisherPlacement(ruleID, placement, ruleVersion);
         const { example } = placement;
-        const linked = Object.values(info ?? {}).some(sections =>
-            sections.Guides?.some(guide => guide.url === example.sourceUrl &&
-                (focusedGuide || guide.exampleLink === true)));
+        const linked = referenceID
+            ? row.data.referenceBindings?.some(binding => binding.readerLanguage === 'en' &&
+                binding.ruleVersion === ruleVersion && binding.references.includes(referenceID))
+            : Object.values(info ?? {}).some(sections =>
+                sections.Guides?.some(guide => guide.url === example.sourceUrl &&
+                    (focusedGuide || guide.exampleLink === true)));
         // A publisher supplement may follow reviewed variants, whose corpus indices remain unchanged.
         const compatible = Array.isArray(examples) && (append
             ? examples.length > 0 && Array.from(examples).every(item =>
@@ -247,7 +289,9 @@ function publisherPlacement(bundle, row, registrySHA256) {
         throw new Error('Invalid publisher example coverage');
     }
     const count = Object.keys(placements).length;
-    const expectedIDs = count === legacyPublisherIDs.length ? legacyPublisherIDs : Object.keys(publisherExamples);
+    const previousIDs = Object.keys(previousPublisherExamples);
+    const expectedIDs = count === legacyPublisherIDs.length ? legacyPublisherIDs
+        : count === previousIDs.length ? previousIDs : Object.keys(publisherExamples);
     if (count !== expectedIDs.length || !expectedIDs.every(id => Object.hasOwn(placements, id))) {
         throw new Error('Invalid publisher example coverage');
     }

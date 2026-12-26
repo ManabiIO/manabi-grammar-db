@@ -605,7 +605,8 @@ export interface PublisherExampleSentence extends GrammarExampleSentence {
     translationOrigin: 'ai' | 'source-unknown';
     provenance: {
         [key: string]: unknown;
-        provider: 'Japanese Wikisource' | 'JGram via Takoboto';
+        provider: 'Japanese Wikisource' | 'JGram via Takoboto' | 'Aozora Bunko'
+            | '日本語文型データベース (Nihongo Bunkei Database)';
         original: {
             language: 'ja';
             publishedText: string;
@@ -631,11 +632,21 @@ type AdditionalPublisherExamplePlacements = {
     'grammar.ja.source.takoboto.1792': PublisherExamplePlacement & { ruleVersion: 3 };
 };
 
-/** Portable supplements may contain the two original placements or all six. */
+type HeadwordExamplePlacements = {
+    'grammar.ja.source.takoboto.1618': PublisherExamplePlacement & { ruleVersion: 4 };
+    'grammar.ja.source.takoboto.1796': PublisherExamplePlacement & { ruleVersion: 3 };
+};
+
+type WithoutPlacements<T> = Partial<Record<keyof T, never>>;
+
+/** The two original placements, the six-placement expansion, or all eight. */
 export type PublisherExamplePlacements = {
     'grammar.ja.source.takoboto.1345': PublisherExamplePlacement & { ruleVersion: 3 };
     'grammar.ja.source.takoboto.1598': PublisherExamplePlacement & { ruleVersion: 10 };
-} & (AdditionalPublisherExamplePlacements | Partial<Record<keyof AdditionalPublisherExamplePlacements, never>>);
+} & (
+    | WithoutPlacements<AdditionalPublisherExamplePlacements & HeadwordExamplePlacements>
+    | (AdditionalPublisherExamplePlacements & (HeadwordExamplePlacements | WithoutPlacements<HeadwordExamplePlacements>))
+);
 
 export interface LessonSourceBundle {
     schemaVersion: 1;
