@@ -16,7 +16,7 @@ from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "853ca3b620b48b052ea6c3fc7ea3b8d8b5b789bd47d3ebfbd36c4b559bbe8d45"
+GUIDES_SHA256 = "1376e2c24eeefabe724a3d9a1cffe0c64cadfba017e9638b305c51b623d118d5"
 WORKBOOKS_SHA256 = "3d048dacac866cded4bf82e8535032dc2d7c45e1fb5447e4d8bb44fdd595f9e9"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
