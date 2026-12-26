@@ -9,6 +9,47 @@ alternativeForms:
 - ではならない
 - てはならなかった
 exampleSentences:
+- sentence: 他の人とペースが著しく違ってはならない。
+  translations:
+    en: Thus, your eating pace should not be too different from that of the others.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00775
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '59'
+      url: https://ja.wikipedia.org/w/index.php?curid=840796
+      publishedText: 他の人とペースが著しく違ってはならない。
+      publishedTextSHA256: a7ade4e953ec6546beb4d4ed3544cfb1fb225d4febedcb657baca2b85b61f654
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00775.xml
+      sha256: 8f279af11ede57d9f0cf572a11cd97d6032eeba0c9314d3b70af721a3fe6c0cb
+      title: 日本の食事作法
+      pageID: '840796'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TS_2664
+      copyright: copyright (c) 2010 Snow rabbit(id:95634), 与左衛門(id:159462), D.h(id:79056), Akane700(id:156616), Cassiopeia sweet(id:29811), ＲＪＡＮＫＡ(id:118019), Kougyoku(id:163844), Belial(id:19178), Global H(id:188897), 555accele(id:85185), Mishika(id:276), Yatobi(id:9686), Carkuni(id:79281), Otoko2008(id:238382), 竃馬(id:102733), たぬき(id:27723), Satooya(id:213741), R28Bot(id:177951), 参謀中佐(id:11557), 曼珠沙華(id:26417), Peek-poke(id:68004), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=840796&action=history
+    attribution: 'copyright (c) 2010 Snow rabbit(id:95634), 与左衛門(id:159462), D.h(id:79056), Akane700(id:156616), Cassiopeia sweet(id:29811), ＲＪＡＮＫＡ(id:118019), Kougyoku(id:163844), Belial(id:19178), Global H(id:188897), 555accele(id:85185), Mishika(id:276), Yatobi(id:9686), Carkuni(id:79281), Otoko2008(id:238382), 竃馬(id:102733), たぬき(id:27723), Satooya(id:213741), R28Bot(id:177951), 参謀中佐(id:11557), 曼珠沙華(id:26417), Peek-poke(id:68004), YukkeBot2(id:251491), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d8bd3fde4cbda04da22edfbc8c6daaf8
+      translationID: tr_f1f45731a38468cdb76307392ee24b33
+    translation:
+      language: en
+      sentenceID: '59'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Thus, your eating pace should not be too different from that of the others.
+      publishedTextSHA256: 84db546d62d6d71753bfc3e9428d2fce03c5f727f548a51b5b508df2e6b70e47
 - sentence: 仕事中はタバコを吸ってはならない。
   translations:
     en: You must not smoke while working.

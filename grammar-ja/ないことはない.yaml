@@ -5,6 +5,47 @@ jmdictMappings:
   form: "ない + ことは無い"
 examples: []
 exampleSentences:
+- sentence: 何事においても吉、成功しないことはない日とされ、特に婚礼は大安の日に行われることが多い。
+  translations:
+    en: The day is said to be good for everything and there is no failure on the day and weddings in particular are often done on taian days.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00870
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '66'
+      url: https://ja.wikipedia.org/w/index.php?curid=13912
+      publishedText: 何事においても吉、成功しないことはない日とされ、特に婚礼は大安の日に行われることが多い。
+      publishedTextSHA256: 7b90dc786ad592125a561955fb8f389b76c713b62dbf535c0915929035f3e50d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00870.xml
+      sha256: 8dfe8cc7482f15514a715f3e32c5236a9d34acfb4f822a59bae967dacd183309
+      title: 六曜
+      pageID: '13912'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_5965
+      copyright: copyright (c) 2010 TRIBESMAN(id:4735), Izayohi(id:13095), ☆ＴＡＣ★(id:56712), Papamaruchan22(id:71152), SINOBU(id:28887), Nnh(id:474), X nishi(id:72380), たね(id:10372), Chi-Ham(id:143515), 経済準学士(id:22656), Rambler(id:59491), Yossy-(id:44838), Hideki1976(id:106957), 花いちもんめ(id:39081), Takuhiyo(id:46695), Lucyerg(id:108457), LaaknorBot(id:220851), Ic ket(id:186941), Jnr bus(id:33651), るがこむ(id:181), Tanuki Z(id:612), らりた(id:1327), Touryuuuan(id:89696), X4852(id:53769), ＮｉＫｅ(id:7512), Ribbon(id:172), Point136(id:211299), Alljal(id:46858), U1p(id:48290), K-kazumasa(id:9265), 一文字猛(id:169827), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=13912&action=history
+    attribution: 'copyright (c) 2010 TRIBESMAN(id:4735), Izayohi(id:13095), ☆ＴＡＣ★(id:56712), Papamaruchan22(id:71152), SINOBU(id:28887), Nnh(id:474), X nishi(id:72380), たね(id:10372), Chi-Ham(id:143515), 経済準学士(id:22656), Rambler(id:59491), Yossy-(id:44838), Hideki1976(id:106957), 花いちもんめ(id:39081), Takuhiyo(id:46695), Lucyerg(id:108457), LaaknorBot(id:220851), Ic ket(id:186941), Jnr bus(id:33651), るがこむ(id:181), Tanuki Z(id:612), らりた(id:1327), Touryuuuan(id:89696), X4852(id:53769), ＮｉＫｅ(id:7512), Ribbon(id:172), Point136(id:211299), Alljal(id:46858), U1p(id:48290), K-kazumasa(id:9265), 一文字猛(id:169827), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_85aad694c74c38579b33dab4393eade3
+      translationID: tr_d3d19a671fb36df668b85c86fe7c3bcf
+    translation:
+      language: en
+      sentenceID: '66'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The day is said to be good for everything and there is no failure on the day and weddings in particular are often done on taian days.
+      publishedTextSHA256: c4ca9d2a126f9625161ae2e50b175133500269adf1bd51a4d6c33bd6182c859d
 - sentence: 出来ないことはないと思うんですけどね。
   translations:
     en: 'AI translation: Well, I wouldn''t say it''s impossible.'

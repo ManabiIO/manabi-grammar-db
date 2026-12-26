@@ -9,6 +9,35 @@ alternativeForms:
 - のあとで
 - の後で
 exampleSentences:
+- sentence: あとで図書館へ本を返しに行きます。
+  translations:
+    en: I will go to the library later to return a book.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3469'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L937
+      publishedText: あとで 図書館へ 本を 返しに 行きます。
+      publishedTextSHA256: 34d66aa7be9ce84c407f3391b9760c627213d9c65592e2bebfced501dffda58a
+    translation:
+      language: en
+      sentenceID: '3469'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L937
+      publishedText: I will go to the library later to return a book.
+      publishedTextSHA256: ff4f852ba5df7062f1bcec1fd3b7bc5378ff34419d79289257ab6811b4167051
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 937
 - sentence: 部屋を掃除したあとで、テレビを見ます。
   translations:
     en: After cleaning the room, I will watch TV.

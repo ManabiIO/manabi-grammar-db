@@ -5,6 +5,47 @@ jmdictMappings:
   form: "を + ものともせず + に"
 examples: []
 exampleSentences:
+- sentence: そこへ北条朝時（義時の子）が斬りかかるが、義秀はものともせずに打倒し、朝時は負傷してかろうじて退いた。
+  translations:
+    en: Then Tomotoki HOJO (son of Yoshitoki) attacked Yoshihide with a sword but Yoshihide defeated Tomotoki with ease and Tomotoki was injured and narrowly escaped.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm03656
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '26'
+      url: https://ja.wikipedia.org/w/index.php?curid=732201
+      publishedText: そこへ北条朝時（義時の子）が斬りかかるが、義秀はものともせずに打倒し、朝時は負傷してかろうじて退いた。
+      publishedTextSHA256: a4910b28744fdd71afa15fdde706c975f343fc6b150f766e44283daabb9dd787
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM03656.xml
+      sha256: c2ab342ac149ef3a0cbf24305d674c1836aace14e7cae8071eda830139d56b35
+      title: 朝比奈義秀
+      pageID: '732201'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CA_6434
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), 味っ子(id:17086), Andee(id:20421), Qurren(id:20140), 小者(id:172526), 松茸(id:27535), Wkatsuhiro(id:160913), 電田蒸(id:249216), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=732201&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), 味っ子(id:17086), Andee(id:20421), Qurren(id:20140), 小者(id:172526), 松茸(id:27535), Wkatsuhiro(id:160913), 電田蒸(id:249216), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2b1ba290bd5df98452d589f2f3f4f9a0
+      translationID: tr_c354ba552798f41d8374e601091a6aa3
+    translation:
+      language: en
+      sentenceID: '26'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Then Tomotoki HOJO (son of Yoshitoki) attacked Yoshihide with a sword but Yoshihide defeated Tomotoki with ease and Tomotoki was injured and narrowly escaped.
+      publishedTextSHA256: e1ddf1a2d06017c6fb07e3dcaf58fa0f94cdcd92dd221affc6001e075c515d72
 - sentence: 度重なる失敗をものともせず、宇宙開発計画が進められている。
   translations:
     en: 'AI translation: The space exploration program is moving forward despite repeated setbacks.'

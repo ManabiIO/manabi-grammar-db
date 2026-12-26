@@ -7,6 +7,47 @@ alternativeForms:
 - づらかった
 - づらくない
 exampleSentences:
+- sentence: 非常に噛み切りづらく、よく咀嚼しなければ飲み込むことは出来ない。
+  translations:
+    en: Surume is very hard to gnaw off and cannot be swallowed unless it has been chewed thoroughly.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00487
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '11'
+      url: https://ja.wikipedia.org/w/index.php?curid=154300
+      publishedText: 非常に噛み切りづらく、よく咀嚼しなければ飲み込むことは出来ない。
+      publishedTextSHA256: 25a8ec0361297ccfa8e1b505f20936213d9d2955f4191f9e3c0ffa386b04c9d1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00487.xml
+      sha256: e98e0c7bfdd6eef965f4bbee692a5644f3ec7a8a345f2cffea59f4357cf5349b
+      title: スルメ
+      pageID: '154300'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YC_2616
+      copyright: copyright (c) 2010 クロウ(id:21337), 竹富島(id:97808), マクガイア(id:33346), Nighthawks(id:36125), Extrahitz(id:26245), Aney(id:10520), 出々 吾壱(id:48754), AlexS(id:50818), KoshiMAX(id:75762), 新マン二世(id:55356), Ons(id:21830), Opponent(id:720), 氷鷺(id:73707), Jetied(id:182734), Nnn(id:26535), Point136(id:211299), Iburi(id:48097), 57(id:52914), Nzero(id:18138), Corwin(id:973), 妲己(id:159132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=154300&action=history
+    attribution: 'copyright (c) 2010 クロウ(id:21337), 竹富島(id:97808), マクガイア(id:33346), Nighthawks(id:36125), Extrahitz(id:26245), Aney(id:10520), 出々 吾壱(id:48754), AlexS(id:50818), KoshiMAX(id:75762), 新マン二世(id:55356), Ons(id:21830), Opponent(id:720), 氷鷺(id:73707), Jetied(id:182734), Nnn(id:26535), Point136(id:211299), Iburi(id:48097), 57(id:52914), Nzero(id:18138), Corwin(id:973), 妲己(id:159132), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d31ee196d555ef905bf75811661c292a
+      translationID: tr_9b198f0ce99ed5c066106ecf7b87f869
+    translation:
+      language: en
+      sentenceID: '11'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Surume is very hard to gnaw off and cannot be swallowed unless it has been chewed thoroughly.
+      publishedTextSHA256: 402dd9b993caf8efcc7596a70a05cb7437d915b31db1ce97fe6353517290f3a8
 - sentence: 説明しづらい。
   translations:
     en: It's hard to explain.

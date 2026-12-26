@@ -7,6 +7,47 @@ examples: []
 alternativeForms:
 - せられる
 exampleSentences:
+- sentence: 出仕することを許されず、雑用をさせられていたという。
+  translations:
+    en: He was not allowed to attend at the court and made to do odd duties.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01716
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '34'
+      url: https://ja.wikipedia.org/w/index.php?curid=193261
+      publishedText: 出仕することを許されず、雑用をさせられていたという。
+      publishedTextSHA256: 854a26b2d837c4c3f8e4b7c2e38014391ecdc22778486dec6313878b72c2a076
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01716.xml
+      sha256: 9e3b55fc6c81439d01015ef97c32c23c63cbb2ce05e4a58f6ad94a681d96ee3f
+      title: 平田篤胤
+      pageID: '193261'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CA_6434
+      copyright: copyright (c) 2010 Ugur Basak Bot(id:46087), Izayohi(id:13095), Kurayamizaka(id:7150), Trudi3194(id:283128), Straysheep(id:42448), Papamaruchan22(id:71152), Tangmo(id:86444), Nnh(id:474), 与左衛門(id:159462), Stanislaus(id:1806), Law soma(id:45202), Cprobot(id:97843), 松茸(id:27535), 二八(id:10408), Himazin(id:22034), Yanahan(id:2437), Kaznov17(id:68122), 小者(id:172526), Wagamama(id:21309), Johncapistrano(id:969), 石塚賢一(id:173235), アルヴェ(id:67524), Kafuka1964(id:105407), Dr jimmy(id:111486), VolkovBot(id:105371), Kokada jnet(id:84730), Kenpei(id:11349), Goki(id:7107), Ash(id:15625), こぶまき(id:38278), Yone-ki(id:88743), 竹麦魚(id:11012), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=193261&action=history
+    attribution: 'copyright (c) 2010 Ugur Basak Bot(id:46087), Izayohi(id:13095), Kurayamizaka(id:7150), Trudi3194(id:283128), Straysheep(id:42448), Papamaruchan22(id:71152), Tangmo(id:86444), Nnh(id:474), 与左衛門(id:159462), Stanislaus(id:1806), Law soma(id:45202), Cprobot(id:97843), 松茸(id:27535), 二八(id:10408), Himazin(id:22034), Yanahan(id:2437), Kaznov17(id:68122), 小者(id:172526), Wagamama(id:21309), Johncapistrano(id:969), 石塚賢一(id:173235), アルヴェ(id:67524), Kafuka1964(id:105407), Dr jimmy(id:111486), VolkovBot(id:105371), Kokada jnet(id:84730), Kenpei(id:11349), Goki(id:7107), Ash(id:15625), こぶまき(id:38278), Yone-ki(id:88743), 竹麦魚(id:11012), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f5d15f7203130afcf6bdc619031fd87c
+      translationID: tr_3d09465ff9c368b2bea264307e78b98c
+    translation:
+      language: en
+      sentenceID: '34'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was not allowed to attend at the court and made to do odd duties.
+      publishedTextSHA256: 3694a2f65795a9448ba77cfd503d6c51de721c2e62b0f17b629dc6d4d98e3bcd
 - sentence: 彼は無理やり残業させられた。
   translations:
     en: He was forced to work overtime.

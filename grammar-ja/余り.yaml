@@ -3,6 +3,35 @@ ruleVersion: 5
 jmdictId: 1584930
 examples: []
 exampleSentences:
+- sentence: わたしはあまりお酒を飲みません。
+  translations:
+    en: I do not drink a lot of alcohol.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2811'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L343
+      publishedText: わたしは あまり お酒を 飲みません。
+      publishedTextSHA256: 0b20728b48e0b9211f59e254837e55a96adc7615591eb76cd019f041f00471d5
+    translation:
+      language: en
+      sentenceID: '2811'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L343
+      publishedText: I do not drink a lot of alcohol.
+      publishedTextSHA256: 3f14a8e498beb849099f3b4d6488f1b16959f364830c6fd6cbb360a7f7b9899f
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 343
 - sentence: "写真はあまり撮らなかったんだ。"
   translations:
     en: "I did not take many photos."

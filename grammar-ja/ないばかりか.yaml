@@ -5,6 +5,47 @@ jmdictMappings:
   form: "ない + ばかりか"
 examples: []
 exampleSentences:
+- sentence: この製錬所は鉱山から遠くないばかりか、製錬に必須の無煙炭を朝鮮半島の清津から、石灰岩を九州から船で輸送することが可能な便利な位置にあった。
+  translations:
+    en: Not only was this smeltery not far from the mine, but it was conveniently located for transportation of vital requirements for smelting such as anthracite from Chongjin, Korean Peninsula and limestone from Kyushu by ship.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#gnm00249
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=1770742
+      publishedText: この製錬所は鉱山から遠くないばかりか、製錬に必須の無煙炭を朝鮮半島の清津から、石灰岩を九州から船で輸送することが可能な便利な位置にあった。
+      publishedTextSHA256: 73bfb4ef86ce209190c1a398db97324ec3b270a96ff465c0e740431667fd3923
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: GNM/GNM00249.xml
+      sha256: f9ba8f92f177fc27d1ffc3167810aa0a842b3528941ea5201428226170412b31
+      title: 大江山鉱山
+      pageID: '1770742'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TI_4556
+      copyright: copyright (c) 2010 As6022014(id:214263), Tam0031(id:165560), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1770742&action=history
+    attribution: 'copyright (c) 2010 As6022014(id:214263), Tam0031(id:165560), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a89507623d1663cd08470a74b8f11ee3
+      translationID: tr_bc0a68dd6081904dc26e4e28ba9f7123
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Not only was this smeltery not far from the mine, but it was conveniently located for transportation of vital requirements for smelting such as anthracite from Chongjin, Korean Peninsula and limestone from Kyushu by ship.
+      publishedTextSHA256: 03366c439f4b7f5cbc2183534c447b79586d4e5685178eecbda2d6f3db7f4655
 - sentence: 1回の訓練を長々やっていても効果が上がらないばかりか逆効果である。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110805857
   provenance:

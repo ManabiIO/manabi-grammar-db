@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2435520
 examples: []
 exampleSentences:
+- sentence: この遺言は戦国武士の感覚ならともかく、平安時代末期の武士感覚から考えてありえない遺言であるという説が近年では強い。
+  translations:
+    en: Theories of the recent years point out that, although the will is understandably one for a Sengoku Samurai, it is impossible to carry out considering the sensibilities of samurai during the end of the Heian period.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01795
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '370'
+      url: https://ja.wikipedia.org/w/index.php?curid=252115
+      publishedText: この遺言は戦国武士の感覚ならともかく、平安時代末期の武士感覚から考えてありえない遺言であるという説が近年では強い。
+      publishedTextSHA256: 3114a5d8c20427ddc53e08d68208aa577bb0ff7f98b06bf7240ec2d3dccfe535
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01795.xml
+      sha256: e6c86fe4018b4f23904dadbd2307ac13cd40ce1d7cd4fdedd09730feca9de158
+      title: 源頼朝
+      pageID: '252115'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CA_6434
+      copyright: copyright (c) 2010 Nnh(id:474), 経済準学士(id:22656), Cprobot(id:97843), Tetsu9(id:14553), CommonsDelinker(id:84593), 黒羽(id:30433), るがこむ(id:181), でここ(id:9565), NoriBeat(id:2074), 俊(id:14924), 海獺(id:153448), 日本一弱い男(id:92046), Ktmchi(id:113301), Knua(id:66861), Point136(id:211299), Shimoxx(id:9332), Maakun(id:16735), FCTR(id:163773), Kouko0515(id:100370), シェーラ(id:17988), Romanm(id:963), BoB774(id:148281), Oxhop(id:2551), いろはにほへと(id:89648), Carbuncle(id:346), たね(id:10372), Moltke(id:17553), ちちぶ(id:184715), PixelBot(id:166734), Rocky7(id:29381), Marov(id:152717), YukkeBot(id:251107), Tahaken1993(id:40222), MDR-SK(id:192066), Fryed-peach(id:63402), Rusk(id:9895), Xqbot(id:273540), Kouchiumi(id:19253), SuisuiBot(id:10165), 突撃 ひとり(id:48314), 総裁(id:39230), 海衛士(id:19229), Oga(id:116), けんち(id:5147), Junger(id:10282), Hkato(id:78953), Jade0416(id:104181), 1192(id:37276), 田無稲子(id:63575), Sheepech(id:111676), Tokyo Watcher(id:95142), Doskoi 8(id:1070), TXiKiBoT(id:107492), Mintleaf(id:2216), マリアヤ(id:245178), Robert De Smith(id:28533), 沢田(id:40580), SpBot(id:209743), 氷鷺(id:73707), CasinoKat(id:43789), Azusayumi7(id:21082), Chobot(id:20846), こぶまき(id:38278), Yosemite(id:5808), Bankokuya(id:91191), LERK(id:4460), 3224kh(id:256862), 羽奈瀬蓮(id:142574), Race(id:131322), 健二(id:98085), 水野白楓(id:22811), Web.dweller(id:153933), Yanahan(id:2437), Robbot(id:3063), Dr.Stein(id:71282), タカリン(id:126497), Kamitani(id:30757), 月影(id:66829), アセルス(id:87426), Ash(id:15625), こいつぅ(id:2105), SieBot(id:126695), きまま(id:183217), Los688(id:12316), AlleborgoBot(id:119729), Trudi3194(id:283128), ゴンボ(id:22207), Okapia2(id:98589), Lahire(id:75606), Eskimbot(id:29676), Tuny(id:90002), 水戸大納言(id:188552), Andee(id:20421), Natunohi(id:6550), AlnoktaBOT(id:135808), 代言人(id:33675), 竹田(id:72642), Kzhr(id:131), M-sho-gun(id:88956), MystBot(id:224584), Stanislaus(id:1806), Complex01(id:10454), Nallimbot(id:230812), Masao(id:953), グラタン(id:94405), 小者(id:172526), 彩華1226(id:64711), Hajimari(id:205606), Mx-k(id:22681), Tietew(id:4054), SilvonenBot(id:190970), Okamata(id:182618), ひろくん(id:79638), 三日月(id:19540), ☆☆☆(id:56062), Resto1578(id:168692), Winter59k(id:9836), Charenji(id:7908), 味っ子(id:17086), 武蔵野武蔵(id:7343), Star-dust(id:67370), Toto-tarou(id:16648), ReijiYamashina(id:29567), 玄史生(id:43670), 怪蘇(id:45514), UMBRO(id:100484), Rei-bot(id:94097), Alljal(id:46858), 金沢文鎮(id:10856), Izayohi(id:13095), やりたこ(id:113528), Law soma(id:45202), 葉月(id:25674), Aphaia(id:3132), 三郎太(id:172498), 彩雲館主人(id:72631), Kebosebo(id:203944), Tanuki Z(id:612), ゐ(id:795), Trek011(id:7105), Enter456(id:247777), Binh Giang(id:79801), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=252115&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), 経済準学士(id:22656), Cprobot(id:97843), Tetsu9(id:14553), CommonsDelinker(id:84593), 黒羽(id:30433), るがこむ(id:181), でここ(id:9565), NoriBeat(id:2074), 俊(id:14924), 海獺(id:153448), 日本一弱い男(id:92046), Ktmchi(id:113301), Knua(id:66861), Point136(id:211299), Shimoxx(id:9332), Maakun(id:16735), FCTR(id:163773), Kouko0515(id:100370), シェーラ(id:17988), Romanm(id:963), BoB774(id:148281), Oxhop(id:2551), いろはにほへと(id:89648), Carbuncle(id:346), たね(id:10372), Moltke(id:17553), ちちぶ(id:184715), PixelBot(id:166734), Rocky7(id:29381), Marov(id:152717), YukkeBot(id:251107), Tahaken1993(id:40222), MDR-SK(id:192066), Fryed-peach(id:63402), Rusk(id:9895), Xqbot(id:273540), Kouchiumi(id:19253), SuisuiBot(id:10165), 突撃 ひとり(id:48314), 総裁(id:39230), 海衛士(id:19229), Oga(id:116), けんち(id:5147), Junger(id:10282), Hkato(id:78953), Jade0416(id:104181), 1192(id:37276), 田無稲子(id:63575), Sheepech(id:111676), Tokyo Watcher(id:95142), Doskoi 8(id:1070), TXiKiBoT(id:107492), Mintleaf(id:2216), マリアヤ(id:245178), Robert De Smith(id:28533), 沢田(id:40580), SpBot(id:209743), 氷鷺(id:73707), CasinoKat(id:43789), Azusayumi7(id:21082), Chobot(id:20846), こぶまき(id:38278), Yosemite(id:5808), Bankokuya(id:91191), LERK(id:4460), 3224kh(id:256862), 羽奈瀬蓮(id:142574), Race(id:131322), 健二(id:98085), 水野白楓(id:22811), Web.dweller(id:153933), Yanahan(id:2437), Robbot(id:3063), Dr.Stein(id:71282), タカリン(id:126497), Kamitani(id:30757), 月影(id:66829), アセルス(id:87426), Ash(id:15625), こいつぅ(id:2105), SieBot(id:126695), きまま(id:183217), Los688(id:12316), AlleborgoBot(id:119729), Trudi3194(id:283128), ゴンボ(id:22207), Okapia2(id:98589), Lahire(id:75606), Eskimbot(id:29676), Tuny(id:90002), 水戸大納言(id:188552), Andee(id:20421), Natunohi(id:6550), AlnoktaBOT(id:135808), 代言人(id:33675), 竹田(id:72642), Kzhr(id:131), M-sho-gun(id:88956), MystBot(id:224584), Stanislaus(id:1806), Complex01(id:10454), Nallimbot(id:230812), Masao(id:953), グラタン(id:94405), 小者(id:172526), 彩華1226(id:64711), Hajimari(id:205606), Mx-k(id:22681), Tietew(id:4054), SilvonenBot(id:190970), Okamata(id:182618), ひろくん(id:79638), 三日月(id:19540), ☆☆☆(id:56062), Resto1578(id:168692), Winter59k(id:9836), Charenji(id:7908), 味っ子(id:17086), 武蔵野武蔵(id:7343), Star-dust(id:67370), Toto-tarou(id:16648), ReijiYamashina(id:29567), 玄史生(id:43670), 怪蘇(id:45514), UMBRO(id:100484), Rei-bot(id:94097), Alljal(id:46858), 金沢文鎮(id:10856), Izayohi(id:13095), やりたこ(id:113528), Law soma(id:45202), 葉月(id:25674), Aphaia(id:3132), 三郎太(id:172498), 彩雲館主人(id:72631), Kebosebo(id:203944), Tanuki Z(id:612), ゐ(id:795), Trek011(id:7105), Enter456(id:247777), Binh Giang(id:79801), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_02059a8785a00b5c5aa68a9dc3afb515
+      translationID: tr_94319a4443ad3c5f80718aa57f7f0b15
+    translation:
+      language: en
+      sentenceID: '370'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Theories of the recent years point out that, although the will is understandably one for a Sengoku Samurai, it is impossible to carry out considering the sensibilities of samurai during the end of the Heian period.
+      publishedTextSHA256: db1d639ba6aeb034d7e49c255f759180e7184631a19e7054ae399a5519b09b5b
 - sentence: 味だけならともかく、利益を考えるとそうもいかないでしょうねぇ。
   translations:
     en: 'AI translation: If it were just a question of taste, maybe, but once you factor in making a profit, I doubt it''d be that simple.'

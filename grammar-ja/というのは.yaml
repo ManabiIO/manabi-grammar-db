@@ -6,6 +6,47 @@ alternativeForms:
 - と言うのは
 - っていうのは
 exampleSentences:
+- sentence: おむすびというのは、元は御所の女房言葉であった。
+  translations:
+    en: Omusubi is originally a word of court ladies in the Imperial Palace.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00833
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '40'
+      url: https://ja.wikipedia.org/w/index.php?curid=1178846
+      publishedText: おむすびというのは、元は御所の女房言葉であった。
+      publishedTextSHA256: c59d477a5e8fe33133dd91ae6e88189eede7f8b321655318dc28080b982e52ac
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00833.xml
+      sha256: 46b61beb9f0adf363cc63d4673a4de0737925bae375751dde7d94f4eda510186
+      title: おにぎり
+      pageID: '1178846'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: EK_2942
+      copyright: copyright (c) 2010 Mattya416(id:216518), Papamaruchan22(id:71152), Ypacaraí(id:11031), KMT(id:1772), Nnh(id:474), Ma000158(id:271198), NISYAN(id:169936), Hhaithait(id:37092), 0null0(id:582), Eskimbot(id:29676), Mercurius(id:57130), Taki on(id:9055), Swind(id:30993), Opponent(id:720), Tsk(id:1153), Hammerfest(id:155140), 準急三条(id:25072), A-Taul(id:41790), 海獺(id:153448), IwaimBot(id:190695), Aoisola(id:64785), Tamago915(id:11009), Point136(id:211299), 新幹線(id:57409), Yas(id:739), 白糸(id:47025), Ultinium(id:87063), もね～るmoner(id:28477), ロリ(id:613), マクガイア(id:33346), Balmung0731(id:99201), S mor(id:67331), Okozuchi(id:48279), Tiyoringo(id:70026), ButuCC(id:116290), NekoJaNekoJa(id:23311), Baldanders(id:81163), Clearclean(id:176915), Zwobot(id:23873), はるひ(id:59079), 地理さん(id:106627), Neko2(id:21083), Doratea(id:37080), SilvonenBot(id:190970), Boca samba(id:137526), 月下美人(id:116398), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Kanjy(id:36859), やすとし(id:63220), Seragaki(id:49250), Suisui(id:69), Lunarjade(id:2797), ミソージル(id:20227), Siriusplot(id:64626), Roger(id:9883), Charlesy(id:137799), Kumatora(id:16941), Im224(id:57113), SpBot(id:209743), Rei-bot(id:94097), Loveless(id:129239), Nopira(id:29335), Union of the Snakeman(id:184576), Mamasaid(id:2903), Tdk(id:9848), ととりん(id:31982), Locahunt(id:18828), 相模原の人(id:124032), Ypy31(id:30771), 逆Ｌの男(id:8978), Damena(id:90772), Tanuki Z(id:612), 竃馬(id:102733), VolkovBot(id:105371), Yukichin(id:725), YurikBot(id:18605), Itijiku(id:46674), Fromm(id:71291), Shikai shaw(id:14306), ヒコネ(id:107906), 瓶詰めもち(id:152379), K-kazumasa(id:9265), Trek011(id:7105), 博多商人コイツミ(id:63820), 1029man(id:93235), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1178846&action=history
+    attribution: 'copyright (c) 2010 Mattya416(id:216518), Papamaruchan22(id:71152), Ypacaraí(id:11031), KMT(id:1772), Nnh(id:474), Ma000158(id:271198), NISYAN(id:169936), Hhaithait(id:37092), 0null0(id:582), Eskimbot(id:29676), Mercurius(id:57130), Taki on(id:9055), Swind(id:30993), Opponent(id:720), Tsk(id:1153), Hammerfest(id:155140), 準急三条(id:25072), A-Taul(id:41790), 海獺(id:153448), IwaimBot(id:190695), Aoisola(id:64785), Tamago915(id:11009), Point136(id:211299), 新幹線(id:57409), Yas(id:739), 白糸(id:47025), Ultinium(id:87063), もね～るmoner(id:28477), ロリ(id:613), マクガイア(id:33346), Balmung0731(id:99201), S mor(id:67331), Okozuchi(id:48279), Tiyoringo(id:70026), ButuCC(id:116290), NekoJaNekoJa(id:23311), Baldanders(id:81163), Clearclean(id:176915), Zwobot(id:23873), はるひ(id:59079), 地理さん(id:106627), Neko2(id:21083), Doratea(id:37080), SilvonenBot(id:190970), Boca samba(id:137526), 月下美人(id:116398), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Kanjy(id:36859), やすとし(id:63220), Seragaki(id:49250), Suisui(id:69), Lunarjade(id:2797), ミソージル(id:20227), Siriusplot(id:64626), Roger(id:9883), Charlesy(id:137799), Kumatora(id:16941), Im224(id:57113), SpBot(id:209743), Rei-bot(id:94097), Loveless(id:129239), Nopira(id:29335), Union of the Snakeman(id:184576), Mamasaid(id:2903), Tdk(id:9848), ととりん(id:31982), Locahunt(id:18828), 相模原の人(id:124032), Ypy31(id:30771), 逆Ｌの男(id:8978), Damena(id:90772), Tanuki Z(id:612), 竃馬(id:102733), VolkovBot(id:105371), Yukichin(id:725), YurikBot(id:18605), Itijiku(id:46674), Fromm(id:71291), Shikai shaw(id:14306), ヒコネ(id:107906), 瓶詰めもち(id:152379), K-kazumasa(id:9265), Trek011(id:7105), 博多商人コイツミ(id:63820), 1029man(id:93235), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fa3344e47e2357ec522cd7d039f5bc11
+      translationID: tr_0c9734c9818644f3e2082021ec2b319d
+    translation:
+      language: en
+      sentenceID: '40'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Omusubi is originally a word of court ladies in the Imperial Palace.
+      publishedTextSHA256: 86919e6d2cb97c3d1a1cd98225ba24f5ebaa222bdf01ae3fe0f6f1eebf1d10b2
 - sentence: 幸福というのは何ですか。
   translations:
     en: What is happiness?

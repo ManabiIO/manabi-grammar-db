@@ -9,6 +9,47 @@ alternativeForms:
 - てゆく
 - でいく
 exampleSentences:
+- sentence: たいていは酒の熟成とともに自然に消えていく。
+  translations:
+    en: In most cases, it disappears in line with the maturity of sake.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00279
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '843'
+      url: https://ja.wikipedia.org/w/index.php?curid=14383
+      publishedText: たいていは酒の熟成とともに自然に消えていく。
+      publishedTextSHA256: a49c46d174fb939314062d369a3e4845307f91ee6a5fdaf078a768d5876670c6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00279.xml
+      sha256: fa39da36644b965841811d052eef77b01cec1cbe0f325abf2309eb717cdd7532
+      title: 日本酒
+      pageID: '14383'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 Papamaruchan22(id:71152), Ypacaraí(id:11031), Nnh(id:474), 固体物性(id:126677), 塩菜っ葉(id:34415), 0null0(id:582), Ojigiri(id:329), Sheiham3(id:133299), Eskimbot(id:29676), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), Ultratomio(id:1090), 亮松本(id:184718), Urban Wind(id:62309), ユプシロン(id:16575), Daddy t3(id:26516), Ygn kamiya(id:627), Di5ide(id:114540), Brown Hound(id:56241), 麓(id:77268), ぎゅうひ(id:9206), らりた(id:1327), Dr jimmy(id:111486), AlnoktaBOT(id:135808), 橄欖岩(id:24996), A-Taul(id:41790), 秀の介(id:490), IwaimBot(id:190695), Point136(id:211299), Iwai.masaharu(id:50663), FlaBot(id:30804), もね～るmoner(id:28477), Fk(id:33514), Kazov(id:9237), Starbacks(id:1018), Nyango(id:8484), YonaBot(id:125006), たね(id:10372), マクガイア(id:33346), Pataloha(id:172675), 酒粕(id:201316), ウェルワィ(id:15692), Zwobot(id:23873), Ibex(id:19412), Kamira(id:25997), Fryed-peach(id:63402), Dolfin(id:4331), Rusk(id:9895), Thijs!bot(id:69644), Neko2(id:21083), SilvonenBot(id:190970), I.H.Nishida(id:50415), Tietew(id:4054), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Yoxi(id:189349), Chlewbot(id:33904), 文月師走(id:174007), わたあめひみつ(id:81640), Bigben(id:1039), Ptbotgourou(id:229657), Suisui(id:69), JAnDbot(id:66507), Deewell(id:22093), Takoradee(id:82103), ましまる(id:99950), MIsogi(id:20599), ウィキピーディアン(id:38549), Cureless(id:85558), 春野秋葉(id:36725), Roger(id:9883), Immortal(id:16871), Hayabusa future(id:21110), 段(id:271554), Meug chun(id:131916), Sharksnow622(id:253903), やきとり(id:126941), Wangtang(id:192083), Goki(id:7107), SRIA(id:56609), 怪蘇(id:45514), Loveless(id:129239), Isourou(id:31617), ChibaRagi(id:68046), ざざむし(id:9415), Jizake(id:48733), ５１６(id:45205), 梅の里(id:15035), Nopira(id:29335), Hyo6dama(id:274796), Sanchaman(id:42033), 詠狸庵(id:41048), Mizumono(id:606), Yaizawa(id:17578), Kentin(id:6768), พริกขี้หนู(id:131976), Izayohi(id:13095), ヒロみちのく(id:173435), 矢部川(id:212222), 江口磐世☆(id:168037), 水野白楓(id:22811), Matsuwoux(id:104270), 中澤言う子(id:106677), Yanahan(id:2437), Tantal(id:74335), Arumakan(id:18779), Aphaia(id:3132), LaaknorBot(id:220851), Frozen-mikan(id:6130), VolkovBot(id:105371), Green(id:24154), Lightwriter(id:161755), FeZn(id:444), Minque(id:40595), Little tree(id:43251), 663highland(id:18755), Kaz-t(id:14372), K-kazumasa(id:9265), Ponsaku(id:31417), U.S.S.Momotaro(id:646), Louperibot(id:128971), LeonardoRob0t(id:25875), 10cm(id:147838), SieBot(id:126695), Ete(id:28565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=14383&action=history
+    attribution: 'copyright (c) 2010 Papamaruchan22(id:71152), Ypacaraí(id:11031), Nnh(id:474), 固体物性(id:126677), 塩菜っ葉(id:34415), 0null0(id:582), Ojigiri(id:329), Sheiham3(id:133299), Eskimbot(id:29676), CommonsDelinker(id:84593), ＲＪＡＮＫＡ(id:118019), Ultratomio(id:1090), 亮松本(id:184718), Urban Wind(id:62309), ユプシロン(id:16575), Daddy t3(id:26516), Ygn kamiya(id:627), Di5ide(id:114540), Brown Hound(id:56241), 麓(id:77268), ぎゅうひ(id:9206), らりた(id:1327), Dr jimmy(id:111486), AlnoktaBOT(id:135808), 橄欖岩(id:24996), A-Taul(id:41790), 秀の介(id:490), IwaimBot(id:190695), Point136(id:211299), Iwai.masaharu(id:50663), FlaBot(id:30804), もね～るmoner(id:28477), Fk(id:33514), Kazov(id:9237), Starbacks(id:1018), Nyango(id:8484), YonaBot(id:125006), たね(id:10372), マクガイア(id:33346), Pataloha(id:172675), 酒粕(id:201316), ウェルワィ(id:15692), Zwobot(id:23873), Ibex(id:19412), Kamira(id:25997), Fryed-peach(id:63402), Dolfin(id:4331), Rusk(id:9895), Thijs!bot(id:69644), Neko2(id:21083), SilvonenBot(id:190970), I.H.Nishida(id:50415), Tietew(id:4054), SuisuiBot(id:10165), ＮｉＫｅ(id:7512), Yoxi(id:189349), Chlewbot(id:33904), 文月師走(id:174007), わたあめひみつ(id:81640), Bigben(id:1039), Ptbotgourou(id:229657), Suisui(id:69), JAnDbot(id:66507), Deewell(id:22093), Takoradee(id:82103), ましまる(id:99950), MIsogi(id:20599), ウィキピーディアン(id:38549), Cureless(id:85558), 春野秋葉(id:36725), Roger(id:9883), Immortal(id:16871), Hayabusa future(id:21110), 段(id:271554), Meug chun(id:131916), Sharksnow622(id:253903), やきとり(id:126941), Wangtang(id:192083), Goki(id:7107), SRIA(id:56609), 怪蘇(id:45514), Loveless(id:129239), Isourou(id:31617), ChibaRagi(id:68046), ざざむし(id:9415), Jizake(id:48733), ５１６(id:45205), 梅の里(id:15035), Nopira(id:29335), Hyo6dama(id:274796), Sanchaman(id:42033), 詠狸庵(id:41048), Mizumono(id:606), Yaizawa(id:17578), Kentin(id:6768), พริกขี้หนู(id:131976), Izayohi(id:13095), ヒロみちのく(id:173435), 矢部川(id:212222), 江口磐世☆(id:168037), 水野白楓(id:22811), Matsuwoux(id:104270), 中澤言う子(id:106677), Yanahan(id:2437), Tantal(id:74335), Arumakan(id:18779), Aphaia(id:3132), LaaknorBot(id:220851), Frozen-mikan(id:6130), VolkovBot(id:105371), Green(id:24154), Lightwriter(id:161755), FeZn(id:444), Minque(id:40595), Little tree(id:43251), 663highland(id:18755), Kaz-t(id:14372), K-kazumasa(id:9265), Ponsaku(id:31417), U.S.S.Momotaro(id:646), Louperibot(id:128971), LeonardoRob0t(id:25875), 10cm(id:147838), SieBot(id:126695), Ete(id:28565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0f68c0b7f4b55d8104a8dae22f25b16a
+      translationID: tr_19cc57ba3dbed2e1789c679380830adf
+    translation:
+      language: en
+      sentenceID: '843'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In most cases, it disappears in line with the maturity of sake.
+      publishedTextSHA256: 2cdde087690c49adb05d002df90f9158c5d2735ba75e333c2dad38fe54aaf840
 - sentence: こうやって大人になっていくんだ。
   translations:
     en: This is what growing up is like.

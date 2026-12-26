@@ -3,6 +3,35 @@ ruleVersion: 3
 jmdictId: 2702090
 examples: []
 exampleSentences:
+- sentence: この部屋に入ってはだめです。
+  translations:
+    en: You cannot go into this room.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3907'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1364
+      publishedText: この 部屋に 入っては だめです。
+      publishedTextSHA256: 66b007ed0397a1dc59024ac4045b1673ccda04723049275d602dae697179581d
+    translation:
+      language: en
+      sentenceID: '3907'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1364
+      publishedText: You cannot go into this room.
+      publishedTextSHA256: 597df1ae7583f200465d106fa3d2f0a06fee3eff6a96e46f300e2bf47fd7a51b
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1364
 - sentence: "人をだましてはいけないけど、自分をだましてはもっといけないのです。"
   translations:
     en: "It's wrong to deceive people, but worse to deceive yourself."
