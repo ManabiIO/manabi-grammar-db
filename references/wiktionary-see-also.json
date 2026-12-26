@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "sourceID": "wiktionary",
+  "reviewedAt": "2026-12-25",
+  "senses": {
+    "wiktionary:ja-kai-question": "7689fca7490bcd957ee818f9ff05c612fe9bee48c32c3cf790850c3567d42be8",
+    "wiktionary:ja-dai-question": "74512d2f87520d84639e5c67adea6c00b4efdf430a0cbb8c9fb79cb84580feea",
+    "wiktionary:ja-nara-conditional": "9f0f4b1edc1193824e832e63cf25f8a8b6ed5c3fcbac82598a426adc2dd6e347",
+    "wiktionary:ja-tara-if": "8b53b5ea14b93b9706732af03c7f243ae3f3d6c849a14d8861254856c11867a9",
+    "wiktionary:ja-sae-emphatic": "8f1c16195242be685a13885fab7c61cc283c349d96390fefdbd8a7e7146c3ec2",
+    "wiktionary:ja-sura-emphatic": "dd41f93eee1b23b6d67959d9d9422836f83a1e90b376cf98f28c88ec38385200"
+  },
+  "sections": {
+    "wiktionary:ja-kai-question": {
+      "headingLine": 17,
+      "terms": [
+        {
+          "label": "だい",
+          "target": "wiktionary:ja-dai-question",
+          "line": 18
+        },
+        {
+          "label": "わい",
+          "target": null,
+          "line": 19
+        }
+      ]
+    },
+    "wiktionary:ja-dai-question": {
+      "headingLine": 18,
+      "terms": [
+        {
+          "label": "かい",
+          "target": "wiktionary:ja-kai-question",
+          "line": 19
+        },
+        {
+          "label": "わい",
+          "target": null,
+          "line": 20
+        }
+      ]
+    },
+    "wiktionary:ja-nara-conditional": {
+      "headingLine": 29,
+      "terms": [
+        {
+          "label": "なぜなら",
+          "target": null,
+          "line": 30
+        },
+        {
+          "label": "ならば",
+          "target": null,
+          "line": 31
+        },
+        {
+          "label": "なる",
+          "target": null,
+          "line": 32
+        },
+        {
+          "label": "たら",
+          "target": "wiktionary:ja-tara-if",
+          "line": 33
+        }
+      ]
+    },
+    "wiktionary:ja-tara-if": {
+      "headingLine": 21,
+      "terms": [
+        {
+          "label": "なら",
+          "target": "wiktionary:ja-nara-conditional",
+          "line": 22
+        }
+      ]
+    },
+    "wiktionary:ja-sae-emphatic": {
+      "headingLine": 18,
+      "terms": [
+        {
+          "label": "も",
+          "target": null,
+          "line": 19
+        },
+        {
+          "label": "すら",
+          "target": "wiktionary:ja-sura-emphatic",
+          "line": 20
+        }
+      ]
+    },
+    "wiktionary:ja-sura-emphatic": {
+      "headingLine": 15,
+      "terms": [
+        {
+          "label": "も",
+          "target": null,
+          "line": 16
+        },
+        {
+          "label": "さえ",
+          "target": "wiktionary:ja-sae-emphatic",
+          "line": 17
+        }
+      ]
+    }
+  }
+}

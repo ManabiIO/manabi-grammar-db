@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from datetime import date
 from urllib.parse import quote
 
 from build_wiktionary_catalog import definition_line, read_revision, select_definition, select_usage_notes, wiki_base
@@ -125,7 +126,124 @@ def usage_mentions(refs, texts, review):
         yield origin, {**note, "sha256": pin["sha256"], "reviewedAt": review["reviewedAt"]}, links
 
 
-def reviewed_graph(registry, cache, root, *, include_usage=False):
+SEE_ALSO_SHA256 = "41bc6b8f2d61d8e326ca5709dda3266c30a7b6b3ac8db3ca81bd0720c0734a0f"
+
+
+def see_also_review(root, registry):
+    """Validate the review and its registry endpoints without opening the revision cache."""
+    raw = (root / "references/wiktionary-see-also.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != SEE_ALSO_SHA256:
+        raise ValueError("Wiktionary See also review SHA-256 mismatch")
+    review = json.loads(raw)
+    source = next((s for s in registry["sources"] if s["id"] == "wiktionary"), {})
+    if (type(review.get("schemaVersion")) is not int or review["schemaVersion"] != 1
+            or review.get("sourceID") != "wiktionary" or source.get("licenseID") != "CC-BY-SA-4.0"
+            or source.get("licenseURL") != "https://creativecommons.org/licenses/by-sa/4.0/"
+            or not source.get("attribution", "").strip() or not source.get("modifications", "").strip()):
+        raise ValueError("Invalid Wiktionary See also source, license or attribution")
+    reviewed_at = review.get("reviewedAt")
+    try:
+        if not isinstance(reviewed_at, str) or date.fromisoformat(reviewed_at).isoformat() != reviewed_at:
+            raise ValueError
+    except ValueError:
+        raise ValueError("Invalid Wiktionary See also reviewedAt date") from None
+
+    refs = {r["id"]: r for r in registry["references"] if r["sourceID"] == "wiktionary"}
+    bound = {ref for binding in registry["bindings"] for ref in binding["references"]}
+    senses, sections = review.get("senses"), review.get("sections")
+    if not isinstance(senses, dict) or not senses or not isinstance(sections, dict) or not sections:
+        raise ValueError("Missing Wiktionary See also senses or sections")
+    for key, pin in senses.items():
+        if key not in refs or key not in bound or sense_digest(refs[key]) != pin:
+            raise ValueError(f"Unknown, unbound or changed Wiktionary See also sense: {key}")
+    used, pairs = set(sections), set()
+    for origin, section in sections.items():
+        if (origin not in senses or not isinstance(section, dict)
+                or type(section.get("headingLine")) is not int or section["headingLine"] < 2
+                or not isinstance(section.get("terms"), list) or not section["terms"]):
+            raise ValueError(f"Invalid Wiktionary See also section: {origin}")
+        previous = section["headingLine"]
+        for term in section["terms"]:
+            if (not isinstance(term, dict) or set(term) != {"label", "line", "target"}
+                    or type(term["line"]) is not int or term["line"] <= previous
+                    or not isinstance(term["label"], str) or not re.fullmatch(TERM, term["label"])):
+                raise ValueError(f"Invalid Wiktionary See also term: {origin}")
+            previous = term["line"]
+            target = term["target"]
+            if target is not None:
+                if (not isinstance(target, str) or target == origin or target not in senses
+                        or refs[target]["pageTitle"] != term["label"] or (origin, target) in pairs):
+                    raise ValueError(f"Wrong Wiktionary See also target: {origin}")
+                pairs.add((origin, target))
+                used.add(target)
+    if used != senses.keys() or not pairs or any((target, origin) not in pairs for origin, target in pairs):
+        raise ValueError("Unused sense or missing reciprocal Wiktionary See also link")
+    return review
+
+
+def see_also_links(refs, texts, review):
+    """Keep complete simple lists from the selected Japanese lexical section."""
+    pairs = set()
+    used = set(review["sections"])
+    links = []
+    for origin, section in review["sections"].items():
+        ref = refs[origin]
+        number, _ = definition_line(texts[origin], ref["selector"])
+        lines = texts[origin].splitlines()
+        scopes, paths, headings = [], [], {}
+        for line in lines:
+            heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)
+            if heading:
+                depth = len(heading[1])
+                scopes = [(n, title) for n, title in scopes if n < depth]
+                scopes.append((depth, heading[2]))
+            paths.append([title for _, title in scopes])
+            if heading:
+                headings[len(paths)] = depth
+        start = section["headingLine"]
+        if not number < start <= len(lines):
+            raise ValueError(f"Invalid Wiktionary See also line: {origin}")
+        path = paths[start - 1]
+        selected = ref["selector"]["sectionPath"]
+        heading_depth = headings.get(start)
+        if heading_depth is None or path[-1:] != ["See also"]:
+            raise ValueError(f"Expected a Wiktionary See also heading at line {start}: {origin}")
+        if path[:-1] == selected[:-1]:
+            previous = max((line for line, depth in headings.items()
+                            if line < start and depth <= heading_depth), default=0)
+            if not previous or paths[previous - 1] != selected:
+                raise ValueError(f"Wrong Wiktionary See also scope: {origin}")
+        elif path[:-1] != selected:
+            raise ValueError(f"Wrong Wiktionary See also scope: {origin}")
+        declared = []
+        for index in range(start, len(lines)):
+            if index + 1 in headings:
+                break
+            if not lines[index].strip():
+                continue
+            term = re.fullmatch(r"\* \{\{ja-r\|(" + TERM + r")\}\}", lines[index])
+            if not term:
+                raise ValueError(f"Unsupported Wiktionary See also markup: {origin}")
+            declared.append((index + 1, term[1]))
+        if not declared or declared != [
+                (row["line"], row["label"]) for row in section["terms"]]:
+            raise ValueError(f"Changed Wiktionary See also list: {origin}")
+        for i, ((line, label), term) in enumerate(zip(declared, section["terms"], strict=True)):
+            target = term["target"]
+            if target is not None:
+                if target == origin or target not in review["senses"] or refs[target]["pageTitle"] != label:
+                    raise ValueError(f"Wrong Wiktionary See also target: {origin}")
+                pairs.add((origin, target))
+                used.add(target)
+            links.append({"origin": origin, "kind": "see-also", "position": i,
+                          "targets": [target] if target else [], "sourceLine": line,
+                          "headingLine": start, "label": label, "reviewedAt": review["reviewedAt"]})
+    if used != review["senses"].keys() or any((target, origin) not in pairs for origin, target in pairs):
+        raise ValueError("Unused sense or missing reciprocal Wiktionary See also link")
+    return links
+
+
+def reviewed_graph(registry, cache, root, *, include_usage=False, include_see_also=False):
     raw = (root / "references/wiktionary-relationships.json").read_bytes()
     if hashlib.sha256(raw).hexdigest() != REVIEW_SHA256:
         raise ValueError("Wiktionary relationship review SHA-256 mismatch")
@@ -146,6 +264,14 @@ def reviewed_graph(registry, cache, root, *, include_usage=False):
         header["modifications"] += (" Included complete selected usage notes. Manabi linked reviewed "
                                     "mentions to specific senses without assigning a relationship type.")
         for key, expected in usage["senses"].items():
+            if pins.setdefault(key, expected) != expected:
+                raise ValueError(f"Conflicting Wiktionary sense pins: {key}")
+    see_also = None
+    if include_see_also:
+        see_also = see_also_review(root, registry)
+        header["modifications"] += (" Rendered selected complete See also lists as plain text. "
+                                    "Manabi reviewed reciprocal links to specific senses.")
+        for key, expected in see_also["senses"].items():
             if pins.setdefault(key, expected) != expected:
                 raise ValueError(f"Conflicting Wiktionary sense pins: {key}")
     for key, expected in pins.items():
@@ -184,4 +310,6 @@ def reviewed_graph(registry, cache, root, *, include_usage=False):
         for origin, note, mentions in usage_mentions(refs, texts, usage):
             records[origin]["usageNote"] = note
             links.extend(mentions)
+    if see_also:
+        links.extend(see_also_links(refs, texts, see_also))
     return header, records, links

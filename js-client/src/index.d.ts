@@ -385,7 +385,7 @@ export default ManabiGrammarDbClient;
 
 export type GraphKind =
     | 'related' | 'gloss-mention' | 'archived-related' | 'comment-link' | 'note-link'
-    | 'synonym' | 'antonym' | 'usage-mention' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
+    | 'synonym' | 'antonym' | 'usage-mention' | 'see-also' | 'similar' | 'contrasting' | 'usage-link' | 'alternative-form';
 
 export interface CreditedSource {
     id: string;
@@ -444,6 +444,7 @@ export interface GraphPosition {
     notePosition?: number;
     commentPosition?: number;
     sourceLine?: number;
+    headingLine?: number;
     [key: string]: unknown;
 }
 
@@ -471,6 +472,7 @@ export interface CitationGroup {
     notePosition?: number;
     commentPosition?: number;
     sourceLine?: number;
+    headingLine?: number;
     positions: string[];
     targets: Record<string, string[]>;
 }

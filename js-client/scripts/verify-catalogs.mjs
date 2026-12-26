@@ -330,6 +330,31 @@ if (graph !== undefined) {
             counts.wiktionaryUsageMentions = total;
             expectedPositions += total;
         }
+        const seeAlso = Object.values(graph.positions).filter(p => p.kind === 'see-also');
+        if (seeAlso.length) {
+            const review = read(new URL('../../references/wiktionary-see-also.json', import.meta.url));
+            assert.ok(source.modifications.includes('See also'));
+            for (const [id, pin] of Object.entries(review.senses)) {
+                if (id in pins) assert.equal(pin, pins[id], id);
+                pins[id] = pin;
+            }
+            let total = 0;
+            for (const [id, { headingLine, terms }] of Object.entries(review.sections)) {
+                for (const [position, { line, label, target }] of terms.entries()) {
+                    const key = [id, 'see-also', position].join('/');
+                    if (target) assert.equal(entries.get(target)[0].pageTitle, label);
+                    assert.deepEqual(graph.positions[key], {
+                        sourceID: 'wiktionary', originReferenceID: id, kind: 'see-also', position,
+                        targetReferenceIDs: target ? [target] : [],
+                        headingLine, sourceLine: line, label, reviewedAt: review.reviewedAt,
+                    }, key);
+                    total++;
+                }
+            }
+            assert.equal(total, seeAlso.length);
+            counts.wiktionarySeeAlso = total;
+            expectedPositions += total;
+        }
         assert.deepEqual(ids.sort(), Object.keys(pins).sort());
         for (const [id, pin] of Object.entries(pins)) {
             const ref = graph.references[id];
@@ -393,7 +418,8 @@ if (graph !== undefined) {
             assert.ok(members.has(id) && members.size >= 2 && Object.keys(group.targets).length >= 2);
             for (const key of group.positions) {
                 const p = view.positions[key];
-                for (const field of ['originReferenceID', 'kind', 'notePosition', 'commentPosition', 'sourceLine']) {
+                for (const field of ['originReferenceID', 'kind', 'notePosition', 'commentPosition', 'sourceLine', 'headingLine']) {
+                    if (field === 'sourceLine' && group.kind === 'see-also') continue;
                     assert.equal(p[field], group[field], key);
                 }
                 assert.deepEqual(view.sources[p.sourceID], graph.sources[p.sourceID]);

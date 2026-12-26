@@ -588,6 +588,14 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
         except (ValueError, OSError) as error:
             errors.append(f"references/wiktionary-usage-links.json: {error}")
 
+    see_also = "wiktionary-see-also.json"
+    if root == ROOT or (root / "references" / see_also).exists():
+        try:
+            wiktionary_relationships.see_also_review(root, registry)
+            checked[see_also] = True
+        except (ValueError, OSError) as error:
+            errors.append(f"references/{see_also}: {error}")
+
     wikt = load_ledger("wiktionary-relationships.json")
     if isinstance(wikt, dict):
         if not ISO_DATE_RE.fullmatch(str(wikt.get("reviewedAt", ""))):

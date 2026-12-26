@@ -2,6 +2,7 @@ import { it, expect } from 'vitest';
 import { indexCitationGroups, indexReferenceGraph, lookupRelationshipGraph } from '../dist/index.js';
 
 import wikiUsage from '../../references/wiktionary-usage-links.json' with { type: 'json' };
+import wikiSeeAlso from '../../references/wiktionary-see-also.json' with { type: 'json' };
 import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
 
 function fixture() {
@@ -230,6 +231,46 @@ it('keeps the complete usage note, rejects a substituted sense and counts Unicod
     g.positions[key] = link;
     note.text = '乙';
     expect(lookup).toThrow(/usage mention/);
+});
+
+it('preserves reviewed See also lines and the labels of unresolved positions', () => {
+    const origin = 'wiktionary:ja-kai-question', target = 'wiktionary:ja-dai-question';
+    const section = wikiSeeAlso.sections[origin];
+    const [resolved, unbound] = section.terms;
+    const sourceID = 'wiktionary';
+    const source = { id: sourceID, licenseID: 'CC-BY-SA-4.0',
+        licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        attribution: 'contributors', modifications: 'See also', attributionURL: 'https://en.wiktionary.org/' };
+    function ref(pageTitle, ruleID) {
+        const base = 'https://en.wiktionary.org/w/index.php?title=' + encodeURIComponent(pageTitle);
+        return { sourceID, bindings: [{ ruleID, ruleVersion: 1 }], pageTitle, title: pageTitle,
+            pageID: 1, revision: 42, selector: { sectionPath: ['Japanese', 'Particle'], definitionPath: [1] },
+            sourceURL: base + '&oldid=42#Japanese', historyURL: base + '&action=history',
+            wikitextSHA256: 'a'.repeat(64) };
+    }
+    function link(term, position) {
+        return { sourceID, originReferenceID: origin, kind: 'see-also', position,
+            headingLine: section.headingLine, sourceLine: term.line, label: term.label,
+            targetReferenceIDs: term.target ? [term.target] : [], reviewedAt: wikiSeeAlso.reviewedAt };
+    }
+    const key = origin + '/see-also/0', unresolved = origin + '/see-also/1';
+    const graph = fixture();
+    graph.sources = { wiktionary: source };
+    graph.references = { [origin]: ref('かい', 'a'), [target]: ref('だい', 'b') };
+    graph.positions = { [key]: link(resolved, 0), [unresolved]: link(unbound, 1) };
+    Object.assign(graph.rules.a, { outgoing: [key, unresolved], incoming: [], referenceIDs: [origin] });
+    Object.assign(graph.rules.b, { outgoing: [], incoming: [key], referenceIDs: [target] });
+    const lookup = () => lookupRelationshipGraph(graph, 'a', 'see-also');
+    const view = lookup();
+    expect(view.outgoing.neighbors.b.positions).toEqual([key]);
+    expect(view.outgoing.withoutNeighbor).toEqual([unresolved]);
+    expect(view.positions[unresolved].label).toBe(unbound.label);
+    expect(indexReferenceGraph(graph)(target, 'see-also').incoming).toEqual([key]);
+    for (const change of [{ headingLine: section.headingLine + 1 }, { sourceLine: unbound.line + 1 },
+        { label: '違う' }]) {
+        graph.positions[unresolved] = { ...link(unbound, 1), ...change };
+        expect(lookup).toThrow(/See also declaration/);
+    }
 });
 
 it('requires attributed Wiktionary senses and retains unbound terms without guessing', () => {

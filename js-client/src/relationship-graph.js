@@ -1,10 +1,11 @@
 // Query a trusted, separately built relationship graph without opening SQLite.
 // Keep the result shape and ordering in sync with query_relationship_graph.py.
 import wikiUsage from '../../references/wiktionary-usage-links.json' with { type: 'json' };
+import wikiSeeAlso from '../../references/wiktionary-see-also.json' with { type: 'json' };
 import glossReview from '../../references/jgram-gloss-mentions.json' with { type: 'json' };
 
 const kinds = new Map([
-    ['synonym', 'wiktionary'], ['antonym', 'wiktionary'], ['usage-mention', 'wiktionary'],
+    ['synonym', 'wiktionary'], ['antonym', 'wiktionary'], ['usage-mention', 'wiktionary'], ['see-also', 'wiktionary'],
     ['related', 'takoboto'], ['gloss-mention', 'takoboto'],
     ['similar', 'ninjal'], ['contrasting', 'ninjal'], ['usage-link', 'ninjal'], ['alternative-form', 'ninjal'],
     ['archived-related', 'jgram-wayback'], ['note-link', 'jgram-wayback'], ['comment-link', 'jgram-wayback'],
@@ -102,6 +103,18 @@ function checkWikiMention(key, link, origin, targets) {
         typeof note.text !== 'string' || /[<>\x00-\x1f\x7f\ufffd]/.test(note.text) ||
         Array.from(note.text).slice(span.start, span.start + Array.from(link.label).length).join('') !== link.label) {
         throw new Error('Invalid Wiktionary usage mention: ' + key);
+    }
+}
+
+function checkWikiSeeAlso(key, link, targets) {
+    const section = wikiSeeAlso.sections[link.originReferenceID];
+    const term = section?.terms[link.position];
+    if (!term || link.headingLine !== section.headingLine ||
+        link.sourceLine !== term.line || term.label !== link.label ||
+        link.reviewedAt !== wikiSeeAlso.reviewedAt ||
+        targets.length !== (term.target ? 1 : 0) ||
+        (term.target && link.targetReferenceIDs[0] !== term.target)) {
+        throw new Error('Invalid Wiktionary See also declaration: ' + key);
     }
 }
 
@@ -208,6 +221,7 @@ function graphView(graph, kind) {
         if (link.sourceID === 'wiktionary') {
             checkWikiPosition(key, link, targets);
             if (link.kind === 'usage-mention') checkWikiMention(key, link, origin, targets);
+            if (link.kind === 'see-also') checkWikiSeeAlso(key, link, targets);
         }
         checkAnnotation(key, link, origin, targets);
         if (link.kind === 'comment-link') checkComment(key, link, origin, targets);
@@ -254,7 +268,7 @@ function lesson(graph, id) {
 export function indexCitationGroups(graph) {
     if (graph?.schemaVersion !== 1) throw new Error('Unsupported relationship graph version');
     const scopes = new Map([['note-link', 'notePosition'], ['comment-link', 'commentPosition'],
-        ['synonym', 'sourceLine'], ['antonym', 'sourceLine'], ['usage-mention', 'sourceLine']]);
+        ['synonym', 'sourceLine'], ['antonym', 'sourceLine'], ['usage-mention', 'sourceLine'], ['see-also', 'headingLine']]);
     const lists = new Map();
     for (const [key, link] of Object.entries(graph.positions)) {
         const { originReferenceID, kind } = link;

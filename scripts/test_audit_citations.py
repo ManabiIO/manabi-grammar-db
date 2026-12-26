@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from audit_citations import audit_citations, load_trusted_sources
+from audit_citations import _audit_claim_ledgers, audit_citations, load_trusted_sources
 from audit_guide_fragments import targets
 from content import ROOT
 
@@ -347,6 +349,47 @@ class AuditCitationsTests(unittest.TestCase):
         self.assertTrue(any("ninjal-comparisons.json: invalid target ID" in e for e in errors), errors)
         self.assertTrue(any("wiktionary-relationships.json: unknown sense ref" in e for e in errors), errors)
         self.assertTrue(any("wiktionary-relationships.json: invalid group record" in e for e in errors), errors)
+
+    def test_see_also_ledger_checks_pin_attribution_date_and_registry_endpoints_offline(self):
+        root = self._make_minimal_repo()
+        path = root / "references/wiktionary-see-also.json"
+        original = (ROOT / "references/wiktionary-see-also.json").read_bytes()
+        path.write_bytes(original)
+        registry = json.loads((ROOT / "references/registry.json").read_bytes())
+
+        def errors_for(reg=registry):
+            errors, checked = _audit_claim_ledgers(root, reg)
+            return [error for error in errors if path.name in error], checked
+
+        self.assertEqual(errors_for()[0], [])
+        self.assertIn(path.name, errors_for()[1]["verifiedLedgers"])
+        source = next(s for s in registry["sources"] if s["id"] == "wiktionary")
+        source["attribution"] = ""
+        self.assertIn("attribution", errors_for()[0][0])
+        registry = json.loads((ROOT / "references/registry.json").read_bytes())
+        changed = copy.deepcopy(registry)
+        sense = next(r for r in changed["references"] if r["id"] == "wiktionary:ja-kai-question")
+        sense["selector"]["definitionPath"] = [2]
+        self.assertIn("changed Wiktionary See also sense", errors_for(changed)[0][0])
+
+        for field, value, expected in [
+            ("reviewedAt", "2026-02-30", "reviewedAt date"),
+            ("sourceID", "jawiktionary", "source, license or attribution"),
+        ]:
+            review = json.loads(original)
+            review[field] = value
+            raw = json.dumps(review).encode()
+            path.write_bytes(raw)
+            self.assertIn("SHA-256", errors_for(registry)[0][0])
+            with patch("wiktionary_relationships.SEE_ALSO_SHA256", hashlib.sha256(raw).hexdigest()):
+                self.assertIn(expected, errors_for(registry)[0][0])
+
+        review = json.loads(original)
+        review["sections"]["wiktionary:ja-kai-question"]["terms"][0]["target"] = "wiktionary:unknown"
+        raw = json.dumps(review).encode()
+        path.write_bytes(raw)
+        with patch("wiktionary_relationships.SEE_ALSO_SHA256", hashlib.sha256(raw).hexdigest()):
+            self.assertIn("Wrong Wiktionary See also target", errors_for(registry)[0][0])
 
     def test_single_source_point_and_unpinned_bound_wiktionary_guide_are_rejected(self):
         root = self._make_minimal_repo()

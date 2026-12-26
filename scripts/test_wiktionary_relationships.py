@@ -4,7 +4,9 @@ import unittest
 
 from build_relationship_graph import build_graph
 from content import ROOT, load_registry
-from wiktionary_relationships import REVIEW_SHA256, extract, parse_terms, sense_digest, usage_mentions, usage_review
+from wiktionary_relationships import (
+    REVIEW_SHA256, SEE_ALSO_SHA256, extract, parse_terms, see_also_links, sense_digest, usage_mentions, usage_review,
+)
 
 
 class DictionaryRelationships(unittest.TestCase):
@@ -23,6 +25,42 @@ class DictionaryRelationships(unittest.TestCase):
         self.assertEqual(groups["wiktionary:ja-niyotte-agent"]["targets"], [None])
         self.assertEqual(groups["wiktionary:ja-keredomo-contrast"]["targets"], ["wiktionary:ja-ga-but"])
         self.assertEqual(groups["wiktionary:ja-ga-but"]["targets"], ["wiktionary:ja-keredomo-contrast"])
+
+    def test_see_also_review_preserves_order_and_rejects_unconfirmed_links(self):
+        with self.assertRaisesRegex(ValueError, "requires --wiktionary-cache"):
+            build_graph(None, include_wiktionary_see_also=True)
+        raw = (ROOT / "references/wiktionary-see-also.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), SEE_ALSO_SHA256)
+        review = json.loads(raw)
+        registry = load_registry(ROOT / "references/registry.json")
+        refs = {ref["id"]: ref for ref in registry["references"]}
+        for key, pin in review["senses"].items():
+            self.assertEqual(sense_digest(refs[key]), pin, key)
+
+        a, b = "wiktionary:ja-kai-question", "wiktionary:ja-dai-question"
+        template = "==Japanese==\n===Etymology 1===\n====Particle====\n# A\n"
+        texts = {
+            a: template + "=====See also=====\n* {{ja-r|だい}}\n* {{ja-r|わい}}\n",
+            b: template + "====See also====\n* {{ja-r|かい}}\n",
+        }
+        pair = {**review, "senses": {a: review["senses"][a], b: review["senses"][b]},
+                "sections": {a: {"headingLine": 5, "terms": [
+                    {"label": "だい", "line": 6, "target": b}, {"label": "わい", "line": 7, "target": None},
+                ]}, b: {"headingLine": 5, "terms": [{"label": "かい", "line": 6, "target": a}]}}}
+        self.assertEqual([link["targets"] for link in see_also_links(refs, texts, pair)], [[b], [], [a]])
+        with self.assertRaisesRegex(ValueError, "heading"):
+            see_also_links(refs, {**texts, a: texts[a].replace("See also", "Usage notes")}, pair)
+        shifted = {**pair, "sections": {**pair["sections"], a: {**pair["sections"][a], "headingLine": 6}}}
+        with self.assertRaisesRegex(ValueError, "heading"):
+            see_also_links(refs, {**texts, a: texts[a].replace("=====\n*", "=====\n\n*", 1)}, shifted)
+        with self.assertRaisesRegex(ValueError, "scope"):
+            see_also_links(refs, {**texts, b: template + "====Noun====\n====See also====\n* {{ja-r|かい}}\n"},
+                           {**pair, "sections": {**pair["sections"], b: {**pair["sections"][b], "headingLine": 6}}})
+        with self.assertRaisesRegex(ValueError, "Changed"):
+            see_also_links(refs, {**texts, a: texts[a].replace("わい", "ない")}, pair)
+        pair["sections"][b]["terms"][0]["target"] = None
+        with self.assertRaisesRegex(ValueError, "reciprocal"):
+            see_also_links(refs, texts, pair)
 
     def test_usage_requires_a_pinned_cache_and_reviewed_senses(self):
         with self.assertRaisesRegex(ValueError, "requires --wiktionary-cache"):

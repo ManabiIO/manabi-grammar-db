@@ -235,6 +235,12 @@ Each `sourceLine` counts from one in the cited revision. The zero-based `positio
 
 Manabi matched 22 positions to specific dictionary senses. The remaining 28 keep their published labels with empty target lists. A spelling alone cannot select a sense. For instance, the agent use of によって mentions に, but the bound に definitions cover other uses. The comparison from は to も also remains unbound. The reciprocal declaration on [も](https://en.wiktionary.org/w/index.php?title=も&oldid=92457513#Japanese) belongs to the broader topic marker heading, one level above the “also” sense. The graph adds no reverse links. This option combines with the JGram archive options below.
 
+#### English Wiktionary See also lists
+
+Use `--wiktionary-cache /path/to/wiki-cache --include-wiktionary-see-also` to add six complete [reviewed lists](references/wiktionary-see-also.json). The lists contain 13 positions. Six link the reciprocal pairs かい and だい, なら and たら, and さえ and すら. Seven preserve the original label without a confirmed destination. For example, to see both items listed for the interrogative かい, use `--reference wiktionary:ja-kai-question --kind see-also` in the graph query.
+
+Each position records the one-based `headingLine` and `sourceLine` in the pinned revision. Keep the section's order, source credits, revision and history links, license and modification notice. The section can cover several senses. Manabi selected the lesson bindings after reviewing both lists. A See also link does not establish synonymy.
+
 #### Mentions in English Wiktionary usage notes
 
 Add `--include-wiktionary-usage` alongside `--wiktionary-cache` to include 18 selected mentions in 17 complete usage notes. The [review file](references/wiktionary-usage-links.json) pins both senses and the location of each mention. The builder checks the revision, section, line, rendered text digest and exact target spelling. For example, the note for きり points to the limitation sense of だけ.
