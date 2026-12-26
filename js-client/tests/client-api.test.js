@@ -338,6 +338,17 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(client.getJLPTLevel(cause)).toMatchObject({ kind: 'archive', sourceJLPTLevel: 5 });
     });
 
+    it('preserves the cited sense for two ratings on the same publisher’s site', () => {
+        const key = 'grammar.ja.source.takoboto.413';
+        const levels = client.getJLPTLevels(key);
+        expect(levels.filter(x => x.source.id === 'www.edewakaru.com')
+            .map(x => [x.guideName, x.sourceJLPTLevel])).toEqual([
+            ['絵でわかる日本語「〜ところだ（た形＋ところだ）」', 4],
+            ['絵でわかる日本語「〜たところ〜た」', 3],
+        ]);
+        expect(client.getJLPTLevel(key)).toMatchObject({ kind: 'archive', sourceJLPTLevel: 2 });
+    });
+
     it('distinguishes archive ratings, reviewed guide ratings and unclassified lessons', () => {
         const id = 'grammar.ja.source.takoboto.1538';
         const archive = client.getJLPTLevel(id);
