@@ -404,6 +404,15 @@
       "targets": [
         "ninjal:74223848083b06e6.1"
       ]
+    },
+    "ninjal:0f57d94dd181a259.1/similar/1": {
+      "label": "～ならともかく",
+      "via": "reciprocalTitle",
+      "title": "〜ならともかくとして",
+      "reviewedAt": "2026-12-25",
+      "targets": [
+        "ninjal:df55c8913e3b7d3e.1"
+      ]
     }
   }
 }

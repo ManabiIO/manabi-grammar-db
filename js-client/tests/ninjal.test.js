@@ -171,6 +171,18 @@ it('checks the cited plain form and the category before following a polite count
     expect(() => resolve(origin, link)).toThrow(/NINJAL/);
 });
 
+it('preserves the individual review date for the shorter ならともかく comparison', () => {
+    const a = { ...sense('～ならいざしらず', '0f57d94dd181a259'), category: '関連｜保留・除外' };
+    const back = { label: '〜ならいざしらず', kind: 'similar', targetReferenceID: a.referenceID, resolution: 'unique-label' };
+    const b = { ...sense('〜ならともかくとして', 'df55c8913e3b7d3e'), category: a.category, relationships: [back] };
+    const link = { label: '～ならともかく', kind: 'similar', position: 1, targetReferenceID: b.referenceID,
+        candidateReferenceIDs: [b.referenceID], resolution: 'reviewed-form',
+        reviewedAt: '2026-12-25', reviewedVia: 'reciprocalTitle' };
+    const resolve = indexNinjalComparisons([a, b]);
+    expect(resolve(a, link).target).toBe(b);
+    expect(() => resolve(a, { ...link, reviewedAt: '2026-12-12' })).toThrow(/NINJAL/);
+});
+
 it('requires the figurative みたいだ sense and an independent reverse link to かのようだ', () => {
     const a = { ...sense('～かのようだ', 'e4813dd2db05904b'), category: 'たとえ｜比喩' };
     const back = { label: '〜かのようだ', kind: 'similar', targetReferenceID: a.referenceID, resolution: 'unique-label' };

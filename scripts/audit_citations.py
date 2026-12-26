@@ -551,6 +551,7 @@ def _audit_claim_ledgers(root: Path, registry: dict) -> tuple[list[str], dict]:
                     not isinstance(form, dict)
                     or not isinstance(form.get("label"), str)
                     or not form["label"].strip()
+                    or not ISO_DATE_RE.fullmatch(str(form.get("reviewedAt", comparisons.get("reviewedAt", ""))))
                     or not isinstance(form.get("targets"), list)
                     or not form["targets"]
                     or any(t is not None and not NINJAL_ID_RE.fullmatch(str(t)) for t in form["targets"])

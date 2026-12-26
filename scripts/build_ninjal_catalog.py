@@ -13,7 +13,7 @@ from build_source_catalog import write_catalog
 from content import ROOT, collect_rows, load_registry
 
 ARCHIVE = "21db3087c49c9e05eaf50f735d5c704b971df20d206b56a079dee1f50bf3a6a9"
-REVIEWS_SHA256 = "56c2f44ce4c85c2e8b1867335fd86a0c6970a11c4eac3cd9d24d70f9a1ddabb6"
+REVIEWS_SHA256 = "0e6110b785a31dc1d6e453e0c35de38856d9039d566e5487714023896f90586c"
 DOI = "https://doi.org/10.15084/0002000610"
 BASE = "https://repository.ninjal.ac.jp/record/2000610/files/"
 RELATIONS = {"SimilarExpressions": "similar", "ContrastingExpression": "contrasting"}
@@ -227,7 +227,8 @@ def apply_reviews(entries, reviews):
                     or not supported):
                 raise ValueError(f"Unsupported NINJAL form review: {key}")
             remaining.remove(key)
-            link.update(candidateReferenceIDs=candidates, reviewedAt=reviews["reviewedAt"], reviewedVia=review["via"])
+            link.update(candidateReferenceIDs=candidates, reviewedAt=review.get("reviewedAt", reviews["reviewedAt"]),
+                        reviewedVia=review["via"])
             if group:
                 link.update(resolution="reviewed-group", targetReferenceIDs=targets)
             else:

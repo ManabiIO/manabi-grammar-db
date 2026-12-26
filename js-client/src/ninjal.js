@@ -128,7 +128,7 @@ export function indexNinjalComparisons(entries) {
             const senses = ['reciprocalSenses', 'usageSenses'].includes(review?.via);
             if (!review || resolution !== (senses ? 'ambiguous' : 'unmatched') || link.label !== review.label ||
                 grouped !== (senses || review.via === 'group') || link.reviewedVia !== review.via ||
-                link.reviewedAt !== reviews.reviewedAt || review.targets.includes(entry.referenceID)) {
+                link.reviewedAt !== (review.reviewedAt ?? reviews.reviewedAt) || review.targets.includes(entry.referenceID)) {
                 throw new Error('Unsupported NINJAL form review for ' + key);
             }
             candidates = reviewedCandidates(entry, link, review);
