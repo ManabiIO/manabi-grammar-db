@@ -112,6 +112,13 @@
       "humanMade": true,
       "rationale": "Peer-reviewed human linguistics and Japanese usage Q&A with named authors and revision IDs."
     },
+    "jisho.org": {
+      "name": "Jisho",
+      "tier": "reference_lexicon",
+      "humanMade": true,
+      "allowedPathPrefixes": ["/word/"],
+      "rationale": "Direct Japanese dictionary entries with identifiers linking to the EDRDG JMdict editorial record. JLPT badges are Jisho classifications."
+    },
     "jlptsensei.com": {
       "name": "JLPT Sensei",
       "tier": "human_authored_guide",
