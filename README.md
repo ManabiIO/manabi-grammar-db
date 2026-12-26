@@ -90,6 +90,8 @@ The command above includes `--example-cache` to select two credited examples for
 
 After checking the bundle digest, call `lookupLessonExamples(bundle, row, registrySHA256)` to retrieve the lesson’s examples with provenance. The private SQLite import stores the two complete records in `lesson_source_examples`. Query `grammar_lesson_examples` for both sources, distinguished by `sourceKind` (`sentence-db` or `publisher`). `grammar_examples` and the Sentence DB selection lock continue to cover corpus records only. Without the supplemental build, retain the example links as fallbacks.
 
+Run `python scripts/audit_coverage.py --lesson-sources /path/to/lesson-sources.json --missing examples` to check combined coverage. The audit verifies each supplemental digest, binding and example guide before including the two placements. Omit `--lesson-sources` to measure Sentence DB coverage alone.
+
 ### JGram via Takoboto
 
 Install the tool versions in `mise.toml` and the Python dependencies from `requirements.txt`. Use the [v0.6.0 archive](https://github.com/aehlke/takoboto-grammar-db/releases/download/v0.6.0/grammar.sqlite) with the SHA-256 pinned in `references/registry.json`. Choose a new output path outside the checkout.

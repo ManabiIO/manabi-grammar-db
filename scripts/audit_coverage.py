@@ -1,12 +1,14 @@
 """Summarize source-backed coverage and list specific gaps by stable rule ID."""
 import argparse
 from collections import Counter, defaultdict
+import hashlib
 import json
 from pathlib import Path
 import re
 import unicodedata
 from urllib.parse import unquote, urldefrag, urlsplit
 
+import source_examples
 from content import LANG_DIR_RE, ROOT, effective_jmdict_mappings, load_registry, load_yaml, public_catalog
 
 
@@ -212,6 +214,24 @@ def quality_audit(rows, relationships=(), *, root=ROOT, registry=None):
     }
 
 
+def with_source_examples(rows, bundle, registry_sha256):
+    """Project only the verified supplemental records for a combined coverage report."""
+    if (not isinstance(bundle, dict) or bundle.get("schemaVersion") != 1
+            or bundle.get("registrySHA256") != registry_sha256):
+        raise ValueError("Lesson sources require the matching reference registry")
+    extra = bundle.get("sourceExamples")
+    source_examples.validate(rows, extra)
+    result = []
+    for lang, head, variant, row in rows:
+        key = row["ruleID"]
+        if key in extra:
+            if [bundle.get("lessons", {}).get(key)] != row.get("referenceBindings"):
+                raise ValueError(f"Stale lesson source binding for {key}")
+            row = {**row, "exampleSentences": [extra[key]["example"]]}
+        result.append((lang, head, variant, row))
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--missing", choices=["references", "guides", "examples", "humanTranslations", "humanOriginals",
@@ -219,9 +239,21 @@ def main():
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
+    parser.add_argument("--lesson-sources", type=Path,
+                        help="include the two credited examples from a lesson bundle built with --example-cache")
     args = parser.parse_args()
     rows, relationships = public_catalog(allow_missing_guides=True)
+    if args.lesson_sources:
+        try:
+            registry_digest = hashlib.sha256((ROOT / "references/registry.json").read_bytes()).hexdigest()
+            rows = with_source_examples(rows, json.loads(args.lesson_sources.read_bytes()), registry_digest)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     summary, points = coverage(rows, relationships)
+    if args.lesson_sources:
+        summary["publisherExamplePlacements"] = sum(
+            "sentenceDB" not in item["provenance"] for *_, row in rows for item in row.get("exampleSentences", ())
+        )
     report = {"summary": summary}
     if args.missing:
         report["missing"] = [point for point in points if not point[args.missing]]

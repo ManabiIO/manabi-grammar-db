@@ -5,6 +5,7 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
+from audit_coverage import with_source_examples
 from build_companion_db import populate_companion_tables
 import source_examples as source
 
@@ -48,6 +49,22 @@ class SupplementalExamplesTests(unittest.TestCase):
             source.validate(self.rows, self.items)
         with patch.dict(row["info"]["en"], Guides=[]), self.assertRaises(ValueError):
             source.validate(self.rows, self.items)
+
+    def test_combined_audit_preserves_base_rows_and_requires_matching_references(self):
+        lessons = {}
+        for *_, row in self.rows:
+            key = row["ruleID"]
+            lessons[key] = {"ruleVersion": row["ruleVersion"], "references": [key]}
+            row["referenceBindings"] = [lessons[key]]
+        bundle = {"schemaVersion": 1, "registrySHA256": "a" * 64, "lessons": lessons, "sourceExamples": self.items}
+        result = with_source_examples(self.rows, bundle, "a" * 64)
+        for *_, row in result:
+            self.assertEqual(row["exampleSentences"], [self.items[row["ruleID"]]["example"]])
+        self.assertTrue(all("exampleSentences" not in row for *_, row in self.rows))
+        with self.assertRaisesRegex(ValueError, "registry"):
+            with_source_examples(self.rows, bundle, "b" * 64)
+        with patch.dict(lessons, {source.GENJI: {}}), self.assertRaisesRegex(ValueError, "Stale"):
+            with_source_examples(self.rows, bundle, "a" * 64)
 
     def test_import_preserves_the_complete_records_and_ai_label(self):
         bundle = {"schemaVersion": 1, "sourceExamples": self.items}

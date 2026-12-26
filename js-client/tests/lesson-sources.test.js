@@ -84,6 +84,17 @@ describe('portable publisher examples', () => {
                 provenance: { provider, license, attribution: 'Contributor', modifications: 'Verbatim excerpt',
                     original: { language: 'ja', publishedText: sentence, publishedTextSHA256: sha,
                         sentenceID: id === genji ? 'wikisource:152341:233-255' : '6159', url: sourceUrl } } };
+            if (id === genji) {
+                const revisionURL = genjiUrl.split('#')[0];
+                example.provenance.transcription = { revisionID: 152341, revisionURL,
+                    historyURL: revisionURL.replace('oldid=152341', 'action=history') };
+                example.provenance.scan = { leaf: 81, printedPage: 78, recordURL: 'https://example.org/scan' };
+            } else {
+                Object.assign(example.provenance, { credits: 'julz', attributionURL: 'https://example.org/credits',
+                    archive: { entryID: 1598, exampleID: 6159 },
+                    translation: { language: 'en', sentenceID: '6159', url: sourceUrl,
+                        publishedText: english, publishedTextSHA256: sha } });
+            }
             copy.sourceExamples[id] = { ruleVersion, example };
             return { ...row, data: { ...row.data, ruleID: id, ruleVersion, referenceBindings: [localBinding],
                 info: { en: { Guides: [{ url: sourceUrl, exampleLink: true }] } } } };
@@ -120,6 +131,10 @@ describe('portable publisher examples', () => {
             ({ copy }) => { copy.sourceExamples[genji].example.provenance.license.id = 'CC0'; },
             ({ copy }) => { copy.sourceExamples[genji].example.provenance.original.publishedText += '。'; },
             ({ copy }) => { copy.sourceExamples[genji].example.provenance.attribution = ''; },
+            ({ copy }) => { delete copy.sourceExamples[genji].example.provenance.scan; },
+            ({ copy }) => { delete copy.sourceExamples[genji].example.provenance.transcription; },
+            ({ copy }) => { delete copy.sourceExamples[jgram].example.provenance.credits; },
+            ({ copy }) => { copy.sourceExamples[jgram].example.translations.en += '!'; },
             ({ copy }) => { copy.sourceExamples[jgram].example.provenance.provider = 'Unknown'; },
             ({ rare }) => { rare.data.exampleSentences = [{ sentence: '既存の文' }]; },
             ({ rare }) => { rare.data.info.en.Guides[0].exampleLink = false; },

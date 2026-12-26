@@ -111,14 +111,21 @@ function validPublisherExample(example, expected) {
         return false;
     }
     if (expected.translationOrigin === 'ai') {
-        const url = URL.canParse(example.sourceUrl) && new URL(example.sourceUrl);
+        const page = 'https://ja.wikisource.org/w/index.php?title=Page%3AKokubun+taikan+01.pdf%2F81&';
         return english.startsWith(aiPrefix) && nonempty(english.slice(aiPrefix.length)) &&
-            url?.origin === 'https://ja.wikisource.org' && !url.username && !url.password &&
-            url.pathname === '/w/index.php' && url.searchParams.get('oldid') === '152341' &&
-            url.searchParams.get('title') === 'Page:Kokubun taikan 01.pdf/81' &&
-            url.hash.startsWith('#:~:text=');
+            provenance.transcription?.revisionID === 152341 &&
+            provenance.transcription.historyURL === page + 'action=history' &&
+            provenance.transcription.revisionURL === page + 'oldid=152341' &&
+            provenance.scan?.leaf === 81 && provenance.scan.printedPage === 78 &&
+            nonempty(provenance.scan.recordURL) && !provenance.translation &&
+            example.sourceUrl.startsWith(provenance.transcription.revisionURL + '#:~:text=');
     }
-    return !english.trimStart().startsWith(aiPrefix) &&
+    const translation = provenance.translation;
+    return !english.trimStart().startsWith(aiPrefix) && provenance.credits === 'julz' &&
+        nonempty(provenance.attributionURL) && provenance.archive?.entryID === 1598 &&
+        provenance.archive.exampleID === 6159 && translation?.language === 'en' &&
+        translation.sentenceID === expected.sentenceID && translation.url === example.sourceUrl &&
+        translation.publishedText === english && /^[0-9a-f]{64}$/.test(translation.publishedTextSHA256) &&
         example.sourceUrl === 'https://takoboto.jp/bunpo/1598/#editable_Phrase_6159';
 }
 
