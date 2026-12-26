@@ -17,6 +17,7 @@ Thanks for helping improve **Manabi Grammar DB**!
 - Keep [supplemental examples](README.md#supplemental-examples) separate from `exampleSentences`. Select only from credited source records at build time. Review the exact wording, sense, reuse rights and translation, then pin the complete example digest, rule version and corresponding Example guide. Update the source selector and client checks together.
 - Use strict camelCase YAML. Duplicate keys, aliases, merges, non-string map keys and unknown fields fail. Only true/false resolve as implicit booleans.
 - Keep matcher details in the private implementation repository. Do not infer relationships or JLPT levels. Supply verifiable source evidence for changes to the graph or source catalog.
+- For [JLPT classifications](README.md#cited-jlpt-levels), check the exact sense and the publisher’s explicit level. Record the URL, current rule version, review date and normalized title digest. Retain differing ratings with the most directly applicable citation first. Keep guide prose out of the review file. A URL, a related construction or an answer distractor is insufficient. For official workbook evidence, verify the correct answer against its key and pin both documents. Never copy the question or its answer text.
 
 ## Checks
 - Run `mise run lint` locally before sending PRs. Run `mise run build-db` for full local content, schema, database and client checks. Pushes and pull requests do not run hosted qualification.

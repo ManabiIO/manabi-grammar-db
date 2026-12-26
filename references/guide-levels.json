@@ -102,6 +102,32 @@
         }
       ]
     },
+    "grammar.ja.rerurareru.suffix": {
+      "ruleVersion": 9,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n4-sareru/",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "06931cdc3097528c57ff98b0f5111329e7d3d1c8a660e94adc818bf84c8dfbb8"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n4-dekiru/",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "0aaa5c970e4e0ce5874daa06edd7b2a2db7eea9cbc60f3e69f22c29373a0f5e8"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n3-sareru-2/",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "683bfae6e8a2448cb383df702b55b29df32da301be931fde1417a345f29a328d"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n3-sareru/",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "03d72b27a8de97e1ecf8a7e9480131cbfdb569731247d67695a8a37ef900eae0"
+        }
+      ]
+    },
     "grammar.ja.saserareru.causative-passive": {
       "ruleVersion": 1,
       "citations": [
@@ -522,6 +548,28 @@
           "sourceURL": "https://nihongokyoshi-net.com/2020/02/04/jlptn3-grammar-tonokotoda/",
           "sourceJLPTLevel": 3,
           "titleSHA256": "b9eaab0fa6dd1c905e7d9ccdb0cae4ad2c4cf28d519ae4f4c97b7aafcde0c696"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1781": {
+      "ruleVersion": 3,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-deare/",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "beee2b5d698fd89a3f63f4d68fa58aa1eb9d34aae4b04a1d71df5cb4a854df4d"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1787": {
+      "ruleVersion": 4,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n2-yokumomonoda/",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "8526def30e47639cb1a2dfe699f891c930fe330ebc4b1a0ac4191ecb56f66039"
         }
       ]
     },

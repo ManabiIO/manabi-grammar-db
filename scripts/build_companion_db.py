@@ -764,12 +764,12 @@ def populate_companion_tables(
         sourceID TEXT NOT NULL REFERENCES jlpt_sources(sourceID),
         sourceJLPTLevel INTEGER NOT NULL CHECK (sourceJLPTLevel BETWEEN 1 AND 5),
         sourceURL TEXT NOT NULL,
-        credits TEXT, reviewedAt TEXT, titleSHA256 TEXT, jmdictId INTEGER,
+        credits TEXT, reviewedAt TEXT, titleSHA256 TEXT, jmdictId INTEGER, guideName TEXT,
         PRIMARY KEY (ruleID, citationIndex)
     ) STRICT, WITHOUT ROWID""")
     conn.execute("""CREATE VIEW grammar_jlpt_levels AS
         SELECT c.ruleID, d.ruleVersion, c.citationIndex, c.referenceID, c.sourceID,
-               c.sourceJLPTLevel, c.sourceURL, c.credits, c.reviewedAt, c.titleSHA256, c.jmdictId,
+               c.sourceJLPTLevel, c.sourceURL, c.credits, c.reviewedAt, c.titleSHA256, c.jmdictId, c.guideName,
                s.data AS sourceData
         FROM jlpt_citations c JOIN display_metadata d USING (ruleID)
              JOIN jlpt_sources s USING (sourceID)""")
@@ -937,9 +937,9 @@ def populate_companion_tables(
     conn.executemany("INSERT INTO jlpt_sources VALUES (?, ?)", [
         (key, json.dumps(header, ensure_ascii=False, separators=(",", ":"))) for key, header in headers.items()
     ])
-    conn.executemany("INSERT INTO jlpt_citations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [
+    conn.executemany("INSERT INTO jlpt_citations VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [
         (rule, index, item["referenceID"], item["source"]["id"], item["sourceJLPTLevel"],
-         item["sourceURL"], item["credits"], item["reviewedAt"], item["titleSHA256"], item.get("jmdictId"))
+         item["sourceURL"], item["credits"], item["reviewedAt"], item["titleSHA256"], item.get("jmdictId"), item.get("guideName"))
         for rule, records in evidence.items() for index, item in enumerate(records)
     ])
     appearances = list(jlpt_levels.workbook_appearances(rows))

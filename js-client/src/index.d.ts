@@ -187,6 +187,7 @@ export type GrammarJLPTLevel = {
     };
 } | {
     kind: 'guide';
+    guideName: string;
     reviewedAt: string;
     titleSHA256: string;
     jmdictId?: number;

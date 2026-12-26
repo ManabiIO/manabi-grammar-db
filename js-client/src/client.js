@@ -59,7 +59,7 @@ const SELECT_JLPT_WORKBOOKS = `
 
 const SELECT_JLPT_LEVEL = `
     SELECT ruleID, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
-           reviewedAt, titleSHA256, jmdictId
+           reviewedAt, titleSHA256, jmdictId, guideName
     FROM grammar_jlpt_levels
     WHERE ruleID = ? ORDER BY citationIndex
 `;
@@ -439,11 +439,11 @@ export class ManabiGrammarDbClient {
             const levels = [];
             while (stmt.step()) {
                 const [id, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
-                    reviewedAt, titleSHA256, jmdictId] = stmt.get([]);
+                    reviewedAt, titleSHA256, jmdictId, guideName] = stmt.get([]);
                 const source = JSON.parse(sourceData);
                 const common = { ruleID: id, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, source };
                 levels.push(source.id === 'takoboto' ? { ...common, kind: 'archive', credits }
-                    : { ...common, kind: 'guide', reviewedAt, titleSHA256, ...(jmdictId ? { jmdictId } : {}) });
+                    : { ...common, kind: 'guide', guideName, reviewedAt, titleSHA256, ...(jmdictId ? { jmdictId } : {}) });
             }
             return levels;
         } finally { stmt.reset(true); }

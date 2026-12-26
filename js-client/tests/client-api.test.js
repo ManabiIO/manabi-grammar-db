@@ -307,6 +307,10 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         ]);
         expect(levels.every(x => client.getGuides(key).some(g => g.url === x.sourceURL))).toBe(true);
         expect(client.getJLPTLevel(key)).toEqual(levels[0]);
+        const suffix = client.getJLPTLevels('grammar.ja.rerurareru.suffix');
+        expect(suffix.map(x => x.sourceJLPTLevel)).toEqual([4, 4, 3, 3]);
+        expect(suffix[0].guideName).toContain('受身');
+        expect(suffix[2].guideName).toContain('自発');
         expect(client.getJLPTLevel('grammar.ja.source.takoboto.1677')).toBeNull();
         expect(client.getJLPTLevels("grammar.ja.sample' OR 1=1 --")).toEqual([]);
         expect(() => client.getJLPTLevel(42)).toThrow(TypeError);

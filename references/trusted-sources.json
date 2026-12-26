@@ -131,6 +131,13 @@
       "humanMade": true,
       "rationale": "Authoritative published Japanese dictionaries including デジタル大辞泉 and 精選版 日本国語大辞典."
     },
+    "mainichi-nonbiri.com": {
+      "name": "毎日のんびり日本語教師",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "allowedPathPrefixes": ["/grammar/"],
+      "rationale": "Japanese grammar articles by a Japanese language teacher. The author documents teaching experience and Japanese linguistics training at https://mainichi-nonbiri.com/profile/."
+    },
     "maggiesensei.com": {
       "name": "Maggie Sensei",
       "tier": "human_authored_guide",

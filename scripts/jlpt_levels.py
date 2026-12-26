@@ -14,12 +14,13 @@ from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "4abe530f1e25ae94aef1c37de4cb75129f9819d3ca64e1065bed7310c86bfb20"
+GUIDES_SHA256 = "ef1ecc8df6671842167c05cc9c7471c564bd113eb6c3d52f02551364d9bea1d0"
 WORKBOOKS_SHA256 = "f0423fdb9511ac34709af3ccd0ab394e8ca853bca525e76b91f98a401439a852"
 PUBLISHERS = {
     "bunpro.jp": "Bunpro",
     "jisho.org": "Jisho",
     "jlptsensei.com": "JLPT Sensei",
+    "mainichi-nonbiri.com": "毎日のんびり日本語教師",
     "nihongokyoshi-net.com": "日本語NET",
     "www.edewakaru.com": "絵でわかる日本語",
 }
@@ -69,12 +70,13 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
             pending.remove(rid)
             if review["ruleVersion"] != version or not review["citations"]:
                 raise ValueError(f"Stale JLPT guide review for {rid}")
-            guides = {g["url"] for section in row.get("info", {}).values() for g in section.get("Guides", [])}
+            guides = {g["url"]: g.get("name") for section in row.get("info", {}).values()
+                      for g in section.get("Guides", [])}
             for citation in review["citations"]:
                 url = citation["sourceURL"]
                 parsed = urlsplit(url)
                 host = parsed.hostname
-                if (url not in guides or parsed.scheme != "https" or parsed.netloc not in PUBLISHERS
+                if (not guides.get(url) or parsed.scheme != "https" or parsed.netloc not in PUBLISHERS
                         or not re.fullmatch("[a-f0-9]{64}", citation["titleSHA256"])
                         or type(citation["sourceJLPTLevel"]) is not int
                         or not 1 <= citation["sourceJLPTLevel"] <= 5):
@@ -82,8 +84,8 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
                 if host == "jisho.org" and (not parsed.path.startswith("/word/")
                         or not citation.get("jmdictId") or citation["jmdictId"] != row.get("jmdictId")):
                     raise ValueError(f"JLPT word citation disagrees with JMdict mapping for {rid}")
-                guides.remove(url)
-                records.append(dict(citation, referenceID="guide:" + sha256(url.encode()).hexdigest(),
+                guide_name = guides.pop(url)
+                records.append(dict(citation, guideName=guide_name, referenceID="guide:" + sha256(url.encode()).hexdigest(),
                                     source={"id": host, "name": PUBLISHERS[host]}, credits=None,
                                     reviewedAt=review.get("reviewedAt", reviews["reviewedAt"])))
         if records:

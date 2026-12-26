@@ -586,8 +586,9 @@ try {
             for (const item of review.citations) {
                 const id = new URL(item.sourceURL).hostname;
                 const rating = client.getJLPTLevels(ruleID)[expectedRatings.length];
-                assert.ok(rating.source.name && client.getGuides(ruleID).some(g => g.url === item.sourceURL), ruleID);
-                expectedRatings.push({ ...item, kind: 'guide', ruleID, ruleVersion,
+                const guide = client.getGuides(ruleID).find(g => g.url === item.sourceURL);
+                assert.ok(rating.source.name && guide?.name, ruleID);
+                expectedRatings.push({ ...item, kind: 'guide', ruleID, ruleVersion, guideName: guide.name,
                     referenceID: 'guide:' + createHash('sha256').update(item.sourceURL).digest('hex'),
                     source: { id, name: rating.source.name }, reviewedAt: review.reviewedAt ?? levelReviews.reviewedAt });
             }

@@ -18,7 +18,7 @@ class LevelTests(unittest.TestCase):
         archive = "grammar.ja.source.takoboto.1538"
         guide = "grammar.ja.nakerebanaranai.obligation"
         ledger = json.loads((ROOT / "references/guide-levels.json").read_bytes())["lessons"][guide]
-        links = [{"url": x["sourceURL"]} for x in ledger["citations"]]
+        links = [{"url": x["sourceURL"], "name": "Guide"} for x in ledger["citations"]]
         registry = json.loads((ROOT / "references/registry.json").read_bytes())
         binding = next(b for b in registry["bindings"] if b["ruleID"] == archive)
         rows = [
