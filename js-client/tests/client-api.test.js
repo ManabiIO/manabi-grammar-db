@@ -352,6 +352,15 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(() => client.getJLPTLevel(42)).toThrow(TypeError);
     });
 
+    it('keeps the archive rating first when a linked guide disagrees', () => {
+        const key = 'grammar.ja.source.takoboto.1790';
+        const ratings = client.getJLPTLevels(key);
+        expect(ratings.map(x => [x.kind, x.source.id, x.sourceJLPTLevel])).toEqual([
+            ['archive', 'takoboto', 1], ['guide', 'www.edewakaru.com', 1], ['guide', 'mainichi-nonbiri.com', 2],
+        ]);
+        expect(client.getJLPTLevel(key)).toEqual(ratings[0]);
+    });
+
     it('retains each publisher’s rating, entry ID and request form', () => {
         const now = 'grammar.ja.source.takoboto.1585';
         const ratings = client.getJLPTLevels(now);

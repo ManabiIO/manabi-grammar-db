@@ -16,7 +16,7 @@ from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "86b1c1f53ef2b7638c3ca44ed218ccb0a4adc959fa5e75845956db910565c5dc"
+GUIDES_SHA256 = "4568118ddf9b2112101fcf4599ac86e9feae3b5dd94988d3f7d782ab2c817437"
 WORKBOOKS_SHA256 = "4452d2c65758072134d6ad9e0ccf4d54acba419c2ffecf5eff3b1678191b2d38"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
@@ -302,6 +302,7 @@ def verify_title(raw, citation):
     matches = re.findall(r"(?<![a-zA-Z0-9])N([1-5])(?![0-9])", title)
     source_url = citation.get("sourceURL", "")
     parsed = urlsplit(source_url)
+    page.verify_grammar_entry(source_url)
     if "jmdictId" in citation:
         labels = word_levels(raw, source_url, citation["jmdictId"])
         if parsed.hostname == "bunpro.jp" and labels != matches:

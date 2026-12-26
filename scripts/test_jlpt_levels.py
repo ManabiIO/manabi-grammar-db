@@ -15,15 +15,17 @@ import jlpt_levels
 
 class LevelTests(unittest.TestCase):
     def test_public_levels_and_filter_use_only_bound_sources(self):
-        archive = "grammar.ja.source.takoboto.1538"
+        archive = "grammar.ja.source.takoboto.1790"
         guide = "grammar.ja.nakerebanaranai.obligation"
-        ledger = json.loads((ROOT / "references/guide-levels.json").read_bytes())["lessons"][guide]
+        reviews = json.loads((ROOT / "references/guide-levels.json").read_bytes())["lessons"]
+        ledger = reviews[guide]
         links = [{"url": x["sourceURL"], "name": "Guide"} for x in ledger["citations"]]
+        archive_links = [{"url": x["sourceURL"], "name": "Guide"} for x in reviews[archive]["citations"]]
         registry = json.loads((ROOT / "references/registry.json").read_bytes())
         binding = next(b for b in registry["bindings"] if b["ruleID"] == archive)
         rows = [
-            ("ja", "〜たい", 1, dict(ruleID=archive, ruleVersion=binding["ruleVersion"],
-                               referenceBindings=[binding])),
+            ("ja", "矢先に", 1, dict(ruleID=archive, ruleVersion=binding["ruleVersion"],
+                               info={"en": {"Guides": archive_links}}, referenceBindings=[binding])),
             ("ja", "なければならない", 1, dict(ruleID=guide, ruleVersion=ledger["ruleVersion"],
                                      info={"en": {"Guides": links}})),
             ("ja", "乙", 1, dict(ruleID="other", ruleVersion=1,
@@ -38,13 +40,14 @@ class LevelTests(unittest.TestCase):
                                           editorial={"entries": {"other": {"ruleVersion": 1, "jlptLevel": 1}}})
                 evidence = db.execute("SELECT sourceID, sourceJLPTLevel, credits FROM grammar_jlpt_levels "
                                       "ORDER BY ruleID DESC, citationIndex").fetchall()
-                self.assertEqual(evidence, [("takoboto", 5, "Parul"), ("nihongokyoshi-net.com", 5, None),
+                self.assertEqual(evidence, [("takoboto", 1, "danielredgate"), ("www.edewakaru.com", 1, None),
+                                            ("mainichi-nonbiri.com", 2, None), ("nihongokyoshi-net.com", 5, None),
                                             ("bunpro.jp", 4, None)])
                 self.assertEqual(dict(db.execute("SELECT ruleID, sourceJLPTLevel FROM display_metadata")),
-                                 {archive: 5, guide: 5, "other": None})
+                                 {archive: 1, guide: 5, "other": None})
                 blob = db.execute("SELECT data FROM companion_blobs WHERE key = 'searchIndex'").fetchone()[0]
                 self.assertEqual(blob[:8], b"MBGFTS01")
-                self.assertEqual(list(zlib.decompress(blob[24:], -15)[20:23]), [5, 5, 0])
+                self.assertEqual(list(zlib.decompress(blob[24:], -15)[20:23]), [1, 5, 0])
         with self.assertRaisesRegex(ValueError, "Unbound"):
             jlpt_levels.load_evidence(rows, complete=True)
         rows[0][3]["ruleVersion"] += 1
@@ -174,6 +177,21 @@ class LevelTests(unittest.TestCase):
         for bad in (page + page, page.replace(b"123", b"234"), page.replace(b"N3", b"N4")):
             with self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)
+
+    def test_same_title_and_level_cannot_substitute_another_bunpro_sense(self):
+        title = "から (JLPT N5) | Bunpro"
+        url = "https://bunpro.jp/grammar_points/%E3%81%8B%E3%82%89-because"
+        citation = dict(sourceURL=url + "#meaning", sourceJLPTLevel=5,
+                        titleSHA256=sha256(title.encode()).hexdigest())
+        link = '<link href="https://bunpro.jp/grammar_points/から-because" rel="canonical">'
+
+        def doc(tags):
+            return f"<head><title>{title}</title>{tags}</head><p>text</p>".encode()
+
+        jlpt_levels.verify_title(doc(link), citation)
+        for tags in ("", link + link, link.replace("-because", ""), f"<template>{link}</template>"):
+            with self.assertRaisesRegex(ValueError, "Bunpro grammar entry"):
+                jlpt_levels.verify_title(doc(tags), citation)
 
     def test_bunpro_word_requires_the_reviewed_entry_and_matching_title_and_level(self):
         title = "旨 (JLPT N1) | Bunpro"
