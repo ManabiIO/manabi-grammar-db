@@ -32,6 +32,64 @@ exampleSentences:
     sentenceDB:
       snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
       line: 239
+- sentence: 木村さんに本を貸してもらいました。
+  translations:
+    en: Mr Kimura lent the book to me.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2092'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L241
+      publishedText: 木村さんに 本を 貸して もらいました。
+      publishedTextSHA256: 41f0016aa289e2598cf0981e7be61410333db8ac614f1cedbf72a44648e67a59
+    translation:
+      language: en
+      sentenceID: '2092'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L241
+      publishedText: Mr Kimura lent the book to me.
+      publishedTextSHA256: 9e2b0dcb9520d71c56b480c503becf1129f035e950858034feae4fb19c9c20a5
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 241
+- sentence: 母に料理を教えてもらいました。
+  translations:
+    en: My mother taught me how to cook.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '2104'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L246
+      publishedText: 母に 料理を 教えて もらいました。
+      publishedTextSHA256: 46212c47d0c386ad68cb4395d995a9474b3de6036c3d42f53e556c9ae0173852
+    translation:
+      language: en
+      sentenceID: '2104'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L246
+      publishedText: My mother taught me how to cook.
+      publishedTextSHA256: f2167f86372acbece634fc32a719b728670cd80d05bead235e8abcd609d872c9
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 246
 - sentence: 奨学金をもらいました。
   translations:
     en: I received a scholarship.
