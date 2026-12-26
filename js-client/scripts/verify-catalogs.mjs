@@ -538,6 +538,8 @@ if (exampleReview) {
     counts.lessonsWithExamples = 0;
     counts.publisherExamples = 0;
 }
+const workbooks = read(new URL('../../references/jlpt-workbooks.json', import.meta.url));
+counts.workbookAppearances = 0;
 const levelReviews = read(new URL('../../references/guide-levels.json', import.meta.url));
 const archiveRatings = new Map(jgram.entries.map(entry => [entry.ruleID, entry]));
 counts.levelCitations = 0;
@@ -567,6 +569,10 @@ try {
                 contentLocale, guideIndex, name: guide.name, url: guide.url,
                 recommended: Boolean(guide.recommended), exampleLink: Boolean(guide.exampleLink),
             }))), 'Guide rows disagree for ' + ruleID);
+        const appearances = client.getJLPTWorkbookAppearances(ruleID);
+        assert.deepEqual(appearances, workbooks.appearances.filter(item => item.ruleID === ruleID)
+            .map(item => ({ ...item, reviewedAt: workbooks.reviewedAt })), ruleID);
+        counts.workbookAppearances += appearances.length;
         const expectedRatings = [];
         const archiveRating = archiveRatings.get(ruleID);
         if (archiveRating?.sourceJLPTLevel != null) {

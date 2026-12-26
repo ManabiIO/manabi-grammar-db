@@ -687,7 +687,9 @@ def audit_citations(
     if root == ROOT or (root / "references/jgram-levels.json").exists():
         try:
             levels = jlpt_levels.load_evidence(rows, registry=registry, root=root, complete=True)
-            ledger_summary["verifiedLedgers"].extend(["jgram-levels.json", "guide-levels.json"])
+            ledger_summary["workbookAppearances"] = len(list(jlpt_levels.workbook_appearances(
+                rows, root=root, complete=True)))
+            ledger_summary["verifiedLedgers"].extend(["jgram-levels.json", "guide-levels.json", "jlpt-workbooks.json"])
             ledger_summary["classifiedLessons"] = len(levels)
             ledger_summary["levelCitations"] = sum(map(len, levels.values()))
         except (ValueError, OSError) as error:

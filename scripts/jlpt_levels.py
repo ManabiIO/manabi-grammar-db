@@ -15,6 +15,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "4abe530f1e25ae94aef1c37de4cb75129f9819d3ca64e1065bed7310c86bfb20"
+WORKBOOKS_SHA256 = "f0423fdb9511ac34709af3ccd0ab394e8ca853bca525e76b91f98a401439a852"
 PUBLISHERS = {
     "bunpro.jp": "Bunpro",
     "jisho.org": "Jisho",
@@ -92,6 +93,44 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
     return result
 
 
+def workbook_appearances(rows, *, root=ROOT, complete=False):
+    """Keep answer evidence out of publisher ratings, even for a one-level appearance."""
+    ledger = _pinned(root / "references/jlpt-workbooks.json", WORKBOOKS_SHA256)
+    versions = {row["ruleID"]: row.get("ruleVersion", 1) for *_, row in rows}
+    seen = set()
+    for item in ledger["appearances"]:
+        rid = item["ruleID"]
+        if not complete and rid not in versions:
+            continue
+        edition, level = item["edition"], item["level"]
+        key = (rid, edition, level, item["mondai"], item["questionID"])
+        if (key in seen or versions.get(rid) != item["ruleVersion"] or item["section"] != "grammar"
+                or not re.fullmatch("N[1-5]", level) or item["correctOption"] not in range(1, 5)):
+            raise ValueError(f"Stale or invalid JLPT workbook question for {rid}")
+        seen.add(key)
+        for field, suffix in (("questionPDF", "G"), ("answerKeyPDF", "answer")):
+            doc = item[field]
+            url = f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={doc['pdfPage']}"
+            if (doc["url"] != url or doc["pdfPage"] < 1 or not re.fullmatch("[a-f0-9]{64}", doc["sha256"])):
+                raise ValueError(f"Invalid official JLPT workbook citation for {rid}")
+        yield {**item, "reviewedAt": ledger["reviewedAt"]}
+
+
+def verify_documents(appearances, caches, fetch):
+    documents = {}
+    for appearance in appearances:
+        for field in ("questionPDF", "answerKeyPDF"):
+            doc = appearance[field]
+            url = urldefrag(doc["url"]).url
+            if documents.setdefault(url, doc["sha256"]) != doc["sha256"]:
+                raise ValueError(f"Conflicting JLPT PDF pins: {url}")
+    for url, digest in documents.items():
+        raw = snapshot(url, caches, fetch)
+        if not raw.startswith(b"%PDF-") or sha256(raw).hexdigest() != digest:
+            raise ValueError(f"Changed JLPT workbook PDF: {url}")
+    return len(documents)
+
+
 def verify_title(raw, citation):
     """Check the reviewed title and explicit level, including word badges on Jisho."""
     page = Page(raw)
@@ -128,8 +167,14 @@ def main():
                 checked += 1
             except (ValueError, OSError, subprocess.CalledProcessError) as exc:
                 errors.append(f"{rid}: {url}: {exc}")
+    try:
+        appearances = list(workbook_appearances(rows, complete=True))
+        documents = verify_documents(appearances, args.caches, args.fetch_missing)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        errors.append(str(exc))
     if errors:
         parser.error("\n".join(errors))
+    print(f"Verified {len(appearances)} workbook citations against {documents} question and answer PDFs.")
     print(f"Verified {checked} guide ratings. {len(evidence)} of {len(rows)} lessons have a credited level.")
 
 

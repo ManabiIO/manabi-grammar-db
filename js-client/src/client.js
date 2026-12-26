@@ -52,6 +52,11 @@ const SELECT_GUIDES_BY_RULE_AND_LOCALE = `
     ORDER BY guideIndex
 `;
 
+const SELECT_JLPT_WORKBOOKS = `
+    SELECT data FROM grammar_jlpt_workbooks WHERE ruleID = ?
+    ORDER BY edition, level, mondai, questionID
+`;
+
 const SELECT_JLPT_LEVEL = `
     SELECT ruleID, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
            reviewedAt, titleSHA256, jmdictId
@@ -396,6 +401,23 @@ export class ManabiGrammarDbClient {
                     recommended: Boolean(recommended), exampleLink: Boolean(exampleLink) });
             }
             return guides;
+        } finally { stmt.reset(true); }
+    }
+
+    getJLPTWorkbookAppearances(ruleID) {
+        if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
+        let stmt;
+        try {
+            stmt = this.#statement(SELECT_JLPT_WORKBOOKS);
+        } catch (error) {
+            if (/no such table: grammar_jlpt_workbooks\b/i.test(error.message)) return [];
+            throw error;
+        }
+        try {
+            stmt.bind([ruleID]);
+            const results = [];
+            while (stmt.step()) results.push(JSON.parse(stmt.get([])[0]));
+            return results;
         } finally { stmt.reset(true); }
     }
 

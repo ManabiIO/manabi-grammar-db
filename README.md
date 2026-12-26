@@ -112,6 +112,12 @@ Use `client.getJLPTLevels(ruleID)` for the ordered list, or `client.getJLPTLevel
 
 To reproduce [the archive metadata](references/jgram-levels.json), append `--levels-only` to the JGram build command and compare the new file byte for byte. To review the linked sources, run `python scripts/jlpt_levels.py --fetch-missing /path/to/private-cache`. Pass existing cache directories as positional arguments to repeat the check offline. The verifier checks each normalized HTML title and explicit rating. Review any changed pages for sense and level before updating the pins. Use `python scripts/audit_coverage.py --missing jlptLevel` to list the unclassified lessons.
 
+#### Official JLPT practice workbooks
+
+The [workbook citations](references/jlpt-workbooks.json) document nine occurrences of seven constructions in correct answers in the 2012 and 2018 editions. Both [2012 N1 question 29](https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=1) and [2012 N2 question 35](https://www.jlpt.jp/samples/sample2012/pdf/N2G.pdf#page=1) use the same question involving させられる. An appearance tells you where a form was tested. It does not establish its minimum difficulty or an official syllabus level.
+
+Use `client.getJLPTWorkbookAppearances(ruleID)` or read `grammar_jlpt_workbooks.data` as JSON. Each citation includes the rule version, edition, level, section, problem group, question, answer option, page numbers and SHA-256 pins for both official PDFs. The level verifier checks all twelve documents. A human reading the cited pages can review the grammatical interpretation. Keep question text and answer text out of the distribution.
+
 ### Historical JGram lessons and comparisons
 
 ```sh

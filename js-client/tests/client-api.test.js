@@ -281,6 +281,17 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(hits[0].targets.map(e => e.referenceID)).toEqual(groupIds);
     });
 
+    it('keeps repeated official workbook appearances independent of a publisher rating', () => {
+        const rule = 'grammar.ja.saserareru.causative-passive';
+        const items = client.getJLPTWorkbookAppearances(rule);
+        expect(items.map(x => [x.edition, x.level, x.questionID])).toEqual([[2012, 'N1', 29], [2012, 'N2', 35]]);
+        expect(items[0].questionPDF.url).toBe('https://www.jlpt.jp/samples/sample2012/pdf/N1G.pdf#page=1');
+        expect(items[0].answerKeyPDF.url).toBe('https://www.jlpt.jp/samples/sample2012/pdf/N1answer.pdf#page=1');
+        expect(client.getJLPTLevel(rule).sourceJLPTLevel).toBe(4);
+        expect(client.getJLPTWorkbookAppearances('missing')).toEqual([]);
+        expect(() => client.getJLPTWorkbookAppearances(null)).toThrow(TypeError);
+    });
+
     it('distinguishes archive ratings, reviewed guide ratings and unclassified lessons', () => {
         const id = 'grammar.ja.source.takoboto.1538';
         const archive = client.getJLPTLevel(id);

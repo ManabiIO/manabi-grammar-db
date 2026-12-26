@@ -146,6 +146,27 @@ export interface SourceCatalog {
     relatedEntries?: Array<Record<string, unknown>>;
 }
 
+export interface JLPTWorkbookPDF {
+    url: string;
+    sha256: string;
+    pdfPage: number;
+}
+
+export interface JLPTWorkbookAppearance {
+    ruleID: string;
+    ruleVersion: number;
+    source: string;
+    edition: number;
+    level: 'N1' | 'N2' | 'N3' | 'N4' | 'N5';
+    section: 'grammar';
+    mondai: number;
+    questionID: number;
+    correctOption: number;
+    questionPDF: JLPTWorkbookPDF & { printedPage: number };
+    answerKeyPDF: JLPTWorkbookPDF;
+    reviewedAt: string;
+}
+
 export type GrammarJLPTLevel = {
     ruleID: string;
     ruleVersion: number;
@@ -383,6 +404,7 @@ export class ManabiGrammarDbClient {
     getByRuleID(ruleID: string): GrammarRow | null;
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
+    getJLPTWorkbookAppearances(ruleID: string): JLPTWorkbookAppearance[];
     getJLPTLevels(ruleID: string): GrammarJLPTLevel[];
     getJLPTLevel(ruleID: string): GrammarJLPTLevel | null;
     getByReferenceID(referenceID: string): GrammarRow[];

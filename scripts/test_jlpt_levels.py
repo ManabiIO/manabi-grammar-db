@@ -70,6 +70,24 @@ class LevelTests(unittest.TestCase):
         with patch.object(jlpt_levels, "GUIDES_SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             jlpt_levels.load_evidence([])
 
+    def test_official_appearances_require_current_versions_and_both_pdf_pins(self):
+        row = {"ruleID": "grammar.ja.saserareru.causative-passive", "ruleVersion": 1}
+        rows = [("ja", "させられる", 1, row)]
+        items = list(jlpt_levels.workbook_appearances(rows))
+        self.assertEqual([(x["level"], x["questionID"]) for x in items], [("N1", 29), ("N2", 35)])
+        row["ruleVersion"] += 1
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            list(jlpt_levels.workbook_appearances(rows))
+        for key in ("questionPDF", "answerKeyPDF"):
+            items[0][key]["sha256"] = sha256(b"%PDF-a").hexdigest()
+        with patch("jlpt_levels.snapshot", return_value=b"%PDF-a") as fetch:
+            self.assertEqual(jlpt_levels.verify_documents(items[:1] * 2, [], None), 2)
+            self.assertEqual(fetch.call_count, 2)
+            self.assertNotIn("#", fetch.call_args.args[0])
+            items[0]["answerKeyPDF"]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "workbook PDF"):
+                jlpt_levels.verify_documents(items[:1], [], None)
+
     def test_archive_projection_omits_text_and_requires_credit(self):
         entry = {"referenceID": "takoboto:42", "credits": "Editor", "meaning": "private", "sourceJLPTLevel": 3}
         catalog = {"source": {"release": {"assets": {"grammar.sqlite": "a" * 64}}}, "entries": [entry]}
