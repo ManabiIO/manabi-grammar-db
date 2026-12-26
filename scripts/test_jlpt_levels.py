@@ -101,8 +101,26 @@ class LevelTests(unittest.TestCase):
         page = (b'<title>Word</title><div class="concept_light clearfix">'
                 b'<span class="concept_light-tag label">JLPT N3</span>'
                 b'<a href="https://www.edrdg.org/jmwsgi/edform.py?svc=jmdict&amp;sid=&amp;q=123&amp;a=2">Edit</a></div>')
-        citation = dict(jmdictId=123, titleSHA256=sha256(b"Word").hexdigest(), sourceJLPTLevel=3)
+        citation = dict(jmdictId=123, sourceURL="https://jisho.org/word/test",
+                        titleSHA256=sha256(b"Word").hexdigest(), sourceJLPTLevel=3)
         jlpt_levels.verify_title(page, citation)
         for bad in (page + page, page.replace(b"123", b"234"), page.replace(b"N3", b"N4")):
             with self.assertRaises(ValueError):
+                jlpt_levels.verify_title(bad, citation)
+
+    def test_bunpro_word_requires_the_reviewed_entry_and_matching_title_and_level(self):
+        title = "旨 (JLPT N1) | Bunpro"
+        citation = dict(jmdictId=1310450, sourceURL="https://bunpro.jp/vocabs/%E6%97%A8",
+                        titleSHA256=sha256(title.encode()).hexdigest(), sourceJLPTLevel=1)
+        word = dict(type_snake="vocab", jmdict_id=1310450, jlpt_level="N1")
+
+        def page(**changes):
+            data = {"props": {"pageProps": {"reviewable": {**word, **changes}, "related": [word]}}}
+            return (f'<title>{title}</title><p>旨</p>'
+                    f'<script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script>').encode()
+
+        jlpt_levels.verify_title(page(), citation)
+        for bad in (page(jmdict_id=21), page(jlpt_level="N2"), page(type_snake="grammar_point"),
+                    page() + page(), page().split(b"<script")[0], page().replace(b"N1)", b"N2)")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)

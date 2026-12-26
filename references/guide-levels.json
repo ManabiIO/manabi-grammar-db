@@ -345,6 +345,18 @@
         }
       ]
     },
+    "grammar.ja.source.takoboto.1669": {
+      "ruleVersion": 5,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://bunpro.jp/vocabs/%E6%97%A8",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "236ff2fc9b3bbdafb633169e97dd2d5ef4ffbf4fa07197720bb497ba125fc0df",
+          "jmdictId": 1310450
+        }
+      ]
+    },
     "grammar.ja.source.takoboto.1678": {
       "ruleVersion": 4,
       "citations": [
@@ -533,6 +545,17 @@
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%93%E3%81%A8%E3%81%AB%E3%81%99%E3%82%8B",
           "sourceJLPTLevel": 3,
           "titleSHA256": "06b77bad0833d01b767d6d3f04b50bbd05bf165b370bb588050bd6e479c2cec7"
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1771": {
+      "ruleVersion": 4,
+      "reviewedAt": "2026-12-26",
+      "citations": [
+        {
+          "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A7%E3%82%82",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "370008728c0cfb0a9d186fcf968210a52a15980c20a8399a07e1abb67d04df98"
         }
       ]
     },

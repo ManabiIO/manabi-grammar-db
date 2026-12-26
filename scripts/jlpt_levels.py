@@ -14,7 +14,7 @@ from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "ef1ecc8df6671842167c05cc9c7471c564bd113eb6c3d52f02551364d9bea1d0"
+GUIDES_SHA256 = "dd04a406c7a44c088c5ef28386c436a0d2cdc1b482bffa3a3bb8282709789e14"
 WORKBOOKS_SHA256 = "f0423fdb9511ac34709af3ccd0ab394e8ca853bca525e76b91f98a401439a852"
 PUBLISHERS = {
     "bunpro.jp": "Bunpro",
@@ -81,8 +81,10 @@ def load_evidence(rows, *, root=ROOT, registry=None, complete=False):
                         or type(citation["sourceJLPTLevel"]) is not int
                         or not 1 <= citation["sourceJLPTLevel"] <= 5):
                     raise ValueError(f"Invalid JLPT guide citation for {rid}: {url}")
-                if host == "jisho.org" and (not parsed.path.startswith("/word/")
-                        or not citation.get("jmdictId") or citation["jmdictId"] != row.get("jmdictId")):
+                is_word = host == "jisho.org" or (host == "bunpro.jp" and parsed.path.startswith("/vocabs/"))
+                if (is_word != ("jmdictId" in citation)
+                        or (host == "jisho.org" and not parsed.path.startswith("/word/"))
+                        or (is_word and (not citation["jmdictId"] or citation["jmdictId"] != row.get("jmdictId")))):
                     raise ValueError(f"JLPT word citation disagrees with JMdict mapping for {rid}")
                 guide_name = guides.pop(url)
                 records.append(dict(citation, guideName=guide_name, referenceID="guide:" + sha256(url.encode()).hexdigest(),
@@ -134,11 +136,23 @@ def verify_documents(appearances, caches, fetch):
 
 
 def verify_title(raw, citation):
-    """Check the reviewed title and explicit level, including word badges on Jisho."""
+    """Check the reviewed title and explicit level, including dictionary entry identities."""
     page = Page(raw)
     title = " ".join(unicodedata.normalize("NFKC", page.title).split())
     matches = re.findall(r"(?<![a-zA-Z0-9])N([1-5])(?![0-9])", title)
-    if "jmdictId" in citation:
+    if "jmdictId" in citation and urlsplit(citation["sourceURL"]).hostname == "bunpro.jp":
+        # Match the entry itself. Related terms on the same page can have other IDs and levels.
+        payloads = re.findall(rb'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
+        if len(payloads) != 1:
+            raise ValueError("Missing or ambiguous Bunpro entry data")
+        try:
+            word = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
+            if (word["type_snake"] != "vocab" or word["jmdict_id"] != citation["jmdictId"]
+                    or word["jlpt_level"] != f'N{citation["sourceJLPTLevel"]}'):
+                raise ValueError("Changed Bunpro entry or classification")
+        except (KeyError, TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("Invalid Bunpro entry data") from exc
+    elif "jmdictId" in citation:
         # Only a unique badge on a direct word page, with the exact JMdict editor link.
         text = raw.decode("utf-8")
         matches = re.findall(r'<span class="concept_light-tag label">JLPT N([1-5])</span>', text)
