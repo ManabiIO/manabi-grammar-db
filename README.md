@@ -289,7 +289,7 @@ For example, the information-source entries によると and によれば cite h
 
 #### Japanese meaning notes from JGram
 
-Use `--include-gloss-mentions` with `--jgram-archive` to include 47 mentions in 36 credited meaning notes. Manabi selected the spans and linked them to JGram entries or NINJAL senses. A mention alone does not imply equivalence or a relationship declared by the publisher. The [review file](references/jgram-gloss-mentions.json) records offsets and hashes. The builder retrieves the text and entry credits from the pinned release.
+Use `--include-gloss-mentions` with `--jgram-archive` to include 58 mentions in 46 credited meaning notes. Manabi selected the spans and linked them to JGram entries or NINJAL senses. A mention alone does not imply equivalence or a relationship declared by the publisher. The [review file](references/jgram-gloss-mentions.json) records offsets and hashes. The builder retrieves the text and entry credits from the pinned release.
 
 ```sh
 mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --jgram-archive /path/to/grammar.sqlite --include-gloss-mentions --output /path/to/mentions.json

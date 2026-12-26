@@ -6,7 +6,7 @@ import re
 from build_jgram_history import damaged
 
 
-REVIEW_SHA256 = "6aaf9edc5f08fdbc6cec4ef37dc4dc7c59887e137f5625d1c7cef193d9044735"
+REVIEW_SHA256 = "113f0d4b777962366c10e0377694b0da35cc9fa3d82cdd72ea77a660c21bec28"
 NOTICE = (" Included selected whole Japanese meaning notes and entry credits. Manabi linked "
           "reviewed spans to source senses. Mentions do not assert equivalence.")
 
