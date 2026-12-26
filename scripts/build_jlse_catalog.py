@@ -71,20 +71,61 @@ def render_list(raw, ordered):
     return "\n".join(lines)
 
 
+def read_linked_list(body):
+    """Read text bullets followed by one level of bare Japanese Stack Exchange question links."""
+    if not body.startswith("<ul>"):
+        raise ValueError("Expected a linked answer list")
+    rest = body[4:].lstrip()
+    lines = []
+    while rest.startswith("<li>"):
+        item = re.match(r"<li>([^<>]+)<ul>\s*", rest)
+        if not item:
+            raise ValueError("Expected a label and a question list")
+        lines.append("• " + render_inline(item[1]))
+        rest = rest[item.end():]
+        links = []
+        while rest.startswith("<li>"):
+            link = re.match(r'<li><a href="(https://japanese\.stackexchange\.com/q/[1-9][0-9]*/[1-9][0-9]*)">'
+                            r'\1</a></li>\s*', rest)
+            if not link:
+                raise ValueError("Expected a self-labelled question permalink")
+            links.append("  • " + link[1])
+            rest = rest[link.end():]
+        close = re.match(r"</ul>\s*</li>\s*", rest)
+        if not links or not close:
+            raise ValueError("Incomplete question list")
+        lines.extend(links)
+        rest = rest[close.end():]
+    if not lines or not rest.startswith("</ul>"):
+        raise ValueError("Incomplete linked answer list")
+    return "\n".join(lines), rest[5:].lstrip()
+
+
 def select_blocks(body, selector):
     """Read a contiguous excerpt from an explicitly reviewed HTML prefix."""
+    if selector == "firstSentence":
+        # Only a plain opening statement with a reviewed full stop inside the paragraph.
+        match = re.match(r"<p>([^<>.!?。！？\n]+\.) [^<>\n]+</p>", body)
+        if not match:
+            raise ValueError("Expected a plain opening sentence")
+        return render_inline(match[1])
     if selector == "firstParagraph":
         selector = {"skip": [], "take": ["p"]}
     if (not isinstance(selector, dict) or selector.keys() != {"skip", "take"}
-            or not all(isinstance(tags, list) and len(tags) <= 3 for tags in selector.values())
-            or not selector["take"]):
+            or not all(isinstance(tags, list) for tags in selector.values())
+            or len(selector["skip"]) > 3 or not selector["take"]
+            or (len(selector["take"]) > 3 and selector["take"] != ["p", "ul", "p", "ul"])):
         raise ValueError("Invalid answer selector")
     result = []
     for operation in ("skip", "take"):
         for tag in selector[operation]:
-            allowed = ("p", "h2", "h3") if operation == "skip" else ("p", "h2", "ul", "ol", "pattern")
+            allowed = ("p", "h2", "h3") if operation == "skip" else ("p", "h2", "ul", "ol", "pattern", "linkedList")
             if tag not in allowed:
                 raise ValueError("Unsupported answer block")
+            if tag == "linkedList":
+                text, body = read_linked_list(body)
+                result.append(text)
+                continue
             if tag == "pattern":
                 # A contributor's bilingual template, not a general quotation
                 # extractor. Require two plain lines with identical placeholders.

@@ -11,6 +11,7 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
             attribution: 'fixture', modifications: 'fixture',
         };
         const entry = {
+            sourceID: 'jlse', revisionGUID: '12345678-ABCD-ABCD-ABCD-123456789ABC', reviewedAt: '2026-12-25',
             ruleID, ruleVersion: client.getByRuleID(ruleID).data.ruleVersion, referenceID: 'jlse:103714.2',
             answerID: 103714, revisionNumber: 2, authorID: 5010, author: 'naruto',
             excerpt: 'fixture', bodySHA256: 'a'.repeat(64), selector: 'firstParagraph',
@@ -21,7 +22,7 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
         const lookup = changes => client.getStackExchangeAnswers(ruleID, { schemaVersion: 1, source, entries: [entry], ...changes });
         expect(lookup({})).toEqual([{ source, entry }]);
         const selector = { skip: ['h3', 'p'], take: ['p', 'ol'] };
-        const excerpt = { ...entry, selector, sourceID: 'jlse' };
+        const excerpt = { ...entry, selector };
         expect(lookup({ entries: [excerpt] })[0].entry.selector).toEqual(selector);
         const row = client.getByRuleID(ruleID);
         const binding = { ruleVersion: entry.ruleVersion, readerLanguage: 'en', references: [entry.referenceID] };
@@ -33,7 +34,15 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
         const pattern = { ...excerpt, selector: { skip: [], take: ['p', 'pattern'] } };
         expect(portable(pattern)[0].entry).toEqual(pattern);
         expect(portable(excerpt)).toEqual([{ source, entry: excerpt }]);
+        for (const selector of ['firstSentence', { skip: [], take: ['p', 'linkedList'] },
+            { skip: ['p'], take: ['p', 'ul', 'p', 'ul'] }]) {
+            const selected = { ...excerpt, selector };
+            expect(lookup({ entries: [selected] })[0].entry).toEqual(selected);
+            expect(portable(selected)[0].entry).toEqual(selected);
+        }
         for (const invalid of [null, 'secondParagraph', { skip: [], take: [] }, { skip: ['ul'], take: ['p'] },
+            { skip: ['linkedList'], take: ['p'] }, { skip: [], take: ['p', 'ul', 'p', 'ol'] },
+            { skip: [], take: ['firstSentence'] },
             { ...selector, take: ['blockquote'] }, { ...selector, take: ['p', 'p', 'p', 'p'] },
             { ...selector, extra: 'p' }]) {
             const bad = { ...excerpt, selector: invalid };
@@ -41,6 +50,12 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
             expect(() => portable(bad)).toThrow(/Incomplete lesson/);
         }
         expect(() => portable({ ...excerpt, authorURL: 'https://example.org' })).toThrow(/Incomplete lesson/);
+        for (const change of [{ sourceID: 'other' }, { revisionGUID: undefined }, { revisionGUID: 'bad' },
+            { reviewedAt: '2026-02-30' }, { reviewedAt: null }, { bodySHA256: [entry.bodySHA256] }]) {
+            const bad = { ...excerpt, ...change };
+            expect(() => lookup({ entries: [bad] })).toThrow(/Stack Exchange/);
+            expect(() => portable(bad)).toThrow();
+        }
         for (const change of [{ entries: [] }, { entries: [entry, entry] }, { source: { ...source, licenseID: '' } },
             ...[{ revisionNumber: 3 }, { author: '' }, { authorURL: '' }, { ruleVersion: 0 }, { sourceURL: 'x' }]
                 .map(fields => ({ entries: [{ ...entry, ...fields }] }))]) {

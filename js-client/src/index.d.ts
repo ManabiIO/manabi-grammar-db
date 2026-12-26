@@ -306,9 +306,9 @@ export interface StackExchangeEntry {
     authorID: number;
     author: string;
     bodySHA256: string;
-    selector: 'firstParagraph' | {
+    selector: 'firstParagraph' | 'firstSentence' | {
         skip: Array<'p' | 'h2' | 'h3'>;
-        take: Array<'p' | 'h2' | 'ul' | 'ol' | 'pattern'>;
+        take: Array<'p' | 'h2' | 'ul' | 'ol' | 'pattern' | 'linkedList'>;
     };
     reviewedAt: string;
     excerpt: string;

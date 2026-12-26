@@ -79,6 +79,39 @@ class AnswerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.select(bad, selector)
 
+    def test_opening_statement_omits_context_and_rejects_markup_or_unclear_boundaries(self):
+        body = "<p>A &amp; B. EXCLUDED. C.</p><p>D.</p>"
+        self.assertEqual(self.select(body, "firstSentence"), "A & B.")
+        for text in ("<p>A.</p><p>B.</p>", "<p>A? B. C.</p>", "<p><em>A</em>. B.</p>",
+                     "<p>A... B.</p>", "<p>A. <q>B.</q></p>", "<p>A. B", "<blockquote><p>A. B</p>"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                self.select(text, "firstSentence")
+
+    def test_comparison_retains_both_lists_and_their_headings(self):
+        body = "<p>Skip</p><p>A</p><ul><li>1</li></ul><p>B</p><ul><li>2</li></ul><p>EXCLUDED</p>"
+        selector = {"skip": ["p"], "take": ["p", "ul", "p", "ul"]}
+        self.assertEqual(self.select(body, selector), "A\n\n• 1\n\nB\n\n• 2")
+        with self.assertRaises(ValueError):
+            self.select(body.replace("<li>2</li>", ""), selector)
+
+    def test_nested_citations_allow_only_self_labelled_question_links(self):
+        url = "https://japanese.stackexchange.com/q/1/2"
+        link = f'<li><a href="{url}">{url}</a></li>'
+        item = f"<li>A &amp; B\n<ul>\n{link}\n{link}\n</ul>\n</li>"
+        body = f"<p>Intro</p><ul>{item}{item}</ul><p>EXCLUDED</p>"
+        selector = {"skip": [], "take": ["p", "linkedList"]}
+        lines = f"• A & B\n  • {url}\n  • {url}"
+        self.assertEqual(self.select(body, selector), f"Intro\n\n{lines}\n{lines}")
+        for bad in (body.replace(url, url + "3", 1), body.replace("/q/", "/a/"),
+                    body.replace("japanese.stackexchange.com", "example.org"),
+                    body.replace(link, ""), body.replace(link, "<li>C</li>"),
+                    body.replace(link, f"<li><ul>{link}</ul></li>"), body.replace("</ul>", "", 1),
+                    body.replace("<li>A", "<li><em>A</em>"), body.replace("</ul><p>", "<p>")):
+            with self.subTest(body=bad), self.assertRaises(ValueError):
+                self.select(bad, selector)
+        with self.assertRaises(ValueError):
+            self.select(body, {"skip": ["p"], "take": ["ul"]})
+
     def test_reviewed_bilingual_pattern_preserves_line_order_and_rejects_unmatched_slots(self):
         selector = {"skip": [], "take": ["p", "pattern"]}
         body = "<p>Intro</p><blockquote>\n<p>[A] [B] [C]<br />\n[A] &amp; [B] [C]</p>\n</blockquote>"

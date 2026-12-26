@@ -9,12 +9,15 @@ const licenses = {
 };
 
 function validSelector(selector) {
-    if (selector === 'firstParagraph') return true;
+    if (selector === 'firstParagraph' || selector === 'firstSentence') return true;
     const tags = (list, allowed) => Array.isArray(list) && list.length <= 3 &&
         Array.from(list).every(tag => allowed.includes(tag));
-    return selector && Object.keys(selector).length === 2 &&
-        tags(selector.skip, ['p', 'h2', 'h3']) && tags(selector.take, ['p', 'h2', 'ul', 'ol', 'pattern']) &&
-        selector.take.length > 0;
+    if (!selector || Object.keys(selector).length !== 2 || !tags(selector.skip, ['p', 'h2', 'h3'])) return false;
+    const { take } = selector;
+    if (Array.isArray(take) && take.length === 4) {
+        return ['p', 'ul', 'p', 'ul'].every((tag, i) => take[i] === tag);
+    }
+    return tags(take, ['p', 'h2', 'ul', 'ol', 'pattern', 'linkedList']) && take.length > 0;
 }
 
 export function validUsageNotes(entry) {
@@ -30,8 +33,11 @@ export function validUsageNotes(entry) {
 
 export function validStackExchangeEntry(entry) {
     const site = 'https://japanese.stackexchange.com';
-    return entry.excerpt?.trim() && entry.author?.trim() && validSelector(entry.selector) &&
-        /^[a-f0-9]{64}$/.test(entry.bodySHA256) &&
+    return entry.sourceID === 'jlse' && nonempty(entry.excerpt) && nonempty(entry.author) &&
+        validSelector(entry.selector) && typeof entry.bodySHA256 === 'string' && /^[a-f0-9]{64}$/.test(entry.bodySHA256) &&
+        typeof entry.revisionGUID === 'string' && /^[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}$/.test(entry.revisionGUID) &&
+        typeof entry.reviewedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.reviewedAt) &&
+        Number.isFinite(Date.parse(entry.reviewedAt)) && new Date(entry.reviewedAt).toISOString().startsWith(entry.reviewedAt) &&
         [entry.answerID, entry.authorID, entry.revisionNumber].every(n => Number.isSafeInteger(n) && n > 0) &&
         entry.referenceID === 'jlse:' + entry.answerID + '.' + entry.revisionNumber &&
         entry.sourceURL === site + '/a/' + entry.answerID &&

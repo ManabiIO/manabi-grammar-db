@@ -581,7 +581,7 @@
               "selector": {
                 "oneOf": [
                   {
-                    "const": "firstParagraph"
+                    "enum": ["firstParagraph", "firstSentence"]
                   },
                   {
                     "type": "object",
@@ -602,18 +602,19 @@
                         }
                       },
                       "take": {
-                        "type": "array",
-                        "minItems": 1,
-                        "maxItems": 3,
-                        "items": {
-                          "enum": [
-                            "p",
-                            "h2",
-                            "ul",
-                            "ol",
-                            "pattern"
-                          ]
-                        }
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 3,
+                            "items": {
+                              "enum": ["p", "h2", "ul", "ol", "pattern", "linkedList"]
+                            }
+                          },
+                          {
+                            "const": ["p", "ul", "p", "ul"]
+                          }
+                        ]
                       }
                     },
                     "additionalProperties": false
