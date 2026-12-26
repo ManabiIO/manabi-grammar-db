@@ -117,6 +117,7 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(dts).toContain('getIncomingRelatedEntries(ruleID: string)');
         expect(dts).toContain('getGuides(ruleID: string, contentLocale?: string)');
         expect(dts).toContain('getJLPTLevel(ruleID: string): GrammarJLPTLevel | null');
+        expect(dts).toContain('getJLPTWorkbookMatches(edition: number,');
         expect(dts).toContain('getByReferenceID(referenceID: string)');
         expect(dts).toContain('getByJmdictID(jmdictId: number)');
         expect(dts).toContain('getByJmdictCombo(jmdictIds: number[])');
@@ -295,6 +296,32 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(client.getJLPTLevel(rule).sourceJLPTLevel).toBe(4);
         expect(client.getJLPTWorkbookAppearances('missing')).toEqual([]);
         expect(() => client.getJLPTWorkbookAppearances(null)).toThrow(TypeError);
+    });
+
+    it('finds every lesson for a workbook question without mixing levels or editions', () => {
+        const hits = client.getJLPTWorkbookMatches(2018, 'N3', 17);
+        expect(hits.map(hit => hit.ruleID)).toEqual([
+            'grammar.ja.source.takoboto.397', 'grammar.ja.teiru.aspect',
+        ]);
+        for (const hit of hits) {
+            expect(client.getJLPTWorkbookAppearances(hit.ruleID)).toContainEqual(hit);
+            expect(hit.questionPDF.url).toBe('https://www.jlpt.jp/samples/sample2018/pdf/N3G.pdf#page=7');
+        }
+        const section = client.getJLPTWorkbookMatches(2018, 'N3');
+        expect(section.filter(hit => hit.questionID === 17)).toEqual(hits);
+        expect(section.every(hit => hit.edition === 2018 && hit.level === 'N3')).toBe(true);
+        hits[0].questionPDF.pdfPage = 99;
+        expect(client.getJLPTWorkbookMatches(2018, 'N3', 17)[0].questionPDF.pdfPage).toBe(7);
+        expect(client.getJLPTWorkbookMatches(2018, 'N5', 17).map(hit => hit.ruleID))
+            .toEqual(['grammar.ja.source.takoboto.766']);
+        expect(client.getJLPTWorkbookMatches(2012, 'N5', 17).map(hit => hit.ruleID))
+            .toEqual(['grammar.ja.source.takoboto.626']);
+        expect(client.getJLPTWorkbookMatches(2012, 'N1', 17)).toEqual([]);
+        expect(client.getJLPTWorkbookMatches(2099, 'N3')).toEqual([]);
+        for (const args of [['2018', 'N3'], [2018, 'N6'], [2018, 'N1 OR 1=1'], [2012, 'N2', 0],
+            [2018, ['N3']], [2018, 'N3', null], [2018, 'N3', 1.5], [2018, 'N4', '1']]) {
+            expect(() => client.getJLPTWorkbookMatches(...args)).toThrow(RangeError);
+        }
     });
 
     it('distinguishes archive ratings, reviewed guide ratings and unclassified lessons', () => {

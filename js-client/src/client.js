@@ -57,6 +57,12 @@ const SELECT_JLPT_WORKBOOKS = `
     ORDER BY edition, level, mondai, questionID
 `;
 
+const SELECT_WORKBOOK_MATCHES = `
+    SELECT data FROM grammar_jlpt_workbooks
+    WHERE edition = ? AND level = ? AND (? IS NULL OR questionID = ?)
+    ORDER BY questionID, ruleID
+`;
+
 const SELECT_JLPT_LEVEL = `
     SELECT ruleID, ruleVersion, referenceID, sourceJLPTLevel, sourceURL, credits, sourceData,
            reviewedAt, titleSHA256, jmdictId, guideName
@@ -406,15 +412,33 @@ export class ManabiGrammarDbClient {
 
     getJLPTWorkbookAppearances(ruleID) {
         if (typeof ruleID !== 'string') throw new TypeError('ruleID must be a string');
+        return this.#workbookRows(SELECT_JLPT_WORKBOOKS, [ruleID]);
+    }
+
+    getJLPTWorkbookMatches(edition, level, questionID) {
+        if (!Number.isSafeInteger(edition) || edition < 1) {
+            throw new RangeError('edition must be a positive integer');
+        }
+        if (typeof level !== 'string' || !/^N[1-5]$/.test(level)) {
+            throw new RangeError('level must be N1 through N5');
+        }
+        if (questionID !== undefined && (!Number.isSafeInteger(questionID) || questionID < 1)) {
+            throw new RangeError('questionID must be a positive integer');
+        }
+        const id = questionID ?? null;
+        return this.#workbookRows(SELECT_WORKBOOK_MATCHES, [edition, level, id, id]);
+    }
+
+    #workbookRows(sql, params) {
         let stmt;
         try {
-            stmt = this.#statement(SELECT_JLPT_WORKBOOKS);
+            stmt = this.#statement(sql);
         } catch (error) {
             if (/no such table: grammar_jlpt_workbooks\b/i.test(error.message)) return [];
             throw error;
         }
         try {
-            stmt.bind([ruleID]);
+            stmt.bind(params);
             const results = [];
             while (stmt.step()) results.push(JSON.parse(stmt.get([])[0]));
             return results;

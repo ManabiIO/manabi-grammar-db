@@ -293,7 +293,10 @@ def main():
     if args.quality:
         report["quality"] = quality_audit(rows, relationships)
         report["quality"]["unlinkedWorkbookQuestions"] = [
-            {"edition": edition, "level": level, "questionID": number}
+            {"edition": edition, "level": level, "questionID": number,
+             "questionURL": jlpt_levels.workbook_url(edition, level,
+                                                     page=jlpt_levels.workbook_page(edition, level, number)),
+             "answerKeyURL": jlpt_levels.workbook_url(edition, level)}
             for edition, level, number in sorted(unlinked)
         ]
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))

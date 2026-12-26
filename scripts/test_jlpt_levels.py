@@ -106,6 +106,28 @@ class LevelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "workbook PDF"):
                 jlpt_levels.verify_documents(items[:1], [], None)
 
+    def test_page_boundaries_for_both_editions_and_all_grammar_questions(self):
+        questions = jlpt_levels.workbook_questions()
+        pages = {coord: jlpt_levels.workbook_page(*coord) for coord in questions}
+        self.assertEqual(len(pages), 232)
+        for edition, levels in jlpt_levels._CHOICE_PAGES.items():
+            for level, boundaries in levels.items():
+                for index, (end, page) in enumerate(boundaries):
+                    self.assertEqual(pages[edition, level, end], page)
+                    if index + 1 < len(boundaries):
+                        self.assertEqual(pages[edition, level, end + 1], boundaries[index + 1][1])
+                    else:
+                        self.assertNotIn((edition, level, end + 1), questions)
+        self.assertEqual(pages[2012, "N2", 50], 7)
+        self.assertEqual(pages[2018, "N2", 50], 6)
+        self.assertEqual(pages[2018, "N3", 13], 5)
+        self.assertEqual(pages[2012, "N3", 13], 4)
+        self.assertEqual(pages[2012, "N5", 6], 4)
+        self.assertEqual(pages[2018, "N5", 6], 3)
+        for coord in ((2012, "N1", 25), (2018, "N2", 55), (2018, "N3", True), (2026, "N5", 1)):
+            with self.assertRaises(ValueError):
+                jlpt_levels.workbook_page(*coord)
+
     def test_workbook_review_rejects_unverified_fields_and_inconsistent_coordinates(self):
         ledger = json.loads((ROOT / "references/jlpt-workbooks.json").read_bytes())
         item = next(x for x in ledger["appearances"] if x["edition"] == 2018 and x["level"] == "N4"
@@ -117,6 +139,9 @@ class LevelTests(unittest.TestCase):
                         dict(correctOption=True), dict(correctOption=5), dict(answerText="unexpected"),
                         dict(questionPDF=dict(item["questionPDF"], printedPage=0)),
                         dict(questionPDF=dict(item["questionPDF"], printedPage=2)),
+                        dict(questionPDF=dict(item["questionPDF"], pdfPage=4, printedPage=2,
+                                              url=item["questionPDF"]["url"].replace("page=3", "page=4"))),
+                        dict(questionID=8),
                         dict(answerKeyPDF=dict(item["answerKeyPDF"], pdfPage=2,
                                                url=item["answerKeyPDF"]["url"].replace("page=1", "page=2"))),
                         dict(answerKeyPDF=dict(item["answerKeyPDF"], text="unexpected"))):

@@ -550,6 +550,23 @@ try {
     const indexedHistory = ManabiGrammarDbClient.prepareCatalog(history);
     const indexedJapanese = ManabiGrammarDbClient.prepareCatalog(jaWiki);
     const rows = client.all();
+    const byBooklet = new Map();
+    for (const item of workbooks.appearances) {
+        const key = item.edition + '-' + item.level;
+        if (!byBooklet.has(key)) byBooklet.set(key, []);
+        byBooklet.get(key).push({ ...item, reviewedAt: workbooks.reviewedAt });
+    }
+    counts.workbookDistinctQuestions = 0;
+    for (const expected of byBooklet.values()) {
+        const { edition, level } = expected[0];
+        expected.sort((a, b) => a.questionID - b.questionID || (a.ruleID < b.ruleID ? -1 : a.ruleID > b.ruleID ? 1 : 0));
+        assert.deepEqual(client.getJLPTWorkbookMatches(edition, level), expected);
+        for (const id of new Set(expected.map(item => item.questionID))) {
+            assert.deepEqual(client.getJLPTWorkbookMatches(edition, level, id),
+                expected.filter(item => item.questionID === id));
+            counts.workbookDistinctQuestions++;
+        }
+    }
     const queryShared = bundle && indexSharedLessonSources(bundle, rows, registrySHA256);
     for (const row of rows) {
         const { data } = row;

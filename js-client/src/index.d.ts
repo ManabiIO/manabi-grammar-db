@@ -408,6 +408,8 @@ export class ManabiGrammarDbClient {
     getExampleVariants(ruleID: string): GrammarExampleVariantRow[];
     getGuides(ruleID: string, contentLocale?: string): GrammarGuideRow[];
     getJLPTWorkbookAppearances(ruleID: string): JLPTWorkbookAppearance[];
+    /** Reviewed answer matches in question and rule ID order. One question may match several lessons. */
+    getJLPTWorkbookMatches(edition: number, level: JLPTWorkbookAppearance['level'], questionID?: number): JLPTWorkbookAppearance[];
     getJLPTLevels(ruleID: string): GrammarJLPTLevel[];
     getJLPTLevel(ruleID: string): GrammarJLPTLevel | null;
     getByReferenceID(referenceID: string): GrammarRow[];

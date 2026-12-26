@@ -1,5 +1,6 @@
 """Validate the credited JGram and guide classifications used for lesson search."""
 import argparse
+from functools import cache
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -16,7 +17,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "86b1c1f53ef2b7638c3ca44ed218ccb0a4adc959fa5e75845956db910565c5dc"
-WORKBOOKS_SHA256 = "421c24ecc9224d8023854f304723c64cd3cddac7bdd17fde1b194348e7595ec8"
+WORKBOOKS_SHA256 = "4452d2c65758072134d6ad9e0ccf4d54acba419c2ffecf5eff3b1678191b2d38"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
     "mazii.net": "Mazii",
@@ -117,6 +118,24 @@ _PRINT_OFFSETS = {
     2012: {"N1": 9, "N2": 10, "N3": 10, "N4": 14, "N5": 12},
     2018: {"N1": 5, "N2": 7, "N3": -2, "N4": -2, "N5": -2},
 }
+# Each pair is (last grammar question on page, one-based PDF page).
+# For text grammar, link to the choices. The passage is on the preceding page.
+_CHOICE_PAGES = {
+    2012: {
+        "N1": ((32, 1), (35, 2), (38, 3), (40, 4), (45, 6)),
+        "N2": ((39, 1), (44, 2), (46, 3), (49, 4), (54, 7)),
+        "N3": ((7, 3), (13, 4), (16, 5), (18, 6), (23, 9)),
+        "N4": ((6, 3), (13, 4), (15, 5), (17, 6), (20, 7), (25, 9)),
+        "N5": ((5, 3), (12, 4), (16, 5), (17, 6), (21, 7), (26, 9)),
+    },
+    2018: {
+        "N1": ((31, 1), (35, 2), (37, 3), (40, 4), (45, 6)),
+        "N2": ((38, 1), (44, 2), (47, 3), (49, 4), (54, 6)),
+        "N3": ((7, 3), (12, 4), (13, 5), (16, 6), (18, 7), (23, 9)),
+        "N4": ((7, 3), (14, 4), (15, 5), (18, 6), (20, 7), (25, 9)),
+        "N5": ((6, 3), (13, 4), (16, 5), (17, 6), (21, 7), (26, 9)),
+    },
+}
 _QUESTION_TYPES = ("formSelection", "sentenceComposition", "textGrammar")
 _APPEARANCE_FIELDS = {
     "source", "edition", "level", "section", "questionType", "mondai", "questionID", "correctOption",
@@ -124,13 +143,28 @@ _APPEARANCE_FIELDS = {
 }
 
 
+@cache
 def workbook_questions():
     """All grammar question coordinates in the reviewed editions, including unlinked ones."""
-    return {(edition, level, number)
-            for edition, levels in _PRINT_OFFSETS.items()
-            for level in levels
-            for low, high in _WORKBOOK_LAYOUT[level][1:]
-            for number in range(low, high + 1)}
+    return frozenset((edition, level, number)
+                     for edition, levels in _PRINT_OFFSETS.items()
+                     for level in levels
+                     for low, high in _WORKBOOK_LAYOUT[level][1:]
+                     for number in range(low, high + 1))
+
+
+def workbook_page(edition, level, question):
+    """Locate a grammar question in the reviewed booklet, excluding vocabulary and reading."""
+    if (type(edition) is not int or type(question) is not int or not isinstance(level, str)
+            or (edition, level, question) not in workbook_questions()):
+        raise ValueError(f"Unknown workbook question: {edition} {level} {question}")
+    return next(page for end, page in _CHOICE_PAGES[edition][level] if question <= end)
+
+
+def workbook_url(edition, level, *, page=None):
+    """Omit the question page to select the first page of the official key."""
+    suffix = "answer" if page is None else "G"
+    return f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={1 if page is None else page}"
 
 
 def _valid_question(item):
@@ -169,7 +203,8 @@ def workbook_appearances(rows, *, root=ROOT, complete=False):
         if key in seen or answers.setdefault(question, answer) != answer:
             raise ValueError(f"Duplicate or conflicting JLPT workbook question for {rid}")
         seen.add(key)
-        for field, suffix in (("questionPDF", "G"), ("answerKeyPDF", "answer")):
+        page = workbook_page(edition, level, item["questionID"])
+        for field in ("questionPDF", "answerKeyPDF"):
             doc = item[field]
             fields = {"url", "sha256", "pdfPage"}
             if field == "questionPDF":
@@ -177,12 +212,13 @@ def workbook_appearances(rows, *, root=ROOT, complete=False):
             if (set(doc) != fields or any(type(doc[k]) is not int or doc[k] < 1
                                           for k in fields - {"url", "sha256"})):
                 raise ValueError(f"Invalid official JLPT workbook page for {rid}")
-            url = f"https://www.jlpt.jp/samples/sample{edition}/pdf/{level}{suffix}.pdf#page={doc['pdfPage']}"
+            url = workbook_url(edition, level, page=page if field == "questionPDF" else None)
             if doc["url"] != url or not re.fullmatch("[a-f0-9]{64}", doc["sha256"]):
                 raise ValueError(f"Invalid official JLPT workbook citation for {rid}")
         pages = item["questionPDF"]
         if (item["answerKeyPDF"]["pdfPage"] != 1
-                or pages["printedPage"] != pages["pdfPage"] + _PRINT_OFFSETS[edition][level]):
+                or pages["pdfPage"] != page
+                or pages["printedPage"] != page + _PRINT_OFFSETS[edition][level]):
             raise ValueError(f"Incorrect JLPT workbook page numbering for {rid}")
         yield {**item, "reviewedAt": ledger["reviewedAt"]}
 
