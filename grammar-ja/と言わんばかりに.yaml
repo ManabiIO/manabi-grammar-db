@@ -5,6 +5,48 @@ jmdictMappings:
   form: "と + 言わんばかり + に"
 examples: []
 exampleSentences:
+- sentence: それからンゲデは一本の枝にとまり、まるで「ここだよ。さあ、来てごらん。何をグズグズしているのかね？」と言わんばかりに、ギンギーレを見て、頭を上に向けました。
+  translations:
+    en: He then settled on one branch and cocked his head at Gingile as if to say, “Here it is! Come now! What is taking you so long?”
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0072/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0072/#text03
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0072:text03:100:226
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0072/#text03
+      publishedText: He then settled on one branch and cocked his head at Gingile as if to say, “Here it is! Come now! What is taking you so long?”
+      publishedTextSHA256: 0ef2b48ddf00ff51bb4c4ed1135f5847896f5dcc505a9b806784ed1f09bccbcc
+    translation:
+      language: ja
+      sentenceID: 0072:page:2:segment:67:145
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0072/#text03
+      publishedText: それからンゲデは一本の枝にとまり、まるで「ここだよ。さあ、来てごらん。何をグズグズしているのかね？」と言わんばかりに、ギンギーレを見て、頭を上に向けました。
+      publishedTextSHA256: 5130dce8028a65d44961d69c940c3f992140e5ee2dc89d8bf11f19b16b7fe6c4
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'ミツオシエの仕返し — Zulu folktale (text); Akiko Nagayama (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=2099. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=2099
+      block: text03
+      englishRange:
+      - 100
+      - 226
+      japanesePageSHA256: 3161912a9e4e204f00dae2fd9190f2bdbff764431f4db490b6eb90783030ea05
+      englishPageSHA256: 563cf1b00f09200b84503f8d6f8e2432f58c459da3d97696eb8b0d7987b8b35a
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 7
+      occurrenceID: sent_f68d801328b400d8c628278e32056bc7
+      nativeID: 0072:page:2:segment:67:145
+      reviewState: unreviewed
 - sentence: "「あなたを愛しているのよ」と言わんばかりに彼女は僕にウィンクした。"
   translations:
     en: "She winked at me, as much as to say, I love you."

@@ -68,13 +68,42 @@
       "humanMade": true,
       "allowedPathPrefixes": [
         "/ManabiIO/manabi-grammar-db/blob/main/docs/",
+        "/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/",
         "/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/",
         "/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/",
         "/nu-dialogue/real-persona-chat/blob/28d0b6b3865b29cabc26c230a2db37cdf315e937/",
         "/yahoojapan/VFD-Dataset/blob/5cb774f44d8fa64e288cbb9b8e96c7aa5959ad62/",
         "/aehlke/takoboto-grammar-db"
       ],
-      "rationale": "Commit-pinned open parallel corpus repositories (TALPCo, AMI, RealPersonaChat, Yahoo VFD, Takoboto archive, Manabi attribution docs)."
+      "rationale": "Commit-pinned open parallel corpus repositories (TALPCo, Storybooks Japan, AMI, RealPersonaChat, Yahoo VFD, Takoboto archive, Manabi attribution docs)."
+    },
+    "global-asp.github.io": {
+      "name": "Storybooks Japan",
+      "tier": "corpus_provenance",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://global-asp.github.io/storybooks-japan/stories/en/0008/#text09",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0066/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0072/#text03",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0072/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0087/#text03",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0089/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0141/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0294/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0315/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/en/0337/#text06",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0008/#text09",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0066/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0072/#text03",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0072/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0087/#text03",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0089/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0141/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0294/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0315/#text08",
+        "https://global-asp.github.io/storybooks-japan/stories/ja/0337/#text06"
+      ],
+      "rationale": "Paired English and Japanese story blocks with credited writers and translators. Both editions and the license are checked against the pinned publisher revision."
     },
     "guidetojapanese.org": {
       "name": "Tae Kim's Guide to Learning Japanese",

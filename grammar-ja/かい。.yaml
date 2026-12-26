@@ -3,6 +3,48 @@ ruleVersion: 8
 jmdictId: 2017770
 examples: []
 exampleSentences:
+- sentence: ヤスデのお母さんは「私の息子を見なかったかい？」と尋ねた。
+  translations:
+    en: Mother Millipede asked, “Have you seen my child?”
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0141/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0141/#text08
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0141:text08:55:104
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0141/#text08
+      publishedText: Mother Millipede asked, “Have you seen my child?”
+      publishedTextSHA256: da92e95f2cead05f22a626c63a87373e453ddbd55fae95c32057d10853770c3b
+    translation:
+      language: ja
+      sentenceID: 0141:page:7:segment:29:58
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0141/#text08
+      publishedText: ヤスデのお母さんは「私の息子を見なかったかい？」と尋ねた。
+      publishedTextSHA256: 31cdd74995b516edefd122b889caa1228fb89fe67f318432e7c5cf5b0a3690c6
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: '鶏とヤスデ — Winny Asara (text); Rion Nakamichi (Japanese translation); Magriet Brink (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=9094. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=9094
+      block: text08
+      englishRange:
+      - 55
+      - 104
+      japanesePageSHA256: a58aa86f938fa21ea38b04080996a4df6dd4cec4368f1c41b100ca474324b3ad
+      englishPageSHA256: 37d05f55be9565a71c6d3f6870a66b77c07d8f586d92f970ad82bbe3cd03b464
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 11
+      occurrenceID: sent_6c8a1b711cf294f790fe2db4c258122b
+      nativeID: 0141:page:7:segment:29:58
+      reviewState: unreviewed
 - sentence: "用意はいいかい。"
   translations:
     en: "Are you ready?"

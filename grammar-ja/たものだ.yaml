@@ -5,6 +5,48 @@ jmdictMappings:
   form: "た + もの + だ"
 examples: []
 exampleSentences:
+- sentence: 彼女はよく心地のいい音楽に合わせて体を揺らしたものでした。
+  translations:
+    en: She would sway to the soothing tune.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0315/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0315/#text08
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0315:text08:135:171
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0315/#text08
+      publishedText: She would sway to the soothing tune.
+      publishedTextSHA256: e1fdf04ab0894c15ffd6ac9e9c272065768ff73c78d22cc7716fe8e5d557cf8d
+    translation:
+      language: ja
+      sentenceID: 0315:page:7:segment:76:105
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0315/#text08
+      publishedText: 彼女はよく心地のいい音楽に合わせて体を揺らしたものでした。
+      publishedTextSHA256: adbaeaf211b1a389cbf51b4cc8dd2525aa0eca95bef2e6c594b7cad81b8f84af
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: 'サキマの歌 — Ursula Nafula (text); Miho Irie (Japanese translation); Peris Wachuka (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=13244. CC-BY-4.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=13244
+      block: text08
+      englishRange:
+      - 135
+      - 171
+      japanesePageSHA256: e0e3eaed2a3c3e42cf910ee4b0adb356cdf7d3aa473e0fabe12467b814ae11c7
+      englishPageSHA256: a5ae9a2d1a623ae83c995464ee62e3e06a7e4a84bae95c8789ab5cf5c99e33d6
+    sentenceDB:
+      sourceID: storybooks-japan-by4-ja
+      snapshotID: c06ccd4681b26e0ba9f663be19a5b8a9610da66f68843cc4462bccc32937c864
+      shard: jsonl/ja/storybooks-japan-by4-ja/000000.jsonl
+      line: 8
+      occurrenceID: sent_4d304e963dec81627ec7c5e13986ae5e
+      nativeID: 0315:page:7:segment:76:105
+      reviewState: unreviewed
 - sentence: "かつては私は毎朝ジョギングしていたものだ。"
   translations:
     en: "At one time, I used to go jogging every morning."

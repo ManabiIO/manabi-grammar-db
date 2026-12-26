@@ -19,6 +19,7 @@ from local_translation import source_only
 from schema_contract import ROOT, row_schema
 from talpco_examples import validate_talpco
 import ami_examples as ami
+import storybook_examples as storybooks
 import kyoto_examples as kyoto
 import realpersonachat as chat
 import vfd_examples as vfd
@@ -26,6 +27,7 @@ import wikipedia_examples as wikipedia
 import tanaka
 
 PROVIDER_VALIDATORS = {
+    storybooks.PROVIDER: storybooks.validate,
     chat.PROVIDER: chat.validate, vfd.PROVIDER: vfd.validate, wikipedia.PROVIDER: wikipedia.validate,
     kyoto.PROVIDER: kyoto.validate_kyoto, "TALPCo": validate_talpco, ami.PROVIDER: ami.validate,
 }

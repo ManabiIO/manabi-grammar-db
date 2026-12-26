@@ -1,0 +1,187 @@
+{
+  "revision": "812deb4d7089a6f616363c92c21750e077aac4d2",
+  "builds": {
+    "storybooks-japan-ja": {
+      "snapshotID": "5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f",
+      "sha256": "0448c60d745123b4eb44b690f2e013497b4a81954fdace8b205c44c4585ac797",
+      "documents": 20
+    },
+    "storybooks-japan-by4-ja": {
+      "snapshotID": "c06ccd4681b26e0ba9f663be19a5b8a9610da66f68843cc4462bccc32937c864",
+      "sha256": "6e8e0e5ddddbda0343214e117c67a73177588bd8b50287ff279a85177b510e8d",
+      "documents": 9
+    }
+  },
+  "selections": {
+    "grammar.ja.source.takoboto.737": {
+      "source": "storybooks-japan-ja",
+      "story": "0008",
+      "line": 4,
+      "nativeID": "0008:page:8",
+      "block": "text09",
+      "englishRange": [
+        0,
+        19
+      ],
+      "japanesePageSHA256": "4eef83fc6729974d6d3ab3a569f50c549f54b94b9c020b7bb1ae8cb9fa7c9a85",
+      "englishPageSHA256": "210fcfb5a05cd80b75e2e2d37d9e329eeb5cb0211ff3df49f98bc5a5a6581d03",
+      "englishSHA256": "5abff00c28a3f309d13738779a878490f0152be63e95d03a143d97c364b77fa4",
+      "japaneseSHA256": "16fa3deae5a6673bcdbb9edf47f63ecc517f0a9911354382d07870f35875460a",
+      "originalWork": "https://africanstorybook.org/reader.php?id=7292",
+      "exampleSHA256": "fa5a4ff9949914b9c065b2a2714bb7f97e70c50426813433a4da1defab38236e"
+    },
+    "grammar.ja.source.takoboto.714": {
+      "source": "storybooks-japan-ja",
+      "story": "0066",
+      "line": 6,
+      "nativeID": "0066:page:7:segment:0:33",
+      "block": "text08",
+      "englishRange": [
+        0,
+        68
+      ],
+      "japanesePageSHA256": "6fe76931b31ba4361600e7360b075461f818d7a4ad7b6e1126bcbbf6f233a9d4",
+      "englishPageSHA256": "7d225464c3513e8cb0182743f088ff8dd9e45b5b3ccde7a00fec17919384cfc2",
+      "englishSHA256": "8396b734c0d282b95d7b59ce217eee3c29c78853860e2be0af6255ffb6010cb1",
+      "japaneseSHA256": "60cfce419fe55360a669f69ef2481c42dd31776401d067dabfaa490296e9eecd",
+      "originalWork": "https://africanstorybook.org/reader.php?id=1880",
+      "exampleSHA256": "cebf3b8a3d14ce199c83856122e83fa050fa6382550be124c90eaba367a3cf84"
+    },
+    "grammar.ja.source.takoboto.1314": {
+      "source": "storybooks-japan-ja",
+      "story": "0072",
+      "line": 7,
+      "nativeID": "0072:page:2:segment:67:145",
+      "block": "text03",
+      "englishRange": [
+        100,
+        226
+      ],
+      "japanesePageSHA256": "3161912a9e4e204f00dae2fd9190f2bdbff764431f4db490b6eb90783030ea05",
+      "englishPageSHA256": "563cf1b00f09200b84503f8d6f8e2432f58c459da3d97696eb8b0d7987b8b35a",
+      "englishSHA256": "0ef2b48ddf00ff51bb4c4ed1135f5847896f5dcc505a9b806784ed1f09bccbcc",
+      "japaneseSHA256": "5130dce8028a65d44961d69c940c3f992140e5ee2dc89d8bf11f19b16b7fe6c4",
+      "originalWork": "https://africanstorybook.org/reader.php?id=2099",
+      "exampleSHA256": "b9b4b544ea1d11f67db3ad28bae03bd3825c8d3e69e311191658574204446b4a"
+    },
+    "grammar.ja.source.takoboto.1589": {
+      "source": "storybooks-japan-ja",
+      "story": "0072",
+      "line": 7,
+      "nativeID": "0072:page:7:segment:103:220",
+      "block": "text08",
+      "englishRange": [
+        207,
+        374
+      ],
+      "japanesePageSHA256": "3161912a9e4e204f00dae2fd9190f2bdbff764431f4db490b6eb90783030ea05",
+      "englishPageSHA256": "563cf1b00f09200b84503f8d6f8e2432f58c459da3d97696eb8b0d7987b8b35a",
+      "englishSHA256": "0b9eb00e2bec84da393d501839c310b140a60285c0463f1fe2d4b0332d7b9e09",
+      "japaneseSHA256": "9442dc81c77e8ee5bce1a0bf24a650d63580caa4a8cb67eafbf14324767f8c54",
+      "originalWork": "https://africanstorybook.org/reader.php?id=2099",
+      "exampleSHA256": "5f8700ba3fbd0e58f7fb2f66e69a265ae3ca0421800aaffde82a6daf88de930f"
+    },
+    "grammar.ja.source.takoboto.749": {
+      "source": "storybooks-japan-ja",
+      "story": "0087",
+      "line": 8,
+      "nativeID": "0087:page:2",
+      "block": "text03",
+      "englishRange": [
+        0,
+        18
+      ],
+      "japanesePageSHA256": "af016dfdf81dae12f09ed4a399adf6d4e62a605d9eca65d930ba3f982281a23f",
+      "englishPageSHA256": "b743ae00bb0c7303befe54a686bf7bb76783c32f5264031c6cde43aeadf3c831",
+      "englishSHA256": "07dd00c23b71264769750daf362d9c077fdbcf11790b4f6f976c5b096e0da613",
+      "japaneseSHA256": "542e8e0355fe4b9fe7990f7dc1e084c83e978e2b65b70347eae72ed018c6f2b3",
+      "originalWork": "https://africanstorybook.org/reader.php?id=10547",
+      "exampleSHA256": "f5076a8a537f7d89bd9b549e7c09c288a4ac16c481b0c12f740363b3b542a446"
+    },
+    "grammar.ja.source.takoboto.1773": {
+      "source": "storybooks-japan-ja",
+      "story": "0141",
+      "line": 11,
+      "nativeID": "0141:page:7:segment:29:58",
+      "block": "text08",
+      "englishRange": [
+        55,
+        104
+      ],
+      "japanesePageSHA256": "a58aa86f938fa21ea38b04080996a4df6dd4cec4368f1c41b100ca474324b3ad",
+      "englishPageSHA256": "37d05f55be9565a71c6d3f6870a66b77c07d8f586d92f970ad82bbe3cd03b464",
+      "englishSHA256": "da92e95f2cead05f22a626c63a87373e453ddbd55fae95c32057d10853770c3b",
+      "japaneseSHA256": "31cdd74995b516edefd122b889caa1228fb89fe67f318432e7c5cf5b0a3690c6",
+      "originalWork": "https://africanstorybook.org/reader.php?id=9094",
+      "exampleSHA256": "e5710806fdcffc7fbf862b1479aa85d32b76c9e72748b65c36cf4f828cad6bf5"
+    },
+    "grammar.ja.source.takoboto.776": {
+      "source": "storybooks-japan-ja",
+      "story": "0294",
+      "line": 16,
+      "nativeID": "0294:page:7:segment:129:158",
+      "block": "text08",
+      "englishRange": [
+        261,
+        306
+      ],
+      "japanesePageSHA256": "b4a0a7ddecdc894d88e8fba17acc8ccd449d727bb178ffe913116ee6be551775",
+      "englishPageSHA256": "e3efcae1494499e2f5d69f75653b10f2c1e6531753aff3c2b08ebc402eb880fb",
+      "englishSHA256": "3328c84651bf6fcae49749d42761d9b3d8afedb7ed22fcceb2e4059b7186819b",
+      "japaneseSHA256": "5c826b4c0f046f41a573169f5974df917dd7d278599e1a758333107990a14dc4",
+      "originalWork": "https://africanstorybook.org/reader.php?id=2094",
+      "exampleSHA256": "3cd54b2dd2bb1e4cd3873a231af82624a2a3209b31fce2e81c2920b9dcde1fae"
+    },
+    "grammar.ja.source.takoboto.1590": {
+      "source": "storybooks-japan-ja",
+      "story": "0337",
+      "line": 19,
+      "nativeID": "0337:page:5",
+      "block": "text06",
+      "englishRange": [
+        0,
+        53
+      ],
+      "japanesePageSHA256": "b4986e35f929ce997d9d70c637ab8fb23846d222436fd4244d6cc1141fb80712",
+      "englishPageSHA256": "5350d144ef4850afc21f2882c504fd504d39bafb88dcd49799a78fe66174673d",
+      "englishSHA256": "e652de01c432604162dadae4f3921ff4b543c294d28f2292383dacf0b29e9d40",
+      "japaneseSHA256": "e24062b96615a6dd2fa90d4924539a54193a596063b87fb5b2801e30a27f1549",
+      "originalWork": "https://africanstorybook.org/reader.php?id=2181",
+      "exampleSHA256": "db4de1c6448424453d51f0f072327a02cddff36550083cb5e921a1eebb89a848"
+    },
+    "grammar.ja.source.takoboto.1774": {
+      "source": "storybooks-japan-by4-ja",
+      "story": "0089",
+      "line": 2,
+      "nativeID": "0089:page:7:segment:33:57",
+      "block": "text08",
+      "englishRange": [
+        66,
+        94
+      ],
+      "japanesePageSHA256": "3a3d7bfeba0ddffab009e7e1956842e76d0ecec888811076cc66c9fd0d28bc20",
+      "englishPageSHA256": "ee29642c2515662d2cb7823634639f89c6d3239bc3517462b571d6b7553741d1",
+      "englishSHA256": "7ee17cad9d99fcf43cf5173c41dd0f109cde86bfc82a94cfc5ef63022b04f24c",
+      "japaneseSHA256": "9869f9338804cb15e90d9a31852732dd0ded0810fee47303c440883bc038af10",
+      "originalWork": "https://africanstorybook.org/reader.php?id=13545",
+      "exampleSHA256": "468c676ace8b53f7872036d1b917c6bbd627bd3b0a145d462674ed6e33076423"
+    },
+    "grammar.ja.source.takoboto.1550": {
+      "source": "storybooks-japan-by4-ja",
+      "story": "0315",
+      "line": 8,
+      "nativeID": "0315:page:7:segment:76:105",
+      "block": "text08",
+      "englishRange": [
+        135,
+        171
+      ],
+      "japanesePageSHA256": "e0e3eaed2a3c3e42cf910ee4b0adb356cdf7d3aa473e0fabe12467b814ae11c7",
+      "englishPageSHA256": "a5ae9a2d1a623ae83c995464ee62e3e06a7e4a84bae95c8789ab5cf5c99e33d6",
+      "englishSHA256": "e1fdf04ab0894c15ffd6ac9e9c272065768ff73c78d22cc7716fe8e5d557cf8d",
+      "japaneseSHA256": "adbaeaf211b1a389cbf51b4cc8dd2525aa0eca95bef2e6c594b7cad81b8f84af",
+      "originalWork": "https://africanstorybook.org/reader.php?id=13244",
+      "exampleSHA256": "988e292e5ef9056f4e001fa46502ea8a680823dc0b2ecd938f421f47324015a6"
+    }
+  }
+}

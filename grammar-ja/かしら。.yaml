@@ -3,6 +3,48 @@ ruleVersion: 8
 jmdictId: 1002800
 examples: []
 exampleSentences:
+- sentence: 「オレンジの木さん、あなたの実は熟れたかしら？」
+  translations:
+    en: “Are your oranges ripe yet?”
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0089/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0089/#text08
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0089:text08:66:94
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0089/#text08
+      publishedText: “Are your oranges ripe yet?”
+      publishedTextSHA256: 7ee17cad9d99fcf43cf5173c41dd0f109cde86bfc82a94cfc5ef63022b04f24c
+    translation:
+      language: ja
+      sentenceID: 0089:page:7:segment:33:57
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0089/#text08
+      publishedText: 「オレンジの木さん、あなたの実は熟れたかしら？」
+      publishedTextSHA256: 9869f9338804cb15e90d9a31852732dd0ded0810fee47303c440883bc038af10
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: '草木に話しかけるカライ — Ursula Nafula (text); Aiko Komatsu (Japanese translation); Jesse Pietersen (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=13545. CC-BY-4.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=13545
+      block: text08
+      englishRange:
+      - 66
+      - 94
+      japanesePageSHA256: 3a3d7bfeba0ddffab009e7e1956842e76d0ecec888811076cc66c9fd0d28bc20
+      englishPageSHA256: ee29642c2515662d2cb7823634639f89c6d3239bc3517462b571d6b7553741d1
+    sentenceDB:
+      sourceID: storybooks-japan-by4-ja
+      snapshotID: c06ccd4681b26e0ba9f663be19a5b8a9610da66f68843cc4462bccc32937c864
+      shard: jsonl/ja/storybooks-japan-by4-ja/000000.jsonl
+      line: 2
+      occurrenceID: sent_c5350d1a89d06a58da585f3ad0b72b29
+      nativeID: 0089:page:7:segment:33:57
+      reviewState: unreviewed
 - sentence: "どちらの道が一番近いかしら。"
   translations:
     en: "I wonder which way is the shortest."

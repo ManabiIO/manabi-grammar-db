@@ -3,6 +3,48 @@ ruleVersion: 2
 jmdictId: 2029100
 examples: []
 exampleSentences:
+- sentence: そのバナナは今まで食べたバナナで一番甘くて美味しかったわ！
+  translations:
+    en: It was the sweetest banana I had ever tasted.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0294/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0294/#text08
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0294:text08:261:306
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0294/#text08
+      publishedText: It was the sweetest banana I had ever tasted.
+      publishedTextSHA256: 3328c84651bf6fcae49749d42761d9b3d8afedb7ed22fcceb2e4059b7186819b
+    translation:
+      language: ja
+      sentenceID: 0294:page:7:segment:129:158
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0294/#text08
+      publishedText: そのバナナは今まで食べたバナナで一番甘くて美味しかったわ！
+      publishedTextSHA256: 5c826b4c0f046f41a573169f5974df917dd7d278599e1a758333107990a14dc4
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'おばあちゃんのバナナ — Ursula Nafula (text); Yoshimi Matsui (Japanese translation); Catherine Groenewald (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=2094. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=2094
+      block: text08
+      englishRange:
+      - 261
+      - 306
+      japanesePageSHA256: b4a0a7ddecdc894d88e8fba17acc8ccd449d727bb178ffe913116ee6be551775
+      englishPageSHA256: e3efcae1494499e2f5d69f75653b10f2c1e6531753aff3c2b08ebc402eb880fb
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 16
+      occurrenceID: sent_05d5122528b7b498244ae6986c28b453
+      nativeID: 0294:page:7:segment:129:158
+      reviewState: unreviewed
 - sentence: "とても新しいコートは買えないわ。"
   translations:
     en: "I can't afford a new coat."

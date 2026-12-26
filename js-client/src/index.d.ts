@@ -39,7 +39,7 @@ export interface GrammarExampleVariantRow {
 }
 
 export interface LessonExampleOptions {
-    /** Keep documented human translations, reviewed translations and original English transcripts. */
+    /** Keep documented human translations, reviewed translations and English source texts such as transcripts and story passages. */
     humanEnglishOnly?: boolean;
 }
 

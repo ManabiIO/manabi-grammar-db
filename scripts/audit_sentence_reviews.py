@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 from content import public_catalog
 import kyoto_examples as kyoto
+import storybook_examples as storybooks
 from select_kyoto import check_admission
 
 # Sentence DB c11552e, tools/coverage-20261212.json and tools/review-holds-20261212.tsv.
@@ -41,7 +42,9 @@ def review_matches(rows, holds):
     for *_, data in rows:
         for index, example in enumerate(data.get("exampleSentences", [])):
             provenance = example["provenance"]
-            source = SOURCES[provenance["provider"]]
+            provider = provenance["provider"]
+            source = (provenance["sentenceDB"]["sourceID"] if provider == storybooks.PROVIDER
+                      else SOURCES[provider])
             japanese = sha(example["sentence"])
             checked += 1
             fields = {"japanese": "-"}

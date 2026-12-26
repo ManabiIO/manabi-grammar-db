@@ -114,7 +114,7 @@
           },
           "translationOrigin": {
             "enum": ["source-unknown", "human", "human-reviewed", "human-original", "ai"],
-            "description": "Origin of the English text. Human-original identifies an English transcript translated professionally into Japanese. Source-unknown means a verbatim source pair whose translation method is unspecified."
+            "description": "Origin of the English text. Human-original identifies a documented English source text with a credited Japanese translation. Source-unknown means a verbatim source pair whose translation method is unspecified."
           },
           "translationEvidence": { "$ref": "#/$defs/attributedSentence/properties/url" },
           "provenance": {
@@ -191,7 +191,7 @@
       "additionalProperties": false
     },
     "exampleProvenance": {
-      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/amiProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}, {"$ref": "#/$defs/wikipediaProvenance"}]
+      "oneOf": [{"$ref": "#/$defs/tatoebaProvenance"}, {"$ref": "#/$defs/tatoebaOriginal"}, {"$ref": "#/$defs/talpcoProvenance"}, {"$ref": "#/$defs/amiProvenance"}, {"$ref": "#/$defs/storybookProvenance"}, {"$ref": "#/$defs/kyotoProvenance"}, {"$ref": "#/$defs/realPersonaChatProvenance"}, {"$ref": "#/$defs/vfdProvenance"}, {"$ref": "#/$defs/wikipediaProvenance"}]
     },
     "wikipediaProvenance": {
       "type": "object",
@@ -419,6 +419,58 @@
             "line": {"type": "integer", "minimum": 1, "maximum": 1372}
           }
         }
+      }
+    },
+    "storybookProvenance": {
+      "type": "object",
+      "required": ["provider", "original", "translation", "translationRelation", "license", "attribution", "modifications", "edition", "sentenceDB"],
+      "additionalProperties": false,
+      "properties": {
+        "provider": {"const": "Storybooks Japan"},
+        "original": {"$ref": "#/$defs/storyCitation", "properties": {"language": {"const": "en"}}},
+        "translation": {"$ref": "#/$defs/storyCitation", "properties": {"language": {"const": "ja"}}},
+        "translationRelation": {"const": "english-original"},
+        "license": {"$ref": "#/$defs/exampleLicense"},
+        "attribution": {"type": "string", "minLength": 1},
+        "modifications": {"type": "string", "minLength": 1},
+        "edition": {
+          "type": "object",
+          "required": ["originalWork", "block", "englishRange", "japanesePageSHA256", "englishPageSHA256"],
+          "additionalProperties": false,
+          "properties": {
+            "originalWork": {"$ref": "#/$defs/attributedSentence/properties/url"},
+            "block": {"type": "string", "pattern": "^text[0-9]{2}$"},
+            "englishRange": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+            "japanesePageSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"},
+            "englishPageSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"}
+          }
+        },
+        "sentenceDB": {
+          "type": "object",
+          "required": ["sourceID", "snapshotID", "shard", "line", "occurrenceID", "nativeID", "reviewState"],
+          "additionalProperties": false,
+          "properties": {
+            "sourceID": {"enum": ["storybooks-japan-ja", "storybooks-japan-by4-ja"]},
+            "snapshotID": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"},
+            "shard": {"type": "string", "pattern": "^jsonl/ja/storybooks-japan(-by4)?-ja/000000[.]jsonl$"},
+            "line": {"type": "integer", "minimum": 1},
+            "occurrenceID": {"type": "string", "pattern": "^sent_[a-f0-9]{32}$"},
+            "nativeID": {"type": "string", "pattern": "^[0-9]{4}:page:[1-9][0-9]*(:segment:[0-9]+:[0-9]+)?$"},
+            "reviewState": {"const": "unreviewed"}
+          }
+        }
+      }
+    },
+    "storyCitation": {
+      "type": "object",
+      "required": ["language", "sentenceID", "url", "publishedText", "publishedTextSHA256"],
+      "additionalProperties": false,
+      "properties": {
+        "language": {"enum": ["ja", "en"]},
+        "sentenceID": {"type": "string", "pattern": "^[0-9]{4}:(text[0-9]{2}:[0-9]+:[0-9]+|page:[1-9][0-9]*(:segment:[0-9]+:[0-9]+)?)$"},
+        "url": {"$ref": "#/$defs/attributedSentence/properties/url"},
+        "publishedText": {"$ref": "#/$defs/attributedSentence/properties/publishedText"},
+        "publishedTextSHA256": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"}
       }
     },
     "amiProvenance": {

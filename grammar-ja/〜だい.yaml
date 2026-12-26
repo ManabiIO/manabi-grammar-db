@@ -3,6 +3,48 @@ ruleVersion: 3
 jmdictId: 2097680
 examples: []
 exampleSentences:
+- sentence: 驚いたことに、犬が扉を開けて、「何がほしいんだい？」と言いました。
+  translations:
+    en: To her surprise, a dog opened the door and said, “What do you want?”
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0066/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0066/#text08
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0066:text08:0:68
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0066/#text08
+      publishedText: To her surprise, a dog opened the door and said, “What do you want?”
+      publishedTextSHA256: 8396b734c0d282b95d7b59ce217eee3c29c78853860e2be0af6255ffb6010cb1
+    translation:
+      language: ja
+      sentenceID: 0066:page:7:segment:0:33
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0066/#text08
+      publishedText: 驚いたことに、犬が扉を開けて、「何がほしいんだい？」と言いました。
+      publishedTextSHA256: 60cfce419fe55360a669f69ef2481c42dd31776401d067dabfaa490296e9eecd
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'ノジベレと三本の髪の毛 — Tessa Welch (text); Masato Tanaka (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=1880. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=1880
+      block: text08
+      englishRange:
+      - 0
+      - 68
+      japanesePageSHA256: 6fe76931b31ba4361600e7360b075461f818d7a4ad7b6e1126bcbbf6f233a9d4
+      englishPageSHA256: 7d225464c3513e8cb0182743f088ff8dd9e45b5b3ccde7a00fec17919384cfc2
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 6
+      occurrenceID: sent_4fda46910757ba585819f07b47fa76f9
+      nativeID: 0066:page:7:segment:0:33
+      reviewState: unreviewed
 - sentence: "君たち二人は何してるんだい？"
   translations:
     en: "What're you two doing?"

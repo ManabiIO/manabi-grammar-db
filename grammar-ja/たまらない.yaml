@@ -3,6 +3,48 @@ ruleVersion: 7
 jmdictId: 1211340
 examples: []
 exampleSentences:
+- sentence: けれども、兄弟の一人はお日さまのいる風景を見たくて、外出したくてたまらなくなりました。
+  translations:
+    en: But one of the boys longed to go out in the sunlight.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0337/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0337/#text06
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0337:text06:0:53
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0337/#text06
+      publishedText: But one of the boys longed to go out in the sunlight.
+      publishedTextSHA256: e652de01c432604162dadae4f3921ff4b543c294d28f2292383dacf0b29e9d40
+    translation:
+      language: ja
+      sentenceID: 0337:page:5
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0337/#text06
+      publishedText: けれども、兄弟の一人はお日さまのいる風景を見たくて、外出したくてたまらなくなりました。
+      publishedTextSHA256: e24062b96615a6dd2fa90d4924539a54193a596063b87fb5b2801e30a27f1549
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'ワックスの子供たち — Southern African Folktale (text); Shinji Kanda (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=2181. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=2181
+      block: text06
+      englishRange:
+      - 0
+      - 53
+      japanesePageSHA256: b4986e35f929ce997d9d70c637ab8fb23846d222436fd4244d6cc1141fb80712
+      englishPageSHA256: 5350d144ef4850afc21f2882c504fd504d39bafb88dcd49799a78fe66174673d
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 19
+      occurrenceID: sent_cadb5d9e3a75b79a020ed88098cd0198
+      nativeID: 0337:page:5
+      reviewState: unreviewed
 - sentence: "冷たいものを飲みたくてたまらない。"
   translations:
     en: "I'm dying for a cold drink."

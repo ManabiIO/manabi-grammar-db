@@ -3,6 +3,48 @@ ruleVersion: 3
 jmdictId: 1469800
 examples: []
 exampleSentences:
+- sentence: なにしてるの？
+  translations:
+    en: What are you doing?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0008/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0008/#text09
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0008:text09:0:19
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0008/#text09
+      publishedText: What are you doing?
+      publishedTextSHA256: 5abff00c28a3f309d13738779a878490f0152be63e95d03a143d97c364b77fa4
+    translation:
+      language: ja
+      sentenceID: 0008:page:8
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0008/#text09
+      publishedText: なにしてるの？
+      publishedTextSHA256: 16fa3deae5a6673bcdbb9edf47f63ecc517f0a9911354382d07870f35875460a
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'なにしてるの？ — Nina Orange (text); dohliam (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=7292. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=7292
+      block: text09
+      englishRange:
+      - 0
+      - 19
+      japanesePageSHA256: 4eef83fc6729974d6d3ab3a569f50c549f54b94b9c020b7bb1ae8cb9fa7c9a85
+      englishPageSHA256: 210fcfb5a05cd80b75e2e2d37d9e329eeb5cb0211ff3df49f98bc5a5a6581d03
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 4
+      occurrenceID: sent_f0870b6443bda7858d21e430a26d8fd9
+      nativeID: 0008:page:8
+      reviewState: unreviewed
 - sentence: "ＣＤをどれくらい持っているの。"
   translations:
     en: "How many CDs do you have?"

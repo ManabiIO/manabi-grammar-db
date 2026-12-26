@@ -3,6 +3,48 @@ ruleVersion: 4
 jmdictId: 1002940
 examples: []
 exampleSentences:
+- sentence: 誰に読んであげようかな？
+  translations:
+    en: Who can I read to?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0087/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0087/#text03
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0087:text03:0:18
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0087/#text03
+      publishedText: Who can I read to?
+      publishedTextSHA256: 07dd00c23b71264769750daf362d9c077fdbcf11790b4f6f976c5b096e0da613
+    translation:
+      language: ja
+      sentenceID: 0087:page:2
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0087/#text03
+      publishedText: 誰に読んであげようかな？
+      publishedTextSHA256: 542e8e0355fe4b9fe7990f7dc1e084c83e978e2b65b70347eae72ed018c6f2b3
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: '本を読むのが好き！ — Letta Machoga (text); Tetsuya Okabe (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=10547. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=10547
+      block: text03
+      englishRange:
+      - 0
+      - 18
+      japanesePageSHA256: af016dfdf81dae12f09ed4a399adf6d4e62a605d9eca65d930ba3f982281a23f
+      englishPageSHA256: b743ae00bb0c7303befe54a686bf7bb76783c32f5264031c6cde43aeadf3c831
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 8
+      occurrenceID: sent_af7130deb3131ee74302ae4f4bee94bc
+      nativeID: 0087:page:2
+      reviewState: unreviewed
 - sentence: "君の誕生日には何を贈ろうかな？"
   translations:
     en: "I wonder what I should get you for your birthday."
