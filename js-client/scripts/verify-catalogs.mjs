@@ -578,6 +578,10 @@ try {
         }
     }
     const queryShared = bundle && indexSharedLessonSources(bundle, rows, registrySHA256);
+    const illustratedSenses = new Set();
+    const illustratedLessons = new Set();
+    counts.wiktionaryExamplePlacements = 0;
+    counts.wiktionaryExamples = 0;
     counts.lessonsWithHumanEnglish = 0;
     for (const row of rows) {
         const { data } = row;
@@ -734,6 +738,16 @@ try {
             coverage.placements++;
             const ref = refs.get(entry.referenceID);
             assert.equal(source.id, ref.sourceID, entry.referenceID);
+            if (entry.usageExamples !== undefined) {
+                assert.equal(source.id, 'wiktionary', entry.referenceID);
+                assert.deepEqual(entry.usageExamples.map(pair => pair.line), ref.selector.exampleLines, entry.referenceID);
+                illustratedLessons.add(ruleID);
+                counts.wiktionaryExamplePlacements += entry.usageExamples.length;
+                if (!illustratedSenses.has(entry.referenceID)) {
+                    counts.wiktionaryExamples += entry.usageExamples.length;
+                    illustratedSenses.add(entry.referenceID);
+                }
+            }
             if (source.id === 'takoboto' && entry.senseEvidence) {
                 for (const proof of entry.senseEvidence) {
                     assert.ok(results.some(r => r.source.id === 'ninjal' &&
@@ -778,6 +792,11 @@ try {
     assert.equal(counts.placements, jgram.entries.length + wiki.entries.length + jaWiki.entries.length + answers.entries.length +
         ninjal.entries.reduce((n, e) => n + e.bindings.length, 0), 'Unexpected unbound placements');
     assert.equal(counts.directCaptures, history.captures.filter(c => c.currentBinding).length, 'Unresolved JGram captures');
+    counts.wiktionaryIllustratedSenses = illustratedSenses.size;
+    counts.wiktionaryIllustratedLessons = illustratedLessons.size;
+    assert.equal(counts.wiktionaryExamples,
+        registry.references.reduce((n, ref) => n + (ref.selector?.exampleLines?.length ?? 0), 0),
+        'Missing Wiktionary examples');
     counts.bySource = Object.fromEntries(Array.from(bySource, ([id, { rules, references, placements }]) =>
         [id, { rules: rules.size, references: references.size, placements }]));
     console.log(JSON.stringify({ ...counts, uniqueGuideURLs: uniqueLinks.size }));

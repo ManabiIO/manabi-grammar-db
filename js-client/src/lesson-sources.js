@@ -30,7 +30,27 @@ function validSelector(selector) {
     return tags(take, ['p', 'h2', 'ul', 'ol', 'pattern', 'linkedList']) && take.length > 0;
 }
 
-export function validUsageNotes(entry) {
+function validExamples(entry) {
+    const lines = entry.selector?.exampleLines;
+    const examples = entry.usageExamples;
+    if (lines === undefined && examples === undefined) return true;
+    if (entry.contentLanguage !== 'en' || entry.selector?.sectionPath?.[0] !== 'Japanese' ||
+        !Array.isArray(lines) || !lines.length || !Array.isArray(examples) || examples.length !== lines.length) {
+        return false;
+    }
+    return Array.from(lines).every((line, i) => {
+        const pair = examples[i];
+        const en = pair?.translations?.en;
+        return Number.isSafeInteger(line) && line > (i ? lines[i - 1] : 0) &&
+            pair?.line === line && pair.translationOrigin === 'source-unknown' &&
+            Object.keys(pair).length === 4 && nonempty(pair.sentence) && /[一-龯ぁ-ゖァ-ヺ]/u.test(pair.sentence) &&
+            nonempty(en) && Object.keys(pair.translations).length === 1 && /[a-z]/i.test(en) &&
+            !en.trimStart().startsWith(aiPrefix) && !/[<>{}\[\]\x00-\x1f]/.test(pair.sentence + en);
+    });
+}
+
+export function validWiktionaryAnnotations(entry) {
+    if (!validExamples(entry)) return false;
     const lines = entry.selector?.usageLines;
     const notes = entry.usageNotes;
     if (lines === undefined && notes === undefined) return true;
@@ -89,8 +109,8 @@ export function lookupLessonSources(bundle, row, registrySHA256) {
                 source.attributionURL && source.release?.assets?.['grammar.sqlite'],
             ninjal: () => entry.usage?.trim() && entry.memberSHA256 && source.attributionURL && source.archiveSHA256,
             jlse: () => validStackExchangeEntry(entry),
-            wiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validUsageNotes(entry),
-            jawiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validUsageNotes(entry),
+            wiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validWiktionaryAnnotations(entry),
+            jawiktionary: () => entry.excerpt?.trim() && entry.historyURL && entry.selector?.sectionPath?.length && validWiktionaryAnnotations(entry),
         };
         if (!complete[name]()) throw new Error('Incomplete lesson source ' + id);
         return { source, entry };

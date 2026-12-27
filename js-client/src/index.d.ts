@@ -217,6 +217,14 @@ export type GrammarJLPTLevel = {
     source: { id: string; name: string };
 });
 
+/** Keep the parent entry's source, history, attribution and license with these pairs. */
+export interface WiktionaryUsageExample {
+    line: number;
+    sentence: string;
+    translations: { en: string };
+    translationOrigin: 'source-unknown';
+}
+
 export interface WiktionaryCatalogEntry {
     ruleID: string;
     ruleVersion: number;
@@ -226,7 +234,8 @@ export interface WiktionaryCatalogEntry {
     pageTitle: string;
     revision: number;
     wikitextSHA256: string;
-    selector: { sectionPath: string[]; definitionPath: number[]; usageLines?: number[] };
+    selector: { sectionPath: string[]; definitionPath: number[]; usageLines?: number[]; exampleLines?: number[] };
+    usageExamples?: WiktionaryUsageExample[];
     usageNotes?: Array<{ line: number; text: string }>;
     reviewedAt: string;
     contentLanguage: 'en' | 'ja';
@@ -602,6 +611,7 @@ export interface LessonSourceEntry {
     excerpt?: string;
     meaning?: string;
     usage?: string;
+    usageExamples?: WiktionaryUsageExample[];
     [key: string]: unknown;
 }
 

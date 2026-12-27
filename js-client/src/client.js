@@ -1,4 +1,4 @@
-import { lessonExamplePreviewForRow, lessonExamplesForRow, validStackExchangeEntry, validUsageNotes } from './lesson-sources.js';
+import { lessonExamplePreviewForRow, lessonExamplesForRow, validStackExchangeEntry, validWiktionaryAnnotations } from './lesson-sources.js';
 import { validCommentLink } from './relationship-graph.js';
 import { indexNinjalComparisons } from './ninjal.js';
 import { openReadonlySnapshot } from './snapshot.js';
@@ -666,7 +666,7 @@ export class ManabiGrammarDbClient {
                 !pageTitle || !entry.excerpt?.trim() ||
                 !Number.isSafeInteger(entry.revision) || entry.revision < 1 ||
                 !/^[0-9a-f]{64}$/.test(entry.wikitextSHA256) ||
-                !validUsageNotes(entry) ||
+                !validWiktionaryAnnotations(entry) ||
                 entry.sourceURL !== base + '&oldid=' + entry.revision + fragment ||
                 entry.historyURL !== base + '&action=history') {
                 throw new Error('Stale or invalid Wiktionary binding');

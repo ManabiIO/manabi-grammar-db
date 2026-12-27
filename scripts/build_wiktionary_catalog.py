@@ -239,6 +239,66 @@ def select_usage_notes(wikitext, selector, edition="en"):
     return notes
 
 
+def render_example(raw):
+    """Only plain, bilingual Japanese usage examples. Reject refs, quotes and named parameters."""
+    match = re.fullmatch(r"\{\{ja-usex(?:-inline)?\|([^{}<>=\x00-\x1f]+)\}\}", raw)
+    if not match:
+        raise ValueError("Unsupported Wiktionary example template")
+    # Resolve simple links before splitting arguments, since a displayed
+    # inflection may differ from the target. Require labels on section links.
+    link = (r"\[\[([^\[\]|:#]+)(?:(?:#(?:Verb|Etymology)[ _][1-9][0-9]*)?"
+            r"\|([^\[\]|:#]+))?\]\]")
+    value = re.sub(link, lambda m: m[2] or m[1], match[1])
+    value = re.sub(r"'''((?:[^'|]|'(?!'))+)'''", r"\1", value)
+    if re.search(r"[\[\]]|''|https?://", value):
+        raise ValueError("Unsupported Wiktionary example markup")
+    parts = value.split("|")
+    if len(parts) == 3:
+        reading = parts.pop(1)
+        if not re.fullmatch(r"[ぁ-ゖァ-ヺー。、？！「」…!% ^.-]+", reading) or not re.search(r"[ぁ-ゖァ-ヺ]", reading):
+            raise ValueError("Unexpected Wiktionary example reading")
+    if len(parts) != 2:
+        raise ValueError("Expected a Japanese example and its English translation")
+    # Spaces and % mark divisions for the reading and transliteration.
+    sentence = parts[0].replace(" ", "").replace("%", "")
+    english = parts[1]
+    if (not re.fullmatch(r"[一-龯ぁ-ゖァ-ヺー々０-９。、？！「」…!]+", sentence)
+            or not re.search(r"[一-龯ぁ-ゖァ-ヺ]", sentence)
+            or not re.fullmatch(r"""[a-zA-Z0-9 ,.!?'’"/;()—→…-]+""", english)
+            or english.strip() != english or not re.search(r"[A-Za-z]", english)):
+        raise ValueError("Unsupported Wiktionary example text")
+    return {"sentence": sentence, "translations": {"en": english}, "translationOrigin": "source-unknown"}
+
+
+def select_examples(wikitext, selector, edition="en"):
+    """Keep only reviewed lines in the run of examples directly under this exact sense."""
+    if "exampleLines" not in selector:
+        return []
+    lines = selector["exampleLines"]
+    if (edition != "en" or not isinstance(lines, list) or not lines
+            or any(type(n) != int or n < 1 for n in lines) or sorted(set(lines)) != lines):
+        raise ValueError("Expected ordered English Wiktionary example lines")
+    start, _ = definition_line(wikitext, selector)
+    depth = len(selector["definitionPath"])
+    marker = "#" * depth + ": "
+    source = wikitext.splitlines()
+    if start < len(source) and source[start].startswith(marker + "{{syn"):
+        # Some senses declare synonyms before their examples. Only consume
+        # one complete same-depth declaration, using the graph's parser.
+        from wiktionary_relationships import parse_terms
+        parse_terms(source[start], depth, "synonym")
+        start += 1
+    examples = []
+    for number, line in enumerate(source[start:], start + 1):
+        if not line.startswith(marker + "{{ja-usex"):
+            break
+        if number in lines:
+            examples.append({"line": number, **render_example(line[len(marker):])})
+    if len(examples) != len(lines):
+        raise ValueError("Wiktionary example outside the selected definition")
+    return examples
+
+
 def download(reference):
     revision = reference["revision"]
     query = urlencode({"action": "query", "revids": revision, "prop": "revisions",
@@ -326,6 +386,7 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
                 base = wiki_base(ref) + "index.php?title=" + quote(ref["pageTitle"], safe="")
                 fragment = "#Japanese" if edition == "en" else ""
                 notes = select_usage_notes(text, ref["selector"], edition)
+                examples = select_examples(text, ref["selector"], edition)
                 entries.append({
                     "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "referenceID": key,
                     "title": ref["title"], "pageID": ref["pageID"], "pageTitle": ref["pageTitle"],
@@ -333,6 +394,7 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
                     "reviewedAt": ref["reviewedAt"], "contentLanguage": edition, "targetLanguage": "ja",
                     "excerpt": select_definition(text, ref["selector"], edition),
                     **({"usageNotes": notes} if notes else {}),
+                    **({"usageExamples": examples} if examples else {}),
                     "sourceURL": f"{base}&oldid={revision}{fragment}", "historyURL": base + "&action=history",
                 })
                 used.add(key)

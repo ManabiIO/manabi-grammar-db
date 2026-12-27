@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_wiktionary_catalog import build_catalog, read_revision, select_definition, select_usage_notes
+from build_wiktionary_catalog import build_catalog, read_revision, select_definition, select_examples, select_usage_notes
 from content import ROOT, load_registry
 
 
@@ -26,6 +26,49 @@ class WiktionaryCatalogTests(unittest.TestCase):
             self.assertEqual(select_definition(body, {**self.selector, "definitionPath": path}), expected)
         with self.assertRaisesRegex(ValueError, "exactly one"):
             select_definition(body, self.selector)
+
+    def test_examples_stay_with_the_numbered_sense_and_keep_published_english(self):
+        lead = "==Japanese==\n===Particle===\n#A\n## B\n"
+        first = "##: {{ja-usex|[[甲#Verb 2|甲%乙]] '''丙'''。|こう%おつ へい。|'''Don't''' [[skip]] it.}}"
+        second = "##: {{ja-usex-inline|甲！|A!}}"
+        body = lead + first + "\n" + second + "\n## C\n" + first
+        select = {**self.selector, "exampleLines": [5, 6]}
+        pairs = select_examples(body, select)
+        self.assertEqual(pairs, [
+            {"line": 5, "sentence": "甲乙丙。", "translations": {"en": "Don't skip it."},
+             "translationOrigin": "source-unknown"},
+            {"line": 6, "sentence": "甲！", "translations": {"en": "A!"},
+             "translationOrigin": "source-unknown"},
+        ])
+        self.assertEqual(select_examples(body, self.selector), [])
+        self.assertEqual(select_examples(body, {**select, "exampleLines": [6]}), pairs[1:])
+        for lines in ([8], [6, 5], [5, 5], [True], [5, 9], [0], [], "5"):
+            with self.subTest(lines=lines), self.assertRaises(ValueError):
+                select_examples(body, {**select, "exampleLines": lines})
+        with self.assertRaises(ValueError):
+            select_examples(body, select, "ja")
+        for marker in ("#:", "###:", "##*:", "##*", "*:", "##: {{quote-book|"):
+            with self.subTest(marker=marker), self.assertRaises(ValueError):
+                select_examples(body.replace("##:", marker, 1), {**select, "exampleLines": [6]})
+
+    def test_examples_may_follow_one_same_depth_synonym_declaration(self):
+        body = "==Japanese==\n===Particle===\n# A\n## B\n%s\n##: {{ja-usex|甲|A}}"
+        select = {**self.selector, "exampleLines": [6]}
+        for term in ("##: {{synonyms|ja|甲|tr=a}}", "##: {{syn|ja|甲<t:a>}}"):
+            self.assertEqual(select_examples(body % term, select)[0]["line"], 6)
+        for term in ("#: {{syn|ja|乙}}", "##: {{syn|en|A}}", "##: {{syn|ja|乙|ref=url}}",
+                     "##: {{syn|ja|乙}} other", "##: {{syn|ja|乙}}\n##: {{syn|ja|甲}}"):
+            with self.subTest(term=term), self.assertRaises(ValueError):
+                select_examples(body % term, {**select, "exampleLines": [6 + term.count("\n")]})
+
+    def test_examples_reject_quotation_metadata_extra_arguments_and_unsupported_markup(self):
+        body = "==Japanese==\n===Particle===\n# A\n## B\n##: {{ja-usex|%s}}"
+        select = {**self.selector, "exampleLines": [5]}
+        for raw in ("甲", "甲|こう", "甲|A|ref=book", "甲|こう|A|B", "甲|{{q|A}}", "甲|<ref>A</ref>",
+                    "甲|[[File:A|B]]", "甲|[[a#b]]", "甲|'''A", "甲|A\\nB", "甲|AI translation: A",
+                    "甲|A|B", "甲|[https://example.org A]", "A|B", "甲|", "甲|a=1"):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                select_examples(body % raw, select)
 
     def test_only_selected_usage_notes_from_the_matching_section(self):
         body = ("==Japanese==\n===Particle===\n# A\n====Usage notes====\n"

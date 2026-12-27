@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ManabiGrammarDbClient } from '../dist/index.js';
+import { lookupLessonSources, ManabiGrammarDbClient } from '../dist/index.js';
 
 const directory = dirname(fileURLToPath(import.meta.url));
 const distDir = join(directory, '..', 'dist');
@@ -112,6 +112,48 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         const result = client.getWiktionaryDefinitions(ruleID, { schemaVersion: 1, source, entries });
         expect(result).toHaveLength(ids.length);
         expect(result[0].entry.sourceURL).toContain('%28test%29%27%21%2A');
+    });
+
+    it('matches every illustration to a cited sense without inferring translation authorship', () => {
+        const ruleID = 'grammar.ja.rerurareru.suffix';
+        const row = client.getByRuleID(ruleID);
+        const ruleVersion = row.data.ruleVersion;
+        const references = row.data.referenceBindings[0].references.filter(id => id.startsWith('wiktionary:'));
+        expect(references.length).toBeGreaterThan(0);
+        const source = {
+            id: 'wiktionary', attribution: 'Contributors', modifications: 'Plain text',
+            licenseID: 'CC-BY-SA-4.0', licenseURL: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        };
+        const base = 'https://en.wiktionary.org/w/index.php?title=test';
+        const pair = { line: 4, sentence: '甲', translations: { en: 'A' }, translationOrigin: 'source-unknown' };
+        const selector = { sectionPath: ['Japanese', 'Suffix'], definitionPath: [1], exampleLines: [4] };
+        const entries = references.map(referenceID => ({
+            ruleID, ruleVersion, referenceID, sourceID: source.id, pageTitle: 'test', targetLanguage: 'ja',
+            contentLanguage: 'en', revision: 1, wikitextSHA256: 'a'.repeat(64), excerpt: 'A',
+            sourceURL: base + '&oldid=1#Japanese', historyURL: base + '&action=history',
+            selector, usageExamples: [pair],
+        }));
+        const binding = { ruleVersion, readerLanguage: 'en', references };
+        const selected = { ...row, data: { ...row.data, referenceBindings: [binding] } };
+        const run = (list, portable) => portable
+            ? lookupLessonSources({
+                schemaVersion: 1, registrySHA256: 'a'.repeat(64), sources: { wiktionary: source },
+                lessons: { [ruleID]: binding }, entries: Object.fromEntries(list.map(e => [e.referenceID, e])),
+            }, selected, 'a'.repeat(64))
+            : client.getWiktionaryDefinitions(ruleID, { schemaVersion: 1, source, entries: list });
+        for (const portable of [false, true]) {
+            expect(run(entries, portable)[0].entry.usageExamples).toEqual([pair]);
+            for (const change of [
+                { usageExamples: [] }, { usageExamples: undefined }, { selector: { ...selector, exampleLines: [5] } },
+                { selector: { ...selector, exampleLines: [4, 4] }, usageExamples: [pair, pair] },
+                { selector: { ...selector, exampleLines: [4, 3] }, usageExamples: [pair, { ...pair, line: 3 }] },
+                ...[{ translationOrigin: 'human' }, { sentence: '' }, { translations: {} }, { line: 3 },
+                    { translations: { en: 'AI translation: A' } }, { translations: { en: '<a>A</a>' } },
+                    { translations: { en: 'A', fr: 'B' } }].map(diff => ({ usageExamples: [{ ...pair, ...diff }] })),
+            ]) {
+                expect(() => run([{ ...entries[0], ...change }, ...entries.slice(1)], portable)).toThrow();
+            }
+        }
     });
 
     it('ships TypeScript declarations in dist and exposes them in dist/package.json', () => {
