@@ -1,3 +1,5 @@
+import registrySchema from '../../schemas/reference-registry.schema.json' with { type: 'json' };
+
 // The caller verifies the artifact's own digest before parsing. The separate
 // registry digest prevents pairing it with a different set of source revisions.
 const licenses = {
@@ -10,6 +12,14 @@ const licenses = {
 
 function validSelector(selector) {
     if (selector === 'firstParagraph' || selector === 'firstSentence') return true;
+    if (selector && Object.hasOwn(selector, 'path')) {
+        const { path, excerptSHA256 } = selector;
+        const same = (a, b) => Array.isArray(a) && a.length === b.length && b.every((tag, i) => a[i] === tag);
+        return Object.keys(selector).length === 2 && typeof excerptSHA256 === 'string' &&
+            /^[a-f0-9]{64}$/.test(excerptSHA256) && path && Object.keys(path).length === 2 &&
+            registrySchema.$defs.reviewedAnswerPath.enum.some(({ skip, take }) =>
+                same(path.skip, skip) && same(path.take, take));
+    }
     const tags = (list, allowed) => Array.isArray(list) && list.length <= 3 &&
         Array.from(list).every(tag => allowed.includes(tag));
     if (!selector || Object.keys(selector).length !== 2 || !tags(selector.skip, ['p', 'h2', 'h3'])) return false;

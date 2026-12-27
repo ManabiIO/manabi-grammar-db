@@ -330,6 +330,12 @@ export interface StackExchangeEntry {
     selector: 'firstParagraph' | 'firstSentence' | {
         skip: Array<'p' | 'h2' | 'h3'>;
         take: Array<'p' | 'h2' | 'ul' | 'ol' | 'pattern' | 'linkedList'>;
+    } | {
+        path: {
+            skip: Array<'p' | 'h3' | 'quote'>;
+            take: Array<'p' | 'ul' | 'illustration' | 'firstLine' | 'secondItem' | 'secondSentence' | 'firstTwoSentences'>;
+        };
+        excerptSHA256: string;
     };
     reviewedAt: string;
     excerpt: string;

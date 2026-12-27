@@ -135,6 +135,72 @@ class AnswerTests(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 self.select(body, {"skip": ["p"], "take": ["ul"]})
 
+    def passage(self, skip, take, text):
+        return {"path": {"skip": skip, "take": take}, "excerptSHA256": hashlib.sha256(text.encode()).hexdigest()}
+
+    def test_passages_match_only_reviewed_paths_and_the_expected_display_hash(self):
+        intro = "<p>Skip</p><blockquote><p><strong>A</strong><br />\nB</p></blockquote>"
+        body = intro + "<p>X &amp; Y</p><p>EXCLUDED</p>"
+        selector = self.passage(["p", "quote"], ["p"], "X & Y")
+        self.assertEqual(self.select(body, selector), "X & Y")
+        with self.assertRaisesRegex(ValueError, "excerpt SHA-256"):
+            self.select(body.replace("Y", "Z"), selector)
+        for bad in (dict(selector, extra=True), {"path": selector["path"]},
+                    self.passage(["p"], ["quote"], "A"), self.passage(["p"], ["p"] * 4, "A"),
+                    self.passage(["p", "quote"], ["illustration"], "A")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.select(body, bad)
+        for bad in (body.replace("</blockquote>", ""), body.replace("<strong>", "<a>"),
+                    body.replace("<br />", "</p><p>"), body.replace(intro, ""),
+                    body.replace("<p>X", "<blockquote><p>X")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.select(bad, selector)
+
+    def test_partial_passages_stop_at_the_reviewed_sentence_line_or_list_item(self):
+        body = "<p>A. B &amp; C. EXCLUDED.</p>"
+        for tag, text in (("secondSentence", "B & C."), ("firstTwoSentences", "A. B & C.")):
+            selector = self.passage([], [tag], text)
+            self.assertEqual(self.select(body, selector), text)
+            for bad in ("<p>A. B.</p>", "<p>A! B. C.</p>", "<p>A. <em>B</em>. C.</p>",
+                        "<p>A...</p>", "<blockquote>" + body):
+                with self.assertRaisesRegex(ValueError, "Expected"):
+                    self.select(bad, selector)
+        selector = self.passage(["p", "h3"], ["firstLine"], "A")
+        lead = "<p>Skip</p><h3><code>Skip</code></h3>"
+        self.assertEqual(self.select(lead + "<p><code>A</code><br />\nEXCLUDED</p>", selector), "A")
+        for raw in ("A", "A<br />\n", "<q>A</q><br />\nB", "A</p><p><br />\nB"):
+            with self.assertRaises(ValueError):
+                self.select(lead + "<p>" + raw + "</p>", selector)
+        selector = self.passage([], ["secondItem"], "B")
+        self.assertEqual(self.select("<ol><li>A</li><li>B</li><li>EXCLUDED</li></ol>", selector), "B")
+        for raw in ("<li>B</li>", "<li><ul><li>A</li><li>B</li></ul></li>",
+                    "<li>A</li><li><a>B</a></li>", "<li>A</li><li>B</li>extra"):
+            with self.assertRaises(ValueError):
+                self.select("<ol>" + raw + "</ol>", selector)
+
+    def test_passage_keeps_author_illustrations_and_excludes_later_quotations(self):
+        quote = "<blockquote><p>X</p></blockquote>"
+        lead = '<p><a href="https://kotobank.jp/word/%E7%9B%AE-1" rel="nofollow noreferrer">Skip</a></p>'
+        body = lead + "<p>A</p>" + quote * 2 + "<p>B</p><p>C</p><blockquote>EXCLUDED</blockquote>"
+        selector = self.passage(["p"], ["p", "illustration", "illustration", "p", "p"], "A\n\nX\n\nX\n\nB\n\nC")
+        self.assertEqual(self.select(body, selector), "A\n\nX\n\nX\n\nB\n\nC")
+        for bad in (body.replace("kotobank.jp", "example.org"), body.replace(quote, "<p>X</p>"),
+                    body.replace("X", "<em>X</em>"), body.replace("X", "X</p><p>B")):
+            with self.assertRaises(ValueError):
+                self.select(bad, selector)
+
+    def test_passage_keeps_a_jisho_citation_and_both_lists_with_their_exceptions(self):
+        url = "https://jisho.org/search/%E7%9B%AE"
+        lead = f'<p><a href="{url}" rel="nofollow noreferrer">A</a></p>'
+        body = lead + "<p>B</p><ul><li>C</li></ul><p>D</p><ul><li>E</li></ul><p>F</p><p>G</p>"
+        expected = f"A ({url})\n\nB\n\n• C\n\nD\n\n• E\n\nF\n\nG"
+        selector = self.passage([], ["p", "p", "ul", "p", "ul", "p", "p"], expected)
+        self.assertEqual(self.select(body, selector), expected)
+        for bad in (body.replace("jisho.org", "example.org"), body.replace(url, url + "?redirect=1"),
+                    body.replace("<p>G</p>", ""), body.replace("A</a>", "<em>A</em></a>")):
+            with self.assertRaises(ValueError):
+                self.select(bad, selector)
+
     @patch("build_jlse_catalog.urlopen")
     def test_gzip_download_and_offline_reverification(self, fetch):
         with self.assertRaisesRegex(ValueError, "Missing pinned"):

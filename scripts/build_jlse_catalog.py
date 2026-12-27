@@ -12,7 +12,7 @@ import tempfile
 from urllib.request import Request, urlopen
 
 from build_source_catalog import write_catalog
-from content import ROOT, collect_rows, load_registry
+from content import REGISTRY_SCHEMA, ROOT, collect_rows, load_registry
 
 SITE = "https://japanese.stackexchange.com"
 LIMIT = 1024 * 1024
@@ -101,8 +101,81 @@ def read_linked_list(body):
     return "\n".join(lines), rest[5:].lstrip()
 
 
+def passage_block(body, tag):
+    """Read one reviewed unit at the cursor, never search forward into another block."""
+    if tag == "secondItem":
+        match = re.match(r"<ol>\s*<li>([^<>]+)</li>\s*<li>([^<>]+)</li>\s*(?=<li>|</ol>)", body)
+        if not match:
+            raise ValueError("Expected two plain opening list items")
+        render_inline(match[1])
+        return render_inline(match[2]), body[match.end():]
+    if tag in ("quote", "illustration"):
+        match = re.match(r"<blockquote>\s*<p>(.*?)</p>\s*</blockquote>", body, re.S)
+        if not match:
+            raise ValueError("Expected a single answer illustration or skipped quotation")
+        raw = match[1]
+        if tag == "quote":
+            # Only a skipped quotation may contain a line break or emphasis.
+            return "\n".join(map(render_inline, raw.split("<br />\n"))), body[match.end():].lstrip()
+        if "<" in raw or ">" in raw:
+            raise ValueError("Expected plain text inside the author's illustration")
+        return render_inline(raw), body[match.end():].lstrip()
+
+    block = tag if tag in ("h3", "ul") else "p"
+    start = f"<{block}>"
+    before, end, rest = body.partition(f"</{block}>")
+    if not end or not before.startswith(start):
+        raise ValueError(f"Expected answer block {block}")
+    raw = before[len(start):]
+    if tag == "ul":
+        return render_list(raw, False), rest.lstrip()
+    if tag == "firstLine":
+        raw, br, following = raw.partition("<br />\n")
+        if not br or not following.strip():
+            raise ValueError("Expected a line break followed by more text")
+    elif tag in ("secondSentence", "firstTwoSentences"):
+        # The two reviewed openings are plain prose, with neither abbreviations
+        # nor inline links. Include both sentences only for the comparison.
+        match = re.fullmatch(r"([^<>.!?。！？\n]+\.) ([^<>.!?。！？\n]+\.) [^<>\n]+", raw)
+        if not match:
+            raise ValueError("Expected two plain opening sentences with following context")
+        raw = match[2] if tag == "secondSentence" else raw[:match.end(2)]
+    elif tag == "p":
+        # Preserve the contributor's Jisho citation in the suffix comparison.
+        raw = re.sub(r'<a href="(https://jisho\.org/search/(?:%[A-F0-9]{2})+)" '
+                     r'rel="nofollow noreferrer">([^<>]+)</a>', r'\2 (\1)', raw)
+    return render_inline(raw), rest.lstrip()
+
+
+def select_passage(body, selector):
+    """Check both the reviewed prefix structure and the final displayed UTF-8 text."""
+    path = selector["path"]
+    if (selector.keys() != {"path", "excerptSHA256"}
+            or path not in REGISTRY_SCHEMA["$defs"]["reviewedAnswerPath"]["enum"]):
+        raise ValueError("Unreviewed answer passage")
+    for tag in path["skip"]:
+        if tag == "p":
+            # The introduction to the comparison cites a dictionary. Never
+            # enable this destination in a selected paragraph.
+            lead, end, rest = body.partition("</p>")
+            lead = re.sub(r'<a href="https://kotobank\.jp/word/(?:%[A-F0-9]{2})+-[1-9][0-9]*" '
+                          r'rel="nofollow noreferrer">([^<>]+)</a>', r'\1', lead)
+            body = lead + end + rest
+        _, body = passage_block(body, tag)
+    blocks = []
+    for tag in path["take"]:
+        text, body = passage_block(body, tag)
+        blocks.append(text)
+    excerpt = "\n\n".join(blocks)
+    if hashlib.sha256(excerpt.encode()).hexdigest() != selector["excerptSHA256"]:
+        raise ValueError("Rendered answer excerpt SHA-256 mismatch")
+    return excerpt
+
+
 def select_blocks(body, selector):
     """Read a contiguous excerpt from an explicitly reviewed HTML prefix."""
+    if isinstance(selector, dict) and "path" in selector:
+        return select_passage(body, selector)
     if selector == "firstSentence":
         # Only a plain opening statement with a reviewed full stop inside the paragraph.
         match = re.match(r"<p>([^<>.!?。！？\n]+\.) [^<>\n]+</p>", body)

@@ -2,6 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://manabi.io/schemas/reference-registry.schema.json",
   "title": "Canonical grammar reference keys (no external source bodies)",
+  "$defs": {
+    "reviewedAnswerPath": {
+      "enum": [
+        { "skip": ["p", "quote"], "take": ["p"] },
+        { "skip": [], "take": ["firstLine"] },
+        { "skip": [], "take": ["secondItem"] },
+        { "skip": [], "take": ["p", "p", "ul", "p", "ul", "p", "p"] },
+        { "skip": ["p", "h3"], "take": ["firstLine"] },
+        { "skip": [], "take": ["secondSentence"] },
+        { "skip": ["p"], "take": ["p", "illustration", "illustration", "p", "p"] },
+        { "skip": [], "take": ["firstTwoSentences"] },
+        { "skip": ["p", "quote", "quote"], "take": ["p", "p", "illustration", "p"] }
+      ]
+    }
+  },
   "type": "object",
   "required": [
     "schemaVersion",
@@ -582,6 +597,15 @@
                 "oneOf": [
                   {
                     "enum": ["firstParagraph", "firstSentence"]
+                  },
+                  {
+                    "type": "object",
+                    "required": ["path", "excerptSHA256"],
+                    "properties": {
+                      "path": { "$ref": "#/$defs/reviewedAnswerPath" },
+                      "excerptSHA256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+                    },
+                    "additionalProperties": false
                   },
                   {
                     "type": "object",

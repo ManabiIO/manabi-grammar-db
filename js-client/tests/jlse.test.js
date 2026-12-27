@@ -34,7 +34,8 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
         const pattern = { ...excerpt, selector: { skip: [], take: ['p', 'pattern'] } };
         expect(portable(pattern)[0].entry).toEqual(pattern);
         expect(portable(excerpt)).toEqual([{ source, entry: excerpt }]);
-        for (const selector of ['firstSentence', { skip: [], take: ['p', 'linkedList'] },
+        const passage = { path: { skip: ['p', 'quote'], take: ['p'] }, excerptSHA256: 'b'.repeat(64) };
+        for (const selector of ['firstSentence', passage, { ...passage, path: { skip: [], take: ['secondItem'] } }, { skip: [], take: ['p', 'linkedList'] },
             { skip: ['p'], take: ['p', 'ul', 'p', 'ul'] }]) {
             const selected = { ...excerpt, selector };
             expect(lookup({ entries: [selected] })[0].entry).toEqual(selected);
@@ -42,7 +43,11 @@ it('keeps Stack Exchange attribution and revision links with the answer', async 
         }
         for (const invalid of [null, 'secondParagraph', { skip: [], take: [] }, { skip: ['ul'], take: ['p'] },
             { skip: ['linkedList'], take: ['p'] }, { skip: [], take: ['p', 'ul', 'p', 'ol'] },
-            { skip: [], take: ['firstSentence'] },
+            { skip: [], take: ['firstSentence'] }, { ...passage, extra: 1 }, { path: passage.path },
+            { ...passage, excerptSHA256: 'f'.repeat(63) }, { ...passage, excerptSHA256: [passage.excerptSHA256] },
+            { ...passage, path: { ...passage.path, extra: 1 } }, { ...passage, path: { skip: [], take: ['quote'] } },
+            { ...passage, path: { skip: [], take: ['illustration'] } }, { ...passage, path: null },
+            { ...passage, path: { skip: ['p', 'quote'], take: [null] } },
             { ...selector, take: ['blockquote'] }, { ...selector, take: ['p', 'p', 'p', 'p'] },
             { ...selector, extra: 'p' }]) {
             const bad = { ...excerpt, selector: invalid };
