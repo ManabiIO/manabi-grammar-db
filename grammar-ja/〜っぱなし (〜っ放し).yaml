@@ -6,6 +6,88 @@ alternativeForms:
 - っぱなし
 - っ放し
 exampleSentences:
+- sentence: 中には、マイカーを空港に置きっぱなしにできない飛行機の乗務員専用（通勤のための自宅や宿泊先と空港との送迎）のタクシー会社もある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#rlw00272
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '204'
+      url: https://ja.wikipedia.org/w/index.php?curid=490162
+      publishedText: 中には、マイカーを空港に置きっぱなしにできない飛行機の乗務員専用（通勤のための自宅や宿泊先と空港との送迎）のタクシー会社もある。
+      publishedTextSHA256: 503108c18b5268373b65ae96bd472a4d3444f3d138191407862fed5cb8a2ac69
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: RLW/RLW00272.xml
+      sha256: 19395be47f8af1a1c7a8cbb356e299cc8ef7e94b7d3acffe2a99c360fca55d02
+      title: 日本のタクシー
+      pageID: '490162'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SM_4082
+      copyright: copyright (c) 2010 A301m089(id:127121), ＫＡＺＵ(id:46839), 竹富島(id:97808), Caveman(id:137032), アイザール(id:133157), Panpulha(id:42950), 大内一郎(id:64047), D.Bellwood(id:10032), Borg(id:4390), Dream100(id:41924), Fxcxt(id:21803), Yanagi774(id:15206), 橄欖岩(id:24996), まるゆ(id:4371), Kenpei(id:11349), Misola(id:36747), ECLIPSE(id:39342), Point136(id:211299), Toteknon(id:48011), YukkeBot2(id:251491), M abe(id:37612), Krs13(id:23984), Starbacks(id:1018), Tetsuo1968(id:12092), 整理人(id:105304), Bloodserver(id:33911), Tiyoringo(id:70026), Rapidservice(id:165470), MEDITATE(id:168298), Spring days(id:282539), CLUTCH(id:100194), Rusk(id:9895), Baioextra(id:164616), Kentaro Matsui(id:146351), McRash-F4(id:146046), R28Bot(id:177951), NOWOW(id:62041), Simon(id:6494), Kuha455405(id:35818), やすとし(id:63220), Ki4Utsu(id:88849), Truck(id:256194), Nsq(id:54991), 大人の事情(id:172697), You tiara(id:44563), MD242(id:11277), Sogiya(id:82968), のりお(id:99401), 田無稲子(id:63575), Iteron(id:162209), Charenji(id:7908), 凛々(id:14112), Jr223(id:102454), PALNAS,MOSCOW-TASTE(id:140939), Gnsin(id:12351), DNCAL(id:120593), Jekatsumi(id:30314), 宅銅鑼(id:246355), Sadnese(id:169079), 崎宏(id:64519), 地図帳(id:122587), デジタルチョコ(id:27299), ボンバー佐藤(id:45776), EpiXS53(id:60567), Kawai masashi(id:95892), U1p(id:48290), Ra550rbn(id:59942), Nopira(id:29335), Dojima(id:104278), Vivo(id:24436), Qurren(id:20140), Aizumikotsu(id:125412), Taka1981(id:62489), Ken-train19890106(id:74126), なんざいせん(id:154906), 神代 刹那(id:94620), 白鐘沙羅(id:86553), Taisyo(id:6896), Sat.K(id:3751), Kminowa(id:57304), JunK(id:14563), Type85(id:127824), Ypy31(id:30771), FOZ(id:44646), Carbucketty(id:253794), 通(id:45307), 南タクシー(id:93793), Otoshigo(id:80102), Fromm(id:71291), 地吹雪(id:38741), Tokorozawa22(id:111065), Shikai shaw(id:14306), Wakei(id:79080), Muyo(id:14948), 毛が生えた程度(id:44385), Comyu(id:58135), ホイップ(id:44812), Atsasebo(id:95407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=490162&action=history
+    attribution: 'copyright (c) 2010 A301m089(id:127121), ＫＡＺＵ(id:46839), 竹富島(id:97808), Caveman(id:137032), アイザール(id:133157), Panpulha(id:42950), 大内一郎(id:64047), D.Bellwood(id:10032), Borg(id:4390), Dream100(id:41924), Fxcxt(id:21803), Yanagi774(id:15206), 橄欖岩(id:24996), まるゆ(id:4371), Kenpei(id:11349), Misola(id:36747), ECLIPSE(id:39342), Point136(id:211299), Toteknon(id:48011), YukkeBot2(id:251491), M abe(id:37612), Krs13(id:23984), Starbacks(id:1018), Tetsuo1968(id:12092), 整理人(id:105304), Bloodserver(id:33911), Tiyoringo(id:70026), Rapidservice(id:165470), MEDITATE(id:168298), Spring days(id:282539), CLUTCH(id:100194), Rusk(id:9895), Baioextra(id:164616), Kentaro Matsui(id:146351), McRash-F4(id:146046), R28Bot(id:177951), NOWOW(id:62041), Simon(id:6494), Kuha455405(id:35818), やすとし(id:63220), Ki4Utsu(id:88849), Truck(id:256194), Nsq(id:54991), 大人の事情(id:172697), You tiara(id:44563), MD242(id:11277), Sogiya(id:82968), のりお(id:99401), 田無稲子(id:63575), Iteron(id:162209), Charenji(id:7908), 凛々(id:14112), Jr223(id:102454), PALNAS,MOSCOW-TASTE(id:140939), Gnsin(id:12351), DNCAL(id:120593), Jekatsumi(id:30314), 宅銅鑼(id:246355), Sadnese(id:169079), 崎宏(id:64519), 地図帳(id:122587), デジタルチョコ(id:27299), ボンバー佐藤(id:45776), EpiXS53(id:60567), Kawai masashi(id:95892), U1p(id:48290), Ra550rbn(id:59942), Nopira(id:29335), Dojima(id:104278), Vivo(id:24436), Qurren(id:20140), Aizumikotsu(id:125412), Taka1981(id:62489), Ken-train19890106(id:74126), なんざいせん(id:154906), 神代 刹那(id:94620), 白鐘沙羅(id:86553), Taisyo(id:6896), Sat.K(id:3751), Kminowa(id:57304), JunK(id:14563), Type85(id:127824), Ypy31(id:30771), FOZ(id:44646), Carbucketty(id:253794), 通(id:45307), 南タクシー(id:93793), Otoshigo(id:80102), Fromm(id:71291), 地吹雪(id:38741), Tokorozawa22(id:111065), Shikai shaw(id:14306), Wakei(id:79080), Muyo(id:14948), 毛が生えた程度(id:44385), Comyu(id:58135), ホイップ(id:44812), Atsasebo(id:95407), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2cb1692fc4a4ad16d6f0f667fe5af04d
+      translationID: tr_58457fd96dc6dc54f2ac1711bbcaf7d9
+    translation:
+      language: en
+      sentenceID: '204'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Of taxi companies that offer these services, there are some that offer services exclusively for flight attendants who cannot leave their cars at the airport (the taxi takes them between home or their accommodation and the airport).
+      publishedTextSHA256: 149b465b5ca17ded817649975136de33654784cf20faefa97cbeed27c0062a18
+  translations:
+    en: Of taxi companies that offer these services, there are some that offer services exclusively for flight attendants who cannot leave their cars at the airport (the taxi takes them between home or their accommodation and the airport).
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+- sentence: ただし囃子方などは3時間前後、舞台に上がりっぱなしとなる為、体力的にも最も高いものを要求される。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01224
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '69'
+      url: https://ja.wikipedia.org/w/index.php?curid=437551
+      publishedText: ただし囃子方などは3時間前後、舞台に上がりっぱなしとなる為、体力的にも最も高いものを要求される。
+      publishedTextSHA256: 5e3d0664aceae6ce7e1a78eb0685d4bf52e802248bde55187d9c8b27262c9eba
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01224.xml
+      sha256: dcf7b2e90d067d0fdfbe3644ddbc5b862eb3693452ac2f14461d0431e8017f93
+      title: 式三番
+      pageID: '437551'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SU_6202
+      copyright: copyright (c) 2010 BitBucket(id:30999), ぬるぽん(id:135697), ゴーヤーズ(id:65897), U.S.S.Momotaro(id:646), Peachkiller(id:99202), Novo(id:87875), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=437551&action=history
+    attribution: 'copyright (c) 2010 BitBucket(id:30999), ぬるぽん(id:135697), ゴーヤーズ(id:65897), U.S.S.Momotaro(id:646), Peachkiller(id:99202), Novo(id:87875), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d98a610932fde4a4534b86b2c6ae7f94
+      translationID: tr_e4f9fb2b5ea4d3cebc51454121841b52
+    translation:
+      language: en
+      sentenceID: '69'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Yet, they are also physically the most demanding ones, because some performers, such as Hayashi-kata (instrumental performers), have to be on the stage for about three hours.
+      publishedTextSHA256: e64235e98f63f411126262437312dcbf2060f126ddd2967de9e5a11ec614a96a
+  translations:
+    en: Yet, they are also physically the most demanding ones, because some performers, such as Hayashi-kata (instrumental performers), have to be on the stage for about three hours.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "ドアを開けっぱなしにするな。"
   translations:
     en: "Don't leave the door open."

@@ -5,6 +5,47 @@ jmdictMappings:
   form: "に + 堪えない"
 examples: []
 exampleSentences:
+- sentence: しかし、国内の法帖は劣悪でみるに堪えなかったので高価な金額でも中国から舶載されたものを購入した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04005
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=1238333
+      publishedText: しかし、国内の法帖は劣悪でみるに堪えなかったので高価な金額でも中国から舶載されたものを購入した。
+      publishedTextSHA256: ec01d0748afa9a772741025e1c7f8f8685dd6598aa20cd66f82b6e16abd7c985
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04005.xml
+      sha256: 06e18b28dd73987897f03d427dfc091f595bc8547077946e40d6c66e99b74ffc
+      title: 韓天寿
+      pageID: '1238333'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MD_5813
+      copyright: copyright (c) 2010 蔭人(id:80171), Haruno Akiha(id:107628), Kaznov17(id:68122), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1238333&action=history
+    attribution: 'copyright (c) 2010 蔭人(id:80171), Haruno Akiha(id:107628), Kaznov17(id:68122), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_51a2b64e55c33036fb182395ef5b5b9e
+      translationID: tr_34d10750bbf2e6b5b767057c0d3c52e2
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, copybooks printed from the works of old masters of calligraphy in Japan were poor quality and not good enough to look at, so he purchased those shipped from China regardless of the high price.
+      publishedTextSHA256: a72ebb954775a2800b564bcd8815bed1e04a86ac65a61c3abf02c515ed0f647b
+  translations:
+    en: However, copybooks printed from the works of old masters of calligraphy in Japan were poor quality and not good enough to look at, so he purchased those shipped from China regardless of the high price.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "それは見るに耐えない。"
   translations:
     en: "I couldn't stand looking at it."

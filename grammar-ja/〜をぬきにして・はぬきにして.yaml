@@ -10,6 +10,47 @@ alternativeForms:
 - をぬきにして
 - はぬきにして
 exampleSentences:
+- sentence: 家元制度を抜きにして流儀を語ることは不可能である。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01121
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '18'
+      url: https://ja.wikipedia.org/w/index.php?curid=272601
+      publishedText: 家元制度を抜きにして流儀を語ることは不可能である。
+      publishedTextSHA256: e578ec1a3eb4b9f72d8ccb52a5351bb0d8d9c5f5e1600538d248d3f642d3ea1f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01121.xml
+      sha256: 25aca378a459bec06eced30fbb0dec4becb172ba3d619e3358ae89cf24465fb2
+      title: 流儀
+      pageID: '272601'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HY_6216
+      copyright: copyright (c) 2010 Lupinoid(id:68), Izayohi(id:13095), Tietaw(id:36297), OAS(id:30639), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=272601&action=history
+    attribution: 'copyright (c) 2010 Lupinoid(id:68), Izayohi(id:13095), Tietaw(id:36297), OAS(id:30639), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_be08d80e6984b106e74262307395034f
+      translationID: tr_115fdb150aa67ef94893c7cc5e64bdaa
+    translation:
+      language: en
+      sentenceID: '18'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Thus, ryugi cannot be explained without referring to the iemoto system.
+      publishedTextSHA256: 2ea0bbcee06937c34c74d15e9ad7e93fbba158b017c315c12dc5c1d4aff12cfb
+  translations:
+    en: Thus, ryugi cannot be explained without referring to the iemoto system.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "綺麗事は抜きにして、正直に言いなさいよ。"
   translations:
     en: "Enough with the empty words. Speak straight with me."

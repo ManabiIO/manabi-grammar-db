@@ -3,6 +3,47 @@ ruleVersion: 9
 jmdictId: 1538330
 examples: []
 exampleSentences:
+- sentence: 国中の百姓が、訳もなく武器を持って道を往来する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#epr00482
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '125'
+      url: https://ja.wikipedia.org/w/index.php?curid=17943
+      publishedText: 国中の百姓が、訳もなく武器を持って道を往来する。
+      publishedTextSHA256: 4ab38d6ed6a42c6e096021bdbd1a8c89ed370f493228d9e065cdbbf8fb3af9cd
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: EPR/EPR00482.xml
+      sha256: 424291fca74d72934fff4c0cd9b74291dbb6b54906233512a7d64c78954bd66b
+      title: 皇極天皇
+      pageID: '17943'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_5965
+      copyright: copyright (c) 2010 霧木諒二(id:9795), Nnh(id:474), ノトス(id:42992), China(id:10362), Ojigiri(id:329), 鹿両性証明(id:71252), Cprobot(id:97843), Lupinoid(id:68), 他の物(id:4349), Masyu(id:31065), らりた(id:1327), Kinori(id:443), 代言人(id:33675), 名無し(id:7386), Rei-bot(id:94097), うぃき野郎(id:53567), Shimoxx(id:9332), Sumaru(id:20609), Qrsk075(id:86723), LERK(id:4460), Higashi(id:8842), Izayohi(id:13095), Carbuncle(id:346), Equaly(id:89792), Bergmann(id:85282), 水野白楓(id:22811), 松茸(id:27535), VanishingDuck(id:125995), Sh(id:2707), Artemis6666(id:29520), MDR-SK(id:192066), Alecs.bot(id:194707), かえるちゃん(id:197260), Kaba(id:17904), SuisuiBot(id:10165), BotSottile(id:188404), 斎東小世(id:134120), Homer(id:12084), 唐棣色(id:64681), LeonardoRob0t(id:25875), Wybot(id:81801), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=17943&action=history
+    attribution: 'copyright (c) 2010 霧木諒二(id:9795), Nnh(id:474), ノトス(id:42992), China(id:10362), Ojigiri(id:329), 鹿両性証明(id:71252), Cprobot(id:97843), Lupinoid(id:68), 他の物(id:4349), Masyu(id:31065), らりた(id:1327), Kinori(id:443), 代言人(id:33675), 名無し(id:7386), Rei-bot(id:94097), うぃき野郎(id:53567), Shimoxx(id:9332), Sumaru(id:20609), Qrsk075(id:86723), LERK(id:4460), Higashi(id:8842), Izayohi(id:13095), Carbuncle(id:346), Equaly(id:89792), Bergmann(id:85282), 水野白楓(id:22811), 松茸(id:27535), VanishingDuck(id:125995), Sh(id:2707), Artemis6666(id:29520), MDR-SK(id:192066), Alecs.bot(id:194707), かえるちゃん(id:197260), Kaba(id:17904), SuisuiBot(id:10165), BotSottile(id:188404), 斎東小世(id:134120), Homer(id:12084), 唐棣色(id:64681), LeonardoRob0t(id:25875), Wybot(id:81801), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_84f14da0c10881f4c470a8aad0889d7f
+      translationID: tr_a2dee6988cc8925a6e76801c5fc82612
+    translation:
+      language: en
+      sentenceID: '125'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Peasants across the country came and went on the roads carrying weapons for no reason.
+      publishedTextSHA256: 7586caeaddc0f95367bdd8213448de88ba487ca31471d757efc724ccf2362d28
+  translations:
+    en: Peasants across the country came and went on the roads carrying weapons for no reason.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "私は訳もなく悲しくなった。"
   translations:
     en: "I felt sad for no reason."

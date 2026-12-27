@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1383800
 examples: []
 exampleSentences:
+- sentence: やがて源氏が帰京したが、末摘花は相変わらず忘れられたきりで嘆きに暮れる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00395
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '8'
+      url: https://ja.wikipedia.org/w/index.php?curid=1405154
+      publishedText: やがて源氏が帰京したが、末摘花は相変わらず忘れられたきりで嘆きに暮れる。
+      publishedTextSHA256: 3f53ae4df314c21623a07ef5b9efe83e33bf0e0830bdd25919ae620f2bbdb762
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00395.xml
+      sha256: 0d63cba0c22fd544b3935836b667eed12707e6df85698e19a1ac0d531cbe3079
+      title: 蓬生
+      pageID: '1405154'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YN_5521
+      copyright: copyright (c) 2010 TXiKiBoT(id:107492), Masyu(id:31065), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1405154&action=history
+    attribution: 'copyright (c) 2010 TXiKiBoT(id:107492), Masyu(id:31065), 水野白楓(id:22811), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_acd3eced5cc67ab757ad5ddd781c9877
+      translationID: tr_675771ff531993d07bdda03aa863a893
+    translation:
+      language: en
+      sentenceID: '8'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After a while, Genji returned to Kyoto but, as before, Suetsumuhana was left alone, overcome with grief.
+      publishedTextSHA256: 780cdde00db35fcea4e3a95d2722ed11a22d22933252a4aea9a1ccfc16c366c6
+  translations:
+    en: After a while, Genji returned to Kyoto but, as before, Suetsumuhana was left alone, overcome with grief.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "彼は今、寝たきりの状態だ。"
   translations:
     en: "He is confined to bed now."

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2787170
 examples: []
 exampleSentences:
+- sentence: 抱き取ったところ、女が消えたかと思うと海から牛鬼が現れ、しかも腕の中の赤ん坊が石に変わったという。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01833
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '29'
+      url: https://ja.wikipedia.org/w/index.php?curid=566328
+      publishedText: 抱き取ったところ、女が消えたかと思うと海から牛鬼が現れ、しかも腕の中の赤ん坊が石に変わったという。
+      publishedTextSHA256: bc00ab132e0d41e4ac56da261fe40d097c98748ea0f64dc087130cec80991b36
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01833.xml
+      sha256: 734a4d03046473db0fa11796ffb8bbea10884a8f6f85a8639e78bc9c5f8fd9a7
+      title: 牛鬼
+      pageID: '566328'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 アイバー(id:261160), Toroia(id:31889), Kouchiumi(id:19253), クロサキ(id:169477), Myaataro(id:57164), 88(id:28711), Rei-bot(id:94097), Knua(id:66861), Loveless(id:129239), BitBucket(id:30999), 逃亡者(id:14864), Point136(id:211299), Inaiinaibah(id:4540), TwfijfsaGya(id:244226), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=566328&action=history
+    attribution: 'copyright (c) 2010 アイバー(id:261160), Toroia(id:31889), Kouchiumi(id:19253), クロサキ(id:169477), Myaataro(id:57164), 88(id:28711), Rei-bot(id:94097), Knua(id:66861), Loveless(id:129239), BitBucket(id:30999), 逃亡者(id:14864), Point136(id:211299), Inaiinaibah(id:4540), TwfijfsaGya(id:244226), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_bc8d88eeccc1cc7adb36f0ef6a37784c
+      translationID: tr_b891077b6df1aaedad7c9dc6148889ca
+    translation:
+      language: en
+      sentenceID: '29'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Holding the baby, the angler found the woman disappeared, and instead Ushioni appeared from the sea, and the baby in his arms turned into a rock.
+      publishedTextSHA256: 69aa72a4fd13b9b3f67ead2db5d7925d575ae4fa852b4dee3422e8598029503d
+  translations:
+    en: Holding the baby, the angler found the woman disappeared, and instead Ushioni appeared from the sea, and the baby in his arms turned into a rock.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "１つが通り過ぎたかと思うと、すぐに次の台風が接近する。"
   translations:
     en: "No sooner has one typhoon passed than the next one approaches."

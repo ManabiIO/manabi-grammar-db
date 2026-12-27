@@ -5,6 +5,88 @@ examples: []
 alternativeForms:
 - なりの
 exampleSentences:
+- sentence: これを建てた地元の棟梁・立石清重は、東京や横浜に出かけて洋風建築を見て学び、自分なりに消化して奔放な造形を行った。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00053
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '16'
+      url: https://ja.wikipedia.org/w/index.php?curid=241797
+      publishedText: これを建てた地元の棟梁・立石清重は、東京や横浜に出かけて洋風建築を見て学び、自分なりに消化して奔放な造形を行った。
+      publishedTextSHA256: aeafe53f99db4a259e890c781dd87e6a0f8b43dc670d04cde81efae6bb868c16
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00053.xml
+      sha256: 5167956276e741d1a4a95ea91d3142889a7c9bd8b4ab8fae46b5ec3281b6f8ef
+      title: 擬洋風建築
+      pageID: '241797'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TA_5344
+      copyright: copyright (c) 2010 Hareno(id:9960), CROCS(id:54550), Bakkai(id:7233), Cyal(id:62015), Apple2000(id:166374), Urania(id:7213), Koba-chan(id:860), Jazzy(id:3202), Wiiii(id:59641), 大六天(id:191403), Daidouji(id:59718), Chiba-pov(id:102072), Sekihiko(id:99403), 663highland(id:18755), Nekosuki600(id:21263), Kwappa(id:85455), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=241797&action=history
+    attribution: 'copyright (c) 2010 Hareno(id:9960), CROCS(id:54550), Bakkai(id:7233), Cyal(id:62015), Apple2000(id:166374), Urania(id:7213), Koba-chan(id:860), Jazzy(id:3202), Wiiii(id:59641), 大六天(id:191403), Daidouji(id:59718), Chiba-pov(id:102072), Sekihiko(id:99403), 663highland(id:18755), Nekosuki600(id:21263), Kwappa(id:85455), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7eb84edc471d4c9ee1392367e7b97e87
+      translationID: tr_2aa751c82050917fda351161309ce043
+    translation:
+      language: en
+      sentenceID: '16'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Seiju TATEISHI, a local master builder who built this structure, visited Tokyo and Yokohama to learn about Western-style buildings by observing them, and he studied the techniques in his own way to recreate their bold designs.
+      publishedTextSHA256: 89968476ba5de9e91c5a1ebf3194143f78c245ddf0f51d8767267dfda6f3fe9b
+  translations:
+    en: Seiju TATEISHI, a local master builder who built this structure, visited Tokyo and Yokohama to learn about Western-style buildings by observing them, and he studied the techniques in his own way to recreate their bold designs.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
+- sentence: 照り焼きは冷めてもそれなりに美味しいことが多い。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00512
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '31'
+      url: https://ja.wikipedia.org/w/index.php?curid=178857
+      publishedText: 照り焼きは冷めてもそれなりに美味しいことが多い。
+      publishedTextSHA256: ce448dc6cf1c0f38c36be4c87dba19d112cdae6323be4a7f861e5194169eaac8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00512.xml
+      sha256: 5f6fbe2ae4633ae865186e249fd8f099fad59841cc8a2abdf986b80ae41a5d70
+      title: 照り焼き
+      pageID: '178857'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: HY_6216
+      copyright: copyright (c) 2010 Ligar(id:12623), Mnd(id:15140), MystBot(id:224584), Fuji-77(id:22233), Takoradee(id:82103), Transpassive(id:12204), マクガイア(id:33346), TXiKiBoT(id:107492), Hachikou(id:10676), Tcyiswalk(id:7279), 555accele(id:85185), Escarbot(id:59151), Masgatotkaca(id:139285), Zwobot(id:23873), Johncapistrano(id:969), 竃馬(id:102733), 虎丸(id:136161), Thijs!bot(id:69644), Nippon.banzai(id:216445), Mochi(id:9489), Chlewbot(id:33904), Rei-bot(id:94097), Point136(id:211299), Alexbot(id:157199), Ayustar(id:62067), Amirobot(id:223904), Lebit(id:11805), SieBot(id:126695), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=178857&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Mnd(id:15140), MystBot(id:224584), Fuji-77(id:22233), Takoradee(id:82103), Transpassive(id:12204), マクガイア(id:33346), TXiKiBoT(id:107492), Hachikou(id:10676), Tcyiswalk(id:7279), 555accele(id:85185), Escarbot(id:59151), Masgatotkaca(id:139285), Zwobot(id:23873), Johncapistrano(id:969), 竃馬(id:102733), 虎丸(id:136161), Thijs!bot(id:69644), Nippon.banzai(id:216445), Mochi(id:9489), Chlewbot(id:33904), Rei-bot(id:94097), Point136(id:211299), Alexbot(id:157199), Ayustar(id:62067), Amirobot(id:223904), Lebit(id:11805), SieBot(id:126695), 1029man(id:93235), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c6e81c0651ff4b65ec34d3b926f783a0
+      translationID: tr_3ffb3b23421333cd7cd1b1e12fb2e09b
+    translation:
+      language: en
+      sentenceID: '31'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Most teriyaki dishes taste fairly good even when eaten cold.
+      publishedTextSHA256: a4ccfad51b0d431b484607f4906b6a8bd5ced894c876d4ba1e56da5b598256d9
+  translations:
+    en: Most teriyaki dishes taste fairly good even when eaten cold.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "初心者なりによくやった。"
   translations:
     en: "He did well for a beginner."

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2138570
 examples: []
 exampleSentences:
+- sentence: 白は穢れなき心を表し、様々な悩み、迷い、汚れを落とすという意味も持つ。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt02017
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=1533869
+      publishedText: 白は穢れなき心を表し、様々な悩み、迷い、汚れを落とすという意味も持つ。
+      publishedTextSHA256: bce0c40c157cf4ce2bd432f62beb8fafafda18fde890e077b3683413c1f2f059
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT02017.xml
+      sha256: d0225896733a8d9b9f54b612472636eb577e0a186d4bcff34c3c39b346c88195
+      title: 白衣 (巡礼用品)
+      pageID: '1533869'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MT_5532
+      copyright: copyright (c) 2010 Iovzyakasi-01-(id:219572), Rusk(id:9895), Takeshi14(id:221861), Decchi(id:170970), 伏儀(id:142093), 水野白楓(id:22811), テンパわたる(id:36608), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1533869&action=history
+    attribution: 'copyright (c) 2010 Iovzyakasi-01-(id:219572), Rusk(id:9895), Takeshi14(id:221861), Decchi(id:170970), 伏儀(id:142093), 水野白楓(id:22811), テンパわたる(id:36608), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_fe0b2fef7c7596e63ea4fb84b6815801
+      translationID: tr_2aa1ed5adf24cc1b5b9fd75ed1e85798
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The color white expresses a heart without impurities, as well as the elimination of various worries, doubts, and contamination.
+      publishedTextSHA256: aae5b9d960c45e9d8b00a3797e8f6b1b5740bdd2c3a80e5c52463e7627ec5b5f
+  translations:
+    en: The color white expresses a heart without impurities, as well as the elimination of various worries, doubts, and contamination.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "探検家が山中の道なき道を行った。"
   translations:
     en: "The explorer pushed his way through the trackless mountain region."
