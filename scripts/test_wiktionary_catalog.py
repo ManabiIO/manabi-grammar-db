@@ -19,6 +19,14 @@ class WiktionaryCatalogTests(unittest.TestCase):
         self.ref = {"pageID": 123, "pageTitle": "が", "revision": 456,
                     "wikitextSHA256": hashlib.sha256(self.body.encode()).hexdigest()}
 
+    def test_english_numbering_includes_unspaced_definitions_but_never_quotes_or_examples(self):
+        body = ("==Japanese==\n===Particle===\n#{{ng|first}}\n#: example\n##* quotation\n"
+                "##: nested example\n# {{ng|second}}\n##third")
+        for path, expected in (([1], "First."), ([2], "Second."), ([2, 1], "Third.")):
+            self.assertEqual(select_definition(body, {**self.selector, "definitionPath": path}), expected)
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            select_definition(body, self.selector)
+
     def test_only_selected_usage_notes_from_the_matching_section(self):
         body = ("==Japanese==\n===Particle===\n# A\n====Usage notes====\n"
                 "* {{ja-r|に}} and {{l|ja|へ|tr=e}}.\n*: Example.\n"

@@ -54,9 +54,9 @@ def definition_line(wikitext, selector, edition="en"):
     roots = ("日本語", "古典日本語") if japanese else ("Japanese",)
     if not path or path[0] not in roots or not wanted or any(type(i) != int or i < 1 for i in wanted):
         raise ValueError("Expected a Japanese section and positive definition indices")
-    # A Japanese definition may immediately follow its number marker. Never
-    # count #*, #: or deeper quotations as definitions, even after backtracking.
-    definition = re.compile(r"(#+)(?![#*:;])(.+)" if japanese else r"(#+) (.+)")
+    # Both editions allow a definition immediately after the number marker.
+    # Never count #*, #: or deeper quotations as definitions, even on backtracking.
+    definition = re.compile(r"(#+)(?![#*:;])[ \t]*(\S.*)")
     sections, numbers, matches = [], [], []
     for number, line in enumerate(wikitext.splitlines(), 1):
         heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)

@@ -9316,7 +9316,7 @@
       "pageID": 6498740,
       "pageTitle": "ってば",
       "revision": 75120680,
-      "reviewedAt": "2026-12-12",
+      "reviewedAt": "2026-12-27",
       "wikitextSHA256": "7928af33bc407e47f6a8897bc01c87dcf973e0b6e99a0f09a6b58d1c7fb9d931",
       "selector": {
         "sectionPath": [
@@ -9324,7 +9324,7 @@
           "Particle"
         ],
         "definitionPath": [
-          1
+          2
         ],
         "usageLines": [
           19
