@@ -332,14 +332,14 @@ Of these positions, 145 have one exact title in the same category and 47 have a 
 
 #### NINJAL usage citations
 
-Build with `--include-usage-links` to include 59 [reviewed quotations](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 114 quoted forms. Of those, 71 have a confirmed NINJAL sense and 43 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
+Build with `--include-usage-links` to include 102 [reviewed quotations](references/ninjal-usage-links.json) from Japanese usage passages under CC BY 4.0. They contain 173 quoted forms. Of those, 128 have a confirmed NINJAL sense and 45 retain just the source label. The remaining labels can have several possible readings or lack an exact destination. A resolved sense can also lack a current lesson.
 
 ```sh
 mise exec -- python scripts/build_relationship_graph.py /path/to/nihongo_bunkei_database20260126.zip --include-usage-links --output /path/to/usage.json
 mise exec -- python scripts/query_relationship_graph.py /path/to/usage.json grammar.ja.souda.hearsay --kind usage-link
 ```
 
-For example, the information-source entries によると and によれば cite hearsay そうだ. The source’s usage field for that sense of そうだ names both forms in turn. The appearance sense stays separate. The builder checks the selected field’s digest, extracts the cited list at the zero-based `quotePosition` and preserves the terms in order. Each `usage-link` points from a passage to a form it mentions. Read the complete `usageCitation.text` on the origin reference for the stated conditions. Show it as plain text with the NINJAL credit, license, DOI and modification notice. Keep these citations separate from the publisher’s formal similarity and contrast lists.
+The three senses of によるN each cite によって and により. The graph links each pair to the corresponding category for variation, cause or means. The information-source entries によると and によれば cite hearsay そうだ. The source’s usage field for that sense of そうだ names both forms in turn. The appearance sense stays separate. The builder checks the selected field’s digest, extracts the cited list at the zero-based `quotePosition` and preserves the terms in order. Each `usage-link` points from a passage to a form it mentions. Read the complete `usageCitation.text` on the origin reference for the stated conditions. Show it as plain text with the NINJAL credit, license, DOI and modification notice. Keep these citations separate from the publisher’s formal similarity and contrast lists.
 
 #### Japanese meaning notes from JGram
 

@@ -31,7 +31,7 @@ def annotation_reviews(root, history):
     return review
 
 
-USAGE_SHA256 = "b92450ff8c027ac277988837cc82ce60c18e80da4cc5235769cb0ec07db50a6b"
+USAGE_SHA256 = "508c735517c47a7212669471c5fa38ad02ff9adb8bd0c9eafda01498170bfba8"
 USAGE_NOTICE = (" Indexed selected quoted lists in Japanese usage fields. Retained each complete field "
                 "and linked reviewed terms to senses. Unassigned terms retain their original labels.")
 

@@ -567,6 +567,409 @@
         null
       ],
       "reviewedAt": "2026-12-25"
+    },
+    "ninjal:ef1cfc44b56e9495.2": {
+      "field": "usage",
+      "sha256": "e74dea03d6b7a6c125d760a75d2eaf0d23da08e6e98b0e97bc1d2542f048f193",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:f7eba780aca4131e.2",
+        null,
+        null
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:183370c781b9b269.3": {
+      "field": "usageNotes",
+      "sha256": "5e5477979908d4455060c69602c8f709fc5c85378e9880b049d5e67b9103fbbb",
+      "quotePosition": 3,
+      "targets": [
+        "ninjal:5a921e7ac8d3fe83.5"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:00a0d632926a8b06.1": {
+      "field": "usage",
+      "sha256": "15485ba1737cb1c329d1ed6822ff073d08f7f13a4b59be9ea70d1336910bb092",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:0df7ae8f155dbd7b.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:00a0d632926a8b06.2": {
+      "field": "usage",
+      "sha256": "3af341434edd836cbd5f1cc2a82b31a6b335236c3c24dd55d9cf63ca122a7393",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:0df7ae8f155dbd7b.2"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:8416301a783247d4.1": {
+      "field": "usage",
+      "sha256": "bf8f6779a3a0c56c13b82885a068c0c08ddaacb2933301130cb21db87a48ef18",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:67169ac72010f797.1",
+        "ninjal:925ebc0113f65839.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:3f53cd073eb232d5.1": {
+      "field": "usage",
+      "sha256": "8a4f45ebded3fccb7185cbdfda8846c69d1605aee2e746d440abe55c4f5a217c",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:57657e82f1537c19.1",
+        "ninjal:9b6581b4e5d31d7b.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:3f53cd073eb232d5.2": {
+      "field": "usage",
+      "sha256": "b5b1eafe201a962179dd2f5bfa9e26c4e92634c07236d1d73cadf2c617c05dd4",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:57657e82f1537c19.2",
+        "ninjal:9b6581b4e5d31d7b.2"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:9ad790f2e34ff05d.1": {
+      "field": "usage",
+      "sha256": "53a707c7ada23a2b8150925b42f9c9c4907f5b3017d1b3c16441c424fb5f4841",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:31dafa02a4757108.1",
+        "ninjal:9ebfcae42ae1c6d5.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:2debc353db92dbed.1": {
+      "field": "usage",
+      "sha256": "9b2a55ee6459b4d189d3fc7ea77d3378a797ae69345e436a5965d459de3cfdc2",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:f654edbdfe6b5f1b.1",
+        "ninjal:d0863e542c77058d.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:f7eba780aca4131e.2": {
+      "field": "usage",
+      "sha256": "a2dba2491ca03444e7b3ed2f3cb441d5e34e374de304c890e61ddb12f4894205",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:ef1cfc44b56e9495.2"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:f7eba780aca4131e.3": {
+      "field": "usage",
+      "sha256": "4b4aa0e04535b9a2dfef747de4433564834971410fd5f832d76be115312b2515",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:ef1cfc44b56e9495.3"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:e02fc6e2ac894f62.1": {
+      "field": "usage",
+      "sha256": "57a48b5fa7ef5acb489cbe9baa3806586beea995ab1e2093efa563f3ecf608c3",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:2deb2a40399efc07.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:e1c5c99404992317.1": {
+      "field": "usage",
+      "sha256": "cc000f7fae3afb8178f8bba02ec227d70f9476b7d12be33fce9e0889ed5b3a1a",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:ed8c34b030d8148c.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:5d46124fac5873fc.1": {
+      "field": "usage",
+      "sha256": "4dbac47fefa70a9f9fab6cea61513e2eb0846b0f49d4eb44c775050c38a6c81d",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:5ee2847c803b8e1c.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:be7ff84509ba4a4a.1": {
+      "field": "usage",
+      "sha256": "3a7a9197a0bd34c18a7e4f76a0fb7d5b8178c783e105a3a8ee8e1987da581755",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:17b8b33d62070967.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:76accd8e77da0fc7.1": {
+      "field": "usage",
+      "sha256": "91606f6be6f488b7a9233dcf52cf3d8fa5e0ca9738c8b8970d96d9d90641552d",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:7f87f736bf2d754b.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:281b70068fb2c5af.1": {
+      "field": "usage",
+      "sha256": "b58b1022140869b706f77b639ec74ab5076b52c0435b44c2d6cebfc6578b0a0a",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:21c44d2cf0d42ebe.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:2fc19545ada9be38.1": {
+      "field": "usage",
+      "sha256": "190b5ab386ff6b7ad79078a9c08109f889df1c4b0dc0e8b9dda7e82d392a1dd4",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:a4e4efee9ab5159d.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:fc2a3d5a8472ab65.1": {
+      "field": "usage",
+      "sha256": "ee87194269b4fd4626e40b16a0610ffebff15c2f76e011344331b741d00b699b",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:2a5ce7d26aedc018.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:3245aeeaf6882cfa.1": {
+      "field": "usageNotes",
+      "sha256": "002466b17a0ba6e105807e42796676bf549f0506605dc21d26d6e57fdfedf80a",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:0539bc6070b0ced2.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:df6272963cc95b94.1": {
+      "field": "usageNotes",
+      "sha256": "1df1b0d87bf555bb80f704af89e8ef176baa136cd79dd47f7bee861aa42f746c",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:2ff44928cb6ae5ce.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:b148cc5949d187a1.1": {
+      "field": "usage",
+      "sha256": "67a2a13aeae1668796fa82d4bcde1653f79aa6080076dea031b9b4ebaf3a69f4",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:2270029d0fb91dba.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:28156569d2ef572b.1": {
+      "field": "usage",
+      "sha256": "0d4c66c88f7894257e9fbb14d9cb11e1107ae74b401949182485437c9f98faad",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:cafb405305e8e0d1.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:0e43e397ba8848e4.1": {
+      "field": "usage",
+      "sha256": "3ebb9ca73d0f7cd3c43118b02988bd489a584f6b7800891f9446b8426da0c9c0",
+      "quotePosition": 1,
+      "targets": [
+        "ninjal:aee471b13a9681b4.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:0039535b3371a895.1": {
+      "field": "usage",
+      "sha256": "b5ef3e8027055f906b71e2c0fa977e4b5e238db9583c08f199f7b50bed47731b",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:fd7b4329ec3fc9a1.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:aee471b13a9681b4.1": {
+      "field": "usage",
+      "sha256": "03a498ead61889e96b892b0907028827290d67c7d844fc721a3c447542079af9",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:f1ad3cd950325788.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:c6a79f97b277e354.1": {
+      "field": "usage",
+      "sha256": "04bd611fd91100973ebf6a9370d774e8534d972eb6768ae7f22c8f73edf33544",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:f1ad3cd950325788.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:d8a53ff30c4b32e8.1": {
+      "field": "usage",
+      "sha256": "2a2380d4dfa9210bb0f4395661e758242984deeafec02c535ab469aa03a88022",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:bf1dd13311a553ba.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:bcd9b3a096d283aa.1": {
+      "field": "usage",
+      "sha256": "d9ec566e048c517b37b5da05292ff8ed82b2775dccb0bece20f409062d4d8a1a",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:68166c57ec4d69ca.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:0e02f3c23b108d2c.1": {
+      "field": "usage",
+      "sha256": "1cbdd353a6d572cc8a4b3414240cbdc49173d9e480a593c90f121455c811ba73",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:6c1309f98bc7c6ab.1",
+        "ninjal:468183360afe7c3b.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:ccc1cc00eafce877.1": {
+      "field": "usage",
+      "sha256": "1cbdd353a6d572cc8a4b3414240cbdc49173d9e480a593c90f121455c811ba73",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:6c1309f98bc7c6ab.1",
+        "ninjal:468183360afe7c3b.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:8699b7fe7484de69.1": {
+      "field": "usage",
+      "sha256": "f0656ee114ee411a4c756cc0d95c789c040e6ea5bf5b5ab1ed25d769e2bf1a7c",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:67ed03d20c1ad69c.1",
+        "ninjal:a4e502189536d7ee.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:4c99994577b933c8.1": {
+      "field": "usage",
+      "sha256": "7df3f3b9664309af5d4805914889ed3486a3b7890973014124130be8047c2055",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:ae4008e38dd581fb.1",
+        "ninjal:c2eb618004c1c03d.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:39ec891f99815a1c.1": {
+      "field": "usage",
+      "sha256": "e1e79899206817c51d0c93d732d762ec23e0047aecd630c9744e89f5767294f3",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:a2b87dab39b3fcbe.1",
+        "ninjal:f74fc7f943cae707.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:d2ea8186655bef1b.1": {
+      "field": "usageNotes",
+      "sha256": "04c39891af944dee82a336973a6c3ebbc5e7147ffc6e0bd0dad85f12ae436f3d",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:deed66e7ef2f1cde.1",
+        "ninjal:8681a62650db7ad1.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:6e1b5c457a0e49cb.1": {
+      "field": "usageNotes",
+      "sha256": "04c39891af944dee82a336973a6c3ebbc5e7147ffc6e0bd0dad85f12ae436f3d",
+      "quotePosition": 2,
+      "targets": [
+        "ninjal:deed66e7ef2f1cde.1",
+        "ninjal:8681a62650db7ad1.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:c68ce903d3c54b90.1": {
+      "field": "usage",
+      "sha256": "6310729c5c5102a60fe279dbbdeb64c37dfa4a5ee9c55527ddcdf2dc716b06ea",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:87ec3181478e366d.1",
+        "ninjal:a487bb12ba444b54.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:b6fe0754662bbbe2.1": {
+      "field": "usage",
+      "sha256": "6310729c5c5102a60fe279dbbdeb64c37dfa4a5ee9c55527ddcdf2dc716b06ea",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:87ec3181478e366d.1",
+        "ninjal:a487bb12ba444b54.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:f9acfe5f5886c570.1": {
+      "field": "usage",
+      "sha256": "16009adeb7f61677b929bd7377c1b998632a9ea792bf0f035e4f4b8b7f458cdf",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:85a552c7111be6f7.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:5ce59cd925bca06b.1": {
+      "field": "usage",
+      "sha256": "94ccccc70bf532b43a669804ab4437fa67e9f90f35a1801d8edf38088ac7cea9",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:838db15d0d374899.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:060062e6aed3e858.1": {
+      "field": "usage",
+      "sha256": "4613587b3a67a99fcbad1de6a6d55b9310b12ff1a01291ac09f4b4f9493aa6bb",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:25857e819f8fc563.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:34b5ff26daa13cbe.1": {
+      "field": "usageNotes",
+      "sha256": "1d9788bffdd6a43cfb0a68405ca95eb200af947dd10fc9eba66890af2fc70599",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:14855b7a786fedcf.1"
+      ],
+      "reviewedAt": "2026-12-27"
+    },
+    "ninjal:3ca070f6b05280f0.1": {
+      "field": "usage",
+      "sha256": "f024cd339f265953ed591f9e5598ea0545b966714f6b9d2ac93f8c6f8d03eaed",
+      "quotePosition": 0,
+      "targets": [
+        "ninjal:d638614b70c55ac9.1"
+      ],
+      "reviewedAt": "2026-12-27"
     }
   }
 }

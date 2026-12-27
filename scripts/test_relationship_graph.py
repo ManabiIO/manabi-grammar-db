@@ -3,7 +3,7 @@ import unittest
 
 import jgram_glosses
 from content import ROOT, load_registry
-from build_relationship_graph import build_graph, index_graph
+from build_relationship_graph import build_graph, index_graph, usage_reviews
 from query_relationship_graph import index_citation_groups, index_ninjal_categories, index_references, lookup, summarize
 
 
@@ -127,6 +127,17 @@ class RelationshipGraphTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     graph()
                 obj[field] = old
+
+    def test_reviewed_ni_yoru_nominal_forms_keep_their_corresponding_senses(self):
+        reviews = usage_reviews(ROOT)["lists"]
+        # The same spelling occurs in three different categories. Both targets
+        # must agree with the particular source sense in the pinned edition.
+        for key, by, via in [
+            ("8416301a783247d4.1", "67169ac72010f797.1", "925ebc0113f65839.1"),  # corresponding cases
+            ("3f53cd073eb232d5.1", "57657e82f1537c19.1", "9b6581b4e5d31d7b.1"),  # cause
+            ("3f53cd073eb232d5.2", "57657e82f1537c19.2", "9b6581b4e5d31d7b.2"),  # means
+        ]:
+            self.assertEqual(reviews["ninjal:" + key]["targets"], ["ninjal:" + by, "ninjal:" + via])
 
     def test_reviewed_usage_links_preserve_the_quote_context_and_holds(self):
         text = "「甲」。「～乙・丙、丁」。"
