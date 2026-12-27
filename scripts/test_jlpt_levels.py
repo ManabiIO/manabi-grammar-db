@@ -251,6 +251,28 @@ class LevelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Bunpro grammar entry"):
                 jlpt_levels.verify_title(doc(tags), citation)
 
+    def test_bunpro_alternate_form_must_complete_the_rated_exercise(self):
+        title = "かというと (JLPT N3)"
+        url = "https://bunpro.jp/grammar_points/かというと2"
+        citation = dict(sourceURL=url, sourceJLPTLevel=3, titleSHA256=sha256(title.encode()).hexdigest())
+        entry = dict(type_snake="grammar_point", id=755, slug="かというと2", level="JLPT3")
+        question = dict(id=8288, sentenceable_id=755, sentenceable_type="GrammarPoint", question_type="cloze",
+                        content="どちら____", alternate_grammar=["かといえば"])
+
+        def page(questions):
+            props = {"reviewable": entry, "included": {"studyQuestions": questions}}
+            data = json.dumps({"props": {"pageProps": props}})
+            return (f'<head><title>{title}</title><link rel="canonical" href="{url}"></head><p>N3</p>'
+                    f'<script id="__NEXT_DATA__">{data}</script>').encode()
+
+        jlpt_levels.verify_title(page([question]), citation)
+        for qs in (None, [], [question, question], [dict(question, sentenceable_id=756)],
+                   [dict(question, id=8289)], [dict(question, content="何____")],
+                   [dict(question, question_type="reading")], [dict(question, alternate_grammar="かといえば")],
+                   [dict(question, alternate_grammar=["かというと"])], [dict(question, content="どちら____、____")]):
+            with self.subTest(qs=qs), self.assertRaisesRegex(ValueError, "Bunpro どちら"):
+                jlpt_levels.verify_title(page(qs), citation)
+
     def test_bunpro_word_requires_the_reviewed_entry_and_matching_title_and_level(self):
         title = "旨 (JLPT N1) | Bunpro"
         citation = dict(jmdictId=1310450, sourceURL="https://bunpro.jp/vocabs/%E6%97%A8",

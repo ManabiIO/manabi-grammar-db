@@ -265,18 +265,22 @@ def word_levels(raw, url, jmdict_id):
     return re.findall(r"^N([1-5])$", word["jlpt_level"])
 
 
-def bunpro_entry(raw):
+def bunpro_page(raw):
     """Both vocabulary and grammar pages include other entries with their own ratings."""
     payloads = re.findall(rb'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', raw, re.S)
     if len(payloads) != 1:
         raise ValueError("Missing or ambiguous Bunpro entry data")
     try:
-        record = json.loads(payloads[0])["props"]["pageProps"]["reviewable"]
-        if not isinstance(record, dict):
+        page = json.loads(payloads[0])["props"]["pageProps"]
+        if not isinstance(page["reviewable"], dict):
             raise ValueError("Invalid Bunpro entry data")
-        return record
+        return page
     except (KeyError, TypeError, json.JSONDecodeError) as exc:
         raise ValueError("Invalid Bunpro entry data") from exc
+
+
+def bunpro_entry(raw):
+    return bunpro_page(raw)["reviewable"]
 
 
 def targets(rows, *, all_guides=False):

@@ -385,6 +385,15 @@
       "tier": "human_authored_guide",
       "humanMade": true,
       "rationale": "Native Japanese teacher grammar explanations."
+    },
+    "yutakanihongo.com": {
+      "name": "日本語教師ゆたかのブログ",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://yutakanihongo.com/n3-nodewanaidarouka_nodehanaidarouka"
+      ],
+      "rationale": "Japanese teacher ゆたか identifies himself and his teaching work in Hong Kong on the reviewed lesson dated 2024-07-03. Only this lesson is approved."
     }
   }
 }

@@ -10,13 +10,13 @@ import subprocess
 import unicodedata
 from urllib.parse import unquote, urldefrag, urlsplit
 
-from audit_guide_fragments import Page, bunpro_entry, field_levels, is_word_guide, snapshot, word_levels
+from audit_guide_fragments import Page, bunpro_page, field_levels, is_word_guide, snapshot, word_levels
 from content import ROOT, load_registry, public_catalog
 from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "1376e2c24eeefabe724a3d9a1cffe0c64cadfba017e9638b305c51b623d118d5"
+GUIDES_SHA256 = "2c183d210c7597fae70d02a9521d8bd4d112974ada3abdcdbc86eb6cd330d9d2"
 WORKBOOKS_SHA256 = "3d048dacac866cded4bf82e8535032dc2d7c45e1fb5447e4d8bb44fdd595f9e9"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
@@ -30,6 +30,7 @@ PUBLISHERS = {
     "mainichi-nonbiri.com": "毎日のんびり日本語教師",
     "nihongokyoshi-net.com": "日本語NET",
     "www.edewakaru.com": "絵でわかる日本語",
+    "yutakanihongo.com": "日本語教師ゆたかのブログ",
 }
 
 
@@ -353,11 +354,27 @@ def verify_title(raw, citation):
             raise ValueError("Changed Bunpro word rating or title")
         matches = labels
     elif parsed.hostname == "bunpro.jp":
-        entry = bunpro_entry(raw)
+        payload = bunpro_page(raw)
+        entry = payload["reviewable"]
         if (entry.get("type_snake") != "grammar_point" or not entry.get("slug")
                 or unquote(parsed.path, errors="strict") != "/grammar_points/" + str(entry["slug"])
                 or entry.get("level") != f"JLPT{citation['sourceJLPTLevel']}"):
             raise ValueError("Changed Bunpro grammar entry or rating")
+        if entry["slug"] == "かというと2":
+            # The title does not name どちらかといえば. The publisher accepts it
+            # in this specific exercise belonging to the rated grammar point.
+            included = payload.get("included")
+            questions = included.get("studyQuestions") if isinstance(included, dict) else None
+            if not isinstance(questions, list):
+                raise ValueError("Missing Bunpro どちらかといえば exercise list")
+            items = [q for q in questions if isinstance(q, dict) and q.get("id") == 8288]
+            query = items[0] if len(items) == 1 else {}
+            if (entry.get("id") != 755 or query.get("sentenceable_id") != entry["id"]
+                    or query.get("sentenceable_type") != "GrammarPoint" or query.get("question_type") != "cloze"
+                    or not isinstance(query.get("content"), str) or query["content"].count("____") != 1
+                    or "どちら____" not in query["content"] or not isinstance(query.get("alternate_grammar"), list)
+                    or "かといえば" not in query["alternate_grammar"]):
+                raise ValueError("Changed Bunpro どちらかといえば example")
     elif parsed.hostname == "nihongokyoshi-net.com":
         # One document may have a separate level field for every usage.
         body = unicodedata.normalize("NFKC", page.text)

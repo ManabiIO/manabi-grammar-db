@@ -208,11 +208,17 @@
     },
     "grammar.ja.nodewanaika.rhetorical-conjecture": {
       "ruleVersion": 1,
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%AE%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84%E3%81%A0%E3%82%8D%E3%81%86%E3%81%8B",
           "sourceJLPTLevel": 2,
           "titleSHA256": "1a3aaeb54796f17a4c1bb60a9b7ce1465eb8b4ffbf40b5426ff3883cb516914f"
+        },
+        {
+          "sourceURL": "https://yutakanihongo.com/n3-nodewanaidarouka_nodehanaidarouka",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "69b978518f094a32df712eab2bfae3fbcc028e581aeab55107087e524dd05925"
         }
       ]
     },
@@ -550,12 +556,17 @@
     },
     "grammar.ja.source.takoboto.1170": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%8C%E3%82%8B",
           "sourceJLPTLevel": 4,
           "titleSHA256": "0171aed0daf3065c271fdd6d407053d3a6011a0aaffab60ab43dfd7972931210"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n4-garu/",
+          "sourceJLPTLevel": 4,
+          "titleSHA256": "67590433bce8d52511e280e8e70784bafc1778d00fd44425164fef2fc6c6c934"
         }
       ]
     },
@@ -862,7 +873,7 @@
     },
     "grammar.ja.source.takoboto.1245": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://www.edewakaru.com/archives/23168958.html",
@@ -873,6 +884,11 @@
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A7%E3%81%82%E3%82%8C",
           "sourceJLPTLevel": 1,
           "titleSHA256": "4302529b882e79bef3cf8202ac99874d1e0d29c3c3705791d30ceac51af88269"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%a7%e3%81%82%e3%82%8c-%e3%81%a7%e3%81%82%e3%82%8d%e3%81%86%e3%81%a8-de-are-de-arou-meaning/#example_3:~:text=%E5%BD%BC%E5%A5%B3%E3%81%8C%E8%AA%B0%E3%81%A7%E3%81%82%E3%82%8C%E3%80%81%E7%89%B9%E5%88%A5%E6%89%B1%E3%81%84%E3%81%99%E3%82%8B%E3%81%AE%E3%81%AF%E3%83%80%E3%83%A1%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%80%82",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "b787e68399e7e10bfcbe22dbebc1b44bdaaf64af303cbd7e2e89cb61ff9d3121"
         }
       ]
     },
@@ -1664,7 +1680,7 @@
     },
     "grammar.ja.source.takoboto.1328": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://nihongokyoshi-net.com/2019/07/15/jlptn1-grammar-taeru-taenai/#:~:text=%E3%80%9C%E3%81%99%E3%82%8B%E4%BE%A1%E5%80%A4%E3%81%8C%E3%81%82%E3%82%8B",
@@ -1675,12 +1691,17 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-nitaeru/",
           "sourceJLPTLevel": 1,
           "titleSHA256": "35a81e087312f464bdd928780bab9043476602ce679f9bc5e35783548052d8dc"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%ab%e8%80%90%e3%81%88%e3%82%8b-%e3%81%ab%e8%80%90%e3%81%88%e3%81%aa%e3%81%84-%e3%81%ab%e3%81%9f%e3%81%88%e3%82%8b-%e3%81%ab%e3%81%9f%e3%81%88%e3%81%aa%e3%81%84-ni-taeru-ni-taenai-meaning/#example_1:~:text=%E3%81%93%E3%81%AE%E5%B1%95%E7%A4%BA%E3%81%AF%E9%91%91%E8%B3%9E%E3%81%AB%E8%80%90%E3%81%88%E3%82%8B%E4%BD%9C%E5%93%81%E3%81%8C%E5%B0%91%E3%81%AA%E3%81%84%E3%80%82",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "708257f6f84d2e99464fd748c34ce2811ec1eeb6c66c926da6bf781fdcccb19c"
         }
       ]
     },
     "grammar.ja.source.takoboto.1330": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://nihongokyoshi-net.com/2019/07/15/jlptn1-grammar-taeru-taenai/#i-3",
@@ -1691,6 +1712,11 @@
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%AB%E5%A0%AA%E3%81%88%E3%81%AA%E3%81%84",
           "sourceJLPTLevel": 1,
           "titleSHA256": "de1318d2b949423e3504fe147228c3a85fafb704cf7e97d55dff7be257b73f10"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%ab%e8%80%90%e3%81%88%e3%82%8b-%e3%81%ab%e8%80%90%e3%81%88%e3%81%aa%e3%81%84-%e3%81%ab%e3%81%9f%e3%81%88%e3%82%8b-%e3%81%ab%e3%81%9f%e3%81%88%e3%81%aa%e3%81%84-ni-taeru-ni-taenai-meaning/#example_7:~:text=%E6%9C%80%E8%BF%91%E3%81%AE%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9%E3%81%AF%E8%A6%8B%E3%82%8B%E3%81%AB%E8%80%90%E3%81%88%E3%81%AA%E3%81%84%E3%80%82",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "708257f6f84d2e99464fd748c34ce2811ec1eeb6c66c926da6bf781fdcccb19c"
         }
       ]
     },
@@ -1915,7 +1941,7 @@
     },
     "grammar.ja.source.takoboto.1361": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://www.edewakaru.com/archives/23168958.html",
@@ -1926,6 +1952,11 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-deare/",
           "sourceJLPTLevel": 1,
           "titleSHA256": "beee2b5d698fd89a3f63f4d68fa58aa1eb9d34aae4b04a1d71df5cb4a854df4d"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%a7%e3%81%82%e3%82%8c-%e3%81%a7%e3%81%82%e3%82%8d%e3%81%86%e3%81%a8-de-are-de-arou-meaning/#example_8:~:text=%E3%81%A9%E3%81%AE%E5%A4%A7%E5%AD%A6%E3%81%A7%E3%81%82%E3%82%8D%E3%81%86%E3%81%A8%E3%80%81%E9%80%B2%E5%AD%A6%E5%85%88%E3%81%8C%E6%B1%BA%E3%81%BE%E3%81%A3%E3%81%A6%E3%81%BB%E3%81%A3%E3%81%A8%E3%81%97%E3%81%9F%E3%80%82",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "b787e68399e7e10bfcbe22dbebc1b44bdaaf64af303cbd7e2e89cb61ff9d3121"
         }
       ]
     },
@@ -2129,6 +2160,17 @@
           "sourceJLPTLevel": 2,
           "titleSHA256": "f30b68680af000dc6297355e33516f9c18cf17debea5d37c2093aa949b548f9d",
           "jmdictId": 1599730
+        }
+      ]
+    },
+    "grammar.ja.source.takoboto.1477": {
+      "ruleVersion": 5,
+      "reviewedAt": "2026-12-27",
+      "citations": [
+        {
+          "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%8B%E3%81%A8%E3%81%84%E3%81%86%E3%81%A82",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "434a0f16faa6a7a7bd135de1fe5846a418ad62b86adda4631f9422c3bf7db801"
         }
       ]
     },
@@ -3796,7 +3838,7 @@
     },
     "grammar.ja.source.takoboto.1696": {
       "ruleVersion": 4,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://nihongokyoshi-net.com/2019/02/14/jlptn2-grammar-towazu/",
@@ -3807,6 +3849,11 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n2-wotowazu/",
           "sourceJLPTLevel": 2,
           "titleSHA256": "680fea45722bd8bc833568e4bf814a0a84ab606250049dfcb750ae2652f312e2"
+        },
+        {
+          "sourceURL": "https://bunpro.jp/grammar_points/%E3%82%92%E5%95%8F%E3%82%8F%E3%81%9A",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "9965a41a7bfa237d50ae18ac4f4fc4ff148348324bc536cb4eae4ac0e35c731c"
         }
       ]
     },
@@ -3904,6 +3951,7 @@
     },
     "grammar.ja.source.takoboto.1707": {
       "ruleVersion": 3,
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%8b%e4%bd%95%e3%81%8b-ka-nani-ka-meaning/",
@@ -3914,6 +3962,11 @@
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%8B%E4%BD%95%E3%81%8B",
           "sourceJLPTLevel": 2,
           "titleSHA256": "8d87193538d3cc523e5ba11d88897852e84c1854d098ac9dbda1570711ecd322"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n3-kananika/",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "ccbc67a6c3018d2d74c811d81bfb12e18759e695485aab9df0d4c19b5adae0b2"
         }
       ]
     },
@@ -4184,12 +4237,17 @@
     },
     "grammar.ja.source.takoboto.1738": {
       "ruleVersion": 5,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://www.edewakaru.com/archives/9908181.html",
           "sourceJLPTLevel": 1,
           "titleSHA256": "3e1e271e91f115150bd81c2390cb90a15f4e2fc3ccab79211b2dbae1eb76b934"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%93%e3%81%a8%e3%81%aa%e3%81%97%e3%81%ab-koto-nashi-ni-meaning/#example_4:~:text=%E4%BB%8A%E3%81%AE%E7%8A%B6%E6%B3%81%E3%82%92%E7%9F%A5%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AA%E3%81%97%E3%81%AB%E3%80%81%E6%9C%AA%E6%9D%A5%E3%82%92%E4%BA%88%E6%B8%AC%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "3c44fdf2c421961b3edf530205c34a9c1a506b0ca58fea7c349d03dc782e0a0f"
         }
       ]
     },
@@ -4254,7 +4312,7 @@
     },
     "grammar.ja.source.takoboto.1745": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://nihongokyoshi-net.com/2019/06/13/jlptn1-grammar-youga/",
@@ -4265,6 +4323,11 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-youga/#:~:text=%E4%BB%AE%E5%AE%9A%E6%9D%A1%E4%BB%B6%E3%81%AE%E9%80%86%E6%8E%A5%E3%82%92%E8%A1%A8%E3%81%97%E3%81%BE%E3%81%99%E3%80%82",
           "sourceJLPTLevel": 1,
           "titleSHA256": "7e3af6aeae3ba595d8eeb2a34630cca7e83f9bf88ffab2b5ec54a273e97292f1"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%82%88%e3%81%86%e3%81%8c-%e3%82%88%e3%81%86%e3%81%a8-you-ga-you-to-meaning/",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "c83a9e00107673baaa031840cdfd645b41d838d13e00fc93b5ecba040d4182a1"
         }
       ]
     },
@@ -4334,7 +4397,7 @@
     },
     "grammar.ja.source.takoboto.1751": {
       "ruleVersion": 3,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://nihongokyoshi-net.com/2020/02/18/jlptn1-grammar-toii-toii/",
@@ -4345,6 +4408,11 @@
           "sourceURL": "https://mainichi-nonbiri.com/grammar/n1-toiitoii/",
           "sourceJLPTLevel": 1,
           "titleSHA256": "d9b673d5a0fdd9cb37cab4f86e5e0e9a394e9f7ef4db9b350813c7c4170aa32b"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%a8%e3%81%84%e3%81%84%ef%bd%9e%e3%81%a8%e3%81%84%e3%81%84-to-ii-to-ii-meaning/",
+          "sourceJLPTLevel": 1,
+          "titleSHA256": "081ec582153d8e19e1a6aef5c4535faf0d2585174a636eb9dab1f749afc3420f"
         }
       ]
     },
@@ -4682,6 +4750,7 @@
     },
     "grammar.ja.source.takoboto.1779": {
       "ruleVersion": 9,
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://www.edewakaru.com/archives/14057868.html",
@@ -4692,6 +4761,11 @@
           "sourceURL": "https://nihongokyoshi-net.com/2020/02/04/jlptn3-grammar-tonokotoda/",
           "sourceJLPTLevel": 3,
           "titleSHA256": "b9eaab0fa6dd1c905e7d9ccdb0cae4ad2c4cf28d519ae4f4c97b7aafcde0c696"
+        },
+        {
+          "sourceURL": "https://jlptsensei.com/learn-japanese-grammar/%e3%81%a8%e3%81%84%e3%81%86%e3%81%93%e3%81%a8%e3%81%a0-to-iu-koto-da-%e3%81%a8%e3%81%ae%e3%81%93%e3%81%a8%e3%81%a0-to-no-koto-da-meaning/#example_3:~:text=%E7%94%B0%E4%B8%AD%E3%81%95%E3%82%93%E3%81%AF%E7%86%B1%E3%81%8C%E3%81%82%E3%82%8B%E3%81%AE%E3%81%A7%E3%80%81%E6%98%8E%E6%97%A5%E3%81%AF%E8%A1%8C%E3%81%91%E3%81%AA%E3%81%84%E3%81%A8%E3%81%AE%E3%81%93%E3%81%A8%E3%81%A0%E3%80%82",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "dff6208e5ae6ac0d7445c3cb378b89a46bd92af03543ecc90f9d5bb6da0a7944"
         }
       ]
     },
@@ -4869,12 +4943,17 @@
     },
     "grammar.ja.source.takoboto.237": {
       "ruleVersion": 4,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A0%E3%81%91%E3%81%AE%E3%81%93%E3%81%A8%E3%81%AF%E3%81%82%E3%82%8B#about",
           "sourceJLPTLevel": 2,
           "titleSHA256": "82219e847bad32293de17218473f666853ae3c1ac96ff86386da6c0531fef60c"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n2-dakenokotohaaru/#:~:text=%E3%80%8C%E3%81%A0%E3%81%91%E3%81%82%E3%82%8B%E3%80%8D%E3%80%8C%E3%81%A0%E3%81%91%E3%81%AE%E3%81%93%E3%81%A8%E3%81%AF%E3%81%82%E3%82%8B%E3%80%8D%E3%81%AF%E6%96%87%E6%9C%AB%E3%81%AB%E4%BD%BF%E3%82%8F%E3%82%8C",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "844ea1623f60a6d13875c8a553ee9e975ded763bd2c2932617ce563ebb3eb916"
         }
       ]
     },
@@ -7202,12 +7281,17 @@
     },
     "grammar.ja.source.takoboto.960": {
       "ruleVersion": 5,
-      "reviewedAt": "2026-12-26",
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A8%E3%81%84%E3%81%86%E3%82%88%E3%82%8A",
           "sourceJLPTLevel": 3,
           "titleSHA256": "482dddead7b26646558231504a55d1141b1c44db15c8fa1db2f209ceeeffd384"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n2-toiuyori/",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "69ba67682b010707bd331c695213a6a33b14e093d0a61d8d400a9832d4949a22"
         }
       ]
     },
@@ -7576,11 +7660,17 @@
     },
     "grammar.ja.toiunowa.topic-definition": {
       "ruleVersion": 1,
+      "reviewedAt": "2026-12-27",
       "citations": [
         {
           "sourceURL": "https://bunpro.jp/grammar_points/%E3%81%A8%E3%81%84%E3%81%86%E3%81%AE%E3%81%AF",
           "sourceJLPTLevel": 3,
           "titleSHA256": "1528cf64baf7354fc28ff250b0a581b8d6566dd6ef0553e3ac8e249bf36918c1"
+        },
+        {
+          "sourceURL": "https://mainichi-nonbiri.com/grammar/n3-toiunohanokotoda/",
+          "sourceJLPTLevel": 3,
+          "titleSHA256": "c7e4a5ab0cbd00cf080c073b22580a7c9495edfe8379a26890f06664fb64c8fd"
         }
       ]
     },
