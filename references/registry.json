@@ -53,7 +53,7 @@
       "licenseID": "CC-BY-SA-4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Japanese Language Stack Exchange contributors. Credit the named author with their profile, answer and revision links.",
-      "modifications": "Selected a reviewed excerpt from a pinned answer revision. Rendered paragraphs, headings, lists, a bilingual pattern, emphasis and code as plain text, decoded HTML entities in text and credits, and kept internal link destinations. Omitted unselected content."
+      "modifications": "Selected a reviewed excerpt from a pinned answer revision. Rendered paragraphs, headings, lists, a bilingual pattern, author illustrations, emphasis and code as plain text, decoded HTML entities in text and credits, and retained internal links and the cited Jisho destination. Omitted unselected content."
     }
   ],
   "references": [
@@ -24744,6 +24744,229 @@
       "reviewedAt": "2026-12-26"
     },
     {
+      "id": "jlse:58764.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 58764,
+      "revisionNumber": 2,
+      "revisionGUID": "7EABC35D-C136-4E46-A4C7-F7D7B545DEDA",
+      "authorID": 9831,
+      "author": "chocolate",
+      "bodySHA256": "613b5696ae564da0cb933dfe9b2d7557b6f0dc64b39b2c2abb624f5cd69e8d26",
+      "selector": {
+        "path": {
+          "skip": [
+            "p",
+            "quote"
+          ],
+          "take": [
+            "p"
+          ]
+        },
+        "excerptSHA256": "e9fc78042ac463bb52c982990300f65f8ba713c2c50a41eee3eda6a06c87c5fe"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:65145.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 65145,
+      "revisionNumber": 2,
+      "revisionGUID": "CE221AF9-94F6-4AA8-9800-8D01C3339552",
+      "authorID": 1319,
+      "author": "Wilfrid Girard 'wip'",
+      "bodySHA256": "8b92a8df7fc0371322d20fd9bdcf111191b99ec38ab6eda867e89238f86fba0d",
+      "selector": {
+        "path": {
+          "skip": [],
+          "take": [
+            "firstLine"
+          ]
+        },
+        "excerptSHA256": "b57b15d3fcce22a6d35cc8e3a2a58fe9d5115f2d63d09430fe2e692a0b75cda1"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:66274.2",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 66274,
+      "revisionNumber": 2,
+      "revisionGUID": "F0815EF8-1A8B-4964-A203-F0AEA76C5A87",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "8a695828abe3b60705e3df9773802d97318c654f354e8d0f01156892309c6317",
+      "selector": {
+        "path": {
+          "skip": [],
+          "take": [
+            "secondItem"
+          ]
+        },
+        "excerptSHA256": "c20421d32e19050f856caef699288cf166e28d14ee22955a500c81958d9f5cc1"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:68813.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 68813,
+      "revisionNumber": 1,
+      "revisionGUID": "09878476-5230-444B-8E7F-6B4BA9EBB9CE",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "588a16b95f72a083d5ea6a31d959f24e6b907114480aead6ca9962448d683cf8",
+      "selector": {
+        "path": {
+          "skip": [],
+          "take": [
+            "p",
+            "p",
+            "ul",
+            "p",
+            "ul",
+            "p",
+            "p"
+          ]
+        },
+        "excerptSHA256": "e24186de335ec9a3f4c7f3ae20efd878d03820f7bce860b91a5a397578d7d4b8"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:70531.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 70531,
+      "revisionNumber": 1,
+      "revisionGUID": "43B9415D-D403-4E76-94F0-90E3C31A2BE9",
+      "authorID": 4533,
+      "author": "desseim",
+      "bodySHA256": "10f2183278448eb69b164f1cfdab8545d161816ce7a0b294d9ef1dcebdb21b60",
+      "selector": {
+        "path": {
+          "skip": [
+            "p",
+            "h3"
+          ],
+          "take": [
+            "firstLine"
+          ]
+        },
+        "excerptSHA256": "2f260f4dc126418d86f3cd754fc17f9cdd1be38c279cce832e123f976791295b"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:72776.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 72776,
+      "revisionNumber": 1,
+      "revisionGUID": "6FD61F42-C1B3-4CA7-AD33-64467D1B43C1",
+      "authorID": 7810,
+      "author": "broccoli forest",
+      "bodySHA256": "eea4bfa560f7cb337f97e1205d2f56ba02ba8c2024e43bcd01cc606c08eab8bc",
+      "selector": {
+        "path": {
+          "skip": [],
+          "take": [
+            "secondSentence"
+          ]
+        },
+        "excerptSHA256": "c33b3f9e36ef4a7862720bc2d3db065cf8c02e57893eaa18d24759f01948b11d"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:76517.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 76517,
+      "revisionNumber": 1,
+      "revisionGUID": "C7FCB650-04E9-48FD-84E9-188B97775D4C",
+      "authorID": 11575,
+      "author": "goldbrick",
+      "bodySHA256": "ecbf79d4d91b266e2f6e8d2f77007c01a3ce6a04d7e774bb5866decd6b2c3322",
+      "selector": {
+        "path": {
+          "skip": [
+            "p"
+          ],
+          "take": [
+            "p",
+            "illustration",
+            "illustration",
+            "p",
+            "p"
+          ]
+        },
+        "excerptSHA256": "a4a3316c9167b2b23596518832ca7725f4637169acd20ac0cb7b49d1fbc0ed8d"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:80601.3",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 80601,
+      "revisionNumber": 3,
+      "revisionGUID": "99B1DE85-2884-440F-BEDA-A01B781A1D28",
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "ba972c98ffbf2ec25219ee2817f5b1c4ab47d6f7e325cf902ad63b28bebf40ad",
+      "selector": {
+        "path": {
+          "skip": [],
+          "take": [
+            "firstTwoSentences"
+          ]
+        },
+        "excerptSHA256": "6d113f8558078925a87e1dd1c1099974928954c27cded72abf1fb26802d597e5"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
+      "id": "jlse:94022.1",
+      "sourceID": "jlse",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "answerID": 94022,
+      "revisionNumber": 1,
+      "revisionGUID": "EFD61A3C-18D4-45D4-B698-439447F87D8C",
+      "authorID": 43676,
+      "author": "aguijonazo",
+      "bodySHA256": "11c899d76130c4c982171e0afa69ea34d31a70f0369c49d0b2b85f9b86f5feea",
+      "selector": {
+        "path": {
+          "skip": [
+            "p",
+            "quote",
+            "quote"
+          ],
+          "take": [
+            "p",
+            "p",
+            "illustration",
+            "p"
+          ]
+        },
+        "excerptSHA256": "08e4077049e87e33a2e65f5443e44c60c5a84f5e87996c7d14855d21747ea2a5"
+      },
+      "reviewedAt": "2026-12-27"
+    },
+    {
       "id": "ninjal:e1b2f9e74b07b9cd.1",
       "sourceID": "ninjal",
       "targetLanguage": "ja",
@@ -24951,7 +25174,8 @@
       "references": [
         "takoboto:707",
         "ninjal:426871d3bb2b102c.1",
-        "ninjal:426871d3bb2b102c.2"
+        "ninjal:426871d3bb2b102c.2",
+        "jlse:72776.1"
       ]
     },
     {
@@ -25024,7 +25248,8 @@
       "references": [
         "takoboto:69",
         "ninjal:ae6f3797776621c0.1",
-        "wiktionary:ja-irai-since"
+        "wiktionary:ja-irai-since",
+        "jlse:65145.2"
       ]
     },
     {
@@ -25945,7 +26170,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:538",
-        "ninjal:304473a8674af629.1"
+        "ninjal:304473a8674af629.1",
+        "jlse:80601.3"
       ]
     },
     {
@@ -26199,7 +26425,8 @@
       "references": [
         "takoboto:624",
         "wiktionary:ja-de-location-duration",
-        "jlse:96726.1"
+        "jlse:96726.1",
+        "jlse:94022.1"
       ]
     },
     {
@@ -26210,7 +26437,8 @@
         "takoboto:626",
         "wiktionary:ja-ni-destination",
         "wiktionary:ja-ni-time",
-        "wiktionary:ja-ni-location"
+        "wiktionary:ja-ni-location",
+        "jlse:94022.1"
       ]
     },
     {
@@ -26366,7 +26594,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:669",
-        "ninjal:c5b2393d9623b27f.1"
+        "ninjal:c5b2393d9623b27f.1",
+        "jlse:68813.1"
       ]
     },
     {
@@ -26376,7 +26605,8 @@
       "references": [
         "takoboto:670",
         "ninjal:25d2b196dff0b2fb.1",
-        "wiktionary:ja-gimi-tendency"
+        "wiktionary:ja-gimi-tendency",
+        "jlse:68813.1"
       ]
     },
     {
@@ -26661,7 +26891,8 @@
       "references": [
         "takoboto:733",
         "wiktionary:ja-dearu-copula",
-        "jlse:95441.1"
+        "jlse:95441.1",
+        "jlse:66274.2"
       ]
     },
     {
@@ -26737,7 +26968,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:757",
-        "ninjal:a406e87ec8c871a6.1"
+        "ninjal:a406e87ec8c871a6.1",
+        "jlse:58764.2"
       ]
     },
     {
@@ -27952,7 +28184,9 @@
       "references": [
         "takoboto:1238",
         "ninjal:724f700cdce157ab.1",
-        "jawiktionary:30335.3"
+        "jawiktionary:30335.3",
+        "jlse:68813.1",
+        "jlse:70531.1"
       ]
     },
     {
@@ -29265,7 +29499,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1530",
-        "ninjal:52cfc8edf20bbb9e.1"
+        "ninjal:52cfc8edf20bbb9e.1",
+        "jlse:68813.1"
       ]
     },
     {
@@ -29655,7 +29890,8 @@
       "readerLanguage": "en",
       "references": [
         "takoboto:1603",
-        "wiktionary:ja-madashimo"
+        "wiktionary:ja-madashimo",
+        "jlse:76517.1"
       ]
     },
     {
