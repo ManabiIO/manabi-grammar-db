@@ -411,7 +411,7 @@ The base rows use existing Japanese examples from Manabi Sentence DB. Eight [sup
 
 Use `client.getLessonExamples(ruleID)` to retrieve complete examples and credits from SQLite, including any publisher supplement in that build. Pass `{ humanEnglishOnly: true }` as the second argument to keep human translations, human-reviewed translations and documented English source texts. The same filter is available as the fourth argument to `lookupLessonExamples` for portable bundles. Keep the original `translationOrigin` and `provenance` with each pair.
 
-Of the 660 lessons, 525 open with an example that has documented human English. There are 485 lessons with a human translation and 65 with an English source text. These groups overlap. The remaining 135 lessons have AI translations or published English whose translation method is unknown.
+Of the 660 lessons, 526 open with an example that has documented human English. There are 486 lessons with a human translation and 65 with an English source text. These groups overlap. The remaining 134 lessons have AI translations or published English whose translation method is unknown.
 
 Run `python scripts/audit_coverage.py --missing humanEnglish --quality` to find lessons that lack all three kinds of documented English. The summary counts a lesson once even if it has both translated and original English. Use `humanTranslations` and `humanOriginals` for the separate counts. The `humanEnglishNotFirst` list flags lessons where a documented pair is available but the preview uses another example. Its `exampleIndex` is zero-based in the unfiltered lesson.
 
