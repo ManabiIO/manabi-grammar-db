@@ -570,6 +570,11 @@
         "license": {
           "$ref": "#/$defs/exampleLicense"
         },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
         "sentenceDB": {
           "type": "object",
           "required": [

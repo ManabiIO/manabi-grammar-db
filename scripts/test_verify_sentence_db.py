@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import tanaka
 from select_tatoeba import select
+from tatoeba_reviews import REVIEWED_PAIRS
 from verify_sentence_db import verify_sentence_db
 
 
@@ -275,14 +276,47 @@ class VerifySentenceDBTests(unittest.TestCase):
                     self.verify()
 
     def test_direct_link_does_not_establish_translation_origin(self):
-        self.example["translationOrigin"] = "human"
-        with self.assertRaisesRegex(ValueError, "translationOrigin source-unknown"):
-            self.verify()
-        self.example["translationOrigin"] = "source-unknown"
+        for origin in ("human", "human-reviewed"):
+            with self.subTest(origin=origin), patch.dict(self.example, {"translationOrigin": origin}):
+                with self.assertRaisesRegex(ValueError, "translationOrigin source-unknown"):
+                    self.verify()
         self.linked["alignment"] = "inferred"
         self.write_build()
         with self.assertRaisesRegex(ValueError, "English direct-link"):
             self.verify()
+
+    def test_documented_tatoeba_review_requires_the_exact_pair_and_credit(self):
+        original = self.provenance["original"]
+        translation = self.provenance["translation"]
+        review = {
+            "records": ((original["currentOwner"], original["publishedTextSHA256"]),
+                        (translation["currentOwner"], translation["publishedTextSHA256"])),
+            "evidence": "https://tatoeba.org/en/sentences/show/9#comment-42",
+            "attribution": "English translation by Owner En, reviewed and revised by Reviewer.",
+        }
+        with patch.dict(REVIEWED_PAIRS, {("5", "9"): review}, clear=True):
+            with patch("verify_sentence_db.CATALOG_SHA256", self.pin):
+                item, = select(self.build, [(SHARD, 2, "5", "9")])
+            self.assertEqual(item["translationOrigin"], "human-reviewed")
+            self.assertEqual(item["translationEvidence"], review["evidence"])
+            self.assertEqual(item["provenance"]["attribution"], review["attribution"])
+            self.example.update(item)
+            self.assertEqual(self.verify()["pairs"], 1)
+            original = self.example["provenance"]["original"]
+            translation = self.example["provenance"]["translation"]
+            for fields, key, value, reason in (
+                (original, "sentenceID", "6", "translationOrigin source-unknown"),
+                (translation, "sentenceID", "10", "translationOrigin source-unknown"),
+                (original, "publishedTextSHA256", "0" * 64, "pinned owners and wording"),
+                (translation, "publishedTextSHA256", "0" * 64, "pinned owners and wording"),
+                (translation, "currentOwner", "other owner", "pinned owners and wording"),
+                (self.example, "translationOrigin", "source-unknown", "pinned origin, evidence and credit"),
+                (self.example, "translationEvidence", "https://tatoeba.org/", "pinned origin, evidence and credit"),
+                (self.example["provenance"], "attribution", "Other credit", "pinned origin, evidence and credit"),
+            ):
+                with self.subTest(key=key, value=value), patch.dict(fields, {key: value}):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.verify()
 
     def test_rejects_occurrence_content_flags(self):
         self.occurrence["content_flags"].append("profanity")

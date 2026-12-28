@@ -411,7 +411,7 @@ The base rows use existing Japanese examples from Manabi Sentence DB. Eight [sup
 
 Use `client.getLessonExamples(ruleID)` to retrieve complete examples and credits from SQLite, including any publisher supplement in that build. Pass `{ humanEnglishOnly: true }` as the second argument to keep human translations, human-reviewed translations and documented English source texts. The same filter is available as the fourth argument to `lookupLessonExamples` for portable bundles. Keep the original `translationOrigin` and `provenance` with each pair.
 
-Of the 660 lessons, 526 open with an example that has documented human English. There are 486 lessons with a human translation and 65 with an English source text. These groups overlap. The remaining 134 lessons have AI translations or published English whose translation method is unknown.
+Of the 660 lessons, 527 open with an example that has documented human English. There are 487 lessons with a human translation and 65 with an English source text. These groups overlap. The remaining 133 lessons have AI translations or published English whose translation method is unknown.
 
 Run `python scripts/audit_coverage.py --missing humanEnglish --quality` to find lessons that lack all three kinds of documented English. The summary counts a lesson once even if it has both translated and original English. Use `humanTranslations` and `humanOriginals` for the separate counts. The `humanEnglishNotFirst` list flags lessons where a documented pair is available but the preview uses another example. Its `exampleIndex` is zero-based in the unfiltered lesson.
 
@@ -428,7 +428,7 @@ Some examples illustrate a documented variant. When `example.illustratedVariant`
 
 For one complete example and its credits, query `grammar_lesson_previews` or use `client.getLessonExamplePreview(ruleID)`. A publisher supplement takes precedence over a corpus variant. The returned `sourceKind` and `exampleIndex` locate the exact example in the unfiltered lesson. The JavaScript and portable `lookupLessonExamplePreview` methods support `{ humanEnglishOnly: true }` and return `null` when no example qualifies. The companion table preserves both texts in full. Clip them only for display.
 
-The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices. The interchange schema also reserves `human-reviewed`.
+The SQLite `grammar_examples` view includes every sentence, including untranslated records. The `grammar_example_translations` view exposes `translationOrigin`, `translationEvidence`, `sourceUrl`, `provider`, `licenseID`, `licenseURL` and the full `provenance` JSON. Use the full record for contributor and modification notices.
 
 ```sh
 mise exec -- python scripts/verify_sentence_db.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
@@ -479,6 +479,8 @@ For a directly linked Tatoeba pair, pass the shard path, one-based document line
 mise exec -- python scripts/select_tatoeba.py ../manabi-sentence-db/data/builds/tatoeba-20261023-current \
   jsonl/ja/tatoeba-ja/000303.jsonl:454:869788:430020
 ```
+
+The selector emits `human-reviewed` for Tatoeba pair 1184135 and 9980285. The Japanese is by mookeee. The English is by tsp_2 with a revision by AlanF_US on November 1, 2022. The verifier pins both IDs, both owners, the wording hashes, the credit and the review comment. [Japanese sentence](https://tatoeba.org/en/sentences/show/1184135) · [English sentence and review](https://tatoeba.org/en/sentences/show/9980285#comment-1386734)
 
 For four [Tanaka Corpus](https://www.edrdg.org/wiki/Tanaka_Corpus.html) pairs, the [Tatoeba export](https://tatoeba.org/en/downloads) supplies a corpus tag and contributor credit without a Japanese owner. The selector admits only reviewed IDs with that exact credit, a direct English link with a named owner, and both texts matching the October 2008 archive. The IDs and paired text hashes are pinned in `scripts/tanaka.py`. Keep the Tatoeba license and `source-unknown` translation label. To independently recheck the text hashes before changing the selection, pass `--tanaka-archive /path/to/examples_pd.gz` to the verifier with the [EDRDG archive](https://www.edrdg.org/pub/Nihongo/examples_pd.gz). The archive is used for verification only.
 

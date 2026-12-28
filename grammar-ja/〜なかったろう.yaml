@@ -5,6 +5,38 @@ jmdictMappings:
   form: "ない + たろう"
 examples: []
 exampleSentences:
+- sentence: 今はそうでもないが俺はこだわりの強いタイプではなかったろうか。
+  translations:
+    en: It is not the case now, but wasn't I the nit-picky type?
+  translationOrigin: human-reviewed
+  provenance:
+    provider: Tatoeba
+    original:
+      language: ja
+      sentenceID: '1184135'
+      currentOwner: mookeee
+      url: https://tatoeba.org/en/sentences/show/1184135
+      publishedText: 今はそうでもないが俺はこだわりの強いタイプではなかったろうか。
+      publishedTextSHA256: 3a2755cb948cb9fc2850592ae849dd07818d8219a06f076138d2d464501d8f47
+    translation:
+      language: en
+      sentenceID: '9980285'
+      currentOwner: tsp_2
+      url: https://tatoeba.org/en/sentences/show/9980285
+      publishedText: It is not the case now, but wasn't I the nit-picky type?
+      publishedTextSHA256: c88c501d2eaca34db9a66b4a189240efdab3ee163127885eef752e8165323ef1
+    translationRelation: direct
+    license:
+      id: CC BY 2.0 FR
+      url: https://creativecommons.org/licenses/by/2.0/fr/
+    sentenceDB:
+      snapshotID: 33b0aa88594044c8f9c7098ec848cd09d015d617de780bfa288380b1dc735aa3
+      shard: jsonl/ja/tatoeba-ja/000315.jsonl
+      line: 284
+      occurrenceID: sent_bc2a00719bd8c42625411c82505542cf
+      translationID: tr_711e6ce2daaf457556c3024d0def28d3
+    attribution: Japanese sentence 1184135 by mookeee. English translation 9980285 by tsp_2, reviewed and revised by AlanF_US on November 1, 2022.
+  translationEvidence: https://tatoeba.org/en/sentences/show/9980285#comment-1386734
 - sentence: 南仏の海辺を訪れたとき故郷の湘南の海を思い出したのだろうか、異国の海岸の風景といったものを、これまでの日本画家の誰も題材にしたことはおそらくなかったろう。
   sourceUrl: https://ja.wikipedia.org/w/index.php?oldid=110460386
   provenance:

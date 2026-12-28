@@ -16,6 +16,7 @@ import vfd_examples as vfd
 import wikipedia_examples as wikipedia
 from sentence_shards import document_lines, verified_bytes
 from talpco_examples import verify_talpco
+from tatoeba_reviews import validate_direct_translation
 import kyoto_examples
 from content import ROOT, collect_rows, example_digest, validate_source_content, validate_tatoeba_original
 
@@ -85,8 +86,7 @@ def cited_pairs(rows, snapshot_id, shards):
                 or provenance["translation"]["language"] != "en" or provenance["translationRelation"] != "direct"
             ):
                 raise ValueError(f"{context}: expected a direct Japanese–English Tatoeba pair")
-            if example.get("translationOrigin", "source-unknown") != "source-unknown":
-                raise ValueError(f"{context}: direct links only support translationOrigin source-unknown")
+            validate_direct_translation(example, context)
             declared_license = provenance["license"]
             if declared_license["id"] not in {LICENSE_ID, "CC BY 2.0 FR"} or declared_license["url"] != LICENSE_URL:
                 raise ValueError(f"{context}: Tatoeba citations require the CC BY 2.0 France license")

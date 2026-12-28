@@ -11,6 +11,7 @@ import tanaka
 
 from local_translation import AI_PREFIX
 from sentence_shards import document_lines
+from tatoeba_reviews import review_metadata
 from verify_sentence_db import LICENSE_URL, cited_pairs, read_catalog, verify_pair
 
 
@@ -47,6 +48,9 @@ def pair(document, occurrence, english, snapshot, shard, line):
             },
         },
     }
+    if review := review_metadata(example["provenance"], f"{shard}:{line}"):
+        example.update(translationOrigin="human-reviewed", translationEvidence=review["evidence"])
+        example["provenance"]["attribution"] = review["attribution"]
     verify_pair(document, example, snapshot, f"{shard}:{line}")
     return example
 

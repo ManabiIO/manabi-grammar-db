@@ -25,6 +25,7 @@ import realpersonachat as chat
 import vfd_examples as vfd
 import wikipedia_examples as wikipedia
 import tanaka
+from tatoeba_reviews import validate_direct_translation
 
 PROVIDER_VALIDATORS = {
     storybooks.PROVIDER: storybooks.validate,
@@ -603,6 +604,10 @@ def validate_source_content(rows):
                 raise ValueError(f"{prefix}: sourceUrl must use https")
             if (origin == "ai") != (provenance["translationRelation"] == "alternative"):
                 raise ValueError(f"{prefix}: distinguish AI wording from a direct source translation")
+            if provenance["translationRelation"] == "direct":
+                validate_direct_translation(example, prefix)
+            elif "attribution" in provenance:
+                raise ValueError(f"{prefix}: Tatoeba review credit requires a direct translation")
     return rows
 
 
