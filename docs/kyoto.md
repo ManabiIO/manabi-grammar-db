@@ -1402,6 +1402,14 @@ Primary translator ID NT_4975 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 クレパスしんちゃん(id:241543), Tomzo(id:16777), Horlicks(id:62133), こたつ狼(id:27622), Nnh(id:474), 宗純(id:232846), Myaataro(id:57164), Extrahitz(id:26245), Im224(id:57113), S2-333(id:208809), Su-no-G(id:52744), Jugger90(id:17088), 汲平(id:18186), スミス16号(id:189050), Ｋｓ(id:15319), Volfgang(id:98768), SK(id:64397), ととりん(id:31982), Tanabota(id:41684), 松茸(id:27535), Gakukann32(id:157717), 水野白楓(id:22811), Web.dweller(id:153933), Hrs885(id:104160), 龍伯(id:100705), Rusk(id:9895), 竃馬(id:102733), Gunboytaka(id:245263), Ikedat76(id:34218), 海衛士(id:19229), 廬舎那憂(id:168188), 伊勢志摩日和(id:248888), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## HST00468
+
+殿中御掟 · [Article](https://ja.wikipedia.org/w/index.php?curid=1322198) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=1322198&action=history)
+
+Primary translator ID KI_1919 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 ドルチェット(id:46458), Volfgang(id:98768), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## HST00647
 
 藩鎮 · [Article](https://ja.wikipedia.org/w/index.php?curid=55440) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=55440&action=history)

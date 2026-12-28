@@ -9,6 +9,47 @@ alternativeForms:
 - てゆく
 - でいく
 exampleSentences:
+- sentence: そのため、次第に両者の関係は冷却化していく。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00468
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '5'
+      url: https://ja.wikipedia.org/w/index.php?curid=1322198
+      publishedText: そのため、次第に両者の関係は冷却化していく。
+      publishedTextSHA256: aadeb4a38e0243a63f457ba47fbdb6b415b1e9421cf7e56dfffd0c41fb69109a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00468.xml
+      sha256: 25beae7dd887b402ed4bbadc0f59194e3aac66b2e30a757e725e988e3c6fcd41
+      title: 殿中御掟
+      pageID: '1322198'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 ドルチェット(id:46458), Volfgang(id:98768), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1322198&action=history
+    attribution: 'copyright (c) 2010 ドルチェット(id:46458), Volfgang(id:98768), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_54c9f87d7c1f6d965849757fce5807dd
+      translationID: tr_5415d56d09fbf3db587bbde2ac0e5719
+    translation:
+      language: en
+      sentenceID: '5'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Accordingly, relations between them gradually deteriorated.
+      publishedTextSHA256: f3783e590b5222268d3bb985254a90113e649b2796c1f81af70175cd45ffb02d
+  translations:
+    en: Accordingly, relations between them gradually deteriorated.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: たいていは酒の熟成とともに自然に消えていく。
   translations:
     en: In most cases, it disappears in line with the maturity of sake.
