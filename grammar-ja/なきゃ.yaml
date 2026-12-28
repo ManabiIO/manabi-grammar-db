@@ -3,6 +3,48 @@ ruleVersion: 1
 jmdictId: 2037145
 examples: []
 exampleSentences:
+- sentence: 「今日は友達のところに行かなきゃいけないんだ。帰ってくる前にそうじやせんたくをして、何か作っておくんだよ。」
+  translations:
+    en: “Nozibele, today I have to visit some friends. Sweep the house, cook the food and wash my things before I come back.”
+  translationOrigin: human-original
+  translationEvidence: https://github.com/global-asp/storybooks-japan/blob/812deb4d7089a6f616363c92c21750e077aac4d2/stories/ja/0066/index.html
+  sourceUrl: https://global-asp.github.io/storybooks-japan/stories/ja/0066/#text11
+  provenance:
+    provider: Storybooks Japan
+    original:
+      language: en
+      sentenceID: 0066:text11:85:202
+      url: https://global-asp.github.io/storybooks-japan/stories/en/0066/#text11
+      publishedText: “Nozibele, today I have to visit some friends. Sweep the house, cook the food and wash my things before I come back.”
+      publishedTextSHA256: a6ba1303c9e71d221a0d5482fa1043f67a2560617d0b32e95224c6915f600146
+    translation:
+      language: ja
+      sentenceID: 0066:page:10:segment:46:100
+      url: https://global-asp.github.io/storybooks-japan/stories/ja/0066/#text11
+      publishedText: 「今日は友達のところに行かなきゃいけないんだ。帰ってくる前にそうじやせんたくをして、何か作っておくんだよ。」
+      publishedTextSHA256: 304a72fe684f533a7e7f7b9631105fb526bde48f63f6fbad81781ddf741fbc18
+    translationRelation: english-original
+    license:
+      id: CC-BY-3.0
+      url: https://creativecommons.org/licenses/by/3.0/
+    attribution: 'ノジベレと三本の髪の毛 — Tessa Welch (text); Masato Tanaka (Japanese translation); Wiehan de Jager (original illustration credit; no images imported). African Storybook / Storybooks Japan. Original work: https://africanstorybook.org/reader.php?id=1880. CC-BY-3.0. Japanese page text extracted and split into sentences; selected source-quality exclusions retain context gaps.'
+    modifications: Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage in the same story block. English layout whitespace was collapsed. No images or audio included.
+    edition:
+      originalWork: https://africanstorybook.org/reader.php?id=1880
+      block: text11
+      englishRange:
+      - 85
+      - 202
+      japanesePageSHA256: 6fe76931b31ba4361600e7360b075461f818d7a4ad7b6e1126bcbbf6f233a9d4
+      englishPageSHA256: 7d225464c3513e8cb0182743f088ff8dd9e45b5b3ccde7a00fec17919384cfc2
+    sentenceDB:
+      sourceID: storybooks-japan-ja
+      snapshotID: 5217184b17820e999744c39a8bc489de46e1cb473672f46abf40d0697986d93f
+      shard: jsonl/ja/storybooks-japan-ja/000000.jsonl
+      line: 6
+      occurrenceID: sent_213fe402f9512c55626407d9cd8b1d6f
+      nativeID: 0066:page:10:segment:46:100
+      reviewState: unreviewed
 - sentence: やらなきゃ勝てっこないよ。
   translations:
     en: You can't win if you don't try.

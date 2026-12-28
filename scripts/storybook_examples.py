@@ -16,7 +16,7 @@ from sentence_shards import document_lines, verified_bytes
 PROVIDER = "Storybooks Japan"
 PROJECT = "https://github.com/global-asp/storybooks-japan"
 SITE = "https://global-asp.github.io/storybooks-japan/stories"
-PIN = "24c9301e66fd2d879c2c7a32b7b34c2d0fb333e784737a51357a859c8ed382ab"
+PIN = "1d04d12e630d9fa1594b9d90afac0f961aeba2b16b9a6cec5b1fef9c57db9a23"
 NOTICE = ("Manabi selected a Japanese Sentence DB occurrence and the corresponding English passage "
           "in the same story block. English layout whitespace was collapsed. No images or audio included.")
 

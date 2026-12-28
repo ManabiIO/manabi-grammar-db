@@ -182,6 +182,23 @@
       "japaneseSHA256": "adbaeaf211b1a389cbf51b4cc8dd2525aa0eca95bef2e6c594b7cad81b8f84af",
       "originalWork": "https://africanstorybook.org/reader.php?id=13244",
       "exampleSHA256": "988e292e5ef9056f4e001fa46502ea8a680823dc0b2ecd938f421f47324015a6"
+    },
+    "grammar.ja.nakya.negative-conditional": {
+      "source": "storybooks-japan-ja",
+      "story": "0066",
+      "line": 6,
+      "nativeID": "0066:page:10:segment:46:100",
+      "block": "text11",
+      "englishRange": [
+        85,
+        202
+      ],
+      "japanesePageSHA256": "6fe76931b31ba4361600e7360b075461f818d7a4ad7b6e1126bcbbf6f233a9d4",
+      "englishPageSHA256": "7d225464c3513e8cb0182743f088ff8dd9e45b5b3ccde7a00fec17919384cfc2",
+      "englishSHA256": "a6ba1303c9e71d221a0d5482fa1043f67a2560617d0b32e95224c6915f600146",
+      "japaneseSHA256": "304a72fe684f533a7e7f7b9631105fb526bde48f63f6fbad81781ddf741fbc18",
+      "originalWork": "https://africanstorybook.org/reader.php?id=1880",
+      "exampleSHA256": "49f0e50578dd66c4c523a628518d10dea9374a2dea199a141108d18f59a5d01b"
     }
   }
 }
