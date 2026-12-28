@@ -34,6 +34,16 @@ NOTICE = (
     "http://alaginrc.nict.go.jp/WikiCorpus/ for details."
 )
 
+# The brackets enclose the idiom itself. NICT's final English explains its wordplay.
+# The normalized corpus omits bracketed Japanese, so retain only the XML locator.
+PUBLISHER_XML_PAIRS = {
+    ("CLT/CLT00953.xml", "98"): (
+        "1d3435d1436a9cb248590a0d2c91558a8957321c612d916f258182e71ff6e71e",
+        "4f82f749fbc1ac3e52c04320389dddebaf29217f7276ab66e3763f9eb46c2700",
+        "d06fe23cc0f5b588fe36b69627f70ac518505d9cf3e200a2e9af4a2c0f8afd06",
+    ),
+}
+
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -43,29 +53,36 @@ def example_record(article, number, japanese, english=None):
     member = article["member"]
     if not re.fullmatch(r"([A-Z]{3})/\1[0-9]{5}\.xml", member) or not re.fullmatch(r"[1-9][0-9]*", number):
         raise ValueError("Invalid Kyoto publisher identity")
+    xml_pin = PUBLISHER_XML_PAIRS.get((member, number))
+    if xml_pin and (english is None or (article["sha256"], text_hash(japanese), text_hash(english)) != xml_pin):
+        raise ValueError("Kyoto publisher XML pair disagrees with the reviewed article or wording")
     if ("Creative Commons Attribution-Share-Alike License 3.0" not in article["copyright"]
             or not japanese.strip()
             or (english is not None and (not english.strip() or english.strip().upper() == "OK"))
-            or any(mark in japanese for mark in "「」『』｢｣“”")):
+            or (not xml_pin and any(mark in japanese for mark in "「」『』｢｣“”"))):
         raise ValueError("Missing Kyoto credit, quotation or invalid wording")
-    occurrence = "sent_" + digest(["wikipedia-kyoto-ja", member, number])[:32]
     url = "https://ja.wikipedia.org/w/index.php?curid=" + article["pageID"]
 
     def record(language, text, link):
         return {"language": language, "sentenceID": number, "url": link, "publishedText": text,
                 "publishedTextSHA256": hashlib.sha256(text.encode()).hexdigest()}
 
-    location = {"snapshotID": SNAPSHOT, "occurrenceID": occurrence}
     provenance = {
         "provider": PROVIDER, "original": record("ja", japanese, url),
         "translationRelation": "original-only", "license": dict(LICENSE), "article": article,
         "historyURL": url + "&action=history", "attribution": article["copyright"],
-        "modifications": LOCAL_CHANGES, "sentenceDB": location,
+        "modifications": LOCAL_CHANGES,
     }
+    if xml_pin:
+        provenance["publisherXML"] = {"snapshotID": SNAPSHOT, "translationType": "check", "translationVersion": "1"}
+    else:
+        occurrence = "sent_" + digest(["wikipedia-kyoto-ja", member, number])[:32]
+        provenance["sentenceDB"] = {"snapshotID": SNAPSHOT, "occurrenceID": occurrence}
+        if english is not None:
+            provenance["sentenceDB"]["translationID"] = translation_id(occurrence, number)
     result = {"sentence": unicodedata.normalize("NFC", japanese.strip()),
               "sourceUrl": CREDITS + "#" + Path(member).stem.lower(), "provenance": provenance}
     if english is not None:
-        location["translationID"] = translation_id(occurrence, number)
         provenance.update(translation=record("en", english, HOME), translationRelation="direct",
                           attribution=article["copyright"] + "\n" + NOTICE, modifications=CHANGES)
         result.update(translations={"en": unicodedata.normalize("NFC", english.strip())},
@@ -193,6 +210,10 @@ def selections(rows):
                 yield data["ruleID"], (p["article"]["member"], p["original"]["sentenceID"]), example
 
 
+def publisher_xml_count(rows):
+    return sum("publisherXML" in example["provenance"] for _, _, example in selections(rows))
+
+
 # Manabi Sentence DB d105ca3460278e8edd38e19c06408ccdc901d429.
 # Publisher XML alone cannot tell whether a later review withheld the English link.
 REVIEW_FILE = Path("src/manabi_sentence_db/kyoto_reviewed_links.json")
@@ -236,7 +257,7 @@ def check_selection(key, published, example):
 
 
 def review_matches(rows, decisions):
-    """A decision concerns one normalized pair within a specific XML article."""
+    """Bind each review decision to the article, sentence number and both text hashes."""
     matches = []
     for *_, data in rows:
         for index, example in enumerate(data.get("exampleSentences", ())):
@@ -274,10 +295,13 @@ def verify_kyoto(rows, snapshot):
 def credits(rows):
     articles = {}
     local = {}
+    publisher_xml = {}
     for _, (name, number), example in selections(rows):
         if example["translationOrigin"] == "ai":
             local.setdefault(name, set()).add(number)
         p = example["provenance"]
+        if "publisherXML" in p:
+            publisher_xml.setdefault(name, set()).add(number)
         article = p["article"]
         if articles.setdefault(name, article) != article:
             raise ValueError(f"Conflicting Kyoto credits for {name}")
@@ -302,4 +326,7 @@ def credits(rows):
         ])
         if name in local:
             sections.append("AI translation by Manabi for sentence " + ", ".join(sorted(local[name], key=int)) + ".")
+        if name in publisher_xml:
+            numbers = ", ".join(sorted(publisher_xml[name], key=int))
+            sections.append(f"Publisher XML selection, final English check version 1, sentence {numbers}.")
     return "\n\n".join(filter(None, sections)) + "\n"

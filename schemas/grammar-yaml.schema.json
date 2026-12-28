@@ -505,8 +505,9 @@
     },
     "kyotoProvenance": {
       "type": "object",
-      "required": ["provider", "original", "translationRelation", "license", "article", "historyURL", "attribution", "modifications", "sentenceDB"],
+      "required": ["provider", "original", "translationRelation", "license", "article", "historyURL", "attribution", "modifications"],
       "additionalProperties": false,
+      "oneOf": [{"required": ["sentenceDB"]}, {"required": ["publisherXML"]}],
       "if": {"properties": {"translationRelation": {"const": "direct"}}},
       "then": {
         "required": ["translation"],
@@ -514,7 +515,7 @@
       },
       "else": {
         "not": {"required": ["translation"]},
-        "properties": {"sentenceDB": {"not": {"required": ["translationID"]}}}
+        "properties": {"publisherXML": false, "sentenceDB": {"not": {"required": ["translationID"]}}}
       },
       "properties": {
         "provider": {"const": "NICT Kyoto"},
@@ -537,6 +538,16 @@
             "dump": {"enum": ["jawiki-20080607-pages-articles.xml", "jawiki-20090527-pages-articles.xml"]},
             "primaryTranslatorID": {"type": "string", "minLength": 1},
             "copyright": {"type": "string", "minLength": 1}
+          }
+        },
+        "publisherXML": {
+          "type": "object",
+          "required": ["snapshotID", "translationType", "translationVersion"],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {"$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"},
+            "translationType": {"const": "check"},
+            "translationVersion": {"const": "1"}
           }
         },
         "sentenceDB": {

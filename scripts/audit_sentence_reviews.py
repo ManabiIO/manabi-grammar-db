@@ -75,8 +75,9 @@ def read_rows(archive, table, ids):
 
 
 def verify_release(rows, path):
-    """Check each occurrence and the final translation, including any excluded rendering."""
-    examples = [example for _, _, example in kyoto.selections(rows)]
+    """Check normalized occurrences and final translations, including excluded renderings."""
+    examples = [example for _, _, example in kyoto.selections(rows)
+                if "publisherXML" not in example["provenance"]]
     locations = [e["provenance"]["sentenceDB"] for e in examples]
     ids = [kyoto.translation_id(loc["occurrenceID"], e["provenance"]["original"]["sentenceID"])
            for e, loc in zip(examples, locations)]
@@ -124,6 +125,7 @@ def main():
         decisions = kyoto.reviewed_links(args.kyoto_reviews or args.holds.resolve().parent.parent / kyoto.REVIEW_FILE)
         result["kyotoLinkDecisions"] = len(decisions)
         result["holds"].extend(kyoto.review_matches(rows, decisions))
+        result["kyotoPublisherXMLPlacements"] = kyoto.publisher_xml_count(rows)
         if args.kyoto_release:
             result["verifiedKyotoPlacements"] = verify_release(rows, args.kyoto_release)
     except (OSError, ValueError, KeyError) as error:

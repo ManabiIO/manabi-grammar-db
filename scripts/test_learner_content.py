@@ -96,7 +96,8 @@ class LearnerContentTests(unittest.TestCase):
             validate_guides(data)
             self.assertTrue(any(b["references"] for b in data.get("referenceBindings", [])), data["ruleID"])
             for example in data.get("exampleSentences", []):
-                self.assertTrue(example["provenance"]["sentenceDB"], data["ruleID"])
+                provenance = example["provenance"]
+                self.assertTrue(provenance.get("sentenceDB") or provenance.get("publisherXML"), data["ruleID"])
             self.assertFalse(any("Meaning" in section for section in data["info"].values()))
         by_rule = {data["ruleID"]: data for _, _, _, data in rows}
         for rule, ja_id, en_id in [

@@ -29,7 +29,7 @@ class KyotoTests(unittest.TestCase):
         return [("ja", "A", 1, {"ruleID": "grammar.ja.fixture", "ruleVersion": 1,
                                 "info": {}, "examples": [], "targetLanguage": "ja", "exampleSentences": examples})]
 
-    def fixture(self, final):
+    def fixture(self, final, japanese="A"):
         source = {"id": "wikipedia-kyoto-ja"}
         manifest = {"schema_version": 1, "source_id": source["id"], "source_config_sha256": ky.digest(source),
                     "mode": "full", "upstream_date": None, "request": {}, "files": []}
@@ -39,7 +39,7 @@ class KyotoTests(unittest.TestCase):
         self.enterContext(patch.object(ky, "SNAPSHOT", pin))
         archive = self.root / ky.ARCHIVE
         xml = ('<art><inf>jawiki-20090527-pages-articles.xml</inf><tit><j>A</j></tit>'
-               '<sen id="1"><j>A</j><e type="trans" ver="2">draft</e>' + final + '</sen>'
+               f'<sen id="1"><j>{japanese}</j><e type="trans" ver="2">draft</e>' + final + '</sen>'
                '<copyright>A &amp; B, Creative Commons Attribution-Share-Alike License 3.0</copyright></art>')
         index = 'File name,Wikipedia ID,Translator ID\nCLT00001.xml,10,AB_1\n'
         with tarfile.open(archive, "x:gz") as tar:
@@ -48,6 +48,7 @@ class KyotoTests(unittest.TestCase):
                 member.size = len(data.encode())
                 tar.addfile(member, io.BytesIO(data.encode()))
         self.enterContext(patch.object(ky, "SHA256", hashlib.sha256(archive.read_bytes()).hexdigest()))
+        return hashlib.sha256(xml.encode()).hexdigest()
 
     def test_final_pair_not_draft_is_pinned_with_article_credits(self):
         self.fixture('<e type="check" ver="1">B</e>')
@@ -61,6 +62,48 @@ class KyotoTests(unittest.TestCase):
             ky.verify_kyoto(self.rows(example), self.root)
         with patch.object(ky, "SHA256", "0" * 64), self.assertRaisesRegex(ValueError, "SHA-256"):
             ky.read_selected(self.root, {self.key})
+
+    def test_publisher_xml_requires_exact_article_sentence_and_wording(self):
+        japanese = "「お茶を濁す」という言葉。"
+        english = "The expression means to evade the point."
+        article_hash = self.fixture(f'<e type="check" ver="1">{english}</e>', japanese)
+        pin = article_hash, ky.text_hash(japanese), ky.text_hash(english)
+        with self.assertRaisesRegex(ValueError, "quotation"):
+            ky.read_selected(self.root, {self.key})
+        with patch.dict(ky.PUBLISHER_XML_PAIRS, {self.key: pin}):
+            example = ky.read_selected(self.root, {self.key})[self.key]
+            rows = self.rows(example)
+            provenance = example["provenance"]
+            self.assertEqual(provenance["publisherXML"], {"snapshotID": ky.SNAPSHOT, "translationType": "check",
+                                                         "translationVersion": "1"})
+            self.assertNotIn("sentenceDB", provenance)
+            self.assertEqual(ky.verify_kyoto(rows, self.root), 1)
+            self.assertEqual(ky.publisher_xml_count(rows), 1)
+            self.assertIn("Publisher XML selection, final English check version 1, sentence 1.", ky.credits(rows))
+            validate_source_content(rows)
+
+            for article, number, ja, en in (
+                ({**provenance["article"], "sha256": "0" * 64}, "1", japanese, english),
+                (provenance["article"], "2", japanese, english),
+                (provenance["article"], "1", japanese + "。", english),
+                (provenance["article"], "1", japanese, "Other English."),
+                (provenance["article"], "1", japanese, None),
+            ):
+                with self.subTest(article=article, number=number, japanese=ja, english=en), self.assertRaises(ValueError):
+                    ky.example_record(article, number, ja, en)
+            with patch.dict(provenance, sentenceDB={"snapshotID": ky.SNAPSHOT, "occurrenceID": "sent_" + "1" * 32}):
+                with self.assertRaisesRegex(ValueError, "citation mismatch"):
+                    validate_source_content(rows)
+                with self.assertRaisesRegex(ValueError, "pinned publisher"):
+                    ky.verify_kyoto(rows, self.root)
+
+            hold = {self.key: (*pin[1:], "review hold")}
+            self.assertEqual(len(ky.review_matches(rows, hold)), 1)
+            with patch.dict(ky.EXCLUSIONS, hold):
+                with self.assertRaisesRegex(ValueError, "Excluded Kyoto"):
+                    validate_source_content(rows)
+                with self.assertRaisesRegex(ValueError, "pinned publisher"):
+                    ky.verify_kyoto(rows, self.root)
 
     def test_reviewed_variant_is_lesson_metadata_on_a_published_pair(self):
         self.fixture('<e type="check" ver="1">B</e>')

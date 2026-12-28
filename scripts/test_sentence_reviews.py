@@ -66,7 +66,11 @@ class SentenceReviewTests(unittest.TestCase):
         article = dict(member="CLT/CLT00001.xml", pageID="1", title="x", dump="y", sha256="b" * 64,
                        copyright="Creative Commons Attribution-Share-Alike License 3.0", primaryTranslatorID="z")
         example = ky.pair(article, "1", "A", "B")
-        rows = [("ja", "A", 1, {"ruleID": "r", "exampleSentences": [example, example]})]
+        pin = (article["sha256"], audit.sha("「C」"), audit.sha("D"))
+        with patch.dict(ky.PUBLISHER_XML_PAIRS, {(article["member"], "2"): pin}):
+            xml_example = ky.pair(article, "2", "「C」", "D")
+        rows = [("ja", "A", 1, {"ruleID": "r", "exampleSentences": [example, xml_example, example]})]
+        self.assertEqual(ky.publisher_xml_count(rows), 1)
         p = example["provenance"]
         loc = p["sentenceDB"]
         work = dict(id="w", source_id="wikipedia-kyoto-ja", snapshot_id=ky.SNAPSHOT,

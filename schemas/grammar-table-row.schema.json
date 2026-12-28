@@ -990,10 +990,21 @@
         "article",
         "historyURL",
         "attribution",
-        "modifications",
-        "sentenceDB"
+        "modifications"
       ],
       "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "sentenceDB"
+          ]
+        },
+        {
+          "required": [
+            "publisherXML"
+          ]
+        }
+      ],
       "if": {
         "properties": {
           "translationRelation": {
@@ -1020,6 +1031,7 @@
           ]
         },
         "properties": {
+          "publisherXML": false,
           "sentenceDB": {
             "not": {
               "required": [
@@ -1104,6 +1116,26 @@
             "copyright": {
               "type": "string",
               "minLength": 1
+            }
+          }
+        },
+        "publisherXML": {
+          "type": "object",
+          "required": [
+            "snapshotID",
+            "translationType",
+            "translationVersion"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "snapshotID": {
+              "$ref": "#/$defs/attributedSentence/properties/publishedTextSHA256"
+            },
+            "translationType": {
+              "const": "check"
+            },
+            "translationVersion": {
+              "const": "1"
             }
           }
         },

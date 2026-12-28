@@ -289,6 +289,8 @@ def main():
     print(f"Verified {vfd_count} crowdwritten Japanese responses in Yahoo VFD.")
     print(f"Verified {chat_count} human Japanese RealPersonaChat excerpts.")
     print(f"Verified {kyoto_count} Kyoto selections against pinned NICT records, exclusions and article credits.")
+    if publisher_xml := kyoto_examples.publisher_xml_count(rows):
+        print(f"Verified {publisher_xml} of those Kyoto selections using the publisher XML locator.")
     print(f"Verified {story_count} Storybooks Japan pairs against both publisher editions.")
     print(f"Verified {ami_count} AMI Japanese translations paired with their original English transcripts.")
     print(f"Verified {talpco_count} TALPCo pairs against the pinned Japanese and British English files.")

@@ -311,7 +311,8 @@ def main():
         point["jlptLevel"] = ratings[0]["sourceJLPTLevel"] if ratings else None
     if args.lesson_sources:
         summary["publisherExamplePlacements"] = sum(
-            "sentenceDB" not in item["provenance"] for *_, row in rows for item in row.get("exampleSentences", ())
+            not {"sentenceDB", "publisherXML"}.intersection(item["provenance"])
+            for *_, row in rows for item in row.get("exampleSentences", ())
         )
     report = {"summary": summary}
     if args.missing:

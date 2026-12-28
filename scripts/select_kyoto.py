@@ -1,11 +1,11 @@
-"""Export reviewed IDs admitted by Manabi Sentence DB and checked against NICT XML."""
+"""Export reviewed IDs checked against NICT XML and the applicable Sentence DB records."""
 import argparse
 from collections import Counter
 from pathlib import Path
 
 import yaml
 
-from kyoto_examples import EXCLUSIONS, read_selected
+from kyoto_examples import EXCLUSIONS, REVIEW_FILE, read_selected, reviewed_links
 
 
 def check_admission(document, occurrence, pair):
@@ -39,17 +39,14 @@ def check_admission(document, occurrence, pair):
         raise ValueError(f"Kyoto source mismatch for {loc['occurrenceID']}")
 
 
-def select(snapshot, keys):
+def verify_admission(snapshot, pairs):
     # Only this optional importer needs the Sentence DB environment.
     from manabi_sentence_db.build import canonical_document
     from manabi_sentence_db.kyoto_wikipedia import iter_documents
     from manabi_sentence_db.snapshot import verify_snapshot
 
-    if blocked := set(keys).intersection(EXCLUSIONS):
-        raise ValueError(f"Excluded Kyoto translations: {sorted(blocked)}")
     manifest = verify_snapshot(snapshot / "manifest.json")
-    pairs = read_selected(snapshot, keys)
-    wanted = {name for name, _ in keys}
+    wanted = {name for name, _ in pairs}
     stats = Counter()
     found = set()
     for raw in iter_documents(manifest, snapshot, stats=stats):
@@ -63,8 +60,23 @@ def select(snapshot, keys):
             if key in pairs:
                 check_admission(document, occurrence, pairs[key])
                 found.add(key)
-    if found != set(keys):
-        raise ValueError(f"Sentence DB did not admit the requested IDs: {sorted(set(keys) - found)}")
+    if found != pairs.keys():
+        raise ValueError(f"Sentence DB did not admit the requested IDs: {sorted(pairs.keys() - found)}")
+
+
+def select(snapshot, keys):
+    if blocked := set(keys).intersection(EXCLUSIONS):
+        raise ValueError(f"Excluded Kyoto translations: {sorted(blocked)}")
+    pairs = read_selected(snapshot, keys)
+    normalized = {key: example for key, example in pairs.items() if "sentenceDB" in example["provenance"]}
+    if publisher_xml := pairs.keys() - normalized.keys():
+        from manabi_sentence_db import kyoto_wikipedia
+
+        decisions = reviewed_links(Path(kyoto_wikipedia.__file__).with_name(REVIEW_FILE.name))
+        if blocked := publisher_xml & decisions.keys():
+            raise ValueError(f"Withheld Kyoto translations: {sorted(blocked)}")
+    if normalized:
+        verify_admission(snapshot, normalized)
     return [pairs[key] for key in keys]
 
 
