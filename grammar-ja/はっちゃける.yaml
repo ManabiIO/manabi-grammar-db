@@ -3,6 +3,47 @@ ruleVersion: 1
 jmdictId: 2428090
 examples: []
 exampleSentences:
+- sentence: かなりはっちゃけた様子で元気がたくさんある子で、司会者にもそのように紹介されていた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01755
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=220536
+      publishedText: かなりはっちゃけた様子で元気がたくさんある子で、司会者にもそのように紹介されていた。
+      publishedTextSHA256: 105565b43be25a949aeda6d6b7efa815033ae94c750c9324bdf84d2f588ea79e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01755.xml
+      sha256: 292b772ffeb94e0d8e10a3848b567ed15b500d9053054684436b56c98d11e515
+      title: 牧野アンナ
+      pageID: '220536'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: CN_5253
+      copyright: copyright (c) 2010 月と太陽(id:16140), Los688(id:12316), Cureless(id:85558), フェロもん(id:96171), ヨントス(id:138385), Hatsune(id:26654), Takaaka(id:188805), Loafer(id:270948), Kokada jnet(id:84730), ゐ(id:795), Blueroses5327(id:97718), Sionnach(id:21673), Tamago915(id:11009), Yas(id:739), NDR(id:5500), Katsuya(id:21306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=220536&action=history
+    attribution: 'copyright (c) 2010 月と太陽(id:16140), Los688(id:12316), Cureless(id:85558), フェロもん(id:96171), ヨントス(id:138385), Hatsune(id:26654), Takaaka(id:188805), Loafer(id:270948), Kokada jnet(id:84730), ゐ(id:795), Blueroses5327(id:97718), Sionnach(id:21673), Tamago915(id:11009), Yas(id:739), NDR(id:5500), Katsuya(id:21306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1a4d6a43e84c09967e577a68b3e0fd72
+      translationID: tr_47e54fbb82fe0e9975404cd763869199
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: She looked hyper and very cheerful and was so introduced by the M.C.
+      publishedTextSHA256: 6d047539d506f2e5d57be4392f9d3501a3f2efdb69b9f6fa521e20d928523ff0
+  translations:
+    en: She looked hyper and very cheerful and was so introduced by the M.C.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: はっちゃけてください！
   translations:
     en: 'AI translation: Go ahead and let loose!'

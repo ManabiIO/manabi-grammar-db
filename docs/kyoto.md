@@ -2162,6 +2162,14 @@ Primary translator ID CA_6434 · Source dump jawiki-20090527-pages-articles.xml
 
 copyright (c) 2010 Ugur Basak Bot(id:46087), Izayohi(id:13095), Kurayamizaka(id:7150), Trudi3194(id:283128), Straysheep(id:42448), Papamaruchan22(id:71152), Tangmo(id:86444), Nnh(id:474), 与左衛門(id:159462), Stanislaus(id:1806), Law soma(id:45202), Cprobot(id:97843), 松茸(id:27535), 二八(id:10408), Himazin(id:22034), Yanahan(id:2437), Kaznov17(id:68122), 小者(id:172526), Wagamama(id:21309), Johncapistrano(id:969), 石塚賢一(id:173235), アルヴェ(id:67524), Kafuka1964(id:105407), Dr jimmy(id:111486), VolkovBot(id:105371), Kokada jnet(id:84730), Kenpei(id:11349), Goki(id:7107), Ash(id:15625), こぶまき(id:38278), Yone-ki(id:88743), 竹麦魚(id:11012), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
 
+## PNM01755
+
+牧野アンナ · [Article](https://ja.wikipedia.org/w/index.php?curid=220536) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=220536&action=history)
+
+Primary translator ID CN_5253 · Source dump jawiki-20090527-pages-articles.xml
+
+copyright (c) 2010 月と太陽(id:16140), Los688(id:12316), Cureless(id:85558), フェロもん(id:96171), ヨントス(id:138385), Hatsune(id:26654), Takaaka(id:188805), Loafer(id:270948), Kokada jnet(id:84730), ゐ(id:795), Blueroses5327(id:97718), Sionnach(id:21673), Tamago915(id:11009), Yas(id:739), NDR(id:5500), Katsuya(id:21306), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
 ## PNM01758
 
 奥平家昌 · [Article](https://ja.wikipedia.org/w/index.php?curid=221785) · [Contributors](https://ja.wikipedia.org/w/index.php?curid=221785&action=history)
