@@ -13,7 +13,8 @@ import tempfile
 import uuid
 
 from build_companion_db import add_companion_arguments, load_companion_inputs, populate_companion_tables
-from content import ROOT as DBROOT, collect_public_rows as load_rows, effective_jmdict_mappings, public_catalog
+from content import ROOT as DBROOT, collect_public_rows as load_rows
+from content import effective_jmdict_mappings, public_catalog, validate_learning_equivalences
 from schema_contract import check_row_schema
 
 SCHEMAS = DBROOT / "schemas"
@@ -37,6 +38,7 @@ def create_database(
     include_companion: bool = True,
     companion_kwargs: dict | None = None,
 ) -> None:
+    validate_learning_equivalences(rows)
     for _, _, _, data in rows:
         if {"pattern", "compiledPattern", "authoringPattern", "analysisStatus", "analysisSuppression", "testData"} & data.keys():
             raise ValueError("Public content database cannot contain private matching fields")

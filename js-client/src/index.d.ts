@@ -73,6 +73,8 @@ export interface GrammarData {
     headword: string;
     variant: number;
     jmdictId?: number;
+    /** Editorially reviewed JMdict word that shares learning progress with this rule. */
+    learningEquivalentJmdictId?: number;
     jmdictMappings?: GrammarJmdictMapping[];
     alternativeForms?: string[];
     examples: string[];

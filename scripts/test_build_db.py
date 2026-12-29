@@ -126,6 +126,14 @@ class DatabasePublicationTests(unittest.TestCase):
             plan = connection.execute("EXPLAIN QUERY PLAN " + query, (1467640,)).fetchall()
             self.assertTrue(any("grammar_jmdict_id" in row[3] for row in plan), plan)
 
+    def test_learning_equivalence_is_preserved_in_the_public_row(self):
+        marked = {"ruleID": "grammar.ja.cat", "jmdictId": 1467640, "learningEquivalentJmdictId": 1467640}
+        unmarked = {"ruleID": "grammar.ja.dog", "jmdictId": 1264380}
+        build_db.create_database([("ja", "猫", 1, marked), ("ja", "犬", 1, unmarked)])
+        with closing(sqlite3.connect(self.database)) as connection:
+            rows = connection.execute("SELECT data FROM grammar ORDER BY headword").fetchall()
+            self.assertEqual([json.loads(data) for data, in rows], [unmarked, marked])
+
     def test_jmdict_mappings_table_indexes_singles_and_combos(self):
         rows = [
             ("ja", "猫", 1, {"ruleID": "grammar.ja.cat", "ruleVersion": 2, "jmdictId": 1467640}),

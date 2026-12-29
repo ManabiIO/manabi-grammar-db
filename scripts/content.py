@@ -481,6 +481,41 @@ def effective_jmdict_mappings(data):
     return result
 
 
+def validate_learning_equivalences(rows):
+    """Each reviewed word has exactly one standalone grammar rule."""
+    field = "learningEquivalentJmdictId"
+    owners = {}
+    for *_, data in rows:
+        if field not in data:
+            continue
+        rule_id = data["ruleID"]
+        word_id = data[field]
+        if type(word_id) is not int or not 1 <= word_id <= 2147483647:
+            raise ValueError(f"{rule_id}: {field} must be a positive 32-bit integer")
+        primary = data.get("jmdictId")
+        if type(primary) is not int or word_id != primary:
+            raise ValueError(f"{rule_id}: {field} must match the primary jmdictId")
+        ids = [mapping["ids"] for mapping in effective_jmdict_mappings(data)]
+        if ids != [[word_id]] or type(ids[0][0]) is not int:
+            raise ValueError(f"{rule_id}: {field} requires exactly one JMdict mapping, to this word alone")
+        if word_id in owners:
+            raise ValueError(f"{rule_id}: {field} {word_id} is already claimed by {owners[word_id]}")
+        owners[word_id] = rule_id
+
+    if not owners:
+        return
+    for *_, data in rows:
+        for mapping in effective_jmdict_mappings(data):
+            if len(mapping["ids"]) != 1:
+                continue
+            word_id = mapping["ids"][0]
+            owner = owners.get(word_id)
+            if owner is not None and data["ruleID"] != owner:
+                raise ValueError(
+                    f"{owner}: {field} {word_id} is a standalone mapping on {data['ruleID']}"
+                )
+
+
 def collect_rows(root=ROOT, registry=None):
     rows, identities, rule_ids = [], set(), set()
     for directory in sorted(root.iterdir()):
@@ -525,6 +560,7 @@ def collect_rows(root=ROOT, registry=None):
             rule_ids.add(data["ruleID"])
             data["info"] = markdown.get((headword, variant), {})
             rows.append((*key, data))
+    validate_learning_equivalences(rows)
     registry = registry if registry is not None else load_registry(root / "references/registry.json")
     by_rule = {row[3]["ruleID"]: row[3] for row in rows}
     references = {item["id"]: item for item in registry["references"]}

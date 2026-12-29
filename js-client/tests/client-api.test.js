@@ -56,6 +56,18 @@ describe('ManabiGrammarDbClient input validation, RFC 3986 URL checks, and types
         expect(() => client.getByJmdictCombo([1, 2, 3, 4, 5, 6, 7])).toThrow(RangeError);
     });
 
+    it('reads explicitly reviewed learning equivalents from the public rows', () => {
+        const reviewed = client.all().filter(({ data }) => data.learningEquivalentJmdictId !== undefined);
+        expect(reviewed.length).toBeGreaterThan(0);
+        for (const { data } of reviewed) {
+            expect(client.getByJmdictID(data.learningEquivalentJmdictId).map(row => row.data.ruleID))
+                .toEqual([data.ruleID]);
+            expect(client.getByRuleID(data.ruleID).data.learningEquivalentJmdictId).toBe(data.jmdictId);
+        }
+        expect(client.getByJmdictID(2028930).every(({ data }) => data.learningEquivalentJmdictId === undefined))
+            .toBe(true);
+    });
+
     it('rejects whitespace-only attribution and tolerates null entries in source catalogs', () => {
         const ruleID = 'grammar.ja.ga.subject';
         const row = client.getByRuleID(ruleID);

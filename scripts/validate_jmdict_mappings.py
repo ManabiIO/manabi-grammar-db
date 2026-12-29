@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all jmdictId and jmdictMappings entries against a JMdict SQLite index or JSON snapshot."""
+"""Validate grammar JMdict mappings and learning equivalents against a JMdict snapshot."""
 from __future__ import annotations
 
 import argparse
@@ -138,11 +138,14 @@ def validate_mappings(
         total_mappings += len(mappings)
         total_combos += sum(1 for m in mappings if len(m["ids"]) >= 2)
         if valid_ids is not None:
+            equivalent = data.get("learningEquivalentJmdictId")
             for idx, m in enumerate(mappings):
                 for jid in m["ids"]:
                     if jid not in valid_ids:
+                        field = ("learningEquivalentJmdictId" if m["ids"] == [equivalent]
+                                 else f"mapping[{idx}]")
                         errors.append(
-                            f"{rule_id} ({headword}): mapping[{idx}] references unknown JMdict ID {jid}"
+                            f"{rule_id} ({headword}): {field} references unknown JMdict ID {jid}"
                         )
         if entry_metadata is not None and by_kana is not None:
             for idx, m in enumerate(mappings):
