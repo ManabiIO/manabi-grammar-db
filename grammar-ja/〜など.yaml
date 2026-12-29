@@ -3,6 +3,35 @@ ruleVersion: 7
 jmdictId: 1582300
 examples: []
 exampleSentences:
+- sentence: 冷蔵庫に卵や野菜や果物などがあります。
+  translations:
+    en: There are eggs, vegetables, fruit and so on in the refrigerator.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3817'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1275
+      publishedText: 冷蔵庫に 卵や 野菜や 果物などが あります。
+      publishedTextSHA256: be5a6d6ca8011fb095fa6dca1e59b16dc58e7d95f834ad017e046f58fd2e3aaf
+    translation:
+      language: en
+      sentenceID: '3817'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1275
+      publishedText: There are eggs, vegetables, fruit and so on in the refrigerator.
+      publishedTextSHA256: b1592dc8d974d3aeac743b1161b8967c3b4236a5b5bace4c930a200f36a7d268
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1275
 - sentence: パンや卵などを食べます。
   translations:
     en: I eat bread, egg and so on.

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1314490
 examples: []
 exampleSentences:
+- sentence: 以後、高座に上ることなく没した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00967
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '232'
+      url: https://ja.wikipedia.org/w/index.php?curid=18873
+      publishedText: 以後、高座に上ることなく没した。
+      publishedTextSHA256: 1ba34fca2811419dea9fa2298be543f50087a7f89e7ceba02a562936a390480d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00967.xml
+      sha256: b3b0047ac6029dba40b480b36ad49c70c33d62fc3dd0ad5176c351b9d22a63ae
+      title: 落語家
+      pageID: '18873'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Sat666(id:127263), Nnh(id:474), 0null0(id:582), Charenji(id:7908), いんぺ(id:209489), Harupri(id:133581), T.Yama(id:40416), 明治(id:110234), Johncapistrano(id:969), 秋佑(id:94890), 馬場徳助(id:24090), こんせ(id:262022), 嫦娥(id:81469), さららゆら(id:12274), Thats-you(id:40059), こきりこ(id:46365), A-Taul(id:41790), Kadzuwo(id:3701), Iesaka(id:235103), TY(id:1386), Tamago915(id:11009), Bit(id:2197), Yas(id:739), TF-gene(id:580), ちろのけたぼ(id:72760), 木島無名(id:29709), Kzhr(id:131), クロウ(id:21337), 必殺口出し鉄五郎(id:9911), Tiyoringo(id:70026), Best of life(id:123232), ノラ蔵(id:106456), 磯キリン(id:64770), Martin(id:6394), AJAPA(id:25707), Ajcxx(id:103602), 上(id:14148), 水雷久(id:31288), 青山光二(id:25291), Falcosapiens(id:221), Corwin(id:973), NTFS(id:183654), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=18873&action=history
+    attribution: 'copyright (c) 2010 Sat666(id:127263), Nnh(id:474), 0null0(id:582), Charenji(id:7908), いんぺ(id:209489), Harupri(id:133581), T.Yama(id:40416), 明治(id:110234), Johncapistrano(id:969), 秋佑(id:94890), 馬場徳助(id:24090), こんせ(id:262022), 嫦娥(id:81469), さららゆら(id:12274), Thats-you(id:40059), こきりこ(id:46365), A-Taul(id:41790), Kadzuwo(id:3701), Iesaka(id:235103), TY(id:1386), Tamago915(id:11009), Bit(id:2197), Yas(id:739), TF-gene(id:580), ちろのけたぼ(id:72760), 木島無名(id:29709), Kzhr(id:131), クロウ(id:21337), 必殺口出し鉄五郎(id:9911), Tiyoringo(id:70026), Best of life(id:123232), ノラ蔵(id:106456), 磯キリン(id:64770), Martin(id:6394), AJAPA(id:25707), Ajcxx(id:103602), 上(id:14148), 水雷久(id:31288), 青山光二(id:25291), Falcosapiens(id:221), Corwin(id:973), NTFS(id:183654), Jade0416(id:104181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2e8c50934e84e75ec7efb393d29cb277
+      translationID: tr_d47a5744734e6eee13cb0b279c9a8ba9
+    translation:
+      language: en
+      sentenceID: '232'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He died without being on the stage again.
+      publishedTextSHA256: 490a51b3990dfac642fcfccb7892446515454955ac313793dafaa7184158caad
+  translations:
+    en: He died without being on the stage again.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 679年頃に甥である草壁皇子と結婚、草壁皇子は即位する事無く早世した。
   translations:
     en: Around 679, she got married to her nephew, Kusakabe no miko, but he died young before enthronement.

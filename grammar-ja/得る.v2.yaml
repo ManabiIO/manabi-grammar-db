@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1588760
 examples: []
 exampleSentences:
+- sentence: 首都である東京と、その代替地と成り得る京都・大阪をまとめたものでもある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#gnm00203
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=750263
+      publishedText: 首都である東京と、その代替地と成り得る京都・大阪をまとめたものでもある。
+      publishedTextSHA256: 3e979ebfc1fae3b480b394132bfe8d4cf2d68cd0ba2bd92f387321080170de73
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: GNM/GNM00203.xml
+      sha256: 8f2b1e7c3d82a239bcccac133111b08651b0c09aa8f0b04e74b3dccf4c3bd207
+      title: 三府
+      pageID: '750263'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TH_ 5445
+      copyright: copyright (c) 2010 蒼海牧菜(id:78923), Mondayprecioustime(id:119374), ウィキ豊(id:82961), 水野白楓(id:22811), Honkou(id:93315), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=750263&action=history
+    attribution: 'copyright (c) 2010 蒼海牧菜(id:78923), Mondayprecioustime(id:119374), ウィキ豊(id:82961), 水野白楓(id:22811), Honkou(id:93315), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_3fe96b9a137fc53a3707dbda73d19fff
+      translationID: tr_39aeaecd8c6ac0c4396c552b5026be21
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It also refers to a collective term for Tokyo, the capital of Japan, and Kyoto and Osaka, either of which could be a substitute for Tokyo.
+      publishedTextSHA256: 51e3575ff5140d18fa956027795fb06134d92d952bba0fd65c55edda3a2a5ccf
+  translations:
+    en: It also refers to a collective term for Tokyo, the capital of Japan, and Kyoto and Osaka, either of which could be a substitute for Tokyo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: この二人の功績なくして今日の本願寺は存在し得なかった。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01523
   provenance:

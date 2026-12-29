@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2136770
 examples: []
 exampleSentences:
+- sentence: 後半の作品のうちの数点は芳年の版下絵をもとにし、彼の門人たちが完成させた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01580
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=1642395
+      publishedText: 後半の作品のうちの数点は芳年の版下絵をもとにし、彼の門人たちが完成させた。
+      publishedTextSHA256: 6fa1989ce8291627184a1528cf19df73d453b2debb3056731e16b6fbdbf81b76
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01580.xml
+      sha256: fd6d21b1262f21454443cbc7a26af48666c0abdf487ec98c7503e92bff82e4be
+      title: 新形三十六怪撰
+      pageID: '1642395'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: AS_4746
+      copyright: copyright (c) 2010 逃亡者(id:14864), ととりん(id:31982), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1642395&action=history
+    attribution: 'copyright (c) 2010 逃亡者(id:14864), ととりん(id:31982), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b968c0a4a4da112c9d931c20b5f05b13
+      translationID: tr_bc075890e37bdd30fcc541ad74e49050
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Several pictures in the latter half of the work were completed by Yoshitoshi's disciples based on his drafts.
+      publishedTextSHA256: 85bcf5512e9095e1911f1f71d64cb1d37aa71a79e861d1710de33e2c2a1a2160
+  translations:
+    en: Several pictures in the latter half of the work were completed by Yoshitoshi's disciples based on his drafts.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 17世紀中期に実際に起こった事件をもとにしている。
   translations:
     en: This story originates in the real incident that happened in the middle of 17th century.

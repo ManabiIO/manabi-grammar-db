@@ -5,6 +5,47 @@ jmdictMappings:
   form: "に + 応える + て"
 examples: []
 exampleSentences:
+- sentence: 第14代将軍・徳川家茂は文久3年（1863年）3月、朝廷の要請に応えて上洛をする。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00001
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '103'
+      url: https://ja.wikipedia.org/w/index.php?curid=20563
+      publishedText: 第14代将軍・徳川家茂は文久3年（1863年）3月、朝廷の要請に応えて上洛をする。
+      publishedTextSHA256: b43d84b159274679cda550ce7c2f6277bf09f92051057f141fa6dafcc247a170
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00001.xml
+      sha256: 41a285fbc0adde8f04a5f5a2d87a544d9f8a9d9c44cf3da4cb41599dec675d28
+      title: 二条城
+      pageID: '20563'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: WP_5283
+      copyright: copyright (c) 2010 Nnh(id:474), カテゴリ整理専用(id:146185), Kamakura(id:472), ブレイズマン(id:183852), Halfd(id:145364), Roga246(id:53246), Jazzy(id:3202), ＋－(id:17104), Tomomarusan(id:17060), Qje(id:160294), Ohtera(id:106368), あなん(id:6904), Yas(id:739), Maakun(id:16735), 翰林硯士(id:99377), Mnd(id:15140), DCyokohama(id:26779), Oxhop(id:2551), Hideyuki(id:9577), 浩(id:70121), Ceridwen(id:36889), Tada Yoshinobu(id:118607), たね(id:10372), Hideki1976(id:106957), Himazin(id:22034), Seibuabina(id:37532), ごまふあざ(id:36855), Dwy(id:13375), Rusk(id:9895), Tietew(id:4054), トマ(id:42664), Salmoides(id:156586), AuBot(id:179501), JAnDbot(id:66507), Reggaeman(id:6214), Urania(id:7213), Araisyohei(id:378), ムカイ(id:72972), Ganman(id:96316), Frei(id:12101), Ficbot(id:156903), Masabb(id:71275), 竹麦魚(id:11012), Kurihaya(id:132524), ベッチョナイ(id:52283), ととりん(id:31982), 水野白楓(id:22811), Nighthawks(id:36125), Sat.K(id:3751), Miyuki h(id:84952), Tanuki Z(id:612), Monado(id:53906), Yonoemon(id:55450), ゐ(id:795), 貘(id:106080), Miya(id:1881), 上田隼人(id:23104), Kangoshiyouichi(id:100531), Twilight2640(id:134273), 663highland(id:18755), Safkan(id:423), 商事品川(id:68669), Lincun(id:22742), Louperibot(id:128971), Sokyo(id:55425), べらんだ(id:208502), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=20563&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), カテゴリ整理専用(id:146185), Kamakura(id:472), ブレイズマン(id:183852), Halfd(id:145364), Roga246(id:53246), Jazzy(id:3202), ＋－(id:17104), Tomomarusan(id:17060), Qje(id:160294), Ohtera(id:106368), あなん(id:6904), Yas(id:739), Maakun(id:16735), 翰林硯士(id:99377), Mnd(id:15140), DCyokohama(id:26779), Oxhop(id:2551), Hideyuki(id:9577), 浩(id:70121), Ceridwen(id:36889), Tada Yoshinobu(id:118607), たね(id:10372), Hideki1976(id:106957), Himazin(id:22034), Seibuabina(id:37532), ごまふあざ(id:36855), Dwy(id:13375), Rusk(id:9895), Tietew(id:4054), トマ(id:42664), Salmoides(id:156586), AuBot(id:179501), JAnDbot(id:66507), Reggaeman(id:6214), Urania(id:7213), Araisyohei(id:378), ムカイ(id:72972), Ganman(id:96316), Frei(id:12101), Ficbot(id:156903), Masabb(id:71275), 竹麦魚(id:11012), Kurihaya(id:132524), ベッチョナイ(id:52283), ととりん(id:31982), 水野白楓(id:22811), Nighthawks(id:36125), Sat.K(id:3751), Miyuki h(id:84952), Tanuki Z(id:612), Monado(id:53906), Yonoemon(id:55450), ゐ(id:795), 貘(id:106080), Miya(id:1881), 上田隼人(id:23104), Kangoshiyouichi(id:100531), Twilight2640(id:134273), 663highland(id:18755), Safkan(id:423), 商事品川(id:68669), Lincun(id:22742), Louperibot(id:128971), Sokyo(id:55425), べらんだ(id:208502), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_843d51dc600983ca2373194762575fe1
+      translationID: tr_4b95a77bc9a94dcace9b0f8c9cc51b1d
+    translation:
+      language: en
+      sentenceID: '103'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The 14th Shogun Iemochi TOKUGAWA went to the capital in March 1863 at the request of the Imperial Court.
+      publishedTextSHA256: 9b0930d4e536179f86e4cfee1c63fca7a1f7dc265e6466b4267d7984cdc96cda
+  translations:
+    en: The 14th Shogun Iemochi TOKUGAWA went to the capital in March 1863 at the request of the Imperial Court.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 暖色の子鯉の増加はそういった需要に応えての事のようである。
   translations:
     en: The increase in kogoi depicted in warm colors is a response to such demand.

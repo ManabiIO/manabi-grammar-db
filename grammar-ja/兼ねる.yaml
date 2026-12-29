@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1256520
 examples: []
 exampleSentences:
+- sentence: そして、亡き大君を忘れかねる薫は気が進まないながら承諾する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00267
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=371874
+      publishedText: そして、亡き大君を忘れかねる薫は気が進まないながら承諾する。
+      publishedTextSHA256: 84255c65bc3202af835112c54652d2d447a010b6a47058938960abc86b3686ea
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00267.xml
+      sha256: 6f3d18702ef5c9fb223ce6b04d8b88ffaa2b4a120844c410cf702fbd0b69f805
+      title: 宿木
+      pageID: '371874'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TT_1182
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), 樒(id:35770), Pippi(id:37264), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=371874&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), 樒(id:35770), Pippi(id:37264), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_1ab82d0b23ea97efc2ca615fc15030c6
+      translationID: tr_09a9167988c20e76c5b116a3558d135c
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Kaoru, who could not forget late Oigimi, reluctantly agreed to it.
+      publishedTextSHA256: 765d47158a274f27acdc6628b4effbbef09030f300665c6bb968a90902591458
+  translations:
+    en: Kaoru, who could not forget late Oigimi, reluctantly agreed to it.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 秋田城司介良岑近は防戦しかねて逃亡した。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00285
   provenance:

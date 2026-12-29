@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1612850
 examples: []
 exampleSentences:
+- sentence: 雄足は、非常に多くの仕事をこなし、かつ、自らの私田の経営をも積極的に行っていた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04567
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '71'
+      url: https://ja.wikipedia.org/w/index.php?curid=1661031
+      publishedText: 雄足は、非常に多くの仕事をこなし、かつ、自らの私田の経営をも積極的に行っていた。
+      publishedTextSHA256: 524df25709dfeeeb554774820306c1b029da710b872be04c72f71e8ce9654c6d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04567.xml
+      sha256: 41f32bea7f7c7e86a25521d56cf39e88cb752b253c3987569d7f96b4798e1eea
+      title: 安都雄足
+      pageID: '1661031'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_4412
+      copyright: copyright (c) 2010 Fryed-peach(id:63402), トホホ川(id:50502), ごまふあざ(id:36855), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1661031&action=history
+    attribution: 'copyright (c) 2010 Fryed-peach(id:63402), トホホ川(id:50502), ごまふあざ(id:36855), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_01e0d1370fe595fba3f9d7f88c6a6005
+      translationID: tr_8b4fde88fe9805fa31f1cc180bb2d059
+    translation:
+      language: en
+      sentenceID: '71'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Otari carried out a sizable amount of work and was actively involved in the management of his own rice paddy.
+      publishedTextSHA256: fcfaada84351d0cf027d148540a626c6920f47b97caa18a85145b17e84611c32
+  translations:
+    en: Otari carried out a sizable amount of work and was actively involved in the management of his own rice paddy.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 皆さん見る限りこのホワイトボードを何とか使いこなしたようですね。
   translations:
     en: I think we've all managed to master the whiteboard there by looks of it, so, on to it.

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1590440
 examples: []
 exampleSentences:
+- sentence: 領地を治める傍ら剣術の一流を築いた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#fml00097
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '161'
+      url: https://ja.wikipedia.org/w/index.php?curid=34745
+      publishedText: 領地を治める傍ら剣術の一流を築いた。
+      publishedTextSHA256: 9256bd29ea0b4197a82a4b5389b23c788f205fcfd921f6e6d7682423e300de03
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: FML/FML00097.xml
+      sha256: b0d3e54a36f65ca9c4394f33e66c9acd827aab97dde95539f4c878389d835b15
+      title: 武田氏
+      pageID: '34745'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Nnh(id:474), Eskimbot(id:29676), Katsumi-takeda(id:231299), Iwaro(id:60082), Andee(id:20421), Kamakura(id:472), でここ(id:9565), らりた(id:1327), 継之助(id:39352), ひびぽん(id:39090), 俊(id:14924), 陳魔扁(id:112149), Point136(id:211299), Shimoxx(id:9332), Saltydog(id:9346), Yas(id:739), FlaBot(id:30804), Kouko0515(id:100370), Pata(id:47152), Mnd(id:15140), 松茸(id:27535), Tiyoringo(id:70026), 英雄(id:125866), Clen(id:100642), 李小明(id:174463), Kagetudo(id:163875), 村上太郎左衛門(id:201096), Vantey(id:22521), 海衛士(id:19229), まさふゆ(id:232040), けんち(id:5147), 宮本覇王丸(id:107406), Junger(id:10282), Suisui(id:69), MasakiTomasawa(id:17687), Y.Sanada(id:36926), Straysheep(id:42448), Horlicks(id:62133), Reggaeman(id:6214), Ntrsbig(id:95887), 陽一(id:92099), 武蔵野武蔵(id:7343), Kumatora(id:16941), Ash Crow(id:26765), Sgi1962(id:80778), 萩の月(id:81301), 下総大納言(id:43461), 玄史生(id:43670), Goki(id:7107), 怪蘇(id:45514), Loveless(id:129239), 山田野乃子(id:99834), 越中掾(id:149423), Yosemite(id:5808), Izayohi(id:13095), 羽奈瀬蓮(id:142574), 水野白楓(id:22811), Daranome(id:1429), 総州之毛豆(id:26880), Kamitani(id:30757), VolkovBot(id:105371), Kaba(id:17904), Kangoshiyouichi(id:100531), BotSottile(id:188404), こいつぅ(id:2105), Ponsaku(id:31417), Safkan(id:423), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=34745&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), Eskimbot(id:29676), Katsumi-takeda(id:231299), Iwaro(id:60082), Andee(id:20421), Kamakura(id:472), でここ(id:9565), らりた(id:1327), 継之助(id:39352), ひびぽん(id:39090), 俊(id:14924), 陳魔扁(id:112149), Point136(id:211299), Shimoxx(id:9332), Saltydog(id:9346), Yas(id:739), FlaBot(id:30804), Kouko0515(id:100370), Pata(id:47152), Mnd(id:15140), 松茸(id:27535), Tiyoringo(id:70026), 英雄(id:125866), Clen(id:100642), 李小明(id:174463), Kagetudo(id:163875), 村上太郎左衛門(id:201096), Vantey(id:22521), 海衛士(id:19229), まさふゆ(id:232040), けんち(id:5147), 宮本覇王丸(id:107406), Junger(id:10282), Suisui(id:69), MasakiTomasawa(id:17687), Y.Sanada(id:36926), Straysheep(id:42448), Horlicks(id:62133), Reggaeman(id:6214), Ntrsbig(id:95887), 陽一(id:92099), 武蔵野武蔵(id:7343), Kumatora(id:16941), Ash Crow(id:26765), Sgi1962(id:80778), 萩の月(id:81301), 下総大納言(id:43461), 玄史生(id:43670), Goki(id:7107), 怪蘇(id:45514), Loveless(id:129239), 山田野乃子(id:99834), 越中掾(id:149423), Yosemite(id:5808), Izayohi(id:13095), 羽奈瀬蓮(id:142574), 水野白楓(id:22811), Daranome(id:1429), 総州之毛豆(id:26880), Kamitani(id:30757), VolkovBot(id:105371), Kaba(id:17904), Kangoshiyouichi(id:100531), BotSottile(id:188404), こいつぅ(id:2105), Ponsaku(id:31417), Safkan(id:423), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_b54903ce2c4f9e8eed5c828af38e58aa
+      translationID: tr_64cdda75119ec2442f580956190c7336
+    translation:
+      language: en
+      sentenceID: '161'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He founded a school of swordplay while governing his territory.
+      publishedTextSHA256: 72d32e8f3060fea605868f6732a73d456ae95ce7ea7a85100f08a29d7656d1de
+  translations:
+    en: He founded a school of swordplay while governing his territory.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 職務のかたわら辞書編纂を企画した。
   translations:
     en: He planned to edit a dictionary while working.

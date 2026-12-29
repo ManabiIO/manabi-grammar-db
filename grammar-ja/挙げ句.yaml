@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1586290
 examples: []
 exampleSentences:
+- sentence: その挙句、天正3年(1575年)に小早川隆景が率いる毛利軍によって攻め滅ぼされた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#fml00230
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '48'
+      url: https://ja.wikipedia.org/w/index.php?curid=915875
+      publishedText: その挙句、天正3年(1575年)に小早川隆景が率いる毛利軍によって攻め滅ぼされた。
+      publishedTextSHA256: 0a66f1f1be22aa79d635e712bb5d8458c624c672ce64ea39668fc40bf57700b5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: FML/FML00230.xml
+      sha256: fb7a8568d1d5f2db50fb3ff892de6eaa133e9fcee8f4a8854df78a61a28f45ee
+      title: 上野氏
+      pageID: '915875'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: 'KK_6413 '
+      copyright: copyright (c) 2010 Mie Kishu(id:193240), Bargauge(id:93367), Kangoshiyouichi(id:100531), 海衛士(id:19229), Point136(id:211299), こぶまき(id:38278), Shrimp(id:193253), GAVVA(id:47103), 小者(id:172526), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=915875&action=history
+    attribution: 'copyright (c) 2010 Mie Kishu(id:193240), Bargauge(id:93367), Kangoshiyouichi(id:100531), 海衛士(id:19229), Point136(id:211299), こぶまき(id:38278), Shrimp(id:193253), GAVVA(id:47103), 小者(id:172526), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8bb9c3a928bc83d01c96efd78cc3894b
+      translationID: tr_fca879b5cb9b9e889346b26892715f38
+    translation:
+      language: en
+      sentenceID: '48'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In the end, Takatoku was defeated by the Mori force led by Takakage KOBAYAKAWA in 1575.
+      publishedTextSHA256: eb114b0ea5cb5b05ec92757299eb18964780c7927203d0ebee4a92b7ddbdc217
+  translations:
+    en: In the end, Takatoku was defeated by the Mori force led by Takakage KOBAYAKAWA in 1575.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 彼は50年の間、他国を流浪して困窮したあげく、父の邸宅とは知らず門前にたどりついた。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00818
   provenance:

@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1599390
 examples: []
 exampleSentences:
+- sentence: 現在の橋は1995年（平成7年）に架け直されたものである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00104
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=426436
+      publishedText: 現在の橋は1995年（平成7年）に架け直されたものである。
+      publishedTextSHA256: 3ec27bef5f076ae9bb2485d3adbfd259bf9cf1a71e193c3fdcfb511b4ed1b6e1
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00104.xml
+      sha256: 95d9cd2f37d0d7e34285c27e45041f4e8a62f2c3c5d8fdae9b1b898c43b64cf0
+      title: 一条戻橋
+      pageID: '426436'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TA_5344
+      copyright: copyright (c) 2010 Rusk(id:9895), Paxdei(id:110742), Matsukaze(id:51778), Si-take.(id:91094), Archivist(id:52904), Nnh(id:474), 水野白楓(id:22811), TAMA(id:25299), 沢田(id:40580), Nopira(id:29335), Sokyo(id:55425), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=426436&action=history
+    attribution: 'copyright (c) 2010 Rusk(id:9895), Paxdei(id:110742), Matsukaze(id:51778), Si-take.(id:91094), Archivist(id:52904), Nnh(id:474), 水野白楓(id:22811), TAMA(id:25299), 沢田(id:40580), Nopira(id:29335), Sokyo(id:55425), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_47dbde40c00f9280a83caebbd00ac81e
+      translationID: tr_232d9586c74cff9a98c62bc0110ea474
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The present bridge was rebuilt in 1995.
+      publishedTextSHA256: df1ab50e94fdc0a547591c0b2e3506fd653de5e65294dc915a2dcc16b155e57a
+  translations:
+    en: The present bridge was rebuilt in 1995.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: その後うどんを湯に漬けて温め直す。
   translations:
     en: The noodles are then warmed over by soaking in hot water.

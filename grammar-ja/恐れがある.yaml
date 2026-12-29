@@ -3,6 +3,47 @@ ruleVersion: 10
 jmdictId: 2027610
 examples: []
 exampleSentences:
+- sentence: そのため、これらの作品を通じて柳生宗矩を知るとその印象に混乱をきたすおそれがある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm01648
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '36'
+      url: https://ja.wikipedia.org/w/index.php?curid=122195
+      publishedText: そのため、これらの作品を通じて柳生宗矩を知るとその印象に混乱をきたすおそれがある。
+      publishedTextSHA256: d76f00aa7933dad414762517eaf4d724f302666f6261f64a3c4fd1e94448f59a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM01648.xml
+      sha256: 4530f0a801305046fc46491cf43e9c0ab087c02db491866106bf952b1557f09c
+      title: 柳生宗矩
+      pageID: '122195'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JT_5917
+      copyright: copyright (c) 2010 M-sho-gun(id:88956), MD242(id:11277), Izayohi(id:13095), ドルチェット(id:46458), Chinamie(id:213556), Nico165(id:169846), 松茸(id:27535), Charenji(id:7908), 立つのかよ(id:111350), Big-KANA(id:195421), 小者(id:172526), Zwobot(id:23873), Aboshi(id:9318), PeachLover(id:56909), Yonoemon(id:55450), Azusayumi7(id:21082), Goki(id:7107), Madoka ex-sounds(id:210515), Suikyou(id:298134), 愛犬家(id:158125), Morio(id:35464), Yas(id:739), Hayashi Y.(id:100155), Kurihaya(id:132524), Safkan(id:423), Corwin(id:973), ASAMA501(id:91947), FlaBot(id:30804), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=122195&action=history
+    attribution: 'copyright (c) 2010 M-sho-gun(id:88956), MD242(id:11277), Izayohi(id:13095), ドルチェット(id:46458), Chinamie(id:213556), Nico165(id:169846), 松茸(id:27535), Charenji(id:7908), 立つのかよ(id:111350), Big-KANA(id:195421), 小者(id:172526), Zwobot(id:23873), Aboshi(id:9318), PeachLover(id:56909), Yonoemon(id:55450), Azusayumi7(id:21082), Goki(id:7107), Madoka ex-sounds(id:210515), Suikyou(id:298134), 愛犬家(id:158125), Morio(id:35464), Yas(id:739), Hayashi Y.(id:100155), Kurihaya(id:132524), Safkan(id:423), Corwin(id:973), ASAMA501(id:91947), FlaBot(id:30804), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_4b79aef36ce1bf7c55f870a08f4a07c7
+      translationID: tr_3e600c02f74c1ff43879c315db9656f9
+    translation:
+      language: en
+      sentenceID: '36'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: To understand Munenori through these works may cause confusion about his character.
+      publishedTextSHA256: ccfcacc8f66bd2489fcb1c14b3a8d06a0efa1e16a1749c44690c6024f313d712
+  translations:
+    en: To understand Munenori through these works may cause confusion about his character.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: デンプン糊はほしかびが生じるおそれがある。
   translations:
     en: The use of starch paste can cause mold growth.

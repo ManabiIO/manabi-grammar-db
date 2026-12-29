@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 2156830
 examples: []
 exampleSentences:
+- sentence: 尼子氏との戦いでは石見銀山を巡って激戦を繰り広げる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02521
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '270'
+      url: https://ja.wikipedia.org/w/index.php?curid=46307
+      publishedText: 尼子氏との戦いでは石見銀山を巡って激戦を繰り広げる。
+      publishedTextSHA256: 148dad5ee2f603caae12f80154fa2e7c3a6bb669fc3ebd60b8e46fc63f1b1b33
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02521.xml
+      sha256: b2e4f7c43ad29289ba91f8eedc51335146835a1c9c84fca8bff634f34c505ade
+      title: 毛利元就
+      pageID: '46307'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KY_6069
+      copyright: copyright (c) 2010 1990+1997二世(id:133705), いいすく(id:136753), こうちゃ(id:146795), POPPE(id:36219), 水田(id:32389), Nnh(id:474), KurmUmy(id:202680), PATMAN(id:145791), Aibot(id:104981), Alex K(id:86829), Idea(id:35707), ヨッサン(id:212562), でここ(id:9565), Michey.M(id:906), 釣本直紀(id:85142), RON ST(id:156891), 紗羅 憐霞(id:170382), A-Taul(id:41790), 日本一弱い男(id:92046), Knua(id:66861), Yas(id:739), Maakun(id:16735), ハニーハニー00(id:263775), V-ＳＳＫ(id:29127), M-sho-gun(id:88956), ArthurBot(id:265089), Yoko8001(id:197944), Albambot(id:195288), SINOBU(id:28887), DOERAX(id:25212), GoGoDoll(id:131511), 松茸(id:27535), Shinyafortune(id:42940), Namioni(id:246639), Kkmdynd(id:35942), Hrs885(id:104160), 小者(id:172526), Shota(id:10854), Kagetudo(id:163875), 昌景(id:82151), Fryed-peach(id:63402), Hamichan(id:4829), Boca samba(id:137526), SuisuiBot(id:10165), 海衛士(id:19229), 伏儀(id:142093), けんち(id:5147), Richknight(id:141069), Kusune(id:110977), Junger(id:10282), 人造人間だみゃ～ん(id:119413), Monboco(id:223218), 竜造寺和英(id:98841), Suisui(id:69), Eguri(id:2477), ドルチェット(id:46458), Straysheep(id:42448), クモハモハ大王(id:185685), Reggaeman(id:6214), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), Sillago(id:187189), Ko-kun(id:1936), Kogane(id:28186), ひろっきー(id:87284), Uraios(id:72687), Trrlover(id:116807), 平 誠(id:2586), Azusayumi7(id:21082), 下総大納言(id:43461), Jackrover Jin(id:282030), Toutaku(id:10904), Goki(id:7107), Loveless(id:129239), KASAGI(id:24405), Mamasaid(id:2903), Iwashiyoshi(id:185481), フジ(id:28326), Rosecosmique(id:68611), 水野白楓(id:22811), 富樫仁(TOGASHI Jin)(id:53524), 三浦大輔(id:93377), Shinkansen(id:13703), Kamitani(id:30757), Carkuni(id:79281), Pitan(id:171), Kangoshiyouichi(id:100531), Kenshinw(id:194278), 佐目(id:65316), Nalc(id:139567), こいつぅ(id:2105), Kuma83(id:31177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=46307&action=history
+    attribution: 'copyright (c) 2010 1990+1997二世(id:133705), いいすく(id:136753), こうちゃ(id:146795), POPPE(id:36219), 水田(id:32389), Nnh(id:474), KurmUmy(id:202680), PATMAN(id:145791), Aibot(id:104981), Alex K(id:86829), Idea(id:35707), ヨッサン(id:212562), でここ(id:9565), Michey.M(id:906), 釣本直紀(id:85142), RON ST(id:156891), 紗羅 憐霞(id:170382), A-Taul(id:41790), 日本一弱い男(id:92046), Knua(id:66861), Yas(id:739), Maakun(id:16735), ハニーハニー00(id:263775), V-ＳＳＫ(id:29127), M-sho-gun(id:88956), ArthurBot(id:265089), Yoko8001(id:197944), Albambot(id:195288), SINOBU(id:28887), DOERAX(id:25212), GoGoDoll(id:131511), 松茸(id:27535), Shinyafortune(id:42940), Namioni(id:246639), Kkmdynd(id:35942), Hrs885(id:104160), 小者(id:172526), Shota(id:10854), Kagetudo(id:163875), 昌景(id:82151), Fryed-peach(id:63402), Hamichan(id:4829), Boca samba(id:137526), SuisuiBot(id:10165), 海衛士(id:19229), 伏儀(id:142093), けんち(id:5147), Richknight(id:141069), Kusune(id:110977), Junger(id:10282), 人造人間だみゃ～ん(id:119413), Monboco(id:223218), 竜造寺和英(id:98841), Suisui(id:69), Eguri(id:2477), ドルチェット(id:46458), Straysheep(id:42448), クモハモハ大王(id:185685), Reggaeman(id:6214), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), Sillago(id:187189), Ko-kun(id:1936), Kogane(id:28186), ひろっきー(id:87284), Uraios(id:72687), Trrlover(id:116807), 平 誠(id:2586), Azusayumi7(id:21082), 下総大納言(id:43461), Jackrover Jin(id:282030), Toutaku(id:10904), Goki(id:7107), Loveless(id:129239), KASAGI(id:24405), Mamasaid(id:2903), Iwashiyoshi(id:185481), フジ(id:28326), Rosecosmique(id:68611), 水野白楓(id:22811), 富樫仁(TOGASHI Jin)(id:53524), 三浦大輔(id:93377), Shinkansen(id:13703), Kamitani(id:30757), Carkuni(id:79281), Pitan(id:171), Kangoshiyouichi(id:100531), Kenshinw(id:194278), 佐目(id:65316), Nalc(id:139567), こいつぅ(id:2105), Kuma83(id:31177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8fea63ce146da6423a82a7abcda738b1
+      translationID: tr_e0de8dbfa6ab1a68523ce39d56b02a5b
+    translation:
+      language: en
+      sentenceID: '270'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: They fought a fierce battle with the Amago clan over the Iwami Silver Mine.
+      publishedTextSHA256: 5619ee4c2655f1f9d8833df58f6cdd47d3474cf5fb807a556dd42e130417d3f5
+  translations:
+    en: They fought a fierce battle with the Amago clan over the Iwami Silver Mine.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 大内と細川は勘合符を巡って対立していった。
   translations:
     en: The Ouchi clan and the Hosokawa clan were opposed to one another over kangofu.

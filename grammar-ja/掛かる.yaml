@@ -3,6 +3,47 @@ ruleVersion: 2
 jmdictId: 1207590
 examples: []
 exampleSentences:
+- sentence: 直経の所領も、反逆者の所領として没収されかかったが、訴訟により半分だけは奪回した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm04103
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '23'
+      url: https://ja.wikipedia.org/w/index.php?curid=1285171
+      publishedText: 直経の所領も、反逆者の所領として没収されかかったが、訴訟により半分だけは奪回した。
+      publishedTextSHA256: 8c32b3b3cc01f33758743300fc5b72d0049ac4a40c629fce60663cd2e5d5c989
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM04103.xml
+      sha256: 4502d765f8d28e5eec463334f7b04ba6a2395d34565e4d4e99e5fff9a884eea1
+      title: 熊谷直経
+      pageID: '1285171'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: 'KK_6413 '
+      copyright: copyright (c) 2010 Kuma83(id:31177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1285171&action=history
+    attribution: 'copyright (c) 2010 Kuma83(id:31177), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_dc02f662203e72b85979da8ced1aaaf9
+      translationID: tr_8988a3257b1ab2094401a15bf1144c18
+    translation:
+      language: en
+      sentenceID: '23'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Naotsune's territory was almost confiscated as the land belonged to a traitor; however, he recovered half of his territory after an appeal.
+      publishedTextSHA256: 3a89b396734776812abd30e9909fd4cff9db4ddd4b3eb892c83ceb42b12ccd95
+  translations:
+    en: Naotsune's territory was almost confiscated as the land belonged to a traitor; however, he recovered half of his territory after an appeal.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "太陽が沈みかかっていた。"
   translations:
     en: "The sun was setting."

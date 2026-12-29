@@ -3,6 +3,47 @@ ruleVersion: 1
 jmdictId: 1164390
 examples: []
 exampleSentences:
+- sentence: 大内軍は凱歌を上げて一息入れた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00610
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=1718636
+      publishedText: 大内軍は凱歌を上げて一息入れた。
+      publishedTextSHA256: 1a90d328733c59ffb75935f9b2088debdfdd7c9b80d485eccaf9916c2e4fa7c8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00610.xml
+      sha256: 5203cd3c0c60bae7e214f4088825fb7f4f37b7ea8dd53870784cdd5f1ca3ab8f
+      title: 勢場ヶ原の戦い
+      pageID: '1718636'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 Wushi(id:107127), Sikemoku(id:298858), 蚯蚓(id:254651), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1718636&action=history
+    attribution: 'copyright (c) 2010 Wushi(id:107127), Sikemoku(id:298858), 蚯蚓(id:254651), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0357855532b230010566234bac96a68a
+      translationID: tr_fcc44348ca3fbafba696b10a5d514c20
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Ouchi army raised a shout of triumph, and took a rest.
+      publishedTextSHA256: 9640e1dd08d9d1605f5b9b95749216f4d4f453577820d49009649817cb4de0c5
+  translations:
+    en: The Ouchi army raised a shout of triumph, and took a rest.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "あと一息だ。"
   translations:
     en: "We're almost there."

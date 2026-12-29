@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 2256430
 examples: []
 exampleSentences:
+- sentence: 当時としては非常に長命で、85歳まで生きた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00862
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1283177
+      publishedText: 当時としては非常に長命で、85歳まで生きた。
+      publishedTextSHA256: 2097e145021ebd296e294069163fa462d473149290eab54173f99812a52d77f3
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00862.xml
+      sha256: 33cb7f061ffd5126e06b6c7de1c7461c7263adbbbffe4ec22a12ede9cde7984e
+      title: 長谷信篤
+      pageID: '1283177'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 砂糖一郎(id:169700), BBG(id:124711), R28Bot(id:177951), Ic ket(id:186941), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1283177&action=history
+    attribution: 'copyright (c) 2010 砂糖一郎(id:169700), BBG(id:124711), R28Bot(id:177951), Ic ket(id:186941), 松茸(id:27535), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9eb602cc3c9ef7ac3244cc0b6d85803e
+      translationID: tr_14d6e8817cb957797cd080ec47555aec
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He lived to be eighty-five, a very long life for his time.
+      publishedTextSHA256: acf822dd4799a7721a254ca7829d5afcc86ee14099056fe92ade4d16f2264fa5
+  translations:
+    en: He lived to be eighty-five, a very long life for his time.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: お茶請けのお菓子としては、スタンダードなものの一つ。
   translations:
     en: It is a standard cake served with tea.

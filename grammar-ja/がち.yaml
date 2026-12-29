@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 2016470
 examples: []
 exampleSentences:
+- sentence: 性質上、粉のように細かい葉が多くなりがちなので、急須の目詰まりを起こしやすい。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00573
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '12'
+      url: https://ja.wikipedia.org/w/index.php?curid=275579
+      publishedText: 性質上、粉のように細かい葉が多くなりがちなので、急須の目詰まりを起こしやすい。
+      publishedTextSHA256: 5b83b76009174f7d23faa53d7adb85008483ae4c0c2faceeffd84eac0cd50068
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00573.xml
+      sha256: c25dc3060a32fb797b4ed7df1562190d609fa8f77bf7fd8642afab49f3203b7e
+      title: 深蒸し茶
+      pageID: '275579'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IH_3315
+      copyright: copyright (c) 2010 Kiyok(id:76023), Izayohi(id:13095), Commonsenses(id:11185), Ichitaro(id:21238), マクガイア(id:33346), Toshiaki Suzuki(id:96105), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=275579&action=history
+    attribution: 'copyright (c) 2010 Kiyok(id:76023), Izayohi(id:13095), Commonsenses(id:11185), Ichitaro(id:21238), マクガイア(id:33346), Toshiaki Suzuki(id:96105), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7dae965196f331c0f8817e982fbaff01
+      translationID: tr_f35f79c244a0fadb09791f791a8d2ae9
+    translation:
+      language: en
+      sentenceID: '12'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: By its nature, fukamushi-cha tends to contain powder-like fine leaves, so it tends to clog teapots.
+      publishedTextSHA256: 432b8a4394ca6ec66f4deb04a959123675f74cbee45d3deba0de5fdc3e02810e
+  translations:
+    en: By its nature, fukamushi-cha tends to contain powder-like fine leaves, so it tends to clog teapots.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: このため、江戸幕府の刑罰は厳格に傾きがちであった。
   translations:
     en: That is why punishments of the Edo Shogunate were inclined to be severe.

@@ -14,6 +14,47 @@ alternativeForms:
 - ところへ
 - ところを
 exampleSentences:
+- sentence: 女形をしていたところをスカウトされ、日活向島撮影所の専属俳優になる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00991
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=318050
+      publishedText: 女形をしていたところをスカウトされ、日活向島撮影所の専属俳優になる。
+      publishedTextSHA256: 1ad17e13d6672acba320ff30c052ff96a7f7376c27807fd4a031ea638b16d63b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00991.xml
+      sha256: f16b627162ae2a83170063b32667396e391f6104dcd65edff13bc851fabecdf3
+      title: 衣笠貞之助
+      pageID: '318050'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MM_1759
+      copyright: copyright (c) 2010 DumZiBoT(id:230315), Diogenesis(id:13947), コオリ(id:71388), VolkovBot(id:105371), Blowback(id:173308), Cprobot(id:97843), Sayosayo(id:109202), Maxima m(id:28947), Yas(id:739), Y-take(id:132371), Trilingual(id:48344), 松木完之(id:26818), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=318050&action=history
+    attribution: 'copyright (c) 2010 DumZiBoT(id:230315), Diogenesis(id:13947), コオリ(id:71388), VolkovBot(id:105371), Blowback(id:173308), Cprobot(id:97843), Sayosayo(id:109202), Maxima m(id:28947), Yas(id:739), Y-take(id:132371), Trilingual(id:48344), 松木完之(id:26818), Hatsune(id:26654), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_06f9fb6a410f05c4369c38d8c2c613a7
+      translationID: tr_f5ab566bcb6c3b214bd97b1b0555c41a
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He was scouted while playing a female role, and became an actor working exclusively for Nikkatsu Mukojima Studios.
+      publishedTextSHA256: 84e8de867ba224cbce916d069fdb1d064d54a82578f1d7872cc9149238ddb9fb
+  translations:
+    en: He was scouted while playing a female role, and became an actor working exclusively for Nikkatsu Mukojima Studios.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: ひとしきり舞ったところへ、主役の別雷神が登場。
   translations:
     en: After the tennyo dances a little while, Wakeikazuchi no kami appears.

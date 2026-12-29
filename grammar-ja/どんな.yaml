@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1009330
 examples: []
 exampleSentences:
+- sentence: どんな姿でも怠け者が好きなことには変わりないとされる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00233
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=519958
+      publishedText: どんな姿でも怠け者が好きなことには変わりないとされる。
+      publishedTextSHA256: fa5ba0e41c8da61c341cc71b78800eacde6284f48d8e833f54f4b8592635722d
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00233.xml
+      sha256: 81c18c62753c0d517ddfbf0fdee4fd74331bcbdb2af9a611106e99396c42e6f1
+      title: 貧乏神
+      pageID: '519958'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 七之輔(id:55793), 環吉(id:97731), Balmung0731(id:99201), Raff(id:14006), Chinamie(id:213556), Wyveelix(id:47530), 黄金もち(id:102311), 逃亡者(id:14864), Misakawa(id:208485), ベルゼブブ(id:184141), 寒漁夫(id:99134), Easyman(id:86871), Ktr(id:30468), Tkt058(id:211491), ないです(id:68294), Masabb(id:71275), Hebushiman(id:28246), Alexbot(id:157199), 祭主(id:121783), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=519958&action=history
+    attribution: 'copyright (c) 2010 七之輔(id:55793), 環吉(id:97731), Balmung0731(id:99201), Raff(id:14006), Chinamie(id:213556), Wyveelix(id:47530), 黄金もち(id:102311), 逃亡者(id:14864), Misakawa(id:208485), ベルゼブブ(id:184141), 寒漁夫(id:99134), Easyman(id:86871), Ktr(id:30468), Tkt058(id:211491), ないです(id:68294), Masabb(id:71275), Hebushiman(id:28246), Alexbot(id:157199), 祭主(id:121783), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_41db1d8a4df657bb9cd38d650324b6b3
+      translationID: tr_14b27e40c5685aa79536845439dc73a8
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It is believed that no matter what the appearance, it always likes lazy people.
+      publishedTextSHA256: 1dc13cd6c432aa340a821ab8226b31013e9559435812ae1fbbe866c6d8507519
+  translations:
+    en: It is believed that no matter what the appearance, it always likes lazy people.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: どんな小曲でも、たいていは曲中に部分的な転調がある。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00298
   provenance:

@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 2028940
 examples: []
 exampleSentences:
+- sentence: これについても公表されなかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00355
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '164'
+      url: https://ja.wikipedia.org/w/index.php?curid=11062
+      publishedText: これについても公表されなかった。
+      publishedTextSHA256: 0025c885352e7aad15bba7bae7b5cae3b3cbf6fb6755dfdbc031e00c99f276ad
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00355.xml
+      sha256: 456eb0465e8c7e7735ebb8cf32163c1ce69dbe6ee7af8e6cd4b3131dacc5eea9
+      title: 高松塚古墳
+      pageID: '11062'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5640
+      copyright: copyright (c) 2010 Dkjfuhg9gh(id:308491), Nnh(id:474), Reggaeman(id:6214), MIsogi(id:20599), 0null0(id:582), Urania(id:7213), Lupinoid(id:68), Kemonomichi(id:10772), アスカ(id:9205), Ffokoob(id:259570), Stone Buddhas(id:89224), Aska-sacra(id:8180), 78(id:10935), 朝彦(id:9407), Chobot(id:20846), Iwa2000(id:137652), こぶまき(id:38278), Kyoww(id:126965), 金沢文鎮(id:10856), Higashi(id:8842), BoB774(id:148281), Forthety(id:143419), J-ishikawa(id:74471), Komaru(id:80087), Bergmann(id:85282), MIO(id:31681), VanishingDuck(id:125995), Ｈｉｒｏ２００６(id:59115), MDR-SK(id:192066), Yonoemon(id:55450), Tietew(id:4054), Miketsukunibito(id:10208), 663highland(id:18755), Kusunose(id:5719), Bramble(id:30443), K-kazumasa(id:9265), Ponsaku(id:31417), Trek011(id:7105), Ha～Ha(id:36403), Suisui(id:69), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=11062&action=history
+    attribution: 'copyright (c) 2010 Dkjfuhg9gh(id:308491), Nnh(id:474), Reggaeman(id:6214), MIsogi(id:20599), 0null0(id:582), Urania(id:7213), Lupinoid(id:68), Kemonomichi(id:10772), アスカ(id:9205), Ffokoob(id:259570), Stone Buddhas(id:89224), Aska-sacra(id:8180), 78(id:10935), 朝彦(id:9407), Chobot(id:20846), Iwa2000(id:137652), こぶまき(id:38278), Kyoww(id:126965), 金沢文鎮(id:10856), Higashi(id:8842), BoB774(id:148281), Forthety(id:143419), J-ishikawa(id:74471), Komaru(id:80087), Bergmann(id:85282), MIO(id:31681), VanishingDuck(id:125995), Ｈｉｒｏ２００６(id:59115), MDR-SK(id:192066), Yonoemon(id:55450), Tietew(id:4054), Miketsukunibito(id:10208), 663highland(id:18755), Kusunose(id:5719), Bramble(id:30443), K-kazumasa(id:9265), Ponsaku(id:31417), Trek011(id:7105), Ha～Ha(id:36403), Suisui(id:69), Louperibot(id:128971), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ac27e4bc44120d04d1077e459f69bd22
+      translationID: tr_e15d7b03d09e0187c205606e6bbde20c
+    translation:
+      language: en
+      sentenceID: '164'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This fact was not disclosed, either.
+      publishedTextSHA256: 5d866b58cfe2834ff7114ea6b8b78a389dfd8935e506fec8017e46dbf12661a9
+  translations:
+    en: This fact was not disclosed, either.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: もっとも、油彩画も義務教育では教えられていない。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00506
   provenance:

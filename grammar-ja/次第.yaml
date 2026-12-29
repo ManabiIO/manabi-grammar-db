@@ -3,6 +3,41 @@ ruleVersion: 17
 jmdictId: 1316680
 examples: []
 exampleSentences:
+- sentence: それでは、それはあなた次第です。
+  translations:
+    en: So it's up to you.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '1135'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: So it's up to you.
+      publishedTextSHA256: cfb88c0d5da18be713d6d6f15311ffd9d45ad22d4d2cd6d9f61edeb6346f8357
+    translation:
+      language: ja
+      sentenceID: '1135'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: それでは、それはあなた次第です。
+      publishedTextSHA256: 63cb7867526c86489700c37ad9ebe867d21e612c9d8e95973ef7e2719a3adf4e
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 14
+      split: train
+      meetingID: IN1014
+      occurrenceID: sent_cfe25b8cdcbf91cb80d9b2bf8d6c9a5f
+      translationID: tr_4b884518ae89a38178a833daf4997068
+      reviewState: unreviewed
 - sentence: しかしながら、工夫次第では一般家庭でも店に比肩する味を再現することも不可能ではない。
   translations:
     en: However, with a bit of ingenuity, it is possible to reproduce the taste of the shops in the household.

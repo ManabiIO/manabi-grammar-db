@@ -3,6 +3,47 @@ ruleVersion: 8
 jmdictId: 2862364
 examples: []
 exampleSentences:
+- sentence: 平安時代中期以降、貴族の女性は親兄弟といえどもみだりに異性に顔を見せてはいけない、という習慣が定着した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00398
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '4'
+      url: https://ja.wikipedia.org/w/index.php?curid=1010842
+      publishedText: 平安時代中期以降、貴族の女性は親兄弟といえどもみだりに異性に顔を見せてはいけない、という習慣が定着した。
+      publishedTextSHA256: c47adc6b92851c03ae6de79237cd6c321e0988b5e77f6c93f6ea3f8b1968aa99
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00398.xml
+      sha256: f9b765b0e17a0913d459d037b46e230e7cec15f034d31c860756615089381409
+      title: 御簾中
+      pageID: '1010842'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Point136(id:211299), こぶまき(id:38278), Reedo(id:155043), HALPHA(id:51616), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1010842&action=history
+    attribution: 'copyright (c) 2010 Point136(id:211299), こぶまき(id:38278), Reedo(id:155043), HALPHA(id:51616), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_48505d5dc0ae1dcc61ced9718f819eff
+      translationID: tr_bd13c0adaf58d595fdd33460d04c0c7b
+    translation:
+      language: en
+      sentenceID: '4'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: From the mid-Heian Period, it was an established custom for noble women not to show their faces to the opposite sex, even if it was their father or brother.
+      publishedTextSHA256: c4b4e478f4e4bd9b104f18456477a4f3739a5b2057e8fc154e3790433de11a17
+  translations:
+    en: From the mid-Heian Period, it was an established custom for noble women not to show their faces to the opposite sex, even if it was their father or brother.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 貴族といえども減刑は許されず、恩赦の対象にもならなかった。
   translations:
     en: Even nobles were neither given reduction of the penalty nor granted amnesty.

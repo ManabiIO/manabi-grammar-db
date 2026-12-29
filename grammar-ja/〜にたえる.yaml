@@ -5,6 +5,47 @@ jmdictMappings:
   form: "に + 耐える"
 examples: []
 exampleSentences:
+- sentence: その結果、義太夫節と人形浄瑠璃は充分に芸術としての鑑賞に耐えうるものとなった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00364
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=36273
+      publishedText: その結果、義太夫節と人形浄瑠璃は充分に芸術としての鑑賞に耐えうるものとなった。
+      publishedTextSHA256: e2801fae61e4b62b841cd0487c7703ed02b40e1eff1b30411215b997460c15af
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00364.xml
+      sha256: 6d37606b0910c7fe90005c63856858d64c11ac5bad3eb17c2cd72ce21f5a33c5
+      title: 浄瑠璃
+      pageID: '36273'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Umbobo5814(id:104081), HASIDATE(id:181052), コバヤシチヨジ(id:153204), ととりん(id:31982), D.h(id:79056), TS(id:481), Authority(id:10737), Akoyano(id:56905), ShikiH(id:181574), 独自路線組合(id:153732), KAWASAKI Hiroyuki(id:1514), Rusk(id:9895), Carkuni(id:79281), Penpen(id:18815), Dr jimmy(id:111486), YurikBot(id:18605), Miya(id:1881), TY(id:1386), Loveless(id:129239), Point136(id:211299), "Ｄ"(id:30901), Seelee(id:149131), Yas(id:739), Ponsaku(id:31417), Hermes(id:21387), Ciro(id:4058), 羊鶴(id:7557), 詠狸庵(id:41048), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=36273&action=history
+    attribution: 'copyright (c) 2010 Umbobo5814(id:104081), HASIDATE(id:181052), コバヤシチヨジ(id:153204), ととりん(id:31982), D.h(id:79056), TS(id:481), Authority(id:10737), Akoyano(id:56905), ShikiH(id:181574), 独自路線組合(id:153732), KAWASAKI Hiroyuki(id:1514), Rusk(id:9895), Carkuni(id:79281), Penpen(id:18815), Dr jimmy(id:111486), YurikBot(id:18605), Miya(id:1881), TY(id:1386), Loveless(id:129239), Point136(id:211299), "Ｄ"(id:30901), Seelee(id:149131), Yas(id:739), Ponsaku(id:31417), Hermes(id:21387), Ciro(id:4058), 羊鶴(id:7557), 詠狸庵(id:41048), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5b0637ac98cf38cbd9836d30cd7c09ee
+      translationID: tr_53af9ba1b5509376ab6b35836e248ebb
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Consequently, Gidayu-bushi and Ningyo Joruri became worthy of admiration as art.
+      publishedTextSHA256: 6ab9dc27f6c4b39f55007ade4338e2fdc43b1d6a84f5a8a38626eac44e8892fd
+  translations:
+    en: Consequently, Gidayu-bushi and Ningyo Joruri became worthy of admiration as art.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: なかでも単独でも鑑賞に堪える自立性の高い発句、すなわち地発句を数多く詠んだ。
   translations:
     en: In particular, he composed many jihokku, i.e. independent hokku (the opening verse of the haikai and the renga) that are praiseworthy in their own right.

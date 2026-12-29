@@ -5,6 +5,47 @@ jmdictMappings:
   form: "て + 初めて"
 examples: []
 exampleSentences:
+- sentence: 前任者は、解由状を式部省へ提出して初めて、次の官職に就くことができた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00274
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=329619
+      publishedText: 前任者は、解由状を式部省へ提出して初めて、次の官職に就くことができた。
+      publishedTextSHA256: a935e15fd13e52ea59e977cbae1de8d77cea45394795a9966a47d1d51f1cf91f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00274.xml
+      sha256: 1d15c5c8d1b0b49cc7754c849a2e4575ac9db2619290bb04920dec8a1e42f098
+      title: 解由状
+      pageID: '329619'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Shimoxx(id:9332), BAKU(id:55205), 水野白楓(id:22811), 怪蘇(id:45514), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=329619&action=history
+    attribution: 'copyright (c) 2010 Shimoxx(id:9332), BAKU(id:55205), 水野白楓(id:22811), 怪蘇(id:45514), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_0f26828661dbeef56a216dbad2c830d0
+      translationID: tr_cd60f3b1cf3479da118b36814f32b2b5
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Only after submitting a geyujo to Shikibu-sho (the Ministry of Ceremonies), is the former officer able to assume the next official position.
+      publishedTextSHA256: ec04238e66c952fdf255aa90e93638d2abf2c87e612911218ca43d323be10a23
+  translations:
+    en: Only after submitting a geyujo to Shikibu-sho (the Ministry of Ceremonies), is the former officer able to assume the next official position.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: その結果、施行してみて初めて分かった矛盾・不備なども認識されるようになる。
   translations:
     en: As a result, contradictions and flaws came to be recognized once it was in force.

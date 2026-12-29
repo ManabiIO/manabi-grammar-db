@@ -5,6 +5,47 @@ jmdictMappings:
   form: "上 + で"
 examples: []
 exampleSentences:
+- sentence: 毎朝当日の天候や波の状況を確認した上で出漁の可否を判断する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00471
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=130048
+      publishedText: 毎朝当日の天候や波の状況を確認した上で出漁の可否を判断する。
+      publishedTextSHA256: f8699ea117c3ef0868ba55d3ab1abbc78affba12d4317a2ac75a94e4ebb396c7
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00471.xml
+      sha256: a61080004033d8818348c14ad239e787b3942f74fa0241c795c0c565ab01d98d
+      title: ちりめんじゃこ
+      pageID: '130048'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5522
+      copyright: copyright (c) 2010 Gleam(id:4760), とらでじこ(id:11570), Miketsukunibito(id:10208), マクガイア(id:33346), Roger(id:9883), Labrax(id:56168), やすとし(id:63220), Corwin(id:973), Ｋｓ(id:15319), Miya.m(id:4662), Hotei(id:7664), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=130048&action=history
+    attribution: 'copyright (c) 2010 Gleam(id:4760), とらでじこ(id:11570), Miketsukunibito(id:10208), マクガイア(id:33346), Roger(id:9883), Labrax(id:56168), やすとし(id:63220), Corwin(id:973), Ｋｓ(id:15319), Miya.m(id:4662), Hotei(id:7664), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_e916c38ecec2cf9a77bef421a4f7b1a5
+      translationID: tr_8d0057355ab1c08cb060b9af4367f799
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Every morning it is decided whether or not to go fishing, after checking the weather and the situation of the waves.
+      publishedTextSHA256: 7a0dc8fd3d749c0ee7d1cc2fd6159e608837a94363d76cca34be505309294a5b
+  translations:
+    en: Every morning it is decided whether or not to go fishing, after checking the weather and the situation of the waves.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 家督は弟の信成が1万3000石に減封された上で継いだ。
   translations:
     en: His family estate was succeeded by his younger brother Nobunari, after the territory was diminished into 13,000 koku.

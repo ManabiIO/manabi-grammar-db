@@ -5,6 +5,47 @@ jmdictMappings:
   form: "ない + ように"
 examples: []
 exampleSentences:
+- sentence: 築地はこの古墳を壊さないように古墳を避けて巡っていた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#sat00269
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=1381835
+      publishedText: 築地はこの古墳を壊さないように古墳を避けて巡っていた。
+      publishedTextSHA256: 0f9b7a796f43e5f0d96b76ac1b283a246c1239cc25a53bc35697ccf3c805a7aa
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SAT/SAT00269.xml
+      sha256: 24e88c1728f082b6260800e18dd5b79c09a890e6926c99425f3193ee81743025
+      title: 平川廃寺跡
+      pageID: '1381835'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: SE_5686
+      copyright: copyright (c) 2010 Mobnoboka(id:35218), どんどん(id:172259), Reggaeman(id:6214), Dragon2850(id:183907), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1381835&action=history
+    attribution: 'copyright (c) 2010 Mobnoboka(id:35218), どんどん(id:172259), Reggaeman(id:6214), Dragon2850(id:183907), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_8a9c54c91c185eed4a55d6b5375f83bc
+      translationID: tr_6692a7c4a5635f6a216e13b64ee7c95b
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This mud wall was constructed to avoid the burial mound so as not to damage it.
+      publishedTextSHA256: d01bb909f639c3cc0bb0d672070f10044e48731a89581bc87650600bfce24735
+  translations:
+    en: This mud wall was constructed to avoid the burial mound so as not to damage it.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: ネギが回転しないようにしばしば2本の串が刺してある。
   translations:
     en: Two skewers may be used to prevent the green onion pieces from turning.

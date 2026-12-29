@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1153490
 examples: []
 exampleSentences:
+- sentence: さながら懐かしい実家に里帰りする雰囲気で撮られた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00955
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '58'
+      url: https://ja.wikipedia.org/w/index.php?curid=210226
+      publishedText: さながら懐かしい実家に里帰りする雰囲気で撮られた。
+      publishedTextSHA256: 5a0720b2a26f3e98ac41c827b9205b3431c7cb7102ee41098f68ecbf9ed2d25b
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00955.xml
+      sha256: 538a08ad0d197121c489500f3e56bf86a80b024fd2d9d071d8b1b9dc5711e00e
+      title: 岡本喜八
+      pageID: '210226'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TE_5526
+      copyright: copyright (c) 2010 一粒(id:144649), てら1971(id:131768), 農近(id:205121), 遊翔(id:153881), Eskimbot(id:29676), Cprobot(id:97843), ウィキウィ2(id:83093), Be jiro(id:213945), 陽一(id:92099), JF-Sydney Library(id:82008), Wei Yuan(id:13342), Sgi1962(id:80778), T ryuseimaru(id:13117), Gyokuran(id:65139), Dr jimmy(id:111486), RICORICORICO(id:278172), 代言人(id:33675), 野良人(id:58574), 奇怪城(id:64209), Nk2001(id:167452), Point136(id:211299), 竹麦魚(id:11012), Okc(id:17021), いろはにほへと(id:89648), Sweeper tamonten(id:183520), Muijz(id:16298), Robun(id:248156), Hatsune(id:26654), なかよし(id:87490), 重山則夫(id:134692), HIGASHI(id:60164), Mooko(id:36162), 平凡児朗(id:23570), SuisuiBot(id:10165), 桃の木(id:90241), 砂崎(id:59155), なまはげ(id:22878), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=210226&action=history
+    attribution: 'copyright (c) 2010 一粒(id:144649), てら1971(id:131768), 農近(id:205121), 遊翔(id:153881), Eskimbot(id:29676), Cprobot(id:97843), ウィキウィ2(id:83093), Be jiro(id:213945), 陽一(id:92099), JF-Sydney Library(id:82008), Wei Yuan(id:13342), Sgi1962(id:80778), T ryuseimaru(id:13117), Gyokuran(id:65139), Dr jimmy(id:111486), RICORICORICO(id:278172), 代言人(id:33675), 野良人(id:58574), 奇怪城(id:64209), Nk2001(id:167452), Point136(id:211299), 竹麦魚(id:11012), Okc(id:17021), いろはにほへと(id:89648), Sweeper tamonten(id:183520), Muijz(id:16298), Robun(id:248156), Hatsune(id:26654), なかよし(id:87490), 重山則夫(id:134692), HIGASHI(id:60164), Mooko(id:36162), 平凡児朗(id:23570), SuisuiBot(id:10165), 桃の木(id:90241), 砂崎(id:59155), なまはげ(id:22878), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_20c1a9b6c81e41b978dc88147368fd31
+      translationID: tr_2266e3930777a1174f2dc29857b0c64f
+    translation:
+      language: en
+      sentenceID: '58'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The interview was recorded in a friendly atmosphere as if Otani had visited her home to see her parents.
+      publishedTextSHA256: b16807b02970665df101bba5a610134abb73fcb1f5c6c67dda0bfef23227c25a
+  translations:
+    en: The interview was recorded in a friendly atmosphere as if Otani had visited her home to see her parents.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 市中引き回しは知名度の高い罪人が処される時にはさながらイベントと化した。
   translations:
     en: A shichu-hikimawashi parade involving a criminal who was a well known figure became quite like a major event.

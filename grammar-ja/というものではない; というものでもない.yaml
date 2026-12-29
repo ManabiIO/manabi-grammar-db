@@ -10,6 +10,47 @@ alternativeForms:
 - というものではない
 - というものでもない
 exampleSentences:
+- sentence: なお、北野天満宮と太宰府天満宮はそれぞれ独立に創建されたものであり、どちらかがどちらかから勧請を受けたというものではない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00026
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=404993
+      publishedText: なお、北野天満宮と太宰府天満宮はそれぞれ独立に創建されたものであり、どちらかがどちらかから勧請を受けたというものではない。
+      publishedTextSHA256: a8202fd91c746e7c1a08fa0964fcf7dfa07c6ac6038cc7d12cba5f4fe8ca63a2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00026.xml
+      sha256: 6f2555c1a19b2b344eb313440687bc38364629d2baca74cc036d1419551f11d1
+      title: 天神信仰
+      pageID: '404993'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: NY_3189
+      copyright: copyright (c) 2010 Jyo81(id:180101), Takobou(id:10633), Tomomarusan(id:17060), HOSOI Toshikatsu(id:74384), ととりん(id:31982), Nnh(id:474), Eskimbot(id:29676), Jt noSke(id:32855), くっちゃめ(id:86793), Itchan(id:121871), Sgi1962(id:80778), Gontagonta(id:118595), Shinkansen(id:13703), Jade0416(id:104181), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=404993&action=history
+    attribution: 'copyright (c) 2010 Jyo81(id:180101), Takobou(id:10633), Tomomarusan(id:17060), HOSOI Toshikatsu(id:74384), ととりん(id:31982), Nnh(id:474), Eskimbot(id:29676), Jt noSke(id:32855), くっちゃめ(id:86793), Itchan(id:121871), Sgi1962(id:80778), Gontagonta(id:118595), Shinkansen(id:13703), Jade0416(id:104181), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_ea9c10bad593d70bd27e8980755c0764
+      translationID: tr_93b77e33111a15d95345de42cba94376
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The Kitano-tenmangu Shrine and the Dazaifu-tenmangu Shrine were established separately, and neither received kanjo from the other.
+      publishedTextSHA256: 85115688075c5b1a227b07b3ed0d6394a8866270a1a0f6e1ed126c798e405d55
+  translations:
+    en: The Kitano-tenmangu Shrine and the Dazaifu-tenmangu Shrine were established separately, and neither received kanjo from the other.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: なお、様々なバージョンが存在し、これが正しいというものではない。
   translations:
     en: There are other variations of this song, none of which is considered as the correct version.

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1518560
 examples: []
 exampleSentences:
+- sentence: 今回は朝廷の命令なしに、義家個人の力で関東の武士を大勢動員した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00375
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '78'
+      url: https://ja.wikipedia.org/w/index.php?curid=1262239
+      publishedText: 今回は朝廷の命令なしに、義家個人の力で関東の武士を大勢動員した。
+      publishedTextSHA256: ca85dac6eb677d3a0b15039c4742bbafb53fd7f2157bd0fd0c4fabc7d67c37e4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00375.xml
+      sha256: 3b27a28a1f650071f27bda021565209fee419dabe2b47c74a17d41de11b36122
+      title: 奥州後三年記
+      pageID: '1262239'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 Mobnoboka(id:35218), ととりん(id:31982), Tiyoringo(id:70026), Nallimbot(id:230812), Kuupre(id:251423), Andee(id:20421), Greenland4(id:114494), 小者(id:172526), Su-no-G(id:52744), Hajimari(id:205606), 子パンダ(id:178397), Fryed-peach(id:63402), Kyube(id:9866), Ikedat76(id:34218), はっち(id:19026), 汲平(id:18186), Ktmchi(id:113301), Point136(id:211299), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1262239&action=history
+    attribution: 'copyright (c) 2010 Mobnoboka(id:35218), ととりん(id:31982), Tiyoringo(id:70026), Nallimbot(id:230812), Kuupre(id:251423), Andee(id:20421), Greenland4(id:114494), 小者(id:172526), Su-no-G(id:52744), Hajimari(id:205606), 子パンダ(id:178397), Fryed-peach(id:63402), Kyube(id:9866), Ikedat76(id:34218), はっち(id:19026), 汲平(id:18186), Ktmchi(id:113301), Point136(id:211299), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f13e6b8984fc626e59f94063bf718d54
+      translationID: tr_51f59d9c02cbbe07995e3c958fe7e0a0
+    translation:
+      language: en
+      sentenceID: '78'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: In this case Yoshiie mobilized many samurai of the Kanto region by his own power with no Imperial order.
+      publishedTextSHA256: cb32760742ac3e5673df470d0a6858d1a8af48b563211145b925e5751d29892e
+  translations:
+    en: In this case Yoshiie mobilized many samurai of the Kanto region by his own power with no Imperial order.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 室町時代中期の時点でも守護畠山氏の紀伊支配は寺社勢力の協力なしには成り立たない状況だった。
   translations:
     en: Even in the middle of the Muromachi period, the Hatakeyama clan, who was Shugo (provincial constable), could not control Kii Province without cooperation of temple and shrine powers.

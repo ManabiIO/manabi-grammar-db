@@ -5,6 +5,47 @@ jmdictMappings:
   form: "内 + に"
 examples: []
 exampleSentences:
+- sentence: 混乱に乗じて二人は城を脱出するが、川を渡るうちに離れ離れとなる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01642
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '77'
+      url: https://ja.wikipedia.org/w/index.php?curid=52001
+      publishedText: 混乱に乗じて二人は城を脱出するが、川を渡るうちに離れ離れとなる。
+      publishedTextSHA256: 1770758174cc7798da6bc8e42419640279a09871caaa9bd3ca64010c8c104b2a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01642.xml
+      sha256: 3b85998f9957fc1793fa8e8127e48852e8cd7a97b1c24ad459a37953156d99e3
+      title: 南総里見八犬伝
+      pageID: '52001'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 Autumntactics(id:153264), Ligar(id:12623), Tommy6-bot(id:171289), 桂鷺淵(id:151322), Libertas(id:40611), Yt161204(id:181576), 893(id:9349), Kazuhiro Amano(id:133530), Takashi4678(id:19085), TXiKiBoT(id:107492), Knife(id:10235), Charon(id:9162), 揖保糸(id:121919), Tribot(id:186681), ゆも(id:49815), Yogy(id:36183), Nakanoootsuka(id:17040), Mop(id:12061), Bue(id:237847), Uraios(id:72687), Yuming(id:17854), でここ(id:9565), 赤井彗星(id:18381), ラル(id:21253), 釣本直紀(id:85142), ラッパ食堂(id:255123), TY(id:1386), Point136(id:211299), Susume80(id:84372), Bikeliette(id:207784), GALLOP!(id:208989), Chev(id:35857), ウィキ豊(id:82961), SElefant(id:10344), Izayohi(id:13095), とらでじこ(id:11570), ととりん(id:31982), 影綱(id:207487), Chi-Ham(id:143515), Hvn0413(id:38818), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), MIO(id:31681), ＫｏＺ(id:48584), 総州之毛豆(id:26880), ツブ(id:154819), Masaharusatojp(id:204807), Miketsukunibito(id:10208), Ribbon(id:172), 663highland(id:18755), 水平芳(id:203583), Corwin(id:973), 青バラ乗り(id:74776), Torutoru(id:72696), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=52001&action=history
+    attribution: 'copyright (c) 2010 Autumntactics(id:153264), Ligar(id:12623), Tommy6-bot(id:171289), 桂鷺淵(id:151322), Libertas(id:40611), Yt161204(id:181576), 893(id:9349), Kazuhiro Amano(id:133530), Takashi4678(id:19085), TXiKiBoT(id:107492), Knife(id:10235), Charon(id:9162), 揖保糸(id:121919), Tribot(id:186681), ゆも(id:49815), Yogy(id:36183), Nakanoootsuka(id:17040), Mop(id:12061), Bue(id:237847), Uraios(id:72687), Yuming(id:17854), でここ(id:9565), 赤井彗星(id:18381), ラル(id:21253), 釣本直紀(id:85142), ラッパ食堂(id:255123), TY(id:1386), Point136(id:211299), Susume80(id:84372), Bikeliette(id:207784), GALLOP!(id:208989), Chev(id:35857), ウィキ豊(id:82961), SElefant(id:10344), Izayohi(id:13095), とらでじこ(id:11570), ととりん(id:31982), 影綱(id:207487), Chi-Ham(id:143515), Hvn0413(id:38818), 水野白楓(id:22811), 松茸(id:27535), Huemat(id:19503), MIO(id:31681), ＫｏＺ(id:48584), 総州之毛豆(id:26880), ツブ(id:154819), Masaharusatojp(id:204807), Miketsukunibito(id:10208), Ribbon(id:172), 663highland(id:18755), 水平芳(id:203583), Corwin(id:973), 青バラ乗り(id:74776), Torutoru(id:72696), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_7e128d6d2604d54bc7cd1182b28ec70f
+      translationID: tr_f8f67b3bdbb168f0ffc89863aad5883b
+    translation:
+      language: en
+      sentenceID: '77'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The two escaped from the castle taking advantage of confusion, but got separated while crossing the river.
+      publishedTextSHA256: 56b843bcbf59bb2aec9ee4f5d67b4b8c5fd7d21179eee318bc9ba0efc11d8288
+  translations:
+    en: The two escaped from the castle taking advantage of confusion, but got separated while crossing the river.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 鮮度の良い材料を使用して調理をし、鮮度の良いうちに提供される。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01909
   provenance:

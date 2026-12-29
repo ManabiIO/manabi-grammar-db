@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1009480
 examples: []
 exampleSentences:
+- sentence: それぞれの杜氏集団が、一つの流派を形成し、その集団ならではの奥義を持っている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00851
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '72'
+      url: https://ja.wikipedia.org/w/index.php?curid=1273278
+      publishedText: それぞれの杜氏集団が、一つの流派を形成し、その集団ならではの奥義を持っている。
+      publishedTextSHA256: 7ca9c0567d5d8670ad61c56b354ece5d84df6f11025b2ccef126ac59292d06b5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00851.xml
+      sha256: fccdd847e93337683c74717bbd89642572b08aa8d4afa2842e4bb6481889ee2c
+      title: 杜氏
+      pageID: '1273278'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JH_5584
+      copyright: copyright (c) 2010 Lonicera(id:20638), Minque(id:40595), Hirosiume(id:93372), IwaimBot(id:190695), Loveless(id:129239), Yanahan(id:2437), Point136(id:211299), ФК Партизан(id:81003), Iwai.masaharu(id:50663), Tjan(id:17305), 竹麦魚(id:11012), Mishika(id:276), Yosemite(id:5808), Hanakohanako(id:92398), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1273278&action=history
+    attribution: 'copyright (c) 2010 Lonicera(id:20638), Minque(id:40595), Hirosiume(id:93372), IwaimBot(id:190695), Loveless(id:129239), Yanahan(id:2437), Point136(id:211299), ФК Партизан(id:81003), Iwai.masaharu(id:50663), Tjan(id:17305), 竹麦魚(id:11012), Mishika(id:276), Yosemite(id:5808), Hanakohanako(id:92398), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_abe6dae969744a85c7fc0011df338b73
+      translationID: tr_30488d77b8d68f8f9ddae71dfebe4365
+    translation:
+      language: en
+      sentenceID: '72'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Each toji group forms one school, and each one has its own secret techniques.
+      publishedTextSHA256: 2175603abfa6d57ee0a2e4f7c3745183e195fd8cb87212bf7442d938bc5366b8
+  translations:
+    en: Each toji group forms one school, and each one has its own secret techniques.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: その茶は山吹色で、手揉みならではの深い香りと味わいがある。
   translations:
     en: The tea is bright yellow and has deep aroma and flavor unique to temomi-cha.

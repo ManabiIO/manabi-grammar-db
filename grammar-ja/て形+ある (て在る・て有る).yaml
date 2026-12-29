@@ -9,6 +9,35 @@ alternativeForms:
 - て在る
 - て有る
 exampleSentences:
+- sentence: テーブルにいろいろな料理が並べてあります。
+  translations:
+    en: There are various dishes laid out on the table.
+  translationOrigin: human
+  translationEvidence: https://www.anlp.jp/proceedings/annual_meeting/2018/pdf_dir/C3-5.pdf
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/talpco.md
+  provenance:
+    provider: TALPCo
+    original:
+      language: ja
+      sentenceID: '3705'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/jpn/data_jpn.txt#L1166
+      publishedText: テーブルに いろいろな 料理が 並べて あります。
+      publishedTextSHA256: b3265dbe02040ab763a5471ea3108783e0513eb5f3f3dc06bbab891c2ef31e7d
+    translation:
+      language: en
+      sentenceID: '3705'
+      url: https://github.com/matbahasa/TALPCo/blob/eb4746249830e2c0a8b192a464a74616da3e0453/eng/data_eng.txt#L1166
+      publishedText: There are various dishes laid out on the table.
+      publishedTextSHA256: 4f5ada0f4381ce99440ab4ad6e85e64573d976f90975d2ac38adb30fa4d4434f
+    translationRelation: direct
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: Nomoto, Hiroki, Kenji Okano, David Moeljadi and Hideo Sawada (2018). TUFS Asian Language Parallel Corpus (TALPCo).
+    modifications: Original British English. NFC normalization and edge whitespace trimming. Japanese bunsetsu annotation spaces removed.
+    sentenceDB:
+      snapshotID: e52c8e41465c1b579891e7cc8535c9151818a4c527c81dfdeed4989a1390b7af
+      line: 1166
 - sentence: 窓が開けてあります。
   translations:
     en: The window is open.

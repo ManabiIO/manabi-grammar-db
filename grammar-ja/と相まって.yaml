@@ -5,6 +5,47 @@ jmdictMappings:
   form: "と + 相まって"
 examples: []
 exampleSentences:
+- sentence: 日本刀は、政治、経済、文化、風俗、習慣など、その時々の歴史的要因とあいまって変貌を繰り返してきた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00018
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '122'
+      url: https://ja.wikipedia.org/w/index.php?curid=36305
+      publishedText: 日本刀は、政治、経済、文化、風俗、習慣など、その時々の歴史的要因とあいまって変貌を繰り返してきた。
+      publishedTextSHA256: df8fc6d7342083daf5da99684eb742b8a8269825c0b8c6da51bc2298e8880fe4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00018.xml
+      sha256: 96e1c23d01028d3d568d9b6f13cf9d5fd1d2693ef5ed2c53e0c7e1eb388526df
+      title: 日本刀
+      pageID: '36305'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KT_5527
+      copyright: copyright (c) 2010 Augustus(id:1326), 雞狗乖(id:179651), Ypacaraí(id:11031), KMT(id:1772), Siek(id:194630), 遊翔(id:153881), 経済準学士(id:22656), Cdang(id:6296), パクチー(id:30731), Tast(id:29478), XOP(id:42473), 0太郎(id:7375), E-yukyu(id:112971), ユプシロン(id:16575), Nakanoootsuka(id:17040), 堀五郎右衛門(id:84263), Easyman(id:86871), PeachLover(id:56909), Yukichi99(id:29402), Plume(id:28701), Tsk(id:1153), らりた(id:1327), Shinobar(id:42025), こきりこ(id:46365), A-Taul(id:41790), Amagiri(id:101077), FlaBot(id:30804), KH－editor(id:125369), Bijyutukan173(id:151549), Moltke(id:17553), T.tk.K(id:30302), わがまま小皇帝(id:39717), Komatta(id:52309), タノ(id:102440), Tamtarm(id:35495), Escarbot(id:59151), 仙ノ倉万太郎(id:197803), Tabunoki(id:163557), ふたばとしあき(id:54640), Libyanlynx(id:43195), D5(id:60352), Zuzu(id:95837), Miketsukunibito(id:10208), Nidarin(id:6420), Nnn(id:26535), SuisuiBot(id:10165), Koon16000(id:43615), ＮｉＫｅ(id:7512), Wakkubox(id:30396), Noguri(id:159007), Shibo77(id:47871), 集約臨ひのきのぼう(id:52190), Tosaka(id:148136), Alexbot(id:157199), Suisui(id:69), Hotsuregua(id:99069), Takchabo(id:22407), TT(id:46431), JAnDbot(id:66507), Suguri F(id:11127), Urania(id:7213), D.h(id:79056), Brevam(id:13479), Magu(id:73694), Rai koku(id:1661), Charon(id:9162), 田中幹生(id:25312), Tr-909(id:25414), Diagraph01(id:25878), 建長(id:119884), Robert De Smith(id:28533), Ix680(id:25168), 矢刺幹人(id:10639), ジュリアン・ベイショア(id:180616), Ikkionline(id:81816), Snow steed(id:9428), A6M4(id:14155), Nevylax(id:38464), Mitiwota(id:74485), An-chan(id:14590), 信国(id:189362), 怪蘇(id:45514), Loveless(id:129239), Kone(id:377), Oddmake(id:29591), Yosemite(id:5808), Office-M(id:137776), Yachimon(id:38925), Izayohi(id:13095), エルスール(id:163327), ととりん(id:31982), ٢١٩.١٧٤.١٥٨.٢٢٥(id:83316), Law soma(id:45202), 水野白楓(id:22811), Newtype(id:185412), Sat.K(id:3751), 章奴(id:50198), 瑠璃川(id:108322), トルメキア(id:121880), Azu(id:1328), Gleam(id:4760), Yonoemon(id:55450), Kyube(id:9866), Fromm(id:71291), Kropsoq(id:10072), U.S.S.Momotaro(id:646), Louperibot(id:128971), Ｉｋｅ(id:88684), 10cm(id:147838), Coq(id:28540), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=36305&action=history
+    attribution: 'copyright (c) 2010 Augustus(id:1326), 雞狗乖(id:179651), Ypacaraí(id:11031), KMT(id:1772), Siek(id:194630), 遊翔(id:153881), 経済準学士(id:22656), Cdang(id:6296), パクチー(id:30731), Tast(id:29478), XOP(id:42473), 0太郎(id:7375), E-yukyu(id:112971), ユプシロン(id:16575), Nakanoootsuka(id:17040), 堀五郎右衛門(id:84263), Easyman(id:86871), PeachLover(id:56909), Yukichi99(id:29402), Plume(id:28701), Tsk(id:1153), らりた(id:1327), Shinobar(id:42025), こきりこ(id:46365), A-Taul(id:41790), Amagiri(id:101077), FlaBot(id:30804), KH－editor(id:125369), Bijyutukan173(id:151549), Moltke(id:17553), T.tk.K(id:30302), わがまま小皇帝(id:39717), Komatta(id:52309), タノ(id:102440), Tamtarm(id:35495), Escarbot(id:59151), 仙ノ倉万太郎(id:197803), Tabunoki(id:163557), ふたばとしあき(id:54640), Libyanlynx(id:43195), D5(id:60352), Zuzu(id:95837), Miketsukunibito(id:10208), Nidarin(id:6420), Nnn(id:26535), SuisuiBot(id:10165), Koon16000(id:43615), ＮｉＫｅ(id:7512), Wakkubox(id:30396), Noguri(id:159007), Shibo77(id:47871), 集約臨ひのきのぼう(id:52190), Tosaka(id:148136), Alexbot(id:157199), Suisui(id:69), Hotsuregua(id:99069), Takchabo(id:22407), TT(id:46431), JAnDbot(id:66507), Suguri F(id:11127), Urania(id:7213), D.h(id:79056), Brevam(id:13479), Magu(id:73694), Rai koku(id:1661), Charon(id:9162), 田中幹生(id:25312), Tr-909(id:25414), Diagraph01(id:25878), 建長(id:119884), Robert De Smith(id:28533), Ix680(id:25168), 矢刺幹人(id:10639), ジュリアン・ベイショア(id:180616), Ikkionline(id:81816), Snow steed(id:9428), A6M4(id:14155), Nevylax(id:38464), Mitiwota(id:74485), An-chan(id:14590), 信国(id:189362), 怪蘇(id:45514), Loveless(id:129239), Kone(id:377), Oddmake(id:29591), Yosemite(id:5808), Office-M(id:137776), Yachimon(id:38925), Izayohi(id:13095), エルスール(id:163327), ととりん(id:31982), ٢١٩.١٧٤.١٥٨.٢٢٥(id:83316), Law soma(id:45202), 水野白楓(id:22811), Newtype(id:185412), Sat.K(id:3751), 章奴(id:50198), 瑠璃川(id:108322), トルメキア(id:121880), Azu(id:1328), Gleam(id:4760), Yonoemon(id:55450), Kyube(id:9866), Fromm(id:71291), Kropsoq(id:10072), U.S.S.Momotaro(id:646), Louperibot(id:128971), Ｉｋｅ(id:88684), 10cm(id:147838), Coq(id:28540), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_315be0c027541e050326a8708cd571b9
+      translationID: tr_6e27d0ef9c1a67fadc972f40f269b4eb
+    translation:
+      language: en
+      sentenceID: '122'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Japanese swords have repeatedly been transformed along with historical factors of the day including politics, economics, culture, manners and customs.
+      publishedTextSHA256: f86616f91304ed4ebd7df3f6469aad8f8f7c38e67ec99dcb199913408d00d651
+  translations:
+    en: Japanese swords have repeatedly been transformed along with historical factors of the day including politics, economics, culture, manners and customs.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: そこでの過酷な経験や人間観察が、自身の屈折した生い立ちと相まって後の作風を形作ることとなった。
   translations:
     en: This harsh experience and observation of people in the detention camp combined with his adverse background had formed his style of filmmaking.

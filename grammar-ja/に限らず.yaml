@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 2206770
 examples: []
 exampleSentences:
+- sentence: 放送等に限らず、独自に高座を収録し録音を残し続けた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01919
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '157'
+      url: https://ja.wikipedia.org/w/index.php?curid=933573
+      publishedText: 放送等に限らず、独自に高座を収録し録音を残し続けた。
+      publishedTextSHA256: 13aa023088aaac81cbd854cbed69996afde1135798afd07b865cbc5bea61f7b2
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01919.xml
+      sha256: 28c3405a01708e4496d5e1bb87bff5b7769bb0362b50cea9d4cba7e0d7a4138e
+      title: 落語
+      pageID: '933573'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: JK_5031
+      copyright: copyright (c) 2010 Nnh(id:474), 0null0(id:582), Nobuyuki(id:274206), Parchment(id:218757), Hide-sp(id:145562), Tribot(id:186681), Gombe(id:27), Opponent(id:720), ぎゅうひ(id:9206), Janus01(id:69663), Thats-you(id:40059), A-Taul(id:41790), Koegeki(id:46093), TY(id:1386), Point136(id:211299), Bit(id:2197), Ｋｓ(id:15319), FlaBot(id:30804), КОЛЯ(id:59429), Balmung0731(id:99201), PixelBot(id:166734), ＫｏＺ(id:48584), よもすがら(id:212112), Martin(id:6394), Maruno(id:255642), 白拍子花子(id:244805), Petty(id:43013), SuisuiBot(id:10165), Bakase(id:13909), Riden(id:27573), Tmatsu(id:10583), AJC(id:71368), HASIDATE(id:181052), Ziman-JAPAN(id:40303), B612(id:96270), Charlesy(id:137799), Koba-chan(id:860), Dabbler(id:65389), Paseri0924(id:151116), PALNAS, MOSCOW-TASTE(id:140939), ShikiH(id:181574), Soukei(id:41418), Uraios(id:72687), 馬場徳助(id:24090), さららゆら(id:12274), 嫦娥(id:81469), 河端(id:194294), MCHC(id:208548), Y-yuji(id:24048), Goki(id:7107), Kadzuwo(id:3701), Rei-bot(id:94097), Metronome(id:81545), Loveless(id:129239), Noai(id:50359), ちろのけたぼ(id:72760), Samai(id:117), Love(id:266), Dora(id:1122), Mc70334s(id:92157), Bankokuya(id:91191), Camelia(id:112815), Izayohi(id:13095), Kentin(id:6768), Chapati(id:2361), MH(id:1586), Lucas0123(id:130266), Mooko(id:36162), VolkovBot(id:105371), Hitotsukami(id:213558), Ajcxx(id:103602), Rakugo(id:49741), 本屋(id:125948), Corwin(id:973), Icchuu(id:224881), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=933573&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), 0null0(id:582), Nobuyuki(id:274206), Parchment(id:218757), Hide-sp(id:145562), Tribot(id:186681), Gombe(id:27), Opponent(id:720), ぎゅうひ(id:9206), Janus01(id:69663), Thats-you(id:40059), A-Taul(id:41790), Koegeki(id:46093), TY(id:1386), Point136(id:211299), Bit(id:2197), Ｋｓ(id:15319), FlaBot(id:30804), КОЛЯ(id:59429), Balmung0731(id:99201), PixelBot(id:166734), ＫｏＺ(id:48584), よもすがら(id:212112), Martin(id:6394), Maruno(id:255642), 白拍子花子(id:244805), Petty(id:43013), SuisuiBot(id:10165), Bakase(id:13909), Riden(id:27573), Tmatsu(id:10583), AJC(id:71368), HASIDATE(id:181052), Ziman-JAPAN(id:40303), B612(id:96270), Charlesy(id:137799), Koba-chan(id:860), Dabbler(id:65389), Paseri0924(id:151116), PALNAS, MOSCOW-TASTE(id:140939), ShikiH(id:181574), Soukei(id:41418), Uraios(id:72687), 馬場徳助(id:24090), さららゆら(id:12274), 嫦娥(id:81469), 河端(id:194294), MCHC(id:208548), Y-yuji(id:24048), Goki(id:7107), Kadzuwo(id:3701), Rei-bot(id:94097), Metronome(id:81545), Loveless(id:129239), Noai(id:50359), ちろのけたぼ(id:72760), Samai(id:117), Love(id:266), Dora(id:1122), Mc70334s(id:92157), Bankokuya(id:91191), Camelia(id:112815), Izayohi(id:13095), Kentin(id:6768), Chapati(id:2361), MH(id:1586), Lucas0123(id:130266), Mooko(id:36162), VolkovBot(id:105371), Hitotsukami(id:213558), Ajcxx(id:103602), Rakugo(id:49741), 本屋(id:125948), Corwin(id:973), Icchuu(id:224881), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_641596dfba33482f4230b7b865f662f1
+      translationID: tr_4f67904f0e73c1135ea077081c1a7bb6
+    translation:
+      language: en
+      sentenceID: '157'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He not only recorded performances broadcast on the radio, but also live performances at storytellers' halls.
+      publishedTextSHA256: 353c64b6473d0ef256280531602b2a294fecdfa345ce5ca485e01b790092a52e
+  translations:
+    en: He not only recorded performances broadcast on the radio, but also live performances at storytellers' halls.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 男性・女性に限らず着用され、形は羽織に近い。
   translations:
     en: It's worn by both men and women and shaped like a haori (Japanese half-coat).

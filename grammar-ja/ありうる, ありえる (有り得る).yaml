@@ -7,6 +7,47 @@ alternativeForms:
 - ありえる
 - 有り得る
 exampleSentences:
+- sentence: 哲学者梅原猛は、大原が小野妹子の領地であったことなどから、聖徳太子開基もありうるとしている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#sat00042
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '10'
+      url: https://ja.wikipedia.org/w/index.php?curid=83466
+      publishedText: 哲学者梅原猛は、大原が小野妹子の領地であったことなどから、聖徳太子開基もありうるとしている。
+      publishedTextSHA256: 5052d0ce3b7aef86746d635361fa06599cf761ca3ab65fe85d548e6922a86107
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SAT/SAT00042.xml
+      sha256: d7e7de58f8f02ac88e4480c409ab22310adb3b1bd85f50240e0ab6284f96c4fb
+      title: 寂光院
+      pageID: '83466'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: SE_5686
+      copyright: copyright (c) 2010 みょうじ(id:124419), ロリ(id:613), Mobnoboka(id:35218), KMT(id:1772), Nnh(id:474), Bergmann(id:85282), たね(id:10372), Reggaeman(id:6214), Kstigarbha(id:13376), Urania(id:7213), Kumatora(id:16941), ＋－(id:17104), 公平(id:27915), GURAX(id:107578), 663highland(id:18755), Junger(id:10282), Putiko(id:24443), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=83466&action=history
+    attribution: 'copyright (c) 2010 みょうじ(id:124419), ロリ(id:613), Mobnoboka(id:35218), KMT(id:1772), Nnh(id:474), Bergmann(id:85282), たね(id:10372), Reggaeman(id:6214), Kstigarbha(id:13376), Urania(id:7213), Kumatora(id:16941), ＋－(id:17104), 公平(id:27915), GURAX(id:107578), 663highland(id:18755), Junger(id:10282), Putiko(id:24443), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f91a4ce82bb54220c17f5ca6f1e67e04
+      translationID: tr_26ff690ee8c7e36db58e7ee09d913dc5
+    translation:
+      language: en
+      sentenceID: '10'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The philosopher Takeshi UMEHARA claimed that it is possible that the temple was founded by Prince Shotoku as Ohara was the territory of ONO no Imoko.
+      publishedTextSHA256: 4a868759fdd5494b2519bf0d1f1b50f1a80bb67ff63e2b1b02dc1bc1a6f70852
+  translations:
+    en: The philosopher Takeshi UMEHARA claimed that it is possible that the temple was founded by Prince Shotoku as Ohara was the territory of ONO no Imoko.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: また西京極球場に代わる大規模球場（名称未定）の構想もありうるが具体化していない。
   translations:
     en: The idea of a large-scale ballpark (name is not determined yet) to replace Nishikyogoku ballpark is possible but it has not yet taken form.

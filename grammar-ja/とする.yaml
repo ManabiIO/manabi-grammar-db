@@ -3,6 +3,47 @@ ruleVersion: 7
 jmdictId: 2136890
 examples: []
 exampleSentences:
+- sentence: 石堂竹林坊如成を祖とする。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00091
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '161'
+      url: https://ja.wikipedia.org/w/index.php?curid=242002
+      publishedText: 石堂竹林坊如成を祖とする。
+      publishedTextSHA256: 6d725f72665883afc79944f3584b7676a4033b82b86f7e0b0600c84c84959fea
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00091.xml
+      sha256: eb772708c880eb6c4ef3cff37a4bbc1fcccf747899a322e772af396fcf74772b
+      title: 日置流
+      pageID: '242002'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: HL_1414
+      copyright: copyright (c) 2010 Oxhop(id:2551), Carkuni(id:79281), Tomomarusan(id:17060), Izayohi(id:13095), 赤井彗星(id:18381), 月下薄氷(id:47743), ゐ(id:795), 経済準学士(id:22656), ぼびん(id:108524), MizunoH(id:112470), 福太郎(id:132415), Himazin(id:22034), Kumatora(id:16941), Shigekata(id:72788), Ticks(id:17577), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=242002&action=history
+    attribution: 'copyright (c) 2010 Oxhop(id:2551), Carkuni(id:79281), Tomomarusan(id:17060), Izayohi(id:13095), 赤井彗星(id:18381), 月下薄氷(id:47743), ゐ(id:795), 経済準学士(id:22656), ぼびん(id:108524), MizunoH(id:112470), 福太郎(id:132415), Himazin(id:22034), Kumatora(id:16941), Shigekata(id:72788), Ticks(id:17577), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_596c426f565b98e45239a8ca184eb87c
+      translationID: tr_00e9cc1f91bccbf550a66253493b0dc8
+    translation:
+      language: en
+      sentenceID: '161'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Josei Chikurinbo ISHIDO is regarded as the originator.
+      publishedTextSHA256: c4cccc34d71e6c300cadad6e2a02c57570ba3eef74ef61258af6201cae30830c
+  translations:
+    en: Josei Chikurinbo ISHIDO is regarded as the originator.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 盗賊を主人公とする。
   translations:
     en: Its protagonist is a thief.

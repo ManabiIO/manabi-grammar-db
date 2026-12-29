@@ -7,6 +7,47 @@ alternativeForms:
 - ぐらい
 - 位
 exampleSentences:
+- sentence: 水の量は糠床が味噌よりもやや固めになるぐらいである。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00042
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '17'
+      url: https://ja.wikipedia.org/w/index.php?curid=97280
+      publishedText: 水の量は糠床が味噌よりもやや固めになるぐらいである。
+      publishedTextSHA256: 888542d4b567b8281d5814c0e50ce96fa1ee36f44d9fd306317b4c29432e39fb
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00042.xml
+      sha256: bdcdc0445a662612161d9c3c81bfe27a9f79c36509c45cc14a7eca9278255e67
+      title: 糠漬け
+      pageID: '97280'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 Opponent(id:720), Sevenseas(id:27322), マクガイア(id:33346), Hhaithait(id:37092), ミナト(id:53342), Nighthawks(id:36125), Aoisola(id:64785), Edogawa(id:9879), Sat.K(id:3751), Ponsaku(id:31417), 青空流(id:216386), DoWhile(id:34638), 1029man(id:93235), Hotei(id:7664), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=97280&action=history
+    attribution: 'copyright (c) 2010 Opponent(id:720), Sevenseas(id:27322), マクガイア(id:33346), Hhaithait(id:37092), ミナト(id:53342), Nighthawks(id:36125), Aoisola(id:64785), Edogawa(id:9879), Sat.K(id:3751), Ponsaku(id:31417), 青空流(id:216386), DoWhile(id:34638), 1029man(id:93235), Hotei(id:7664), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9fe6820c9ff770afe8d623bdae727f74
+      translationID: tr_fe68ee66cc28fd4297272eb92ad25dc6
+    translation:
+      language: en
+      sentenceID: '17'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Add enough water so that nuka-doko becomes a little harder than miso.
+      publishedTextSHA256: 59e5ce8dcccd6488ccb4e8fa2ccabe2a03d4d5c0ac5ee4cf3841b547baf1ed7f
+  translations:
+    en: Add enough water so that nuka-doko becomes a little harder than miso.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 関西出身者には生まれたときから存在するために、アイスコーヒーと同じくらいの一般的な飲み物である。
   translations:
     en: It is as common a drink as iced coffee for people from Kansai region because it has existed since they were born.

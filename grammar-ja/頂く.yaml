@@ -3,6 +3,47 @@ ruleVersion: 6
 jmdictId: 1587290
 examples: []
 exampleSentences:
+- sentence: 褒美として槍をいただきました。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00117
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '83'
+      url: https://ja.wikipedia.org/w/index.php?curid=1098813
+      publishedText: 褒美として槍をいただきました。
+      publishedTextSHA256: 0dd943540666892c8ccca236f411deccacb2db1d18fca8ec4150cee4c3061618
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00117.xml
+      sha256: daab2cbf0ad5859032c9e561fc89c771eed3870ad6fdee74f17e48c244860b55
+      title: 本城惣右衛門覚書
+      pageID: '1098813'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: EM_5376
+      copyright: copyright (c) 2010 Kusune(id:110977), FREEZA(id:68069), 奈良たかし(id:142222), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1098813&action=history
+    attribution: 'copyright (c) 2010 Kusune(id:110977), FREEZA(id:68069), 奈良たかし(id:142222), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a52de86de812197cf775b4f912c77a4a
+      translationID: tr_4c87155d2436ca8ed8250b489c126728
+    translation:
+      language: en
+      sentenceID: '83'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: We received spears as a reward.
+      publishedTextSHA256: 33a3c83b673abdca73648db00d73a5126fffb0779f391a8fc14b06dbba5c3a70
+  translations:
+    en: We received spears as a reward.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 神社から餅などを頂く場合、直らうと言う場合がある。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00213
   provenance:

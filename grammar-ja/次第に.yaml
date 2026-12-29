@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1316690
 examples: []
 exampleSentences:
+- sentence: しかし、後白河上皇が1192年に死去すると、地頭の設置範囲は次第に広がっていった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ttl00078
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '58'
+      url: https://ja.wikipedia.org/w/index.php?curid=40587
+      publishedText: しかし、後白河上皇が1192年に死去すると、地頭の設置範囲は次第に広がっていった。
+      publishedTextSHA256: 41584b6834c425e7cff80f8fa9e9a506923351da8e5a8a8535fcf7dff922c289
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: TTL/TTL00078.xml
+      sha256: a9355ab6502cf2f5fe88485c66c82967cfd6ccee8836c8d2ea5cf7be063e5cce
+      title: 地頭
+      pageID: '40587'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NY_930
+      copyright: copyright (c) 2010 Ligar(id:12623), Tomzo(id:16777), Non-stop24(id:10471), 松茸(id:27535), 水野白楓(id:22811), Nallimbot(id:230812), Doskoi 8(id:1070), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), El bot de la dieta(id:181702), Hajimari(id:205606), Kurz(id:1601), 海衛士(id:19229), Chobot(id:20846), Loveless(id:129239), Shimoxx(id:9332), こぶまき(id:38278), Yas(id:739), Nalc(id:139567), 伏儀(id:142093), Junger(id:10282), ウミユスリカ(id:9504), 一騎当千(id:56448), Nog(id:53565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=40587&action=history
+    attribution: 'copyright (c) 2010 Ligar(id:12623), Tomzo(id:16777), Non-stop24(id:10471), 松茸(id:27535), 水野白楓(id:22811), Nallimbot(id:230812), Doskoi 8(id:1070), TXiKiBoT(id:107492), 武蔵野武蔵(id:7343), El bot de la dieta(id:181702), Hajimari(id:205606), Kurz(id:1601), 海衛士(id:19229), Chobot(id:20846), Loveless(id:129239), Shimoxx(id:9332), こぶまき(id:38278), Yas(id:739), Nalc(id:139567), 伏儀(id:142093), Junger(id:10282), ウミユスリカ(id:9504), 一騎当千(id:56448), Nog(id:53565), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_662597145c234d39b6d2b9f29b62dfa5
+      translationID: tr_b5c04fcf74e053206c60a4be8f9783b2
+    translation:
+      language: en
+      sentenceID: '58'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: However, after the Retired Emperor Goshirakawa died in 1192, the practice of appointing land stewards gradually spread to other territories as well.
+      publishedTextSHA256: f1adabec54c09ba7453313552cc9eb97d3ac3d36746c1132f107b7141843a1bc
+  translations:
+    en: However, after the Retired Emperor Goshirakawa died in 1192, the practice of appointing land stewards gradually spread to other territories as well.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 泰盛は次第に政治的に孤立していく事になる。
   translations:
     en: Yasumori was gradually isolated in politics.

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2136910
 examples: []
 exampleSentences:
+- sentence: わずか13歳にして両親を亡くす。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02519
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '9'
+      url: https://ja.wikipedia.org/w/index.php?curid=46223
+      publishedText: わずか13歳にして両親を亡くす。
+      publishedTextSHA256: 763174c088a166b6322349f1e985feb055d655f3cdef7ed6bb886ec770e619a6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM02519.xml
+      sha256: 5d026cca7d57693c999a6c20d83732de97c7998ebb9f987d567243881819c8d5
+      title: 松方正義
+      pageID: '46223'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YM_6691
+      copyright: copyright (c) 2010 Nnh(id:474), 宗純(id:232846), Cprobot(id:97843), Eskimbot(id:29676), Kawari09(id:79264), Mobilio(id:231051), Kazmat(id:14681), 新芽(id:50924), 代言人(id:33675), Point136(id:211299), Shimoxx(id:9332), Yas(id:739), M-sho-gun(id:88956), 生涯一薩摩人(id:75048), Oxhop(id:2551), たんじゅんそぼく(id:61057), Stanislaus(id:1806), Woyzzeck(id:8923), 松茸(id:27535), Complex01(id:10454), LiDaobing(id:14511), Hatsune(id:26654), Taminobashi(id:218342), SilvonenBot(id:190970), 平凡児朗(id:23570), R28Bot(id:177951), 総督(id:124846), 水雷久(id:31288), トホホ川(id:50502), Andrewsbar(id:268701), Alexbot(id:157199), Suisui(id:69), Yoyuuu!(id:18690), みょうじ(id:124419), Tomzo(id:16777), Idioma-bot(id:129667), 松浸史(id:78240), Kawai(id:5634), MIsogi(id:20599), Charenji(id:7908), 鹿両性証明(id:71252), ロナルド(id:9943), 陽一(id:92099), 下総大納言(id:43461), Loveless(id:129239), こぶまき(id:38278), バラの木にバラの花咲く(id:33493), Snd(id:28768), 蒼海牧菜(id:78923), PANYNJ(id:38638), H-shige(id:19751), 水野白楓(id:22811), Tmonzenet(id:92869), Aphaia(id:3132), 総州之毛豆(id:26880), Zzzz(id:16596), モにか(id:197445), まさりん(id:110344), Kaba(id:17904), VolkovBot(id:105371), Emanon00(id:91143), 上田隼人(id:23104), Fromm(id:71291), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=46223&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), 宗純(id:232846), Cprobot(id:97843), Eskimbot(id:29676), Kawari09(id:79264), Mobilio(id:231051), Kazmat(id:14681), 新芽(id:50924), 代言人(id:33675), Point136(id:211299), Shimoxx(id:9332), Yas(id:739), M-sho-gun(id:88956), 生涯一薩摩人(id:75048), Oxhop(id:2551), たんじゅんそぼく(id:61057), Stanislaus(id:1806), Woyzzeck(id:8923), 松茸(id:27535), Complex01(id:10454), LiDaobing(id:14511), Hatsune(id:26654), Taminobashi(id:218342), SilvonenBot(id:190970), 平凡児朗(id:23570), R28Bot(id:177951), 総督(id:124846), 水雷久(id:31288), トホホ川(id:50502), Andrewsbar(id:268701), Alexbot(id:157199), Suisui(id:69), Yoyuuu!(id:18690), みょうじ(id:124419), Tomzo(id:16777), Idioma-bot(id:129667), 松浸史(id:78240), Kawai(id:5634), MIsogi(id:20599), Charenji(id:7908), 鹿両性証明(id:71252), ロナルド(id:9943), 陽一(id:92099), 下総大納言(id:43461), Loveless(id:129239), こぶまき(id:38278), バラの木にバラの花咲く(id:33493), Snd(id:28768), 蒼海牧菜(id:78923), PANYNJ(id:38638), H-shige(id:19751), 水野白楓(id:22811), Tmonzenet(id:92869), Aphaia(id:3132), 総州之毛豆(id:26880), Zzzz(id:16596), モにか(id:197445), まさりん(id:110344), Kaba(id:17904), VolkovBot(id:105371), Emanon00(id:91143), 上田隼人(id:23104), Fromm(id:71291), Louperibot(id:128971), SieBot(id:126695), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_9efdf63c5876d2f12da0fd65dce0134d
+      translationID: tr_b9a00245d9f6163c4f017347e7d19542
+    translation:
+      language: en
+      sentenceID: '9'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Both of his parents died when he was only 13.
+      publishedTextSHA256: 63e07f1c7c473be28ba78fe96ebe71d82e40bcd6b3e3944e795236d5512ac461
+  translations:
+    en: Both of his parents died when he was only 13.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 大乗戒壇の設立は、822年、最澄の死後7日目にしてようやく許可された。
   translations:
     en: The construction of the Mahayana ordination hall was finally approved in 822, on the 7th day after Saicho's death.

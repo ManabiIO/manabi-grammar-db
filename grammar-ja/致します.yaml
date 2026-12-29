@@ -5,6 +5,47 @@ jmdictMappings:
   form: "致す + ます"
 examples: []
 exampleSentences:
+- sentence: この度、双方協議の上、離縁いたします。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01262
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '32'
+      url: https://ja.wikipedia.org/w/index.php?curid=305964
+      publishedText: この度、双方協議の上、離縁いたします。
+      publishedTextSHA256: 69b9d3f9d3828d81e893a04e982ad4c34e6b8c3f0fc5d8910d1b79aa34f614d4
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01262.xml
+      sha256: a8d1e19d100ee9a75ef57cf8143025b280d478ebafee9089656619dd57d1a8a3
+      title: 離縁状
+      pageID: '305964'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KI_1919
+      copyright: copyright (c) 2010 翰林硯士(id:99377), でここ(id:9565), Nerimaman(id:61206), 与左衛門(id:159462), MIsogi(id:20599), 酢溜まり氷(id:65987), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=305964&action=history
+    attribution: 'copyright (c) 2010 翰林硯士(id:99377), でここ(id:9565), Nerimaman(id:61206), 与左衛門(id:159462), MIsogi(id:20599), 酢溜まり氷(id:65987), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f0c3d0359505b0e6bd2a1350029e02a7
+      translationID: tr_1d7777962050e887cedf0ff20d6b0a48
+    translation:
+      language: en
+      sentenceID: '32'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: On this occasion, by mutual agreement, we will divorce.
+      publishedTextSHA256: b6eade34fb7f149f8d4d0d2857af66ead3b19823820b9564c15e04e634acb51a
+  translations:
+    en: On this occasion, by mutual agreement, we will divorce.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: ですので、展示発表会について全面的に見直し、それへの関心が十分にあると思われる場合には、実施にあたって更によい方法を見つけることを提案いたします。
   translations:
     en: My suggestion therefore is to re-examine the idea of poster session altogether and find a better way to implement it if there seems to be enough interest in it.

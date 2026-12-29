@@ -5,6 +5,47 @@ jmdictMappings:
   form: "と + 同様"
 examples: []
 exampleSentences:
+- sentence: ウガヤフキアエズは、他の天皇につながる神と同様に農業の神として信仰される。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00085
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '33'
+      url: https://ja.wikipedia.org/w/index.php?curid=88144
+      publishedText: ウガヤフキアエズは、他の天皇につながる神と同様に農業の神として信仰される。
+      publishedTextSHA256: 3eb07cb43168a48cc17bc5bd1d08ec6473ca97884f6125364d99b06881e54b4f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00085.xml
+      sha256: e46f7405970e103b825d4ee8253c5de12ce90ea7ff7b88c557b5a5d0867404f4
+      title: ウガヤフキアエズ
+      pageID: '88144'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: YT_3996
+      copyright: copyright (c) 2010 Izayohi(id:13095), Miketsukunibito(id:10208), Nnh(id:474), 暗黒な方(id:44101), YurikBot(id:18605), 代言人(id:33675), MlolM(id:24777), Sanjo(id:83413), Huemat(id:19503), NDR(id:5500), Escarbot(id:59151), Bbt888s(id:8239), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=88144&action=history
+    attribution: 'copyright (c) 2010 Izayohi(id:13095), Miketsukunibito(id:10208), Nnh(id:474), 暗黒な方(id:44101), YurikBot(id:18605), 代言人(id:33675), MlolM(id:24777), Sanjo(id:83413), Huemat(id:19503), NDR(id:5500), Escarbot(id:59151), Bbt888s(id:8239), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_82d5748e7ea2695ba4b305fcaec8a1be
+      translationID: tr_681dceff7b79a4d0dd42f7e0effb429b
+    translation:
+      language: en
+      sentenceID: '33'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Like other deities connected to emperors, Ugayafukiaezu is worshipped as a deity of agriculture.
+      publishedTextSHA256: 7bd2255a07bdcaaec4f9d9a9b11124f72a95939aab62ec4941d5afae661f5ee2
+  translations:
+    en: Like other deities connected to emperors, Ugayafukiaezu is worshipped as a deity of agriculture.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: かなり長寸だが現在のベルトと同様の形状。
   translations:
     en: It is very long and is of a shape similar to current belts.

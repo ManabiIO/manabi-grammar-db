@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 2026790
 examples: []
 exampleSentences:
+- sentence: 尾崎はやむなくこれを了承するしかなかった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01315
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '22'
+      url: https://ja.wikipedia.org/w/index.php?curid=344512
+      publishedText: 尾崎はやむなくこれを了承するしかなかった。
+      publishedTextSHA256: 73953954e1d1a2a813a4482119b581c7747a373a8b523410f9bfac648a9145a8
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01315.xml
+      sha256: dfd30678fb60f3cfa8b28447fcef3a1608e385bf860eacd064848949a979d34e
+      title: 護憲運動
+      pageID: '344512'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TU_6749
+      copyright: copyright (c) 2010 けふこえて(id:17107), Straysheep(id:42448), 経済準学士(id:22656), Cprobot(id:97843), Race(id:131322), 水野白楓(id:22811), Hazuki02(id:94858), お掃除大好き(id:99320), Nonki(id:9439), 編集しても良いですか?(id:14251), Toto-tarou(id:16648), 彩華1226(id:64711), Johncapistrano(id:969), Kurz(id:1601), ＮｉＫｅ(id:7512), R28Bot(id:177951), Prism11 VYB05736(id:171949), 青心(id:173433), シェーラ(id:17988), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=344512&action=history
+    attribution: 'copyright (c) 2010 けふこえて(id:17107), Straysheep(id:42448), 経済準学士(id:22656), Cprobot(id:97843), Race(id:131322), 水野白楓(id:22811), Hazuki02(id:94858), お掃除大好き(id:99320), Nonki(id:9439), 編集しても良いですか?(id:14251), Toto-tarou(id:16648), 彩華1226(id:64711), Johncapistrano(id:969), Kurz(id:1601), ＮｉＫｅ(id:7512), R28Bot(id:177951), Prism11 VYB05736(id:171949), 青心(id:173433), シェーラ(id:17988), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c13923a5b362b732b9a67c0743a9920f
+      translationID: tr_1c1479d8c18c08edd3fcd8f52ed5ad9d
+    translation:
+      language: en
+      sentenceID: '22'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: OZAKI had no choice but to accept this.
+      publishedTextSHA256: 03ed11487ed6af836ce7a7a32389facd2d9de7647e10dd59801263f996c52401
+  translations:
+    en: OZAKI had no choice but to accept this.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 二人は、駆け落ちという道しかなかった。
   translations:
     en: The pair have no choice but to elope.

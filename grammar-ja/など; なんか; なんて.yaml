@@ -14,6 +14,47 @@ alternativeForms:
 - なんか
 - なんて
 exampleSentences:
+- sentence: 現在でも鞍馬口、丹波口などの地名が残っている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bld00126
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=614462
+      publishedText: 現在でも鞍馬口、丹波口などの地名が残っている。
+      publishedTextSHA256: 29fa9ac3b3ac73e2996be837c9529cf760e2b857d2012e2c40f70ce61f533953
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BLD/BLD00126.xml
+      sha256: 4931e692c5bad1ec7090d45dd4f0f7517f85625f25b122a172a9dbaef7cdddf2
+      title: 御土居
+      pageID: '614462'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TA_5344
+      copyright: copyright (c) 2010 Miyuki h(id:84952), Matsukaze(id:51778), Nnh(id:474), SINOBU(id:28887), Ko-ken(id:49348), こおりやんま(id:108912), Cadocco(id:137037), こぶまき(id:38278), うら(id:40695), Tinecici(id:192914), Qurren(id:20140), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=614462&action=history
+    attribution: 'copyright (c) 2010 Miyuki h(id:84952), Matsukaze(id:51778), Nnh(id:474), SINOBU(id:28887), Ko-ken(id:49348), こおりやんま(id:108912), Cadocco(id:137037), こぶまき(id:38278), うら(id:40695), Tinecici(id:192914), Qurren(id:20140), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a1fbffa643caf9fb026c6ef4556c325b
+      translationID: tr_e6b82b43f5c64f242157c635b56ce212
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Place names such as Kuramaguchi and Tanbaguchi survive today.
+      publishedTextSHA256: 4b10f15f92cbe9b60216e973d4466ddfe1110abb7feda00ea8527c831e7a5e07
+  translations:
+    en: Place names such as Kuramaguchi and Tanbaguchi survive today.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: わたしの部屋に机やベッドやテレビなどがあります。
   translations:
     en: There are a desk, bed and TV in my room.

@@ -5,6 +5,47 @@ jmdictMappings:
   form: "を + 問う + ず"
 examples: []
 exampleSentences:
+- sentence: それ以来、宗派を問わず灌仏会の代名詞として用いられている。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00542
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '25'
+      url: https://ja.wikipedia.org/w/index.php?curid=10475
+      publishedText: それ以来、宗派を問わず灌仏会の代名詞として用いられている。
+      publishedTextSHA256: d29758db9d6539af786936e35ef45703509a43e36bae9af42e7b01041e363188
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00542.xml
+      sha256: 0731f62a44cddb24e37a5a64043c143a81d78ba784dc4fcf57067729296c8753
+      title: 灌仏会
+      pageID: '10475'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RU_4733
+      copyright: copyright (c) 2010 TRIBESMAN(id:4735), AlleborgoBot(id:119729), Nnh(id:474), Ignis(id:28979), Hvn0413(id:38818), Kstigarbha(id:13376), Sat.K(id:3751), Himazin(id:22034), Wei Yuan(id:13342), Koba-chan(id:860), Kumatora(id:16941), Setu(id:88), Charon(id:9162), Folivora(id:228582), Misakawa(id:208485), Mkill(id:22697), Mishika(id:276), 遠藤(id:30275), Album(id:74976), るがこむ(id:181), Ninanomiya(id:159834), R28Bot(id:177951), けんぞう(id:156764), Chobot(id:20846), 無空(id:17049), Corwin(id:973), Louperibot(id:128971), ウィキ豊(id:82961), Mikomaid(id:56139), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=10475&action=history
+    attribution: 'copyright (c) 2010 TRIBESMAN(id:4735), AlleborgoBot(id:119729), Nnh(id:474), Ignis(id:28979), Hvn0413(id:38818), Kstigarbha(id:13376), Sat.K(id:3751), Himazin(id:22034), Wei Yuan(id:13342), Koba-chan(id:860), Kumatora(id:16941), Setu(id:88), Charon(id:9162), Folivora(id:228582), Misakawa(id:208485), Mkill(id:22697), Mishika(id:276), 遠藤(id:30275), Album(id:74976), るがこむ(id:181), Ninanomiya(id:159834), R28Bot(id:177951), けんぞう(id:156764), Chobot(id:20846), 無空(id:17049), Corwin(id:973), Louperibot(id:128971), ウィキ豊(id:82961), Mikomaid(id:56139), 弥(id:61590), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_f038658020248eff10bb35d3675de031
+      translationID: tr_6bffb42be7f6970608bfbff4ad2fcf31
+    translation:
+      language: en
+      sentenceID: '25'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Since then, it has been used to refer to Kanbutsue regardless of sects.
+      publishedTextSHA256: f8f36401c46016abd214bb0243af2a5c81efe3b4c67b1946b9937570cc9728b0
+  translations:
+    en: Since then, it has been used to refer to Kanbutsue regardless of sects.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 祭りは時期を問わずさまざまなものが行われる。
   translations:
     en: Various festivals are held irrespective of the time.

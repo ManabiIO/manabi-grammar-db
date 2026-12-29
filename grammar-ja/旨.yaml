@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1310450
 examples: []
 exampleSentences:
+- sentence: 永徳筆である旨の狩野探幽（永徳の孫）の書入れがある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm00147
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '35'
+      url: https://ja.wikipedia.org/w/index.php?curid=79785
+      publishedText: 永徳筆である旨の狩野探幽（永徳の孫）の書入れがある。
+      publishedTextSHA256: 6494548de2728fd422e2c5bbab1b4f601d0e146245b34ceea4a3d52b6e5d77e6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: PNM/PNM00147.xml
+      sha256: c7696df6c85322c4e29e76e6c68052baa8ed27c9feb8f3dce6f90ee5d5cb1505
+      title: 狩野永徳
+      pageID: '79785'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 Kanejan(id:78613), ととりん(id:31982), Ceridwen(id:36889), Carbuncle(id:346), Cprobot(id:97843), Urania(id:7213), Eskimbot(id:29676), Kanoe(id:17203), 663highland(id:18755), Yas(id:739), Kouko0515(id:100370), Louperibot(id:128971), Kareha(id:36360), 行動で挽回するしかない(id:31799), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=79785&action=history
+    attribution: 'copyright (c) 2010 Kanejan(id:78613), ととりん(id:31982), Ceridwen(id:36889), Carbuncle(id:346), Cprobot(id:97843), Urania(id:7213), Eskimbot(id:29676), Kanoe(id:17203), 663highland(id:18755), Yas(id:739), Kouko0515(id:100370), Louperibot(id:128971), Kareha(id:36360), 行動で挽回するしかない(id:31799), Chuta(id:10457), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d12b9c2dd5849d3151ef44b995cd5e5e
+      translationID: tr_b88debd42be63b44528a078dd09ced41
+    translation:
+      language: en
+      sentenceID: '35'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: There is a note written by Tanyu KANO (a grandson of Eitoku) explaining that it is a work of Eitoku's.
+      publishedTextSHA256: 8d336991ee4999061c67156fbbd2d9ce41d826c3daed606889cb9e1776f305e7
+  translations:
+    en: There is a note written by Tanyu KANO (a grandson of Eitoku) explaining that it is a work of Eitoku's.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 当時の車両にはその旨を記載したものが存在した。
   translations:
     en: Some of the cars carried notices to that effect.

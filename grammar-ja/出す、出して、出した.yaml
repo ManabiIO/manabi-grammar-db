@@ -7,6 +7,47 @@ alternativeForms:
 - 出して
 - 出した
 exampleSentences:
+- sentence: その後、初めて招いたお客に例のまずいお茶と利休饅頭を出した。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01722
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '130'
+      url: https://ja.wikipedia.org/w/index.php?curid=260532
+      publishedText: その後、初めて招いたお客に例のまずいお茶と利休饅頭を出した。
+      publishedTextSHA256: 29fe77300a1d2c6f3899c1455fb49c5763f2c52c74c8b8c7969bb8d155671f9c
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01722.xml
+      sha256: c6abc599f45b8f99a944a205da9c2e14699c98db5e68142d7e02adcf3fd2eeb1
+      title: 利休饅頭
+      pageID: '260532'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: NT_4975
+      copyright: copyright (c) 2010 Mikeneko(id:18205), Ponta2(id:129030), Kouchiumi(id:19253), Kangoshiyouichi(id:100531), Charenji(id:7908), Lupinoid(id:68), Point136(id:211299), Yanahan(id:2437), Sprinkler(id:14399), Clarin(id:60278), Ckun(id:95246), かおる(id:8643), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=260532&action=history
+    attribution: 'copyright (c) 2010 Mikeneko(id:18205), Ponta2(id:129030), Kouchiumi(id:19253), Kangoshiyouichi(id:100531), Charenji(id:7908), Lupinoid(id:68), Point136(id:211299), Yanahan(id:2437), Sprinkler(id:14399), Clarin(id:60278), Ckun(id:95246), かおる(id:8643), Suisui(id:69), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_2e33c1f29ad894bbcd196f7d581c8233
+      translationID: tr_de2de1216db25252dc8dba412faa5755
+    translation:
+      language: en
+      sentenceID: '130'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He served the bad tea and "Rikyu manju" to the first guest he invited after that.
+      publishedTextSHA256: 24552d685ba902fe97228c93035be657fa37ebc80fbb4d82f41cbae88ef71c98
+  translations:
+    en: He served the bad tea and "Rikyu manju" to the first guest he invited after that.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 船便で手紙を出すと、とても時間がかかります。
   translations:
     en: If you send a letter by sea, it will take time.

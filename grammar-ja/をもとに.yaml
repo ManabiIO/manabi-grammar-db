@@ -5,6 +5,47 @@ jmdictMappings:
   form: "を + 基 + に"
 examples: []
 exampleSentences:
+- sentence: 測量結果を基に、江戸で伊能らが作図作業を行った。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt02015
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=1530344
+      publishedText: 測量結果を基に、江戸で伊能らが作図作業を行った。
+      publishedTextSHA256: 25f0fec524b2c18ed6a395c2a996715a8920e84e8fdc6eb65c5508722b072d82
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT02015.xml
+      sha256: 3b16239749ce741b3ff4b6f3673128607c0e0f42579bc4b79feeb25a13f927bf
+      title: 大日本沿海輿地全図
+      pageID: '1530344'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 CommonsDelinker(id:84593), Straysheep(id:42448), トホホ川(id:50502), Kouko0515(id:100370), Ketttenkraftrad(id:245978), 田牧(id:172560), 曾禰越後守(id:183605), Complex01(id:10454), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1530344&action=history
+    attribution: 'copyright (c) 2010 CommonsDelinker(id:84593), Straysheep(id:42448), トホホ川(id:50502), Kouko0515(id:100370), Ketttenkraftrad(id:245978), 田牧(id:172560), 曾禰越後守(id:183605), Complex01(id:10454), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d168d63041027fc6ec5946e958ef1b29
+      translationID: tr_636a56bf69051095922f8ac6b668d4db
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: '"Dainihon Enkairyochi Zenzu" was drawn by INO in Edo based on survey results.'
+      publishedTextSHA256: daf1055e08647ce08e958b4d443b3b224bc4380db4fe780860f62a8c42983756
+  translations:
+    en: '"Dainihon Enkairyochi Zenzu" was drawn by INO in Edo based on survey results.'
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: これらをもとに長大な作品が創作された。
   translations:
     en: A long work was created using these as a base.

@@ -6,6 +6,47 @@ alternativeForms:
 - をもって
 - を以て
 exampleSentences:
+- sentence: それぞれ色違いの表紙をもって区別されていた。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01912
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '14'
+      url: https://ja.wikipedia.org/w/index.php?curid=1648562
+      publishedText: それぞれ色違いの表紙をもって区別されていた。
+      publishedTextSHA256: 70d3dc783349e779dd7d27ffcdd8a5a1734df4a16690a763e5f71e7eb8027f23
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01912.xml
+      sha256: 905a0b29ba136a13044d8b300c8e3c4722d599668f26bfd5ad2b7be62838f92e
+      title: 御仕置例類集
+      pageID: '1648562'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IM_6694
+      copyright: copyright (c) 2010 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=1648562&action=history
+    attribution: 'copyright (c) 2010 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_79a284c038b99b2564706b5d6ce45415
+      translationID: tr_776146d36a79935dbcd2cbde5ad42dbd
+    translation:
+      language: en
+      sentenceID: '14'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: They were distinguished by the color of the cover.
+      publishedTextSHA256: 2ea0134adcf47a360ffa0282adf4439672e7a2141e7ff068dbadad2f4595ec59
+  translations:
+    en: They were distinguished by the color of the cover.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 代々兵学をもって藩に仕えた。
   translations:
     en: His family served the domain in the field of military science for generations.

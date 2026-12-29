@@ -5,6 +5,47 @@ jmdictMappings:
   form: "を + 中心 + に"
 examples: []
 exampleSentences:
+- sentence: 本項では日本の弁当を中心に記述する。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00322
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '3'
+      url: https://ja.wikipedia.org/w/index.php?curid=24931
+      publishedText: 本項では日本の弁当を中心に記述する。
+      publishedTextSHA256: 89e667dc752bc89fc1a96054449f2c6fcd579953ce7f6de004282bae2e179727
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00322.xml
+      sha256: e1d0f1e985d76e603d75ba34bc5ea046857ee9bdea996032708d27c620e896d9
+      title: 弁当
+      pageID: '24931'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_2392
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Hhaithait(id:37092), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Sina(id:10021), みっとし(id:13754), Kyst(id:219437), Suginamin(id:120015), Jnr bus(id:33651), Yonidebot(id:247998), Shusugai(id:45854), Jinshu(id:88538), Synthebot(id:123032), ＋－(id:17104), Opponent(id:720), 橄欖岩(id:24996), Michey.M(id:906), ラッパ食堂(id:255123), IwaimBot(id:190695), Point136(id:211299), Pipimaru(id:24707), Niboshi(id:46978), GENMEI(id:31879), DumZiBoT(id:230315), Kazov(id:9237), Starbacks(id:1018), いろはにほへと(id:89648), Carbuncle(id:346), マクガイア(id:33346), Utsuda(id:605), Zwobot(id:23873), Simple-phrase(id:294736), Album(id:74976), 東京ウォーカー(id:125399), 公平(id:27915), Fryed-peach(id:63402), Rusk(id:9895), Neko2(id:21083), SilvonenBot(id:190970), SuisuiBot(id:10165), Nekosuki600(id:21263), 集約臨ひのきのぼう(id:52190), やすとし(id:63220), Alexbot(id:157199), Suisui(id:69), 田無稲子(id:63575), Betoseha(id:253713), Roger(id:9883), Tara123(id:130635), Reedo(id:155043), Nevylax(id:38464), An-chan(id:14590), Rei-bot(id:94097), Chobot(id:20846), Loveless(id:129239), スミス16号(id:189050), Valsety(id:89707), KizLo(id:195789), Doppo1127(id:169097), MASA(id:2399), Tanabota(id:41684), Clarin(id:60278), 逆Ｌの男(id:8978), Vina-iwbot(id:56449), Tanuki Z(id:612), YurikBot(id:18605), Fromm(id:71291), N.Koike(id:280541), Enrich(id:148246), Room813(id:58177), LeonardoRob0t(id:25875), 博多商人コイツミ(id:63820), SieBot(id:126695), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24931&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Nnh(id:474), Hhaithait(id:37092), 経済準学士(id:22656), 0null0(id:582), Eskimbot(id:29676), Sina(id:10021), みっとし(id:13754), Kyst(id:219437), Suginamin(id:120015), Jnr bus(id:33651), Yonidebot(id:247998), Shusugai(id:45854), Jinshu(id:88538), Synthebot(id:123032), ＋－(id:17104), Opponent(id:720), 橄欖岩(id:24996), Michey.M(id:906), ラッパ食堂(id:255123), IwaimBot(id:190695), Point136(id:211299), Pipimaru(id:24707), Niboshi(id:46978), GENMEI(id:31879), DumZiBoT(id:230315), Kazov(id:9237), Starbacks(id:1018), いろはにほへと(id:89648), Carbuncle(id:346), マクガイア(id:33346), Utsuda(id:605), Zwobot(id:23873), Simple-phrase(id:294736), Album(id:74976), 東京ウォーカー(id:125399), 公平(id:27915), Fryed-peach(id:63402), Rusk(id:9895), Neko2(id:21083), SilvonenBot(id:190970), SuisuiBot(id:10165), Nekosuki600(id:21263), 集約臨ひのきのぼう(id:52190), やすとし(id:63220), Alexbot(id:157199), Suisui(id:69), 田無稲子(id:63575), Betoseha(id:253713), Roger(id:9883), Tara123(id:130635), Reedo(id:155043), Nevylax(id:38464), An-chan(id:14590), Rei-bot(id:94097), Chobot(id:20846), Loveless(id:129239), スミス16号(id:189050), Valsety(id:89707), KizLo(id:195789), Doppo1127(id:169097), MASA(id:2399), Tanabota(id:41684), Clarin(id:60278), 逆Ｌの男(id:8978), Vina-iwbot(id:56449), Tanuki Z(id:612), YurikBot(id:18605), Fromm(id:71291), N.Koike(id:280541), Enrich(id:148246), Room813(id:58177), LeonardoRob0t(id:25875), 博多商人コイツミ(id:63820), SieBot(id:126695), Kisitani(id:26556), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_95092f69052931808e2b60abf2d1eaff
+      translationID: tr_4d6d437908be0cd14bfec5429c4d77ce
+    translation:
+      language: en
+      sentenceID: '3'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: This section mainly describes Japanese bento.
+      publishedTextSHA256: 683672d589e63cdb7cfabb8adade4eafc4eece8da2a73ccb85b2fc6e13b79abe
+  translations:
+    en: This section mainly describes Japanese bento.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 本項ではこちらを中心に記述する。
   translations:
     en: That is the main subject of this article.

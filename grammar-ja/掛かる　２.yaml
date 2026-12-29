@@ -3,6 +3,47 @@ ruleVersion: 5
 jmdictId: 1207590
 examples: []
 exampleSentences:
+- sentence: ただならぬ気配に小万が逃げようとすると、源五兵衛は斬りかかる。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01908
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '127'
+      url: https://ja.wikipedia.org/w/index.php?curid=829352
+      publishedText: ただならぬ気配に小万が逃げようとすると、源五兵衛は斬りかかる。
+      publishedTextSHA256: faf3cc1e48a316cfb6c1116b58efb0574b34b5670e98364f009d7659392e2b3e
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01908.xml
+      sha256: 8f2b689aec48d30338ab8ca91bc12e75408104331571d9bfd8a3771363d66eb1
+      title: 盟三五大切
+      pageID: '829352'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 白拍子花子(id:244805), BoB774(id:148281), Hermes(id:21387), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=829352&action=history
+    attribution: 'copyright (c) 2010 白拍子花子(id:244805), BoB774(id:148281), Hermes(id:21387), R28Bot(id:177951), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_73d29369471bcda525f3b04b4662116c
+      translationID: tr_c3d42440d20aaba666f60675491837ca
+    translation:
+      language: en
+      sentenceID: '127'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Sensing danger approaching, Koman tries to run away, and Gengobe slashes at her with his sword.
+      publishedTextSHA256: 7ec1eb0acf3ab895343bd034ed6fd5999d9c12e2400a091e5701827da635e12b
+  translations:
+    en: Sensing danger approaching, Koman tries to run away, and Gengobe slashes at her with his sword.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: この男が戦の恐怖に乱心して、突然秀政に背後から切りかかった。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#pnm02688
   provenance:

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1221690
 examples: []
 exampleSentences:
+- sentence: 京に戻ってから薫は大君と弁の言葉が気になって頭から離れない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#ltt00206
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '20'
+      url: https://ja.wikipedia.org/w/index.php?curid=284753
+      publishedText: 京に戻ってから薫は大君と弁の言葉が気になって頭から離れない。
+      publishedTextSHA256: 01bba4866688789c3e6e4c59653e08994ba59be211af5b2234f7121cf334af8f
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: LTT/LTT00206.xml
+      sha256: 7332247a50b11ae3fa10cad4045f83262cd135b059ec146aceb0ccb82709f98d
+      title: 橋姫 (源氏物語)
+      pageID: '284753'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MH_5029
+      copyright: copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=284753&action=history
+    attribution: 'copyright (c) 2010 釣ちごちゅが(id:22605), Masyu(id:31065), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_63349d7c8349a034d9b4978e10bfe238
+      translationID: tr_b0a44b664f2eb176df7537bdeb418901
+    translation:
+      language: en
+      sentenceID: '20'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After returning to Kyoto, Kaoru could not help thinking of Oigimi and the words told by Ben.
+      publishedTextSHA256: a9613d31db08276558e57bbbb5f3a16a90171046aba45e97f0d64528cb6fab0c
+  translations:
+    en: After returning to Kyoto, Kaoru could not help thinking of Oigimi and the words told by Ben.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: あなたがこのあとのスライドで、このことについてもっと定義するのか、それとも、この説明で終わりなのか気になっていたのですが。
   translations:
     en: I was just wondering if you were gonna define this more on the slides to come or if this is as much as you're gonna tell us.

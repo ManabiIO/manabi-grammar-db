@@ -5,6 +5,47 @@ jmdictMappings:
   form: "も + ば"
 examples: []
 exampleSentences:
+- sentence: 主神と同時に祀られるようになった配神もあれば、後で加えられた配神もある。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#snt00248
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '15'
+      url: https://ja.wikipedia.org/w/index.php?curid=608710
+      publishedText: 主神と同時に祀られるようになった配神もあれば、後で加えられた配神もある。
+      publishedTextSHA256: d73a702a9a83c56b23a894b0b49028097b191a325fade818c81e4132cebac2e5
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: SNT/SNT00248.xml
+      sha256: 42cc8e1b07917ea8cac5ed1b27164cfee7ed699f871185f61880bfabfbc2c515
+      title: 祭神
+      pageID: '608710'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: IW_5578
+      copyright: copyright (c) 2010 Nnh(id:474), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=608710&action=history
+    attribution: 'copyright (c) 2010 Nnh(id:474), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_d76b1cb6195854e25607a90b6e595f96
+      translationID: tr_181ff2344745dd143f5bbe9f9e1e93d3
+    translation:
+      language: en
+      sentenceID: '15'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Some Haishin were enshrined concurrently with Shushin, and some were added later.
+      publishedTextSHA256: eeeadd781d73c491900deb67d8448874e16e0a046ffd847ef033b7d7fcff35b7
+  translations:
+    en: Some Haishin were enshrined concurrently with Shushin, and some were added later.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 茶漬けのかけ汁は緑茶のこともあれば出汁のこともある。
   translations:
     en: The rice is served with green tea or soup stock.

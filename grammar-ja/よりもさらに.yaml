@@ -5,6 +5,47 @@ jmdictMappings:
   form: "よりも + さらに"
 examples: []
 exampleSentences:
+- sentence: 味わいは麦焼酎より更に軽く、癖が少ない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt00321
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '100'
+      url: https://ja.wikipedia.org/w/index.php?curid=24699
+      publishedText: 味わいは麦焼酎より更に軽く、癖が少ない。
+      publishedTextSHA256: 76fb9c83e959939b909394f23fc6c5a3599b4093bfc7ea5cade1e5d12f0f72e6
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT00321.xml
+      sha256: 2638e9aaf60923f6b1b57a63bdc6585953cd694edc9b8dd592ef4fe5e1aa151d
+      title: 焼酎
+      pageID: '24699'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KT_5460
+      copyright: copyright (c) 2010 Los688(id:12316), Takafumi0815(id:158795), Green3558(id:59508), KMT(id:1772), おはぐろ蜻蛉(id:8405), ＲＪＡＮＫＡ(id:118019), Ihsanan(id:30330), Shoppe(id:10574), 高橋隆司(id:141561), 秋の虹(id:18259), Toukiti(id:10643), Di5ide(id:114540), らりた(id:1327), Moriizou(id:88069), Michey.M(id:906), 秀の介(id:490), Knua(id:66861), BotMultichill(id:132395), Point136(id:211299), Sprinkler(id:14399), Iwai.masaharu(id:50663), あら金(id:10820), Jpatokal(id:1566), Brave7(id:129379), Starbacks(id:1018), Deepimpact(id:129352), Esperiment(id:223982), Complex01(id:10454), 織部(id:21104), Kahusi(id:1523), 茶務(id:48052), Tietew(id:4054), Baroquer(id:82044), R28Bot(id:177951), Metatron(id:64025), Hyolee2(id:16439), 相央暇人(id:91014), 秋葉原(id:104066), けんち(id:5147), Riden(id:27573), Bunama(id:22778), Bình Giang(id:217715), Extrahitz(id:26245), Roger(id:9883), Rikumio(id:99645), Kumatora(id:16941), Left or Right(id:86257), TXiKiBoT(id:107492), Syrotyna(id:21563), 無言雀師(id:13124), 焼酎ファン(id:54978), Bandalgom(id:31841), CasinoKat(id:43789), Loveless(id:129239), スミス16号(id:189050), 竹麦魚(id:11012), Bankokuya(id:91191), あばさー(id:95106), Lonicera(id:20638), 韓の子(id:35815), Nighthawks(id:36125), OiOiO(id:94238), Sat.K(id:3751), Yanahan(id:2437), 大星(id:29770), LaaknorBot(id:220851), あるふぁるふぁ(id:209526), 紅乙女(id:35717), Kamitani(id:30757), Eroro(id:18146), よしえもん(id:59920), Vill(id:84153), 佐伯(id:1787), Louperibot(id:128971), Miya.m(id:4662), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=24699&action=history
+    attribution: 'copyright (c) 2010 Los688(id:12316), Takafumi0815(id:158795), Green3558(id:59508), KMT(id:1772), おはぐろ蜻蛉(id:8405), ＲＪＡＮＫＡ(id:118019), Ihsanan(id:30330), Shoppe(id:10574), 高橋隆司(id:141561), 秋の虹(id:18259), Toukiti(id:10643), Di5ide(id:114540), らりた(id:1327), Moriizou(id:88069), Michey.M(id:906), 秀の介(id:490), Knua(id:66861), BotMultichill(id:132395), Point136(id:211299), Sprinkler(id:14399), Iwai.masaharu(id:50663), あら金(id:10820), Jpatokal(id:1566), Brave7(id:129379), Starbacks(id:1018), Deepimpact(id:129352), Esperiment(id:223982), Complex01(id:10454), 織部(id:21104), Kahusi(id:1523), 茶務(id:48052), Tietew(id:4054), Baroquer(id:82044), R28Bot(id:177951), Metatron(id:64025), Hyolee2(id:16439), 相央暇人(id:91014), 秋葉原(id:104066), けんち(id:5147), Riden(id:27573), Bunama(id:22778), Bình Giang(id:217715), Extrahitz(id:26245), Roger(id:9883), Rikumio(id:99645), Kumatora(id:16941), Left or Right(id:86257), TXiKiBoT(id:107492), Syrotyna(id:21563), 無言雀師(id:13124), 焼酎ファン(id:54978), Bandalgom(id:31841), CasinoKat(id:43789), Loveless(id:129239), スミス16号(id:189050), 竹麦魚(id:11012), Bankokuya(id:91191), あばさー(id:95106), Lonicera(id:20638), 韓の子(id:35815), Nighthawks(id:36125), OiOiO(id:94238), Sat.K(id:3751), Yanahan(id:2437), 大星(id:29770), LaaknorBot(id:220851), あるふぁるふぁ(id:209526), 紅乙女(id:35717), Kamitani(id:30757), Eroro(id:18146), よしえもん(id:59920), Vill(id:84153), 佐伯(id:1787), Louperibot(id:128971), Miya.m(id:4662), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_931c7cd32e50841c139f3776955780fb
+      translationID: tr_7f74bd3fd70436495be35d678d2c7f7e
+    translation:
+      language: en
+      sentenceID: '100'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It tastes mild and even lighter than barley shochu.
+      publishedTextSHA256: c10c0a94049ad816854821d99fcb50579e16b129c3e2b834811148147d244373
+  translations:
+    en: It tastes mild and even lighter than barley shochu.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 天武天皇は天智天皇よりもさらに中央集権制を進めていったのである。
   sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01005
   provenance:

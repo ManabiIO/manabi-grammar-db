@@ -6,6 +6,47 @@ alternativeForms:
 - をもって
 - を以て
 exampleSentences:
+- sentence: 結果本法は、昭和29年7月1日をもって廃止された。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst01114
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '28'
+      url: https://ja.wikipedia.org/w/index.php?curid=181856
+      publishedText: 結果本法は、昭和29年7月1日をもって廃止された。
+      publishedTextSHA256: 65b598625a7247ccaf24337cfd0972aa491824c3a9162fb79313e74371c83c17
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST01114.xml
+      sha256: 4ce962482128f74548ad18b4374164b2122ca4104e4cf62784fefc46b00700ea
+      title: 廃刀令
+      pageID: '181856'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MK_6672
+      copyright: copyright (c) 2010 AlleborgoBot(id:119729), Lonicera(id:20638), Izayohi(id:13095), Straysheep(id:42448), Masserie(id:167210), Extrahitz(id:26245), Krp(id:15909), MIO(id:31681), 無言雀師(id:13124), Marine-Blue(id:20162), OKBot(id:143139), でここ(id:9565), Chikumaya(id:26499), Shin-改(id:9914), Northface(id:70750), Prism11 VYB05736(id:171949), Chobot(id:20846), Loveless(id:129239), Shimoxx(id:9332), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=181856&action=history
+    attribution: 'copyright (c) 2010 AlleborgoBot(id:119729), Lonicera(id:20638), Izayohi(id:13095), Straysheep(id:42448), Masserie(id:167210), Extrahitz(id:26245), Krp(id:15909), MIO(id:31681), 無言雀師(id:13124), Marine-Blue(id:20162), OKBot(id:143139), でここ(id:9565), Chikumaya(id:26499), Shin-改(id:9914), Northface(id:70750), Prism11 VYB05736(id:171949), Chobot(id:20846), Loveless(id:129239), Shimoxx(id:9332), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_234620ce724158bfa698118af63dcb37
+      translationID: tr_d255f84403174d384a951007e97ba0fc
+    translation:
+      language: en
+      sentenceID: '28'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Accordingly, this act was abolished on July 1, 1954.
+      publishedTextSHA256: 0f0785b867107e67ed406c15fc19c747a7c3a58d4a31e6fba31849087dce1abc
+  translations:
+    en: Accordingly, this act was abolished on July 1, 1954.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: この日をもって正月の行事は終了する。
   translations:
     en: All the New Year's events end on the day.

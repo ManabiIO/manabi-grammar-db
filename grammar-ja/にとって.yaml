@@ -3,6 +3,41 @@ ruleVersion: 5
 jmdictId: 1009600
 examples: []
 exampleSentences:
+- sentence: そしてそれは私たちの顧客にとって一番重要なことです。
+  translations:
+    en: So that's the most important thing for our customers.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '140'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: So that's the most important thing for our customers.
+      publishedTextSHA256: e8006fc578d7dafa4e9651c16e90620bf68f7f0be3e4f06b003c01f45804abec
+    translation:
+      language: ja
+      sentenceID: '140'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: そしてそれは私たちの顧客にとって一番重要なことです。
+      publishedTextSHA256: 21f7e8e8bbe058bf4041970a7c5d2f7da457bf547f97b36c2708a7791e33d92e
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 30
+      split: train
+      meetingID: TS3011c
+      occurrenceID: sent_02f17297833e61b75729d9997703573f
+      translationID: tr_86a761ae5a42a01710c99fdd7b13b27c
+      reviewState: unreviewed
 - sentence: 俳句にとって、季語は大きな役割がある。
   translations:
     en: Kigo plays a major role in haiku.

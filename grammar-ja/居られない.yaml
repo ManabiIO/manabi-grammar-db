@@ -5,6 +5,47 @@ jmdictMappings:
   form: "居る + られる + ない"
 examples: []
 exampleSentences:
+- sentence: しかし、そんなことをいってもいられない。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01797
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '21'
+      url: https://ja.wikipedia.org/w/index.php?curid=468429
+      publishedText: しかし、そんなことをいってもいられない。
+      publishedTextSHA256: 371717eda185ff247710836b0f05673190ad0d7aa253c9c304792b36c7f30d43
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01797.xml
+      sha256: 5b30f2b8ae248a3c49b90a36c15a745251247bc0d8dcecac63befee5d91e7679
+      title: 海人 (能)
+      pageID: '468429'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: TA_6414
+      copyright: copyright (c) 2010 Fryed-peach(id:63402), Sat666(id:127263), Mymelo(id:122034), Dr jimmy(id:111486), Miya(id:1881), R28Bot(id:177951), Charenji(id:7908), ささがに(id:228586), Toki-ho(id:10691), Toto-tarou(id:16648), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=468429&action=history
+    attribution: 'copyright (c) 2010 Fryed-peach(id:63402), Sat666(id:127263), Mymelo(id:122034), Dr jimmy(id:111486), Miya(id:1881), R28Bot(id:177951), Charenji(id:7908), ささがに(id:228586), Toki-ho(id:10691), Toto-tarou(id:16648), 樒(id:35770), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_48ee8de4380954a294df40e2e4be21c5
+      translationID: tr_a297c7aedea92e4d53debbe75b8f2824
+    translation:
+      language: en
+      sentenceID: '21'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: But I cannot keep on saying such things.
+      publishedTextSHA256: 99935ae81ff0045289f1aa692c5e8b93d58b0d646294eeeba0d1d42f17274434
+  translations:
+    en: But I cannot keep on saying such things.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "同時に二か所にはいられない。"
   translations:
     en: "I can't be in two places at the same time."

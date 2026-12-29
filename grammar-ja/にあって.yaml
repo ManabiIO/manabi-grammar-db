@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2136690
 examples: []
 exampleSentences:
+- sentence: 日本の街道を練り歩く使節団の姿は、太平の世にあっては物珍しいイベントであった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#hst00193
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '144'
+      url: https://ja.wikipedia.org/w/index.php?curid=134108
+      publishedText: 日本の街道を練り歩く使節団の姿は、太平の世にあっては物珍しいイベントであった。
+      publishedTextSHA256: 517360c77144c71c44631b39ab30c09f4836fd53b8408cd5c11069f3ea058a01
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: HST/HST00193.xml
+      sha256: 044335430aa9610d11e3f7415553df8ec2d7d00a59a5bb300f39754e67984cf2
+      title: 朝鮮通信使
+      pageID: '134108'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: KO_1183
+      copyright: copyright (c) 2010 Shugakuin(id:118787), 向日葵三十郎(id:45034), Ypacaraí(id:11031), T@ka(id:12814), Yasumi(id:44933), Kajitak(id:97491), おはぐろ蜻蛉(id:8405), AI(id:11197), Hokahoka(id:37244), プリマコフ(id:28436), Redpepper(id:58488), Kunio80(id:203942), でここ(id:9565), ず(id:11775), Commonsenses(id:11185), 卿(id:11777), 日陰猫Joga(id:9749), Point136(id:211299), Days(id:287261), Bow(id:16755), Lanbea(id:14420), 七篠権兵衛(id:129041), HosiryuhosiBot(id:272695), 井上経介(id:32753), Brackcandy(id:161930), Oxhop(id:2551), Mr Tan(id:21416), 日(id:11576), 松茸(id:27535), Tears for Asia(id:61412), Kahusi(id:1523), Nallimbot(id:230812), Cinnamon(id:11208), ショートソング(id:282067), TEy(id:32722), 三圭(id:54383), Yoh-yoh(id:85177), Rusk(id:9895), Isebito(id:150747), Nekomajin(id:163731), Ando Yoshinari(id:19886), R28Bot(id:177951), Talk(id:11686), Alexbot(id:157199), Kwappa(id:85455), Dojo(id:32472), 唐変木(id:17050), Tanohei(id:46730), Straysheep(id:42448), 阿修羅(id:29454), Quality Manager(id:35327), Johncapistrano(id:969), Uraios(id:72687), Real Madrid(id:27490), Hamilton(id:6033), Yohata(id:2913), Loveless(id:129239), Hinonbey(id:56556), 竹麦魚(id:11012), Namisenjin(id:161447), Sielrace(id:124888), Jinzuu(id:60495), Tatsujin28(id:9300), Lonicera(id:20638), シャイロック(id:110191), Chinamie(id:213556), 水野白楓(id:22811), Law soma(id:45202), 黄(id:11702), 孝(id:11151), Yanahan(id:2437), Peachkiller(id:99202), Commonsense(id:11140), Saintjust(id:21864), Miwa.SS(id:81617), Jwales(id:80272), 663highland(id:18755), Nerimaman(id:61206), 田中あらいぐま(id:298402), Eriotipaizer(id:169181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=134108&action=history
+    attribution: 'copyright (c) 2010 Shugakuin(id:118787), 向日葵三十郎(id:45034), Ypacaraí(id:11031), T@ka(id:12814), Yasumi(id:44933), Kajitak(id:97491), おはぐろ蜻蛉(id:8405), AI(id:11197), Hokahoka(id:37244), プリマコフ(id:28436), Redpepper(id:58488), Kunio80(id:203942), でここ(id:9565), ず(id:11775), Commonsenses(id:11185), 卿(id:11777), 日陰猫Joga(id:9749), Point136(id:211299), Days(id:287261), Bow(id:16755), Lanbea(id:14420), 七篠権兵衛(id:129041), HosiryuhosiBot(id:272695), 井上経介(id:32753), Brackcandy(id:161930), Oxhop(id:2551), Mr Tan(id:21416), 日(id:11576), 松茸(id:27535), Tears for Asia(id:61412), Kahusi(id:1523), Nallimbot(id:230812), Cinnamon(id:11208), ショートソング(id:282067), TEy(id:32722), 三圭(id:54383), Yoh-yoh(id:85177), Rusk(id:9895), Isebito(id:150747), Nekomajin(id:163731), Ando Yoshinari(id:19886), R28Bot(id:177951), Talk(id:11686), Alexbot(id:157199), Kwappa(id:85455), Dojo(id:32472), 唐変木(id:17050), Tanohei(id:46730), Straysheep(id:42448), 阿修羅(id:29454), Quality Manager(id:35327), Johncapistrano(id:969), Uraios(id:72687), Real Madrid(id:27490), Hamilton(id:6033), Yohata(id:2913), Loveless(id:129239), Hinonbey(id:56556), 竹麦魚(id:11012), Namisenjin(id:161447), Sielrace(id:124888), Jinzuu(id:60495), Tatsujin28(id:9300), Lonicera(id:20638), シャイロック(id:110191), Chinamie(id:213556), 水野白楓(id:22811), Law soma(id:45202), 黄(id:11702), 孝(id:11151), Yanahan(id:2437), Peachkiller(id:99202), Commonsense(id:11140), Saintjust(id:21864), Miwa.SS(id:81617), Jwales(id:80272), 663highland(id:18755), Nerimaman(id:61206), 田中あらいぐま(id:298402), Eriotipaizer(id:169181), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_5c9453934bf215c05f9db6fdefb9714a
+      translationID: tr_ee33da6c6462bdb43a74d1f84e260c29
+    translation:
+      language: en
+      sentenceID: '144'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The procession of an envoy parading along a road was a curious sight in the peaceful era.
+      publishedTextSHA256: 4c17a083f7266edcf1b642bede0b5ddc5697d25591ce00023206fe44005b0f97
+  translations:
+    en: The procession of an envoy parading along a road was a curious sight in the peaceful era.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 仏門にあっても肉食し酒をこよなく愛した。
   translations:
     en: Although being a priest, Tosai ate meat and had great love for sake.

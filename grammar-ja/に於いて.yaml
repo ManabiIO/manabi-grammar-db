@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 1009550
 examples: []
 exampleSentences:
+- sentence: その後、叡山根本中堂に於いて源光 (僧侶)上人より学ぶ。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00008
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=12102
+      publishedText: その後、叡山根本中堂に於いて源光 (僧侶)上人より学ぶ。
+      publishedTextSHA256: 78566da350f84247f04db508c559be0d2b7e3ce931ed1496624f609f001ae3cc
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00008.xml
+      sha256: 83606bf4987c4f24fff7fd5d7f1cde4b36d76eeb364f3fa9c930f9ca3e35af8d
+      title: 浄土宗
+      pageID: '12102'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: KT_5524
+      copyright: copyright (c) 2010 Resto1578(id:168692), Bakkai(id:7233), Nnh(id:474), 霧木諒二(id:9795), KMT(id:1772), Kstigarbha(id:13376), Ojigiri(id:329), Macss(id:87864), Andee(id:20421), 沢田(id:40580), Rocket trainboy(id:39896), A-giâu(id:9839), Adonis(id:24011), くっちゃめ(id:86793), LOOK(id:29063), Knua(id:66861), Point136(id:211299), 無空(id:17049), Haruno Akiha(id:107628), Mikomaid(id:56139), 翰林硯士(id:99377), Mnd(id:15140), ロリ(id:613), Izayohi(id:13095), Youtetsu(id:7844), Chi-Ham(id:143515), 水野白楓(id:22811), Backflip(id:135197), Pemo(id:166058), Authority(id:10737), 樒(id:35770), 文姫(id:66661), Rusk(id:9895), Etsuk(id:878), 唯(id:15499), Tietew(id:4054), Nakadati(id:26815), 夭ちゃん(id:213867), R28Bot(id:177951), Adacom(id:303), 210.(id:9838), Junger(id:10282), KTX(id:15123), Keecom(id:72475), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=12102&action=history
+    attribution: 'copyright (c) 2010 Resto1578(id:168692), Bakkai(id:7233), Nnh(id:474), 霧木諒二(id:9795), KMT(id:1772), Kstigarbha(id:13376), Ojigiri(id:329), Macss(id:87864), Andee(id:20421), 沢田(id:40580), Rocket trainboy(id:39896), A-giâu(id:9839), Adonis(id:24011), くっちゃめ(id:86793), LOOK(id:29063), Knua(id:66861), Point136(id:211299), 無空(id:17049), Haruno Akiha(id:107628), Mikomaid(id:56139), 翰林硯士(id:99377), Mnd(id:15140), ロリ(id:613), Izayohi(id:13095), Youtetsu(id:7844), Chi-Ham(id:143515), 水野白楓(id:22811), Backflip(id:135197), Pemo(id:166058), Authority(id:10737), 樒(id:35770), 文姫(id:66661), Rusk(id:9895), Etsuk(id:878), 唯(id:15499), Tietew(id:4054), Nakadati(id:26815), 夭ちゃん(id:213867), R28Bot(id:177951), Adacom(id:303), 210.(id:9838), Junger(id:10282), KTX(id:15123), Keecom(id:72475), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_54fdefb147298acefd9d3379ec301ac0
+      translationID: tr_b82990be2e56fa23d36b7cd844b1c2f9
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: After that he learned Buddhism under Genko Shonin at Eizan Komponchudo.
+      publishedTextSHA256: a6c3ee9b698e6668df659c9f482fe6f6bdc79ab7dc548db148d7f4558cf4f975
+  translations:
+    en: After that he learned Buddhism under Genko Shonin at Eizan Komponchudo.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 現代に於いては稚児髷は、思ったほど多くは見られない。
   translations:
     en: Today chigomage is not to be seen very often.

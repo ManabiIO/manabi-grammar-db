@@ -5,6 +5,47 @@ jmdictMappings:
   form: "する + んがため"
 examples: []
 exampleSentences:
+- sentence: もしは往、もしは還、みな衆生を抜いて生死海を度せんがためなり。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00564
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=13871
+      publishedText: もしは往、もしは還、みな衆生を抜いて生死海を度せんがためなり。
+      publishedTextSHA256: e9fd0eed8318790eaee70b1c443bc346a4bb6156f90e86b3ff44444630a72f0a
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00564.xml
+      sha256: 894ffd16caf590d3c9614ab48888291b6269386ca66277b2d2e5a14ecb004525
+      title: 還相回向
+      pageID: '13871'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: MS_6256
+      copyright: copyright (c) 2010 マイコン坊主(id:338), Resto1578(id:168692), 無空(id:17049), けんち(id:5147), Chi-Ham(id:143515), 木もれ陽(id:120323), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=13871&action=history
+    attribution: 'copyright (c) 2010 マイコン坊主(id:338), Resto1578(id:168692), 無空(id:17049), けんち(id:5147), Chi-Ham(id:143515), 木もれ陽(id:120323), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_c259e73eacd76ab23cd18f709b27c0e7
+      translationID: tr_ad51e708a92646aeca42b631d113bbd4
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: Whether one is going forth or returning, it is all entirely for the sake of leading sentient beings across the sea of birth-and-death.
+      publishedTextSHA256: 0fd0eb562dbc8e4666f53054af9591e251ed917c23d62de826d2e56b1da6b684
+  translations:
+    en: Whether one is going forth or returning, it is all entirely for the sake of leading sentient beings across the sea of birth-and-death.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: そこで、真実の浄土は仏の住居する処であり、成仏せんがために精進する菩薩の国土である。
   translations:
     en: Hence, the legitimate Jodo is the place Buddha resides, and the land of Bosatsu (Bodhisattva) who is devoted to becoming a Buddha.

@@ -3,6 +3,47 @@ ruleVersion: 3
 jmdictId: 2008570
 examples: []
 exampleSentences:
+- sentence: また、全身白ずくめの服装のこと。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#clt01042
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '2'
+      url: https://ja.wikipedia.org/w/index.php?curid=93906
+      publishedText: また、全身白ずくめの服装のこと。
+      publishedTextSHA256: ba6fdfaa45f83f3b2afe2305bafafb823f34891a90371e0a042434b31f4afeb0
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: CLT/CLT01042.xml
+      sha256: 96babffdff2d361b6cbfcbd1e14cc5d482571acaab1f46b31877a1eaad934e54
+      title: 白装束
+      pageID: '93906'
+      dump: jawiki-20090527-pages-articles.xml
+      primaryTranslatorID: RS_5606
+      copyright: copyright (c) 2010 Regard(id:12949), Yang g(id:3065), Nnh(id:474), にほんねこれん(id:186430), Coffee coffee(id:144411), 水野白楓(id:22811), 侠恕(id:264578), Mega(id:34550), あま(id:159919), Sh(id:2707), Shinkansen(id:13703), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=93906&action=history
+    attribution: 'copyright (c) 2010 Regard(id:12949), Yang g(id:3065), Nnh(id:474), にほんねこれん(id:186430), Coffee coffee(id:144411), 水野白楓(id:22811), 侠恕(id:264578), Mega(id:34550), あま(id:159919), Sh(id:2707), Shinkansen(id:13703), 小太刀(id:18154), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_a1a25d1a40bac5a6c07f8bb80c46fad8
+      translationID: tr_3e2e429f16d186b224356e1b847a0101
+    translation:
+      language: en
+      sentenceID: '2'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: It also means being dressed in white from head to toe.
+      publishedTextSHA256: 4bb2c3c49da4ca4fa8fe3eeb3972142ea6126de28ef4a70b3033b018a2e492b6
+  translations:
+    en: It also means being dressed in white from head to toe.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: "トムもメアリーも、黒ずくめの服装だった。"
   translations:
     en: "Tom and Mary were both dressed in black."

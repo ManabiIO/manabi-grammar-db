@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 2029080
 examples: []
 exampleSentences:
+- sentence: 2つ続けると、それで1時間になりますね。
+  translations:
+    en: If you do two in a row then that's an hour, isn't it?
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '136'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: If you do two in a row then that's an hour, isn't it?
+      publishedTextSHA256: fbef957aef1374db952db63154463efbd5395e65c41e2ba0b4b8e6ac67cdbcbe
+    translation:
+      language: ja
+      sentenceID: '136'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/dev.json
+      publishedText: 2つ続けると、それで1時間になりますね。
+      publishedTextSHA256: 5bc646c9bb1bbdc40b17b83e7b2bc8bdfbed36debe4932e382c8bcd9502a70b8
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 34
+      split: dev
+      meetingID: EN2003a
+      occurrenceID: sent_71d2ed51d4a38b387fc79dce2ae0d35e
+      translationID: tr_3c1b0b6a2e2a2d5d372a7594beda51b5
+      reviewState: unreviewed
 - sentence: すてきな服ですね。
   translations:
     en: Your clothes are beautiful.

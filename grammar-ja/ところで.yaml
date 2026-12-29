@@ -3,6 +3,41 @@ ruleVersion: 3
 jmdictId: 1343110
 examples: []
 exampleSentences:
+- sentence: ところで私にはいくつかアイデアがあります。
+  translations:
+    en: I got some ideas by the way.
+  translationOrigin: human-original
+  translationEvidence: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/README.md
+  sourceUrl: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+  provenance:
+    provider: AMI Meeting Parallel Corpus
+    original:
+      language: en
+      sentenceID: '852'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: I got some ideas by the way.
+      publishedTextSHA256: d37de8ffc89ca936e76ab3f5a5a9bd4c6b577abb01aee8492fd29f81367bc0c4
+    translation:
+      language: ja
+      sentenceID: '852'
+      url: https://github.com/tsuruoka-lab/AMI-Meeting-Parallel-Corpus/blob/3f72877bf50b8ca83df79eb8d729e2dd5d79bea5/train.json
+      publishedText: ところで私にはいくつかアイデアがあります。
+      publishedTextSHA256: 059500b038d13e2ac6b7dca0eed478600cb8906484062cbb8b09f418214db1b2
+    translationRelation: english-original
+    license:
+      id: CC-BY-4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+    attribution: AMI Meeting Parallel Corpus © 2020 The University of Tokyo. Matīss Rikters, Ryokan Ri, Tong Li and Toshiaki Nakazawa (2020), Document-aligned Japanese-English Conversation Parallel Corpus, WMT 2020. Original English transcripts by the AMI Meeting Corpus contributors (https://groups.inf.ed.ac.uk/ami/corpus/). CC BY 4.0. Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    modifications: Manabi selected paired turns, normalized NFC and trimmed edge whitespace.
+    sentenceDB:
+      snapshotID: e44396f500c867e61aa7a8c6f4d80fa09b67db4d5d3332a2e0d429d3c17e9b8b
+      shard: jsonl/ja/ami-meeting-ja/000000.jsonl
+      line: 12
+      split: train
+      meetingID: IN1007
+      occurrenceID: sent_8ec31d95bb0676e9e6faaf99ca025302
+      translationID: tr_aff91676f48c5783e16a4b1983ad2b06
+      reviewState: unreviewed
 - sentence: ところで、いつ格納されるのか知らないのですが。
   translations:
     en: I don't know when they'll bank these by the way.

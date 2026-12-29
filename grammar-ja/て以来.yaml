@@ -3,6 +3,47 @@ ruleVersion: 4
 jmdictId: 1155210
 examples: []
 exampleSentences:
+- sentence: 後の1678年、霊元天皇の乳母であった円光院文英尼が開山して以来、皇室の祈願所となった。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00436
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '7'
+      url: https://ja.wikipedia.org/w/index.php?curid=954647
+      publishedText: 後の1678年、霊元天皇の乳母であった円光院文英尼が開山して以来、皇室の祈願所となった。
+      publishedTextSHA256: 1523198038cafa91fd4961688276f601408127fb5ed5324c8bd8804a3461a140
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00436.xml
+      sha256: 5ce22acefa33c5d690c7fdb3260059ff50e608acb7a27cec56d191ae3819f324
+      title: 円通寺 (京都市)
+      pageID: '954647'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: JT_5917
+      copyright: copyright (c) 2010 ミッキーマウスのぬいぐるみ(id:80103), Call Tenderas(id:169753), Kansai explorer(id:48975), Miyuki h(id:84952), 金山銀山銅山(id:163855), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=954647&action=history
+    attribution: 'copyright (c) 2010 ミッキーマウスのぬいぐるみ(id:80103), Call Tenderas(id:169753), Kansai explorer(id:48975), Miyuki h(id:84952), 金山銀山銅山(id:163855), D.h(id:79056), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_6fa58e4f6d31bd901bcc5b31945a711f
+      translationID: tr_cc7bac1fb88fa95bb0de19fa687db68a
+    translation:
+      language: en
+      sentenceID: '7'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: The temple has been the Imperial Family's place of prayer since its founding in 1678 by Enkoin Buneini, a wet nurse of Emperor Reigen.
+      publishedTextSHA256: 1e91af9f44f32316e4835443172a2d705e9c0b4624886ba7efb669aab857a664
+  translations:
+    en: The temple has been the Imperial Family's place of prayer since its founding in 1678 by Enkoin Buneini, a wet nurse of Emperor Reigen.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 嵯峨天皇時代に検非違使が創設されて以来、徐々に権限を奪われ有名無実化した。
   translations:
     en: Since the position of kebiishi (officials with judicial and police powers) was established during the era of Emperor Saga, danjodai was gradually shorn of its authority and became titular.

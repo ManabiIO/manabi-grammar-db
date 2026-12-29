@@ -7,6 +7,47 @@ jmdictMappings:
   form: "よう + とする"
 examples: []
 exampleSentences:
+- sentence: 877年（元慶元年）中国（唐）に渡ろうとしたが断念。
+  sourceUrl: https://github.com/ManabiIO/manabi-grammar-db/blob/main/docs/kyoto.md#bds00181
+  provenance:
+    provider: NICT Kyoto
+    original:
+      language: ja
+      sentenceID: '6'
+      url: https://ja.wikipedia.org/w/index.php?curid=387232
+      publishedText: 877年（元慶元年）中国（唐）に渡ろうとしたが断念。
+      publishedTextSHA256: 173b781ca75835da0bb3182aec3302a1d21808f7400c7bb5651c500984e88490
+    translationRelation: direct
+    license:
+      id: CC-BY-SA-3.0
+      url: https://creativecommons.org/licenses/by-sa/3.0/
+    article:
+      member: BDS/BDS00181.xml
+      sha256: 94c892899e9455cedd4d015f17d475b5074f0a3634ba6cddcd62e6d9ada9f41e
+      title: 安然
+      pageID: '387232'
+      dump: jawiki-20080607-pages-articles.xml
+      primaryTranslatorID: TN_4975
+      copyright: copyright (c) 2010 Andee(id:20421), R28Bot(id:177951), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+    historyURL: https://ja.wikipedia.org/w/index.php?curid=387232&action=history
+    attribution: 'copyright (c) 2010 Andee(id:20421), R28Bot(id:177951), Cprobot(id:97843), 独立行政法人情報通信研究機構．このテキストの利用はCreative Commons Attribution-Share-Alike License 3.0 の条件の下に許諾されます．（この著作権者一覧には、Wikipedia IPユーザーを含んでおりません．この点に関するお問い合わせはこちらまで：kyoto-corpus@khn.nict.go.jp）
+
+      The translated sentences used in this service contain English contents which is translated by the National Institute of Information and Communications Technology (NICT) from Japanese sentences on Wikipedia. Our use of this data is licensed by the Creative Comons Attribution-Share-Alike License 3.0. Please refer to http://creativecommons.org/licenses/by-sa/3.0/ or http://alaginrc.nict.go.jp/WikiCorpus/ for details.'
+    modifications: Selected complete publisher pairs. NFC normalization and outer whitespace trimming.
+    sentenceDB:
+      snapshotID: 6e74f45e77d65f4904e77cf1206e74780f3dbdbbe573998ae59ab128eefc9c3b
+      occurrenceID: sent_22e537363025560760fa3d2a5a4daf65
+      translationID: tr_f25f0067a38efad712486e502be81269
+    translation:
+      language: en
+      sentenceID: '6'
+      url: https://alaginrc.nict.go.jp/WikiCorpus/index_E.html
+      publishedText: He tried to travel to China (Tang) in 877 but gave up.
+      publishedTextSHA256: 20aba91383e49eb6e3a040d6d50b2d8efc35e26fb64c57356ba5c7675b735005
+  translations:
+    en: He tried to travel to China (Tang) in 877 but gave up.
+  translationOrigin: human
+  translationEvidence: https://alaginrc.nict.go.jp/WikiCorpus/src/readme.pdf
 - sentence: 図書館で勉強しようとしましたが、休みでした。
   translations:
     en: I was going to study at the library but it was closed.
