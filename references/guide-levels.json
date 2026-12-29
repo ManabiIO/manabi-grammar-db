@@ -3637,6 +3637,17 @@
         }
       ]
     },
+    "grammar.ja.source.takoboto.1673": {
+      "ruleVersion": 6,
+      "reviewedAt": "2026-12-29",
+      "citations": [
+        {
+          "sourceURL": "https://japanesetest4you.com/flashcard/learn-jlpt-n2-grammar-%e3%81%9a%e3%81%ab%e3%81%99%e3%82%80-zu-ni-sumu/#:~:text=%E3%81%97%E3%81%AA%E3%81%8F%E3%81%A6%E3%82%82%E3%81%99%E3%82%80%E6%96%B9%E6%B3%95",
+          "sourceJLPTLevel": 2,
+          "titleSHA256": "d7be864c1750890a83e41b60a6f26dc5d782d0609e089ad1beb650cb0c08e6e1"
+        }
+      ]
+    },
     "grammar.ja.source.takoboto.1674": {
       "ruleVersion": 4,
       "reviewedAt": "2026-12-26",

@@ -290,6 +290,19 @@ class LevelTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)
 
+    def test_n2_lesson_must_still_teach_the_variant_with_mo(self):
+        lesson = "https://japanesetest4you.com/flashcard/test/"
+        citation = dict(sourceURL=lesson + "#:~:text=しなくてもすむ", titleSHA256=sha256(b"N2").hexdigest(),
+                        sourceJLPTLevel=2)
+        head = f'<head><title>N2</title><link rel="canonical" href="{lesson}"></head>'
+        body = "<p>learn japanese N2 grammar</p><p>しなくてもすむ</p><p>なくてもすむ</p><p>なくてもすむ</p>"
+        jlpt_levels.verify_title((head + body).encode(), citation)
+        with self.assertRaises(ValueError):
+            jlpt_levels.verify_title((head.replace("https://", "https://other.") + body).encode(), citation)
+        for old, new in [("N2", "N3"), ("しなくても", "なくても"), ("<p>なくても", "<p>なくて")]:
+            with self.subTest(change=old), self.assertRaises(ValueError):
+                jlpt_levels.verify_title((head + body.replace(old, new, 1)).encode(), citation)
+
     def test_publisher_fields_must_match_without_borrowing_a_course_level(self):
         examples = [
             ("https://meshclass.com/ja/vocabulary/detail/1", "語彙", "<h3>タグ</h3><div>JLPT N3</div>", {}),

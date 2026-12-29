@@ -16,7 +16,7 @@ from pinned_takoboto import takoboto_source
 
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
-GUIDES_SHA256 = "2c183d210c7597fae70d02a9521d8bd4d112974ada3abdcdbc86eb6cd330d9d2"
+GUIDES_SHA256 = "60bae93c3fcec7e6d231e69ba0ed2b16f197a725433836a0e449adc2d2548fbb"
 WORKBOOKS_SHA256 = "3d048dacac866cded4bf82e8535032dc2d7c45e1fb5447e4d8bb44fdd595f9e9"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
@@ -26,6 +26,7 @@ PUBLISHERS = {
     "www.youtube.com": "絵里子塾 (Eriko Juku)",
     "bunpro.jp": "Bunpro",
     "jisho.org": "Jisho",
+    "japanesetest4you.com": "Japanesetest4you",
     "jlptsensei.com": "JLPT Sensei",
     "mainichi-nonbiri.com": "毎日のんびり日本語教師",
     "nihongokyoshi-net.com": "日本語NET",
@@ -375,6 +376,13 @@ def verify_title(raw, citation):
                     or "どちら____" not in query["content"] or not isinstance(query.get("alternate_grammar"), list)
                     or "かといえば" not in query["alternate_grammar"]):
                 raise ValueError("Changed Bunpro どちらかといえば example")
+    elif parsed.hostname == "japanesetest4you.com":
+        # The lesson heading lists related forms. The examples establish the variant with も.
+        if (page.canonicals != [urldefrag(source_url).url] or not parsed.fragment
+                or "なくてもすむ" not in unquote(parsed.fragment)
+                or sum("なくてもすむ" in block for block in page.blocks) != 3
+                or f"learn japanese n{citation['sourceJLPTLevel']} grammar" not in page.text):
+            raise ValueError("Changed Japanesetest4you level or なくてもすむ examples")
     elif parsed.hostname == "nihongokyoshi-net.com":
         # One document may have a separate level field for every usage.
         body = unicodedata.normalize("NFKC", page.text)

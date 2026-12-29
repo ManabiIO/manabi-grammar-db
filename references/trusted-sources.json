@@ -152,6 +152,15 @@
       "humanMade": true,
       "rationale": "Peer-reviewed human linguistics and Japanese usage Q&A with named authors and revision IDs."
     },
+    "japanesetest4you.com": {
+      "name": "Japanesetest4you",
+      "tier": "human_authored_guide",
+      "humanMade": true,
+      "allowedURLs": [
+        "https://japanesetest4you.com/flashcard/learn-jlpt-n2-grammar-%e3%81%9a%e3%81%ab%e3%81%99%e3%82%80-zu-ni-sumu/#:~:text=%E3%81%97%E3%81%AA%E3%81%8F%E3%81%A6%E3%82%82%E3%81%99%E3%82%80%E6%96%B9%E6%B3%95"
+      ],
+      "rationale": "The N2 lesson published on 5 August 2015 includes three examples of なくてもすむ. Only this lesson and its reviewed text target are approved."
+    },
     "jisho.org": {
       "name": "Jisho",
       "tier": "reference_lexicon",
