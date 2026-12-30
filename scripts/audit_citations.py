@@ -389,6 +389,12 @@ def _audit_external_links(
         if (reg_sources - {"takoboto"}) or (point_guide_tiers & HIGH_AUTHORITY_TIERS):
             high_authority_points += 1
 
+    supplement = root / "references/supplement.json"
+    if supplement.exists():
+        for selection in json.loads(supplement.read_bytes()):
+            for guide in selection["guides"]:
+                if key := heading_key(guide["url"]):
+                    used_headings.add(key)
     heading_file = root / "references/guide-headings.json"
     headings = json.loads(heading_file.read_bytes()) if heading_file.exists() else {}
     if not isinstance(headings, dict):

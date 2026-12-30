@@ -11,7 +11,7 @@ import re
 import subprocess
 import tempfile
 import time
-from urllib.parse import unquote, urldefrag, urlsplit
+from urllib.parse import quote, unquote, urldefrag, urlsplit
 
 from content import ROOT, load_registry, public_catalog
 
@@ -299,6 +299,23 @@ def targets(rows, *, all_guides=False):
     return pages
 
 
+def supplement_targets(rows):
+    """Use the selected sense IDs to verify direct dictionary links."""
+    pages = defaultdict(lambda: defaultdict(set))
+    word_ids = {}
+    for row in rows:
+        rule = f"supplement:{row['id']}"
+        entries = {int(match[1]) for ref in row["references"]
+                   if (match := re.fullmatch(r"jmdict:([1-9][0-9]*)[.][1-9][0-9]*", ref))}
+        if len(entries) == 1:
+            word_ids[rule] = entries.pop()
+        for guide in row["guides"]:
+            url, fragment = urldefrag(guide["url"])
+            # Preserve escapes in publisher URLs and encode literal Japanese paths.
+            pages[quote(url, safe=":/?[]@!$&'()*+,;=%")][fragment].add(rule)
+    return pages, word_ids
+
+
 def snapshot(url, caches, fetch):
     key = sha256(url.encode()).hexdigest()
     for cache in caches:
@@ -462,13 +479,18 @@ def main():
                        help="check direct Stack Exchange answers and imported answer credits")
     modes.add_argument("--all-guides", action="store_true",
                         help="also check whole pages and direct Japanese Stack Exchange answer IDs")
+    modes.add_argument("--supplement", action="store_true",
+                       help="check all supplemental lessons, including direct JMdict identities")
     args = parser.parse_args()
     if not (args.cache or args.fetch_missing):
         parser.error("provide a snapshot directory or --fetch-missing")
-    rows, _ = public_catalog()
-    word_ids = {row["ruleID"]: row.get("jmdictId") for *_, row in rows}
-    whole_pages = args.all_guides or args.word_guides or args.answer_guides
-    pages = targets(rows, all_guides=whole_pages)
+    whole_pages = args.all_guides or args.word_guides or args.answer_guides or args.supplement
+    if args.supplement:
+        pages, word_ids = supplement_targets(json.loads((ROOT / "references/supplement.json").read_bytes()))
+    else:
+        rows, _ = public_catalog()
+        word_ids = {row["ruleID"]: row.get("jmdictId") for *_, row in rows}
+        pages = targets(rows, all_guides=whole_pages)
     if args.word_guides:
         pages = {url: refs for url, refs in pages.items() if is_word_guide(url)}
     if args.answer_guides:
