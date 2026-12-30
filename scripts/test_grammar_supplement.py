@@ -7,8 +7,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_grammar_supplement import project, project_answers, project_jmdict, project_wiktionary, validate
+from build_grammar_supplement import project, project_answers, project_jmdict, project_wiktionary, talpco_example, validate
 from content import ROOT, load_registry
+from talpco_examples import cited_pair
 
 
 class SupplementTests(unittest.TestCase):
@@ -24,6 +25,32 @@ class SupplementTests(unittest.TestCase):
         self.assertEqual(len(refs), 24)
         with self.assertRaisesRegex(ValueError, "Stale"):
             project_wiktionary(wiki, [], None, True)
+
+    def test_selected_notes_stay_with_their_sense(self):
+        row = next(r for r in self.rows if r["id"] == 1043)
+        source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
+        entries = [dict(referenceID=key, title="T", usage=str(n), usageNotes="X" if n == 1 else "",
+                        member="M.xml", sense=n) for n, key in enumerate(row["references"], 1)]
+        result, = project(dict(source=source, entries=entries), [row])
+        self.assertEqual(result["summary"], "1\nX\n\n2")
+        entries[0]["usageNotes"] = ""
+        with self.assertRaisesRegex(ValueError, "Missing selected"):
+            project(dict(source=source, entries=entries), [row])
+
+    def test_talpco_pairs_keep_both_citations_and_exact_utf8_range(self):
+        row = next(r for r in self.rows if r["id"] == 1044)
+        choice, = row["talpco"]
+        pairs = {"2120": cited_pair("2120", 1, "X ていきます", "Y")}
+        hit = talpco_example(choice, pairs)
+        self.assertEqual((hit["english"], hit["translationOrigin"], hit["spans"]), ("Y", "human", [[1, 16]]))
+        self.assertIn("/jpn/data_jpn.txt#L1", hit["attribution"]["sourceURL"])
+        self.assertIn("/eng/data_eng.txt#L1", hit["attribution"]["translationURL"])
+        for text in ("X", "ていきますていきます"):
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                talpco_example(choice, {"2120": cited_pair("2120", 1, text, "Y")})
+        for invalid in ([choice, choice], [dict(choice, english="Y")], [dict(choice, marker="")]):
+            with self.assertRaisesRegex(ValueError, "TALPCo"):
+                validate([dict(row, talpco=invalid)])
 
     def test_duplicate_id_or_reused_sense_rejected(self):
         for field in ("id", "references"):
@@ -64,7 +91,8 @@ class SupplementTests(unittest.TestCase):
             project(dict(source=source, entries=entries), [row])
 
     def test_variant_note_preserves_both_source_citations(self):
-        row = next(r for r in self.rows if r["id"] == 1041)
+        row = dict(next(r for r in self.rows if r["id"] == 1041))
+        row.pop("includeUsageNotes")
         source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
         entries = [dict(referenceID=key, title="T", usage=text, member=f"{n}.xml", sense=2)
                    for n, (key, text) in enumerate(zip(row["references"], ["A", "A\nB"]))]

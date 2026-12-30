@@ -498,7 +498,14 @@
         "url": "https://mainichi-nonbiri.com/grammar/n4-tekuru/#:~:text=%E5%8B%95%E4%BD%9C%E3%81%AE%E7%B6%99%E7%B6%9A%EF%BC%88%E9%81%8E%E5%8E%BB%E3%81%8B%E3%82%89%E7%8F%BE%E5%9C%A8%E3%81%BE%E3%81%A7%EF%BC%89&text=%E5%87%BA%E7%8F%BE%EF%BC%88%E2%80%A6%E5%87%BA%E6%9D%A5%EF%BC%89"
       }
     ],
-    "relatedRule": "grammar.ja.source.takoboto.1127"
+    "relatedRule": "grammar.ja.source.takoboto.1127",
+    "includeUsageNotes": true,
+    "talpco": [
+      {
+        "sentenceID": "3047",
+        "marker": "てきました"
+      }
+    ]
   },
   {
     "id": 1040,
@@ -516,7 +523,18 @@
         "url": "https://mainichi-nonbiri.com/grammar/n4-teiku/#:~:text=%E7%A7%BB%E5%8B%95%E6%99%82%E3%81%AE%E7%8A%B6%E6%85%8B%EF%BC%88%E2%80%A6%E7%9D%80%E5%8E%BB%EF%BC%8F%E2%80%A6%E5%8E%BB%EF%BC%89"
       }
     ],
-    "relatedRule": "grammar.ja.teiku.aspect"
+    "relatedRule": "grammar.ja.teiku.aspect",
+    "includeUsageNotes": true,
+    "talpco": [
+      {
+        "sentenceID": "1645",
+        "marker": "でいきます"
+      },
+      {
+        "sentenceID": "2115",
+        "marker": "ていきます"
+      }
+    ]
   },
   {
     "id": 1041,
@@ -534,7 +552,8 @@
         "url": "https://maggiesensei.com/2012/05/07/direct-indirect-speech-%EF%BC%86%E3%81%A3%E3%81%A6tte/#:~:text=%E3%81%A8%E3%81%84%E3%81%86%E3%81%93%E3%81%A8%20%28%20%3D%20toiukoto%29%20is"
       }
     ],
-    "relatedRule": "grammar.ja.toiu.naming"
+    "relatedRule": "grammar.ja.toiu.naming",
+    "includeUsageNotes": true
   },
   {
     "id": 1042,
@@ -576,7 +595,14 @@
         "url": "https://mainichi-nonbiri.com/grammar/n4-tekuru/#:~:text=%E5%B0%91%E3%81%97%E3%81%9A%E3%81%A4%E8%BF%91%E3%81%A5%E3%81%8F%EF%BC%88%E2%80%A6%E6%9D%A5%EF%BC%89&text=%E7%A7%BB%E5%8B%95%E6%99%82%E3%81%AE%E7%8A%B6%E6%85%8B%EF%BC%88%E2%80%A6%E7%9D%80%E6%9D%A5%EF%BC%89"
       }
     ],
-    "relatedRule": "grammar.ja.source.takoboto.1127"
+    "relatedRule": "grammar.ja.source.takoboto.1127",
+    "includeUsageNotes": true,
+    "talpco": [
+      {
+        "sentenceID": "3713",
+        "marker": "て来ます"
+      }
+    ]
   },
   {
     "id": 1044,
@@ -589,7 +615,14 @@
         "url": "https://mainichi-nonbiri.com/grammar/n4-teiku/#:~:text=%E9%A0%86%E6%AC%A1%E7%9A%84%E5%8B%95%E4%BD%9C%EF%BC%88%E2%80%A6%E4%BA%86%E5%86%8D%E5%8E%BB%EF%BC%89"
       }
     ],
-    "relatedRule": "grammar.ja.teiku.aspect"
+    "relatedRule": "grammar.ja.teiku.aspect",
+    "includeUsageNotes": true,
+    "talpco": [
+      {
+        "sentenceID": "2120",
+        "marker": "ていきます"
+      }
+    ]
   },
   {
     "id": 1101,

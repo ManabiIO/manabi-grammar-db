@@ -12,6 +12,7 @@ from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from build_wiktionary_catalog import catalog_entry, read_revision
 from content import ROOT, load_registry
+from talpco_examples import read_pairs
 
 
 def validate(rows):
@@ -22,8 +23,24 @@ def validate(rows):
         if (type(key) is not int or key < 1000 or key in ids or not refs or used.intersection(refs)
                 or len(set(refs)) != len(refs)):
             raise ValueError(f"Invalid or duplicate reference selection: {key}")
-        if row.keys() - {"id", "headword", "guides", "references", "relatedRule", "searchForms", "useMemberTitle", "slice"}:
+        if row.keys() - {"id", "headword", "guides", "references", "relatedRule", "searchForms", "useMemberTitle",
+                         "slice", "includeUsageNotes", "talpco"}:
             raise ValueError(f"Unexpected selection fields: {key}")
+        if "includeUsageNotes" in row and (row["includeUsageNotes"] is not True
+                                            or not all(ref.startswith("ninjal:") for ref in refs)):
+            raise ValueError(f"Invalid NINJAL note selection: {key}")
+        if "talpco" in row:
+            choices = row["talpco"]
+            if not isinstance(choices, list) or not choices:
+                raise ValueError(f"Empty TALPCo selection: {key}")
+            selected = set()
+            for choice in choices:
+                if (not isinstance(choice, dict) or choice.keys() != {"sentenceID", "marker"}
+                        or not isinstance(choice["sentenceID"], str) or not choice["sentenceID"].isdecimal()
+                        or choice["sentenceID"] in selected or not isinstance(choice["marker"], str)
+                        or not choice["marker"].strip()):
+                    raise ValueError(f"Invalid TALPCo selection: {key}")
+                selected.add(choice["sentenceID"])
         ids.add(key)
         used.update(refs)
         if not row["guides"]:
@@ -77,6 +94,18 @@ def project(catalog, rows):
                 usages.append(usage)
         if len(usages) != len(selected):
             change += " Omitted a repeated usage paragraph shared by the variants."
+        if row.get("includeUsageNotes"):
+            # Keep each note next to its sense. Two written variants may
+            # share one note as well as the opening usage paragraph.
+            notes = [entry["usageNotes"] for entry in selected]
+            if not any(note.strip() for note in notes):
+                raise ValueError(f"Missing selected usage notes: {row['id']}")
+            if len(usages) != len(notes):
+                if len(usages) != 1 or len(set(notes)) != 1:
+                    raise ValueError("Cannot merge differing notes for variants")
+                notes = notes[:1]
+            usages = [usage + ("\n" + note if note else "") for usage, note in zip(usages, notes, strict=True)]
+            change += " Included the published usage notes."
         credit = dict(source="NINJAL", license="CC BY 4.0", licenseURL=source["licenseURL"],
                       sourceURL=source["sourceURL"], attributionURL=source["attributionURL"],
                       modifications=change, notice="\n".join([source["attribution"], *citations]))
@@ -191,7 +220,25 @@ def project_answers(registry, rows, cache, offline):
     return results
 
 
-def build(archive, cache, offline, jmdict, answer_cache):
+def talpco_example(choice, pairs):
+    key, marker = choice["sentenceID"], choice["marker"]
+    pair = pairs.get(key)
+    if not pair:
+        raise ValueError(f"Unknown TALPCo sentence: {key}")
+    ja = pair["sentence"]
+    if marker not in ja or ja.find(marker) != ja.rfind(marker):
+        raise ValueError(f"Missing or ambiguous TALPCo marker for {key}")
+    start = len(ja.partition(marker)[0].encode("utf-8"))
+    p = pair["provenance"]
+    credit = dict(source=p["provider"], license="CC BY 4.0", licenseURL=p["license"]["url"],
+                  sourceURL=p["original"]["url"], translationURL=p["translation"]["url"],
+                  evidenceURL=pair["translationEvidence"], notice=p["attribution"],
+                  modifications=p["modifications"] + " Manabi added grammar highlighting.")
+    return dict(japanese=ja, english=pair["translations"]["en"], translationOrigin=pair["translationOrigin"],
+                spans=[[start, start + len(marker.encode("utf-8"))]], attribution=credit)
+
+
+def build(archive, cache, offline, jmdict, answer_cache, talpco_snapshot=None):
     rows = json.loads((ROOT / "references/supplement.json").read_text(encoding="utf-8"))
     validate(rows)
     registry = load_registry(ROOT / "references/supplement-wiktionary.json")
@@ -204,6 +251,12 @@ def build(archive, cache, offline, jmdict, answer_cache):
     records.extend(project_wiktionary(registry, wiki, cache.resolve(), offline))
     records.extend(project_jmdict(jmdict, jm))
     records.extend(project_answers(answer_registry, answers, answer_cache.resolve(), offline))
+    if talpco_snapshot is not None:
+        pairs = read_pairs(talpco_snapshot)
+        choices = {row["id"]: row["talpco"] for row in rows if "talpco" in row}
+        for record in records:
+            if record["grammarID"] in choices:
+                record["referenceExamples"] = [talpco_example(c, pairs) for c in choices[record["grammarID"]]]
     return sorted(records, key=lambda record: record["grammarID"])
 
 
@@ -214,9 +267,11 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--answer-cache", type=Path, required=True)
     parser.add_argument("--jmdict", type=Path, required=True)
+    parser.add_argument("--talpco-snapshot", type=Path, help="Include reviewed pairs from pinned Sentence DB TALPCo")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    write_catalog(args.output, build(args.archive, args.cache, args.offline, args.jmdict, args.answer_cache))
+    write_catalog(args.output, build(args.archive, args.cache, args.offline, args.jmdict, args.answer_cache,
+                                     args.talpco_snapshot))
 
 
 if __name__ == "__main__":
