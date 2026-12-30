@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "jlse",
+      "name": "Japanese Language Stack Exchange",
+      "licenseID": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Japanese Language Stack Exchange contributors. Credit the named author with their profile, answer and revision links.",
+      "modifications": "Selected a reviewed excerpt from a pinned answer revision. Rendered paragraphs, headings, lists, a bilingual pattern, author illustrations, emphasis and code as plain text, decoded HTML entities in text and credits, and retained internal links and the cited Jisho destination. Omitted unselected content."
+    }
+  ],
+  "references": [
+    {
+      "id": "jlse:93970.1",
+      "sourceID": "jlse",
+      "answerID": 93970,
+      "revisionGUID": "0F7FDB56-B904-44DA-82D1-25BFD983B578",
+      "revisionNumber": 1,
+      "authorID": 5010,
+      "author": "naruto",
+      "bodySHA256": "c526e55cd7ee6c1eec0cd79767cd896ca6efff2e765f4f8f46c549cf5613b7d5",
+      "selector": "firstParagraph",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "reviewedAt": "2026-12-30"
+    },
+    {
+      "id": "jlse:98663.1",
+      "sourceID": "jlse",
+      "answerID": 98663,
+      "revisionGUID": "9CCBA37B-9EF2-4CE0-9F59-2012B28DFEF0",
+      "revisionNumber": 1,
+      "authorID": 45489,
+      "author": "sundowner",
+      "bodySHA256": "0d250750af57431e67342eba373d14048444d1cf071e53071ada21861d96749b",
+      "selector": {
+        "skip": [
+          "p"
+        ],
+        "take": [
+          "p"
+        ]
+      },
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "reviewedAt": "2026-12-30"
+    }
+  ],
+  "bindings": []
+}

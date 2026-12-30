@@ -49,3 +49,7 @@ run = "python scripts/verify_sentence_db.py"
 [tasks.audit-citations]
 description = "Audit claim citations, trusted human-made source hosts, PDF pins, and claim ledgers"
 run = "python scripts/audit_citations.py"
+
+[tasks.build-supplement]
+description = "Build credited supplemental references from pinned source files"
+run = "python scripts/build_grammar_supplement.py"

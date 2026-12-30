@@ -71,6 +71,30 @@ const sources = lookupLessonSources(bundle, row, registrySHA256);
 
 The lookup checks the supplied registry digest, rule version, citation order, source language and attribution. It expects an integrity-checked export. Render the text as plain text and follow the source-specific instructions below.
 
+### Supplemental Japanese references
+
+Build a separate Reader index with the reviewed selections in [supplement.json](references/supplement.json).
+The IDs stay independent of the compiled lesson inventory. A `relatedRule` connects a reference
+to an existing lesson without issuing a second rule or a dictionary learning link.
+
+```sh
+mise run build-supplement -- /path/to/nihongo_bunkei_database20260126.zip \
+  --jmdict /path/to/JMdict_e-2026-12-25.gz --cache .cache/wiktionary --answer-cache .cache/jlse \
+  --output /path/to/ReaderGrammarSupplement.json
+```
+
+Use a fresh output path. The first run can fetch the selected Wiktionary and Japanese Language Stack Exchange revisions.
+Add `--offline` to require cached revisions. The builder checks the NINJAL archive,
+[Wiktionary revision hashes and section selectors](references/supplement-wiktionary.json),
+and the exact JMdict English XML gzip (SHA-256 `65f686bf82c1345c2f39a13100a861e44f4a843648437e6035bc2b6b73134ce4`).
+JMdict sense numbers start at one. A later dump can have different sense order.
+
+Keep each excerpt with its `summaryAttribution`, source identifiers and guides.
+[NINJAL](https://doi.org/10.15084/0002000610) usage text remains CC BY 4.0.
+[Credited Stack Exchange passages](references/supplement-jlse.json), Wiktionary contributors’ definitions and [JMdict, Electronic Dictionary Research and Development Group](https://www.edrdg.org/edrdg/licence.html)
+glosses remain CC BY-SA 4.0. External guides are links only. These records supply no examples,
+levels, translations or equivalences. They do not replace the compiled lesson build or its QA gates.
+
 ### Lessons sharing a passage
 
 Use `grammar_shared_references` to find pairs of lessons bound to the same exact reference ID in the same target language and reader locale. The view includes both directions and excludes self-matches. For instance, [this discussion of に対して and に関して](https://japanese.stackexchange.com/a/59847) appears under both lessons. A shared citation records Manabi’s selection for each lesson. Only the relationship graph records which comparisons the publishers explicitly declared.

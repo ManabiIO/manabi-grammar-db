@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "wiktionary",
+      "name": "English Wiktionary",
+      "licenseID": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "English Wiktionary contributors. Contributor histories are linked for each excerpt.",
+      "modifications": "Selected Japanese definitions, usage notes and contributor examples from pinned revisions. Rendered wiki markup as plain text, including readings and inline glosses. Normalized capitalization and terminal punctuation in definitions. Kept the published English in selected examples. Omitted reading fields, Japanese segmentation marks, quotations, media and unselected passages."
+    },
+    {
+      "id": "jawiktionary",
+      "name": "Japanese Wiktionary",
+      "licenseID": "CC-BY-SA-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Japanese Wiktionary contributors. Contributor histories are linked for each excerpt.",
+      "modifications": "Selected complete Japanese definitions from pinned revisions. Section headings normalized, wiki links and emphasis rendered as plain text, and phonetic readings retained in parentheses. Examples, quotations, media and other senses are excluded."
+    }
+  ],
+  "references": [
+    {
+      "id": "wiktionary:ja-toitta-exemplification",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "といった",
+      "pageID": 8754889,
+      "title": "〜といった",
+      "aliases": [
+        "といった"
+      ],
+      "revision": 77800716,
+      "wikitextSHA256": "739e124f7d27431f2e0a5ac738a108f4cad9524face7cb6c100887099d00222a",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-gakaru-resemblance",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "がかる",
+      "pageID": 513625,
+      "title": "〜がかった",
+      "aliases": [
+        "がかった",
+        "がかる"
+      ],
+      "revision": 2067983,
+      "wikitextSHA256": "31284021984c1b4a87b8aa8f5b6b2927be7f1e97b71468feae45d27763969f56",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "接尾辞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-gakaru-color",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "がかる",
+      "pageID": 513625,
+      "title": "〜がかった",
+      "aliases": [
+        "がかった",
+        "がかる"
+      ],
+      "revision": 2067983,
+      "wikitextSHA256": "31284021984c1b4a87b8aa8f5b6b2927be7f1e97b71468feae45d27763969f56",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "接尾辞"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-mottomo-concessive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "尤も",
+      "pageID": 2841496,
+      "title": "もっとも",
+      "aliases": [
+        "もっとも",
+        "尤も"
+      ],
+      "revision": 95806041,
+      "wikitextSHA256": "d62427b0d3d57ee4f10aaf9f2d6a0efd580953af48e251de126e019908987c25",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-omakeni-additive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "おまけに",
+      "pageID": 10743369,
+      "title": "おまけに",
+      "aliases": [
+        "おまけに"
+      ],
+      "revision": 83854342,
+      "wikitextSHA256": "038f61daf2177a5651eec1bfbc745def162d9cfc11037fbf8960680fdecae235",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Adverb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-haru-honorific",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "はる",
+      "pageID": 9321,
+      "title": "〜はる",
+      "aliases": [
+        "はる",
+        "はった"
+      ],
+      "revision": 1429665,
+      "wikitextSHA256": "df58d634b543e3ad23124ad658fb47ffe48ccae6e2db761b9ecce9ff7b524417",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助動詞:はる"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-hen-negative",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "へん",
+      "pageID": 8636,
+      "title": "〜へん",
+      "aliases": [
+        "へん"
+      ],
+      "revision": 88547050,
+      "wikitextSHA256": "b17ac77abb0f7fcce0bba3b264eae7837c4a202e84699ab2e7affbbffe56e331",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-kate-even",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "かて",
+      "pageID": 71061,
+      "title": "〜かて",
+      "aliases": [
+        "かて"
+      ],
+      "revision": 1473579,
+      "wikitextSHA256": "6ca4e09bd19e1a33fb4a488caa29b78381dee0dd870ea480c15b57f62845dfd6",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-sakai-causal",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "さかい",
+      "pageID": 42016,
+      "title": "〜さかい",
+      "aliases": [
+        "さかい"
+      ],
+      "revision": 1611498,
+      "wikitextSHA256": "4c3e23679ca304f926d8d5d40e0fb4646bec2ecdd44edebae11528e2a8ac0e64",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-nen-final-emphasis",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "ねん",
+      "pageID": 220901,
+      "title": "〜ねん",
+      "aliases": [
+        "ねん"
+      ],
+      "revision": 89841324,
+      "wikitextSHA256": "910b9f9804e515df67c7396a04262f5d21f42e0080683562a91f7c6019463810",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Particle"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-dosu-polite-copula",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "どす",
+      "pageID": 74055,
+      "title": "どす",
+      "aliases": [
+        "どす"
+      ],
+      "revision": 1474095,
+      "wikitextSHA256": "f5f45a611bb64c595b6f202f2d5ad3545dda64d64a42ddff8f189aa47993cc34",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助動詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-ya-dialect-copula",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "や",
+      "pageID": 44802,
+      "title": "や",
+      "aliases": [
+        "や"
+      ],
+      "revision": 92491181,
+      "wikitextSHA256": "5f1099e978ecb5f68c1a3e7baa5cbaf47bbabe77b74ac6c908fa5b6dfd1207d2",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 3",
+          "Verb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-yan-confirmation",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "やん",
+      "pageID": 7670299,
+      "title": "〜やん",
+      "aliases": [
+        "やん"
+      ],
+      "revision": 93659854,
+      "wikitextSHA256": "d3671032f0afdfad22cb3445607bf0b025bbb4bb9c8675a7629c801334ed655a",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Verb"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-chau-negative-copula",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "ちゃう",
+      "pageID": 566738,
+      "title": "ちゃう",
+      "aliases": [
+        "ちゃう"
+      ],
+      "revision": 92197620,
+      "wikitextSHA256": "e29caf5fcbda8d2ef05e40842900a77fbfafbb8f4ecd0887d48d51880a3ce94f",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Verb"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-toru-aspect-contraction",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "とる",
+      "pageID": 94925,
+      "title": "〜とる",
+      "aliases": [
+        "とる"
+      ],
+      "revision": 96418986,
+      "wikitextSHA256": "fe0d2f565b126bc456e3e9d9a29b158f1842e2de65a4acc39d72f7bd2ed3c3b6",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 2",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-hin-negative",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "ひん",
+      "pageID": 71522,
+      "title": "〜ひん",
+      "aliases": [
+        "ひん"
+      ],
+      "revision": 1473627,
+      "wikitextSHA256": "1a1629a1a24519941e2d4a1592de1b01e0e89292f8f25bbb3fb6b3507d1c1d9a",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助動詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-n-negative",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "ん",
+      "pageID": 11025,
+      "title": "〜ん",
+      "aliases": [
+        "ん"
+      ],
+      "revision": 1628989,
+      "wikitextSHA256": "226c7f8d6ced456869df5ae589923698994205d006bc31b0ae4ef82d61750cbd",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助動詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-makuru-intensive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "捲る",
+      "pageID": 3757772,
+      "title": "〜まくる",
+      "aliases": [
+        "まくる",
+        "捲る"
+      ],
+      "revision": 92259436,
+      "wikitextSHA256": "47b4dfed46e06e244825e2053353c8f3f574c699d8799b602201d495f5642e5a",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Etymology 1",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-zutsu-distribution",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "ずつ",
+      "pageID": 438225,
+      "title": "〜ずつ",
+      "aliases": [
+        "ずつ"
+      ],
+      "revision": 1963595,
+      "wikitextSHA256": "6add07c63f70ccd035a800c5a6b00eb8f0c95f407125339010397949c071f02f",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-zutsu-increments",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "ずつ",
+      "pageID": 438225,
+      "title": "〜ずつ",
+      "aliases": [
+        "ずつ"
+      ],
+      "revision": 1963595,
+      "wikitextSHA256": "6add07c63f70ccd035a800c5a6b00eb8f0c95f407125339010397949c071f02f",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "助詞"
+        ],
+        "definitionPath": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-goto-per",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "ごと",
+      "pageID": 273271,
+      "title": "〜ごとに",
+      "aliases": [
+        "ごとに",
+        "毎に",
+        "ごと"
+      ],
+      "revision": 1500424,
+      "wikitextSHA256": "81f79f1a2290cbbbfe8563d87d4f75b7f57d29249614c6df341faf572930cab8",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "接尾辞：毎"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "jawiktionary:ja-iwayuru-adnominal",
+      "sourceID": "jawiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "ja",
+      "pageTitle": "いわゆる",
+      "pageID": 44330,
+      "title": "いわゆる",
+      "aliases": [
+        "いわゆる",
+        "所謂"
+      ],
+      "revision": 1507716,
+      "wikitextSHA256": "3aac5942b8ef17e2d5199a7867d0cc7f2e030545cde04bc90c6a764e79715f31",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "日本語",
+          "連体詞"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-ppuri-manner",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "っぷり",
+      "pageID": 3472668,
+      "title": "〜っぷり",
+      "aliases": [
+        "っぷり"
+      ],
+      "revision": 68625444,
+      "wikitextSHA256": "7058132d80db0e392d14091951fa2279a79e954ab32cfe6c6c3b4b73e8047aba",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Suffix"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "wiktionary:ja-shikamo-additive",
+      "sourceID": "wiktionary",
+      "targetLanguage": "ja",
+      "contentLanguage": "en",
+      "pageTitle": "しかも",
+      "pageID": 559430,
+      "title": "しかも",
+      "aliases": [
+        "しかも"
+      ],
+      "revision": 92159721,
+      "wikitextSHA256": "a08983be9c24521f9dc90a21d3502f3b71b6fbcbb4fbd112b22fea27f5559a48",
+      "reviewedAt": "2026-12-30",
+      "selector": {
+        "sectionPath": [
+          "Japanese",
+          "Conjunction"
+        ],
+        "definitionPath": [
+          1
+        ]
+      }
+    }
+  ],
+  "bindings": []
+}

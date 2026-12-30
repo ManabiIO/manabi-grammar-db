@@ -6,7 +6,9 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_wiktionary_catalog import build_catalog, read_revision, select_definition, select_examples, select_usage_notes
+from build_wiktionary_catalog import (
+    build_catalog, catalog_entry, read_revision, select_definition, select_examples, select_usage_notes,
+)
 from content import ROOT, load_registry
 
 
@@ -132,6 +134,55 @@ class WiktionaryCatalogTests(unittest.TestCase):
             select_definition(body + "\n" + body, selector, "ja")
         with self.assertRaises(ValueError):
             select_definition(body, self.selector, "ja")
+
+    def test_reviewed_dialect_labels_and_lexical_relations(self):
+        for raw, expected in (
+            ("{{lb|ja|Kansai|final particle}} {{ng|emphasis}}", "(Kansai, final particle) Emphasis."),
+            ("{{lb|ja|informal}} {{contraction of|ja|[[て]][[おる]]|tr=-te oru}}",
+             "(informal) Contraction of ておる (-te oru)."),
+            ("{{syn of|ja|じゃない|tr=ja nai|t=not be|pos=negative copula}}",
+             "Synonym of じゃない (ja nai, “not be”, negative copula)."),
+            ("{{lb|ja|attaches to verbs in {{ja-lg|ren'yōkei}}}} [[intensively]]",
+             "(attaches to verbs in ren'yōkei) Intensively."),
+        ):
+            with self.subTest(raw=raw):
+                text = f"==Japanese==\n===Suffix===\n# {raw}"
+                selector = {"sectionPath": ["Japanese", "Suffix"], "definitionPath": [1]}
+                self.assertEqual(select_definition(text, selector), expected)
+        for raw in ("{{contraction of|ja|甲|tr=ko}}", "{{syn of|ja|甲|tr=ko}}", "''unknown markup''"):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                select_definition(f"==Japanese==\n===Suffix===\n# {raw}", selector)
+
+    def test_japanese_supplement_definition_markup(self):
+        selector = {"sectionPath": ["日本語", "接尾辞：毎"], "definitionPath": [1]}
+        text = ("=={{ja}}==\n==={{suffix}}：毎===\n"
+                "#{{おくりがな2|限|かぎ|る|かぎる}}。{{おくりがな3|繰|く|り|返|かえ|す|くりかえす}}。")
+        self.assertEqual(select_definition(text, selector, "ja"), "限（かぎ）る。繰（く）り返（かえ）す。")
+
+        selector = {"sectionPath": ["日本語", "助動詞"], "definitionPath": [1]}
+        text = ("=={{ja}}==\n==={{auxverb}}===\n"
+                "（主に関西）～[[ない]]<br>　語源：「甲」と同じく、「乙」の転。")
+        self.assertEqual(select_definition(
+            text.replace("「甲」と同じく、", "「[[へん]]」と同じく、"), selector, "ja"), "（主に関西）～ない")
+        with self.assertRaises(ValueError):
+            select_definition(text, selector, "ja")
+        with self.assertRaises(ValueError):
+            select_definition(text.replace("「甲」と同じく、", "") + "\n" + text.splitlines()[-1].replace(
+                "「甲」と同じく、", ""), selector, "ja")
+        with self.assertRaises(ValueError):
+            select_definition(text.replace("<br>　語源：", "<br>"), selector, "ja")
+
+    def test_resolves_reviewed_reference_without_rule_binding(self):
+        reviewed = {**self.ref, "id": "wiktionary:ja-ga-test", "sourceID": "wiktionary",
+                    "targetLanguage": "ja", "contentLanguage": "en", "title": "が",
+                    "reviewedAt": "2026-12-30", "selector": self.selector}
+        value = catalog_entry(reviewed, self.body)
+        self.assertEqual(value["referenceID"], reviewed["id"])
+        self.assertEqual(value["excerpt"], "Label.")
+        self.assertTrue(value["sourceURL"].endswith("&oldid=456#Japanese"))
+        self.assertTrue(value["historyURL"].endswith("&action=history"))
+        self.assertNotIn("ruleID", value)
+        self.assertNotIn("usageExamples", value)
 
     @patch("build_wiktionary_catalog.urlopen")
     def test_japanese_download_has_separate_origin_and_cache(self, fetch):
