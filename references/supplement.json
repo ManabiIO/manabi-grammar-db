@@ -530,7 +530,8 @@
     "references": [
       "ninjal:ef1cfc44b56e9495.1",
       "ninjal:ef1cfc44b56e9495.2",
-      "ninjal:ef1cfc44b56e9495.3"
+      "ninjal:ef1cfc44b56e9495.3",
+      "ninjal:ef1cfc44b56e9495.4"
     ],
     "guides": [
       {
@@ -540,6 +541,14 @@
       {
         "name": "Tofugu “から for a Beginning Point in Space”",
         "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-a-beginning-point-in-space"
+      },
+      {
+        "name": "Tofugu “から for a Beginning Point in Time”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-a-beginning-point-in-time"
+      },
+      {
+        "name": "Tofugu “から for the Original State in a Transition”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-the-original-state-in-a-transition"
       }
     ],
     "relatedRule": "grammar.ja.source.takoboto.169"
@@ -983,6 +992,105 @@
       {
         "name": "日本語NET「～にもほどがある」",
         "url": "https://nihongokyoshi-net.com/2019/11/21/jlptn1-grammar-nimohodogaaru/"
+      }
+    ]
+  },
+  {
+    "id": 1206,
+    "headword": "から",
+    "references": [
+      "jmdict:1002980.7"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “から for Sources”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-sources"
+      },
+      {
+        "name": "Tofugu “から in Passive Sentence”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#in-passive-sentence"
+      }
+    ]
+  },
+  {
+    "id": 1207,
+    "headword": "から",
+    "references": [
+      "jmdict:1002980.8"
+    ],
+    "guides": [
+      {
+        "name": "Jisho「から」",
+        "url": "https://jisho.org/word/%E3%81%8B%E3%82%89#:~:text=from%20%28e.g.%20one%27s%20viewpoint%29%3B%20based%20on%3B%20according%20to"
+      }
+    ]
+  },
+  {
+    "id": 1208,
+    "headword": "から",
+    "references": [
+      "jmdict:1002980.9"
+    ],
+    "guides": [
+      {
+        "name": "Jisho「から」",
+        "url": "https://jisho.org/word/%E3%81%8B%E3%82%89#:~:text=because%20of%3B%20from%3B%20out%20of%20%28curiosity%2C%20necessity%2C%20etc.%29"
+      },
+      {
+        "name": "Tofugu “から for Reasons”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-reasons"
+      }
+    ]
+  },
+  {
+    "id": 1209,
+    "headword": "それから",
+    "references": [
+      "jmdict:1006980.1"
+    ],
+    "guides": [
+      {
+        "name": "Kanshudo「それから」",
+        "url": "https://www.kanshudo.com/grammar/%E3%81%9D%E3%82%8C%E3%81%8B%E3%82%89"
+      }
+    ]
+  },
+  {
+    "id": 1210,
+    "headword": "正面から",
+    "references": [
+      "jmdict:2838751.1"
+    ],
+    "guides": [
+      {
+        "name": "Jisho「正面から」",
+        "url": "https://jisho.org/word/%E6%AD%A3%E9%9D%A2%E3%81%8B%E3%82%89#:~:text=head-on%3B%20directly%3B%20outright%3B%20eye%20to%20eye"
+      }
+    ]
+  },
+  {
+    "id": 1211,
+    "headword": "片っ端から",
+    "references": [
+      "jmdict:1511580.1"
+    ],
+    "guides": [
+      {
+        "name": "Jisho「片っ端から」",
+        "url": "https://jisho.org/word/%E7%89%87%E3%81%A3%E7%AB%AF%E3%81%8B%E3%82%89"
+      }
+    ]
+  },
+  {
+    "id": 1212,
+    "headword": "一から",
+    "references": [
+      "jmdict:2067910.1"
+    ],
+    "guides": [
+      {
+        "name": "Jisho「一から」",
+        "url": "https://jisho.org/word/%E4%B8%80%E3%81%8B%E3%82%89"
       }
     ]
   },

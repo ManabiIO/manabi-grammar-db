@@ -107,9 +107,9 @@ def project_jmdict(path, rows):
     for row in rows:
         key, = row["references"]
         entry, sense = key.removeprefix("jmdict:").split(".")
-        if not key.startswith("jmdict:") or int(sense) < 1 or entry in targets:
+        if not key.startswith("jmdict:") or int(sense) < 1 or int(sense) in targets.get(entry, {}):
             raise ValueError("Invalid JMdict selection")
-        targets[entry] = (row, int(sense))
+        targets.setdefault(entry, {})[int(sense)] = row
     results = []
     with path.open("rb") as raw:
         if hashlib.file_digest(raw, "sha256").hexdigest() != JMDICT_SHA256:
@@ -121,22 +121,25 @@ def project_jmdict(path, rows):
                     continue
                 entry = node.findtext("ent_seq")
                 if entry in targets:
-                    row, position = targets.pop(entry)
-                    sense = node.findall("sense")[position - 1]
-                    glosses = [g.text for g in sense.findall("gloss")
-                               if g.get("{http://www.w3.org/XML/1998/namespace}lang", "eng") == "eng"]
-                    if not glosses or not all(glosses):
-                        raise ValueError(f"Missing English glosses for {entry}")
-                    credit = dict(
-                        source="JMdict / EDRDG", credit="The Electronic Dictionary Research and Development Group",
-                        license="CC BY-SA 4.0", licenseURL="https://creativecommons.org/licenses/by-sa/4.0/",
-                        sourceURL="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project",
-                        attributionURL="https://www.edrdg.org/edrdg/licence.html",
-                        notice=f"JMdict, Electronic Dictionary Research and Development Group. 2026-12-25, entry {entry}, sense {position}.",
-                        modifications="Selected published English glosses and joined them with punctuation.")
-                    results.append(dict(grammarID=row["id"], headword=row["headword"],
-                                        references=row["references"], summary="; ".join(glosses),
-                                        summaryAttribution=credit, guides=row["guides"], entries=[], rules=[]))
+                    senses = node.findall("sense")
+                    for position, row in targets.pop(entry).items():
+                        if position > len(senses):
+                            raise ValueError(f"Missing JMdict sense {entry}.{position}")
+                        sense = senses[position - 1]
+                        glosses = [g.text for g in sense.findall("gloss")
+                                   if g.get("{http://www.w3.org/XML/1998/namespace}lang", "eng") == "eng"]
+                        if not glosses or not all(glosses):
+                            raise ValueError(f"Missing English glosses for {entry}")
+                        credit = dict(
+                            source="JMdict / EDRDG", credit="The Electronic Dictionary Research and Development Group",
+                            license="CC BY-SA 4.0", licenseURL="https://creativecommons.org/licenses/by-sa/4.0/",
+                            sourceURL="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project",
+                            attributionURL="https://www.edrdg.org/edrdg/licence.html",
+                            notice=f"JMdict, Electronic Dictionary Research and Development Group. 2026-12-25, entry {entry}, sense {position}.",
+                            modifications="Selected published English glosses and joined them with punctuation.")
+                        results.append(dict(grammarID=row["id"], headword=row["headword"],
+                                            references=row["references"], summary="; ".join(glosses),
+                                            summaryAttribution=credit, guides=row["guides"], entries=[], rules=[]))
                 node.clear()
     if targets:
         raise ValueError(f"Missing JMdict entries: {sorted(targets)}")
