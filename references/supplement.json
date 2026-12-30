@@ -625,6 +625,496 @@
     ]
   },
   {
+    "id": 1045,
+    "references": [
+      "ninjal:95f28ac1307981de.1"
+    ],
+    "guides": [
+      {
+        "name": "Meshclass「V(て) + てくれ」",
+        "url": "https://meshclass.com/ja/grammar/detail/645633644f6a6b52697a5972373753647a2b504b70673d3d"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.577"
+  },
+  {
+    "id": 1046,
+    "references": [
+      "ninjal:69d4c7b0d6f50bf3.1"
+    ],
+    "guides": [
+      {
+        "name": "Kanshudo「ないでくれ」",
+        "url": "https://www.kanshudo.com/grammar/%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%82%8C"
+      }
+    ]
+  },
+  {
+    "id": 1047,
+    "references": [
+      "ninjal:9c520ce24b41bab4.1",
+      "ninjal:228e12f512673803.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「お～ください」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%8A-%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1048,
+    "references": [
+      "ninjal:c2ed60d25c76296b.1"
+    ],
+    "guides": [
+      {
+        "name": "日本の言葉と文化「〜ていただけませんか / 〜ていただけますか」",
+        "url": "https://nihon5-bunka.net/japanese-grammar-beginner-teitadakemasenka/"
+      },
+      {
+        "name": "Hedgehog Japanese「ていただけますか vs ていただけませんか」",
+        "url": "https://hedgehog-japanese.com/grammar/jlpt-n4/teitadakemasenka/#:~:text=%E3%81%A6%E3%81%84%E3%81%9F%E3%81%A0%E3%81%91%E3%81%BE%E3%81%99%E3%81%8B%20vs%20%E3%81%A6%E3%81%84%E3%81%9F%E3%81%A0%E3%81%91%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B"
+      }
+    ]
+  },
+  {
+    "id": 1049,
+    "references": [
+      "ninjal:cea6bf83f2aa4657.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語教師の広場「～させていただきます」 · させていただけますか",
+        "url": "https://www.tomojuku.com/blog/letmedoit/#:~:text=%E3%82%B3%E3%83%94%E3%83%BC%E3%81%95%E3%81%9B%E3%81%A6%E3%81%84%E3%81%9F%E3%81%A0%E3%81%91%E3%81%BE%E3%81%99%E3%81%8B"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1050,
+    "references": [
+      "ninjal:8cfd4a045487a721.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「ませんか」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%BE%E3%81%9B%E3%82%93%E3%81%8B"
+      }
+    ],
+    "talpco": [
+      {
+        "sentenceID": "3797",
+        "marker": "ませんか"
+      },
+      {
+        "sentenceID": "2213",
+        "marker": "ませんか"
+      }
+    ]
+  },
+  {
+    "id": 1051,
+    "references": [
+      "ninjal:1a5b551378d9c397.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～になる・～くなる」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AB%E3%81%AA%E3%82%8B-%E3%81%8F%E3%81%AA%E3%82%8B"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.687",
+    "talpco": [
+      {
+        "sentenceID": "3035",
+        "marker": "くなります"
+      },
+      {
+        "sentenceID": "3038",
+        "marker": "くなりました"
+      }
+    ]
+  },
+  {
+    "id": 1052,
+    "references": [
+      "ninjal:0f64263757310450.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～にする・～くする」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AB%E3%81%99%E3%82%8B-%E3%81%8F%E3%81%99%E3%82%8B"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.449"
+  },
+  {
+    "id": 1053,
+    "references": [
+      "ninjal:d4c3bd10a067b21f.1",
+      "ninjal:0f2b8f30001281ea.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「といい」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A8%E3%81%84%E3%81%84"
+      },
+      {
+        "name": "Bunpro「たらいい・といい」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%9F%E3%82%89%E3%81%84%E3%81%84-%E3%81%A8%E3%81%84%E3%81%84"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1054,
+    "references": [
+      "ninjal:e7a8a0d4b732642f.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「なくて (Reasons and Causes)」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AA%E3%81%8F%E3%81%A6"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1055,
+    "references": [
+      "ninjal:d012fc45165ab810.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～ことだし」",
+        "url": "https://mainichi-nonbiri.com/grammar/n1-kotodashi/"
+      },
+      {
+        "name": "Bunpro「ことだし」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%93%E3%81%A8%E3%81%A0%E3%81%97"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1056,
+    "references": [
+      "ninjal:2ac9e67f86b80e21.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「〜ずとも」",
+        "url": "https://mainichi-nonbiri.com/grammar/n3-zutomo/"
+      },
+      {
+        "name": "Bunpro「ずとも」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%9A%E3%81%A8%E3%82%82"
+      }
+    ]
+  },
+  {
+    "id": 1057,
+    "references": [
+      "ninjal:f387d3369bf94d15.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～たいものだ」",
+        "url": "https://mainichi-nonbiri.com/grammar/n3-taimonoda/"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1058,
+    "references": [
+      "ninjal:832e4c2c764b1c2e.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「〜だろうに」",
+        "url": "https://mainichi-nonbiri.com/grammar/n1-darouni/"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1059,
+    "references": [
+      "ninjal:344786bda5f24f4b.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「〜でしかない」",
+        "url": "https://mainichi-nonbiri.com/grammar/n2-deshikanai/"
+      },
+      {
+        "name": "Bunpro「でしかない」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A7%E3%81%97%E3%81%8B%E3%81%AA%E3%81%84"
+      }
+    ]
+  },
+  {
+    "id": 1060,
+    "references": [
+      "ninjal:c951ec2667a81469.1"
+    ],
+    "guides": [
+      {
+        "name": "Maggie Sensei「となる vs になる」 · 今となっては",
+        "url": "https://maggiesensei.com/2010/12/10/%E3%81%A8%E3%81%AA%E3%82%8B-vs-%E3%81%AB%E3%81%AA%E3%82%8B%E3%80%80-to-naru-vs-ni-naru/#:~:text=%E4%BB%8A%E3%81%A8%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%AF%E3%82%82%E3%81%86%E9%81%85%E3%81%84"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1061,
+    "references": [
+      "ninjal:a189f743b1233c44.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「べくもない」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%B9%E3%81%8F%E3%82%82%E3%81%AA%E3%81%84"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1062,
+    "references": [
+      "ninjal:b27cecf19f037d6b.1"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜べし」",
+        "url": "https://www.edewakaru.com/archives/10140263.html"
+      }
+    ]
+  },
+  {
+    "id": 1063,
+    "references": [
+      "ninjal:434624ad0abf705e.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜べきだった / 〜べきではなかった」",
+        "url": "https://nihongokyoshi-net.com/2019/10/18/jlptn3-grammar-bekidatta/"
+      }
+    ]
+  },
+  {
+    "id": 1064,
+    "references": [
+      "ninjal:f53555f091d28a3d.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「に則って・に則り」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AB%E5%89%87%E3%81%A3%E3%81%A6-%E3%81%AB%E5%89%87%E3%82%8A"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1065,
+    "references": [
+      "ninjal:5a46b3b1c13dbd9e.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「てでも」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%81%A7%E3%82%82"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1066,
+    "references": [
+      "ninjal:269119e93ba043ec.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～損なう／損ねる／損じる」",
+        "url": "https://mainichi-nonbiri.com/grammar/n1-sokonau/"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1067,
+    "references": [
+      "ninjal:32276643444e0179.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「つつ(も)」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A4%E3%81%A4-%E3%82%82"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.703",
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1068,
+    "references": [
+      "ninjal:87832b3249004925.1"
+    ],
+    "guides": [
+      {
+        "name": "Hedgehog Japanese「といけないから／といけないので」",
+        "url": "https://hedgehog-japanese.com/grammar/jlpt-n3/toikenaikara/"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1069,
+    "references": [
+      "ninjal:94ace37dd5a3c850.2",
+      "ninjal:d38469fc15eb100e.2"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜てはいられない」 · 口語形",
+        "url": "https://www.edewakaru.com/archives/22576998.html#:~:text=%E3%80%9C%E3%81%A6%E3%81%84%E3%82%89%E3%82%8C%E3%81%AA%E3%81%84%EF%BC%88%EF%BC%BB%E3%81%AF%EF%BC%BD%E3%81%AE%E7%9C%81%E7%95%A5%EF%BC%89"
+      },
+      {
+        "name": "Bunpro「てはいられない」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%81%AF%E3%81%84%E3%82%89%E3%82%8C%E3%81%AA%E3%81%84"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.1560",
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1070,
+    "references": [
+      "ninjal:d06bf9a2b3a81732.1",
+      "ninjal:d06bf9a2b3a81732.2"
+    ],
+    "guides": [
+      {
+        "name": "東京外国語大学「なさそうです」",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/076.html#:~:text=%E3%80%8C%E3%81%AA%E3%81%95%E3%81%9D%E3%81%86%E3%81%A7%E3%81%99%E3%80%8D%E3%80%8C%E3%82%88%E3%81%95%E3%81%9D%E3%81%86%E3%81%A7%E3%81%99%E3%80%8D%E3%81%AB%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82"
+      },
+      {
+        "name": "Tofugu “Japanese い-Adjective そう Form”",
+        "url": "https://www.tofugu.com/japanese-grammar/adjective-sou/#:~:text=%E3%81%95%20%2B%20%E3%81%9D%E3%81%86%20%3D%20%E3%81%8A%E3%81%84%E3%81%97%E3%81%8F%E3%81%AA%E3%81%95%E3%81%9D%E3%81%86"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1071,
+    "references": [
+      "ninjal:86fa71066da5c336.1"
+    ],
+    "guides": [
+      {
+        "name": "国際交流基金「文法を楽しく」 · のだろう",
+        "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201006.html#:~:text=%E3%80%8C%E3%81%AE%E3%81%A0%E3%82%8D%E3%81%86%EF%BC%8F%E3%82%93%E3%81%A0%E3%82%8D%E3%81%86%E3%80%8D%E3%80%8C%E3%81%AE%E3%81%8B%E3%82%82%E3%81%97%E3%82%8C%E3%81%AA%E3%81%84%E3%80%8D%E3%81%8C%E7%94%A8%E3%81%84%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99"
+      },
+      {
+        "name": "Meshclass「〜(の)だろう」",
+        "url": "https://meshclass.com/ja/grammar/detail/3232547630396155583176426c434b4e4e742b4b35513d3d"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1072,
+    "references": [
+      "ninjal:1d42c10c03f3a3eb.1"
+    ],
+    "guides": [
+      {
+        "name": "国際交流基金「文法を楽しく」 · たとえ（比喩・比況）",
+        "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201307.html#:~:text=%EF%BC%92%EF%BC%8E%E3%80%8C%E3%81%9F%E3%81%A8%E3%81%88%28%E6%AF%94%E5%96%A9%E3%83%BB%E6%AF%94%E6%B3%81%29%E3%80%8D%E3%81%AE%E3%80%8C%E3%82%88%E3%81%86%E3%81%A0%E3%80%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1073,
+    "references": [
+      "ninjal:87349f45ee84a23d.1",
+      "ninjal:87349f45ee84a23d.2"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「に向かって・に向けて」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AB%E5%90%91%E3%81%8B%E3%81%A3%E3%81%A6-%E3%81%AB%E5%90%91%E3%81%91%E3%81%A6"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1074,
+    "references": [
+      "ninjal:67d97cd0d0282b65.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～おかげで／おかげだ」 · おかげか",
+        "url": "https://mainichi-nonbiri.com/grammar/n3-okagede/#:~:text=%E5%AF%9D%E3%81%A6%E3%81%9F%E3%81%8A%E3%81%8B%E3%81%92%E3%81%8B%E3%80%81%E5%B9%B3%E7%86%B1%E3%81%BE%E3%81%A7%E4%B8%8B%E3%81%8C%E3%81%A3%E3%81%9F%E3%80%82"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1075,
+    "references": [
+      "ninjal:eaa05635d9c4854b.1",
+      "ninjal:eaa05635d9c4854b.2",
+      "ninjal:dfedbd668fd18fd3.2",
+      "ninjal:55ec29ea5c0a440a.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「てもかまわない」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A6%E3%82%82%E3%81%8B%E3%81%BE%E3%82%8F%E3%81%AA%E3%81%84"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1076,
+    "references": [
+      "ninjal:7b5dc5d39209b51b.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「たって」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%9F%E3%81%A3%E3%81%A6"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
+    "id": 1077,
+    "references": [
+      "ninjal:066eea58093b627f.1",
+      "ninjal:066eea58093b627f.2",
+      "ninjal:59c33a81deec7edb.1"
+    ],
+    "guides": [
+      {
+        "name": "IMABI「たって・だって」 · 許可",
+        "url": "https://imabi.org/the-particles-%E3%81%A3%E3%81%A6-%E3%81%9F%E3%81%A3%E3%81%A6-%E3%81%A0%E3%81%A3%E3%81%A6/#:~:text=%E3%82%84%E3%81%A3%E3%81%9F%E3%81%A3%E3%81%A6%E3%81%84%E3%81%84%E3%81%98%E3%82%83%E3%82%93%E3%80%82&text=%E3%81%84%E3%81%A4%E3%81%A0%E3%81%A3%E3%81%A6%E3%81%84%E3%81%84%E3%81%95%E3%80%82"
+      },
+      {
+        "name": "Kanshudo「なくたって、なくったって」",
+        "url": "https://www.kanshudo.com/grammar/%E3%81%AA%E3%81%8F%E3%81%9F%E3%81%A3%E3%81%A6"
+      }
+    ],
+    "includeUsageNotes": true
+  },
+  {
     "id": 1101,
     "headword": "〜といった",
     "searchForms": [

@@ -26,6 +26,18 @@ class SupplementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Stale"):
             project_wiktionary(wiki, [], None, True)
 
+    def test_supplemental_variants_share_a_record_but_keep_both_citations(self):
+        row = next(r for r in self.rows if r["id"] == 1047)
+        source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
+        entries = [dict(referenceID=key, title=title, usage=title, usageNotes="X",
+                        member=title + ".xml", sense=1)
+                   for key, title in zip(row["references"], ["お～ください", "ご～ください"], strict=True)]
+        result, = project(dict(source=source, entries=entries), [row])
+        self.assertEqual(result["headword"], "お～ください")
+        self.assertEqual(result["searchForms"], ["ご～ください"])
+        self.assertEqual(result["summaryAttribution"]["notice"].count("用法 1"), 2)
+        self.assertEqual(result["rules"], [])
+
     def test_selected_notes_stay_with_their_sense(self):
         row = next(r for r in self.rows if r["id"] == 1043)
         source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
