@@ -1,4 +1,6 @@
 import copy
+import gzip
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -64,6 +66,24 @@ class SupplementTests(unittest.TestCase):
             rows[0]["slice"] = [0, 101]
             with self.assertRaisesRegex(ValueError, "Invalid answer selection"):
                 project_answers(answers, rows, None, True)
+
+    def test_independent_senses_of_one_jmdict_entry(self):
+        rows = [row for row in self.rows if row["id"] in (1206, 1207, 1208)]
+        xml = "<JMdict><entry><ent_seq>1002980</ent_seq>" + "".join(
+            f"<sense><gloss>{i}</gloss></sense>" for i in range(1, 10)) + "</entry></JMdict>"
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "JMdict_e.gz"
+            archive.write_bytes(gzip.compress(xml.encode()))
+            digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+            with patch("build_grammar_supplement.JMDICT_SHA256", digest):
+                result = project_jmdict(archive, rows[::-1])
+                self.assertEqual([x["summary"] for x in result], ["7", "8", "9"])
+                for row, index in zip(result, (7, 8, 9)):
+                    self.assertIn(f"sense {index}.", row["summaryAttribution"]["notice"])
+                with self.assertRaisesRegex(ValueError, "Invalid JMdict selection"):
+                    project_jmdict(archive, rows + rows)
+                with self.assertRaisesRegex(ValueError, "Missing JMdict sense"):
+                    project_jmdict(archive, [{"references": ["jmdict:1002980.10"]}])
 
     def test_wrong_jmdict_snapshot_rejected_before_parsing(self):
         with tempfile.TemporaryDirectory() as folder:
