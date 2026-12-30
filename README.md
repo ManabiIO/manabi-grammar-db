@@ -80,6 +80,7 @@ to an existing lesson without issuing a second rule or a dictionary learning lin
 ```sh
 mise run build-supplement -- /path/to/nihongo_bunkei_database20260126.zip \
   --jmdict /path/to/JMdict_e-2026-12-25.gz --cache .cache/wiktionary --answer-cache .cache/jlse \
+  --talpco-snapshot /path/to/talpco-eb474624-20261031 \
   --output /path/to/ReaderGrammarSupplement.json
 ```
 
@@ -90,10 +91,11 @@ and the exact JMdict English XML gzip (SHA-256 `65f686bf82c1345c2f39a13100a861e4
 JMdict sense numbers start at one. A later dump can have different sense order.
 
 Keep each excerpt with its `summaryAttribution`, source identifiers and guides.
-[NINJAL](https://doi.org/10.15084/0002000610) usage text remains CC BY 4.0.
+[NINJAL](https://doi.org/10.15084/0002000610) usage text and selected usage notes remain CC BY 4.0.
 [Credited Stack Exchange passages](references/supplement-jlse.json), Wiktionary contributors’ definitions and [JMdict, Electronic Dictionary Research and Development Group](https://www.edrdg.org/edrdg/licence.html)
-glosses remain CC BY-SA 4.0. External guides are links only. These records supply no examples,
-levels, translations or equivalences. They do not replace the compiled lesson build or its QA gates.
+glosses remain CC BY-SA 4.0. External guides are links only. The optional [TALPCo snapshot](docs/talpco.md)
+adds original Japanese and human-translated English pairs with per-language citations and
+UTF-8 highlights. Without it the build omits examples. These records supply no levels or equivalences. They do not replace the compiled lesson build or its QA gates.
 
 ### Lessons sharing a passage
 
