@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_coverage import add_workbook_coverage, coverage, quality_audit, unlinked_workbook_question
+from audit_coverage import add_workbook_coverage, coverage, quality_audit, workbook_links, workbook_review
 
 
 class AuditCoverageQualityTests(unittest.TestCase):
@@ -126,6 +126,29 @@ class AuditCoverageQualityTests(unittest.TestCase):
         self.assertEqual(len(report["duplicateGuideNames"]), 1)
         self.assertEqual(len(report["nonAsciiGuideUrls"]), 1)
 
+    def test_review_keeps_edition_levels_and_publisher_evidence_separate(self):
+        points = [dict(ruleID=rid, ruleVersion=1, headword=rid) for rid in ("a", "b", "c")]
+        levels = {"a": [dict(sourceJLPTLevel=2, source={"name": "A"}, sourceURL="https://example.org/a")]}
+        matches = [dict(ruleID=rid, edition=year, level=level, questionID=num, correctOption=choice)
+                   for rid, year, level, num, choice in [
+                       ("a", 2012, "N2", 35, 4), ("b", 2018, "N2", 50, 3),
+                       ("b", 2018, "N1", 45, 2), ("b", 2012, "N3", 6, 1)]]
+        latest, older, none = workbook_review(points, levels, matches)
+        self.assertEqual(latest["latestLevels"], ["N1", "N2"])
+        self.assertFalse(latest["ratings"])
+        self.assertEqual(latest["sharedLevels"], [])
+        self.assertEqual(older["sharedLevels"], ["N2"])
+        levels["b"] = [dict(levels["a"][0], sourceJLPTLevel=3)]
+        self.assertEqual(workbook_review(points, levels, matches)[0]["sharedLevels"], [])
+        self.assertEqual([q["edition"] for q in latest["questions"]], [2018, 2018, 2012])
+        self.assertEqual(latest["questions"][0]["correctOption"], 2)
+        self.assertTrue(latest["questions"][0]["passageURL"].endswith("/N1G.pdf#page=5"))
+        self.assertEqual(older["ratings"][0]["url"], "https://example.org/a")
+        self.assertEqual(older["latestEdition"], 2012)
+        self.assertIsNone(none["latestEdition"])
+        self.assertEqual(none["questions"], [])
+        self.assertEqual(workbook_review(points[2:], levels, matches), [none])
+
     def test_workbook_counts_do_not_fill_missing_ratings(self):
         summary = {"coveredPoints": {"jlptLevel": 1}}
         points = [{"ruleID": "a", "jlptLevel": None}, {"ruleID": "b", "jlptLevel": 5}]
@@ -146,13 +169,13 @@ class AuditCoverageQualityTests(unittest.TestCase):
         self.assertEqual([(p["jlptLevel"], p["jlptWorkbook"]) for p in points], [(None, 2), (5, 1)])
 
     def test_workbook_review_links_distinguish_passage_and_choices(self):
-        question = unlinked_workbook_question(2012, "N2", 50)
+        question = workbook_links(2012, "N2", 50)
         self.assertEqual((question["questionType"], question["mondai"], question["printedPage"]),
                          ("textGrammar", 9, 17))
         self.assertTrue(question["passageURL"].endswith("N2G.pdf#page=6"))
         self.assertTrue(question["questionURL"].endswith("N2G.pdf#page=7"))
         self.assertTrue(question["answerKeyURL"].endswith("N2answer.pdf#page=1"))
-        self.assertNotIn("passageURL", unlinked_workbook_question(2012, "N2", 49))
+        self.assertNotIn("passageURL", workbook_links(2012, "N2", 49))
 
     def test_coverage_tracks_jmdict_id_and_alternative_forms(self):
         rows = [

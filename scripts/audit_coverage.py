@@ -272,13 +272,38 @@ def add_workbook_coverage(summary, points, appearances):
     return all_questions - questions
 
 
-def unlinked_workbook_question(edition, level, number):
+def workbook_links(edition, level, number):
     item = jlpt_levels.workbook_location(edition, level, number)
     question = item.pop("questionPDF")
     if passage := item.pop("passagePDF", None):
         item["passageURL"] = passage["url"]
     return {**item, "questionURL": question["url"], "printedPage": question["printedPage"],
             "answerKeyURL": jlpt_levels.workbook_url(edition, level)}
+
+
+def workbook_review(points, levels, appearances):
+    """Compare credited estimates with actual keyed answers, newest booklet first."""
+    by_rule = defaultdict(list)
+    for item in appearances:
+        by_rule[item["ruleID"]].append(item)
+    review = []
+    for point in points:
+        rid = point["ruleID"]
+        ratings = levels.get(rid, [])
+        matches = sorted(by_rule[rid], key=lambda x: (-x["edition"], x["level"], x["questionID"]))
+        latest = matches[0]["edition"] if matches else None
+        questions = [{**workbook_links(x["edition"], x["level"], x["questionID"]),
+                      "correctOption": x["correctOption"]} for x in matches]
+        latest_levels = sorted({x["level"] for x in matches if x["edition"] == latest})
+        cited = [{"level": f"N{r['sourceJLPTLevel']}", "publisher": r["source"]["name"],
+                  "url": r["sourceURL"]} for r in ratings]
+        review.append({
+            "ruleID": rid, "ruleVersion": point["ruleVersion"], "headword": point["headword"],
+            "latestEdition": latest, "latestLevels": latest_levels, "questions": questions,
+            "ratings": cited,
+            "sharedLevels": sorted(set(latest_levels).intersection(r["level"] for r in cited)),
+        })
+    return sorted(review, key=lambda x: (-(x["latestEdition"] or 0), x["ruleID"]))
 
 
 def main():
@@ -289,6 +314,8 @@ def main():
                         help="include only points missing this field, with the full catalog summary")
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
+    parser.add_argument("--jlpt-review", action="store_true",
+                        help="compare cited estimates with official correct-answer appearances, newest first")
     parser.add_argument("--lesson-sources", type=Path,
                         help="include credited publisher examples from a lesson bundle built with --example-cache")
     args = parser.parse_args()
@@ -301,7 +328,8 @@ def main():
             parser.error(str(error))
     summary, points = coverage(rows, relationships)
     levels = jlpt_levels.load_evidence(rows, complete=True)
-    unlinked = add_workbook_coverage(summary, points, jlpt_levels.workbook_appearances(rows, complete=True))
+    appearances = list(jlpt_levels.workbook_appearances(rows, complete=True))
+    unlinked = add_workbook_coverage(summary, points, appearances)
     summary["coveredPoints"]["jlptLevel"] = len(levels)
     summary["levelCitations"] = sum(map(len, levels.values()))
     summary["differentLevelRatings"] = sorted(k for k, records in levels.items()
@@ -317,10 +345,12 @@ def main():
     report = {"summary": summary}
     if args.missing:
         report["missing"] = [point for point in points if not point[args.missing]]
+    if args.jlpt_review:
+        report["jlptReview"] = workbook_review(report.get("missing", points), levels, appearances)
     if args.quality:
         report["quality"] = quality_audit(rows, relationships)
         report["quality"]["unlinkedWorkbookQuestions"] = [
-            unlinked_workbook_question(*coord) for coord in sorted(unlinked)
+            workbook_links(*coord) for coord in sorted(unlinked, key=lambda q: (-q[0], q[1], q[2]))
         ]
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
 
