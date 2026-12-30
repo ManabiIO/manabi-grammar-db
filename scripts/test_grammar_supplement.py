@@ -3,8 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from build_grammar_supplement import project, project_jmdict, project_wiktionary, validate
+from build_grammar_supplement import project, project_answers, project_jmdict, project_wiktionary, validate
 from content import ROOT, load_registry
 
 
@@ -50,6 +51,19 @@ class SupplementTests(unittest.TestCase):
         entries[0]["usage"] = ""
         with self.assertRaisesRegex(ValueError, "Missing published"):
             project(dict(source=source, entries=entries), [row])
+
+    def test_selected_answer_has_named_credit_and_revision(self):
+        answers = load_registry(ROOT / "references/supplement-jlse.json")
+        rows = [r for r in self.rows if r["references"][0].startswith("jlse:")]
+        with patch("build_grammar_supplement.read_answer", return_value="0123456789" * 10):
+            first, second = project_answers(answers, rows, None, True)
+            self.assertEqual(first["summary"], ("0123456789" * 10)[36:90])
+            self.assertEqual(second["summaryAttribution"]["credit"], "sundowner")
+            self.assertEqual(first["summaryAttribution"]["evidenceURL"],
+                             "https://japanese.stackexchange.com/revisions/93970/1")
+            rows[0]["slice"] = [0, 101]
+            with self.assertRaisesRegex(ValueError, "Invalid answer selection"):
+                project_answers(answers, rows, None, True)
 
     def test_wrong_jmdict_snapshot_rejected_before_parsing(self):
         with tempfile.TemporaryDirectory() as folder:

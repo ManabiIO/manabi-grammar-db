@@ -942,7 +942,7 @@
     ],
     "guides": [
       {
-        "name": "nihon5-bunka.net「～させていただく」",
+        "name": "日本の言葉と文化「〜させていただく」",
         "url": "https://nihon5-bunka.net/japanese-grammar-intermediate-saseteitadaku/"
       }
     ]
@@ -983,6 +983,50 @@
       {
         "name": "日本語NET「～にもほどがある」",
         "url": "https://nihongokyoshi-net.com/2019/11/21/jlptn1-grammar-nimohodogaaru/"
+      }
+    ]
+  },
+  {
+    "id": 1301,
+    "headword": "～ても～なくても",
+    "relatedRule": "grammar.ja.temo.concessive",
+    "references": [
+      "ninjal:ddfdad4e5e676d2b.2"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～ても～なくても」",
+        "url": "https://bunpro.jp/grammar_points/ても-なくても"
+      }
+    ]
+  },
+  {
+    "id": 1302,
+    "headword": "～てよかった",
+    "references": [
+      "jlse:93970.1"
+    ],
+    "slice": [
+      36,
+      90
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～てよかった」",
+        "url": "https://bunpro.jp/grammar_points/てよかった"
+      }
+    ]
+  },
+  {
+    "id": 1303,
+    "headword": "～ばよかった",
+    "references": [
+      "jlse:98663.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～ばよかった」",
+        "url": "https://bunpro.jp/grammar_points/ばよかった"
       }
     ]
   }

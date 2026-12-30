@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from build_jlse_catalog import SITE, read_answer
 from build_ninjal_catalog import build_catalog
 from build_source_catalog import write_catalog
 from build_wiktionary_catalog import catalog_entry, read_revision
@@ -21,7 +22,7 @@ def validate(rows):
         if (type(key) is not int or key < 1000 or key in ids or not refs or used.intersection(refs)
                 or len(set(refs)) != len(refs)):
             raise ValueError(f"Invalid or duplicate reference selection: {key}")
-        if row.keys() - {"id", "headword", "guides", "references", "relatedRule", "searchForms", "useMemberTitle"}:
+        if row.keys() - {"id", "headword", "guides", "references", "relatedRule", "searchForms", "useMemberTitle", "slice"}:
             raise ValueError(f"Unexpected selection fields: {key}")
         ids.add(key)
         used.update(refs)
@@ -54,6 +55,11 @@ def project(catalog, rows):
                 raise ValueError("Unreviewed member title")
             title = Path(first["member"]).stem
             change += " Used the XML filename for the headword."
+        if row.get("headword"):
+            if first["referenceID"] != "ninjal:ddfdad4e5e676d2b.2":
+                raise ValueError("Unreviewed alternate headword")
+            title = row["headword"]
+            change += " Indexed the paired form separately."
         citations = [f"{e['member']} · 用法 {e['sense']}" for e in selected]
         credit = dict(source="NINJAL", license="CC BY 4.0", licenseURL=source["licenseURL"],
                       sourceURL=source["sourceURL"], attributionURL=source["attributionURL"],
@@ -137,16 +143,49 @@ def project_jmdict(path, rows):
     return sorted(results, key=lambda record: record["grammarID"])
 
 
-def build(archive, cache, offline, jmdict):
+def project_answers(registry, rows, cache, offline):
+    source, = registry["sources"]
+    refs = {ref["id"]: ref for ref in registry["references"]}
+    if (source["id"] != "jlse" or source["licenseID"] != "CC-BY-SA-4.0"
+            or registry["bindings"] or refs.keys() != {key for row in rows for key in row["references"]}):
+        raise ValueError("Invalid supplemental answer registry")
+    results = []
+    for row in rows:
+        key, = row["references"]
+        ref = refs[key]
+        passage = read_answer(ref, cache, offline)
+        if "slice" in row:
+            start, end = row["slice"]
+            if not 0 <= start < end <= len(passage):
+                raise ValueError(f"Invalid answer selection: {key}")
+            passage = passage[start:end]
+        answer = ref["answerID"]
+        credit = dict(source=source["name"], credit=ref["author"], license="CC BY-SA 4.0",
+                      licenseURL=source["licenseURL"], sourceURL=f"{SITE}/a/{answer}",
+                      attributionURL=f"{SITE}/users/{ref['authorID']}",
+                      evidenceURL=f"{SITE}/revisions/{answer}/{ref['revisionNumber']}",
+                      notice=source["attribution"],
+                      modifications="Selected a passage from a pinned revision and rendered HTML as plain text.")
+        results.append(dict(grammarID=row["id"], headword=row["headword"], references=[key],
+                            summary=passage, summaryAttribution=credit, guides=row["guides"],
+                            entries=[], rules=[]))
+    return results
+
+
+def build(archive, cache, offline, jmdict, answer_cache):
     rows = json.loads((ROOT / "references/supplement.json").read_text(encoding="utf-8"))
     validate(rows)
     registry = load_registry(ROOT / "references/supplement-wiktionary.json")
     ninjal = [row for row in rows if row["references"][0].startswith("ninjal:")]
     jm = [row for row in rows if row["references"][0].startswith("jmdict:")]
-    wiki = [row for row in rows if row not in ninjal + jm]
-    return (project(build_catalog(archive), ninjal)
-            + project_wiktionary(registry, wiki, cache.resolve(), offline)
-            + project_jmdict(jmdict, jm))
+    answers = [row for row in rows if row["references"][0].startswith("jlse:")]
+    answer_registry = load_registry(ROOT / "references/supplement-jlse.json")
+    wiki = [row for row in rows if row not in ninjal + jm + answers]
+    records = project(build_catalog(archive), ninjal)
+    records.extend(project_wiktionary(registry, wiki, cache.resolve(), offline))
+    records.extend(project_jmdict(jmdict, jm))
+    records.extend(project_answers(answer_registry, answers, answer_cache.resolve(), offline))
+    return sorted(records, key=lambda record: record["grammarID"])
 
 
 def main():
@@ -154,10 +193,11 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--answer-cache", type=Path, required=True)
     parser.add_argument("--jmdict", type=Path, required=True)
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
-    write_catalog(args.output, build(args.archive, args.cache, args.offline, args.jmdict))
+    write_catalog(args.output, build(args.archive, args.cache, args.offline, args.jmdict, args.answer_cache))
 
 
 if __name__ == "__main__":
