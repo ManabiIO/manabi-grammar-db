@@ -1,0 +1,989 @@
+[
+  {
+    "id": 1001,
+    "references": [
+      "ninjal:880a9b525b6e5d59.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜たら〜たで」",
+        "url": "https://nihongokyoshi-net.com/2020/06/02/jlptn1-grammar-tara-tade/"
+      }
+    ]
+  },
+  {
+    "id": 1002,
+    "references": [
+      "ninjal:5d4c7ba13584a268.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜ずじまい」",
+        "url": "https://nihongokyoshi-net.com/2019/06/09/jlptn2-grammar-zujimai/"
+      }
+    ]
+  },
+  {
+    "id": 1003,
+    "references": [
+      "ninjal:98f7394212fc4bcd.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜だの〜だの」",
+        "url": "https://nihongokyoshi-net.com/2019/10/25/jlptn1-grammar-dano/"
+      }
+    ]
+  },
+  {
+    "id": 1004,
+    "references": [
+      "ninjal:8e1d8326fb20ccf1.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～節がある」",
+        "url": "https://mainichi-nonbiri.com/grammar/n0-fushigaaru/"
+      }
+    ]
+  },
+  {
+    "id": 1005,
+    "references": [
+      "ninjal:0d624b9b03e533f5.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～こともあって」",
+        "url": "https://mainichi-nonbiri.com/grammar/n1-kotomoatte/"
+      }
+    ]
+  },
+  {
+    "id": 1006,
+    "references": [
+      "ninjal:fa4e8c0e20719f30.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜終わる」",
+        "url": "https://nihongokyoshi-net.com/2019/04/02/jlptn4-grammar-owaru/"
+      }
+    ]
+  },
+  {
+    "id": 1007,
+    "references": [
+      "ninjal:6bea5637864f0dd7.1"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “というか for Rephrasing What You’ve Just Said”",
+        "url": "https://www.tofugu.com/japanese-grammar/toiu/#for-rephrasing-what-youve-just-said"
+      }
+    ]
+  },
+  {
+    "id": 1008,
+    "references": [
+      "ninjal:db3445aec7e21a98.1"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “というか for Rephrasing What You’ve Just Said”",
+        "url": "https://www.tofugu.com/japanese-grammar/toiu/#for-rephrasing-what-youve-just-said"
+      }
+    ]
+  },
+  {
+    "id": 1009,
+    "references": [
+      "ninjal:72e54f77f62264b3.1"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “〜というか〜というか”",
+        "url": "https://www.tofugu.com/japanese-grammar/toiu/#for-when-youre-not-sure-how-to-describe-something"
+      }
+    ]
+  },
+  {
+    "id": 1010,
+    "references": [
+      "ninjal:7d836d0078f1ea49.1"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜てちょうだい」",
+        "url": "https://www.edewakaru.com/archives/7865774.html"
+      }
+    ]
+  },
+  {
+    "id": 1011,
+    "references": [
+      "ninjal:4242ad29b3562465.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～てやる」",
+        "url": "https://mainichi-nonbiri.com/grammar/n4-teageru/#:~:text=%E5%8B%95%E7%89%A9%E3%82%84%E6%A4%8D%E7%89%A9%E7%AD%89%E3%81%AB%E4%BD%BF%E3%82%8F%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82"
+      }
+    ]
+  },
+  {
+    "id": 1012,
+    "references": [
+      "ninjal:8f954c41cd9a7aa1.1"
+    ],
+    "guides": [
+      {
+        "name": "JLPT Sensei “ないといけない”",
+        "url": "https://jlptsensei.com/learn-japanese-grammar/%E3%81%AA%E3%81%84%E3%81%A8%E3%81%84%E3%81%91%E3%81%AA%E3%81%84-naito-ikenai-meaning/"
+      }
+    ],
+    "relatedRule": "grammar.ja.nakerebanaranai.obligation"
+  },
+  {
+    "id": 1013,
+    "references": [
+      "ninjal:cafb405305e8e0d1.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro “なければいけない”",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%81%84%E3%81%91%E3%81%AA%E3%81%84"
+      }
+    ],
+    "relatedRule": "grammar.ja.nakerebanaranai.obligation"
+  },
+  {
+    "id": 1014,
+    "references": [
+      "ninjal:ae24b77b0f5e80f7.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜なくなる」",
+        "url": "https://nihongokyoshi-net.com/2018/06/23/jlptn4-grammar-youninaru-nakunaru/#2"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.687"
+  },
+  {
+    "id": 1015,
+    "references": [
+      "ninjal:5ae45eaf37106206.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro “なくてもいい” · も omission",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AA%E3%81%8F%E3%81%A6%E3%82%82%E3%81%84%E3%81%84#:~:text=%E3%82%82%20can%20be%20dropped%20in%20casual%20speech"
+      }
+    ]
+  },
+  {
+    "id": 1016,
+    "references": [
+      "ninjal:a5a796e40322b10e.1",
+      "ninjal:93cc672a57a8f9fd.1"
+    ],
+    "guides": [
+      {
+        "name": "国際交流基金「文法を楽しく」 · たらいい",
+        "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201512.html#:~:text=%E3%80%8C%EF%BD%9E%E3%81%9F%E3%82%89%E3%81%84%E3%81%84%E3%80%8Dvs%E3%80%8C%EF%BD%9E%E3%81%9F%E3%81%BB%E3%81%86%E3%81%8C%E3%81%84%E3%81%84%E3%80%8D"
+      },
+      {
+        "name": "にほんご部「〜といいなあ／〜たらいいなあ」",
+        "url": "https://nihongobu.net/n3-toiinaa-taraiinaa/#:~:text=%E3%81%9D%E3%81%86%E3%81%AA%E3%81%A3%E3%81%A6%E3%81%BB%E3%81%97%E3%81%84%E3%81%A8%E3%81%84%E3%81%86%E5%B8%8C%E6%9C%9B%E3%82%84%E9%A1%98%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E3%81%93%E3%81%A8%E3%82%92%E8%A8%80%E3%81%86%E3%81%A8%E3%81%8D%E3%81%AB%E4%BD%BF%E3%81%84%E3%81%BE%E3%81%99%E3%80%82"
+      }
+    ]
+  },
+  {
+    "id": 1017,
+    "references": [
+      "ninjal:be4dff5765f3fbda.1"
+    ],
+    "guides": [
+      {
+        "name": "国際交流基金「文法を楽しく」 · ばいい",
+        "url": "https://www.jpf.go.jp/j/project/japanese/teach/tsushin/grammar/201512.html#:~:text=%EF%BD%83%E3%81%AE%E3%80%8C%EF%BD%9E%E3%81%B0%E3%81%84%E3%81%84%E3%80%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AF%E5%B0%91%E3%81%97%E8%AA%AC%E6%98%8E%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A7%E3%81%99%E3%80%82"
+      }
+    ]
+  },
+  {
+    "id": 1018,
+    "references": [
+      "ninjal:b9dcba6e45c1fa8f.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜たらどうですか」",
+        "url": "https://nihongokyoshi-net.com/2018/06/24/jlptn4-grammar-taradoodesuka/"
+      }
+    ]
+  },
+  {
+    "id": 1019,
+    "references": [
+      "ninjal:769b38914b4cf35d.1",
+      "ninjal:769b38914b4cf35d.2"
+    ],
+    "guides": [
+      {
+        "name": "東京外国語大学「Vましょう」",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/063.html#:~:text=%E3%81%84%E3%81%A3%E3%81%97%E3%82%87%E3%81%AB%E4%BD%95%E3%81%8B%E3%82%92%E3%81%99%E3%82%8B%E3%82%88%E3%81%86%E8%AA%98%E3%81%86%E8%A1%A8%E7%8F%BE%E3%81%AB%E3%81%AF"
+      },
+      {
+        "name": "にほんご部「〜ましょう（申し出）」",
+        "url": "https://nihongobu.net/masho-offer/"
+      }
+    ]
+  },
+  {
+    "id": 1020,
+    "references": [
+      "ninjal:d8fccdf5c0f43137.1",
+      "ninjal:d8fccdf5c0f43137.2"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～ましょうか」",
+        "url": "https://mainichi-nonbiri.com/grammar/n5-mashouka/#:~:text=%E7%9B%B8%E6%89%8B%E3%81%AB%E5%AF%BE%E3%81%99%E3%82%8B%E5%8B%A7%E8%AA%98%E3%80%81%E6%8F%90%E6%A1%88%E3%82%92%E8%A1%A8%E3%81%97%E3%81%BE%E3%81%99%E3%80%82"
+      },
+      {
+        "name": "日本語NET「〜ましょうか」 · 申し出",
+        "url": "https://nihongokyoshi-net.com/2019/08/07/jlptn5-grammar-mashouka/"
+      }
+    ]
+  },
+  {
+    "id": 1021,
+    "references": [
+      "ninjal:f1292b2e3fcf2b92.1"
+    ],
+    "guides": [
+      {
+        "name": "Kanshudo “〜でいいです”",
+        "url": "https://www.kanshudo.com/grammar/%E3%81%A7%E3%81%84%E3%81%84%E3%81%A7%E3%81%99"
+      }
+    ]
+  },
+  {
+    "id": 1022,
+    "references": [
+      "ninjal:a83bbcf4b3569506.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜のだから／〜んだから」",
+        "url": "https://nihongokyoshi-net.com/2019/05/27/jlptn2-grammar-nodakara/"
+      }
+    ]
+  },
+  {
+    "id": 1023,
+    "references": [
+      "ninjal:6ff7fd3a9f614251.1"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜ずにいる」",
+        "url": "https://www.edewakaru.com/archives/20944690.html"
+      }
+    ]
+  },
+  {
+    "id": 1024,
+    "references": [
+      "ninjal:22e284f535c1f49d.1"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜ないでいる」",
+        "url": "https://www.edewakaru.com/archives/20944690.html"
+      }
+    ]
+  },
+  {
+    "id": 1025,
+    "references": [
+      "ninjal:f0ac15340e9004ef.1"
+    ],
+    "guides": [
+      {
+        "name": "絵でわかる日本語「〜ないでおく」",
+        "url": "https://www.edewakaru.com/archives/20946699.html"
+      }
+    ]
+  },
+  {
+    "id": 1026,
+    "references": [
+      "ninjal:ee67950fb52b4d64.1"
+    ],
+    "guides": [
+      {
+        "name": "にほんご部「〜ないでほしい」",
+        "url": "https://nihongobu.net/n3-tehoshii/#:~:text=%E4%BD%95%E3%82%92%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%BB%E3%81%97%E3%81%84%E3%81%A7%E3%81%99%E3%81%8B"
+      }
+    ]
+  },
+  {
+    "id": 1027,
+    "references": [
+      "ninjal:3d273e2f5cea112d.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜させてください」",
+        "url": "https://nihongokyoshi-net.com/2018/07/25/jlptn4-grammar-sasetekudasai/"
+      }
+    ]
+  },
+  {
+    "id": 1028,
+    "references": [
+      "ninjal:6c9d026d7df4c764.1"
+    ],
+    "guides": [
+      {
+        "name": "Maggie Sensei “How to ask for a favor” · てもらえますか",
+        "url": "https://maggiesensei.com/2016/05/19/how-to-ask-for-a-favor-make-a-request/#:~:text=Kono%20shouhin%20wo%20koukan%20shite%20moraemasu%20ka"
+      }
+    ]
+  },
+  {
+    "id": 1029,
+    "references": [
+      "ninjal:9c0687cdbd633023.1"
+    ],
+    "guides": [
+      {
+        "name": "Maggie Sensei “How to ask for a favor” · てもらえませんか",
+        "url": "https://maggiesensei.com/2016/05/19/how-to-ask-for-a-favor-make-a-request/#:~:text=the%20negative%20version%20is%20more%20polite%20than%20the%20affirmative%20version"
+      }
+    ]
+  },
+  {
+    "id": 1030,
+    "references": [
+      "ninjal:83b9a6c8e34fd982.1"
+    ],
+    "guides": [
+      {
+        "name": "にほんご部「〜てくれませんか」",
+        "url": "https://nihongobu.net/tekuremasenka/"
+      }
+    ]
+  },
+  {
+    "id": 1031,
+    "references": [
+      "ninjal:433819aae37ecdd3.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～ておる／ております」",
+        "url": "https://mainichi-nonbiri.com/grammar/n4-teiru/#:~:text=%E3%80%8C%EF%BD%9E%E3%81%A6%E3%81%8A%E3%82%8B%EF%BC%8F%E3%81%A6%E3%81%8A%E3%82%8A%E3%81%BE%E3%81%99%E3%80%8D%E3%81%AF%E3%80%8C%EF%BD%9E%E3%81%A6%E3%81%84%E3%82%8B%EF%BC%8F%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%80%8D%E3%81%AE%E8%AC%99%E8%AD%B2%E8%AA%9E%E3%81%AB%E3%81%82%E3%81%9F%E3%82%8A%E3%81%BE%E3%81%99%E3%80%82"
+      }
+    ],
+    "relatedRule": "grammar.ja.teiru.aspect"
+  },
+  {
+    "id": 1032,
+    "references": [
+      "ninjal:b2ba8180a24d1f1d.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～ていらっしゃる／ていらっしゃいます」",
+        "url": "https://mainichi-nonbiri.com/grammar/n3-teirassharu/#:~:text=%E7%9B%B8%E6%89%8B%E3%81%82%E3%82%8B%E3%81%84%E3%81%AF%E7%AC%AC%E4%B8%89%E8%80%85%E3%81%AE%E8%A1%8C%E7%82%BA%E3%83%BB%E7%89%A9%E4%BA%8B%E3%83%BB%E7%8A%B6%E6%85%8B%E7%AD%89%E3%82%92%E7%AB%8B%E3%81%A6%E3%81%A6%E8%BF%B0%E3%81%B9%E3%82%8B%E5%B0%8A%E6%95%AC%E8%A1%A8%E7%8F%BE%E3%81%A7%E3%81%99%E3%80%82"
+      }
+    ]
+  },
+  {
+    "id": 1033,
+    "references": [
+      "ninjal:00346e30d5199285.1"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “も of 〜てもいい”",
+        "url": "https://www.tofugu.com/japanese-grammar/temoii/#of-"
+      }
+    ]
+  },
+  {
+    "id": 1034,
+    "references": [
+      "ninjal:a4bff00d8f8f50a3.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～（よ）うとしない」",
+        "url": "https://mainichi-nonbiri.com/grammar/n3-youtoshinai/"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.1565"
+  },
+  {
+    "id": 1035,
+    "references": [
+      "ninjal:32620d8dde478f21.1"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～と言っても過言ではない」",
+        "url": "https://mainichi-nonbiri.com/grammar/n2-toittemokagondehanai/"
+      }
+    ],
+    "useMemberTitle": true
+  },
+  {
+    "id": 1036,
+    "references": [
+      "ninjal:0ac4f65c50c3eadd.1"
+    ],
+    "guides": [
+      {
+        "name": "IMABI “～はというと: As far as…goes”",
+        "url": "https://imabi.org/when-it-comes-to-i%e3%81%a8%e3%81%84%e3%81%86%e3%81%a8-%e3%81%a8%e3%81%84%e3%81%88%e3%81%b0-%e3%81%a8%e3%81%84%e3%81%a3%e3%81%9f%e3%82%89/#:~:text=%EF%BD%9E%E3%81%AF%E3%81%A8%E3%81%84%E3%81%86%E3%81%A8%3A%20As%20far%20as%E2%80%A6goes"
+      }
+    ]
+  },
+  {
+    "id": 1037,
+    "references": [
+      "ninjal:1d59bb8fb5041e61.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro “ないと”",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%AA%E3%81%84%E3%81%A8"
+      }
+    ]
+  },
+  {
+    "id": 1038,
+    "references": [
+      "ninjal:e994d5dea7ebbb15.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro “とか～とか”",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%A8%E3%81%8B-%E3%81%A8%E3%81%8B"
+      }
+    ]
+  },
+  {
+    "id": 1039,
+    "references": [
+      "ninjal:d76719277c32e622.1",
+      "ninjal:d76719277c32e622.4"
+    ],
+    "guides": [
+      {
+        "name": "毎日のんびり日本語教師「～てくる（状態変化）」",
+        "url": "https://mainichi-nonbiri.com/grammar/n4-tekuru/#:~:text=%E7%8A%B6%E6%85%8B%E5%A4%89%E5%8C%96%E3%81%AE%E9%96%8B%E5%A7%8B"
+      },
+      {
+        "name": "Tofugu “When Only 〜てくる Works”",
+        "url": "https://www.tofugu.com/japanese-grammar/teiku-tekuru/#when-only--works"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.1127"
+  },
+  {
+    "id": 1040,
+    "references": [
+      "ninjal:a3f556e65317d3ee.3"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「〜ていく（移動）」",
+        "url": "https://nihongokyoshi-net.com/2020/01/06/jlptn4-grammar-teiku/#:~:text=V%E3%81%AE%E6%96%B9%E5%90%91%E3%81%8C%E8%A9%B1%E3%81%97%E6%89%8B%E3%81%8B%E3%82%89%E9%9B%A2%E3%82%8C%E3%81%A6%E3%81%84%E3%81%8F%E3%81%93%E3%81%A8%E3%82%92%E8%A1%A8%E3%81%99%E3%80%82"
+      }
+    ],
+    "relatedRule": "grammar.ja.teiku.aspect"
+  },
+  {
+    "id": 1041,
+    "references": [
+      "ninjal:4183853d43aaf058.2",
+      "ninjal:52febea6607a5004.2"
+    ],
+    "guides": [
+      {
+        "name": "Tofugu “〜という〜 for Describing the Following Noun”",
+        "url": "https://www.tofugu.com/japanese-grammar/toiu/#for-describing-the-following-noun"
+      },
+      {
+        "name": "Maggie Sensei “Direct & Indirect Speech ＆って” · っていうこと",
+        "url": "https://maggiesensei.com/2012/05/07/direct-indirect-speech-%EF%BC%86%E3%81%A3%E3%81%A6tte/#:~:text=%E3%81%A8%E3%81%84%E3%81%86%E3%81%93%E3%81%A8%20%28%20%3D%20toiukoto%29%20is"
+      }
+    ],
+    "relatedRule": "grammar.ja.toiu.naming"
+  },
+  {
+    "id": 1042,
+    "references": [
+      "ninjal:ef1cfc44b56e9495.1",
+      "ninjal:ef1cfc44b56e9495.2",
+      "ninjal:ef1cfc44b56e9495.3"
+    ],
+    "guides": [
+      {
+        "name": "東京外国語大学「格助詞」",
+        "url": "https://www.coelang.tufs.ac.jp/mt/ja/gmod/contents/explanation/053.html#:~:text=%E7%AF%84%E5%9B%B2%E3%81%AE%E8%B5%B7%E7%82%B9%E3%82%92%E8%A1%A8%E3%82%8F%E3%81%97%E3%81%BE%E3%81%99"
+      },
+      {
+        "name": "Tofugu “から for a Beginning Point in Space”",
+        "url": "https://www.tofugu.com/japanese-grammar/particle-kara/#for-a-beginning-point-in-space"
+      }
+    ],
+    "relatedRule": "grammar.ja.source.takoboto.169"
+  },
+  {
+    "id": 1101,
+    "headword": "〜といった",
+    "searchForms": [
+      "といった"
+    ],
+    "references": [
+      "wiktionary:ja-toitta-exemplification"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「といった」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%A8%E3%81%84%E3%81%A3%E3%81%9F&oldid=77800716#Conjunction"
+      },
+      {
+        "name": "日本語NET「〜といった」",
+        "url": "https://nihongokyoshi-net.com/2019/05/23/jlptn2-grammar-toitta/"
+      }
+    ]
+  },
+  {
+    "id": 1102,
+    "headword": "〜がかった",
+    "searchForms": [
+      "がかった",
+      "がかる"
+    ],
+    "references": [
+      "jawiktionary:ja-gakaru-resemblance",
+      "jawiktionary:ja-gakaru-color"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「がかる」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%8C%E3%81%8B%E3%82%8B&oldid=2067983#%E6%8E%A5%E5%B0%BE%E8%BE%9E"
+      },
+      {
+        "name": "Kanshudo「がかった」",
+        "url": "https://www.kanshudo.com/grammar/がかった"
+      }
+    ]
+  },
+  {
+    "id": 1103,
+    "headword": "もっとも",
+    "searchForms": [
+      "もっとも",
+      "尤も"
+    ],
+    "references": [
+      "wiktionary:ja-mottomo-concessive"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「尤も」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E5%B0%A4%E3%82%82&oldid=95806041#Conjunction"
+      },
+      {
+        "name": "Bunpro「もっとも」",
+        "url": "https://bunpro.jp/grammar_points/もっとも"
+      }
+    ]
+  },
+  {
+    "id": 1104,
+    "headword": "おまけに",
+    "searchForms": [
+      "おまけに"
+    ],
+    "references": [
+      "wiktionary:ja-omakeni-additive"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「おまけに」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%8A%E3%81%BE%E3%81%91%E3%81%AB&oldid=83854342#Adverb"
+      },
+      {
+        "name": "Bunpro「おまけに」",
+        "url": "https://bunpro.jp/grammar_points/おまけに"
+      }
+    ]
+  },
+  {
+    "id": 1105,
+    "headword": "〜はる",
+    "searchForms": [
+      "はる",
+      "はった"
+    ],
+    "references": [
+      "jawiktionary:ja-haru-honorific"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「はる」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%AF%E3%82%8B&oldid=1429665#%E5%8A%A9%E5%8B%95%E8%A9%9E:%E3%81%AF%E3%82%8B"
+      }
+    ]
+  },
+  {
+    "id": 1106,
+    "headword": "〜へん",
+    "searchForms": [
+      "へん"
+    ],
+    "references": [
+      "wiktionary:ja-hen-negative"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「へん」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%B8%E3%82%93&oldid=88547050#Suffix"
+      }
+    ]
+  },
+  {
+    "id": 1107,
+    "headword": "〜かて",
+    "searchForms": [
+      "かて"
+    ],
+    "references": [
+      "jawiktionary:ja-kate-even"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「かて」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%8B%E3%81%A6&oldid=1473579#%E5%8A%A9%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1108,
+    "headword": "〜さかい",
+    "searchForms": [
+      "さかい"
+    ],
+    "references": [
+      "jawiktionary:ja-sakai-causal"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「さかい」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%95%E3%81%8B%E3%81%84&oldid=1611498#%E5%8A%A9%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1109,
+    "headword": "〜ねん",
+    "searchForms": [
+      "ねん"
+    ],
+    "references": [
+      "wiktionary:ja-nen-final-emphasis"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「ねん」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%AD%E3%82%93&oldid=89841324#Particle"
+      }
+    ]
+  },
+  {
+    "id": 1110,
+    "headword": "どす",
+    "searchForms": [
+      "どす"
+    ],
+    "references": [
+      "jawiktionary:ja-dosu-polite-copula"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「どす」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%A9%E3%81%99&oldid=1474095#%E5%8A%A9%E5%8B%95%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1111,
+    "headword": "や",
+    "searchForms": [
+      "や"
+    ],
+    "references": [
+      "wiktionary:ja-ya-dialect-copula"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「や」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%82%84&oldid=92491181#Verb"
+      }
+    ]
+  },
+  {
+    "id": 1112,
+    "headword": "〜やん",
+    "searchForms": [
+      "やん"
+    ],
+    "references": [
+      "wiktionary:ja-yan-confirmation"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「やん」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%82%84%E3%82%93&oldid=93659854#Verb"
+      }
+    ]
+  },
+  {
+    "id": 1113,
+    "headword": "ちゃう",
+    "searchForms": [
+      "ちゃう"
+    ],
+    "references": [
+      "wiktionary:ja-chau-negative-copula"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「ちゃう」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%A1%E3%82%83%E3%81%86&oldid=92197620#Verb"
+      }
+    ]
+  },
+  {
+    "id": 1114,
+    "headword": "〜とる",
+    "searchForms": [
+      "とる"
+    ],
+    "references": [
+      "wiktionary:ja-toru-aspect-contraction"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「とる」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%A8%E3%82%8B&oldid=96418986#Suffix"
+      }
+    ]
+  },
+  {
+    "id": 1115,
+    "headword": "〜ひん",
+    "searchForms": [
+      "ひん"
+    ],
+    "references": [
+      "jawiktionary:ja-hin-negative"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「ひん」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%B2%E3%82%93&oldid=1473627#%E5%8A%A9%E5%8B%95%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1116,
+    "headword": "〜ん",
+    "searchForms": [
+      "ん"
+    ],
+    "references": [
+      "jawiktionary:ja-n-negative"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「ん」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%82%93&oldid=1628989#%E5%8A%A9%E5%8B%95%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1117,
+    "headword": "〜まくる",
+    "searchForms": [
+      "まくる",
+      "捲る"
+    ],
+    "references": [
+      "wiktionary:ja-makuru-intensive"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「捲る」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E6%8D%B2%E3%82%8B&oldid=92259436#Suffix"
+      }
+    ]
+  },
+  {
+    "id": 1118,
+    "headword": "〜ずつ",
+    "searchForms": [
+      "ずつ"
+    ],
+    "references": [
+      "jawiktionary:ja-zutsu-distribution",
+      "jawiktionary:ja-zutsu-increments"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「ずつ」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%9A%E3%81%A4&oldid=1963595#%E5%8A%A9%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1119,
+    "headword": "〜ごとに",
+    "searchForms": [
+      "ごとに",
+      "毎に",
+      "ごと"
+    ],
+    "references": [
+      "jawiktionary:ja-goto-per"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「ごと」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%94%E3%81%A8&oldid=1500424#%E6%8E%A5%E5%B0%BE%E8%BE%9E%EF%BC%9A%E6%AF%8E"
+      }
+    ]
+  },
+  {
+    "id": 1120,
+    "headword": "いわゆる",
+    "searchForms": [
+      "いわゆる",
+      "所謂"
+    ],
+    "references": [
+      "jawiktionary:ja-iwayuru-adnominal"
+    ],
+    "guides": [
+      {
+        "name": "日本語版ウィクショナリー「いわゆる」",
+        "url": "https://ja.wiktionary.org/w/index.php?title=%E3%81%84%E3%82%8F%E3%82%86%E3%82%8B&oldid=1507716#%E9%80%A3%E4%BD%93%E8%A9%9E"
+      }
+    ]
+  },
+  {
+    "id": 1121,
+    "headword": "〜っぷり",
+    "searchForms": [
+      "っぷり"
+    ],
+    "references": [
+      "wiktionary:ja-ppuri-manner"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「っぷり」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%A3%E3%81%B7%E3%82%8A&oldid=68625444#Suffix"
+      }
+    ]
+  },
+  {
+    "id": 1122,
+    "headword": "しかも",
+    "searchForms": [
+      "しかも"
+    ],
+    "references": [
+      "wiktionary:ja-shikamo-additive"
+    ],
+    "guides": [
+      {
+        "name": "English Wiktionary「しかも」",
+        "url": "https://en.wiktionary.org/w/index.php?title=%E3%81%97%E3%81%8B%E3%82%82&oldid=92159721#Conjunction"
+      }
+    ]
+  },
+  {
+    "id": 1201,
+    "headword": "それにしても",
+    "references": [
+      "jmdict:2008730.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「それにしても」",
+        "url": "https://bunpro.jp/grammar_points/%E3%81%9D%E3%82%8C%E3%81%AB%E3%81%97%E3%81%A6%E3%82%82"
+      }
+    ]
+  },
+  {
+    "id": 1202,
+    "headword": "～させていただく",
+    "references": [
+      "jmdict:2270620.1"
+    ],
+    "guides": [
+      {
+        "name": "nihon5-bunka.net「～させていただく」",
+        "url": "https://nihon5-bunka.net/japanese-grammar-intermediate-saseteitadaku/"
+      }
+    ]
+  },
+  {
+    "id": 1203,
+    "headword": "～となると",
+    "references": [
+      "jmdict:1632160.2"
+    ],
+    "guides": [
+      {
+        "name": "Kanshudo「～となると」",
+        "url": "https://www.kanshudo.com/grammar/となると"
+      }
+    ]
+  },
+  {
+    "id": 1204,
+    "headword": "～ということは",
+    "references": [
+      "jmdict:2136300.1"
+    ],
+    "guides": [
+      {
+        "name": "Bunpro「～ということは」",
+        "url": "https://bunpro.jp/grammar_points/ということは"
+      }
+    ]
+  },
+  {
+    "id": 1205,
+    "headword": "～にもほどがある",
+    "references": [
+      "jmdict:2768400.1"
+    ],
+    "guides": [
+      {
+        "name": "日本語NET「～にもほどがある」",
+        "url": "https://nihongokyoshi-net.com/2019/11/21/jlptn1-grammar-nimohodogaaru/"
+      }
+    ]
+  }
+]

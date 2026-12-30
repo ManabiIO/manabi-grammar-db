@@ -1,0 +1,59 @@
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from build_grammar_supplement import project, project_jmdict, project_wiktionary, validate
+from content import ROOT, load_registry
+
+
+class SupplementTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = json.loads((ROOT / "references/supplement.json").read_text(encoding="utf-8"))
+
+    def test_reviewed_registry_and_binding_isolation(self):
+        validate(self.rows)
+        wiki = load_registry(ROOT / "references/supplement-wiktionary.json")
+        self.assertFalse(wiki["bindings"])
+        refs = {key for r in self.rows for key in r["references"] if "wiktionary:" in key}
+        self.assertEqual(refs, {r["id"] for r in wiki["references"]})
+        self.assertEqual(len(refs), 24)
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            project_wiktionary(wiki, [], None, True)
+
+    def test_duplicate_id_or_reused_sense_rejected(self):
+        for field in ("id", "references"):
+            rows = copy.deepcopy(self.rows)
+            rows[1][field] = rows[0][field]
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                validate(rows)
+
+    def test_no_embedded_prose_or_unreviewed_link(self):
+        row = self.rows[0]
+        for changes in ({"summary": "X"}, {"guides": []},
+                        {"guides": [{"name": "X", "url": "https://bunpro.jp.example.org/1"}]},
+                        {"guides": [{"name": "X", "url": "https://example.org@bunpro.jp/1"}]}):
+            with self.assertRaises(ValueError):
+                validate([{**row, **changes}])
+
+    def test_only_source_usages_in_selection_order(self):
+        row = next(r for r in self.rows if r["id"] == 1019)
+        source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
+        entries = [dict(referenceID=key, title="T", usage=str(n), member="M.xml", sense=n)
+                   for n, key in enumerate(row["references"], 1)]
+        result, = project(dict(source=source, entries=entries[::-1]), [row])
+        self.assertEqual(result["summary"], "1\n\n2")
+        self.assertEqual(result["summaryAttribution"]["notice"], "A\nM.xml · 用法 1\nM.xml · 用法 2")
+        self.assertEqual(result["rules"], [])
+        self.assertEqual(result["entries"], [])
+        entries[0]["usage"] = ""
+        with self.assertRaisesRegex(ValueError, "Missing published"):
+            project(dict(source=source, entries=entries), [row])
+
+    def test_wrong_jmdict_snapshot_rejected_before_parsing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            archive = Path(folder) / "JMdict_e.gz"
+            archive.write_bytes(b"wrong")
+            with self.assertRaisesRegex(ValueError, "2026-12-25"):
+                project_jmdict(archive, [])
