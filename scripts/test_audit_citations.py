@@ -236,6 +236,14 @@ class AuditCitationsTests(unittest.TestCase):
                 self.assertEqual(errors, [])
                 self.assertEqual(report["externalLinks"]["pinnedHeadings"], 1)
 
+    def test_supplement_heading_pins_are_required_and_used(self):
+        root = self._make_minimal_repo()
+        url = "https://nihongokyoshi-net.com/lesson/#2"
+        (root / "references/supplement.json").write_text(json.dumps([{"guides": [{"url": url}]}]))
+        self.assertTrue(any("missing or invalid heading pin" in e for e in audit_citations(root)[0]))
+        (root / "references/guide-headings.json").write_text(json.dumps({url: "a" * 64}))
+        self.assertEqual(audit_citations(root)[0], [])
+
     def test_unpinned_and_orphan_pdfs_are_rejected(self):
         root = self._make_minimal_repo()
         pdf_url = "https://www2.ninjal.ac.jp/papers/cat.pdf"

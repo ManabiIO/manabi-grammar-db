@@ -6,10 +6,22 @@ import unittest
 from unittest.mock import patch
 from urllib.parse import quote
 
-from audit_guide_fragments import Page, audit, targets
+from audit_guide_fragments import Page, audit, supplement_targets, targets
 
 
 class GuideFragmentTests(unittest.TestCase):
+    def test_supplement_preserves_dictionary_identity_across_shared_pages(self):
+        url = "https://jisho.org/word/" + quote("から")
+        rows = [dict(id=i, references=[f"jmdict:1002980.{i}"], guides=[dict(url=url + f"#sense{i}")])
+                for i in [8, 9]]
+        rows.append(dict(id=10, references=["ninjal:a.1"], guides=[dict(url="https://bunpro.jp/grammar_points/もっとも")]))
+        pages, ids = supplement_targets(rows)
+        self.assertEqual(ids, {"supplement:8": 1002980, "supplement:9": 1002980})
+        self.assertEqual(pages[url], {"sense8": {"supplement:8"}, "sense9": {"supplement:9"}})
+        self.assertIn("https://bunpro.jp/grammar_points/" + quote("もっとも"), pages)
+        rows[0]["references"].append("jmdict:123.2")
+        self.assertNotIn("supplement:8", supplement_targets(rows)[1])
+
     def test_numbered_heading_pins_follow_nested_ids_and_section_boundaries(self):
         url = "https://nihongokyoshi-net.com/lesson/"
         target = "i-3:~:text=meaning"
