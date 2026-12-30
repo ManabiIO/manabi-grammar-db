@@ -5,7 +5,7 @@ import hashlib
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from build_jlse_catalog import SITE, read_answer
 from build_ninjal_catalog import build_catalog
@@ -34,6 +34,11 @@ def validate(rows):
             if (host.get("humanMade") is not True or host.get("tier") not in {
                     "academic_institutional", "reference_lexicon", "human_authored_guide", "community_qa"}):
                 raise ValueError(f"Unreviewed guide host: {key}")
+            if url.fragment.startswith(":"):
+                targets = parse_qsl(url.fragment.removeprefix(":~:"), keep_blank_values=True)
+                if (not url.fragment.startswith(":~:text=") or not targets
+                        or any(k != "text" or not v.strip() for k, v in targets)):
+                    raise ValueError(f"Invalid guide text fragment: {key}")
             if (url.scheme != "https" or not url.hostname or url.username is not None
                     or guide.keys() != {"name", "url"} or url.path in ("", "/") or not guide["name"].strip()):
                 raise ValueError(f"Invalid external guide: {key}")
@@ -61,13 +66,24 @@ def project(catalog, rows):
             title = row["headword"]
             change += " Indexed the paired form separately."
         citations = [f"{e['member']} · 用法 {e['sense']}" for e in selected]
+        # A sound variant can repeat the complete preceding sense before
+        # its own note. Keep the longer source text and cite both members.
+        usages = []
+        for entry in selected:
+            usage = entry["usage"]
+            if usages and usage.startswith(usages[-1] + "\n"):
+                usages[-1] = usage
+            else:
+                usages.append(usage)
+        if len(usages) != len(selected):
+            change += " Omitted a repeated usage paragraph shared by the variants."
         credit = dict(source="NINJAL", license="CC BY 4.0", licenseURL=source["licenseURL"],
                       sourceURL=source["sourceURL"], attributionURL=source["attributionURL"],
                       modifications=change, notice="\n".join([source["attribution"], *citations]))
         results.append(dict(grammarID=row["id"], headword=title, references=row["references"],
                             searchForms=list(dict.fromkeys(e["title"] for e in selected
                                                           if e["title"] != title and e != first)),
-                            summary="\n\n".join(e["usage"] for e in selected),
+                            summary="\n\n".join(usages),
                             summaryAttribution=credit, guides=row["guides"],
                             relatedRule=row.get("relatedRule"), entries=[], rules=[]))
     return results

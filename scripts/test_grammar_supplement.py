@@ -40,6 +40,15 @@ class SupplementTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate([{**row, **changes}])
 
+    def test_guide_text_fragments(self):
+        row = self.rows[0]
+        guide = row["guides"][0]
+        base = guide["url"].split("#")[0]
+        for fragment in (":text=one", ":~:text=", ":~:text=one&text=", ":~:text=one&typo=two"):
+            with self.assertRaisesRegex(ValueError, "text fragment"):
+                validate([{**row, "guides": [{**guide, "url": f"{base}#{fragment}"}]}])
+        validate([{**row, "guides": [{**guide, "url": base + "#:~:text=one&text=two"}]}])
+
     def test_only_source_usages_in_selection_order(self):
         row = next(r for r in self.rows if r["id"] == 1019)
         source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
@@ -53,6 +62,19 @@ class SupplementTests(unittest.TestCase):
         entries[0]["usage"] = ""
         with self.assertRaisesRegex(ValueError, "Missing published"):
             project(dict(source=source, entries=entries), [row])
+
+    def test_variant_note_preserves_both_source_citations(self):
+        row = next(r for r in self.rows if r["id"] == 1041)
+        source = dict(licenseURL="license", sourceURL="source", attributionURL="url", attribution="A")
+        entries = [dict(referenceID=key, title="T", usage=text, member=f"{n}.xml", sense=2)
+                   for n, (key, text) in enumerate(zip(row["references"], ["A", "A\nB"]))]
+        result, = project(dict(source=source, entries=entries), [row])
+        self.assertEqual(result["summary"], "A\nB")
+        self.assertEqual(result["summaryAttribution"]["notice"], "A\n0.xml · 用法 2\n1.xml · 用法 2")
+        self.assertIn("Omitted", result["summaryAttribution"]["modifications"])
+        entries[1]["usage"] = "AB"
+        result, = project(dict(source=source, entries=entries), [row])
+        self.assertEqual(result["summary"], "A\n\nAB")
 
     def test_selected_answer_has_named_credit_and_revision(self):
         answers = load_registry(ROOT / "references/supplement-jlse.json")
