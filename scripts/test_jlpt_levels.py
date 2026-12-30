@@ -290,6 +290,25 @@ class LevelTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 jlpt_levels.verify_title(bad, citation)
 
+    def test_reported_answers_and_reading_passages_are_separate_from_official_records(self):
+        ledger = json.loads((ROOT / "references/jlpt-reported.json").read_bytes())
+        rows = [x for paper in ledger["papers"] for x in paper["observations"]]
+        evidence = jlpt_levels.reported_exams(rows)
+        reading, = evidence["grammar.ja.source.takoboto.1497"]
+        self.assertEqual((reading["session"], reading["level"], reading["role"]),
+                         ("2021-07", "N2", "readingPassage"))
+        self.assertNotIn("reportedOption", reading)
+        self.assertTrue(reading["comparisonURL"].endswith("#question-64"))
+        answer, = evidence["grammar.ja.tewanaranai.prohibition"]
+        self.assertEqual((answer["session"], answer["level"], answer["questionID"], answer["reportedOption"]),
+                         ("2024-12", "N1", 34, 3))
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            jlpt_levels.reported_exams(rows[:-1])
+        for change in ({"role": "readingPassage"}, {"reportedOption": 0}, {"questionText": "unexpected"}):
+            with self.subTest(change=change), patch.object(jlpt_levels, "_pinned", return_value=ledger):
+                with patch.dict(rows[0], change), self.assertRaises(ValueError):
+                    jlpt_levels.reported_exams(rows)
+
     def test_n2_lesson_must_still_teach_the_variant_with_mo(self):
         lesson = "https://japanesetest4you.com/flashcard/test/"
         citation = dict(sourceURL=lesson + "#:~:text=しなくてもすむ", titleSHA256=sha256(b"N2").hexdigest(),

@@ -281,7 +281,7 @@ def workbook_links(edition, level, number):
             "answerKeyURL": jlpt_levels.workbook_url(edition, level)}
 
 
-def workbook_review(points, levels, appearances):
+def workbook_review(points, levels, appearances, reported):
     """Compare credited estimates with actual keyed answers, newest booklet first."""
     by_rule = defaultdict(list)
     for item in appearances:
@@ -300,7 +300,7 @@ def workbook_review(points, levels, appearances):
         review.append({
             "ruleID": rid, "ruleVersion": point["ruleVersion"], "headword": point["headword"],
             "latestEdition": latest, "latestLevels": latest_levels, "questions": questions,
-            "ratings": cited,
+            "ratings": cited, "reportedExams": reported.get(rid, []),
             "sharedLevels": sorted(set(latest_levels).intersection(r["level"] for r in cited)),
         })
     return sorted(review, key=lambda x: (-(x["latestEdition"] or 0), x["ruleID"]))
@@ -315,7 +315,7 @@ def main():
     parser.add_argument("--quality", action="store_true",
                         help="include structural quality diagnostics (shared guides, reused examples, variant gaps, etc.)")
     parser.add_argument("--jlpt-review", action="store_true",
-                        help="compare cited estimates with official correct-answer appearances, newest first")
+                        help="compare ratings, official answers and separately reported exam appearances")
     parser.add_argument("--lesson-sources", type=Path,
                         help="include credited publisher examples from a lesson bundle built with --example-cache")
     args = parser.parse_args()
@@ -346,7 +346,8 @@ def main():
     if args.missing:
         report["missing"] = [point for point in points if not point[args.missing]]
     if args.jlpt_review:
-        report["jlptReview"] = workbook_review(report.get("missing", points), levels, appearances)
+        report["jlptReview"] = workbook_review(report.get("missing", points), levels, appearances,
+                                               jlpt_levels.reported_exams(points))
     if args.quality:
         report["quality"] = quality_audit(rows, relationships)
         report["quality"]["unlinkedWorkbookQuestions"] = [

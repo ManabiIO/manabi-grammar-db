@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-29",
+  "papers": [
+    {
+      "session": "2024-12",
+      "level": "N1",
+      "sourceURL": "https://www.jlptpracticetest.com/n1/202412/vocabulary",
+      "comparisonURL": "https://trynihongo.com/ja/ri-ben-yu-neng-li-shi-yan-n1-yu-hui-wen-fa-du-jie-2024nian-12yue-q1355",
+      "observations": [
+        {
+          "questionID": 28,
+          "comparisonAnchor": "question-32",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1526",
+          "ruleVersion": 3,
+          "reportedOption": 2
+        },
+        {
+          "questionID": 30,
+          "comparisonAnchor": "question-34",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1620",
+          "ruleVersion": 6,
+          "reportedOption": 1
+        },
+        {
+          "questionID": 34,
+          "comparisonAnchor": "question-38",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.tewanaranai.prohibition",
+          "ruleVersion": 1,
+          "reportedOption": 3
+        },
+        {
+          "questionID": 40,
+          "comparisonAnchor": "question-45",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.239",
+          "ruleVersion": 3,
+          "reportedOption": 3
+        },
+        {
+          "questionID": 41,
+          "comparisonAnchor": "question-48",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.saserareru.causative-passive",
+          "ruleVersion": 1,
+          "reportedOption": 3
+        },
+        {
+          "questionID": 42,
+          "comparisonAnchor": "question-49",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.113",
+          "ruleVersion": 24,
+          "reportedOption": 4
+        }
+      ]
+    },
+    {
+      "session": "2024-12",
+      "level": "N2",
+      "sourceURL": "https://www.jlptpracticetest.com/n2/202412/vocabulary",
+      "comparisonURL": "https://trynihongo.com/ja/ri-ben-yu-neng-li-shi-yan-n2-yu-hui-wen-fa-du-jie-2024nian-12yue-q1357",
+      "observations": [
+        {
+          "questionID": 34,
+          "comparisonAnchor": "question-40",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.317",
+          "ruleVersion": 5,
+          "reportedOption": 4
+        },
+        {
+          "questionID": 35,
+          "comparisonAnchor": "question-41",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1777",
+          "ruleVersion": 5,
+          "reportedOption": 3
+        },
+        {
+          "questionID": 38,
+          "comparisonAnchor": "question-44",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.544",
+          "ruleVersion": 12,
+          "reportedOption": 4
+        },
+        {
+          "questionID": 39,
+          "comparisonAnchor": "question-45",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.668",
+          "ruleVersion": 14,
+          "reportedOption": 1
+        },
+        {
+          "questionID": 41,
+          "comparisonAnchor": "question-47",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.kotogaaru.occurrence-experience",
+          "ruleVersion": 16,
+          "reportedOption": 1
+        },
+        {
+          "questionID": 50,
+          "comparisonAnchor": "question-59",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1400",
+          "ruleVersion": 7,
+          "reportedOption": 4
+        }
+      ]
+    },
+    {
+      "session": "2024-12",
+      "level": "N3",
+      "sourceURL": "https://www.jlptpracticetest.com/n3/202412/grammar",
+      "comparisonURL": "https://trynihongo.com/ja/ri-ben-yu-neng-li-shi-yan-jlptwen-fa-du-jie-tesuto-n312-2024-q1360",
+      "observations": [
+        {
+          "questionID": 5,
+          "comparisonAnchor": "question-5",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1621",
+          "ruleVersion": 8,
+          "reportedOption": 1
+        },
+        {
+          "questionID": 7,
+          "comparisonAnchor": "question-7",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1269",
+          "ruleVersion": 9,
+          "reportedOption": 3
+        },
+        {
+          "questionID": 12,
+          "comparisonAnchor": "question-12",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1312",
+          "ruleVersion": 5,
+          "reportedOption": 4
+        },
+        {
+          "questionID": 13,
+          "comparisonAnchor": "question-13",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.589",
+          "ruleVersion": 7,
+          "reportedOption": 2
+        },
+        {
+          "questionID": 17,
+          "comparisonAnchor": "question-18",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1596",
+          "ruleVersion": 8,
+          "reportedOption": 2
+        },
+        {
+          "questionID": 18,
+          "comparisonAnchor": "question-19",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.nagara.link",
+          "ruleVersion": 18,
+          "reportedOption": 1
+        },
+        {
+          "questionID": 19,
+          "comparisonAnchor": "question-22",
+          "role": "reportedAnswer",
+          "ruleID": "grammar.ja.source.takoboto.1596",
+          "ruleVersion": 8,
+          "reportedOption": 1
+        }
+      ]
+    },
+    {
+      "session": "2023-07",
+      "level": "N1",
+      "sourceURL": "https://www.jlptpracticetest.com/n1/202307/grammar",
+      "comparisonURL": "https://trynihongo.com/ja/ri-ben-yu-neng-li-shi-yan-jlptyu-hui-wen-fa-du-jie-tesuto-n1-2023nian-7yue-q1334",
+      "observations": [
+        {
+          "questionID": 47,
+          "comparisonAnchor": "question-55",
+          "role": "readingPassage",
+          "ruleID": "grammar.ja.source.takoboto.1687",
+          "ruleVersion": 3
+        }
+      ]
+    },
+    {
+      "session": "2021-07",
+      "level": "N2",
+      "sourceURL": "https://www.jlptpracticetest.com/n2/202107/grammar",
+      "comparisonURL": "https://trynihongo.com/ja/ri-ben-yu-neng-li-shi-yan-jlptyu-hui-wen-fa-du-jie-tesuto-n2-2021nian-7yue-q1223",
+      "observations": [
+        {
+          "questionID": 54,
+          "comparisonAnchor": "question-64",
+          "role": "readingPassage",
+          "ruleID": "grammar.ja.source.takoboto.1497",
+          "ruleVersion": 3
+        }
+      ]
+    }
+  ]
+}

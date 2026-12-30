@@ -133,13 +133,14 @@ class AuditCoverageQualityTests(unittest.TestCase):
                    for rid, year, level, num, choice in [
                        ("a", 2012, "N2", 35, 4), ("b", 2018, "N2", 50, 3),
                        ("b", 2018, "N1", 45, 2), ("b", 2012, "N3", 6, 1)]]
-        latest, older, none = workbook_review(points, levels, matches)
+        reports = {"c": [{"level": "N1", "role": "readingPassage"}]}
+        latest, older, none = workbook_review(points, levels, matches, reports)
         self.assertEqual(latest["latestLevels"], ["N1", "N2"])
         self.assertFalse(latest["ratings"])
         self.assertEqual(latest["sharedLevels"], [])
         self.assertEqual(older["sharedLevels"], ["N2"])
         levels["b"] = [dict(levels["a"][0], sourceJLPTLevel=3)]
-        self.assertEqual(workbook_review(points, levels, matches)[0]["sharedLevels"], [])
+        self.assertEqual(workbook_review(points, levels, matches, reports)[0]["sharedLevels"], [])
         self.assertEqual([q["edition"] for q in latest["questions"]], [2018, 2018, 2012])
         self.assertEqual(latest["questions"][0]["correctOption"], 2)
         self.assertTrue(latest["questions"][0]["passageURL"].endswith("/N1G.pdf#page=5"))
@@ -147,7 +148,9 @@ class AuditCoverageQualityTests(unittest.TestCase):
         self.assertEqual(older["latestEdition"], 2012)
         self.assertIsNone(none["latestEdition"])
         self.assertEqual(none["questions"], [])
-        self.assertEqual(workbook_review(points[2:], levels, matches), [none])
+        self.assertEqual(none["reportedExams"], reports["c"])
+        self.assertFalse(none["ratings"] or none["sharedLevels"])
+        self.assertEqual(workbook_review(points[2:], levels, matches, reports), [none])
 
     def test_workbook_counts_do_not_fill_missing_ratings(self):
         summary = {"coveredPoints": {"jlptLevel": 1}}

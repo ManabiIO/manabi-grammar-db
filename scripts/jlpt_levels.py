@@ -17,6 +17,7 @@ from pinned_takoboto import takoboto_source
 
 JGRAM_SHA256 = "6e3974446bb27cadab635f661fbef509e5c3d5f2e6f473f36236bdaeb95f053b"
 GUIDES_SHA256 = "60bae93c3fcec7e6d231e69ba0ed2b16f197a725433836a0e449adc2d2548fbb"
+REPORTED_SHA256 = "3eb790d01fd22d46df2c8b0cf0f1702002a98429922c44eefa417b048c35ebe4"
 WORKBOOKS_SHA256 = "3d048dacac866cded4bf82e8535032dc2d7c45e1fb5447e4d8bb44fdd595f9e9"
 PUBLISHERS = {
     "enuncia.online": "Enuncia",
@@ -267,6 +268,47 @@ def workbook_appearances(rows, *, root=ROOT, complete=False):
                 or pages["printedPage"] != page + _PRINT_OFFSETS[edition][level]):
             raise ValueError(f"Incorrect JLPT workbook page numbering for {rid}")
         yield {**item, "reviewedAt": ledger["reviewedAt"]}
+
+
+def reported_exams(points, *, root=ROOT):
+    """Audit-only observations from posted papers. Never feed them to load_evidence."""
+    ledger = _pinned(root / "references/jlpt-reported.json", REPORTED_SHA256)
+    versions = {point["ruleID"]: point["ruleVersion"] for point in points}
+    if ledger["schemaVersion"] != 1:
+        raise ValueError("Unknown reported exam schema")
+    by_rule = {}
+    seen = set()
+    for paper in ledger["papers"]:
+        session, level = paper["session"], paper["level"]
+        source, comparison = paper["sourceURL"], paper["comparisonURL"]
+        prefix = f"https://www.jlptpracticetest.com/{level.lower()}/{session.replace('-', '')}/"
+        if (not re.fullmatch(r"20[0-9]{2}-(07|12)", session) or not re.fullmatch("N[1-5]", level)
+                or source not in {prefix + "vocabulary", prefix + "grammar"}
+                or not re.fullmatch(r"https://trynihongo[.]com/ja/[a-z0-9-]+-q[0-9]+", comparison)):
+            raise ValueError("Invalid reported exam sources")
+        for item in paper["observations"]:
+            rid, number, role = item["ruleID"], item["questionID"], item["role"]
+            identity = session, level, number, rid
+            fields = {"ruleID", "ruleVersion", "questionID", "comparisonAnchor", "role"}
+            if role == "reportedAnswer":
+                fields.add("reportedOption")
+                if type(item.get("reportedOption")) is not int or item["reportedOption"] not in range(1, 5):
+                    raise ValueError("Invalid reported option")
+            elif role != "readingPassage":
+                raise ValueError("Unknown reported exam role")
+            if (set(item) != fields or identity in seen or type(number) is not int or number < 1
+                    or not re.fullmatch("question-[1-9][0-9]*", item["comparisonAnchor"])
+                    or rid not in versions or versions[rid] != item["ruleVersion"]):
+                raise ValueError(f"Stale or invalid reported exam observation for {rid}")
+            seen.add(identity)
+            observation = dict(session=session, level=level, role=role, questionID=number, sourceURL=source,
+                               comparisonURL=comparison + "#" + item["comparisonAnchor"], reviewedAt=ledger["reviewedAt"])
+            if role == "reportedAnswer":
+                observation["reportedOption"] = item["reportedOption"]
+            by_rule.setdefault(rid, []).append(observation)
+    for items in by_rule.values():
+        items.sort(key=lambda x: (-int(x["session"].replace("-", "")), x["level"], x["questionID"]))
+    return by_rule
 
 
 def _grammar_key(text, level):
