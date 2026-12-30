@@ -19,9 +19,17 @@ JA_HEADINGS = {
     "{{adj}}": "形容詞", "{{etym}}1": "語源1", "{{noun}}：並": "名詞：並",
     "{{adverb}}": "副詞", "{{parti}}": "助詞", "{{suffix}}": "接尾辞", "{{conj}}": "接続詞",
     "{{noun}}": "名詞", "{{verb}}": "動詞", "{{verb}}：掛ける": "動詞：掛ける",
-    "{{auxverb}}": "助動詞", "{{adv}}": "副詞", "{{noun}}・事": "名詞・事",
+    "{{suffix}}：毎": "接尾辞：毎", "{{auxverb}}": "助動詞", "{{adv}}": "副詞", "{{noun}}・事": "名詞・事",
     "{{verb}}:為る・成る": "動詞:為る・成る",
 }
+
+
+# These source lines label the etymology after a break, even when the definition
+# itself is unnumbered. Render the complete definition without the separate etymology.
+JA_DIALECT_ETYMOLOGY = (
+    r"<br>\s*語源：(?:「\[\[へん\]\]」と同じく、)?「[^<>「」]+」"
+    r"(?:が転じたもの|の略|の転)。?(?:「せん」の非口腔音化。)?"
+)
 
 
 def wiki_base(reference):
@@ -38,6 +46,11 @@ def render_japanese(line):
     line = re.sub(r"'''([ぁ-ゖ]+)'''", r"\1", line)
     line = re.sub(r"\{\{ふりがな\|([一-龯]+)\|([ぁ-ゖ]+)\}\}", r"\1（\2）", line)
     line = re.sub(r"'{3}(\[\[[ぁ-ゖ]+\]\])'{3}", r"\1", line)
+    line = re.sub(JA_DIALECT_ETYMOLOGY + "$", "", line)
+    ruby = r"([一-龯]+)\|([ぁ-ゖ]+)\|([ぁ-ゖ]+)"
+    line = re.sub(r"\{\{おくりがな2\|" + ruby + r"\|[ぁ-ゖ]+\}\}", r"\1（\2）\3", line)
+    line = re.sub(r"\{\{おくりがな3\|" + ruby + r"\|" + ruby + r"\|[ぁ-ゖ]+\}\}",
+                  r"\1（\2）\3\4（\5）\6", line)
     text = re.sub(link, lambda m: m[2] or m[1], line.strip())
     if not re.search(term, text) or re.search(r"[\[\]{}|<>=&#':\x00-\x1f\u200b]", text):
         raise ValueError("Unsupported Japanese Wiktionary markup")
@@ -57,7 +70,7 @@ def definition_line(wikitext, selector, edition="en"):
     # Both editions allow a definition immediately after the number marker.
     # Never count #*, #: or deeper quotations as definitions, even on backtracking.
     definition = re.compile(r"(#+)(?![#*:;])[ \t]*(\S.*)")
-    sections, numbers, matches = [], [], []
+    sections, numbers, matches, prose, numbered = [], [], [], [], 0
     for number, line in enumerate(wikitext.splitlines(), 1):
         heading = re.fullmatch(r"(={2,6})\s*(.+?)\s*\1[ \t]*", line)
         if heading:
@@ -67,6 +80,7 @@ def definition_line(wikitext, selector, edition="en"):
             sections.append((depth, name))
             numbers.clear()
         elif [name for _, name in sections] == path and (item := definition.fullmatch(line)):
+            numbered += 1
             depth = len(item[1])
             if depth > len(numbers) + 1:
                 raise ValueError("Skipped Wiktionary definition depth")
@@ -76,6 +90,12 @@ def definition_line(wikitext, selector, edition="en"):
             numbers[-1] += 1
             if numbers == wanted:
                 matches.append((number, item[2]))
+        elif (japanese and [name for _, name in sections] == path
+              and path == ["日本語", "助動詞"]
+              and re.fullmatch(r"（主に関西）[^<]*\[\[ない\]\]" + JA_DIALECT_ETYMOLOGY, line)):
+            prose.append((number, line))
+    if numbered == 0 and len(prose) == 1 and wanted == [1]:
+        matches = prose
     if len(matches) != 1:
         raise ValueError("Wiktionary selector must identify exactly one definition")
     return matches[0]
@@ -102,6 +122,8 @@ def render_definition(line):
     )
     line = line.replace("{{lb|ja|used after an adjective in the <i>te</i>-form}} ",
                         "{{lb|ja|used after an adjective in the te-form}} ", 1)
+    line = line.replace("{{lb|ja|attaches to verbs in {{ja-lg|ren'yōkei}}}} ",
+                        "{{lb|ja|attaches to verbs in ren'yōkei}} ", 1)
     if re.search(r"[<>]|''|https?://|[\x00-\x1f\u200b]", line):
         raise ValueError("Unsupported Wiktionary markup")
     # Accept only section links with explicit display text. A target
@@ -135,6 +157,10 @@ def render_definition(line):
             line += f" ({reading})"
         if gloss:
             line += f" (“{gloss}”)"
+    line = re.sub(r"\{\{(?:synonym of|syn of)\|ja\|じゃない\|tr=ja nai\|t=not be\|pos=negative copula\}\}$",
+                  "synonym of じゃない (ja nai, “not be”, negative copula)", line)
+    line = re.sub(r"\{\{contraction of\|ja\|ておる\|tr=-te oru\}\}$",
+                  "contraction of ておる (-te oru)", line)
     if "=" in line:
         raise ValueError("Unsupported Wiktionary parameter")
 
@@ -159,6 +185,8 @@ def render_definition(line):
             "temporal", "spatial", "negative polarity", "binding particle", "used with negative verbs",
             "after a plain verb", "after a verb in the past tense",
             "suffix", "in a question", "final", "with units", "mild emphatic", "more emphatic",
+            "Kansai", "Kansai dialect", "Fukuoka", "Hokuriku", "Shikoku", "final particle",
+            "attaches to verbs in ren'yōkei",
             "in a conditional phrase in -ば or -たら", "male speech in modern Japanese",
             "added after the dictionary form of a verb", "added after the stem form of a verb",
         }
@@ -356,6 +384,30 @@ def read_revision(reference, cache, offline):
     return text
 
 
+def catalog_entry(reference, wikitext):
+    """Render a reviewed reference independently of its rule or supplement placement."""
+    edition = reference["contentLanguage"]
+    if EDITIONS.get(edition) != reference["sourceID"] or reference["targetLanguage"] != "ja":
+        raise ValueError(f"Unsupported Wiktionary reference: {reference['id']}")
+    revision = reference["revision"]
+    selector = reference["selector"]
+    base = wiki_base(reference) + "index.php?title=" + quote(reference["pageTitle"], safe="")
+    fragment = "#Japanese" if edition == "en" else ""
+    notes = select_usage_notes(wikitext, selector, edition)
+    examples = select_examples(wikitext, selector, edition)
+    return {
+        "referenceID": reference["id"], "title": reference["title"],
+        "pageID": reference["pageID"], "pageTitle": reference["pageTitle"],
+        "revision": revision, "wikitextSHA256": reference["wikitextSHA256"],
+        "selector": selector, "reviewedAt": reference["reviewedAt"],
+        "contentLanguage": edition, "targetLanguage": "ja",
+        "excerpt": select_definition(wikitext, selector, edition),
+        **({"usageNotes": notes} if notes else {}),
+        **({"usageExamples": examples} if examples else {}),
+        "sourceURL": f"{base}&oldid={revision}{fragment}", "historyURL": base + "&action=history",
+    }
+
+
 def build_catalog(cache, offline=False, root=ROOT, edition="en"):
     source_id = EDITIONS[edition]
     registry = load_registry(root / "references/registry.json")
@@ -382,20 +434,9 @@ def build_catalog(cache, offline=False, root=ROOT, edition="en"):
                 cache_key = (revision, ref["wikitextSHA256"])
                 if cache_key not in revision_texts:
                     revision_texts[cache_key] = read_revision(ref, cache_dir, offline)
-                text = revision_texts[cache_key]
-                base = wiki_base(ref) + "index.php?title=" + quote(ref["pageTitle"], safe="")
-                fragment = "#Japanese" if edition == "en" else ""
-                notes = select_usage_notes(text, ref["selector"], edition)
-                examples = select_examples(text, ref["selector"], edition)
                 entries.append({
-                    "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"], "referenceID": key,
-                    "title": ref["title"], "pageID": ref["pageID"], "pageTitle": ref["pageTitle"],
-                    "revision": revision, "wikitextSHA256": ref["wikitextSHA256"], "selector": ref["selector"],
-                    "reviewedAt": ref["reviewedAt"], "contentLanguage": edition, "targetLanguage": "ja",
-                    "excerpt": select_definition(text, ref["selector"], edition),
-                    **({"usageNotes": notes} if notes else {}),
-                    **({"usageExamples": examples} if examples else {}),
-                    "sourceURL": f"{base}&oldid={revision}{fragment}", "historyURL": base + "&action=history",
+                    "ruleID": data["ruleID"], "ruleVersion": data["ruleVersion"],
+                    **catalog_entry(ref, revision_texts[cache_key]),
                 })
                 used.add(key)
     if not entries or used != references.keys():
